@@ -54,7 +54,11 @@ jobs:
             bundleIdentifier: process.env.IOS_BUNDLE_ID,
             buildNumber: process.env.IOS_BUILD_NUMBER,
             icon: config.expo.icon,
-            supportsTablet: false
+            supportsTablet: false,
+            infoPlist: {
+              ...config.expo.ios.infoPlist,
+              ITSAppUsesNonExemptEncryption: false
+            }
           });
           writeFileSync(file, JSON.stringify(config, null, 2) + '\n');
           NODE
@@ -76,6 +80,7 @@ jobs:
           test "$("$plistbuddy" -c 'Print :CFBundleIdentifier' "$plist")" = "$IOS_BUNDLE_ID"
           test "$("$plistbuddy" -c 'Print :CFBundleVersion' "$plist")" = "$IOS_BUILD_NUMBER"
           test "$("$plistbuddy" -c 'Print :UIDeviceFamily:0' "$plist")" = 1
+          test "$("$plistbuddy" -c 'Print :ITSAppUsesNonExemptEncryption' "$plist")" = false
           if "$plistbuddy" -c 'Print :UIDeviceFamily:1' "$plist" >/dev/null 2>&1; then
             echo '::error::Expected an iPhone-only archive.'
             exit 1
@@ -223,6 +228,8 @@ jobs:
                 const detail = await read('builds/' + build.id + '/buildBetaDetail', {});
                 const internal = detail?.data?.attributes?.internalBuildState;
                 if (internal) console.log('TestFlight internal build state: ' + internal);
+                const related = await read('builds/' + build.id + '/betaGroups', {});
+                if (related?.data) console.log('Assigned internal testing groups: ' + related.data.filter(group => group.attributes.isInternalGroup).length);
               } catch {
                 console.log('Internal group status was not available from the release key.');
               }
