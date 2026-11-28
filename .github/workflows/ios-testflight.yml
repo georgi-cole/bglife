@@ -53,7 +53,7 @@ jobs:
           Object.assign(config.expo.ios, {
             bundleIdentifier: process.env.IOS_BUNDLE_ID,
             buildNumber: process.env.IOS_BUILD_NUMBER,
-            icon: './assets/ios-icon.png',
+            icon: config.expo.icon,
             supportsTablet: false
           });
           writeFileSync(file, JSON.stringify(config, null, 2) + '\n');
@@ -172,4 +172,65 @@ jobs:
             -exportPath "$RUNNER_TEMP/BgLifeTestFlight" -exportOptionsPlist "$signing/export.plist" \
             -authenticationKeyPath "$api_key" -authenticationKeyID "$ASC_API_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_API_ISSUER_ID"
-          printf '\nApple accepted the upload. TestFlight processing is pending.\n' >> "$GITHUB_STEP_SUMMARY"
+          printf '\nApple accepted the internal TestFlight upload.\n' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify Build Processing in App Store Connect
+        timeout-minutes: 20
+        env:
+          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_KEY_P8_BASE64: ${{ secrets.ASC_API_KEY_P8_BASE64 }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { createPrivateKey, sign } from 'node:crypto';
+          import { appendFileSync } from 'node:fs';
+          import { setTimeout } from 'node:timers/promises';
+
+          const env = process.env;
+          const key = createPrivateKey(Buffer.from(env.ASC_API_KEY_P8_BASE64, 'base64'));
+          const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
+          function token() {
+            const now = Math.floor(Date.now() / 1000);
+            const input = encode({ alg: 'ES256', kid: env.ASC_API_KEY_ID, typ: 'JWT' }) + '.'
+              + encode({ iss: env.ASC_API_ISSUER_ID, iat: now, exp: now + 300, aud: 'appstoreconnect-v1' });
+            return input + '.' + sign('sha256', Buffer.from(input), { key, dsaEncoding: 'ieee-p1363' }).toString('base64url');
+          }
+          async function read(path, filters) {
+            const url = new URL('https://api.appstoreconnect.apple.com/v1/' + path);
+            url.search = new URLSearchParams(filters);
+            const response = await fetch(url, {
+              headers: { Authorization: 'Bearer ' + token() },
+              signal: AbortSignal.timeout(12000),
+            });
+            if ([429, 500, 502, 503, 504].includes(response.status)) return null;
+            if (!response.ok) throw new Error('App Store Connect HTTP ' + response.status + ' on ' + path.split('/')[0]);
+            return response.json();
+          }
+          let app;
+          const deadline = Date.now() + 18 * 60 * 1000;
+          while (Date.now() < deadline) {
+            if (!app) {
+              const result = await read('apps', { 'filter[bundleId]': env.IOS_BUNDLE_ID });
+              app = result?.data?.[0]?.id;
+              if (result && !app) throw new Error('BgLife app record is unavailable to the release key.');
+            }
+            const builds = app && await read('builds', { 'filter[app]': app, 'filter[version]': env.IOS_BUILD_NUMBER });
+            const build = builds?.data?.find(item => item.attributes.version === env.IOS_BUILD_NUMBER);
+            const state = build?.attributes?.processingState ?? 'not yet listed';
+            console.log('TestFlight build ' + env.IOS_BUILD_NUMBER + ' processing state: ' + state);
+            if (state === 'VALID') {
+              try {
+                const detail = await read('builds/' + build.id + '/buildBetaDetail', {});
+                const internal = detail?.data?.attributes?.internalBuildState;
+                if (internal) console.log('TestFlight internal build state: ' + internal);
+              } catch {
+                console.log('Internal group status was not available from the release key.');
+              }
+              appendFileSync(env.GITHUB_STEP_SUMMARY, '\nApp Store Connect confirmed build ' + env.IOS_BUILD_NUMBER + ' processed successfully.\n');
+              break;
+            }
+            if (state === 'FAILED' || state === 'INVALID') throw new Error('Apple processing ended in state ' + state);
+            await setTimeout(30000);
+          }
+          if (Date.now() >= deadline) console.log('::warning::Apple accepted the upload. The processing state remained pending at the check deadline.');
+          NODE

@@ -1,11 +1,25 @@
 import { cities, type City } from "./cities.ts";
 import { jobTypes, type JobId } from "./cityPaths.ts";
 import type { Career, GameState, Text } from "./engine.ts";
+import { maternityPay, onMaternityLeave } from "./maternity.ts";
 import { average, limit, pathRoll, type PathAction, type PathEvent } from "./pathActions.ts";
 import { fields, legacyGenericJob, legacyLocalJobId, pathCities, pathMoney, pathText as t, type Field, type Job } from "./pathCatalog.ts";
 import { netMonthly, policy } from "./pathPolicy.ts";
+import type { SpecialJob } from "./specialCareerTypes.ts";
+import type { WorkplaceProgress } from "./workplace.ts";
 
-type Contract = { job: string; city: City; gross: number; hours: 4 | 8; monthsLeft: number | null; tenure: number; performance: number };
+export type Contract = {
+  job: string;
+  city: City;
+  gross: number;
+  hours: 4 | 8;
+  monthsLeft: number | null;
+  tenure: number;
+  performance: number;
+  startedAt: number;
+  workplace?: WorkplaceProgress;
+  special?: SpecialJob;
+};
 type Application = "interview" | "offer" | "no-callback" | "interview-failed" | "declined" | "accepted";
 type Separation = { age: number; reason: "leave" | "expiry" | "dismissal" };
 type Benefit = { months: number; daily: number };
@@ -88,7 +102,7 @@ export function startEmployment(s: GameState): EmploymentState {
       ? "full" as const : "reduced" as const, monthly: Math.round(s.retirement.payment / 12),
   } : null;
   return {
-    job: placed ? { job: placed.id, city: s.city, gross, hours: 8, monthsLeft: null, tenure, performance: 55 } : null,
+    job: placed ? { job: placed.id, city: s.city, gross, hours: 8, monthsLeft: null, tenure, performance: 55, startedAt: s.age - Math.floor(tenure / 12) } : null,
     applications: {}, prepared: false, worked: false,
     serviceCredits: insuredMonths * SERVICE_PER_MONTH, recentGross: months.slice(-24), incomeTotal,
     insuredMonths, benefit: null, separation: null, pension, healthDebt: 0, registrations: [],
@@ -148,10 +162,9 @@ function registered(s: GameState, work: EmploymentState, field: RegulatedField) 
   return work.registrations.some(item => item.field === field && cities[item.city].district === district);
 }
 
-export function workView(s: GameState, work: EmploymentState) {
+export function currentJobActions(s: GameState, work: EmploymentState): PathAction<EmploymentState>[] {
   const actions: PathAction<EmploymentState>[] = [];
-  const vacancies = s.age < MIN_YOUTH_AGE ? [] : pathCities[s.city].jobs.filter(job => s.age >= 18 || job.youth);
-  if (s.age < MIN_YOUTH_AGE) return { actions, vacancies };
+  if (onMaternityLeave(s)) return actions;
   const current = work.job;
   const job = current && findJob(current.city, current.job);
   if (current && job) {
@@ -169,7 +182,8 @@ export function workView(s: GameState, work: EmploymentState) {
         : current.gross >= salaryLimit ? t("Достигна горната граница за тази позиция.", "You reached the upper pay band for this role.")
         : current.performance < 70 ? t("Нужно е по-добро представяне на работа.", "You need a stronger performance record.") : undefined,
       run: () => {
-        const accepted = current.performance >= 88 || pathRoll(s, "raise." + current.job) < .78;
+        const bossBond = current.workplace?.bonds.boss ?? 55;
+        const accepted = current.performance >= 88 || pathRoll(s, "raise." + current.job) < limit(.78 + (bossBond - 55) * .004, .6, .95);
         return { state: { ...work, job: { ...current, gross: accepted ? Math.round(Math.min(current.gross * 1.08, salaryLimit)) : current.gross,
           performance: accepted ? current.performance - 10 : current.performance } },
           note: accepted ? t("Договори увеличение на брутната заплата.", "You negotiated a gross pay raise.")
@@ -184,6 +198,15 @@ export function workView(s: GameState, work: EmploymentState) {
     });
   }
 
+  return actions;
+}
+
+export function workView(s: GameState, work: EmploymentState) {
+  if (onMaternityLeave(s)) return { actions: [], vacancies: [] };
+  const actions = currentJobActions(s, work);
+  const vacancies = s.age < MIN_YOUTH_AGE ? [] : pathCities[s.city].jobs.filter(job => s.age >= 18 || job.youth);
+  if (s.age < MIN_YOUTH_AGE) return { actions, vacancies };
+  const current = work.job;
   if (!work.prepared) actions.push({
     id: "work.prepare", label: t("Подготви CV и интервю", "Prepare your CV and interview"),
     run: () => ({ state: { ...work, prepared: true },
@@ -236,7 +259,7 @@ export function workView(s: GameState, work: EmploymentState) {
       blocked: current ? t("Първо приключи настоящия си договор.", "End your current contract first.") : undefined,
       run: () => ({
         state: { ...work, job: { job: job.id, city: s.city, gross: jobGross(s, job), hours: job.hours,
-          monthsLeft: job.termMonths ?? null, tenure: 0, performance: 56 },
+          monthsLeft: job.termMonths ?? null, tenure: 0, performance: 56, startedAt: s.age },
           applications: { ...work.applications, [job.id]: "accepted" }, worked: false, benefit: null, separation: null },
         note: s.age < 18
           ? t(job.title.bg + " · 4 часа. Работодателят уреди разрешението от Инспекцията по труда и прегледа.",
@@ -319,7 +342,8 @@ export function healthCoverage(s: GameState, work: EmploymentState): HealthCover
 }
 
 export function employmentIncome(s: GameState, work: EmploymentState) {
-  const wage = work.job ? activeMonths(work.job) * netMonthly(work.job.gross) : 0;
+  const maternity = maternityPay(s, work);
+  const wage = work.job && !onMaternityLeave(s) ? activeMonths(work.job) * netMonthly(work.job.gross) : 0;
   const benefit = work.benefit ? work.benefit.daily * WORKDAYS_PER_MONTH * work.benefit.months : 0;
   const pension = work.pension ? work.pension.monthly * 12 : 0;
   const coverage = healthCoverage(s, work);
@@ -329,7 +353,7 @@ export function employmentIncome(s: GameState, work: EmploymentState) {
       && !(s.age < 26 && s.path?.university.student && !s.path.university.student.paused)
       && !(s.age < 22 && s.path?.school.grade != null && !s.path.school.left) ? (12 - activeMonths(work.job)) * policy.ownHealth
       : 0;
-  return { wage, benefit, pension, health };
+  return { wage, benefit, pension, health, maternity };
 }
 
 export function closeEmploymentYear(s: GameState, work: EmploymentState) {
@@ -347,17 +371,18 @@ export function closeEmploymentYear(s: GameState, work: EmploymentState) {
   };
   const events: PathEvent[] = [];
   if (current) {
-    const performance = limit(current.performance + (work.worked ? 1 : s.stats.health < 50 ? -5 : -2), 0, 100);
+    const onLeave = onMaternityLeave(s);
+    const performance = onLeave ? current.performance : limit(current.performance + (work.worked ? 1 : s.stats.health < 50 ? -5 : -2), 0, 100);
     const remaining = current.monthsLeft === null ? null : current.monthsLeft - months;
     const expired = remaining !== null && remaining === 0;
-    const dismissed = !expired && performance < 35 && pathRoll(s, "dismissal." + current.job) < .48;
+    const dismissed = !current.special && !onLeave && !expired && performance < 35 && pathRoll(s, "dismissal." + current.job) < .48;
     next.job = expired || dismissed ? null : { ...current, monthsLeft: remaining, tenure: current.tenure + months, performance };
     const title = findJob(current.city, current.job)?.title ?? t("Трудов договор", "Employment contract");
-    events.push({ id: "work-year-" + s.age, title,
+    if (!onLeave && !current.special) events.push({ id: "work-year-" + s.age, title,
       note: t(months + " месеца с трудов договор. Отчетени са заплатата и осигуровките.", months + " months on contract. Pay and contributions have been recorded.") });
     if (expired || dismissed) {
       next.separation = { age: s.age + 1, reason: expired ? "expiry" : "dismissal" };
-      events.push({ id: "work-end-" + s.age, title: expired ? t("Срокът на договора изтече", "Your contract expired") : t("Договорът беше прекратен", "Your contract was terminated"),
+      if (!current.special) events.push({ id: "work-end-" + s.age, title: expired ? t("Срокът на договора изтече", "Your contract expired") : t("Договорът беше прекратен", "Your contract was terminated"),
         note: t("Виж „Осигуряване“, за да провериш дали имаш право на обезщетение.", "Check Social insurance to see if you qualify for benefits.") });
     }
   }

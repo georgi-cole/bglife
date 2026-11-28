@@ -1,28 +1,40 @@
+import { advanceContactLives, weddingInvitation } from "./contactLives.ts";
 import { cleanFirstName } from "./babyNames.ts";
-import { getPeopleActivityDefinitions } from "./peopleActivities.ts";
-import { applyNewbornNames, settleReproductionYear, updateReproduction, type SurnameSource } from "./reproduction.ts";
+import { getPeopleActivityDefinitions, personVisitDefinition, remoteBranchLabels } from "./peopleActivities.ts";
+import { applyNewbornNames, familyPlayEnabled, settleReproductionYear, updateReproduction, type SurnameSource } from "./reproduction.ts";
+import { backgroundPregnancy } from "./lifeReproduction.ts";
+import { advancePregnancy, dismissPregnancyNotice, resolvePregnancyCheck, startPregnancyPlay, terminatePregnancy } from "./pregnancyTimeline.ts";
+import { markAnniversaries, trackRelationship } from "./relationships.ts";
+import { markMaternityYear, maternityPay, onMaternityLeave, returnFromMaternity } from "./maternity.ts";
 import { cities, inCityBg, isCity, type City } from "./cities.ts";
 import { generateBirthFamily, isKin, type BirthFamily } from "./birthFamily.ts";
 import { cityPaths, jobTypes, studyFields, type Enrollment, type JobId, type SchoolLevel } from "./cityPaths.ts";
 import { kinActivities, kinActivityById } from "./kinActivities.ts";
 import { automaticAppearance, dispositions, HEIR_CASH, parseLifeProfile, talentBonus, type LifeProfile, type NewLifeDraft } from "./lifeProfile.ts";
-import { personName, storyPeople, type PeopleId } from "./peopleIdentity.ts";
+import { isKnownPerson, personCity, personName, storyPeople, type PeopleId } from "./peopleIdentity.ts";
+import { cityChoices, cityEventMemory, getCityEvent, openCityEvent, parseCityEvent, rollCityEvent } from "./cityLife.ts";
+import type { CityEventRoll } from "./cityLifeModel.ts";
 import { birthEntry, retirementEligible, yearlyMoment } from "./lifeEvents.ts";
+import { everydayEvents } from "./everydayEvents.ts";
 import { mortalityCondition, treatHealth } from "./lifeHealth.ts";
 import { settlePeople } from "./lifeLoss.ts";
 import { deathCauses, MAX_AGE, rollDeath, type Death } from "./mortality.ts";
-import { actions, scenes } from "./story.ts";
+import { actions, hasPendingStoryDecision, scenes } from "./story.ts";
 import { parseAvatar, type AvatarTraits } from "./avatar.ts";
 import {
-  activityDefinitions, applyStats, getLifeActivityDefinition, lifeActivityOption, spentActivityTime, startingLifeSystems,
+  activityDefinitions, applyStats, getLifeActivityDefinition, lifeActivityOption, startingLifeSystems,
   startingStats, statsChange, type LifeActivityOption, type LifeStats, type LifeSystems, type StatDelta,
 } from "./lifeActivities.ts";
 import { billText, settleFinances } from "./lifeEconomy.ts";
+import { settleAssets } from "./lifeAssets.ts";
 import { settleWellbeing, storyStats } from "./lifeWellbeing.ts";
 import { closePathYear, pathBudget, relocatePath, resolvePathAction, startPath, type LifePath } from "./lifePath.ts";
 import { pathText } from "./pathCatalog.ts";
+import { openSpecialYear } from "./specialCareers.ts";
 import { serviceMonths } from "./employment.ts";
+import { drawWorkEvent, queueWorkEvent, type WorkImpact } from "./workplace.ts";
 
+export { hasPendingStoryDecision } from "./story.ts";
 export { lifeHeirLabel, lifePartnerLabel, lifeStatKeys } from "./lifeActivities.ts";
 export type { Heir, LifeActivityCategory, LifeActivityOption, LifeStat, LifeStats, Platform } from "./lifeActivities.ts";
 export { getEstate } from "./lifeEconomy.ts";
@@ -61,12 +73,21 @@ export type Scene = {
   choices: Option[];
   when?: Condition;
   priority?: number;
+  requiresWork?: boolean;
 };
-export type Action = Option & { minAge?: number; maxAge?: number };
+export type Action = Option & { minAge?: number; maxAge?: number; requiresWork?: boolean };
 
+const pregnancyActions = {
+  "pregnancy-test": resolvePregnancyCheck,
+  "pregnancy-read": dismissPregnancyNotice,
+  "pregnancy-turn": advancePregnancy,
+  "pregnancy-end": terminatePregnancy,
+};
+export type PregnancyAction = keyof typeof pregnancyActions;
 export type Command =
-  | { age: number; kind: "choice" | "action" | "path"; id: string }
-  | { age: number; kind: "year" | "end" }
+  | { age: number; kind: "choice" | "action" | "path" | "skip-decision"; id: string }
+  | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; contactLives?: 1 }
+  | { age: number; kind: "end" | "maternity-return" | PregnancyAction }
   | { age: number; kind: "name-children"; names: string[]; surname: SurnameSource };
 export type Memory = {
   age: number;
@@ -81,6 +102,9 @@ export type Memory = {
   statsDelta?: StatDelta;
   movedTo?: City;
   startedCareer?: Career;
+  cityEvent?: CityEventRoll;
+  decision?: { choice: Text; situation: Text };
+  workImpact?: WorkImpact;
 };
 
 export type GameState = {
@@ -110,6 +134,7 @@ export type GameState = {
   flags: string[];
   history: Memory[];
   usedActions: string[];
+  skippedDecisions: string[];
   sceneId: string;
   choiceId: string | null;
   commands: Command[];
@@ -129,12 +154,6 @@ const ORIGINAL_CONTENT = "tryavna-sofia-1";
 const LIFESPAN_CONTENT = "bulgarian-lifespan-1";
 const FAMILY_CONTENT = "bulgarian-family-1";
 const CAREER_CONTENT = "bulgarian-career-1";
-const YEARLY_TIME = 2;
-// Include room for newborn names and time-free activities during a year.
-const MAX_CHAPTER_COMMANDS = (CHAPTER_END - CHAPTER_START + 1) * (YEARLY_TIME + 7) + 1;
-const MAX_LIFE_COMMANDS = (MAX_AGE + 1) * (YEARLY_TIME + 7) + 1;
-// Coursework, applications and interviews are also recorded in a career transcript.
-const MAX_CAREER_COMMANDS = (MAX_AGE + 1) * 120 + 1;
 
 function eligible(s: GameState, filter?: Condition): boolean {
   if (!filter) return true;
@@ -148,8 +167,10 @@ function eligible(s: GameState, filter?: Condition): boolean {
 function sceneForYear(s: GameState): string {
   if (!s.storyRoute || s.age < CHAPTER_START || s.age > CHAPTER_END) return "";
   if (s.path && s.age === 18 && (s.path.school.grade !== 12 || s.path.school.left)) return "";
-  const eligibleScenes = scenes.filter((scene) => scene.age === s.age && eligible(s, scene.when));
-  if (eligibleScenes.length === 0) throw new Error("Missing eligible scene for age " + s.age);
+  const matches = scenes.filter((scene) => scene.age === s.age && eligible(s, scene.when));
+  if (matches.length === 0) throw new Error("Missing eligible scene for age " + s.age);
+  const eligibleScenes = onMaternityLeave(s) ? matches.filter(scene => !scene.requiresWork) : matches;
+  if (!eligibleScenes.length) return "";
   const priority = Math.max(...eligibleScenes.map((scene) => scene.priority ?? 0));
   const pool = eligibleScenes.filter((scene) => (scene.priority ?? 0) === priority);
   // Keep a stable draw even when the player backgrounds or reopens a decision.
@@ -172,13 +193,13 @@ function createLife(seed: number, avatar: AvatarTraits | null, birthCity: City, 
     death: null, deceased: {}, serviceYears: 0, retirement: null,
     housing: "home", career: "student", cash: chapter ? 70_000 : profile?.wealthy ? HEIR_CASH : 0, deposit: 0,
     trust: { rumi: 60, niki: 45, mentor: 45, friend: 55 },
-    flags: [], history: [], usedActions: [], sceneId: "", choiceId: null, commands: [], finished: false,
+    flags: [], history: [], usedActions: [], skippedDecisions: [], sceneId: "", choiceId: null, commands: [], finished: false,
     endReason: null, stats: chapter ? stats : applyStats({ ...stats, health: 88, brains: 12 },
       profile?.disposition ? dispositions[profile.disposition].stats : {}), lifeSystems: startingLifeSystems(),
   };
   s.sceneId = sceneForYear(s);
   if (!chapter) s.history.push(birthEntry(s));
-  return s;
+  return chapter ? s : startPregnancyPlay(s);
 }
 
 export function newLife(seed = randomSeed(), avatar: AvatarTraits | null = null, city: City = "tryavna"): GameState {
@@ -232,7 +253,9 @@ export function getScene(s: GameState): Scene | null {
   return { ...scene, choices: scene.choices.map(option => {
     const { career: _career, ...effect } = option.effect ?? {};
     return { ...option, effect, result: relocationReplies[option.id] ?? option.result,
-      label: option.id === "stay" ? pathText("Остани в Трявна", "Stay in Tryavna") : option.label };
+      label: option.id === "stay"
+        ? s.city === "tryavna" ? pathText("Остани в Трявна", "Stay in Tryavna") : pathText("Върни се в Трявна", "Return to Tryavna")
+        : option.label };
   }) };
 }
 
@@ -250,12 +273,13 @@ function available(s: GameState, option: Option): boolean {
 }
 
 export function getChoices(s: GameState): Option[] {
-  if (s.finished || s.choiceId !== null || s.lifeSystems.reproduction.naming) return [];
+  if (s.finished || !hasPendingStoryDecision(s) || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return [];
   return getScene(s)?.choices.filter((option) => available(s, option)) ?? [];
 }
 
 /** The Play button can take the displayed low-commitment choice on behalf of the player. */
 export function defaultPlayChoice(s: GameState): Option | undefined {
+  if (s.lifeSystems.reproduction.pregnancy?.gestation) return undefined;
   const choices = getChoices(s);
   if (s.sceneId === "spare-key") return choices.find((option) => option.id === "stay");
   return choices.find((option) => (option.effect?.cash ?? 0) >= 0
@@ -265,8 +289,10 @@ export function defaultPlayChoice(s: GameState): Option | undefined {
 }
 
 export function playYear(s: GameState, expectedAge = s.age): GameState {
-  if (s.age !== expectedAge || s.finished || s.lifeSystems.reproduction.naming) return s;
-  if (!s.sceneId || s.choiceId !== null) return advance(s, expectedAge);
+  const { pregnancy, naming, notice } = s.lifeSystems.reproduction;
+  if (s.age !== expectedAge || s.finished || naming || notice) return s;
+  if (pregnancy?.gestation) return doPregnancyAction(s, "pregnancy-turn", expectedAge);
+  if (!hasPendingStoryDecision(s)) return advance(s, expectedAge);
   const option = defaultPlayChoice(s);
   return option ? advance(choose(s, option.id, expectedAge), expectedAge) : s;
 }
@@ -278,12 +304,6 @@ export function yearRecap(s: GameState, age: number) {
   const cashDelta = entries.reduce((total, entry) => total + entry.cashDelta, 0);
   const laterDelta = s.history.reduce((total, entry) => entry.age > age ? total + entry.cashDelta : total, 0);
   return { age, entries, cashDelta, closingCash: s.cash - laterDelta };
-}
-
-export function commitmentsLeft(s: GameState): number {
-  if (s.finished) return 0;
-  const reserved = s.housing === "rumi" && s.flags.includes("fridays") ? 1 : 0;
-  return Math.max(0, YEARLY_TIME - reserved - spentActivityTime(s));
 }
 
 const localWork: Action = {
@@ -314,7 +334,7 @@ function studyActions(s: GameState): Action[] {
 }
 
 function workActions(s: GameState): Action[] {
-  if (s.sceneId || s.age < 19 || s.retirement || s.career !== "student" || s.localJob) return [];
+  if (s.sceneId || s.age < 19 || s.retirement || s.career !== "student" || s.localJob || onMaternityLeave(s)) return [];
   if (!s.profile) return [localWork];
   if (s.enrollment && s.enrollment.graduationAge > s.age) return [];
   return cityPaths[s.city].jobs.map(id => ({
@@ -325,9 +345,11 @@ function workActions(s: GameState): Action[] {
 }
 
 export function getActions(s: GameState): Action[] {
-  if (s.finished || (s.sceneId && s.choiceId === null) || s.lifeSystems.reproduction.naming || commitmentsLeft(s) === 0) return [];
+  if (s.finished || hasPendingStoryDecision(s) || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return [];
+  const onLeave = onMaternityLeave(s);
   const availableActions = s.sceneId ? actions.filter((action) =>
     s.age >= (action.minAge ?? CHAPTER_START) && s.age <= (action.maxAge ?? CHAPTER_END)
+    && (!onLeave || !action.requiresWork)
     && (!s.path || action.id !== "extra-shift" || s.path.work.job?.job.startsWith("sofia-qa"))
     && !s.usedActions.includes(action.id) && available(s, action),
   ) : [];
@@ -349,16 +371,17 @@ export function moveBlocker(s: GameState, city: City): Text | null {
     en: "You can move independently from age 18.",
   };
   if (s.lifeSystems.reproduction.naming) return { bg: "Първо запиши името на бебето.", en: "Name the new baby first." };
+  if (s.lifeSystems.reproduction.notice) return { bg: "Първо виж съобщението за бременността.", en: "Read the pregnancy update first." };
   if (city === s.city) return { bg: "Вече живееш в този град.", en: "You already live in this city." };
   if (s.path) {
-    if (s.sceneId === "spare-key" && s.choiceId === null)
+    if (s.sceneId === "spare-key" && hasPendingStoryDecision(s))
       return pathText("Първо реши къде да живееш в дневника.", "Resolve the move in your journal first.");
     if (s.path.work.job) return pathText("Първо приключи трудовия си договор.", "End your current employment contract first.");
     const student = s.path.university.student;
     if (student && !student.paused) return pathText("Първо прекъсни или завърши обучението си.", "Pause or finish your current studies first.");
   }
-  if (!commitmentsLeft(s) || s.usedActions.some(id => id.startsWith("move."))) {
-    return { bg: "Нужно е свободно време за едно преместване годишно.", en: "Moving takes free time and is available once per year." };
+  if (s.usedActions.some(id => id.startsWith("move."))) {
+    return { bg: "Можеш да се преместиш веднъж годишно.", en: "You can move once per year." };
   }
   if (s.cash < movingCost(s)) return { bg: "Парите за преместване не стигат.", en: "There is not enough cash to move." };
   return null;
@@ -385,8 +408,9 @@ export function pocketMoney(s: GameState): number {
 }
 
 function baseBudget(s: GameState): BaseBudget {
+  const maternity = maternityPay(s);
   if (s.age < 19 || s.career === "student") {
-    const pay = pocketMoney(s);
+    const pay = pocketMoney(s) + maternity;
     return { pay, essentials: 0, housing: 0, net: pay };
   }
   const payScale = s.localJob ? jobTypes[s.localJob].pay : s.city === "sofia" ? 1_380_000 : 1_110_000;
@@ -394,7 +418,7 @@ function baseBudget(s: GameState): BaseBudget {
   const livingCosts = s.city === "sofia" ? 660_000 : 510_000;
   const homeCosts = { home: 150_000, rumi: 180_000, shared: 360_000 }[s.housing];
   const retired = s.retirement !== null;
-  const pay = s.retirement?.payment ?? salary;
+  const pay = (s.retirement?.payment ?? (onMaternityLeave(s) ? 0 : salary)) + maternity;
   const essentials = retired ? Math.round(livingCosts * 0.78) : livingCosts;
   const housing = retired ? Math.round(homeCosts * 0.80) : homeCosts;
   return { pay, essentials, housing, net: pay - essentials - housing };
@@ -456,14 +480,52 @@ export function choose(s: GameState, optionId: string, expectedAge = s.age): Gam
   return scene && option ? applyOption(s, "choice", option, scene.title) : s;
 }
 
+export function skipDecision(s: GameState, id: string, expectedAge = s.age): GameState {
+  if (s.finished || s.age !== expectedAge || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
+  const pendingStory = id === s.sceneId && hasPendingStoryDecision(s);
+  if (!pendingStory && openCityEvent(s)?.entry.id !== id && weddingInvitation(s)?.id !== id) return s;
+  return { ...s, skippedDecisions: [...s.skippedDecisions, id],
+    commands: [...s.commands, { age: s.age, kind: "skip-decision", id }] };
+}
+
+export function getCityOpportunity(s: GameState) {
+  const open = openCityEvent(s);
+  if (!open) return null;
+  const friendHere = !s.deceased.friend && isKnownPerson(s, "friend") && personCity(s, "friend") === s.city;
+  const options = cityChoices(open.event, open.roll).map(choice => {
+    const friend = choice.withFriend && friendHere ? personName(s, "friend") : null;
+    const effect: Effect = { stats: choice.stats, cash: choice.cash };
+    if (friend) {
+      effect.person = "friend";
+      effect.trust = { friend: 4 };
+    }
+    const option: Option = {
+      id: open.entry.id + "." + choice.id,
+      label: choice.label,
+      result: friend ? pathText(friend.bg + " · " + choice.outcome.bg, friend.en + " · " + choice.outcome.en) : choice.outcome,
+      effect,
+    };
+    return { option, blocked: !available(s, option) };
+  });
+  return { id: open.entry.id, entry: open.entry, options };
+}
+
 export function doAction(s: GameState, actionId: string, expectedAge = s.age): GameState {
-  if (s.age !== expectedAge) return s;
+  return applyAction(s, actionId, expectedAge);
+}
+
+function applyAction(s: GameState, actionId: string, expectedAge: number, replaying = false): GameState {
+  if (s.age !== expectedAge || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
+  if (actionId.startsWith("city-life.")) {
+    const choice = getCityOpportunity(s)?.options.find(row => row.option.id === actionId);
+    return choice && !choice.blocked ? applyOption(s, "action", choice.option, choice.option.label) : s;
+  }
   if (actionId.startsWith("move.")) {
     const city = actionId.slice(5);
     return isCity(city) ? moveTo(s, city) : s;
   }
   const action = getActions(s).find((a) => a.id === actionId);
-  if (!action) return doLifeActivity(s, actionId, expectedAge);
+  if (!action) return applyLifeActivity(s, actionId, expectedAge, replaying);
   const result = applyOption(s, "action", action, action.label);
   if (action.id === retire.id) return { ...result, retirement: { age: s.age, payment: Math.round(baseBudget(s).pay * 0.67) } };
   if (action.id.startsWith("life.work.")) return { ...result, localJob: action.id.slice(10) as JobId };
@@ -477,35 +539,47 @@ export function doAction(s: GameState, actionId: string, expectedAge = s.age): G
 }
 
 export function getLifeActivities(s: GameState): LifeActivityOption[] {
-  const timeLeft = commitmentsLeft(s);
   return activityDefinitions.filter(definition => !definition.contact && !definition.replayOnly && (definition.visible?.(s) ?? true))
-    .map(definition => lifeActivityOption(s, definition, timeLeft));
+    .map(definition => lifeActivityOption(s, definition));
 }
 
 export function getPersonActivities(s: GameState, contact: PeopleId): LifeActivityOption[] {
-  if (s.deceased[contact]) return [];
-  const timeLeft = commitmentsLeft(s);
-  if (isKin(contact)) return kinActivities(s, contact).map(definition => lifeActivityOption(s, definition, timeLeft));
-  return getPeopleActivityDefinitions(contact).filter(definition => definition.visible?.(s))
-    .map(definition => lifeActivityOption(s, definition, timeLeft));
+  if (!isKnownPerson(s, contact) || s.deceased[contact] || (isKin(contact) && s.age < 4)) return [];
+  const city = personCity(s, contact);
+  const remote = s.city !== city;
+  const definitions = [
+    ...(remote ? [personVisitDefinition(contact, city)] : []),
+    ...(isKin(contact) ? kinActivities(s, contact) : []),
+    ...getPeopleActivityDefinitions(contact),
+  ];
+  return definitions.filter(definition => (!definition.visible || definition.visible(s))
+    && (!definition.sameCity || !remote) && (!definition.city || definition.city === s.city))
+    .map(definition => {
+      const option = lifeActivityOption(s, definition);
+      const label = remote && option.branch && remoteBranchLabels[option.branch.id];
+      return label && option.branch ? { ...option, branch: { ...option.branch, label } } : option;
+    });
 }
 
 export function doLifeActivity(s: GameState, id: string, expectedAge = s.age): GameState {
   return applyLifeActivity(s, id, expectedAge);
 }
 
-function applyLifeActivity(s: GameState, id: string, expectedAge: number, replayingLegacyActivity = false): GameState {
+function applyLifeActivity(s: GameState, id: string, expectedAge: number, replaying = false): GameState {
   if (s.age !== expectedAge) return s;
   const definition = getLifeActivityDefinition(id) ?? kinActivityById(s, id);
-  if (!definition || (definition.replayOnly && !replayingLegacyActivity)) return s;
-  const activity = lifeActivityOption(s, definition, commitmentsLeft(s));
+  if (!definition || (definition.replayOnly && !replaying)) return s;
+  // Old journals may contain meetings recorded before contact locations were enforced.
+  if (definition.contact && (definition.sameCity === "always" || (definition.sameCity && !replaying))
+    && personCity(s, definition.contact) !== s.city) return s;
+  const activity = lifeActivityOption(s, definition);
   if (activity.blocked) return s;
 
   const resolution=definition.resolve?.(s);
-  const label=definition.branch ? {
+  const label=definition.historyTitle ?? (definition.branch ? {
     bg: definition.branch.label.bg+" · "+definition.label.bg,
     en: definition.branch.label.en+" · "+definition.label.en,
-  } : definition.label;
+  } : definition.label);
   const narrative=resolution?.result ?? definition.result;
   const contact=definition.contact ? personName(s,definition.contact) : null;
   const option: Option = {
@@ -517,12 +591,13 @@ function applyLifeActivity(s: GameState, id: string, expectedAge: number, replay
     },
   };
   const result = applyOption(s, "action", option, label);
-  const lifeSystems = resolution?.lifeSystems ?? definition.update?.(s) ?? s.lifeSystems;
+  const changedSystems = resolution?.lifeSystems ?? definition.update?.(s) ?? s.lifeSystems;
+  const lifeSystems = trackRelationship(s, changedSystems, id);
   return { ...result, lifeSystems: definition.resolvesMedicalIssue ? treatHealth(lifeSystems, s.age) : lifeSystems };
 }
 
 export function doPathAction(s: GameState, id: string, expectedAge = s.age): GameState {
-  if (s.finished || s.age !== expectedAge || !s.path || s.lifeSystems.reproduction.naming) return s;
+  if (s.finished || s.age !== expectedAge || !s.path || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
   let result = resolvePathAction(s, id);
   if (!result) return s;
   let base = s;
@@ -533,11 +608,17 @@ export function doPathAction(s: GameState, id: string, expectedAge = s.age): Gam
     result = resolvePathAction(base, id);
     if (!result) return s;
   }
-  const stats = applyStats(applyStats(base.stats, result.stats ?? {}), talentBonus(base.profile?.talent, id));
-  const memory: Memory = { age: base.age, city: base.city, kind: "path", id, title: result.label, text: result.note,
-    witnesses: [], cashDelta: 0, statsDelta: statsChange(base.stats, stats) };
   const path = { ...result.state, used: [...result.state.used, id] };
-  return { ...base, path, stats, history: [...base.history, memory], commands: [...base.commands, { age: base.age, kind: "path", id }] };
+  const commands: Command[] = [...base.commands, { age: base.age, kind: "path", id }];
+  if (result.silent) return { ...base, path, commands };
+
+  const stats = applyStats(applyStats(base.stats, result.stats ?? {}), talentBonus(base.profile?.talent, id));
+  const cashDelta = result.cash ?? 0;
+  const memory: Memory = { age: base.age, city: base.city, kind: "path", id, title: result.decision?.title ?? result.label, text: result.note,
+    witnesses: [], cashDelta, statsDelta: statsChange(base.stats, stats),
+    ...(result.decision && { decision: { choice: result.label, situation: result.decision.situation } }),
+    ...(result.workImpact && { workImpact: result.workImpact }) };
+  return { ...base, path, cash: base.cash + cashDelta, stats, history: [...base.history, memory], commands };
 }
 
 export function nameNewborns(s: GameState, names: string[], surname: SurnameSource, expectedAge = s.age): GameState {
@@ -549,8 +630,20 @@ export function nameNewborns(s: GameState, names: string[], surname: SurnameSour
   return next === s ? s : { ...next, commands: [...s.commands, { age: s.age, kind: "name-children", names: clean, surname }] };
 }
 
+export function doPregnancyAction(s: GameState, kind: PregnancyAction, expectedAge = s.age): GameState {
+  if (s.finished || s.age !== expectedAge || !familyPlayEnabled(s)) return s;
+  const next = pregnancyActions[kind](s);
+  return next === s ? s : { ...next, commands: [...s.commands, { age: s.age, kind }] };
+}
+
+export function doMaternityReturn(s: GameState, expectedAge = s.age): GameState {
+  if (s.age !== expectedAge) return s;
+  const next = returnFromMaternity(s);
+  return next === s ? s : { ...next, commands: [...s.commands, { age: s.age, kind: "maternity-return" }] };
+}
+
 export function giveUp(s: GameState, expectedAge = s.age): GameState {
-  if (s.finished || s.age !== expectedAge || s.lifeSystems.reproduction.naming) return s;
+  if (s.finished || s.age !== expectedAge || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
   const memory: Memory = {
     age: s.age, city: s.city, kind: "end", id: "end-" + s.age, witnesses: [], cashDelta: 0,
     title: { bg: "Край на историята", en: "End of the story" },
@@ -561,7 +654,7 @@ export function giveUp(s: GameState, expectedAge = s.age): GameState {
   };
   return {
     ...s, finished: true, endReason: "gaveUp", sceneId: "", choiceId: null,
-    lifeSystems: updateReproduction(s, { pregnancy: null, adoption: null }),
+    lifeSystems: updateReproduction(s, { pregnancy: null, adoption: null, notice: null }),
     history: [...s.history, memory], commands: [...s.commands, { age: s.age, kind: "end" }],
   };
 }
@@ -573,7 +666,13 @@ function currency(amount: number, locale: keyof typeof formatters): string {
 }
 
 export function advance(s: GameState, expectedAge = s.age): GameState {
-  if (s.finished || s.age !== expectedAge || (s.sceneId && s.choiceId === null) || s.lifeSystems.reproduction.naming) return s;
+  return advanceYear(s, expectedAge, s.path ? "draw" : undefined, s.path ? "draw" : undefined, s.lifespanStart !== null ? 1 : undefined);
+}
+
+function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRoll | null | "draw" | undefined,
+  workResult?: string, contactLives?: 1): GameState {
+  const { pregnancy, naming, notice } = s.lifeSystems.reproduction;
+  if (s.finished || s.age !== expectedAge || hasPendingStoryDecision(s) || naming || notice || pregnancy?.gestation) return s;
   const full = s.lifespanStart !== null;
   const death = full ? rollDeath({
     age: s.age, sex: s.avatar?.presentation ?? "female", city: s.city, player: true,
@@ -584,6 +683,7 @@ export function advance(s: GameState, expectedAge = s.age): GameState {
   const pathYear = s.path && pathFinances ? closePathYear(s, s.path, pathFinances, finished) : null;
   const wellbeing = settleWellbeing(s, bank, unpaidCare, unpaidDebt, finished);
   const { lifeSystems, notes, healthNote } = wellbeing;
+  const assetsYear = settleAssets(s, lifeSystems, finished);
   const stats = pathFinances?.shortfall ? applyStats(wellbeing.stats, { joy: -3 }) : wellbeing.stats;
   if (budget.obligations > 0) notes.unshift(billText(budget.obligations));
   const summary: Text = s.age < 19 && (!pathFinances || pathFinances.pay === pathFinances.pocket)
@@ -595,10 +695,19 @@ export function advance(s: GameState, expectedAge = s.age): GameState {
       bg: `Доход ${currency(budget.pay, "bg-BG")} · Издръжка ${currency(budget.essentials, "bg-BG")} · Дом ${currency(budget.housing, "bg-BG")}.`,
       en: `Income ${currency(budget.pay, "en-IE")} · Everyday costs ${currency(budget.essentials, "en-IE")} · Housing ${currency(budget.housing, "en-IE")}.`,
     };
+  const maternity = pathFinances?.maternity ?? maternityPay(s);
+  if (maternity) notes.push(pathText("Обезщетение за майчинство " + currency(maternity, "bg-BG") + ".",
+    "Maternity benefit " + currency(maternity, "en-IE") + "."));
   if (pathFinances?.tuition) notes.push(pathText("Такса за обучение " + currency(pathFinances.tuition, "bg-BG") + ".",
     "Tuition " + currency(pathFinances.tuition, "en-IE") + "."));
   if (pathFinances?.health) notes.push(pathText("Лични здравни вноски " + currency(pathFinances.health, "bg-BG") + ".",
     "Personal health contributions " + currency(pathFinances.health, "en-IE") + "."));
+  const independent = pathFinances?.special?.independent.net;
+  if (independent) notes.push(pathText("Хонорари и отчисления " + currency(independent, "bg-BG") + ".",
+    "Independent fees and royalties " + currency(independent, "en-IE") + "."));
+  const prize = pathFinances?.special?.prize;
+  if (prize) notes.push(pathText("Спортна премия " + currency(prize, "bg-BG") + ".",
+    "Sports prize " + currency(prize, "en-IE") + "."));
   const pathMemories: Memory[] = (pathYear?.events ?? []).map(event => ({
     age: s.age, city: s.city, kind: "path", id: event.id, title: event.title, text: event.note, witnesses: [], cashDelta: 0,
   }));
@@ -611,12 +720,13 @@ export function advance(s: GameState, expectedAge = s.age): GameState {
     },
     cashDelta: budget.net, statsDelta: statsChange(s.stats, stats),
   };
+  const yearCommand: Extract<Command, { kind: "year" }> = { age: s.age, kind: "year" };
   let closed: GameState = {
-    ...s, cash: s.cash + budget.net, stats, lifeSystems, death, finished,
+    ...s, cash: s.cash + budget.net, stats, lifeSystems: assetsYear.lifeSystems, death, finished,
     serviceYears: pathYear ? Math.floor(serviceMonths(pathYear.path.work) / 12)
       : s.serviceYears + Number(s.age >= 19 && s.career !== "student" && s.retirement === null),
     path: pathYear?.path ?? null,
-    history: [...s.history, ...pathMemories, memory], commands: [...s.commands, { age: s.age, kind: "year" }],
+    history: [...s.history, ...pathMemories, memory], commands: [...s.commands, yearCommand],
     endReason: death ? "death" : finished ? "chapter" : null,
   };
   if (death) {
@@ -630,7 +740,17 @@ export function advance(s: GameState, expectedAge = s.age): GameState {
     closed = settlePeople(closed);
   }
 
-  const next: GameState = { ...closed, age: finished ? s.age : s.age + 1, sceneId: "", choiceId: null, usedActions: [] };
+  const next: GameState = { ...closed, age: finished ? s.age : s.age + 1,
+    sceneId: "", choiceId: null, usedActions: [], skippedDecisions: [] };
+  const openingStart = next.history.length;
+  next.history.push(...assetsYear.events);
+  if (lifeSystems.family.children > s.lifeSystems.family.children) {
+    next.history.push({
+      age: next.age, city: next.city, kind: "event", id: "child-birth", witnesses: [], cashDelta: 0,
+      title: pathText("Раждане на дете", "Birth of a child"),
+      text: pathText("Посрещнахме бебе в семейството.", "We welcomed a baby into the family."),
+    });
+  }
   if (!finished) {
     next.sceneId = sceneForYear(next);
     if (!next.path && next.profile && next.age === 7) next.enrollment = { city: next.city, index: 0, graduationAge: 14 };
@@ -639,19 +759,43 @@ export function advance(s: GameState, expectedAge = s.age): GameState {
         age: next.age, city: next.city, kind: "event", id: "health-" + next.age, witnesses: [], cashDelta: 0,
         title: { bg: "Здраве", en: "Health" }, text: healthNote,
       });
-      const moment = yearlyMoment(next);
+      const roll = cityResult === "draw" ? rollCityEvent(next) : cityResult;
+      const local = roll ? cityEventMemory(next, roll) : roll;
+      const replacesMilestone = roll && getCityEvent(next.city, roll.id)?.milestone;
+      const moment = local && (cityResult !== "draw" || replacesMilestone) ? local : yearlyMoment(next, local);
+      if (roll !== undefined) yearCommand.cityEvent = moment?.cityEvent ?? null;
       if (moment) next.history.push(moment);
     }
   }
-  return finished ? next : settleReproductionYear(next);
+  if (finished) return workResult && workResult !== "draw" ? s : next;
+  const withFamily = settleReproductionYear(next);
+  if (!full) return familyPlayEnabled(s) ? backgroundPregnancy(markAnniversaries(markMaternityYear(withFamily, true))) : withFamily;
+  const opening = withFamily.history.slice(openingStart);
+  // Optional family conversations must not change the everyday memories when an older transcript is replayed.
+  const everyday = everydayEvents(withFamily, opening.filter(event => event.id !== "family-questions"));
+  const yearWithMemories = everyday.length ? { ...withFamily, history: [...withFamily.history.slice(0, openingStart), ...everyday, ...opening] } : withFamily;
+  const familyYear = familyPlayEnabled(s) ? backgroundPregnancy(markAnniversaries(markMaternityYear(yearWithMemories, true))) : yearWithMemories;
+  // Follow the version on the recorded annual command. Old journals did not simulate contact milestones.
+  if (contactLives === 1) yearCommand.contactLives = contactLives;
+  const year = contactLives === 1 ? advanceContactLives(familyYear) : familyYear;
+  const workId = workResult === "draw" ? drawWorkEvent(year) : workResult;
+  if (!workId && !year.path?.special) return year;
+  const otherDecision = year.sceneId || year.lifeSystems.reproduction.naming || year.lifeSystems.reproduction.notice || getCityOpportunity(year);
+  if (!workId) return otherDecision ? year : openSpecialYear(year);
+  if (otherDecision) return workResult === "draw" ? year : s;
+  const queued = queueWorkEvent(year, workId);
+  if (queued === year) return s;
+  yearCommand.workEvent = workId;
+  return queued;
 }
 
 /** Store the portrait's starting traits and replay the commands that shaped the life. */
 export function encodeSave(s: GameState): string {
-  const { familyEventsFrom } = s.lifeSystems.reproduction;
+  const { familyEventsFrom, familyPlayFrom } = s.lifeSystems.reproduction;
   const base = {
     format: FORMAT, seed: s.seed, ...(s.avatar && { avatar: s.avatar }),
-    ...(familyEventsFrom !== null && { familyEventsFrom }), ...(s.careerFrom !== null && { careerFrom: s.careerFrom }), commands: s.commands,
+    ...(familyEventsFrom !== null && { familyEventsFrom }), ...(familyPlayFrom !== null && { familyPlayFrom }),
+    ...(s.careerFrom !== null && { careerFrom: s.careerFrom }), commands: s.commands,
   };
   if (s.lifespanStart === null) return JSON.stringify({ ...base, version: 1, content: ORIGINAL_CONTENT });
   const edition = s.careerFrom !== null ? { version: 4, content: CAREER_CONTENT }
@@ -682,16 +826,17 @@ export function decodeSave(raw: string): GameState | null {
     if (!Array.isArray(saved.commands)) return null;
     if (career ? typeof careerFrom !== "number" || !Number.isInteger(careerFrom) || careerFrom < 0
       || careerFrom > saved.commands.length : careerFrom !== null) return null;
-    const limit = career ? MAX_CAREER_COMMANDS : legacy ? MAX_CHAPTER_COMMANDS : MAX_LIFE_COMMANDS;
-    if (saved.commands.length > limit) return null;
     const familyEventsFrom = saved.familyEventsFrom ?? null;
     if (familyEventsFrom !== null && (typeof familyEventsFrom !== "number" || !Number.isInteger(familyEventsFrom)
       || familyEventsFrom < 0 || familyEventsFrom > saved.commands.length)) return null;
+    const familyPlayFrom = saved.familyPlayFrom ?? null;
+    if (familyPlayFrom !== null && (typeof familyPlayFrom !== "number" || !Number.isInteger(familyPlayFrom)
+      || familyPlayFrom < 0 || familyPlayFrom > saved.commands.length)) return null;
     const avatar = "avatar" in saved ? parseAvatar(saved.avatar) : null;
     if ("avatar" in saved && !avatar) return null;
     const upgradeAt = (full || (career && !profiled)) && "upgradeAt" in saved ? saved.upgradeAt : null;
     if (upgradeAt !== null && (typeof upgradeAt !== "number" || !Number.isInteger(upgradeAt)
-      || upgradeAt < 0 || upgradeAt > MAX_CHAPTER_COMMANDS || upgradeAt > saved.commands.length || "birthCity" in saved)) return null;
+      || upgradeAt < 0 || upgradeAt > saved.commands.length || "birthCity" in saved)) return null;
     if (typeof careerFrom === "number" && typeof upgradeAt === "number" && careerFrom < upgradeAt) return null;
     if (!legacy && upgradeAt === null && !isCity(saved.birthCity)) return null;
     const profile = profiled ? parseLifeProfile(saved.profile) : null;
@@ -699,7 +844,7 @@ export function decodeSave(raw: string): GameState | null {
     let s = legacy || upgradeAt !== null ? newChapterLife(saved.seed, avatar) : profile && avatar
       ? newProfileLife({ seed: saved.seed, city: saved.birthCity as City, presentation: avatar.presentation ?? "female", avatar, profile })
       : newLife(saved.seed, avatar, saved.birthCity as City);
-    s = { ...s, lifeSystems: updateReproduction(s, { familyEventsFrom }) };
+    s = { ...s, lifeSystems: updateReproduction(s, { familyEventsFrom, familyPlayFrom: null }) };
     function checkpoints(index: number): boolean {
       if (index === upgradeAt) {
         s = continueLife(s);
@@ -709,14 +854,38 @@ export function decodeSave(raw: string): GameState | null {
         s = startCareerLife(s);
         if (s.careerFrom !== index) return false;
       }
+      if (index === familyPlayFrom) {
+        s = startPregnancyPlay(s);
+        if (s.lifeSystems.reproduction.familyPlayFrom !== index) return false;
+      }
       return true;
     }
     for (const [index, c] of saved.commands.entries()) {
       if (!checkpoints(index) || !object(c) || c.age !== s.age || s.finished) return null;
       let next: GameState;
-      if (c.kind === "year" || c.kind === "end") {
+      if (c.kind === "year") {
         if ("id" in c) return null;
-        next = c.kind === "year" ? advance(s, s.age) : giveUp(s, s.age);
+        let cityResult: CityEventRoll | null | undefined;
+        if ("cityEvent" in c) {
+          if (!s.path) return null;
+          cityResult = c.cityEvent === null ? null : parseCityEvent(c.cityEvent, s.city);
+          if (cityResult === null && c.cityEvent !== null) return null;
+        }
+        if ("workEvent" in c && (!s.path || typeof c.workEvent !== "string" || !/^[a-z-]{3,40}$/.test(c.workEvent) || c.workEvent === "draw")) return null;
+        if ("contactLives" in c && (c.contactLives !== 1 || s.lifespanStart === null)) return null;
+        next = advanceYear(s, s.age, cityResult, typeof c.workEvent === "string" ? c.workEvent : undefined,
+          c.contactLives === 1 ? 1 : undefined);
+        const recorded = next.commands.at(-1);
+        if (c.contactLives === 1 && (recorded?.kind !== "year" || recorded.contactLives !== 1)) return null;
+      } else if (c.kind === "end") {
+        if ("id" in c || "cityEvent" in c || "workEvent" in c) return null;
+        next = giveUp(s, s.age);
+      } else if (c.kind === "maternity-return") {
+        if ("id" in c || "cityEvent" in c) return null;
+        next = doMaternityReturn(s, s.age);
+      } else if (typeof c.kind === "string" && Object.hasOwn(pregnancyActions, c.kind)) {
+        if ("id" in c || "cityEvent" in c) return null;
+        next = doPregnancyAction(s, c.kind as PregnancyAction, s.age);
       } else if (c.kind === "name-children") {
         if (!Array.isArray(c.names) || !c.names.every(name => typeof name === "string")
           || (c.surname !== "mother" && c.surname !== "father")) return null;
@@ -724,8 +893,8 @@ export function decodeSave(raw: string): GameState | null {
       } else {
         if (typeof c.id !== "string" || c.id.length > 100) return null;
         if (c.kind === "choice") next = choose(s, c.id, s.age);
-        else if (c.kind === "action") next = getLifeActivityDefinition(c.id)?.replayOnly
-          ? applyLifeActivity(s, c.id, s.age, true) : doAction(s, c.id, s.age);
+        else if (c.kind === "skip-decision") next = skipDecision(s, c.id, s.age);
+        else if (c.kind === "action") next = applyAction(s, c.id, s.age, true);
         else if (c.kind === "path") next = doPathAction(s, c.id, s.age);
         else return null;
       }

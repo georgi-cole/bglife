@@ -1,8 +1,9 @@
 import {useLayoutEffect,useRef,useState} from "react";
-import {currentCaregiver,relativeLabel,type KinRole,type Relative} from "./birthFamily.ts";
+import {currentCaregiver,relativeLabel,relativesOf,type KinRole,type Relative} from "./birthFamily.ts";
 import {AvatarPortrait} from "./AvatarPortrait.tsx";
+import {contactDetails,familyConnection} from "./contactLives.ts";
 import {getAvatarLook} from "./avatar.ts";
-import {commitmentsLeft,getPersonActivities,type GameState,type LifeActivityOption,type PersonId} from "./engine.ts";
+import {getPersonActivities,type GameState,type LifeActivityOption,type PersonId} from "./engine.ts";
 import {isKnownPerson,personAge,personAvatarTraits,personCity,personName,personRelationship,type PeopleId} from "./peopleIdentity.ts";
 import {deathCauses,type Death} from "./mortality.ts";
 import {pregnancyStatus} from "./reproduction.ts";
@@ -34,7 +35,7 @@ function getPeople(s: GameState, l: Language): Group[] {
     const profile = personProfiles[id];
     const trust = s.trust[id];
     return {
-      id, name:personName(s,id)[l], status:profile.role[l]+" · "+town(personCity(s,id),l),
+      id, name:personName(s,id)[l], status:profile.role[l],
       score:{label:t("Доверие","Trust"),value:trust}, portraitAge:personAge(s,id)??0,
     };
   }
@@ -50,17 +51,23 @@ function getPeople(s: GameState, l: Language): Group[] {
     { title: t("Братя и сестри","Siblings"), roles: ["sibling"] },
     { title: t("Баби и дядовци","Grandparents"), roles: ["grandmother","grandfather"] },
     { title: t("Лели, чичовци и вуйчовци","Aunts and uncles"), roles: ["aunt","uncle","maternal-uncle"] },
+    { title: t("Племенници","Nieces and nephews"), roles: ["niece-nephew"] },
+    { title: t("Внуци","Grandchildren"), roles: ["grandchild"] },
+    { title: t("Братовчеди","Cousins"), roles: ["cousin"] },
+    { title: t("Други познати","Other people"), roles: ["contact-partner","contact-child"] },
   ];
   const caregiver = currentCaregiver(s)?.id;
   function relativeCard(relative: Relative): Person {
-    let status = relativeLabel(relative)[l];
+    const connection = familyConnection(s, relative);
+    let status = relative.role === "contact-partner" || relative.role === "contact-child"
+      ? connection?.[l] ?? relativeLabel(relative)[l] : relativeLabel(relative)[l];
     if (s.age < 18 && relative.id === caregiver) status += " · " + t("Грижи се за теб","Your caregiver");
     else if (s.age < 18 && relative.household) status += " · " + t("У дома","At home");
     return { id: relative.id, name: relative.name[l], status, portraitAge: personAge(s,relative.id) ?? 0,
       score: { label: t("Близост","Bond"), value: personRelationship(s,relative.id) ?? relative.bond } };
   }
   const groups: Group[] = [
-    ...relativeGroups.map(group => ({ title: group.title, people: (s.birthFamily?.relatives ?? [])
+    ...relativeGroups.map(group => ({ title: group.title, people: relativesOf(s)
       .filter(relative => group.roles.includes(relative.role)).map(relativeCard) })),
     {title:t("Леля и братовчед","Aunt and cousin"),people:[contact("rumi"),contact("niki")]},
     {title:t("Деца","Children"),people:childProfiles.map(({bond},index)=>{
@@ -101,22 +108,24 @@ const actionIcons: Record<string,IconName> = {
   park:"leaf", bedtime:"journal", playground:"sun", "board-game":"sparkle", skate:"shoes",
   compliment:"sparkle", conversation:"people", gift:"bag", "give-money":"wallet", "ask-money":"wallet",
   walk:"places", fitness:"bolt", insult:"bolt", argue:"live", persuade:"heart", intimacy:"heart",
-  "family-time":"heart", "family-story":"journal",
+  "family-time":"heart", "family-story":"journal", "family-advice":"people", "family-help":"heart",
+  "family-recipe":"food", "family-album":"photo", "remote-message":"phone", "remote-parcel":"bag", visit:"places", wedding:"heart", "hold-hands":"heart", "first-kiss":"heart", kiss:"heart",
+  "inside-joke":"sparkle", "sunday-ritual":"clock", "future-together":"people",
 };
 
 function ActionRow({options,l,onClick}: {options:LifeActivityOption[];l:Language;onClick:()=>void}) {
   const action=options[0],branch=action.branch;
   const symbol=actionIcons[branch?.id??action.id.split(".")[2]]??"people";
-  const blocked=!branch&&action.blocked;
+  const single=options.length===1;
+  const blocked=single&&action.blocked;
+  const label = !single && branch ? branch.label : action.label;
   return <button type="button" className="people-action" data-action-group={branch?.id} aria-disabled={!!blocked}
     onClick={()=>{if(!blocked)onClick()}}>
     <span className="people-action-icon"><Icon name={symbol} size={20}/></span>
     <span className="people-action-copy">
-      <strong>{(branch?.label??action.label)[l]}</strong>
-      <small>{(branch?.description??action.description)[l]}</small>
-      {!branch&&<span className="people-action-cost">
-        {action.cashDelta<0&&<span><Icon name="wallet" size={13}/>{money(-action.cashDelta,l)}</span>}
-        {action.timeCost>0&&<span><Icon name="clock" size={13}/>{copy(l,action.timeCost+" ангажимент",action.timeCost+" time slot")}</span>}
+      <strong>{label[l]}</strong>
+      {single&&action.cashDelta<0&&<span className="people-action-cost">
+        <span><Icon name="wallet" size={13}/>{money(-action.cashDelta,l)}</span>
       </span>}
       {blocked&&<small className="people-action-blocked">{blocked[l]}</small>}
     </span>
@@ -136,6 +145,11 @@ export function People({s,l,onFamily,onClose,closeLabel,onActivity}: {
   const {partner}=s.lifeSystems.family;
   const pregnancy=pregnancyStatus(s);
   const actions=person?getPersonActivities(s,person.id):[];
+  const details=person&&!person.death?contactDetails(s,person.id):null;
+  const partnerId=details?.relationship?.partner;
+  const relationship=details?.relationship;
+  const children=details?.children??[];
+  const received=person?s.lifeSystems.assets.transfers?.filter(transfer=>transfer.recipient===person.id)??[]:[];
   const actionRows=new Map<string,LifeActivityOption[]>();
   for(const action of actions){
     const key=action.branch?.id??action.id;
@@ -169,15 +183,26 @@ export function People({s,l,onFamily,onClose,closeLabel,onActivity}: {
         <Portrait person={person} life={s}/>
         <div className="people-profile-copy">
           <h2>{person.name}</h2>
-          <small>{person.death ? person.status : ageLabel(person.portraitAge,l) + " · " + person.status}</small>
+          <small>{person.death ? person.status : ageLabel(person.portraitAge,l) + " · " + person.status + " · " + town(personCity(s,person.id),l)}</small>
           {person.death && <small>{deathCauses[person.death.cause][l]}</small>}
+          {details?.education && <small>{details.education[l]}</small>}
+          {details?.work && <small>{details.work[l]}</small>}
+          {partnerId && <small>{s.deceased[partnerId]
+            ? t("Партньорът е починал", "Partner has died")
+            : (relationship?.married ? t("В брак с ", "Married to ") : t("Във връзка с ", "In a relationship with ")) + personName(s,partnerId)[l]}</small>}
+          {children.length>0 && <small>{t("Деца", "Children")} · {children.map(child=>child.name[l].split(" ")[0]).join(", ")}</small>}
           {person.score&&<RelationshipMeter score={person.score}/>}
         </div>
       </div>
+      {received.length > 0 && <section className="people-transfers" aria-labelledby="people-transfers-title">
+        <h2 id="people-transfers-title" className="people-group-heading">{t("Получени притежания","Received assets")}</h2>
+        <ul>{received.map(({item,age},index)=><li key={index}>
+          <span>{item[l]}</span><small>{ageLabel(age,l)}</small>
+        </li>)}</ul>
+      </section>}
       {!person.death && <section className="people-actions" aria-labelledby="people-actions-title">
         <h2 id="people-actions-title" className="people-group-heading">
           {t("Действия","Activities")}
-          <span><Icon name="clock" size={14}/>{t("Свободно време","Free time")} <strong>{commitmentsLeft(s)}</strong></span>
         </h2>
         {[...actionRows].map(([key,options])=><div className="people-action-entry" key={key}>
           <ActionRow options={options} l={l} onClick={()=>onActivity(person.id,options)}/>
@@ -195,7 +220,7 @@ export function People({s,l,onFamily,onClose,closeLabel,onActivity}: {
           {group.people.map(row=><button type="button" className="people-row" key={row.id} data-person={row.id} onClick={()=>openPerson(row.id)}>
             <Portrait person={row} life={s}/>
             <span className="people-row-copy">
-              <strong>{row.name}</strong><small>{row.status}</small>
+              <strong>{row.name}</strong><small>{row.status}{!row.death && " · " + town(personCity(s,row.id),l)}</small>
               {row.score&&<RelationshipMeter score={row.score}/>}
             </span>
             <Icon name="next" size={16}/>
