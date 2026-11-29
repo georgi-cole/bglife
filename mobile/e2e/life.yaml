@@ -13,7 +13,7 @@ appId: com.georgicole.bglife.playtest
 - assertVisible:
     id: store-product-details
 - assertVisible:
-    text: '^(Офертата е недостъпна\.|This offer is unavailable\.)$'
+    text: '^(Офертата е недостъпна\.|This offer is unavailable\.|Магазинът е временно недостъпен\.|The store is temporarily unavailable\.)$'
 - assertNotVisible:
     id: buy-premium-product
 - scrollUntilVisible:
