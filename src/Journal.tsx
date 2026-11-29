@@ -64,6 +64,14 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onAction, onRe
             <h5>{copy(l, "Наследство", "Estate")}</h5>
             {estate.shares.map(({heir, amount}) => <div className="stat-row" key={heir}><span>{lifeHeirLabel(s,heir)[l]}</span><b>{money(amount,l)}</b></div>)}
           </div>}
+          {estate?.literaryRights && <div className="estate-summary">
+            <h5>{copy(l, "Наследени авторски права", "Inherited literary rights")}</h5>
+            {estate.literaryRights.map(work => <div className="stat-row" key={work.workId}>
+              <b>{work.title}</b>
+              <span>{work.shares.map(share => (share.heir === "estate" ? copy(l, "Наследство", "Estate")
+                : lifeHeirLabel(s, share.heir)[l]) + " " + Math.round(share.fraction * 100) + "%").join(" · ")}</span>
+            </div>)}
+          </div>}
           <div className="ending-actions">
             <button className="primary-button" onClick={onAlbum}>{copy(l, "Отвори албума", "Open your album")}<Icon name="right"/></button>
             <button className="secondary-button" data-testid="replay" onClick={onReplay}>{copy(l, "Изживей друга история", "Play another life")}</button>

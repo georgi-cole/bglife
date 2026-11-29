@@ -91,24 +91,92 @@ export function forkBirthdayChoices(session: Session): number[] {
   return ages;
 }
 
+type DecisionKind = "ritual" | "runoff" | "contract";
+export type VipDecisionCheckpoint = { age: number; index: number; kind: DecisionKind };
+
+function pendingDecision(life: GameState, kind: DecisionKind): boolean {
+  if (kind === "ritual") return Boolean(life.premium?.vampire?.ritual);
+  if (kind === "runoff") return life.premium?.politics?.campaign?.runoff !== undefined;
+  return Boolean(life.premium?.actor?.offer);
+}
+
+function decisionOpenedBy(command: GameState["commands"][number]): DecisionKind | undefined {
+  if (command.kind !== "premium") return undefined;
+  if (command.pack === "vampire" && (command.id.startsWith("vampire.invite.") || command.id === "vampire.ritual.defer")) return "ritual";
+  if (command.pack === "politics" && command.id === "vote") return "runoff";
+  if (command.pack === "actor" && /^(?:audition\.|invite\.|hold(?:\.|$))/u.test(command.id)) return "contract";
+  return undefined;
+}
+
+function replayPrefix(life: GameState, index: number) {
+  const keep = (checkpoint: number | null) => checkpoint !== null && checkpoint <= index ? checkpoint : null;
+  const { familyEventsFrom, familyPlayFrom } = life.lifeSystems.reproduction;
+  return decodeSave(encodeSave({
+    ...life,
+    lifespanStart: keep(life.lifespanStart),
+    careerFrom: keep(life.careerFrom),
+    commands: life.commands.slice(0, index),
+    lifeSystems: { ...life.lifeSystems, reproduction: { ...life.lifeSystems.reproduction,
+      familyEventsFrom: keep(familyEventsFrom), familyPlayFrom: keep(familyPlayFrom) } },
+  }));
+}
+
+function forkTarget(session: Session, target?: VipSlot): VipSlot | undefined {
+  const { active, parked } = slotsFor(session);
+  const id = target ?? vipSlotIds.find(slot => slot !== active && !parked[slot]);
+  return id !== undefined && id !== active && vipSlotIds.includes(id) && !parked[id] ? id : undefined;
+}
+
 export function forkLifeAtBirthday(session: Session, age: number, target?: VipSlot): Session {
   if (!forkBirthdayChoices(session).includes(age)) return session;
-  const { active, parked } = slotsFor(session);
-  const destination = target ?? vipSlotIds.find(id => id !== active && !parked[id]);
-  if (destination === undefined || destination === active || !vipSlotIds.includes(destination) || parked[destination]) return session;
-  const source = session.life;
-  const index = birthdayIndex(source, age);
-  if (index === null) return session;
-  const keep = (checkpoint: number | null) => checkpoint !== null && checkpoint <= index ? checkpoint : null;
-  const { familyEventsFrom, familyPlayFrom } = source.lifeSystems.reproduction;
-  const prefix = encodeSave({
-    ...source,
-    lifespanStart: keep(source.lifespanStart),
-    careerFrom: keep(source.careerFrom),
-    commands: source.commands.slice(0, index),
-    lifeSystems: { ...source.lifeSystems, reproduction: { ...source.lifeSystems.reproduction,
-      familyEventsFrom: keep(familyEventsFrom), familyPlayFrom: keep(familyPlayFrom) } },
-  });
-  const fork = decodeSave(prefix);
+  const destination = forkTarget(session, target);
+  const index = birthdayIndex(session.life, age);
+  if (destination === undefined || index === null) return session;
+  const fork = replayPrefix(session.life, index);
   return fork && !fork.finished && fork.age === age ? createLifeInSlot(session, fork, destination) : session;
+}
+
+export function forkDecisionChoices(session: Session): VipDecisionCheckpoint[] {
+  const { life } = session;
+  const checkpoints: VipDecisionCheckpoint[] = [];
+  const found = new Set<string>();
+  const add = (age: number, index: number, kind: DecisionKind) => {
+    found.add(age + "-" + kind);
+    checkpoints.push({ age, index, kind });
+  };
+  const kinds = ["ritual", "runoff", "contract"] as const;
+  if (!life.finished) {
+    for (const kind of kinds) {
+      if (pendingDecision(life, kind)) add(life.age, life.commands.length, kind);
+    }
+  }
+  const oldest = life.age - 5;
+  const hasRecentChoices = life.commands.some(command => command.age >= oldest - 1 && decisionOpenedBy(command));
+  if (!hasRecentChoices) return checkpoints;
+  for (let position = life.commands.length - 1; position >= 0; position--) {
+    const command = life.commands[position];
+    if (command.age < oldest - 1) break;
+    const opening = decisionOpenedBy(command);
+    const age = command.kind === "year" ? command.age + 1 : command.age;
+    if (age < oldest) continue;
+    const candidates = (command.kind === "year" ? kinds : opening ? [opening] : [])
+      .filter(kind => !found.has(age + "-" + kind));
+    if (!candidates.length) continue;
+    const state = replayPrefix(life, position + 1);
+    if (!state || state.finished || state.age !== age) continue;
+    for (const kind of candidates) {
+      if (pendingDecision(state, kind)) add(age, position + 1, kind);
+    }
+  }
+  return checkpoints;
+}
+
+export function forkLifeAtCheckpoint(session: Session, index: number, target?: VipSlot): Session {
+  const destination = forkTarget(session, target);
+  if (destination === undefined) return session;
+  const checkpoint = forkDecisionChoices(session).find(entry => entry.index === index);
+  if (!checkpoint) return session;
+  const fork = replayPrefix(session.life, index);
+  return fork && !fork.finished && fork.age === checkpoint.age && pendingDecision(fork, checkpoint.kind)
+    ? createLifeInSlot(session, fork, destination) : session;
 }

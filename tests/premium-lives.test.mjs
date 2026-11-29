@@ -1,14 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
-import { advance, encodeSave, giveUp, newLife, startCareerLife } from "../src/engine.ts";
-import { archiveLifeSlot, createLifeInSlot, forkBirthdayChoices, forkLifeAtBirthday, moveLifeSlot, vipSlots } from "../src/premiumLives.ts";
+import { advance, doPremiumAction, encodeSave, giveUp, newLife, startCareerLife } from "../src/engine.ts";
+import { archiveLifeSlot, createLifeInSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, vipSlots } from "../src/premiumLives.ts";
 import { deserialize, restoreSession, serialize } from "../src/sessionCodec.ts";
+import { premiumView } from "../src/premiumGameplay.ts";
 
 const start = (seed, city = "varna") => startCareerLife(newLife(seed, defaultAvatar, city));
 const game = seed => ({ life: start(seed), album: [] });
-const onBirthday = (seed, years) => {
-  let life = start(seed);
+const onBirthday = (seed, years, city) => {
+  let life = start(seed, city);
   for (let index = 0; index < years; index++) life = advance(life);
   assert.equal(life.age, years);
   return life;
@@ -93,4 +94,107 @@ test("restore prefers backup slots while preserving overflow and a replaced acti
   assert.equal(legacyRestored.vip.active, 1);
   assert.deepEqual(legacyRestored.vip.parked.map(life => life?.seed ?? null), [4, null, 1]);
   assert.deepEqual(legacyRestored.album.map(life => life.seed).sort(), [2, 3, 5]);
+});
+const pendingPacks = ["vip", "actor", "politics", "vampire"];
+
+function enabledActions(life, pack) {
+  return premiumView(life, pack).actions.filter(action => !action.disabled).map(action => action.id);
+}
+
+function pendingContract(seed) {
+  let life = onBirthday(seed, 18, "sofia");
+  const act = id => { life = doPremiumAction(life, "actor", id, pendingPacks); };
+  act("train.stage");
+  const auditions = enabledActions(life, "actor").filter(id => id.startsWith("audition."));
+  for (const id of auditions) {
+    act(id);
+    if (life.premium?.actor?.offer) return life;
+  }
+}
+
+function pendingRitual(seed) {
+  let life = onBirthday(seed, 18, "sofia");
+  const act = id => { life = doPremiumAction(life, "vampire", id, pendingPacks); };
+  act("vampire.awaken.legacy");
+  for (const id of ["friend", "rumi", "niki"]) {
+    act("vampire.invite." + id);
+    if (life.premium?.vampire?.ritual) return life;
+  }
+}
+
+function pendingRunoff(seed) {
+  let life = onBirthday(seed, 18, "sofia");
+  const act = id => { life = doPremiumAction(life, "politics", id, pendingPacks); };
+  for (let year = 0; year < 12 && !life.finished; year++) {
+    act("community");
+    act("candidate.mayor");
+    act("campaign.register");
+    act("canvass");
+    act("debate");
+    act("vote");
+    if (life.premium?.politics?.campaign?.runoff !== undefined) return life;
+    if (life.premium?.politics?.mandate) return;
+    const next = advance(life);
+    if (next === life) return;
+    life = next;
+  }
+}
+
+function findPending(factory) {
+  for (let seed = 1; seed <= 60; seed++) {
+    const candidate = factory(seed);
+    if (candidate) return candidate;
+  }
+  assert.fail("no pending decision in the deterministic seed range");
+}
+
+for (const [kind, pack, factory, resolve] of [
+  ["contract", "actor", pendingContract, "decline"],
+  ["ritual", "vampire", pendingRitual, "vampire.ritual.cancel"],
+  ["runoff", "politics", pendingRunoff, "runoff.vote"],
+]) {
+  test("VIP restores and forks the exact pending " + kind, () => {
+    const life = findPending(factory);
+    const original = { life, album: [] };
+    const point = forkDecisionChoices(original).find(checkpoint => checkpoint.kind === kind);
+    assert.deepEqual(point, { age: life.age, index: life.commands.length, kind });
+    const parked = createLifeInSlot(original, start(261), 1);
+    const backup = deserialize(serialize(parked));
+    assert.ok(backup);
+    const resumed = moveLifeSlot(backup, 0);
+    assert.equal(encodeSave(resumed.life), encodeSave(life));
+    assert.deepEqual(resumed.life.premium[pack], life.premium[pack]);
+    const changed = doPremiumAction(resumed.life, pack, resolve, pendingPacks);
+    assert.notEqual(changed, resumed.life);
+    const source = { ...resumed, life: changed };
+    assert.ok(forkDecisionChoices(source).some(checkpoint => checkpoint.index === point.index && checkpoint.kind === kind));
+    assert.equal(forkLifeAtCheckpoint(source, point.index + 1, 2), source);
+    const forked = forkLifeAtCheckpoint(source, point.index, 2);
+    assert.equal(forked.life.age, life.age);
+    assert.deepEqual(forked.life.premium[pack], life.premium[pack]);
+    assert.deepEqual(forked.vip.parked[0].premium[pack], changed.premium[pack]);
+    assert.equal(forked.vip.parked[1].seed, 261);
+    const roundTrip = deserialize(serialize(forked));
+    assert.ok(roundTrip);
+    assert.deepEqual(roundTrip.life.premium[pack], life.premium[pack]);
+    assert.deepEqual(roundTrip.vip.parked[0].premium[pack], changed.premium[pack]);
+  });
+}
+
+test("a deferred ritual remains a distinct checkpoint when it is carried across a birthday", () => {
+  const original = findPending(pendingRitual);
+  const deferred = doPremiumAction(original, "vampire", "vampire.ritual.defer", pendingPacks);
+  assert.notEqual(deferred, original);
+  const scheduled = advance(deferred);
+  assert.equal(scheduled.age, original.age + 1);
+  assert.equal(scheduled.premium.vampire.ritual.dueAge, scheduled.age);
+  const dismissed = doPremiumAction(scheduled, "vampire", "vampire.ritual.cancel", pendingPacks);
+  assert.notEqual(dismissed, scheduled);
+  const later = advance(dismissed);
+  const current = { life: later, album: [] };
+  const entry = forkDecisionChoices(current).find(point => point.age === scheduled.age && point.kind === "ritual");
+  assert.ok(entry);
+  const fork = forkLifeAtCheckpoint(current, entry.index);
+  assert.deepEqual(fork.life.premium.vampire.ritual, scheduled.premium.vampire.ritual);
+  assert.equal(fork.vip.parked[0].premium.vampire.ritual, null);
 });

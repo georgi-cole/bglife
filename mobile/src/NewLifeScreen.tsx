@@ -1,3 +1,4 @@
+import { doPremiumAction } from "../../src/engine.ts";
 import { createLifeInSlot } from "../../src/premiumLives.ts";
 import { useMemo, useState } from "react";
 import {
@@ -99,6 +100,7 @@ export function NewLifeScreen({ navigation, route }: NativeStackScreenProps<Scre
   const [presentation, setPresentation] = useState<AvatarPresentation>("female");
   const [city, setCity] = useState<City>("tryavna");
   const [talent, setTalent] = useState<Talent>("none");
+  const [nightInheritance, setNightInheritance] = useState(false);
   const [vip, setVip] = useState(false);
   const [cityPicker, setCityPicker] = useState(false);
   const [appearance, setAppearance] = useState(() => newbornAppearance("female", seed));
@@ -117,10 +119,14 @@ export function NewLifeScreen({ navigation, route }: NativeStackScreenProps<Scre
     Keyboard.dismiss();
     const slot = route.params?.vipSlot;
     if (slot !== undefined && !premiumOwned.includes("vip")) return;
-    const started = await updateSession(current => createLifeInSlot(current, {
-      seed, presentation, city, avatar: appearance,
-      profile: { name: normalizedName, talent, vip, wealthy: false, disposition: null },
-    }, slot));
+    const started = await updateSession(current => {
+      const next = createLifeInSlot(current, {
+        seed, presentation, city, avatar: appearance,
+        profile: { name: normalizedName, talent, vip, wealthy: false, disposition: null },
+      }, slot);
+      if (next === current || !nightInheritance) return next;
+      return { ...next, life: doPremiumAction(next.life, "vampire", "vampire.origin.legacy", premiumOwned) };
+    });
     if (started) navigation.replace("Journal");
   }
 
@@ -167,6 +173,8 @@ export function NewLifeScreen({ navigation, route }: NativeStackScreenProps<Scre
               ))}
             </View>
           </View>
+          {premiumOwned.includes("vampire") && <Chip label={t("Нощно наследство", "Night inheritance")}
+            selected={nightInheritance} onPress={() => setNightInheritance(value => !value)} />}
           <View style={base.card}>
             <Pressable style={styles.vipRow} onPress={() => setVip(value => !value)}
               accessibilityRole="switch" accessibilityState={{ checked: vip }}

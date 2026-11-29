@@ -3,20 +3,38 @@ import { onMaternityLeave } from "./maternity.ts";
 import { limit, pathRoll } from "./pathActions.ts";
 import type { PremiumAction, PremiumUpdate, PremiumView, PremiumYear } from "./premiumModel.ts";
 import { commerceRestricted } from "./premiumPolitics.ts";
+import { writerViewV2, applyWriterV2, closeWriterV2 } from "./premiumWriterV2.ts";
+export { writerAgenda, writerInheritedRights, onWriterContactDeath, settleWriterContactDeath } from "./premiumWriterV2.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 const money = (cents: number) => (cents / 100).toFixed(2);
-const genres = {
+export const genres = {
   poetry: { name: t("Поезия", "Poetry"), draft: 2, margin: 180, advance: 16_000 },
   article: { name: t("Статия", "Article"), draft: 1, margin: 0, advance: 20_000 },
   novel: { name: t("Роман", "Novel"), draft: 4, margin: 320, advance: 72_000 },
   nonfiction: { name: t("Нехудожествена книга", "Nonfiction"), draft: 3, margin: 280, advance: 54_000 },
 } as const;
-type Genre = keyof typeof genres;
+export type Genre = keyof typeof genres;
 type Stage = "draft" | "edited" | "offered" | "published";
-type Format = "screen" | "voice" | "translation";
-type License = { format: Format; until: number; age: number };
-type Work = {
+export type Format = "screen" | "voice" | "translation";
+export type License = {
+  format: Format;
+  until: number;
+  age: number;
+  territory?: "bg" | "europe" | "world";
+  projectId?: string;
+  premiereAt?: number;
+  premiere?: { age: number; cast: "player" | "producer" };
+  fee?: number;
+};
+export type PublishingTerms = { advance: number; royalty: number; adaptationRights: "author" | "publisher"; responded?: boolean };
+export type LiteraryEstate = {
+  workId: string;
+  title: string;
+  shares: { heir: import("./lifeActivities.ts").Heir | "estate"; fraction: number }[];
+  licenses: { format: Format; territory: "bg" | "europe" | "world"; until: number }[];
+};
+export type Work = {
   id: string;
   title: string;
   genre: Genre;
@@ -37,6 +55,16 @@ type Work = {
   publicity: number;
   licenses: License[];
   rightsDeals: Format[];
+  opened?: number;
+  deadline?: number;
+  factCheck?: number;
+  corrected?: number;
+  correctionsDue?: boolean;
+  trust?: number;
+  terms?: PublishingTerms;
+  media?: { age: number; kind: "reading" | "interview" | "review" | "correction"; result: number }[];
+  beneficiary?: import("./lifeActivities.ts").Heir;
+  serial?: boolean;
 };
 
 export type WriterState = {
@@ -45,6 +73,9 @@ export type WriterState = {
   standing: number;
   earnings: number;
   nextId: number;
+  estate?: LiteraryEstate[];
+  trust?: number;
+  settledAge?: number;
   usedAge: number;
   used: string[];
 };
@@ -57,15 +88,15 @@ const formats: Record<Format, Text> = {
   screen: t("Екранизация", "Screen adaptation"), voice: t("Аудиокнига", "Audiobook"), translation: t("Превод", "Translation"),
 };
 
-function initial(): WriterState {
+export function initialWriter(): WriterState {
   return {works: [], craft: 0, standing: 0, earnings: 0, nextId: 1, usedAge: -1, used: []};
 }
 
-function usedNow(life: GameState, state: WriterState) {
+export function writerUsedNow(life: GameState, state: WriterState) {
   return state.usedAge === life.age ? state.used : [];
 }
 
-function normalizeTitle(input?: string) {
+export function normalizeTitle(input?: string) {
   if (typeof input !== "string") return null;
   const title = input.normalize("NFKC").trim();
   return title.length >= 2 && title.length <= 70 && !/[\p{C}<>]/u.test(title) ? title : null;
@@ -83,7 +114,7 @@ function completed(work: Work) {
     && (work.genre !== "article" || work.research >= 1);
 }
 
-function releaseQuality(state: WriterState, work: Work) {
+export function releaseQuality(state: WriterState, work: Work) {
   return Math.round(limit(28 + state.craft * .38 + work.polish * 11 + work.research * 7, 0, 100));
 }
 
@@ -103,12 +134,12 @@ function tone(work: Work): Text {
     work.title + " · draft " + work.pages + "/" + genres[work.genre].draft);
 }
 
-export function writerView(life: GameState, state: WriterState = initial()): PremiumView {
+export function writerViewV1(life: GameState, state: WriterState = initialWriter()): PremiumView {
   if (life.finished) return {facts: [t("Произведенията са в дневника на този живот.", "The work remains in this life's journal.")], actions: []};
   if (life.age < 14 || !life.path) {
     return {facts: [t("Можеш да подготвиш първи ръкопис от 14 г.", "You can start your first manuscript at 14.")], actions: []};
   }
-  const used = usedNow(life, state);
+  const used = writerUsedNow(life, state);
   const busy = used.length >= 7 ? unavailable : undefined;
   const managed = state.works.filter(work => work.stage !== "published").length;
   const contractBlocked = life.age < 18
@@ -183,12 +214,12 @@ export function writerView(life: GameState, state: WriterState = initial()): Pre
   return {facts, actions};
 }
 
-export function applyWriter(life: GameState, previous: WriterState | undefined, id: string, input?: string): PremiumUpdate<WriterState> | null {
-  const state = previous ?? initial();
-  const valid = writerView(life, state).actions.find(candidate => candidate.id === id);
+export function applyWriterV1(life: GameState, previous: WriterState | undefined, id: string, input?: string): PremiumUpdate<WriterState> | null {
+  const state = previous ?? initialWriter();
+  const valid = writerViewV1(life, state).actions.find(candidate => candidate.id === id);
   if (!valid || valid.disabled) return null;
   const [cmd, target] = id.split(".");
-  const used = [...usedNow(life, state), id];
+  const used = [...writerUsedNow(life, state), id];
   const patch = {usedAge: life.age, used};
   const make = (newState: WriterState, text: Text, cashDelta = 0): PremiumUpdate<WriterState> => ({
     state: {...newState, ...patch, earnings: state.earnings + Math.max(0, cashDelta)}, text, cashDelta,
@@ -265,7 +296,7 @@ export function screenOffers(life: GameState, state?: WriterState) {
   return offers;
 }
 
-export function closeWriter(life: GameState, state: WriterState, ended: boolean): PremiumYear<WriterState> {
+function closeWriterV1(life: GameState, state: WriterState, ended: boolean): PremiumYear<WriterState> {
   const events: {id: string; text: Text}[] = [];
   let cashDelta = 0;
   let standing = state.standing;
@@ -325,4 +356,16 @@ export function closeWriter(life: GameState, state: WriterState, ended: boolean)
   if (cashDelta) events.push({id: "royalties", text: t("Авторски приходи за годината: €" + money(cashDelta) + ".",
     "Royalties this year: €" + money(cashDelta) + ".")});
   return {state: {...state, works, standing, earnings: state.earnings + cashDelta}, events, cashDelta};
+}
+
+export function writerView(life: GameState, state?: WriterState, rules: 1 | 2 = 1): PremiumView {
+  return rules === 2 ? writerViewV2(life, state) : writerViewV1(life, state);
+}
+
+export function applyWriter(life: GameState, state: WriterState | undefined, id: string, input?: string, rules: 1 | 2 = 1): PremiumUpdate<WriterState> | null {
+  return rules === 2 ? applyWriterV2(life, state, id, input) : applyWriterV1(life, state, id, input);
+}
+
+export function closeWriter(life: GameState, state: WriterState, ended: boolean, rules: 1 | 2 = 1): PremiumYear<WriterState> {
+  return rules === 2 ? closeWriterV2(life, state, ended) : closeWriterV1(life, state, ended);
 }

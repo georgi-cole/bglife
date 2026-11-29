@@ -2,10 +2,9 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { AvatarPortrait } from "./AvatarPortrait.tsx";
 import { MenuTitle } from "./ui.tsx";
 import type { GameState, Memory } from "./engine.ts";
-import { getLifeAvatarLook } from "./premiumLooks.ts";
-import { vampireAppearanceAge } from "./premiumVampire.ts";
+import { looksComparison, looksNeedsAppearanceApproval } from "./premiumLooks.ts";
 import { premiumView } from "./premiumGameplay.ts";
-import { archiveLifeSlot, forkBirthdayChoices, forkLifeAtBirthday, moveLifeSlot, vipSlots, type VipSlot } from "./premiumLives.ts";
+import { archiveLifeSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, vipSlots, type VipSlot } from "./premiumLives.ts";
 import { findStoreProduct } from "./premiumStore.ts";
 import type { PremiumAction, PremiumProduct } from "./premiumModel.ts";
 import type { Language, Session } from "./sessionCodec.ts";
@@ -21,6 +20,7 @@ type Props = {
   onAction: (id: string, input?: string) => Memory | undefined;
   onSession: (update: (session: Session) => Session) => void;
   onNewSlot: (slot: VipSlot) => void;
+  onAppearanceApproval?: () => void;
 };
 
 function VipLives({ session, l, onSession, onNewSlot }: Pick<Props, "session" | "l" | "onSession" | "onNewSlot">) {
@@ -29,19 +29,23 @@ function VipLives({ session, l, onSession, onNewSlot }: Pick<Props, "session" | 
   const slots = vipSlots(session);
   const open = slots.find(slot => !slot.active && !slot.life);
   const ages = forkBirthdayChoices(session);
+  const pending = forkDecisionChoices(session);
   const t = (bg: string, en: string) => l === "bg" ? bg : en;
   return <section className="store-panel premium-actions">
     <h2>{t("Твоите животи", "Your lives")}</h2>
     {slots.map(slot => <div className="premium-slot" key={slot.id}>
       <strong>{slot.id + 1}. {slot.life?.profile?.name ?? (slot.life ? t("Дневник", "Journal") : t("Свободно място", "Empty slot"))}</strong>
       {slot.life && <span>{slot.life.age} {t("г.", "yr")}</span>}
-      {slot.active ? <span>{t("Текущ", "Current")}</span> : slot.life ? <>
+      {slot.active ? <><span>{t("Текущ", "Current")}</span>
+        {slot.life?.finished && <button type="button" className="store-chip" onClick={() => setArchive(slot.id)}>{t("Към албума", "Archive")}</button>}
+      </> : slot.life ? <>
         <button type="button" className="store-chip" onClick={() => { setForkAge(undefined); onSession(s => moveLifeSlot(s, slot.id)); }}>{t("Отвори", "Open")}</button>
         <button type="button" className="store-chip" onClick={() => setArchive(slot.id)}>{t("Към албума", "Archive")}</button>
       </> : <button type="button" className="store-chip" onClick={() => onNewSlot(slot.id)}>{t("Нов живот", "New life")}</button>}
       {archive === slot.id && <button type="button" className="store-chip" onClick={() => { onSession(s => archiveLifeSlot(s, slot.id)); setArchive(undefined); }}>
         {t("Потвърди преместването в албума", "Confirm move to album")}
       </button>}
+      {archive === slot.id && <button className="store-chip" type="button" onClick={() => setArchive(undefined)}>{t("Отказ","Cancel")}</button>}
     </div>)}
     {open && ages.length > 0 && <label className="premium-input">{t("Разклони от рожден ден", "Branch from a birthday")}
       <select value={forkAge ?? ""} onChange={event => setForkAge(event.target.value === "" ? undefined : Number(event.target.value))}>
@@ -53,21 +57,30 @@ function VipLives({ session, l, onSession, onNewSlot }: Pick<Props, "session" | 
         {t("Започни разклонение", "Start a branch")}
       </button>
     </label>}
+    {open && pending.map(item => <button key={item.index + "-" + item.kind} type="button" className="store-chip"
+      onClick={() => onSession(s => forkLifeAtCheckpoint(s, item.index, open.id))}>
+      {item.age} {t("г.", "yr")} · {item.kind === "ritual" ? t("Предстоящ обет", "Pending oath")
+        : item.kind === "runoff" ? t("Предстоящ балотаж", "Pending runoff") : t("Предстоящ договор", "Pending contract")}
+    </button>)}
   </section>;
 }
 
-function ActionDetail({ action, life, l, product, owned, onAction, onStore }: {
+function ActionDetail({ action, life, l, product, owned, onAction, onStore, onAppearanceApproval }: {
   action: PremiumAction; life: GameState; l: Language; product: PremiumProduct; owned: boolean;
-  onAction: Props["onAction"]; onStore: Props["onStore"];
+  onAction: Props["onAction"]; onStore: Props["onStore"]; onAppearanceApproval?: () => void;
 }) {
   const [input, setInput] = useState("");
   const [result, setResult] = useState<Memory>();
   const [blocked, setBlocked] = useState(false);
+  const comparison = product === "aesthetics" ? looksComparison(life, action.id) : undefined;
   return <div className="premium-action-detail">
     {action.detail && <p>{action.detail[l]}</p>}
-    {product === "aesthetics" && <div className="premium-portrait">
-      <AvatarPortrait look={getLifeAvatarLook(life, { previewProcedure: action.id, appearanceAge: vampireAppearanceAge(life, life.premium?.vampire) })} />
+    {comparison && <div className="premium-compare">
+      <div className="premium-portrait"><span>{l === "bg" ? "Преди" : "Before"}</span><AvatarPortrait look={comparison.before}/></div>
+      <div className="premium-portrait"><span>{l === "bg" ? "След" : "After"}</span><AvatarPortrait look={comparison.after}/></div>
     </div>}
+    {owned && comparison && onAppearanceApproval && looksNeedsAppearanceApproval(life) &&
+      <button className="store-chip" type="button" onClick={onAppearanceApproval}>{l === "bg" ? "Предоговори визията" : "Negotiate the look"}</button>}
     {owned && action.input && <label className="premium-input">{action.input[l]}
       <input type="text" value={input} maxLength={100} onChange={event => setInput(event.target.value)} />
     </label>}
@@ -83,7 +96,7 @@ function ActionDetail({ action, life, l, product, owned, onAction, onStore }: {
   </div>;
 }
 
-export function PremiumGameplayScreen({ product, initialAction, session, l, playtest, onClose, onStore, onAction, onSession, onNewSlot }: Props) {
+export function PremiumGameplayScreen({ product, initialAction, session, l, playtest, onClose, onStore, onAction, onSession, onNewSlot, onAppearanceApproval }: Props) {
   const life = session.life;
   const definition = findStoreProduct(product);
   const { actions, facts } = premiumView(life, product);
@@ -108,7 +121,7 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
       {actions.map(action => <div key={action.id}>
         <button className="store-choice" type="button" aria-expanded={selected === action.id} data-testid={"premium-action-" + action.id}
           onClick={() => { setSelected(selected === action.id ? undefined : action.id); setReceipt(undefined); }}>{action.label[l]}</button>
-        {selected === action.id && <ActionDetail {...{action, life, l, product, onStore}} owned={playtest}
+        {selected === action.id && <ActionDetail {...{action, life, l, product, onStore, onAppearanceApproval}} owned={playtest}
           onAction={(id, input) => { const entry = onAction(id, input); if (entry) { setSelected(undefined); setReceipt(entry); } return entry; }} />}
       </div>)}
     </div>}

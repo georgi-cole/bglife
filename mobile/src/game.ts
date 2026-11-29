@@ -4,6 +4,7 @@ import type { VipSlot } from "../../src/premiumLives.ts";
 import type { AssetPage } from "../../src/assetMenu.ts";
 import type { StoreProductId } from "../../src/premiumStore.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
+import type { PremiumBilling } from "./premiumBilling";
 import type { SaveNotice } from "./saveStore";
 
 export type Screens = {
@@ -15,12 +16,14 @@ export type Screens = {
   Album: undefined;
   Settings: undefined;
   Store: undefined;
-  StoreProduct: { id: StoreProductId };
-  Premium: { id: PremiumProduct };
+  StoreProduct: { id: StoreProductId; action?: string; fromPremium?: boolean };
+  Premium: { id: PremiumProduct; action?: string };
+  Agenda: undefined;
 };
 
 export const Game = createContext<{
   session: Session;
+  billing: PremiumBilling;
   premiumOwned: readonly PremiumProduct[];
   language: Language;
   saving: boolean;

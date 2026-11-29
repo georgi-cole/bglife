@@ -4,13 +4,12 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { doPremiumAction, hasPendingStoryDecision, type GameState } from "../../src/engine.ts";
 import { premiumView } from "../../src/premiumGameplay.ts";
-import { archiveLifeSlot, forkBirthdayChoices, forkLifeAtBirthday, moveLifeSlot, vipSlots, type VipSlot } from "../../src/premiumLives.ts";
-import { getLifeAvatarLook, looksMinAge } from "../../src/premiumLooks.ts";
+import { archiveLifeSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, vipSlots, type VipSlot } from "../../src/premiumLives.ts";
+import { getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval } from "../../src/premiumLooks.ts";
 import type { PremiumAction } from "../../src/premiumModel.ts";
 import { findStoreProduct, type StoreProduct } from "../../src/premiumStore.ts";
 import { wardrobeCollections, wardrobeSlots, type WardrobeSlot } from "../../src/premiumWardrobe.ts";
-import { vampireAppearanceAge } from "../../src/premiumVampire.ts";
-import type { Language } from "../../src/sessionCodec.ts";
+import type { Language, Session } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
 import { useGame, type Screens } from "./game";
 import { ageLabel, base, Button, Chip, color, lifeName, money, translation } from "./ui";
@@ -25,13 +24,14 @@ type ActionCardProps = {
   receipt?: string;
   selected?: boolean;
   preview?: () => void;
+  shop?: () => void;
   act: (actionId: string, input?: string) => Promise<boolean>;
 };
 
-function ActionCard({ action, language, blocked, saving, receipt, selected, preview, act }: ActionCardProps) {
+function ActionCard({ action, language, blocked, saving, receipt, selected, preview, shop, act }: ActionCardProps) {
   const [input, setInput] = useState("");
   const value = input.trim();
-  const reason = blocked ?? action.disabled?.[language];
+  const reason = action.disabled?.[language] ?? blocked;
   async function run() {
     if (await act(action.id, action.input ? value : undefined)) setInput("");
   }
@@ -44,46 +44,65 @@ function ActionCard({ action, language, blocked, saving, receipt, selected, prev
       placeholderTextColor={color.muted} style={base.input} value={input} onChangeText={setInput}
       autoCorrect={false} editable={!saving} maxLength={100} />}
     <View style={base.row}>
-      {preview && <Button label={selected ? translation(language, "Изчисти прегледа", "Clear preview") : translation(language, "Пробвай", "Preview")}
-        secondary onPress={preview} testID={"premium-preview-" + action.id} style={styles.choiceButton} />}
-      <Button label={preview ? translation(language, "Приложи", "Apply") : action.label[language]} secondary={Boolean(preview)}
-        disabled={saving || Boolean(reason) || Boolean(action.input && !value)}
-        testID={"premium-action-" + action.id} onPress={() => void run()} style={styles.choiceButton} />
+      {preview ? <>
+        <Button label={selected ? translation(language, "Към прегледа", "View comparison") : translation(language, "Пробвай", "Preview")}
+          secondary onPress={preview} testID={"premium-preview-" + action.id} style={styles.choiceButton} />
+        {shop && <Button label={translation(language, "Отключи в магазина", "Unlock in store")} onPress={shop}
+          testID={"premium-unlock-" + action.id} style={styles.choiceButton} />}
+      </> : <Button label={action.label[language]} disabled={saving || Boolean(reason) || Boolean(action.input && !value)}
+        testID={"premium-action-" + action.id} onPress={() => void run()} style={styles.choiceButton} />}
     </View>
     {reason && <Text style={base.muted}>{reason}</Text>}
     {receipt && <Text accessibilityLiveRegion="polite" style={[base.body, styles.receipt]}>{receipt}</Text>}
   </View>;
 }
 
-function PortraitPreview({ life, candidate, language, accent, clear, apply }: {
+function PortraitPreview({ life, candidate, language, accent, alternatives, blocked, select, clear, apply, shop, negotiate }: {
   life: GameState;
   candidate?: PremiumAction;
   language: Language;
   accent: string;
+  alternatives: readonly PremiumAction[];
+  blocked?: string;
+  select: (id: string) => void;
   clear: () => void;
   apply?: () => void;
+  shop?: () => void;
+  negotiate?: () => void;
 }) {
-  const appearanceAge = vampireAppearanceAge(life, life.premium?.vampire);
-  const previewAge = Math.max(appearanceAge, (candidate && looksMinAge(candidate.id)) ?? 0);
+  const comparison = candidate ? looksComparison(life, candidate.id) : null;
   const t = (bg: string, en: string) => translation(language, bg, en);
   const current = t("Твоята визия", "Your look");
   return <View style={base.card}>
     <Text accessibilityRole="header" style={base.section}>{candidate?.label[language] ?? current}</Text>
+    {candidate?.detail && <Text style={base.muted}>{candidate.detail[language]}</Text>}
     <View style={[styles.portraits, { borderColor: accent }]}>
       <View style={styles.portraitColumn}>
-        <Avatar look={getLifeAvatarLook(life, { appearanceAge: previewAge })} size={126} full label={candidate ? t("Преди", "Before") : current} />
+        <Avatar look={comparison?.before ?? getLifeAvatarLook(life)} size={126} full label={candidate ? t("Преди", "Before") : current} />
         {candidate && <Text style={styles.portraitLabel}>{t("Преди", "Before")}</Text>}
       </View>
-      {candidate && <View style={styles.portraitColumn}>
-        <Avatar look={getLifeAvatarLook(life, { appearanceAge: previewAge, previewProcedure: candidate.id })}
-          size={126} full label={t("След", "After")} />
+      {comparison && <View style={styles.portraitColumn}>
+        <Avatar look={comparison.after} size={126} full label={t("След", "After")} />
         <Text style={styles.portraitLabel}>{t("След", "After")}</Text>
       </View>}
     </View>
-    {previewAge !== appearanceAge && <Text style={base.muted}>{t("Преглед на ", "Preview at age ") + previewAge + t(" г.", ".")}</Text>}
+    {comparison && comparison.previewAge !== comparison.appearanceAge &&
+      <Text style={base.muted}>{t("Преглед на ", "Preview at age ") + comparison.previewAge + t(" г.", ".")}</Text>}
+    {candidate?.disabled && <Text style={base.muted}>{candidate.disabled[language]}</Text>}
+    {blocked && blocked !== candidate?.disabled?.[language] && <Text style={base.muted}>{blocked}</Text>}
+    {candidate && alternatives.length > 0 && <View style={base.field}>
+      <Text style={base.section}>{t("Съвместими прически за екстеншъните", "Compatible hairstyles for extensions")}</Text>
+      <View style={base.row} accessibilityRole="radiogroup" accessibilityLabel={t("Съвместими прически", "Compatible hairstyles")}>
+        {alternatives.map(action => <Chip key={action.id} label={action.label[language]} selected={candidate.id === action.id}
+          onPress={() => select(action.id)} testID={"premium-style-" + action.id} />)}
+      </View>
+    </View>}
     {candidate && <View style={base.row}>
       <Button label={t("Изчисти прегледа", "Clear preview")} secondary onPress={clear} style={styles.choiceButton} />
-      {apply && <Button label={t("Приложи", "Apply")} onPress={apply} style={styles.choiceButton} testID="premium-apply-preview" />}
+      {apply && <Button label={t("Потвърди процедурата", "Confirm treatment")} onPress={apply} style={styles.choiceButton} testID="premium-apply-preview" />}
+      {shop && <Button label={t("Отключи в магазина", "Unlock in store")} onPress={shop} style={styles.choiceButton} testID="premium-unlock-preview" />}
+      {negotiate && <Button label={t("Поискай промяна на визията", "Request approval for a look change")} onPress={negotiate}
+        style={styles.choiceButton} testID="premium-negotiate-preview" />}
     </View>}
   </View>;
 }
@@ -103,11 +122,13 @@ function gameplayBlock(life: GameState, owned: boolean, language: Language) {
 function VipLives({ navigation }: { navigation: Props["navigation"] }) {
   const { session, updateSession, language, saving } = useGame();
   const [target, setTarget] = useState<VipSlot>();
+  const [archiveTarget, setArchiveTarget] = useState<{ id: VipSlot; life: GameState }>();
   const [notice, setNotice] = useState<string>();
   const slots = vipSlots(session);
   const empty = slots.filter(slot => !slot.active && !slot.life);
   const destination = empty.find(slot => slot.id === target)?.id ?? empty[0]?.id;
   const birthdays = forkBirthdayChoices(session);
+  const decisions = forkDecisionChoices(session);
   const t = (bg: string, en: string) => translation(language, bg, en);
 
   function slotName(id: VipSlot) {
@@ -126,21 +147,27 @@ function VipLives({ navigation }: { navigation: Props["navigation"] }) {
   }
 
   async function archive(id: VipSlot) {
+    if (archiveTarget?.id !== id) return;
     let moved = false;
     const saved = await updateSession(current => {
       if (current !== session) return current;
+      const selected = vipSlots(current).find(slot => slot.id === id);
+      if (selected?.life !== archiveTarget.life) return current;
       const next = archiveLifeSlot(current, id);
       moved = next !== current;
       return next;
     });
-    if (saved && moved) setNotice(slotName(id) + " · " + t("Дневникът е преместен в албума.", "Journal moved to the album."));
+    if (saved && moved) {
+      setArchiveTarget(undefined);
+      setNotice(slotName(id) + " · " + t("Дневникът е преместен в албума.", "Journal moved to the album."));
+    }
   }
 
-  async function fork(age: number, id: VipSlot) {
+  async function fork(id: VipSlot, branch: (current: Session) => Session) {
     let moved = false;
     const saved = await updateSession(current => {
       if (current !== session) return current;
-      const next = forkLifeAtBirthday(current, age, id);
+      const next = branch(current);
       moved = next !== current;
       return next;
     });
@@ -150,51 +177,77 @@ function VipLives({ navigation }: { navigation: Props["navigation"] }) {
     }
   }
 
+  const decisionLabels = {
+    ritual: t("Нощен обет", "Midnight oath"),
+    runoff: t("Балотаж", "Election runoff"),
+    contract: t("Снимачна оферта", "Casting offer"),
+  };
+
   return <>
     <View style={base.card}>
       <Text accessibilityRole="header" style={base.section}>{t("Твоите животи", "Your lives")}</Text>
-      {slots.map(slot => <View key={slot.id} style={styles.action}>
-        <Text style={base.section}>{slotName(slot.id)}{slot.active && slot.life ? " · " + t("Текущ", "Current") : ""}</Text>
-        <Text style={base.body}>{slot.life ? lifeName(slot.life, language) + " · " + ageLabel(slot.life.age, language) +
-          (slot.life.finished ? " · " + t("Приключил", "Ended") : "") : t("Свободен слот", "Empty slot")}</Text>
-        <View style={base.row}>
-          {!slot.life && <Button label={t("Започни живот", "Start a life")} testID={"vip-new-" + slot.id}
-            disabled={saving} onPress={() => navigation.navigate("NewLife", { vipSlot: slot.id })} />}
-          {slot.active && slot.life && <Button label={t("Към дневника", "Open journal")} secondary
-            onPress={() => navigation.navigate("Journal")} />}
-          {!slot.active && slot.life && <>
-            <Button label={t("Играй този живот", "Play this life")} testID={"vip-switch-" + slot.id}
-              disabled={saving} onPress={() => void switchTo(slot.id)} />
-            <Button label={t("В албума", "Move to album")} secondary testID={"vip-archive-" + slot.id}
-              disabled={saving} onPress={() => void archive(slot.id)} />
-          </>}
-        </View>
-      </View>)}
+      {slots.map(slot => {
+        const character = slot.life;
+        const mayArchive = character && (!slot.active || character.finished);
+        const confirming = archiveTarget?.id === slot.id && archiveTarget.life === character;
+        return <View key={slot.id} style={styles.action}>
+          <Text style={base.section}>{slotName(slot.id)}{slot.active && slot.life ? " · " + t("Текущ", "Current") : ""}</Text>
+          <Text style={base.body}>{slot.life ? lifeName(slot.life, language) + " · " + ageLabel(slot.life.age, language) +
+            (slot.life.finished ? " · " + t("Приключил", "Ended") : "") : t("Свободен слот", "Empty slot")}</Text>
+          <View style={base.row}>
+            {!slot.life && <Button label={t("Започни живот", "Start a life")} testID={"vip-new-" + slot.id}
+              disabled={saving} onPress={() => navigation.navigate("NewLife", { vipSlot: slot.id })} />}
+            {slot.active && slot.life && <Button label={t("Към дневника", "Open journal")} secondary
+              onPress={() => navigation.navigate("Journal")} />}
+            {!slot.active && slot.life && <Button label={t("Играй този живот", "Play this life")} testID={"vip-switch-" + slot.id}
+              disabled={saving} onPress={() => void switchTo(slot.id)} />}
+            {mayArchive && !confirming && <Button label={t("В албума", "Move to album")} secondary testID={"vip-archive-" + slot.id}
+              disabled={saving} onPress={() => setArchiveTarget({ id: slot.id, life: character })} />}
+          </View>
+          {mayArchive && confirming && <View style={base.field}>
+            <Text style={base.body}>{t("Дневникът ще остане в албума. Слотът ще се освободи.", "The journal will stay in your album. The slot will become available.")}</Text>
+            <View style={base.row}>
+              <Button label={t("Отказ", "Cancel")} secondary disabled={saving} onPress={() => setArchiveTarget(undefined)}
+                testID={"vip-cancel-archive-" + slot.id} />
+              <Button label={t("Потвърди преместването", "Confirm move to album")} disabled={saving}
+                testID={"vip-confirm-archive-" + slot.id} onPress={() => void archive(slot.id)} />
+            </View>
+          </View>}
+        </View>;
+      })}
       {notice && <Text accessibilityLiveRegion="polite" style={[base.body, styles.receipt]}>{notice}</Text>}
     </View>
     <View style={base.card}>
       <Text accessibilityRole="header" style={base.section}>{t("Ами ако?", "What if?")}</Text>
       <Text style={base.body}>{t("Избери минал рожден ден и продължи историята в свободен слот.", "Choose a past birthday and continue the story in an empty slot.")}</Text>
       {destination === undefined && <Text style={base.muted}>{t("Освободи слот, като преместиш дневник в албума.", "Move a journal to the album to free a slot.")}</Text>}
-      {!birthdays.length && <Text style={base.muted}>{t("Още няма минал рожден ден за разклонение.", "There is no past birthday available to branch yet.")}</Text>}
-      {destination !== undefined && birthdays.length > 0 && <>
+      {!birthdays.length && !decisions.length &&
+        <Text style={base.muted}>{t("Още няма момент за разклонение.", "There is no moment available to branch yet.")}</Text>}
+      {destination !== undefined && (birthdays.length > 0 || decisions.length > 0) && <>
         <View style={base.row} accessibilityRole="radiogroup" accessibilityLabel={t("Свободен слот за разклонение", "Empty slot for the branch")}>
           {empty.map(slot => <Chip key={slot.id} label={slotName(slot.id)} selected={destination === slot.id} onPress={() => setTarget(slot.id)} />)}
         </View>
         {birthdays.map(age => <Button key={age} label={ageLabel(age, language)} secondary disabled={saving} testID={"vip-fork-" + age}
-          onPress={() => void fork(age, destination)} />)}
+          onPress={() => void fork(destination, current => forkLifeAtBirthday(current, age, destination))} />)}
+        {decisions.map(point => <Button key={point.index} label={decisionLabels[point.kind] + " · " + ageLabel(point.age, language)}
+          secondary disabled={saving} testID={"vip-fork-point-" + point.index}
+          onPress={() => void fork(destination, current => forkLifeAtCheckpoint(current, point.index, destination))} />)}
       </>}
     </View>
   </>;
 }
 
-function PlayPack({ product, navigation }: { product: StoreProduct; navigation: Props["navigation"] }) {
+function PlayPack({ product, navigation, initialAction }: {
+  product: StoreProduct;
+  navigation: Props["navigation"];
+  initialAction?: string;
+}) {
   const { session, updateSession, language, saving, premiumOwned } = useGame();
   const life = session.life;
   const owned = premiumOwned.includes(product.id);
   const aesthetics = product.id === "aesthetics";
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
-  const [candidate, setCandidate] = useState<string>();
+  const [candidate, setCandidate] = useState(initialAction);
   const [slot, setSlot] = useState<WardrobeSlot>("hair");
   const [receipt, setReceipt] = useState<{ id: string; text: string; age: number }>();
   const t = (bg: string, en: string) => translation(language, bg, en);
@@ -204,12 +257,20 @@ function PlayPack({ product, navigation }: { product: StoreProduct; navigation: 
     ? view.actions.filter(action => wardrobeCollections[product.presentation].some(piece => piece.slot === slot && piece.id === action.id))
     : view.actions;
   const currentReceipt = receipt?.age === life.age ? receipt : undefined;
-  const previewAction = candidate ? actions.find(action => action.id === candidate) : undefined;
+  const previewAction = aesthetics && candidate ? actions.find(action => action.id === candidate) : undefined;
+  const alternatives = previewAction?.id.startsWith("extensions") ? actions.filter(action => action.id.startsWith("extensions.")) : [];
   const previewEnabled = !saving && !blocked && previewAction && !previewAction.disabled;
+  const highlighted = !aesthetics && initialAction ? actions.find(action => action.id === initialAction) : undefined;
+  const orderedActions = highlighted ? [highlighted, ...actions.filter(action => action !== highlighted)] : actions;
 
   function preview(id: string) {
-    setCandidate(candidate === id ? undefined : id);
+    setCandidate(id);
     scroll.current?.scrollTo({ y: 0, animated: true });
+  }
+
+  function openStore(id?: string) {
+    if (id) setCandidate(id);
+    navigation.navigate("StoreProduct", { id: product.id, action: id });
   }
 
   async function act(actionId: string, input?: string) {
@@ -240,14 +301,18 @@ function PlayPack({ product, navigation }: { product: StoreProduct; navigation: 
       <View style={[base.card, styles.hero, { borderTopColor: product.accent }]}>
         <Text accessibilityRole="header" style={base.heading}>{product.name[language]}</Text>
         <Text style={base.body}>{product.pitch[language]}</Text>
-        {!owned && <Button label={t("Към пакета в магазина", "View in store")} testID="premium-open-store"
-          onPress={() => navigation.navigate("StoreProduct", { id: product.id })} />}
+        {!owned && !aesthetics && <Button label={t("Към пакета в магазина", "View in store")} testID="premium-open-store"
+          onPress={() => openStore()} />}
         {blocked && <Text accessibilityLiveRegion="polite" style={base.muted}>{blocked}</Text>}
       </View>
       {owned && product.id === "vip" && <VipLives navigation={navigation} />}
       {(aesthetics || (owned && product.category === "wardrobe")) &&
         <PortraitPreview life={life} candidate={previewAction} language={language} accent={product.accent}
-          clear={() => setCandidate(undefined)} apply={previewEnabled ? () => void act(previewAction.id) : undefined} />}
+          alternatives={alternatives} blocked={previewAction && blocked} select={preview} clear={() => setCandidate(undefined)}
+          apply={previewEnabled ? () => void act(previewAction.id) : undefined}
+          shop={!owned && previewAction ? () => openStore(previewAction.id) : undefined}
+          negotiate={owned && previewAction && looksNeedsAppearanceApproval(life)
+            ? () => navigation.push("Premium", { id: "actor", action: "negotiate-look" }) : undefined} />}
       {aesthetics && currentReceipt && <Text accessibilityLiveRegion="polite" style={[base.body, styles.receipt]}>{currentReceipt.text}</Text>}
       {owned && view.facts.length > 0 && <View style={base.card}>
         <Text accessibilityRole="header" style={base.section}>{t("Състояние", "Status")}</Text>
@@ -260,8 +325,9 @@ function PlayPack({ product, navigation }: { product: StoreProduct; navigation: 
       </View>}
       {(owned || aesthetics) && actions.length > 0 && <View style={base.card}>
         <Text accessibilityRole="header" style={base.section}>{aesthetics ? t("Процедури", "Treatments") : t("Действия", "Actions")}</Text>
-        {actions.map(action => <ActionCard key={action.id} action={action} act={act} language={language} saving={saving} blocked={blocked}
+        {orderedActions.map(action => <ActionCard key={action.id} action={action} act={act} language={language} saving={saving} blocked={blocked}
           selected={candidate === action.id} preview={aesthetics ? () => preview(action.id) : undefined}
+          shop={aesthetics && !owned ? () => openStore(action.id) : undefined}
           receipt={!aesthetics && currentReceipt?.id === action.id ? currentReceipt.text : undefined} />)}
         {!aesthetics && currentReceipt && !actions.some(action => action.id === currentReceipt.id) &&
           <Text accessibilityLiveRegion="polite" style={[base.body, styles.receipt]}>{currentReceipt.text}</Text>}
@@ -274,7 +340,8 @@ function PlayPack({ product, navigation }: { product: StoreProduct; navigation: 
 
 export function PremiumScreen({ route, navigation }: Props) {
   const product = findStoreProduct(route.params.id);
-  return product ? <PlayPack key={product.id} product={product} navigation={navigation} /> : null;
+  const action = route.params.action;
+  return product ? <PlayPack key={product.id + ":" + (action ?? "")} product={product} navigation={navigation} initialAction={action} /> : null;
 }
 
 const styles = StyleSheet.create({

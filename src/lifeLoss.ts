@@ -1,3 +1,4 @@
+import { settlePremiumContactDeath } from "./premiumGameplay.ts";
 import type { GameState, Memory } from "./engine.ts";
 import { currentCaregiver, getRelative, isKin, relativesOf } from "./birthFamily.ts";
 import { applyStats, statsChange } from "./lifeActivities.ts";
@@ -65,7 +66,7 @@ export function recordContactDeath(s: GameState, id: PeopleId, outcome: Death | 
     const child = `child-${index}` as const;
     return child !== id && !s.deceased[child];
   })) keptHeirs.splice(keptHeirs.indexOf("children"), 1);
-  return {
+  return settlePremiumContactDeath({
     ...s, stats, history: [...s.history, memory], deceased: { ...s.deceased, [id]: death },
     housing: id === "rumi" && s.housing === "rumi" ? "home" : s.housing,
     lifeSystems: {
@@ -73,5 +74,5 @@ export function recordContactDeath(s: GameState, id: PeopleId, outcome: Death | 
       family: partner ? { ...systems.family, partner: null, bond: 0, stage: "single", relationship: null } : systems.family,
       legacy: { heirs: keptHeirs, prepared: systems.legacy.prepared && keptHeirs.length > 0 },
     },
-  };
+  }, id, s);
 }

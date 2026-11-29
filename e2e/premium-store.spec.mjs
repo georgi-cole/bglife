@@ -1,6 +1,6 @@
 import { expect, test as base } from "@playwright/test";
 import { once } from "node:events";
-import { newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { advance, doPremiumAction, newLife, playYear, startCareerLife } from "../src/engine.ts";
 import { serialize } from "../src/sessionCodec.ts";
 import { builtGameServer, sitePath } from "./serve-built-game.mjs";
 
@@ -110,4 +110,28 @@ test("test access keeps purchases separate and reopens a real premium action fro
   await expect(mode.getByText(/Кръвен глад/)).toBeVisible();
   await expect(mode.getByTestId("premium-action-vampire.awaken.stranger")).toHaveCount(0);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("bglife.journal.v1")).life.includes('"kind":"premium"'))).toBe(false);
+});
+
+test("the calendar opens a VIP origin decision at its deadline and records the result", async ({ page }) => {
+  let life = startCareerLife(newLife(41, null, "sofia"));
+  life = doPremiumAction(life, "vip", "studio", ["vip"]);
+  for (let year = 0; year < 15; year++) life = advance(life);
+  life = doPremiumAction(life, "vip", "family", ["vip"]);
+  for (let year = 0; year < 4; year++) life = advance(life);
+  await page.addInitScript(save => {
+    const key = "bglife.premium.playtest.v1";
+    if (!localStorage.getItem(key)) localStorage.setItem(key, save);
+  }, serialize({ life, album: [] }));
+  await page.goto("./?premium=playtest");
+  await page.locator(".start-primary").tap();
+  await page.getByTestId("open-agenda").tap();
+  const agenda = page.getByTestId("premium-agenda");
+  await expect(agenda.getByRole("heading", { name: "Поръчка от ателието" })).toBeVisible();
+  await page.getByTestId("agenda-advance").tap();
+  await agenda.getByRole("button", { name: "Към решението" }).tap();
+  await page.getByTestId("premium-action-vip.studio.first-order.accept").tap();
+  await page.getByRole("button", { name: "Потвърди", exact: true }).tap();
+  await expect(page.getByRole("status")).toContainText("Предаде поръчката навреме");
+  await page.getByRole("button", { name: "Назад", exact: true }).tap();
+  await expect(agenda.getByText("Нямаш предстоящи решения.")).toBeVisible();
 });

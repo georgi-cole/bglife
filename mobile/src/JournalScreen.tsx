@@ -1,3 +1,4 @@
+import { getEstate, lifeHeirLabel } from "../../src/engine.ts";
 import { useMemo, useRef, useState } from "react";
 import { Alert, FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
@@ -192,7 +193,7 @@ function BirthNames({ life, birth }: { life: GameState; birth: BirthNaming }) {
 }
 
 export function JournalScreen({ navigation, route }: NativeStackScreenProps<Screens, "Journal">) {
-  const { session, language, saving, updateSession } = useGame();
+  const { session, language, saving, updateSession, premiumOwned } = useGame();
   const focused = useIsFocused();
   const archive = route.params?.archive;
   const archived = archive !== undefined;
@@ -287,7 +288,15 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
               <Button label={t("След полунощ", "After Midnight")} secondary
                 onPress={() => navigation.navigate("Premium", { id: "vampire" })} />
             </View>}
+            {!archived && !life.finished && (life.premium || premiumOwned.length > 0) &&
+              <Button label={t("Предстоящи", "Upcoming")} secondary testID="open-agenda"
+                onPress={() => navigation.navigate("Agenda")} />}
             {life.finished && <Text style={base.section} testID="life-ended">{t("Животът приключи", "Life ended")}</Text>}
+            {life.finished && getEstate(life).literaryRights?.map(work => <View key={work.workId} style={base.card}>
+              <Text style={base.section}>{t("Наследени авторски права", "Inherited literary rights")} · {work.title}</Text>
+              <Text style={base.body}>{work.shares.map(share => (share.heir === "estate" ? t("Наследство", "Estate")
+                : lifeHeirLabel(life, share.heir)[language]) + " " + Math.round(share.fraction * 100) + "%").join(" · ")}</Text>
+            </View>)}
             {!archived && pregnancy && <View style={base.card}>
               <Text style={base.section}>{pregnancy[language]}</Text>
               {canEndPregnancy(life) && <Button label={t("Прекъсване по желание", "End the pregnancy")} secondary

@@ -1,3 +1,4 @@
+import { writerInheritedRights } from "./premiumWriter.ts";
 import { rentalsEstateValues } from "./premiumRentals.ts";
 import { cities, inCityBg } from "./cities.ts";
 import { HOME_VALUE, houseIds, houseListings, listingPrice, type HouseListing } from "./assetCatalog.ts";
@@ -221,6 +222,7 @@ export function getEstate(s: GameState) {
   const homePledge = s.lifeSystems.assets.home?.pledge?.redeemFor ?? 0;
   const homeEquity = homeValue - bank.mortgage - homePledge;
   const rentalEstate = rentalsEstateValues(s.premium?.rentals);
+  const literaryRights = writerInheritedRights(s.premium?.writer);
   const debt = bank.loan + bank.mortgage + pledgedDebt + rentalEstate.debt;
   const rentalDeposit = s.deposit;
   const net = s.cash + bank.balance + homeValue + rentalDeposit + investments + belongings + rentalEstate.value - debt;
@@ -233,6 +235,7 @@ export function getEstate(s: GameState) {
   const remaining = distributable - share * heirs.length;
   return {
     cash: s.cash, bankBalance: bank.balance, homeValue, homeEquity, rentalDeposit, investments, belongings, ...(rentalEstate.value ? { investmentHomes: rentalEstate.value } : {}), debt, net,
+    ...(literaryRights.length > 0 && { literaryRights }),
     shares: heirs.map((heir: Heir, i: number) => ({ heir, amount: share + Number(i < remaining) })),
   };
 }

@@ -4,23 +4,25 @@ import { limit, pathRoll } from "./pathActions.ts";
 import type { PremiumAction, PremiumUpdate, PremiumView, PremiumYear } from "./premiumModel.ts";
 import { screenOffers } from "./premiumWriter.ts";
 import { commerceRestricted } from "./premiumPolitics.ts";
+import { actorViewV2, applyActorV2, closeActorV2 } from "./premiumActorV2.ts";
+export { actorAgenda, onActorContactDeath, settleActorContactDeath, settleActorOffice } from "./premiumActorV2.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
-const media = {
+export const media = {
   theatre: t("Театър", "Theatre"),
   screen: t("Кино", "Film"),
   television: t("Телевизия", "Television"),
   voice: t("Дублаж", "Voice acting"),
 };
-type Medium = keyof typeof media;
+export type Medium = keyof typeof media;
 
-const roles = [
+export const roles = [
   t("Статист", "Extra"), t("Малка говореща роля", "Small speaking role"),
   t("Поддържаща роля", "Supporting role"), t("Главна роля", "Lead"),
   t("А-листа", "A-list"),
 ] as const;
 
-const stageNames = [
+export const stageNames = [
   t("Неизвестен", "Unknown"), t("Статист", "Extra"), t("Говорещи роли", "Speaking roles"),
   t("Поддържащи роли", "Supporting roles"), t("Главни роли", "Leading roles"), t("А-листа", "A-list"),
 ];
@@ -32,14 +34,14 @@ const casting = {
   voice: { director: "Анелия Четева", directorEn: "Anelia Cheteva", partner: "Иван Дублов", partnerEn: "Ivan Dublov" },
 } as const;
 
-const titles: Record<Medium, Text[]> = {
+export const titles: Record<Medium, Text[]> = {
   theatre: [t("Вратите на читалището", "The Community Hall Doors"), t("Две спирки до вкъщи", "Two Stops from Home"), t("Стаята след премиерата", "The Room After Opening"), t("Тиха улица", "Quiet Street")],
   screen: [t("Кадър на разсъмване", "A Frame at Dawn"), t("Мрежата на лодкаря", "The Boatman's Net"), t("Преди да падне снегът", "Before Snow Falls"), t("След края на лятото", "After the End of Summer")],
   television: [t("Съседите от третия етаж", "The Third Floor Neighbours"), t("Репетиция за неделя", "Sunday Rehearsal"), t("Малкият град", "The Small Town"), t("Северният маршрут", "The Northern Route")],
   voice: [t("Светулки в мазето", "Fireflies Downstairs"), t("Корабът от хартия", "The Paper Ship"), t("Нощни прозорци", "Night Windows"), t("Влакът под облаците", "The Train Beneath Clouds")],
 };
 
-type Project = {
+export type Project = {
   id: string;
   title: Text;
   medium: Medium;
@@ -49,9 +51,24 @@ type Project = {
   years: number;
   fee: number;
   adaptationDue?: number;
+  adaptationDeadline?: number;
+  route?: "community" | "ensemble" | "independent" | "feature" | "series" | "dubbing" | "adaptation";
+  fit?: number;
+  chemistry?: number;
+  directorId?: string;
+  partnerId?: string;
 };
-type Contract = Project & { due: number; quality: number; press: number; rights: boolean; changedDates: boolean };
-type Credit = {
+export type Contract = Project & {
+  due: number;
+  quality: number;
+  press: number;
+  rights: boolean;
+  changedDates: boolean;
+  started?: number;
+  allowAppearanceChange?: boolean;
+  pauseReason?: "office" | "family" | "schedule";
+};
+export type Credit = {
   projectId: string;
   title: Text;
   year: number;
@@ -59,6 +76,9 @@ type Credit = {
   role: number;
   popular: boolean;
   reviews: number;
+  reach?: number;
+  receipts?: number;
+  marketRevenue?: number;
 };
 export type ActorState = {
   skill: number;
@@ -71,19 +91,27 @@ export type ActorState = {
   connections: Medium[];
   showreel: boolean;
   represented: boolean;
-  offer?: { project: Project; at: number };
+  offer?: { project: Project; at: number; hold?: boolean };
   contract?: Contract;
   renewals: {id: string; until: number; annual: number}[];
+  troupe?: { rehearsals: number; last?: number };
+  opportunities?: { project: Project; at: number; hold?: boolean }[];
+  queued?: Contract;
+  comeback?: boolean;
+  mentoring?: number;
+  invitations?: { medium: Medium; age: number }[];
+  rapport?: Record<string, number>;
+  settledAge?: number;
   usedAge: number;
   used: string[];
 };
 
 const typicalCash = [19_000, 49_000, 95_000, 178_000, 339_000];
-const rankRequires = [0, 18, 36, 56, 73];
+export const rankRequires = [0, 18, 36, 56, 73];
 const notEnough = t("Графикът ти за тази година е пълен.", "Your schedule is full this year.");
 const duties = t("Нужно е първо да уредиш несъвместимата длъжност.", "Resolve the incompatible office first.");
 
-function initial(life: GameState): ActorState {
+export function initialActor(life: GameState): ActorState {
   const base = life.path?.special;
   return {
     skill: base?.actor.skill ?? 0, reliability: 48, reputation: Math.min(38, (base?.actor.credits ?? 0) * 6),
@@ -97,7 +125,7 @@ function creditCount(life: GameState, state: ActorState) {
   return state.credits.length + (life.path?.special?.actor.credits ?? 0);
 }
 
-function actorStage(life: GameState, state: ActorState) {
+export function actorStage(life: GameState, state: ActorState) {
   const number = creditCount(life, state);
   if (number === 0) return 0;
   if (number >= 6 && state.reputation >= 56 && state.credits.some(credit => credit.role >= 3)) return 5;
@@ -109,7 +137,7 @@ function actorStage(life: GameState, state: ActorState) {
 function trained(life: GameState) {
   return Boolean(life.path?.university.degrees.some(degree => degree.program === "natfiz-acting"));
 }
-function usedNow(life: GameState, state: ActorState) {
+export function actorUsedNow(life: GameState, state: ActorState) {
   return state.usedAge === life.age ? state.used : [];
 }
 
@@ -160,16 +188,16 @@ function projectText(project: Project): Text {
     media[project.medium].en + " · " + roles[project.role].en + " · " + project.director.en + " · " + project.partner.en);
 }
 
-function skillFor(life: GameState, state: ActorState, medium: Medium) {
+export function skillFor(life: GameState, state: ActorState, medium: Medium) {
   return Math.max(state.skill, life.path?.special?.actor.skill ?? 0) + state.specialties[medium] * .43
     + Number(state.showreel) * 6 + Number(state.represented) * 5 + Number(trained(life)) * 9
     + Math.min(8, state.reputation * .12);
 }
 
-export function actorView(life: GameState, state: ActorState = initial(life)): PremiumView {
+function actorViewV1(life: GameState, state: ActorState = initialActor(life)): PremiumView {
   if (life.finished) return {facts: [t("Кариерата е в дневника на този живот.", "The career remains in this life's journal.")], actions: []};
   if (!life.path || life.age < 12) return {facts: [t("Подготовката започва от 12 г.", "Training starts at age 12.")], actions: []};
-  const marked = usedNow(life, state);
+  const marked = actorUsedNow(life, state);
   const busy = marked.length >= 6 ? notEnough : undefined;
   const facts: Text[] = [];
   const actions: PremiumAction[] = [];
@@ -244,12 +272,12 @@ export function actorView(life: GameState, state: ActorState = initial(life)): P
   return {facts, actions};
 }
 
-export function applyActor(life: GameState, previous: ActorState | undefined, id: string, _input?: string): PremiumUpdate<ActorState> | null {
-  const state = previous ?? initial(life);
-  const valid = actorView(life, state).actions.find(candidate => candidate.id === id);
+function applyActorV1(life: GameState, previous: ActorState | undefined, id: string, _input?: string): PremiumUpdate<ActorState> | null {
+  const state = previous ?? initialActor(life);
+  const valid = actorViewV1(life, state).actions.find(candidate => candidate.id === id);
   if (!valid || valid.disabled) return null;
   const set = (patch: Partial<ActorState>, text: Text): PremiumUpdate<ActorState> =>
-    ({state: {...state, ...patch, usedAge: life.age, used: [...usedNow(life, state), id]}, text});
+    ({state: {...state, ...patch, usedAge: life.age, used: [...actorUsedNow(life, state), id]}, text});
 
   if (id.startsWith("audition.")) {
     const project = slate(life, state).find(candidate => candidate.id === id.slice("audition.".length));
@@ -305,7 +333,7 @@ export function applyActor(life: GameState, previous: ActorState | undefined, id
   }
 }
 
-export function closeActor(life: GameState, state: ActorState, ended: boolean): PremiumYear<ActorState> {
+function closeActorV1(life: GameState, state: ActorState, ended: boolean): PremiumYear<ActorState> {
   const events: {id: string; text: Text}[] = [];
   let cashDelta = state.renewals.filter(item => item.until >= life.age).reduce((sum, item) => sum + item.annual, 0);
   let next: ActorState = {...state, offer: undefined, renewals: state.renewals.filter(item => item.until > life.age)};
@@ -349,4 +377,16 @@ export function closeActor(life: GameState, state: ActorState, ended: boolean): 
     }
   }
   return {state: {...next, receipts: state.receipts + cashDelta}, cashDelta, events};
+}
+
+export function actorView(life: GameState, state?: ActorState, rules: 1 | 2 = 1): PremiumView {
+  return rules === 2 ? actorViewV2(life, state) : actorViewV1(life, state);
+}
+
+export function applyActor(life: GameState, state: ActorState | undefined, id: string, input?: string, rules: 1 | 2 = 1): PremiumUpdate<ActorState> | null {
+  return rules === 2 ? applyActorV2(life, state, id) : applyActorV1(life, state, id, input);
+}
+
+export function closeActor(life: GameState, state: ActorState, ended: boolean, rules: 1 | 2 = 1): PremiumYear<ActorState> {
+  return rules === 2 ? closeActorV2(life, state, ended) : closeActorV1(life, state, ended);
 }

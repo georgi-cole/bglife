@@ -2,7 +2,7 @@ import { getAvatarLook, getAvatarStage, getAvatarTreatments, type AvatarPresenta
 import type { GameState, Text } from "./engine.ts";
 import type { PremiumAction, PremiumUpdate, PremiumView } from "./premiumModel.ts";
 import { vampireAppearanceAge } from "./premiumVampire.ts";
-import { fitWardrobe, toggleWardrobePiece, wardrobeCollections, type WardrobeSelection } from "./premiumWardrobe.ts";
+import { fitWardrobe, toggleWardrobePiece, wardrobeCollections, type WardrobeId, type WardrobeSelection } from "./premiumWardrobe.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 
@@ -48,7 +48,21 @@ export const looksProcedures = {
 } as const satisfies Record<string, Procedure>;
 
 export type ProcedureId = keyof typeof looksProcedures;
-type ProcedureApplication = { age: number; intensity: 1 | 2 };
+type ExtensionStyle = {
+  id: WardrobeId<"hair">;
+  presentation: AvatarPresentation;
+  label: Text;
+};
+
+const extensionStyles: readonly ExtensionStyle[] = [
+  { id: "silk-wave", presentation: "female", label: t("Копринена вълна", "Silk Wave") },
+  { id: "city-layers", presentation: "female", label: t("Градски пластове", "City Layers") },
+  { id: "loose-curtains", presentation: "male", label: t("Свободни кичури", "Loose Curtains") },
+  { id: "brushed-back", presentation: "male", label: t("Вълна назад", "Brushed Back") },
+];
+
+type ProcedureApplication = { age: number; intensity: 1 | 2; hair?: ExtensionStyle["id"] };
+type LooksRules = 1 | 2;
 
 export type LooksState = {
   wardrobe: WardrobeSelection;
@@ -60,6 +74,10 @@ const procedureIds = Object.keys(looksProcedures) as ProcedureId[];
 const shortOrTiedHair = new Set(["crop", "buzz", "bun", "textured-crop", "low-knot"]);
 const hairConflict = t("Избери свободна, съвместима прическа за екстеншъните.", "Choose a compatible loose hairstyle for extensions.");
 const busySet = t("Снимачният договор пази текущата ти визия. Изчакай края на проекта.", "Your shooting contract preserves your current look. Wait until the project is finished.");
+const castingApproval = t("Договорът пази текущата ти визия. Изчакай края на проекта или поискай разрешение от „Актьор“.",
+  "Your contract preserves your current look. Wait until the project ends or request approval in Actor.");
+const styledExtension = t("Салонът оформя косата заедно с екстеншъните. И двете промени са до следващия рожден ден.",
+  "The salon styles your hair with the extensions. Both changes last until your next birthday.");
 const applied = t("Ефектът е активен до следващия рожден ден.", "The effect is active until your next birthday.");
 const legacyClinic = new Set(["aesthetics.filler", "aesthetics.botox"]);
 const costBG = new Intl.NumberFormat("bg-BG", { maximumFractionDigits: 2 });
@@ -70,7 +88,8 @@ function amount(cost: number): Text {
 }
 
 function getProcedure(id: string) {
-  const key = id === "lip-filler-defined" ? "lip-filler" : id;
+  const style = id.startsWith("extensions.") ? extensionStyles.find(item => id === "extensions." + item.id) : undefined;
+  const key = style ? "extensions" : id === "lip-filler-defined" ? "lip-filler" : id;
   if (!Object.hasOwn(looksProcedures, key)) return null;
   const procedure: Procedure = looksProcedures[key as ProcedureId];
   const intensity: 1 | 2 = id === "lip-filler-defined" ? 2 : 1;
@@ -78,7 +97,9 @@ function getProcedure(id: string) {
     key: key as ProcedureId,
     procedure,
     intensity,
-    label: intensity === 2 ? t("Хиалуронов филър · повече обем", "Hyaluronic lip filler · defined volume") : procedure.label,
+    style,
+    label: style ? t(procedure.label.bg + " · " + style.label.bg, procedure.label.en + " · " + style.label.en)
+      : intensity === 2 ? t("Хиалуронов филър · повече обем", "Hyaluronic lip filler · defined volume") : procedure.label,
     cost: intensity === 2 ? 39_000 : procedure.cost,
   };
 }
@@ -105,32 +126,39 @@ function canShowExtensions(life: GameState, wardrobe: WardrobeSelection, visible
   return !shortOrTiedHair.has(avatar.wardrobe?.hair ?? avatar.traits.hair);
 }
 
-function appearanceLocked(life: GameState) {
-  const job = life.path?.work.job;
+export function looksNeedsAppearanceApproval(life: GameState): boolean {
   const contract = life.premium?.actor?.contract;
-  return job?.special?.kind === "actor" || Boolean(contract && contract.medium !== "voice");
+  return Boolean(contract && (contract.medium === "screen" || contract.medium === "television") && !contract.allowAppearanceChange);
 }
 
-function disabledReason(life: GameState, state: LooksState, selected: NonNullable<ReturnType<typeof getProcedure>>): Text | undefined {
-  const { key, procedure, cost } = selected;
+function disabledReason(life: GameState, state: LooksState, selected: NonNullable<ReturnType<typeof getProcedure>>, rules: LooksRules): Text | undefined {
+  const { key, procedure, cost, style } = selected;
   if (life.finished) return t("Животът е приключил.", "This life has ended.");
   if (life.age < procedure.minAge) {
     return t("Достъпно от " + procedure.minAge + " г.", "Available from age " + procedure.minAge + ".");
   }
   if (activeApplication(state, key, life.age)) return applied;
-  if (key === "extensions" && !canShowExtensions(life, state.wardrobe)) return hairConflict;
+  if (style && (rules === 1 || style.presentation !== (life.avatar?.presentation ?? "female") || canShowExtensions(life, state.wardrobe))) return hairConflict;
+  if (key === "extensions" && !style && !canShowExtensions(life, state.wardrobe)) return hairConflict;
   if (procedure.clinic &&
       (life.lifeSystems.medicalIssue || life.stats.health < 60 || life.lifeSystems.reproduction.pregnancy?.mother.id === "player")) {
     return t("Изчакай да приключи текущото здравно събитие.", "Wait for the current health event to end.");
   }
-  if (appearanceLocked(life)) return busySet;
+  const contract = life.premium?.actor?.contract;
+  const legacyActor = life.path?.work.job?.special?.kind === "actor";
+  if (rules === 1 && (legacyActor || (contract && contract.medium !== "voice"))) return busySet;
+  if (rules === 2 && looksNeedsAppearanceApproval(life)) return castingApproval;
+  if (rules === 2 && legacyActor) return busySet;
   if (life.cash < cost) return t("Нямаш достатъчно игрови средства.", "You don’t have enough in-game funds.");
   return undefined;
 }
 
-export function looksView(life: GameState, state: LooksState = life.premium?.aesthetics ?? emptyLooks): PremiumView {
+export function looksView(life: GameState, state: LooksState = life.premium?.aesthetics ?? emptyLooks, rules: LooksRules = 2): PremiumView {
   const current = procedureIds.filter(id => activeApplication(state, id, life.age));
-  const ids = ["lip-filler", "lip-filler-defined", "cheek-contour", "botox", "extensions", "lashes", "brows"];
+  const presentation = life.avatar?.presentation ?? "female";
+  const compatible = rules === 2 && !canShowExtensions(life, state.wardrobe)
+    ? extensionStyles.filter(style => style.presentation === presentation).map(style => "extensions." + style.id) : [];
+  const ids = ["lip-filler", "lip-filler-defined", "cheek-contour", "botox", "extensions", ...compatible, "lashes", "brows"];
   return {
     facts: current.map(id => ({
       bg: looksProcedures[id].label.bg + " · " + applied.bg,
@@ -138,43 +166,45 @@ export function looksView(life: GameState, state: LooksState = life.premium?.aes
     })),
     actions: ids.map((id): PremiumAction => {
       const selected = getProcedure(id)!;
-      const { label, procedure, cost } = selected;
+      const { label, procedure, cost, style } = selected;
       const price = amount(cost);
+      const detail = style ? styledExtension : procedure.detail;
       return {
         id, label,
-        detail: t(procedure.detail.bg + " · " + price.bg, procedure.detail.en + " · " + price.en),
-        disabled: disabledReason(life, state, selected),
+        detail: t(detail.bg + " · " + price.bg, detail.en + " · " + price.en),
+        disabled: disabledReason(life, state, selected, rules),
       };
     }),
   };
 }
 
-export function applyLooks(life: GameState, state: LooksState = emptyLooks, id: string): PremiumUpdate<LooksState> | null {
+export function applyLooks(life: GameState, state: LooksState = emptyLooks, id: string, rules: LooksRules = 2): PremiumUpdate<LooksState> | null {
   const selected = getProcedure(id);
-  if (!selected || disabledReason(life, state, selected)) return null;
-  const { key, intensity, label, cost } = selected;
+  if (!selected || disabledReason(life, state, selected, rules)) return null;
+  const { key, intensity, label, cost, style } = selected;
   return {
-    state: { ...state, procedures: { ...state.procedures, [key]: { age: life.age, intensity } } },
+    state: { ...state, procedures: { ...state.procedures, [key]: { age: life.age, intensity, ...(style && { hair: style.id }) } } },
     cashDelta: -cost,
     text: t("Избра „" + label.bg + "“. " + applied.bg, "You chose " + label.en + ". " + applied.en),
   };
 }
 
-export function wardrobeBlock(life: GameState, state: LooksState = emptyLooks, id: string, presentation: AvatarPresentation): Text | undefined {
+export function wardrobeBlock(life: GameState, state: LooksState = emptyLooks, id: string, presentation: AvatarPresentation, rules: LooksRules = 2): Text | undefined {
   if (life.finished) return t("Животът е приключил.", "This life has ended.");
   if (life.age < 13) return t("Достъпно от 13 г.", "Available from age 13.");
   if ((life.avatar?.presentation ?? "female") !== presentation) {
     return t("Тази колекция е за друг тип аватар.", "This collection fits a different avatar presentation.");
   }
   const piece = wardrobeCollections[presentation].find(item => item.id === id);
-  if (piece?.slot === "hair" && activeApplication(state, "extensions", life.age) &&
+  const extensions = activeApplication(state, "extensions", life.age);
+  if (piece?.slot === "hair" && extensions && (rules === 1 || !extensions.hair) &&
       !canShowExtensions(life, toggleWardrobePiece(state.wardrobe, piece))) return hairConflict;
   return undefined;
 }
 
-export function wearWardrobe(life: GameState, state: LooksState = emptyLooks, id: string, presentation: AvatarPresentation): PremiumUpdate<LooksState> | null {
+export function wearWardrobe(life: GameState, state: LooksState = emptyLooks, id: string, presentation: AvatarPresentation, rules: LooksRules = 2): PremiumUpdate<LooksState> | null {
   const piece = wardrobeCollections[presentation].find(item => item.id === id);
-  if (!piece || wardrobeBlock(life, state, id, presentation)) return null;
+  if (!piece || wardrobeBlock(life, state, id, presentation, rules)) return null;
   const wearing = state.wardrobe[piece.slot] === piece.id;
   const wardrobe = toggleWardrobePiece(state.wardrobe, piece);
   return {
@@ -189,13 +219,16 @@ export function activeLooks(life: GameState, options: LifeAvatarOptions = {}) {
   const state = life.premium?.aesthetics ?? emptyLooks;
   const selected = options.previewProcedure ? getProcedure(options.previewProcedure) : null;
   const appearanceAge = options.appearanceAge ?? vampireAppearanceAge(life, life.premium?.vampire);
-  const wardrobe = options.wardrobe ?? state.wardrobe;
+  const chosenWardrobe = options.wardrobe ?? state.wardrobe;
+  const traits = options.traits === undefined ? life.avatar : options.traits;
+  const extensionHair = selected?.key === "extensions" ? selected.style?.id : activeApplication(state, "extensions", life.age)?.hair;
+  const wardrobe = appearanceAge >= looksProcedures.extensions.minAge && extensionHair
+    ? { ...chosenWardrobe, hair: extensionHair } : chosenWardrobe;
   const app = (id: ProcedureId) => {
     if (appearanceAge < looksProcedures[id].minAge) return 0;
     if (selected?.key === id) return selected.intensity;
     return activeApplication(state, id, life.age)?.intensity ?? 0;
   };
-  const traits = options.traits === undefined ? life.avatar : options.traits;
   const effects: AvatarProcedureLook = {
     lips: app("lip-filler"),
     cheeks: Boolean(app("cheek-contour")),
@@ -218,6 +251,17 @@ export function getLifeAvatarLook(life: GameState, options: LifeAvatarOptions = 
   const { appearanceAge, wardrobe, effects } = activeLooks(life, options);
   const traits = options.traits === undefined ? life.avatar : options.traits;
   return getAvatarLook(traits, appearanceAge, legacyTreatments(life), wardrobe, effects);
+}
+
+export function looksComparison(life: GameState, id: string) {
+  const appearanceAge = vampireAppearanceAge(life, life.premium?.vampire);
+  const previewAge = Math.max(appearanceAge, looksMinAge(id) ?? 0);
+  const options = { appearanceAge: previewAge };
+  return {
+    appearanceAge, previewAge,
+    before: getLifeAvatarLook(life, options),
+    after: getLifeAvatarLook(life, { ...options, previewProcedure: id }),
+  };
 }
 
 export function currentWardrobe(life: GameState): WardrobeSelection {

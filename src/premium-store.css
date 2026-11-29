@@ -176,3 +176,6 @@
 .app-shell[data-vip-theme="true"] .journal-layout { background: #ece4f4; }
 .app-shell[data-vip-frame="true"] .character-avatar,
 .app-shell[data-vip-frame="true"] .profile-portrait { outline: 2px solid #dbb47d; outline-offset: 2px; }
+
+.premium-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.premium-compare canvas { max-width: 100%; }

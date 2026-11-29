@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View, type ImageSourcePropType } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -8,7 +8,7 @@ import { toggleWardrobePiece, wardrobeCollections, wardrobeOpeningLook, wardrobe
 import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
 import { useGame, type Screens } from "./game";
-import { base, Button, Chip, color } from "./ui";
+import { base, Button, Chip, color, translation } from "./ui";
 
 type Pack = Extract<StoreProduct, { category: "packs" }>;
 type Collection = Extract<StoreProduct, { category: "wardrobe" }>;
@@ -45,8 +45,20 @@ function StoreCard({ product, l, onPress, featured }: { product: StoreProduct; l
   );
 }
 
-function StoreNotice({ l }: { l: Language }) {
-  return <Text style={styles.previewNote}>{storeCopy.previewNote[l]}</Text>;
+function RestorePurchases() {
+  const { language, billing } = useGame();
+  const [message, setMessage] = useState("");
+  const t = (bg: string, en: string) => translation(language, bg, en);
+  if (billing.mode === "preview" || billing.mode === "playtest") return <Text style={styles.previewNote}>{storeCopy.previewNote[language]}</Text>;
+  return <View style={styles.panel}>
+    {billing.mode === "sandbox" && <Text style={base.muted}>{t("Тестови покупки", "Test purchases")}</Text>}
+    <Button secondary disabled={billing.busy || !billing.ready} testID="restore-purchases"
+      label={t("Възстанови покупки", "Restore purchases")} onPress={async () => {
+        const result = await billing.restore();
+        setMessage(result === "restored" ? t("Покупките са сверени.", "Purchases checked.") : t("Възстановяването не успя. Опитай пак.", "Restore failed. Try again."));
+      }} />
+    {message && <Text accessibilityLiveRegion="polite" style={base.muted}>{message}</Text>}
+  </View>;
 }
 
 export function StoreScreen({ navigation }: NativeStackScreenProps<Screens, "Store">) {
@@ -70,7 +82,7 @@ export function StoreScreen({ navigation }: NativeStackScreenProps<Screens, "Sto
         {category === "packs" && <StoreCard product={featured} l={l} featured onPress={() => navigation.navigate("StoreProduct", { id: featured.id })} />}
         {storeProducts.filter(item => item.category === category && item.id !== featured.id).map(product =>
           <StoreCard key={product.id} product={product} l={l} onPress={() => navigation.navigate("StoreProduct", { id: product.id })} />)}
-        <StoreNotice l={l} />
+        <RestorePurchases />
       </ScrollView>
     </SafeAreaView>
   );
@@ -126,9 +138,32 @@ function TryOn({ product, l, avatar, age }: { product: Collection; l: Language; 
 }
 
 export function StoreProductScreen({ route, navigation }: NativeStackScreenProps<Screens, "StoreProduct">) {
-  const { language: l, session, premiumOwned } = useGame();
+  const { language: l, session, premiumOwned, billing } = useGame();
+  const [message, setMessage] = useState("");
+  const [waitingForRestore, setWaitingForRestore] = useState(false);
+  const t = (bg: string, en: string) => translation(l, bg, en);
+  useEffect(() => {
+    if (waitingForRestore && premiumOwned.includes(route.params.id) && navigation.canGoBack()) navigation.goBack();
+  }, [waitingForRestore, premiumOwned, navigation, route.params.id]);
   const product = findStoreProduct(route.params.id);
   if (!product) return null;
+  const price = billing.price(product.id);
+  const awaiting = billing.pending.includes(product.id);
+  const owned = premiumOwned.includes(product.id);
+  const fromPremium = route.params.fromPremium === true || route.params.action !== undefined;
+  const enter = () => {
+    if (fromPremium && navigation.canGoBack()) navigation.goBack();
+    else navigation.replace("Premium", { id: product.id, action: route.params.action });
+  };
+  async function buy() {
+    const result = await billing.purchase(product!.id);
+    if (result === "success") return enter();
+    if (result === "cancelled" && fromPremium && navigation.canGoBack()) return navigation.goBack();
+    const status = result === "pending" ? t("Потвърждението се очаква от магазина.", "Waiting for store approval.")
+      : result === "cancelled" ? t("Покупката е отменена.", "Purchase cancelled.")
+      : t("Покупката не мина. Опитай отново.", "The purchase did not complete. Try again.");
+    setMessage(status);
+  }
 
   return (
     <SafeAreaView style={styles.page} edges={["bottom"]} testID="store-product-details">
@@ -138,9 +173,22 @@ export function StoreProductScreen({ route, navigation }: NativeStackScreenProps
           <View style={[StyleSheet.absoluteFill, styles.featuredShade]} />
           <Text style={[styles.offer, { color: product.accent }]}>{storeCopy.oneTime[l]}</Text>
           <Text style={styles.heroPitch}>{product.pitch[l]}</Text>
-          {premiumOwned.includes(product.id)
-            ? <Button label={l === "bg" ? "Отвори в играта" : "Open in game"} onPress={() => navigation.replace("Premium", { id: product.id })} />
-            : <Text style={styles.availability}>{storeCopy.comingSoon[l]}</Text>}
+          {owned ? <Button label={t("Отвори в играта", "Open in game")} onPress={enter} />
+            : price ? <>
+              <Text style={styles.availability}>{price}</Text>
+              <Button label={awaiting ? t("Очаква потвърждение", "Awaiting approval") : t("Купи", "Buy")}
+                disabled={billing.busy || awaiting} testID="buy-premium-product" onPress={() => { void buy(); }} />
+            </> : <Text style={styles.availability}>{billing.problem ? t("Магазинът е временно недостъпен.", "The store is temporarily unavailable.")
+              : billing.mode === "preview" ? storeCopy.comingSoon[l] : t("Офертата е недостъпна.", "This offer is unavailable.")}</Text>}
+          {billing.revoked.includes(product.id) && <Text style={styles.availability}>{t("Достъпът е отнет от магазина.", "Store access was revoked.")}</Text>}
+          {message && <Text accessibilityLiveRegion="polite" style={styles.availability}>{message}</Text>}
+          {fromPremium && !owned && (billing.mode === "store" || billing.mode === "sandbox") &&
+            <Button secondary label={t("Възстанови този пакет", "Restore this pack")} disabled={billing.busy || !billing.ready}
+              onPress={async () => {
+                const outcome = await billing.restore();
+                setWaitingForRestore(outcome === "restored");
+                setMessage(outcome === "restored" ? t("Покупките са сверени.", "Purchases checked.") : t("Опитай отново.", "Try again."));
+              }} />}
         </View>
         {product.category === "packs" ? <PackScene product={product} l={l} />
           : <TryOn product={product} l={l} avatar={session.life.avatar} age={session.life.age} />}
@@ -152,7 +200,7 @@ export function StoreProductScreen({ route, navigation }: NativeStackScreenProps
           <Text accessibilityRole="header" style={base.section}>{storeCopy.entry[l]}</Text>
           <Text style={base.body}>{product.entrance[l]}</Text>
         </View>
-        <StoreNotice l={l} />
+        <RestorePurchases />
       </ScrollView>
     </SafeAreaView>
   );
