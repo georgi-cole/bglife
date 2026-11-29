@@ -1,49 +1,50 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { AvatarPortrait } from "./AvatarPortrait.tsx";
 import type { AvatarTraits } from "./avatar.ts";
-import { findStoreProduct, storeCategories, storeCopy, storePortrait, storeProducts, wardrobeStages, type StoreCategory, type StoreProduct, type StoreProductId } from "./premiumStore.ts";
+import { featuredStoreProduct, findStoreProduct, storeCardCopy, storeCopy, storeFilters, storePortrait, storeSections, wardrobeStages, type StoreFilter, type StoreProduct, type StoreProductId } from "./premiumStore.ts";
 import { toggleWardrobePiece, wardrobeCollections, wardrobeOpeningLook, wardrobeSlots, type WardrobeSelection, type WardrobeSlot } from "./premiumWardrobe.ts";
 import type { Language } from "./session.ts";
-import { Icon, MenuTitle, type IconName } from "./ui.tsx";
-import vipImage from "../public/art/home-stara-planina.webp";
-import rentalsImage from "../public/art/sofia.webp";
-import creatorImage from "../public/art/home-trakiya.webp";
-import vampireImage from "../public/art/tryavna.webp";
-import actorImage from "../public/art/home-pirin.webp";
-import politicsImage from "../public/art/home-dunav.webp";
+import { Icon, MenuTitle } from "./ui.tsx";
+import vipImage from "../public/art/store/vip.webp";
+import rentalsImage from "../public/art/store/rentals.webp";
+import creatorImage from "../public/art/store/creator.webp";
+import vampireImage from "../public/art/store/vampire.webp";
+import actorImage from "../public/art/store/actor.webp";
+import politicsImage from "../public/art/store/politics.webp";
+import writerImage from "../public/art/store/writer.webp";
+import aestheticsImage from "../public/art/store/aesthetics.webp";
 import "./premium-store.css";
 
 type Pack = Extract<StoreProduct, { category: "packs" }>;
 type Collection = Extract<StoreProduct, { category: "wardrobe" }>;
 
-const art: Record<Pack["id"], { image: string; icon: IconName }> = {
-  vip: { image: vipImage, icon: "sparkle" },
-  rentals: { image: rentalsImage, icon: "bag" },
-  creator: { image: creatorImage, icon: "video" },
-  vampire: { image: vampireImage, icon: "eye" },
-  actor: { image: actorImage, icon: "music" },
-  politics: { image: politicsImage, icon: "people" },
-  writer: { image: actorImage, icon: "album" },
-  aesthetics: { image: creatorImage, icon: "sparkle" },
+const art: Record<Pack["id"], string> = {
+  vip: vipImage, rentals: rentalsImage, creator: creatorImage, vampire: vampireImage,
+  actor: actorImage, politics: politicsImage, writer: writerImage, aesthetics: aestheticsImage,
 };
 
-function StoreCard({ product, l, onOpen, featured }: {
-  product: StoreProduct; l: Language; onOpen: () => void; featured?: boolean;
+function ProductArt({ product, eager }: { product: StoreProduct; eager?: boolean }) {
+  return product.category === "packs"
+    ? <img src={art[product.id]} loading={eager ? "eager" : "lazy"} alt="" />
+    : <AvatarPortrait look={storePortrait(product.presentation, null, 25, wardrobeOpeningLook[product.presentation])} />;
+}
+
+function StoreCard({ product, l, onOpen, featured, owned }: {
+  product: StoreProduct; l: Language; onOpen: () => void; featured?: boolean; owned: boolean;
 }) {
   return (
     <button type="button" className={featured ? "store-card store-featured" : "store-card"}
-      data-testid={"store-product-" + product.id} data-product={product.id}
-      aria-label={product.name[l]} style={{ "--store-accent": product.accent } as CSSProperties} onClick={onOpen}>
-      <div className="store-card-art">
-        {product.category === "packs" ? <img src={art[product.id].image} loading={featured ? "eager" : "lazy"} alt="" />
-          : <AvatarPortrait look={storePortrait(product.presentation, null, 25, wardrobeOpeningLook[product.presentation])} />}
-        {product.category === "packs" && <span className="store-card-icon"><Icon name={art[product.id].icon} size={20} /></span>}
-      </div>
+      data-testid={"store-product-" + product.id} aria-label={product.name[l]}
+      style={{ "--store-accent": product.accent } as CSSProperties} onClick={onOpen}>
+      <div className="store-card-art"><ProductArt product={product} eager={featured} /></div>
       <div className="store-card-copy">
         <strong>{product.name[l]}</strong>
-        <span>{product.pitch[l]}</span>
+        <span>{storeCardCopy[product.id][l]}</span>
+        <span className="store-card-action">
+          {owned ? (l === "bg" ? "Купен" : "Owned") : (l === "bg" ? "Разгледай" : "Explore")}
+          <Icon name="next" size={15} />
+        </span>
       </div>
-      <span className="store-arrow"><Icon name="next" size={17} /></span>
     </button>
   );
 }
@@ -108,9 +109,9 @@ export function PremiumStore({ l, avatar, age, initialProduct, owned = [], onPla
 }) {
   const [selected, setSelected] = useState<StoreProductId | undefined>(initialProduct);
   const product = findStoreProduct(selected);
-  const [category, setCategory] = useState<StoreCategory>(product?.category ?? "packs");
+  const [filter, setFilter] = useState<StoreFilter>("all");
   const heading = useRef<HTMLHeadingElement>(null);
-  const featured = storeProducts.find(item => item.id === "vampire")!;
+  const featured = findStoreProduct(featuredStoreProduct)!;
 
   useLayoutEffect(() => {
     heading.current?.focus();
@@ -128,7 +129,7 @@ export function PremiumStore({ l, avatar, age, initialProduct, owned = [], onPla
 
     {product ? <>
       <div className="store-product-hero" data-product={product.id} style={{ "--store-accent": product.accent } as CSSProperties}>
-        {product.category === "packs" && <img className="store-detail-art" src={art[product.id].image} alt="" />}
+        <div className="store-detail-art"><ProductArt product={product} eager /></div>
         <div className="store-product-pitch">
           <span>{storeCopy.oneTime[l]}</span>
           <p>{product.pitch[l]}</p>
@@ -148,19 +149,20 @@ export function PremiumStore({ l, avatar, age, initialProduct, owned = [], onPla
         <p>{product.entrance[l]}</p>
       </section>
     </> : <>
-      <div className="store-intro">
-        <h2>{storeCopy.heading[l]}</h2>
-        <p>{storeCopy.introduction[l]}</p>
-      </div>
       <div className="store-filter" aria-label={l === "bg" ? "Каталог" : "Catalog"}>
-        {storeCategories.map(tab => <button type="button" key={tab.id} aria-pressed={tab.id === category}
-          onClick={() => setCategory(tab.id)}>{tab.label[l]}</button>)}
+        {storeFilters.map(tab => <button type="button" key={tab.id} aria-pressed={tab.id === filter}
+          onClick={() => setFilter(tab.id)}>{tab.label[l]}</button>)}
       </div>
-      {category === "packs" && <StoreCard product={featured} l={l} featured onOpen={() => setSelected(featured.id)} />}
-      <div className="store-grid">
-        {storeProducts.filter(item => item.category === category && item.id !== featured.id).map(item =>
-          <StoreCard key={item.id} product={item} l={l} onOpen={() => setSelected(item.id)} />)}
-      </div>
+      {(filter === "all" || filter === "packs") && <StoreCard product={featured} l={l} featured
+        owned={owned.includes(featured.id)} onOpen={() => setSelected(featured.id)} />}
+      {storeSections.filter(section => filter === "all" || filter === section.id).map(section =>
+        <section className="store-shelf" key={section.id}>
+          <h2>{section.label[l]}</h2>
+          <div className="store-grid">
+            {section.products.map(id => <StoreCard key={id} product={findStoreProduct(id)!} l={l}
+              owned={owned.includes(id)} onOpen={() => setSelected(id)} />)}
+          </div>
+        </section>)}
     </>}
     <p className="store-preview-note"><Icon name="key" size={15} />{storeCopy.previewNote[l]}</p>
   </section>;
