@@ -15,8 +15,8 @@ import {Icon,MenuTitle,ageLabel,copy,money,town} from "./ui.tsx";
 
 type MenuControls = {onClose:()=>void;closeLabel:string;back?:boolean};
 
-export function Places({s,l,onHolidays,onMove,...menu}: MenuControls & {
-  s: GameState; l: Language; onHolidays: () => void; onMove: (city: City) => void;
+export function Places({s,l,onHolidays,onMove,onVampire,...menu}: MenuControls & {
+  s: GameState; l: Language; onHolidays: () => void; onMove: (city: City) => void; onVampire?: () => void;
 }) {
   const [selected, setSelected] = useState(s.city);
   const profile = cities[selected];
@@ -33,6 +33,9 @@ export function Places({s,l,onHolidays,onMove,...menu}: MenuControls & {
   const t = (bg: string, en: string) => copy(l, bg, en);
   return <>
     <header className="page-head"><MenuTitle {...menu}><h1>{t("Места", "Places")}</h1></MenuTitle></header>
+    {onVampire && <button type="button" className="secondary-button career-route-link" onClick={onVampire}>
+      <Icon name="eye" size={18}/>{l === "bg" ? "След полунощ" : "After Midnight"}<Icon name="next" size={14}/>
+    </button>}
     <div className="places-controls">
       <div className="city-field">
         <label htmlFor="places-city">{t("Град", "City")}</label>

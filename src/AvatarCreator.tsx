@@ -11,16 +11,17 @@ import { Icon, MenuTitle, copy, money, type IconName } from "./ui.tsx";
 import "./avatar.css";
 import "./newLife.css";
 
-type Props = { l: Language; vip: boolean; onVip: () => void; onClose: () => void; onStart: (draft: NewLifeDraft) => void };
+type Props = { l: Language; vip: boolean; onVip: () => void; onClose: () => void; nightAvailable?: boolean; onStart: (draft: NewLifeDraft, nightInheritance?: boolean) => void };
 type Editor = "appearance" | "disposition";
 const sampleSeed = () => globalThis.crypto?.getRandomValues(new Uint32Array(1))[0] ?? Date.now() >>> 0;
 
-export function AvatarCreator({ l, vip, onVip, onClose, onStart }: Props) {
+export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable }: Props) {
   const [seed, setSeed] = useState(sampleSeed);
   const [presentation, setPresentation] = useState<AvatarPresentation>("female");
   const [customName, setCustomName] = useState<string | null>(null);
   const [birthCity, setBirthCity] = useState<City>("tryavna");
   const [talent, setTalent] = useState<Talent>("none");
+  const [nightInheritance, setNightInheritance] = useState(false);
   const [wealthy, setWealthy] = useState(false);
   const [disposition, setDisposition] = useState<Disposition | null>(null);
   const [edited, setEdited] = useState<Partial<Record<AvatarPresentation, AvatarTraits>>>({});
@@ -71,7 +72,7 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart }: Props) {
   function start() {
     if (!normalized) return;
     onStart({ seed, city: birthCity, presentation, avatar: traits,
-      profile: { name: normalized, talent, vip, wealthy: vip && wealthy, disposition: vip ? disposition : null } });
+      profile: { name: normalized, talent, vip, wealthy: vip && wealthy, disposition: vip ? disposition : null } }, nightAvailable && nightInheritance);
   }
 
   return <section className="setup-life" aria-labelledby="new-life-heading">
@@ -120,6 +121,10 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart }: Props) {
       </div>
     </div>
 
+    {nightAvailable && <label className="secondary-button">
+      <input type="checkbox" checked={nightInheritance} onChange={event => setNightInheritance(event.target.checked)} />
+      {t("Нощно наследство", "Night inheritance")}
+    </label>}
     <section className="setup-vip" aria-labelledby="setup-vip-title">
       <div className="setup-vip-head">
         <h2 id="setup-vip-title">VIP</h2>

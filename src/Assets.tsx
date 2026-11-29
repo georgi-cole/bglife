@@ -56,11 +56,12 @@ function Transaction({ option, active, direct, l, onOpen, onConfirm }: {
 }
 
 type Props = {
-  life: GameState; l: Language; initialPage: "overview" | "funds"; onClose: () => void;
+  life: GameState; l: Language; initialPage: "overview" | "funds" | "property"; onClose: () => void;
+  onRentals?: () => void;
   onAction: (id: string) => Memory | undefined; onJournal: (entry: Memory) => void;
 };
 
-export function Assets({ life, l, initialPage, onClose, onAction, onJournal }: Props) {
+export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onRentals }: Props) {
   const [page, setPage] = useState<AssetPage>({ kind: initialPage });
   const [selected, setSelected] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<Memory | null>(null);
@@ -102,6 +103,9 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal }: P
         {t("Към дневника", "View in journal")}<Icon name="next" size={14}/>
       </button>
     </div>}
+    {page.kind === "property" && onRentals && <button type="button" className="secondary-button career-route-link" onClick={onRentals}>
+      <Icon name="home" size={18}/>{t("Имоти и наеми", "Property & Rentals")}<Icon name="next" size={14}/>
+    </button>}
     {data.note && <p className="asset-note">{data.note[l]}</p>}
     {data.summary && <dl className="asset-amount">
       <dt>{data.summary.label[l]}</dt><dd>{money(data.summary.value, l)}</dd>

@@ -1,3 +1,5 @@
+import { doPremiumAction } from "../../src/engine.ts";
+import { createLifeInSlot } from "../../src/premiumLives.ts";
 import { useMemo, useState } from "react";
 import {
   FlatList, Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch,
@@ -9,7 +11,6 @@ import {
   avatarPalettes, avatarPresets, getAvatarLook, type AvatarPresentation, type AvatarTraits,
 } from "../../src/avatar.ts";
 import { cities, cityIds, type City } from "../../src/cities.ts";
-import { hasStartedLife, newProfileLife, startCareerLife } from "../../src/engine.ts";
 import { automaticAppearance, generatedName, talents, validName, type Talent } from "../../src/lifeProfile.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
@@ -92,13 +93,14 @@ function AvatarEditor({ language, appearance, onChange }: {
   );
 }
 
-export function NewLifeScreen({ navigation }: NativeStackScreenProps<Screens, "NewLife">) {
-  const { language, saving, updateSession } = useGame();
+export function NewLifeScreen({ navigation, route }: NativeStackScreenProps<Screens, "NewLife">) {
+  const { language, saving, updateSession, premiumOwned } = useGame();
   const [seed] = useState(() => Math.floor(Math.random() * 2 ** 32));
   const [name, setName] = useState("");
   const [presentation, setPresentation] = useState<AvatarPresentation>("female");
   const [city, setCity] = useState<City>("tryavna");
   const [talent, setTalent] = useState<Talent>("none");
+  const [nightInheritance, setNightInheritance] = useState(false);
   const [vip, setVip] = useState(false);
   const [cityPicker, setCityPicker] = useState(false);
   const [appearance, setAppearance] = useState(() => newbornAppearance("female", seed));
@@ -115,13 +117,16 @@ export function NewLifeScreen({ navigation }: NativeStackScreenProps<Screens, "N
   async function startLife() {
     if (!normalizedName) return;
     Keyboard.dismiss();
-    const started = await updateSession(current => ({
-      life: startCareerLife(newProfileLife({
+    const slot = route.params?.vipSlot;
+    if (slot !== undefined && !premiumOwned.includes("vip")) return;
+    const started = await updateSession(current => {
+      const next = createLifeInSlot(current, {
         seed, presentation, city, avatar: appearance,
         profile: { name: normalizedName, talent, vip, wealthy: false, disposition: null },
-      })),
-      album: hasStartedLife(current.life) ? [...current.album, current.life] : current.album,
-    }));
+      }, slot);
+      if (next === current || !nightInheritance) return next;
+      return { ...next, life: doPremiumAction(next.life, "vampire", "vampire.origin.legacy", premiumOwned) };
+    });
     if (started) navigation.replace("Journal");
   }
 
@@ -168,6 +173,8 @@ export function NewLifeScreen({ navigation }: NativeStackScreenProps<Screens, "N
               ))}
             </View>
           </View>
+          {premiumOwned.includes("vampire") && <Chip label={t("Нощно наследство", "Night inheritance")}
+            selected={nightInheritance} onPress={() => setNightInheritance(value => !value)} />}
           <View style={base.card}>
             <Pressable style={styles.vipRow} onPress={() => setVip(value => !value)}
               accessibilityRole="switch" accessibilityState={{ checked: vip }}

@@ -53,6 +53,8 @@ export function AssetsScreen({ navigation, route }: NativeStackScreenProps<Scree
 
   return <SafeAreaView style={base.page} edges={["bottom"]}>
     <ScrollView contentContainerStyle={[base.scroll, styles.scroll]}>
+      {page.kind === "property" && <Button secondary label={t("Имоти и наеми", "Property & Rentals")}
+        onPress={() => navigation.navigate("Premium", { id: "rentals" })} />}
       {receipt && <View style={[base.card, styles.receipt]} accessibilityLiveRegion="polite">
         <Text style={base.section}>{receipt.title[language]}</Text>
         <Text style={base.muted}>{receipt.text[language]}</Text>

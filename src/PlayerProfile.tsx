@@ -139,7 +139,9 @@ const birthdays = {
   en: new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }),
 };
 
-export function PlayerProfile({ life, l, onAesthetics }: { life: GameState; l: Language; onAesthetics: () => void }) {
+export function PlayerProfile({ life, l, onAesthetics, onWardrobe }: {
+  life: GameState; l: Language; onAesthetics: () => void; onWardrobe: () => void;
+}) {
   const [tree, setTree] = useState(false);
   const { family, pets } = life.lifeSystems;
   const birthday = playerBirthday(life);
@@ -185,6 +187,9 @@ export function PlayerProfile({ life, l, onAesthetics }: { life: GameState; l: L
       </dl>
       {!life.finished && <button type="button" className="secondary-button profile-aesthetics" onClick={onAesthetics}>
         <Icon name="sparkle" size={15}/>{copy(l, "Визия и грижа", "Aesthetics")}
+      </button>}
+      {!life.finished && <button type="button" className="secondary-button profile-aesthetics" onClick={onWardrobe}>
+        <Icon name="bag" size={15}/>{copy(l, "Гардероб", "Wardrobe")}
       </button>}
     </>}
   </>;

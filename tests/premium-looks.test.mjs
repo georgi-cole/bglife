@@ -1,0 +1,211 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { avatarPalettes, defaultAvatar, defaultMaleAvatar, getAvatarLook, getAvatarTreatments } from "../src/avatar.ts";
+import { drawAvatar } from "../src/avatarArt.ts";
+import { decodeSave, doAction, doPremiumAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { applyLooks, currentWardrobe, getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, looksPrice, looksView, wearWardrobe } from "../src/premiumLooks.ts";
+import { wardrobeCollections } from "../src/premiumWardrobe.ts";
+
+function character(age = 45, avatar = defaultAvatar) {
+  return { ...newLife(783128, avatar, "sofia"), age, cash: 200_000 };
+}
+
+function withLooks(life, update) {
+  assert.ok(update);
+  return {
+    ...life,
+    cash: life.cash + (update.cashDelta ?? 0),
+    premium: { ...life.premium, aesthetics: update.state },
+  };
+}
+
+function portraitSignature(look, region) {
+  const operations = [];
+  const painter = Object.fromEntries(["save", "restore", "translate", "scale", "setOpacity", "clip",
+    "fillPath", "strokePath", "fillEllipse", "fillRect"]
+    .map(name => [name, (...args) => operations.push([name, ...args])]));
+  drawAvatar(painter, look, region, 152);
+  return JSON.stringify(operations);
+}
+
+test("every named aesthetics procedure visibly applies over a wardrobe and expires at the next birthday", () => {
+  for (const avatar of [defaultAvatar, defaultMaleAvatar]) {
+    const presentation = avatar.presentation ?? "female";
+    const outfit = wardrobeCollections[presentation].find(piece => piece.slot === "outfit");
+    const base = character(45, avatar);
+    const inWardrobe = withLooks(base, wearWardrobe(base, undefined, outfit.id, presentation));
+    const original = getLifeAvatarLook(inWardrobe);
+    for (const id of ["lip-filler", "lip-filler-defined", "cheek-contour", "botox", "extensions", "lashes", "brows"]) {
+      assert.ok(looksView(inWardrobe).actions.find(action => action.id === id && !action.disabled), id);
+      const preview = getLifeAvatarLook(inWardrobe, { previewProcedure: id });
+      const update = applyLooks(inWardrobe, inWardrobe.premium.aesthetics, id);
+      const changed = withLooks(inWardrobe, update);
+      const current = getLifeAvatarLook(changed);
+      assert.equal(changed.cash, inWardrobe.cash - looksPrice(id));
+      assert.deepEqual(changed.avatar, avatar);
+      assert.deepEqual(changed.stats, base.stats);
+      assert.deepEqual(current.traits, original.traits);
+      assert.deepEqual(current.wardrobe, original.wardrobe);
+      assert.deepEqual(current, preview);
+      for (const region of ["portrait", "badge"]) {
+        assert.notEqual(portraitSignature(current, region), portraitSignature(original, region), id + " " + region);
+      }
+      assert.equal(applyLooks(changed, changed.premium.aesthetics, id), null, id);
+      const nextYear = { ...changed, age: 46, premium: JSON.parse(JSON.stringify(changed.premium)) };
+      assert.deepEqual(getLifeAvatarLook(nextYear), getLifeAvatarLook({ ...inWardrobe, age: 46 }));
+      assert.equal(looksView(nextYear).facts.length, 0);
+    }
+  }
+});
+
+test("salon and injectables have independent age and eligibility checks", () => {
+  const minor = character(17);
+  const teenSalon = applyLooks(minor, undefined, "lashes");
+  assert.ok(teenSalon);
+  assert.equal(applyLooks(minor, undefined, "lip-filler"), null);
+  assert.equal(applyLooks(character(12), undefined, "lashes"), null);
+  assert.ok(applyLooks(character(18), undefined, "lip-filler"));
+  assert.equal(applyLooks({ ...character(18), cash: 20_000 }, undefined, "lip-filler"), null);
+  assert.equal(applyLooks({ ...character(18), stats: { ...minor.stats, health: 59 } }, undefined, "botox"), null);
+  const pregnancy = { ...character(25), lifeSystems: {
+    ...minor.lifeSystems,
+    reproduction: { ...minor.lifeSystems.reproduction, pregnancy: { mother: { id: "player" } } },
+  } };
+  assert.equal(applyLooks(pregnancy, undefined, "cheek-contour"), null);
+  assert.ok(applyLooks(pregnancy, undefined, "brows"));
+  assert.equal(applyLooks(character(), undefined, "__proto__"), null);
+});
+
+test("wardrobe saves exact collection pieces and allows mixing without rewriting the avatar", () => {
+  for (const [presentation, pieces] of Object.entries(wardrobeCollections)) {
+    const baseAvatar = presentation === "female" ? defaultAvatar : defaultMaleAvatar;
+    for (const age of [13, 18, 35, 65, 251]) {
+      const base = character(age, { ...baseAvatar, skin: avatarPalettes.skin.at(-1).id });
+      let life = base;
+      for (const item of pieces) {
+        life = withLooks(life, wearWardrobe(life, life.premium?.aesthetics, item.id, presentation));
+        assert.equal(currentWardrobe(life)[item.slot], item.id);
+        assert.equal(getLifeAvatarLook(life).wardrobe[item.slot], item.id);
+        assert.equal(wearWardrobe(life, life.premium.aesthetics, item.id, presentation === "female" ? "male" : "female"), null);
+      }
+      assert.equal(Object.keys(currentWardrobe(life)).length, 5);
+      assert.deepEqual(life.avatar, base.avatar);
+    }
+  }
+});
+
+test("extensions conflict with short cuts and legacy filler keeps its second year", () => {
+  const shortLife = character(24, { ...defaultMaleAvatar, hair: "buzz" });
+  assert.equal(applyLooks(shortLife, undefined, "extensions"), null);
+  const longLife = withLooks(shortLife, wearWardrobe(shortLife, undefined, "loose-curtains", "male"));
+  const extended = withLooks(longLife, applyLooks(longLife, longLife.premium.aesthetics, "extensions"));
+  assert.ok(getLifeAvatarLook(extended).procedures.extensions);
+  assert.equal(wearWardrobe(extended, extended.premium.aesthetics, "textured-crop", "male"), null);
+  assert.equal(getLifeAvatarLook(extended, { wardrobe: { hair: "textured-crop" } }).procedures.extensions, false);
+  const legacy = { ...character(36), history: [{ kind: "action", id: "aesthetics.filler", age: 35 }] };
+  assert.ok(getAvatarTreatments(legacy.history, 36).some(treatment => treatment.effect === "volume"));
+  assert.ok(getLifeAvatarLook(legacy).lipVolume > getAvatarLook(legacy.avatar, 36).lipVolume);
+  assert.deepEqual(getLifeAvatarLook({ ...legacy, age: 37 }), getLifeAvatarLook(character(37)));
+});
+
+
+test("visible acting contracts delay appearance appointments while voice work leaves them available", () => {
+  const life = character(28);
+  const filmed = { ...life, premium: { actor: { contract: { medium: "screen" } } } };
+  assert.equal(applyLooks(filmed, undefined, "brows"), null);
+  assert.match(looksView(filmed).actions.find(action => action.id === "brows").disabled.en, /contract/);
+  assert.equal(looksNeedsAppearanceApproval(filmed), true);
+  const negotiated = { ...filmed, premium: { actor: { contract: { medium: "screen", allowAppearanceChange: true } } } };
+  assert.equal(looksNeedsAppearanceApproval(negotiated), false);
+  assert.ok(applyLooks(negotiated, undefined, "brows"));
+  assert.equal(applyLooks(negotiated, undefined, "brows", 1), null);
+  const voice = { ...life, premium: { actor: { contract: { medium: "voice" } } } };
+  assert.ok(applyLooks(voice, undefined, "brows"));
+  const stage = { ...life, premium: { actor: { contract: { medium: "theatre" } } } };
+  assert.ok(applyLooks(stage, undefined, "brows"));
+  assert.equal(applyLooks(stage, undefined, "brows", 1), null);
+});
+
+test("Kravolak appearance ages slowly while appointments expire on the chronological birthday", () => {
+  const life = { ...character(79), premium: { vampire: { awakenedAt: 25 } } };
+  assert.equal(getLifeAvatarLook(life).stage.id, "youngAdult");
+  const treated = withLooks(life, applyLooks(life, undefined, "botox"));
+  assert.equal(getLifeAvatarLook(treated).procedures.lines, true);
+  const nextYear = { ...treated, age: 80 };
+  assert.equal(getLifeAvatarLook(nextYear).stage.id, "youngAdult");
+  assert.equal(getLifeAvatarLook(nextYear).procedures.lines, false);
+});
+
+test("normal game commands check each entitlement and reconstruct the visible look after save and aging", () => {
+  let life = startCareerLife(newLife(783128, defaultAvatar, "sofia"));
+  for (let year = 0; year < 18; year++) life = playYear(life);
+  assert.equal(life.age, 18);
+  const owned = ["after-eight-female", "aesthetics"];
+  assert.equal(doPremiumAction(life, "aesthetics", "lip-filler", ["after-eight-female"]), life);
+  assert.equal(doPremiumAction(life, "after-eight-male", "loose-curtains", owned), life);
+  const dressed = doPremiumAction(life, "after-eight-female", "plum-line", owned);
+  assert.equal(currentWardrobe(dressed).makeup, "plum-line");
+  const styled = doPremiumAction(dressed, "aesthetics", "lip-filler-defined", owned);
+  assert.equal(styled.cash, life.cash - looksPrice("lip-filler-defined"));
+  const reloaded = decodeSave(encodeSave(styled));
+  assert.ok(reloaded);
+  assert.deepEqual(getLifeAvatarLook(reloaded), getLifeAvatarLook(styled));
+  const aged = playYear(reloaded);
+  assert.equal(aged.age, 19);
+  assert.equal(getLifeAvatarLook(aged).procedures.lips, 0);
+  assert.equal(getLifeAvatarLook(aged).wardrobe.makeup, "plum-line");
+});
+
+test("incompatible hair offers two before-and-after styles with one charge and restores the original hair", () => {
+  const cases = [
+    [defaultAvatar, "bun", "female", ["extensions.silk-wave", "extensions.city-layers"]],
+    [defaultMaleAvatar, "buzz", "male", ["extensions.loose-curtains", "extensions.brushed-back"]],
+  ];
+  for (const [avatar, hair, presentation, styles] of cases) {
+    const life = character(37, { ...avatar, hair });
+    const shortHairId = presentation === "female" ? "low-knot" : "textured-crop";
+    const original = withLooks(life, wearWardrobe(life, undefined, shortHairId, presentation));
+    assert.ok(looksView(original).actions.find(action => action.id === "extensions").disabled);
+    assert.deepEqual(looksView(original).actions.filter(action => action.id.startsWith("extensions.")).map(action => action.id), styles);
+    assert.equal(looksView(original, undefined, 1).actions.some(action => action.id.startsWith("extensions.")), false);
+    assert.equal(applyLooks(original, original.premium.aesthetics, styles[0], 1), null);
+    const comparison = looksComparison(original, styles[0]);
+    assert.equal(comparison.before.wardrobe.hair, shortHairId);
+    assert.equal(comparison.after.wardrobe.hair, styles[0].split(".")[1]);
+    assert.equal(comparison.after.procedures.extensions, true);
+    assert.equal(comparison.before.hair, comparison.after.hair);
+    const applied = withLooks(original, applyLooks(original, original.premium.aesthetics, styles[0]));
+    assert.deepEqual(getLifeAvatarLook(applied), comparison.after);
+    assert.equal(applied.cash, original.cash - looksPrice("extensions"));
+    assert.equal(currentWardrobe(applied).hair, shortHairId);
+    assert.equal(applyLooks(applied, applied.premium.aesthetics, styles[1]), null);
+    const birthday = { ...applied, age: 38 };
+    assert.equal(getLifeAvatarLook(birthday).procedures.extensions, false);
+    assert.equal(getLifeAvatarLook(birthday).wardrobe.hair, shortHairId);
+  }
+});
+
+test("partial pregnancy turns and a cancelled or unopened preview leave the same earnings and effects", () => {
+  const life = character(30);
+  const before = encodeSave(life);
+  const comparison = looksComparison(life, "lashes");
+  assert.notDeepEqual(comparison.before, comparison.after);
+  assert.equal(encodeSave(life), before);
+  const applied = withLooks(life, applyLooks(life, undefined, "lashes"));
+  const pregnancy = { mother: { id: "player" }, gestation: 2 };
+  const during = { ...applied, lifeSystems: {
+    ...applied.lifeSystems, reproduction: { ...applied.lifeSystems.reproduction, pregnancy },
+  } };
+  assert.equal(getLifeAvatarLook(during).procedures.lashes, true);
+  assert.equal(getLifeAvatarLook({ ...during, age: during.age + 1 }).procedures.lashes, false);
+});
+
+test("moving through the normal game action preserves the specific wardrobe item after restart", () => {
+  let life = startCareerLife(newLife(783128, defaultAvatar, "sofia"));
+  for (let year = 0; year < 18; year++) life = playYear(life);
+  const dressed = doPremiumAction(life, "after-eight-female", "plum-line", ["after-eight-female"]);
+  const moved = doAction(dressed, "move.varna");
+  assert.equal(moved.city, "varna");
+  assert.equal(currentWardrobe(moved).makeup, "plum-line");
+  assert.equal(currentWardrobe(decodeSave(encodeSave(moved))).makeup, "plum-line");
+});

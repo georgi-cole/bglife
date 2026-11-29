@@ -14,7 +14,7 @@ const cover = require("../../public/art/tryavna.webp");
 const maxBackupBytes = 24 * 1024 * 1024;
 
 export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home">) {
-  const { session, language, notice, dismissNotice } = useGame();
+  const { session, language, notice, dismissNotice, premiumOwned } = useGame();
   const life = session.life;
   const hasLife = hasStartedLife(life);
   const text = labels(language);
@@ -52,6 +52,9 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
               <Button label={text.newLife} secondary onPress={() => navigation.navigate("NewLife")} testID="new-life" />
             </>
           ) : <Button label={text.newLife} onPress={() => navigation.navigate("NewLife")} testID="new-life" />}
+          {premiumOwned.includes("vip") && <Button label={t("Животи", "Lives")} secondary
+            onPress={() => navigation.navigate("Premium", { id: "vip" })} />}
+          <Button label={t("Магазин", "Store")} secondary onPress={() => navigation.navigate("Store")} testID="open-store" />
           <View style={styles.shortcuts}>
             <Button label={text.album} secondary style={styles.shortcut} onPress={() => navigation.navigate("Album")} testID="open-album" />
             <Button label={text.settings} secondary style={styles.shortcut} onPress={() => navigation.navigate("Settings")} testID="open-settings" />

@@ -11,7 +11,7 @@ type SaveRow = {
 };
 
 export async function openSaveStore() {
-  const db = await openDatabaseAsync("bglife.db");
+  const db = await openDatabaseAsync(process.env.EXPO_PUBLIC_PREMIUM_PLAYTEST === "1" ? "bglife-premium-playtest.db" : "bglife.db");
   try {
     await db.execAsync(`PRAGMA journal_mode = WAL;
       CREATE TABLE IF NOT EXISTS game (

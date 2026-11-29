@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, StatusBar, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { initialWindowMetrics, SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { assetTitle } from "../../src/assetMenu.ts";
+import { findStoreProduct, storeCopy } from "../../src/premiumStore.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
+import { usePremiumBilling } from "./premiumBilling";
+import { AgendaScreen } from "./AgendaScreen";
+import { PremiumScreen } from "./PremiumScreen";
 import { AssetsScreen } from "./AssetsScreen";
 import { Game, type Screens } from "./game";
 import { JournalScreen } from "./JournalScreen";
 import { NewLifeScreen } from "./NewLifeScreen";
 import { OccupationScreen } from "./OccupationScreen";
 import { AlbumScreen, HomeScreen, SettingsScreen } from "./Screens";
+import { StoreProductScreen, StoreScreen } from "./StoreScreen";
 import { openSaveStore, type SaveStore } from "./saveStore";
 import { base, Button, color, labels, translation } from "./ui";
 
@@ -23,7 +28,16 @@ const theme = {
   },
 };
 
+function StoreBackButton({ language, onPress }: { language: Language; onPress: () => void }) {
+  return <Pressable testID="store-go-back" accessibilityRole="button"
+    accessibilityLabel={translation(language, "Назад", "Back")} onPress={onPress}
+    style={styles.storeBack}>
+    <Text accessible={false} style={styles.storeArrow}>‹</Text>
+  </Pressable>;
+}
+
 function GameApp({ storage }: { storage: SaveStore }) {
+  const billing = usePremiumBilling();
   const [session, setSession] = useState(storage.session);
   const [language, setLanguage] = useState(storage.language);
   const [notice, setNotice] = useState(storage.notice);
@@ -68,7 +82,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   }
 
   return (
-    <Game.Provider value={{ session, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage }}>
+    <Game.Provider value={{ session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage }}>
       <NavigationContainer theme={theme}>
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",
@@ -84,6 +98,19 @@ function GameApp({ storage }: { storage: SaveStore }) {
           })} />
           <Stack.Screen name="Album" component={AlbumScreen} options={{ title: wording.album }} />
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: wording.settings }} />
+          <Stack.Screen name="Store" component={StoreScreen} options={({ navigation }) => ({
+            title: storeCopy.title[language],
+            headerLeft: () => <StoreBackButton language={language} onPress={() => navigation.goBack()} />,
+          })} />
+          <Stack.Screen name="Agenda" component={AgendaScreen}
+            options={{ title: translation(language, "Предстоящи", "Upcoming") }} />
+          <Stack.Screen name="Premium" component={PremiumScreen} options={({ route }) => ({
+            title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
+          })} />
+          <Stack.Screen name="StoreProduct" component={StoreProductScreen} options={({ route, navigation }) => ({
+            title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
+            headerLeft: () => <StoreBackButton language={language} onPress={() => navigation.goBack()} />,
+          })} />
         </Stack.Navigator>
       </NavigationContainer>
     </Game.Provider>
@@ -123,6 +150,9 @@ export function App() {
 }
 
 const styles = StyleSheet.create({
+  storeBack: { minWidth: 44, minHeight: 44, alignItems: "flex-start", justifyContent: "center", paddingLeft: 7 },
+  storeArrow: { color: color.green, fontSize: 34, lineHeight: 36 },
+
   launch: { alignItems: "center", justifyContent: "center", gap: 18 },
   error: { gap: 10, paddingHorizontal: 24, alignItems: "center" },
 });

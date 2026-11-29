@@ -1,5 +1,39 @@
 appId: com.georgicole.bglife.playtest
 ---
+- scrollUntilVisible:
+    element:
+      id: open-store
+    direction: DOWN
+- tapOn:
+    id: open-store
+- assertVisible:
+    id: premium-store
+- tapOn:
+    id: store-product-vampire
+- assertVisible:
+    id: store-product-details
+- assertVisible:
+    text: '^(Офертата е недостъпна\.|This offer is unavailable\.|Магазинът е временно недостъпен\.|The store is temporarily unavailable\.)$'
+- assertNotVisible:
+    id: buy-premium-product
+- scrollUntilVisible:
+    element:
+      text: '^(Използвай синтетичния запас|Use the synthetic supply)$'
+    direction: DOWN
+- tapOn:
+    text: '^(Използвай синтетичния запас|Use the synthetic supply)$'
+- assertVisible:
+    id: store-scene-outcome
+- tapOn:
+    id: store-go-back
+- waitForAnimationToEnd
+- assertVisible:
+    id: premium-store
+- tapOn:
+    id: store-go-back
+- waitForAnimationToEnd
+- assertVisible:
+    id: home-screen
 - tapOn:
     id: new-life
 - tapOn:

@@ -1,3 +1,4 @@
+import { vampirePersonActions } from "./premiumVampire.ts";
 import {useLayoutEffect,useRef,useState} from "react";
 import {currentCaregiver,relativeLabel,relativesOf,type KinRole,type Relative} from "./birthFamily.ts";
 import {AvatarPortrait} from "./AvatarPortrait.tsx";
@@ -133,8 +134,8 @@ function ActionRow({options,l,onClick}: {options:LifeActivityOption[];l:Language
   </button>;
 }
 
-export function People({s,l,onFamily,onClose,closeLabel,onActivity}: {
-  s:GameState;l:Language;onFamily:()=>void;onClose:()=>void;closeLabel:string;onActivity:(contact:PeopleId,options:LifeActivityOption[])=>void;
+export function People({s,l,onFamily,onClose,closeLabel,onActivity,onNight}: {
+  s:GameState;l:Language;onFamily:()=>void;onClose:()=>void;closeLabel:string;onActivity:(contact:PeopleId,options:LifeActivityOption[])=>void; onNight?:(action:string)=>void;
 }) {
   const [selected,setSelected]=useState<PeopleId|null>(null);
   const heading=useRef<HTMLHeadingElement>(null);
@@ -204,6 +205,8 @@ export function People({s,l,onFamily,onClose,closeLabel,onActivity}: {
         <h2 id="people-actions-title" className="people-group-heading">
           {t("Действия","Activities")}
         </h2>
+        {onNight && vampirePersonActions(s, s.premium?.vampire, person.id).map(action =>
+          <button type="button" key={action.id} className="secondary-button" onClick={() => onNight(action.id)}>{action.label[l]}</button>)}
         {[...actionRows].map(([key,options])=><div className="people-action-entry" key={key}>
           <ActionRow options={options} l={l} onClick={()=>onActivity(person.id,options)}/>
         </div>)}

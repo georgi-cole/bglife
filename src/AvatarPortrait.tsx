@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
-import { getAvatarLook, getAvatarTreatments, type AvatarLook } from "./avatar.ts";
+import type { AvatarLook } from "./avatar.ts";
+import { getLifeAvatarLook } from "./premiumLooks.ts";
 import { portraitPixels, type PortraitRegion } from "./avatarArt.ts";
 import { paintAvatar } from "./avatarCanvas.ts";
 import type { GameState } from "./engine.ts";
@@ -19,5 +20,5 @@ export function AvatarPortrait({ look, region = "portrait", className, label }: 
 }
 
 export function LifePortrait({ life, ...props }: PortraitProps & { life: GameState }) {
-  return <AvatarPortrait {...props} look={getAvatarLook(life.avatar, life.age, getAvatarTreatments(life.history, life.age))} />;
+  return <AvatarPortrait {...props} look={getLifeAvatarLook(life)} />;
 }
