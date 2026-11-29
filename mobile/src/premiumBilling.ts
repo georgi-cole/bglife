@@ -32,7 +32,7 @@ export function usePremiumBilling() {
   const [ready, setReady] = useState(false);
   const [problem, setProblem] = useState(false);
   const running = useRef(false);
-  const synchronize = useRef<(restore?: boolean) => Promise<ReturnType<typeof readStorePurchases>> | undefined>(undefined);
+  const synchronize = useRef<((restore?: boolean) => Promise<ReturnType<typeof readStorePurchases>>) | undefined>(undefined);
   const checkout = useRef<{ product: PremiumProduct; finish: (result: PurchaseResult | null) => void } | null>(null);
 
   useEffect(() => {
@@ -65,7 +65,8 @@ export function usePremiumBilling() {
       // The active inventory determines ownership. Finish only known, completed transactions.
       const unfinished = activeStore === "apple"
         ? await getPendingTransactionsIOS()
-        : purchases.filter(item => item.platform === "android" && !item.isAcknowledgedAndroid);
+        : purchases.filter(item => item.store === "google" &&
+          (!("isAcknowledgedAndroid" in item) || !item.isAcknowledgedAndroid));
       for (const purchase of unfinished) {
         if (active && purchase.store === activeStore && purchase.purchaseState === "purchased" &&
             snapshot.owned.some(id => storeIdentifier(id) === purchase.productId)) {
