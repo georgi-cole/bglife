@@ -36,8 +36,6 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 60
     environment: testflight
-    env:
-      EXPO_PUBLIC_REVENUECAT_IOS_SDK_KEY: ${{ vars.REVENUECAT_IOS_PUBLIC_SDK_KEY }}
     steps:
       - name: Check release credentials
         shell: bash

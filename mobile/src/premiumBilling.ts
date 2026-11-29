@@ -1,111 +1,136 @@
 import { useEffect, useRef, useState } from "react";
 import { AppState, Platform } from "react-native";
-import Storage from "expo-sqlite/kv-store";
-import Purchases, { PRODUCT_CATEGORY, PURCHASES_ERROR_CODE, type CustomerInfo, type PurchasesStoreProduct } from "react-native-purchases";
-import { applyVerifiedEntitlements, emptyBillingAccess, markAwaitingPurchase, premiumProducts, readVerifiedEntitlements, storeIdentifier } from "../../src/premiumCommerce.ts";
+import {
+  endConnection, ErrorCode, fetchProducts, finishTransaction, getAvailablePurchases,
+  getPendingTransactionsIOS, initConnection, purchaseErrorListener, purchaseUpdatedListener,
+  requestPurchase, restorePurchases, type Product,
+} from "expo-iap";
+import {
+  applyVerifiedEntitlements, emptyBillingAccess, markAwaitingPurchase,
+  premiumProducts, readStorePurchases, storeIdentifier,
+} from "../../src/premiumCommerce.ts";
 import { previewPremiumProducts } from "../../src/premiumAccess.ts";
 import type { PremiumProduct } from "../../src/premiumModel.ts";
 
 const playtest = process.env.EXPO_PUBLIC_PREMIUM_PLAYTEST === "1";
-const suppliedKey = Platform.OS === "ios" ? process.env.EXPO_PUBLIC_REVENUECAT_IOS_SDK_KEY
-  : Platform.OS === "android" ? process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_SDK_KEY : undefined;
-const isTestKey = suppliedKey?.startsWith("test_");
-const apiKey = isTestKey && !__DEV__ ? undefined : suppliedKey;
-const configuredMode = isTestKey ? "sandbox" : "store";
-let configured = false;
-
-type Offerings = Partial<Record<PremiumProduct, PurchasesStoreProduct>>;
+const store = Platform.OS === "ios" ? "apple" : Platform.OS === "android" ? "google" : undefined;
+const skus = premiumProducts.map(storeIdentifier);
+type Offers = Partial<Record<PremiumProduct, Product>>;
 export type PurchaseResult = "success" | "restored" | "cancelled" | "pending" | "unavailable" | "error";
+
+function checkoutError(error: unknown): PurchaseResult {
+  const code = error && typeof error === "object" && "code" in error ? error.code : undefined;
+  if (code === ErrorCode.UserCancelled) return "cancelled";
+  if (code === ErrorCode.Pending || code === ErrorCode.DeferredPayment) return "pending";
+  return "error";
+}
 
 export function usePremiumBilling() {
   const [access, setAccess] = useState(emptyBillingAccess);
-  const [synced, setSynced] = useState(false);
-  const [observationKey, setObservationKey] = useState<string>();
-  const [offers, setOffers] = useState<Offerings>({});
+  const [offers, setOffers] = useState<Offers>({});
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
   const [problem, setProblem] = useState(false);
   const running = useRef(false);
-  const mostRecent = useRef(0);
-  const previouslySeen = useRef<readonly PremiumProduct[]>([]);
-
-  function receive(info: CustomerInfo) {
-    const result = info.entitlements.verification;
-    const verified = result === Purchases.VERIFICATION_RESULT.VERIFIED || result === Purchases.VERIFICATION_RESULT.VERIFIED_ON_DEVICE
-      || (configuredMode === "sandbox" && result === Purchases.VERIFICATION_RESULT.NOT_REQUESTED);
-    const owned = readVerifiedEntitlements(info.entitlements.active, verified);
-    const request = Date.parse(info.requestDate);
-    if (owned && (!Number.isFinite(request) || request >= mostRecent.current)) {
-      if (Number.isFinite(request)) mostRecent.current = request;
-      setAccess(current => applyVerifiedEntitlements({
-        ...current, revoked: [...new Set([...current.revoked, ...previouslySeen.current])],
-      }, owned));
-      setSynced(true);
-    }
-    return owned;
-  }
+  const synchronize = useRef<(restore?: boolean) => Promise<ReturnType<typeof readStorePurchases>> | undefined>(undefined);
+  const checkout = useRef<{ product: PremiumProduct; finish: (result: PurchaseResult | null) => void } | null>(null);
 
   useEffect(() => {
-    if (playtest || !apiKey) return;
+    if (playtest || !store) return;
+    const activeStore = store;
     let active = true;
-    async function refresh(invalidate = false) {
+    let connected = false;
+    let updates: ReturnType<typeof purchaseUpdatedListener> | undefined;
+    let errors: ReturnType<typeof purchaseErrorListener> | undefined;
+    let operations: Promise<unknown> = Promise.resolve();
+
+    function enqueue<T>(work: () => Promise<T>): Promise<T> {
+      const result = operations.then(work);
+      operations = result.catch(() => {});
+      return result;
+    }
+
+    const reconcile = (restore = false) => enqueue(async () => {
+      if (!active || !connected) throw new Error("Store connection unavailable");
+      if (restore) await restorePurchases();
+      const purchases = await getAvailablePurchases({ onlyIncludeActiveItemsIOS: true });
+      const snapshot = readStorePurchases(purchases, activeStore);
+      if (active) {
+        setAccess(current => {
+          const next = applyVerifiedEntitlements(current, snapshot.owned);
+          return { ...next, pending: activeStore === "apple" && !restore ? next.pending : snapshot.pending };
+        });
+      }
+
+      // The active inventory determines ownership. Finish only known, completed transactions.
+      const unfinished = activeStore === "apple"
+        ? await getPendingTransactionsIOS()
+        : purchases.filter(item => item.platform === "android" && !item.isAcknowledgedAndroid);
+      for (const purchase of unfinished) {
+        if (active && purchase.store === activeStore && purchase.purchaseState === "purchased" &&
+            snapshot.owned.some(id => storeIdentifier(id) === purchase.productId)) {
+          await finishTransaction({ purchase, isConsumable: false });
+        }
+      }
+      return snapshot;
+    });
+
+    const refresh = async () => {
       try {
-        if (invalidate) await Purchases.invalidateCustomerInfoCache();
-        const [products, info] = await Promise.all([
-          Purchases.getProducts(premiumProducts.map(storeIdentifier), PRODUCT_CATEGORY.NON_SUBSCRIPTION),
-          Purchases.getCustomerInfo(),
-        ]);
+        if (!connected) {
+          if (!await initConnection()) throw new Error("Store connection unavailable");
+          connected = true;
+          if (!active) return;
+          updates = purchaseUpdatedListener(purchase => {
+            const current = checkout.current;
+            void reconcile().then(snapshot => {
+              if (current && storeIdentifier(current.product) === purchase.productId) {
+                if (snapshot.owned.includes(current.product)) current.finish("success");
+                else if (snapshot.pending.includes(current.product)) current.finish("pending");
+              }
+            }).catch(() => { if (active) setProblem(true); });
+          });
+          errors = purchaseErrorListener(error => checkout.current?.finish(checkoutError(error)));
+          synchronize.current = reconcile;
+          setReady(true);
+        }
+        const products = await fetchProducts({ skus, type: "in-app" });
         if (!active) return;
-        const catalog: Offerings = {};
+        const catalog: Offers = {};
         for (const id of premiumProducts) {
-          const product = products.find(item => item.identifier === storeIdentifier(id));
-          if (product) catalog[id] = product;
+          const item = products?.find(product => product.type === "in-app" && product.id === storeIdentifier(id));
+          if (item?.type === "in-app") catalog[id] = item;
         }
         setOffers(catalog);
-        setProblem(receive(info) === null);
-        setReady(true);
-      } catch { if (active) setProblem(true); }
-    }
-    try {
-      if (!configured) {
-        Purchases.configure({ apiKey, entitlementVerificationMode: Purchases.ENTITLEMENT_VERIFICATION_MODE.INFORMATIONAL });
-        configured = true;
+        setProblem(Object.keys(catalog).length === 0);
+      } catch {
+        if (active) setProblem(true);
       }
-      setReady(true);
-    } catch { setProblem(true); return; }
-    async function loadObservations() {
-      try {
-        const user = await Purchases.getAppUserID();
-        const key = "premium.billing." + configuredMode + "." + user;
-        const raw = await Storage.getItem(key);
-        if (!active) return;
-        if (raw) {
-          const data: { pending?: unknown; seen?: unknown } = JSON.parse(raw);
-          function asProducts(items: unknown): PremiumProduct[] {
-            return Array.isArray(items) ? premiumProducts.filter(id => items.includes(id)) : [];
-          }
-          previouslySeen.current = asProducts(data.seen);
-          setAccess(current => ({ ...current, pending: asProducts(data.pending).filter(id => !current.owned.includes(id)) }));
-        }
-        setObservationKey(key);
-      } catch { /* Store ownership still comes from the verified SDK response. */ }
-      finally { if (active) void refresh(); }
+    };
+
+    function refreshStore() {
+      void enqueue(refresh).then(() => {
+        if (active && connected) return reconcile();
+      }).catch(() => { if (active) setProblem(true); });
     }
-    const update = (info: CustomerInfo) => { if (active) receive(info); };
-    Purchases.addCustomerInfoUpdateListener(update);
-    void loadObservations();
-    const resume = AppState.addEventListener("change", state => { if (state === "active") void refresh(true); });
-    return () => { active = false; resume.remove(); Purchases.removeCustomerInfoUpdateListener(update); };
+
+    refreshStore();
+    const resume = AppState.addEventListener("change", state => {
+      if (state === "active") refreshStore();
+    });
+    return () => {
+      active = false;
+      updates?.remove();
+      errors?.remove();
+      resume.remove();
+      checkout.current?.finish("unavailable");
+      synchronize.current = undefined;
+      void operations.then(() => connected ? endConnection() : undefined).catch(() => {});
+    };
   }, []);
 
-  useEffect(() => {
-    if (!observationKey || !synced) return;
-    const data = JSON.stringify({ pending: access.pending, seen: [...access.owned, ...access.revoked] });
-    void Storage.setItem(observationKey, data).catch(() => {});
-  }, [access, observationKey, synced]);
-
   async function run(operation: () => Promise<PurchaseResult>): Promise<PurchaseResult> {
-    if (!apiKey || !ready || running.current || playtest) return "unavailable";
+    if (!ready || running.current || playtest) return "unavailable";
     running.current = true;
     setBusy(true);
     try { return await operation(); }
@@ -116,41 +141,60 @@ export function usePremiumBilling() {
   function purchase(id: PremiumProduct) {
     return run(async () => {
       const product = offers[id];
-      if (!product) return "unavailable";
+      if (!product || !synchronize.current) return "unavailable";
       if (access.owned.includes(id)) return "success";
+      if (store === "google" && access.pending.includes(id)) return "pending";
+
+      let finish!: (result: PurchaseResult | null) => void;
+      const outcome = new Promise<PurchaseResult | null>(resolve => { finish = resolve; });
+      const attempt = { product: id, finish };
+      checkout.current = attempt;
+      let timer: ReturnType<typeof setTimeout> | undefined;
       try {
-        const { customerInfo } = await Purchases.purchaseStoreProduct(product);
-        const owned = receive(customerInfo);
-        if (owned === null) return "error";
-        if (owned.includes(id)) return "success";
-        setAccess(current => markAwaitingPurchase(current, id));
-        return "pending";
-      } catch (error) {
-        const issue = error && typeof error === "object" ? error as { code?: string; userCancelled?: boolean } : {};
-        if (issue.userCancelled || issue.code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return "cancelled";
-        if (issue.code === PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR) {
+        const sku = storeIdentifier(id);
+        const offerToken = product.platform === "android"
+          ? product.discountOffers?.find(offer => offer.displayPrice === product.displayPrice)?.offerTokenAndroid
+          : undefined;
+        const request = requestPurchase({
+          type: "in-app",
+          request: { apple: { sku }, google: { skus: [sku], offerToken } },
+        }).then(
+          () => {
+            // Store results are delivered through the listener. The request can resolve first.
+            if (checkout.current === attempt) timer = setTimeout(() => finish(null), 5000);
+            return outcome;
+          },
+          error => checkoutError(error),
+        );
+        const result = await Promise.race([request, outcome]);
+        if (result === "success" || result === "cancelled" || result === "unavailable") return result;
+        const snapshot = await synchronize.current();
+        if (snapshot.owned.includes(id)) return "success";
+        if (result === "pending" || snapshot.pending.includes(id)) {
           setAccess(current => markAwaitingPurchase(current, id));
           return "pending";
         }
         return "error";
+      } finally {
+        if (timer) clearTimeout(timer);
+        if (checkout.current === attempt) checkout.current = null;
       }
     });
   }
 
   function restore() {
     return run(async () => {
-      const owned = receive(await Purchases.restorePurchases());
-      if (owned === null) return "error";
-      setAccess(current => ({ ...current, pending: [] }));
+      if (!synchronize.current) return "unavailable";
+      await synchronize.current(true);
       return "restored";
     });
   }
 
   return {
-    mode: playtest ? "playtest" as const : apiKey ? configuredMode : "preview" as const,
+    mode: playtest ? "playtest" as const : store ? "store" as const : "preview" as const,
     owned: playtest ? previewPremiumProducts : access.owned,
     pending: access.pending, revoked: access.revoked,
-    price: (id: PremiumProduct) => offers[id]?.priceString,
+    price: (id: PremiumProduct) => offers[id]?.displayPrice,
     ready, problem, busy, purchase, restore,
   };
 }

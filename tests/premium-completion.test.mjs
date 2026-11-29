@@ -4,8 +4,8 @@ import { advance, advanceToNextEvent, decodeSave, doPremiumAction, encodeSave, n
 import { agendaExpiries, orderAgenda } from "../src/premiumAgenda.ts";
 import { familyOriginEvents, validateEventCatalog } from "../src/premiumEventCatalog.ts";
 import { premiumAgenda } from "../src/premiumGameplay.ts";
-import { applyVerifiedEntitlements, emptyBillingAccess, entitlementIdentifier, markAwaitingPurchase, premiumProducts,
-  readVerifiedEntitlements, storeIdentifier } from "../src/premiumCommerce.ts";
+import { applyVerifiedEntitlements, emptyBillingAccess, markAwaitingPurchase, premiumProducts,
+  readStorePurchases, storeIdentifier } from "../src/premiumCommerce.ts";
 
 const text = (bg, en = bg) => ({ bg, en });
 const row = (id, priority, dueAge, extra = {}) => ({
@@ -57,24 +57,31 @@ test("adult VIP studio branches open in the same life, resolve once, and reprodu
   assert.ok(advance(life).history.some(entry => entry.id === "agenda-expired-vip.studio.first-order"));
 });
 
-test("store ownership is per SKU, accepts only verified entitlements, and handles pending, refund and restoration", () => {
+test("native store ownership is per SKU and handles pending, refund and restoration", () => {
   assert.equal(new Set(premiumProducts.map(storeIdentifier)).size, 10);
   let access = markAwaitingPurchase(emptyBillingAccess, "writer");
   assert.deepEqual(access.pending, ["writer"]);
   assert.deepEqual(access.owned, []);
-  const active = {
-    [entitlementIdentifier("writer")]: { isActive: true, productIdentifier: storeIdentifier("writer") },
-    [entitlementIdentifier("actor")]: { isActive: true, productIdentifier: storeIdentifier("writer") },
-    [entitlementIdentifier("aesthetics")]: { isActive: false, productIdentifier: storeIdentifier("aesthetics") },
-  };
-  assert.equal(applyVerifiedEntitlements(access, readVerifiedEntitlements(active, false)), access);
-  access = applyVerifiedEntitlements(access, readVerifiedEntitlements(active, true));
+  const writer = { store: "apple", productId: storeIdentifier("writer"), purchaseState: "purchased", purchaseToken: "writer-proof" };
+  const rows = [
+    writer,
+    { ...writer, store: "google", productId: storeIdentifier("actor") },
+    { ...writer, productId: "different.game.vip" },
+    { ...writer, productId: storeIdentifier("vip"), purchaseToken: null },
+    { ...writer, productId: storeIdentifier("aesthetics"), revocationDateIOS: 1 },
+    { ...writer, productId: storeIdentifier("vampire"), purchaseState: "pending" },
+  ];
+  const snapshot = readStorePurchases(rows, "apple");
+  assert.deepEqual(snapshot, { owned: ["writer"], pending: ["vampire"] });
+  assert.deepEqual(readStorePurchases(rows, "google"), { owned: ["actor"], pending: [] });
+  assert.equal(applyVerifiedEntitlements(access, null), access);
+  access = applyVerifiedEntitlements(access, snapshot.owned);
   assert.deepEqual(access.owned, ["writer"]);
   assert.deepEqual(access.pending, []);
-  access = applyVerifiedEntitlements(access, []);
+  access = applyVerifiedEntitlements(access, readStorePurchases([], "apple").owned);
   assert.deepEqual(access.revoked, ["writer"]);
   assert.deepEqual(access.owned, []);
-  access = applyVerifiedEntitlements(access, readVerifiedEntitlements(active, true));
+  access = applyVerifiedEntitlements(access, snapshot.owned);
   assert.deepEqual(access.owned, ["writer"]);
   assert.deepEqual(access.revoked, []);
 });

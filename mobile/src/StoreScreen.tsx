@@ -40,7 +40,7 @@ function StoreCard({ product, l, onPress, featured }: { product: StoreProduct; l
         <Text style={[styles.cardName, featured && styles.featuredName]}>{product.name[l]}</Text>
         <Text style={[styles.cardPitch, featured && styles.featuredPitch]}>{product.pitch[l]}</Text>
       </View>
-      <Text accessible={false} style={[styles.arrow, featured && styles.featuredArrow, featured && { color: product.accent }]}>›</Text>
+      <Text accessible={false} style={[styles.arrow, featured && styles.featuredArrow, featured && { color: product.accent }]}>></Text>
     </Pressable>
   );
 }
@@ -51,11 +51,10 @@ function RestorePurchases() {
   const t = (bg: string, en: string) => translation(language, bg, en);
   if (billing.mode === "preview" || billing.mode === "playtest") return <Text style={styles.previewNote}>{storeCopy.previewNote[language]}</Text>;
   return <View style={styles.panel}>
-    {billing.mode === "sandbox" && <Text style={base.muted}>{t("Тестови покупки", "Test purchases")}</Text>}
     <Button secondary disabled={billing.busy || !billing.ready} testID="restore-purchases"
-      label={t("Възстанови покупки", "Restore purchases")} onPress={async () => {
+      label={t("?????????? ???????", "Restore purchases")} onPress={async () => {
         const result = await billing.restore();
-        setMessage(result === "restored" ? t("Покупките са сверени.", "Purchases checked.") : t("Възстановяването не успя. Опитай пак.", "Restore failed. Try again."));
+        setMessage(result === "restored" ? t("????????? ?? ???????.", "Purchases checked.") : t("???????????????? ?? ????. ?????? ???.", "Restore failed. Try again."));
       }} />
     {message && <Text accessibilityLiveRegion="polite" style={base.muted}>{message}</Text>}
   </View>;
@@ -120,10 +119,10 @@ function TryOn({ product, l, avatar, age }: { product: Collection; l: Language; 
       <Text style={base.muted}>{storeCopy.age[l]}</Text>
       <View style={base.row} accessibilityRole="radiogroup" accessibilityLabel={storeCopy.age[l]}>
         {wardrobeStages.map(stage => <Chip key={stage.id} testID={"wardrobe-age-" + stage.id}
-          label={stage.id === "elder" ? (l === "bg" ? "Възрастен" : "Elder") : stage.label[l]}
+          label={stage.id === "elder" ? (l === "bg" ? "?????????" : "Elder") : stage.label[l]}
           selected={portrait.stage.id === stage.id} onPress={() => setPreviewAge(stage.previewAge)} />)}
       </View>
-      <View style={base.row} accessibilityRole="radiogroup" accessibilityLabel={l === "bg" ? "Елементи" : "Pieces"}>
+      <View style={base.row} accessibilityRole="radiogroup" accessibilityLabel={l === "bg" ? "????????" : "Pieces"}>
         {(Object.keys(wardrobeSlots) as WardrobeSlot[]).map(key => <Chip key={key} label={wardrobeSlots[key][l]}
           selected={key === slot} onPress={() => setSlot(key)} />)}
       </View>
@@ -159,9 +158,9 @@ export function StoreProductScreen({ route, navigation }: NativeStackScreenProps
     const result = await billing.purchase(product!.id);
     if (result === "success") return enter();
     if (result === "cancelled" && fromPremium && navigation.canGoBack()) return navigation.goBack();
-    const status = result === "pending" ? t("Потвърждението се очаква от магазина.", "Waiting for store approval.")
-      : result === "cancelled" ? t("Покупката е отменена.", "Purchase cancelled.")
-      : t("Покупката не мина. Опитай отново.", "The purchase did not complete. Try again.");
+    const status = result === "pending" ? t("?????????????? ?? ?????? ?? ????????.", "Waiting for store approval.")
+      : result === "cancelled" ? t("????????? ? ????????.", "Purchase cancelled.")
+      : t("????????? ?? ????. ?????? ??????.", "The purchase did not complete. Try again.");
     setMessage(status);
   }
 
@@ -173,21 +172,21 @@ export function StoreProductScreen({ route, navigation }: NativeStackScreenProps
           <View style={[StyleSheet.absoluteFill, styles.featuredShade]} />
           <Text style={[styles.offer, { color: product.accent }]}>{storeCopy.oneTime[l]}</Text>
           <Text style={styles.heroPitch}>{product.pitch[l]}</Text>
-          {owned ? <Button label={t("Отвори в играта", "Open in game")} onPress={enter} />
+          {owned ? <Button label={t("?????? ? ??????", "Open in game")} onPress={enter} />
             : price ? <>
               <Text style={styles.availability}>{price}</Text>
-              <Button label={awaiting ? t("Очаква потвърждение", "Awaiting approval") : t("Купи", "Buy")}
+              <Button label={awaiting ? t("?????? ????????????", "Awaiting approval") : t("????", "Buy")}
                 disabled={billing.busy || awaiting} testID="buy-premium-product" onPress={() => { void buy(); }} />
-            </> : <Text style={styles.availability}>{billing.problem ? t("Магазинът е временно недостъпен.", "The store is temporarily unavailable.")
-              : billing.mode === "preview" ? storeCopy.comingSoon[l] : t("Офертата е недостъпна.", "This offer is unavailable.")}</Text>}
-          {billing.revoked.includes(product.id) && <Text style={styles.availability}>{t("Достъпът е отнет от магазина.", "Store access was revoked.")}</Text>}
+            </> : <Text style={styles.availability}>{billing.problem ? t("????????? ? ???????? ??????????.", "The store is temporarily unavailable.")
+              : billing.mode === "preview" ? storeCopy.comingSoon[l] : t("???????? ? ??????????.", "This offer is unavailable.")}</Text>}
+          {billing.revoked.includes(product.id) && <Text style={styles.availability}>{t("???????? ? ????? ?? ????????.", "Store access was revoked.")}</Text>}
           {message && <Text accessibilityLiveRegion="polite" style={styles.availability}>{message}</Text>}
-          {fromPremium && !owned && (billing.mode === "store" || billing.mode === "sandbox") &&
-            <Button secondary label={t("Възстанови този пакет", "Restore this pack")} disabled={billing.busy || !billing.ready}
+          {fromPremium && !owned && billing.mode === "store" &&
+            <Button secondary label={t("?????????? ???? ?????", "Restore this pack")} disabled={billing.busy || !billing.ready}
               onPress={async () => {
                 const outcome = await billing.restore();
                 setWaitingForRestore(outcome === "restored");
-                setMessage(outcome === "restored" ? t("Покупките са сверени.", "Purchases checked.") : t("Опитай отново.", "Try again."));
+                setMessage(outcome === "restored" ? t("????????? ?? ???????.", "Purchases checked.") : t("?????? ??????.", "Try again."));
               }} />}
         </View>
         {product.category === "packs" ? <PackScene product={product} l={l} />
@@ -195,7 +194,7 @@ export function StoreProductScreen({ route, navigation }: NativeStackScreenProps
         <View style={styles.panel}>
           <Text accessibilityRole="header" style={base.section}>{storeCopy.included[l]}</Text>
           {product.features.map(feature => <View key={feature.en} style={styles.feature}>
-            <Text accessible={false} style={styles.tick}>✓</Text><Text style={styles.featureText}>{feature[l]}</Text>
+            <Text accessible={false} style={styles.tick}>�</Text><Text style={styles.featureText}>{feature[l]}</Text>
           </View>)}
           <Text accessibilityRole="header" style={base.section}>{storeCopy.entry[l]}</Text>
           <Text style={base.body}>{product.entrance[l]}</Text>

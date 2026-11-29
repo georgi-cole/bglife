@@ -3,7 +3,10 @@
     "name": "BgLife Playtest",
     "slug": "bglife-native",
     "version": "0.1.0",
-    "plugins": ["./plugins/with-billing-activity.cjs"],
+    "plugins": [
+      "./plugins/with-billing-activity.cjs",
+      "expo-iap"
+    ],
     "platforms": [
       "ios",
       "android"

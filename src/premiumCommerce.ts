@@ -7,10 +7,6 @@ export function storeIdentifier(product: PremiumProduct): string {
   return "com.georgicole.bglife." + slug(product);
 }
 
-export function entitlementIdentifier(product: PremiumProduct): string {
-  return "bglife_" + slug(product);
-}
-
 export type BillingAccess = {
   owned: readonly PremiumProduct[];
   pending: readonly PremiumProduct[];
@@ -19,13 +15,21 @@ export type BillingAccess = {
 
 export const emptyBillingAccess: BillingAccess = { owned: [], pending: [], revoked: [] };
 
-export function readVerifiedEntitlements(active: Readonly<Record<string, { isActive: boolean; productIdentifier: string }>>,
-  verified: boolean): readonly PremiumProduct[] | null {
-  if (!verified) return null;
-  return premiumProducts.filter(id => {
-    const entitlement = active[entitlementIdentifier(id)];
-    return entitlement?.isActive && entitlement.productIdentifier === storeIdentifier(id);
-  });
+type StorePurchase = {
+  store: string;
+  productId: string;
+  purchaseState: "pending" | "purchased" | "unknown";
+  purchaseToken?: string | null;
+  revocationDateIOS?: number | null;
+};
+
+export function readStorePurchases(purchases: readonly StorePurchase[], store: "apple" | "google") {
+  const inventory = purchases.filter(purchase => purchase.store === store && purchase.revocationDateIOS == null);
+  const owned = premiumProducts.filter(id => inventory.some(purchase =>
+    purchase.productId === storeIdentifier(id) && purchase.purchaseState === "purchased" && Boolean(purchase.purchaseToken)));
+  const pending = premiumProducts.filter(id => !owned.includes(id) && inventory.some(purchase =>
+    purchase.productId === storeIdentifier(id) && purchase.purchaseState === "pending"));
+  return { owned, pending };
 }
 
 export function applyVerifiedEntitlements(current: BillingAccess, owned: readonly PremiumProduct[] | null): BillingAccess {
