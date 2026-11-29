@@ -421,3 +421,36 @@ test("newborn naming takes priority over a hunter inquiry and election, and a VI
   assert.equal(forked.vip.parked[0].lifeSystems.family.children, 1);
   assertReplay(voted);
 });
+
+test("one contact death invalidates both inheritance designations without disturbing the renter or adaptation", () => {
+  const { licensed, license } = licenseNovel(5);
+  const owned = ["writer", "rentals", "vampire"];
+  let life = licensed;
+  for (const id of ["legacy.add.friend", "legacy.prepare"]) {
+    const next = doLifeActivity(life, id);
+    assert.notEqual(next, life, id);
+    life = next;
+  }
+  life = use(life, "writer", "estate-friend.w1", owned);
+  for (const id of ["rentals.buy.tryavna.cash", "rentals.visit.1", "rentals.list.1", "rentals.lease.1.stable", "rentals.heir.friend"]) {
+    life = use(life, "rentals", id, owned);
+  }
+  const lease = life.premium.rentals.properties[0].lease;
+  assert.equal(life.premium.writer.works[0].beneficiary, "friend");
+  assert.equal(life.premium.rentals.rentalHeir, "friend");
+  life = use(life, "vampire", "vampire.awaken.legacy", owned);
+  const pending = use(life, "vampire", "vampire.confront.friend", owned);
+  const loss = use(pending, "vampire", "vampire.confront.commit", owned);
+  assert.equal(loss.deceased.friend.cause, "external");
+  assert.equal(loss.premium.writer.works[0].beneficiary, undefined);
+  assert.equal(loss.premium.writer.works[0].licenses[0].projectId, license.projectId);
+  assert.equal(loss.premium.rentals.rentalHeir, undefined);
+  assert.deepEqual(loss.premium.rentals.properties[0].lease, lease);
+  assert.equal(loss.cash, pending.cash);
+  assert.equal(loss.history.filter(row => row.id === "loss-friend").length, 1);
+  const notices = loss.history.filter(row => row.id === "agenda-settle-loss-friend");
+  assert.equal(notices.length, 1);
+  assert.match(notices[0].text.en, /Writer, Property & Rentals/u);
+  assert.equal(doPremiumAction(loss, "vampire", "vampire.confront.commit", owned), loss);
+  assertReplay(loss);
+});
