@@ -147,6 +147,7 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
         </View>
         <View style={base.card}>
           <Text style={base.section} accessibilityRole="header">{t("Запазени животи", "Saved lives")}</Text>
+          <Button label={labels(language).album} secondary onPress={() => navigation.navigate("Album")} testID="open-album" />
           <Button label={t("Избери резервно копие", "Choose a backup")} secondary onPress={() => { void pickBackup(); }}
             disabled={working || saving} testID="choose-backup" />
           {backup && (
