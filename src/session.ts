@@ -1,9 +1,10 @@
 import { newLife, startCareerLife } from "./engine.ts";
+import { isWebPremiumPlaytest } from "./premiumAccess.ts";
 import { deserialize, serialize, type Language, type Session } from "./sessionCodec.ts";
 
 export { deserialize, restoreSession, serialize, type Language, type Session } from "./sessionCodec.ts";
 
-export const SAVE_KEY = "bglife.journal.v1";
+export const SAVE_KEY = isWebPremiumPlaytest() ? "bglife.premium.playtest.v1" : "bglife.journal.v1";
 export const LANGUAGE_KEY = "bglife.language";
 export const VIP_TRIAL_KEY = "bglife.preview.vip";
 

@@ -1,3 +1,4 @@
+import { createLifeInSlot } from "../../src/premiumLives.ts";
 import { useMemo, useState } from "react";
 import {
   FlatList, Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch,
@@ -9,7 +10,6 @@ import {
   avatarPalettes, avatarPresets, getAvatarLook, type AvatarPresentation, type AvatarTraits,
 } from "../../src/avatar.ts";
 import { cities, cityIds, type City } from "../../src/cities.ts";
-import { hasStartedLife, newProfileLife, startCareerLife } from "../../src/engine.ts";
 import { automaticAppearance, generatedName, talents, validName, type Talent } from "../../src/lifeProfile.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
@@ -92,8 +92,8 @@ function AvatarEditor({ language, appearance, onChange }: {
   );
 }
 
-export function NewLifeScreen({ navigation }: NativeStackScreenProps<Screens, "NewLife">) {
-  const { language, saving, updateSession } = useGame();
+export function NewLifeScreen({ navigation, route }: NativeStackScreenProps<Screens, "NewLife">) {
+  const { language, saving, updateSession, premiumOwned } = useGame();
   const [seed] = useState(() => Math.floor(Math.random() * 2 ** 32));
   const [name, setName] = useState("");
   const [presentation, setPresentation] = useState<AvatarPresentation>("female");
@@ -115,13 +115,12 @@ export function NewLifeScreen({ navigation }: NativeStackScreenProps<Screens, "N
   async function startLife() {
     if (!normalizedName) return;
     Keyboard.dismiss();
-    const started = await updateSession(current => ({
-      life: startCareerLife(newProfileLife({
-        seed, presentation, city, avatar: appearance,
-        profile: { name: normalizedName, talent, vip, wealthy: false, disposition: null },
-      })),
-      album: hasStartedLife(current.life) ? [...current.album, current.life] : current.album,
-    }));
+    const slot = route.params?.vipSlot;
+    if (slot !== undefined && !premiumOwned.includes("vip")) return;
+    const started = await updateSession(current => createLifeInSlot(current, {
+      seed, presentation, city, avatar: appearance,
+      profile: { name: normalizedName, talent, vip, wealthy: false, disposition: null },
+    }, slot));
     if (started) navigation.replace("Journal");
   }
 

@@ -20,6 +20,8 @@ const images: Record<Pack["id"], ImageSourcePropType> = {
   vampire: require("../../public/art/tryavna.webp"),
   actor: require("../../public/art/home-pirin.webp"),
   politics: require("../../public/art/home-dunav.webp"),
+  writer: require("../../public/art/home-pirin.webp"),
+  aesthetics: require("../../public/art/home-trakiya.webp"),
 };
 
 function StoreCard({ product, l, onPress, featured }: { product: StoreProduct; l: Language; onPress: () => void; featured?: boolean }) {
@@ -123,8 +125,8 @@ function TryOn({ product, l, avatar, age }: { product: Collection; l: Language; 
   );
 }
 
-export function StoreProductScreen({ route }: NativeStackScreenProps<Screens, "StoreProduct">) {
-  const { language: l, session } = useGame();
+export function StoreProductScreen({ route, navigation }: NativeStackScreenProps<Screens, "StoreProduct">) {
+  const { language: l, session, premiumOwned } = useGame();
   const product = findStoreProduct(route.params.id);
   if (!product) return null;
 
@@ -136,7 +138,9 @@ export function StoreProductScreen({ route }: NativeStackScreenProps<Screens, "S
           <View style={[StyleSheet.absoluteFill, styles.featuredShade]} />
           <Text style={[styles.offer, { color: product.accent }]}>{storeCopy.oneTime[l]}</Text>
           <Text style={styles.heroPitch}>{product.pitch[l]}</Text>
-          <Text style={styles.availability}>{storeCopy.comingSoon[l]}</Text>
+          {premiumOwned.includes(product.id)
+            ? <Button label={l === "bg" ? "Отвори в играта" : "Open in game"} onPress={() => navigation.replace("Premium", { id: product.id })} />
+            : <Text style={styles.availability}>{storeCopy.comingSoon[l]}</Text>}
         </View>
         {product.category === "packs" ? <PackScene product={product} l={l} />
           : <TryOn product={product} l={l} avatar={session.life.avatar} age={session.life.age} />}

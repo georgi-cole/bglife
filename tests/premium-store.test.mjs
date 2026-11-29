@@ -15,9 +15,9 @@ function portraitSignature(look, region) {
   return JSON.stringify(operations);
 }
 
-test("the store lists six independent packs and two distinct 12-piece collections", () => {
+test("the store lists eight independent packs and two distinct 12-piece collections", () => {
   assert.deepEqual(storeProducts.filter(product => product.category === "packs").map(product => product.id),
-    ["vip", "rentals", "creator", "vampire", "actor", "politics"]);
+    ["vip", "rentals", "creator", "vampire", "actor", "politics", "writer", "aesthetics"]);
   assert.deepEqual(storeProducts.filter(product => product.category === "wardrobe").map(product => product.presentation),
     ["female", "male"]);
   const ids = Object.values(wardrobeCollections).flat().map(piece => piece.id);

@@ -1,6 +1,8 @@
 import { avatarStages, defaultAvatar, defaultMaleAvatar, getAvatarLook, type AvatarPresentation, type AvatarTraits } from "./avatar.ts";
 import type { WardrobeSelection } from "./premiumWardrobe.ts";
 
+import type { GameplayPack, WardrobePack } from "./premiumModel.ts";
+
 type Localized = { bg: string; en: string };
 const t = (bg: string, en: string): Localized => ({ bg, en });
 
@@ -19,13 +21,13 @@ type ProductDetails = {
 
 type Pack = ProductDetails & {
   category: "packs";
-  id: "vip" | "rentals" | "creator" | "vampire" | "actor" | "politics";
+  id: GameplayPack;
   scene: StoreScene;
 };
 
 type Collection = ProductDetails & {
   category: "wardrobe";
-  id: "after-eight-female" | "after-eight-male";
+  id: WardrobePack;
   presentation: AvatarPresentation;
 };
 
@@ -42,9 +44,9 @@ export const storeCopy = {
   title: t("Магазин", "Store"),
   heading: t("Какъв живот ти се живее?", "What kind of life will you live?"),
   introduction: t("Нови кариери, истории и визии за твоя BgLife.", "New careers, stories and looks for your BgLife."),
-  previewNote: t("Разгледай колекциите и пробвай сцените. Покупките ще са достъпни при пускане на пакетите.",
+  previewNote: t("Разгледай колекциите и пробвай сцените. Реалните покупки ще се появят след активиране в мобилния магазин.",
     "Explore the collections and try the scenes. Purchases will be available when the packs launch."),
-  comingSoon: t("В разработка", "In development"),
+  comingSoon: t("Покупките предстоят", "Purchases coming soon"),
   oneTime: t("Еднократно отключване", "One-time unlock"),
   included: t("Какво включва", "What’s included"),
   entry: t("Къде започваш", "Where to start"),
@@ -94,8 +96,8 @@ export const storeProducts: readonly StoreProduct[] = [
       t("Обяви, договори, депозити и решения за ремонт", "Listings, leases, deposits and renovation decisions"),
       t("Годишен отчет за приходи, празни месеци, разходи и ипотека", "Annual reports on rent, vacancy, expenses and financing"),
     ],
-    entrance: t("Състояние → Имоти → Наеми. Първият договор е достъпен за пълнолетен герой с подходящ имот.",
-      "Assets → Property → Rentals. An adult character with an eligible property can sign the first lease."),
+    entrance: t("Състояние → Имоти → Имоти и наеми. Първият договор е достъпен за пълнолетен герой с подходящ имот.",
+      "Assets → Property → Property & Rentals. An adult character with an eligible property can sign the first lease."),
     scene: {
       prompt: t("Двустаен апартамент във Варна е празен. Предлагат ти по-нисък наем за цялата година.",
         "A one-bedroom flat in Varna is empty. A tenant offers a lower rent for a full year."),
@@ -134,8 +136,8 @@ export const storeProducts: readonly StoreProduct[] = [
       t("Кръвен глад, доброволни дарители и синтетична кръв", "Blood hunger, willing donors and synthetic blood"),
       t("Убежища, ловци, нощни обети и решения с последици за семейството", "Safehouses, hunters, midnight oaths and choices that affect your family"),
     ],
-    entrance: t("Нов живот → Нощно наследство или Места → След полунощ. Пробуждането е от 18 г. след твой избор.",
-      "New Life → Night Legacy or Places → After Midnight. Choose to awaken at 18 or older."),
+    entrance: t("Места → След полунощ или магазинът → Кръволак. Пробуждането е от 18 г. след твой избор.",
+      "Places → After Midnight or Store → Kravolak. Choose to awaken at 18 or older."),
     scene: {
       prompt: t("Писмото на баба ти те отвежда в убежище в Трявна. Гладът расте, а ловец разпитва съседите.",
         "Your grandmother’s letter leads you to a safehouse in Tryavna. Your hunger is growing and a hunter is questioning the neighbours."),
@@ -182,6 +184,42 @@ export const storeProducts: readonly StoreProduct[] = [
       choices: [
         { label: t("Увеличи автобусите", "Add more buses"), outcome: t("Съветът приема мярката. Пътуването от кварталите се подобрява, но училището остава задача за догодина.", "The council approves. Commutes improve, but the school remains on next year’s agenda.") },
         { label: t("Ремонтирай училището", "Repair the school"), outcome: t("Учебната година започва по план. Следващото обществено обсъждане започва с въпрос за автобусите.", "The school year starts on time. At the next public meeting, the first question is about buses.") },
+      ],
+    },
+  },
+  {
+    id: "writer", category: "packs", name: t("Писател", "Writer"), accent: "#DAC39B",
+    pitch: t("Довърши ръкописа. Намери издател или издай сам. Виж коя история ще остави следа.",
+      "Finish a manuscript and pitch a publisher or self-publish. Find out which work leaves a mark."),
+    features: [
+      t("Поезия, романи, книги и статии", "Poems, novels, books and articles"),
+      t("Редакция, издателски предложения, рецензии и авторски права", "Editing, publishing offers, reviews and rights"),
+      t("Тиражи, бестселъри и екранизации с актьорския пакет", "Sales, bestsellers and screen adaptations with the Actor pack"),
+    ],
+    entrance: t("Кариера → Специални → Писател.", "Career → Special → Writer."),
+    scene: {
+      prompt: t("Издател предлага аванс за първата ти книга, но иска права за екранизация.", "A publisher offers an advance on your first book and asks for screen rights."),
+      choices: [
+        { label: t("Запази правата", "Keep the rights"), outcome: t("Търсиш издател с по-тесен договор и запазваш възможността да преговаряш за екранизация.", "You seek a narrower publishing deal and keep the option to negotiate an adaptation.") },
+        { label: t("Приеми аванса", "Accept the advance"), outcome: t("Книгата получава бюджет за печат. За евентуална екранизация решава издателят.", "The book gets a print budget. The publisher controls future screen deals.") },
+      ],
+    },
+  },
+  {
+    id: "aesthetics", category: "packs", name: t("Естетика", "Aesthetics"), accent: "#F2BDD0",
+    pitch: t("Изпробвай нова визия за героя си и я виж в дневника веднага след процедурата.",
+      "Try a new look on your character and see it in the journal as soon as the treatment is done."),
+    features: [
+      t("Хиалурон, скули, ботокс, екстеншъни, мигли и вежди", "Lip filler, cheek contour, Botox, extensions, lashes and brows"),
+      t("Визуализация на текущия аватар преди потвърждение", "Preview the treatment on your current avatar before confirming"),
+      t("Ефект за една игрова година и повторение по избор", "Results last one game year and can be refreshed by choice"),
+    ],
+    entrance: t("Още → Визия и грижа → Премиум процедури.", "More → Aesthetics → Premium treatments."),
+    scene: {
+      prompt: t("Утре имаш премиера. Искаш промяна, която да се вижда и отблизо.", "Your premiere is tomorrow. You want a change that shows up in close-ups."),
+      choices: [
+        { label: t("Пробвай екстеншъни", "Preview extensions"), outcome: t("Косата пада свободно под раменете. Можеш да запазиш визията за една игрова година.", "Your hair falls below your shoulders. You can keep the look for one game year.") },
+        { label: t("Пробвай мигли", "Preview lashes"), outcome: t("Очите получават акцент, който се вижда в портрета и дневника.", "Your eyes get a visible accent in the portrait and journal.") },
       ],
     },
   },

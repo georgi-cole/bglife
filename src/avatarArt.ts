@@ -223,6 +223,10 @@ function drawEye(ctx: AvatarPainter, look: AvatarLook, makeup?: typeof wardrobeM
   ctx.restore();
   line(ctx, eye.lid, mix(look.skin, makeup?.liner ?? "#30222a", .83), makeup?.lineWeight ?? (look.makeup ? 1.95 : 1.4));
   line(ctx, eye.lid + eye.bottom, mix(look.skin, "#43252e", .66), .65);
+  if (look.procedures?.lashes) {
+    line(ctx, "M7-2.1Q9.3-3.4 10.4-6.2M9.2-.8Q11.1-2 13.1-4.7M10.6.1Q12.4-.5 14-2.2",
+      mix(look.skin, makeup?.liner ?? "#30222a", .9), 1.3);
+  }
   if (look.wardrobe?.eyes === "deep-set" || (!look.wardrobe?.eyes && look.traits.eyes === "hooded")) line(ctx, "M-8-3Q0-8 8-4", mix(look.skin, "#613336", .42), .7);
 }
 
@@ -233,7 +237,7 @@ function drawFace(ctx: AvatarPainter, look: AvatarLook, pose: Pose) {
   const jaw = baseJaw + (male && look.stage.tier >= 3 ? 3 : 0);
   const chin = baseChin + (male && look.stage.tier >= 3 ? 2 : 0);
   const mature = look.cheekAge;
-  const cheek = cheeks - mature * 2.2;
+  const cheek = cheeks - mature * 2.2 + (look.procedures?.cheeks ? 2.4 : 0);
   const shadow = mix(look.skin, "#663b3b", .37);
   const contour = mix(look.skin, "#41282d", .5);
   const face = "M0-3C-26-5-45 10-44 38L-43 60Q-" + cheek + " 82-" + jaw + " 96Q-"
@@ -252,19 +256,23 @@ function drawFace(ctx: AvatarPainter, look: AvatarLook, pose: Pose) {
   for (const side of [-1, 1]) {
     glow(ctx, side * 29, pose.eyes + 17, 17, makeup?.cheek ?? "#c25b69",
       makeup?.cheekStrength ?? (look.makeup ? .57 : look.stage.tier < 2 ? .44 : .31));
+    if (look.procedures?.cheeks) {
+      glow(ctx, side * 34, pose.eyes + 12, 13, mix(look.skin, "#fff0d0", .47), .55);
+      glow(ctx, side * 33, pose.eyes + 24, 13, contour, .31);
+    }
   }
   glow(ctx, -7, 97, 17, "#ffebc9", .13);
 
-  const brow = brows[look.traits.brows];
+  const brow = brows[look.procedures?.brows ? "angled" : look.traits.brows];
   const browColor = mix(mix(look.hair, "#39252a", .36), "#aba5a5", look.gray * .42);
   for (const side of [-1, 1]) {
     ctx.save();
     ctx.translate(side * 19, pose.eyes);
     ctx.scale(side * pose.eyeSize, pose.eyeSize);
     drawEye(ctx, look, makeup);
-    ctx.translate(0, look.stage.id === "baby" ? -10 : -13);
+    ctx.translate(0, look.stage.id === "baby" ? -10 : look.procedures?.brows ? -14 : -13);
     ctx.setOpacity(look.stage.id === "baby" ? .48 : .96);
-    line(ctx, brow.line, browColor, look.stage.tier < 2 ? brow.weight * .62 : brow.weight);
+    line(ctx, brow.line, browColor, look.stage.tier < 2 ? brow.weight * .62 : brow.weight + (look.procedures?.brows ? .45 : 0));
     ctx.restore();
   }
 
@@ -314,6 +322,12 @@ function drawPortrait(ctx: AvatarPainter, look: AvatarLook) {
   ctx.save();
   ctx.translate(90, pose.top);
   ctx.scale(pose.x, pose.y);
+  if (look.procedures?.extensions) {
+    const extensionShape = "M-40 38C-58 47-58 73-57 92Q-57 120-70 142Q-78 160-59 174Q-58 157-44 153C-32 144-37 110-39 97ZM42 37C59 48 61 73 58 99Q52 126 69 146Q79 161 59 175Q58 158 44 153C33 143 38 108 41 96Z";
+    ctx.fillPath(extensionShape, gradient(-46, 46, 63, 162, litHair, hair, shadedHair));
+    line(ctx, "M-54 89Q-45 109-55 133Q-62 146-61 158M53 87Q42 112 52 139Q60 148 61 161",
+      mix(hair, "#e3d8cc", .18 + look.gray * .18), 1.25);
+  }
   if (style.back) ctx.fillPath(style.back, gradient(-38, 2, 39, 124, hair, shadedHair));
   ctx.restore();
 

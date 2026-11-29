@@ -1,5 +1,7 @@
 import { expect, test as base } from "@playwright/test";
 import { once } from "node:events";
+import { newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { serialize } from "../src/sessionCodec.ts";
 import { builtGameServer, sitePath } from "./serve-built-game.mjs";
 
 const test = base.extend({
@@ -24,11 +26,11 @@ test("the shop shows each pack and its interactive scene without updating the cu
   await page.getByTestId("open-store").tap();
   const store = page.getByTestId("premium-store");
   await expect(store.getByRole("heading", { name: "Магазин" })).toBeVisible();
-  await expect(store.locator('[data-testid^="store-product-"]')).toHaveCount(6);
+  await expect(store.locator('[data-testid^="store-product-"]')).toHaveCount(8);
 
-  for (const id of ["vip", "rentals", "creator", "vampire", "actor", "politics"]) {
+  for (const id of ["vip", "rentals", "creator", "vampire", "actor", "politics", "writer", "aesthetics"]) {
     await store.getByTestId("store-product-" + id).tap();
-    await expect(store.getByText("В разработка")).toBeVisible();
+    await expect(store.getByText("Покупките предстоят")).toBeVisible();
     await expect(store.getByRole("heading", { name: "Какво включва" })).toBeVisible();
     const choices = store.getByRole("region", { name: "Пробна сцена" }).getByRole("button");
     await expect(choices).toHaveCount(2);
@@ -74,4 +76,38 @@ test("women’s and men’s wardrobes each allow age changes and independent try
     await expect(thePiece).toHaveAttribute("aria-pressed", "false");
     await store.getByRole("button", { name: "Към магазина" }).tap();
   }
+});
+
+test("test access keeps purchases separate and reopens a real premium action from the save", async ({ page }) => {
+  let life = startCareerLife(newLife(41, null, "sofia"));
+  for (let age = 0; age < 20; age++) life = playYear(life);
+  expect(life.age).toBe(20);
+  await page.addInitScript(save => {
+    const key = "bglife.premium.playtest.v1";
+    if (!localStorage.getItem(key)) localStorage.setItem(key, save);
+  }, serialize({ life, album: [] }));
+
+  async function openVampire() {
+    await page.getByTestId("open-store").tap();
+    await page.getByTestId("store-product-vampire").tap();
+    await page.getByTestId("premium-play").tap();
+  }
+  await page.goto("./");
+  await page.getByTestId("open-store").tap();
+  await page.getByTestId("store-product-vampire").tap();
+  await expect(page.getByTestId("premium-play")).toHaveCount(0);
+
+  await page.goto("./?premium=playtest");
+  await openVampire();
+  const mode = page.getByTestId("premium-gameplay-vampire");
+  await expect(mode).toBeVisible();
+  await mode.getByTestId("premium-action-vampire.awaken.stranger").tap();
+  await mode.getByRole("button", { name: "Потвърди" }).tap();
+  await expect(mode.getByRole("status")).toBeVisible();
+  await expect(mode.getByText(/Кръвен глад/)).toBeVisible();
+  await page.reload();
+  await openVampire();
+  await expect(mode.getByText(/Кръвен глад/)).toBeVisible();
+  await expect(mode.getByTestId("premium-action-vampire.awaken.stranger")).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("bglife.journal.v1")).life.includes('"kind":"premium"'))).toBe(false);
 });

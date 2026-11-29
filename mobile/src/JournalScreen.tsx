@@ -6,7 +6,7 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { selectionAsync } from "expo-haptics";
 import { assetTitle } from "../../src/assetMenu.ts";
-import { getAvatarLook, getAvatarTreatments } from "../../src/avatar.ts";
+import { getLifeAvatarLook } from "../../src/premiumLooks.ts";
 import { activityMoment } from "../../src/activityMoments.ts";
 import { cleanFirstName } from "../../src/babyNames.ts";
 import { cityWeatherDate } from "../../src/cityLife.ts";
@@ -198,7 +198,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const archived = archive !== undefined;
   const life = archived ? session.album[archive] : session.life;
   const years = useMemo(() => life ? journalYears(life) : [], [life]);
-  const look = useMemo(() => life ? getAvatarLook(life.avatar, life.age, getAvatarTreatments(life.history, life.age)) : null, [life]);
+  const look = useMemo(() => life ? getLifeAvatarLook(life) : null, [life]);
   const list = useRef<FlatList<Year>>(null);
   const [cityPrompt, setCityPrompt] = useState<string | null>(null);
   const t = (bg: string, en: string) => translation(language, bg, en);
@@ -259,9 +259,9 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
           opportunityId={opportunity?.id} onCityDecision={() => setCityPrompt(cityDecision(life)?.key ?? null)}
           weddingId={wedding?.id} onWeddingDecision={() => setCityPrompt(wedding?.key ?? null)} />}
         ListHeaderComponent={(
-          <View style={styles.journalHeader}>
+          <View style={[styles.journalHeader, life.premium?.vip?.theme && styles.vipTheme]}>
             <View style={styles.profile}>
-              <View style={styles.badge}>
+              <View style={[styles.badge, life.premium?.vip?.frame && styles.vipFrame]}>
                 <Avatar look={look} label={t("Портрет", "Character portrait")} size={76} />
               </View>
               <View style={styles.profileText}>
@@ -278,9 +278,15 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
                 onPress={() => navigation.navigate("Occupation", { section: "work" })}/>}
             </View>}
             {!archived && !life.finished && <Pressable accessibilityRole="button" testID="open-wardrobe"
-              onPress={() => navigation.navigate("StoreProduct", { id: wardrobeProductFor(life.avatar?.presentation) })}>
+              onPress={() => navigation.navigate("Premium", { id: wardrobeProductFor(life.avatar?.presentation) })}>
               <Text style={styles.wardrobe}>{t("Гардероб", "Wardrobe")} ›</Text>
             </Pressable>}
+            {!archived && !life.finished && <View style={base.row}>
+              <Button label={t("Визия и грижа", "Aesthetics")} secondary
+                onPress={() => navigation.navigate("Premium", { id: "aesthetics" })} />
+              <Button label={t("След полунощ", "After Midnight")} secondary
+                onPress={() => navigation.navigate("Premium", { id: "vampire" })} />
+            </View>}
             {life.finished && <Text style={base.section} testID="life-ended">{t("Животът приключи", "Life ended")}</Text>}
             {!archived && pregnancy && <View style={base.card}>
               <Text style={base.section}>{pregnancy[language]}</Text>
@@ -327,6 +333,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
 }
 
 const styles = StyleSheet.create({
+  vipTheme: { backgroundColor: "#ece4f4", borderRadius: 12, padding: 10 },
+  vipFrame: { borderColor: "#aa7c33", borderWidth: 2 },
   journalHeader: { gap: 16 },
   wardrobe: { color: color.green, fontWeight: "800", paddingVertical: 12, alignSelf: "flex-start" },
   pregnancyPlay: { backgroundColor: "#7B3656" },

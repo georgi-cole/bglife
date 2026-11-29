@@ -1,3 +1,5 @@
+import { findStoreProduct } from "./premiumStore.ts";
+import type { PremiumProduct } from "./premiumModel.ts";
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { movingCost, type GameState } from "./engine.ts";
 import { CityPicker } from "./CityPicker.tsx";
@@ -21,6 +23,7 @@ type Props = {
   onClose: () => void;
   onMaternityReturn: () => void;
   onWorkplace: () => void;
+  onPremium?: (pack: PremiumProduct) => void;
 };
 type TrackProps = Pick<Props, "s" | "l" | "onAction">;
 type Control = Pick<PathAction<unknown>, "id" | "label" | "blocked">;
@@ -450,7 +453,7 @@ function Insurance({ s, l, onAction }: TrackProps) {
 
 type Panel = "education" | "vacancies" | "insurance" | "special";
 
-export function Career({ s, l, onAction, onClose, onWorkplace, onMaternityReturn }: Props) {
+export function Career({ s, l, onAction, onClose, onWorkplace, onMaternityReturn, onPremium }: Props) {
   const t = (bg: string, en: string) => copy(l, bg, en);
   const path = s.path;
   const child = isSchoolAge(s.age);
@@ -502,7 +505,14 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onMaternityReturn
         {!child && <University {...track}/>}
       </> : panel === "vacancies" ? (
         onMaternityLeave(s) ? <MaternityCard s={s} l={l} onMaternityReturn={onMaternityReturn}/> : <Vacancies {...track}/>
-      ) : panel === "special" ? <SpecialCareerPanel s={s} l={l} renderActions={items => <Actions {...track} items={items}/>}/>
+      ) : panel === "special" ? <>
+        {onPremium && <div className="store-options career-premium">
+          {(["creator", "actor", "politics", "writer"] as const).map(id => <button type="button" className="secondary-button" key={id} onClick={() => onPremium(id)}>
+            {findStoreProduct(id)?.name[l]} <Icon name="sparkle" size={14}/>
+          </button>)}
+        </div>}
+        <SpecialCareerPanel s={s} l={l} renderActions={items => <Actions {...track} items={items}/>}/>
+      </>
         : <Insurance {...track}/>}
     </> : <section className="career-card"><p>{t("Тази история е приключила. Можеш да разгледаш дневника ѝ.", "This life has ended. You can still read its journal.")}</p></section>}
   </section>;

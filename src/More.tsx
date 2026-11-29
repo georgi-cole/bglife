@@ -52,6 +52,7 @@ export function StatsBars({ life, l }: { life: GameState; l: Language }) {
 }
 
 type MoreProps = {
+  onAesthetics?: () => void;
   onClose: () => void;
   closeLabel: string;
   life: GameState;
@@ -256,7 +257,7 @@ function ActivityDetails({ option, onChoose, l }: { option: LifeActivityOption; 
   </div>;
 }
 
-export function More({ life, l, onActivity, onGiveUp, initialCategory = null, animateEntry = false, onJournal, onAlbum, onPlaces, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
+export function More({ life, l, onActivity, onGiveUp, initialCategory = null, animateEntry = false, onJournal, onAlbum, onPlaces, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
   const [selected, setSelected] = useState(initialCategory);
   const [platform, setPlatform] = useState<string | null>(null);
   const [activityId, setActivityId] = useState<string | null>(null);
@@ -341,7 +342,7 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
   </section>;
 
   const groups = new Map<string, LifeActivityOption[]>();
-  const optionsForCategory = getLifeActivities(life).filter(option => option.category === category.id && option.id !== "bank.mortgage");
+  const optionsForCategory = getLifeActivities(life).filter(option => option.category === category.id && option.id !== "bank.mortgage" && !["aesthetics.filler", "aesthetics.botox"].includes(option.id));
   for (const option of optionsForCategory) {
     const key = option.group?.[l] ?? "";
     const list = groups.get(key);
@@ -364,6 +365,11 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
     {detail ? result ? <ActivityFeedback feedback={result} seed={life.seed} onJournal={onJournal} l={l}/>
       : active && <ActivityDetails option={active} onChoose={chooseActivity} l={l}/> : <>
     {!platform && <CategoryStatus life={life} category={category.id} l={l}/>}
+    {category.id === "aesthetics" && onAesthetics && <button type="button" className="activity-category" onClick={onAesthetics} data-testid="open-aesthetics">
+      <span className="activity-category-icon"><Icon name="sparkle"/></span>
+      <span className="activity-category-copy"><strong>{t("Премиум процедури", "Premium treatments")}</strong></span>
+      <Icon name="next" size={16}/>
+    </button>}
     {child && <button type="button" data-category={child.id} className={`activity-category activity-${child.id}`} onClick={()=>changeCategory(child.id)}>
       <span className="activity-category-icon"><CategoryIcon category={child}/></span>
       <span className="activity-category-copy"><strong>{child.title[l]}</strong><small>{child.id === "adoption" ? adoptionStatus(life)?.[l] ?? child.clue[l] : child.clue[l]}</small></span>

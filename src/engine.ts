@@ -17,7 +17,10 @@ import type { CityEventRoll } from "./cityLifeModel.ts";
 import { birthEntry, retirementEligible, yearlyMoment } from "./lifeEvents.ts";
 import { everydayEvents } from "./everydayEvents.ts";
 import { mortalityCondition, treatHealth } from "./lifeHealth.ts";
-import { settlePeople } from "./lifeLoss.ts";
+import { recordContactDeath, settlePeople } from "./lifeLoss.ts";
+import { applyPremium, premiumView, settlePremiumYear, type PremiumState } from "./premiumGameplay.ts";
+import { isPremiumProduct, type PremiumProduct } from "./premiumModel.ts";
+import { vampireDeath, vampireDeathText } from "./premiumVampire.ts";
 import { deathCauses, MAX_AGE, rollDeath, type Death } from "./mortality.ts";
 import { actions, hasPendingStoryDecision, scenes } from "./story.ts";
 import { parseAvatar, type AvatarTraits } from "./avatar.ts";
@@ -88,6 +91,7 @@ export type Command =
   | { age: number; kind: "choice" | "action" | "path" | "skip-decision"; id: string }
   | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; contactLives?: 1 }
   | { age: number; kind: "end" | "maternity-return" | PregnancyAction }
+  | { age: number; kind: "premium"; rules: 1; pack: PremiumProduct; id: string; input?: string }
   | { age: number; kind: "name-children"; names: string[]; surname: SurnameSource };
 export type Memory = {
   age: number;
@@ -142,6 +146,7 @@ export type GameState = {
   endReason: "chapter" | "gaveUp" | "death" | null;
   stats: LifeStats;
   lifeSystems: LifeSystems;
+  premium?: PremiumState;
 };
 
 export const FIRST_AGE = 0;
@@ -642,6 +647,32 @@ export function doMaternityReturn(s: GameState, expectedAge = s.age): GameState 
   return next === s ? s : { ...next, commands: [...s.commands, { age: s.age, kind: "maternity-return" }] };
 }
 
+export function doPremiumAction(s: GameState, pack: PremiumProduct, id: string, owned: readonly PremiumProduct[],
+  input?: string, expectedAge = s.age): GameState {
+  if (!owned.includes(pack) || expectedAge !== s.age) return s;
+  return replayPremiumAction(s, pack, id, input?.trim());
+}
+
+function replayPremiumAction(s: GameState, pack: PremiumProduct, id: string, input?: string): GameState {
+  const { pregnancy, naming, notice } = s.lifeSystems.reproduction;
+  if (s.finished || s.lifespanStart === null || hasPendingStoryDecision(s) || naming || notice || pregnancy?.gestation) return s;
+  const action = premiumView(s, pack).actions.find(option => option.id === id);
+  if (!action || action.disabled || Boolean(action.input) !== Boolean(input)) return s;
+  if (input !== undefined && (input.length > 100 || input !== input.trim() || /[\u0000-\u001f\u007f]/u.test(input))) return s;
+  const update = applyPremium(s, pack, id, input);
+  if (!update) return s;
+  const cashDelta = update.cashDelta ?? 0;
+  if (!Number.isSafeInteger(cashDelta) || !Number.isSafeInteger(s.cash + cashDelta)) return s;
+  const command: Command = { age: s.age, kind: "premium", rules: 1, pack, id, ...(input !== undefined && { input }) };
+  const memory: Memory = {
+    age: s.age, city: s.city, kind: "action", id: "premium-" + pack + "-" + id,
+    witnesses: [], title: action.label, text: update.text, cashDelta,
+  };
+  const next = { ...s, cash: s.cash + cashDelta, premium: update.state,
+    history: [...s.history, memory], commands: [...s.commands, command] };
+  return update.deathOf ? recordContactDeath(next, update.deathOf.id, update.deathOf.cause) : next;
+}
+
 export function giveUp(s: GameState, expectedAge = s.age): GameState {
   if (s.finished || s.age !== expectedAge || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
   const memory: Memory = {
@@ -652,11 +683,11 @@ export function giveUp(s: GameState, expectedAge = s.age): GameState {
       ? { bg: "Приключи историята на Милен. Дневникът му остава в албума.", en: "You ended Milen’s story. His journal stays in the album." }
       : { bg: "Приключи тази история на Мила. Дневникът ѝ остава в албума.", en: "You ended this story for Mila. Her journal stays in the album." },
   };
-  return {
+  return settlePremiumYear({
     ...s, finished: true, endReason: "gaveUp", sceneId: "", choiceId: null,
     lifeSystems: updateReproduction(s, { pregnancy: null, adoption: null, notice: null }),
     history: [...s.history, memory], commands: [...s.commands, { age: s.age, kind: "end" }],
-  };
+  }, true);
 }
 
 const euroFormat = { style: "currency", currency: "EUR", maximumFractionDigits: 0, minimumFractionDigits: 0 } as const;
@@ -674,7 +705,7 @@ function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRol
   const { pregnancy, naming, notice } = s.lifeSystems.reproduction;
   if (s.finished || s.age !== expectedAge || hasPendingStoryDecision(s) || naming || notice || pregnancy?.gestation) return s;
   const full = s.lifespanStart !== null;
-  const death = full ? rollDeath({
+  const death = s.premium?.vampire ? vampireDeath(s, s.premium.vampire) : full ? rollDeath({
     age: s.age, sex: s.avatar?.presentation ?? "female", city: s.city, player: true,
     health: s.stats.health, condition: mortalityCondition(s),
   }, s.seed) : null;
@@ -729,9 +760,10 @@ function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRol
     history: [...s.history, ...pathMemories, memory], commands: [...s.commands, yearCommand],
     endReason: death ? "death" : finished ? "chapter" : null,
   };
+  closed = settlePremiumYear(closed, finished);
   if (death) {
     closed.lifeSystems = updateReproduction(closed, { pregnancy: null, adoption: null });
-    const cause = deathCauses[death.cause];
+    const cause = s.premium?.vampire ? vampireDeathText(death) : deathCauses[death.cause];
     closed.history.push({
       age: death.age, city: s.city, kind: "end", id: "death", witnesses: [], cashDelta: 0,
       title: { bg: "Край на живота", en: "End of life" }, text: cause,
@@ -877,6 +909,10 @@ export function decodeSave(raw: string): GameState | null {
           c.contactLives === 1 ? 1 : undefined);
         const recorded = next.commands.at(-1);
         if (c.contactLives === 1 && (recorded?.kind !== "year" || recorded.contactLives !== 1)) return null;
+      } else if (c.kind === "premium") {
+        if (c.rules !== 1 || !isPremiumProduct(c.pack) || typeof c.id !== "string" || c.id.length > 100
+          || ("input" in c && typeof c.input !== "string")) return null;
+        next = replayPremiumAction(s, c.pack, c.id, typeof c.input === "string" ? c.input : undefined);
       } else if (c.kind === "end") {
         if ("id" in c || "cityEvent" in c || "workEvent" in c) return null;
         next = giveUp(s, s.age);

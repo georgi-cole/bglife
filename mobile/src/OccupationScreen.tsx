@@ -1,3 +1,4 @@
+import { findStoreProduct } from "../../src/premiumStore.ts";
 
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -285,7 +286,13 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
           <Text accessibilityRole="header" style={base.section}>{maternity[language]}</Text>
           <Text style={base.body}>{t("Обезщетение за годината", "Benefit this year")} · {money(maternityPay(life), language)}</Text>
         </View> : <Vacancies {...props}/>
-      ) : panel === "special" ? <SpecialCareers {...props}/> : <>
+      ) : panel === "special" ? <>
+        <View style={base.row}>
+          {(["creator", "actor", "politics", "writer"] as const).map(id => <Button key={id} secondary
+            label={findStoreProduct(id)?.name[language] ?? id} onPress={() => navigation.navigate("Premium", { id })} />)}
+        </View>
+        <SpecialCareers {...props}/>
+      </> : <>
         {work && <View style={base.card}>
           <Text accessibilityRole="header" style={base.section}>{t("Безработица и пенсия", "Unemployment and pension")}</Text>
           <Text style={base.body}>{t("Осигурителен стаж", "Insurance service")} · {insuranceView(life, work).pension.service} {t("мес.", "mo")}</Text>

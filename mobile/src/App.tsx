@@ -6,6 +6,8 @@ import { initialWindowMetrics, SafeAreaProvider, SafeAreaView } from "react-nati
 import { assetTitle } from "../../src/assetMenu.ts";
 import { findStoreProduct, storeCopy } from "../../src/premiumStore.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
+import { previewPremiumProducts } from "../../src/premiumAccess.ts";
+import { PremiumScreen } from "./PremiumScreen";
 import { AssetsScreen } from "./AssetsScreen";
 import { Game, type Screens } from "./game";
 import { JournalScreen } from "./JournalScreen";
@@ -17,6 +19,7 @@ import { openSaveStore, type SaveStore } from "./saveStore";
 import { base, Button, color, labels, translation } from "./ui";
 
 const Stack = createNativeStackNavigator<Screens>();
+const premiumOwned = process.env.EXPO_PUBLIC_PREMIUM_PLAYTEST === "1" ? previewPremiumProducts : [];
 const theme = {
   ...DefaultTheme,
   colors: {
@@ -70,7 +73,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   }
 
   return (
-    <Game.Provider value={{ session, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage }}>
+    <Game.Provider value={{ session, premiumOwned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage }}>
       <NavigationContainer theme={theme}>
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",
@@ -87,6 +90,9 @@ function GameApp({ storage }: { storage: SaveStore }) {
           <Stack.Screen name="Album" component={AlbumScreen} options={{ title: wording.album }} />
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: wording.settings }} />
           <Stack.Screen name="Store" component={StoreScreen} options={{ title: storeCopy.title[language] }} />
+          <Stack.Screen name="Premium" component={PremiumScreen} options={({ route }) => ({
+            title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
+          })} />
           <Stack.Screen name="StoreProduct" component={StoreProductScreen} options={({ route }) => ({
             title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
           })} />

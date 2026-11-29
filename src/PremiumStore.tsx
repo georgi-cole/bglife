@@ -23,6 +23,8 @@ const art: Record<Pack["id"], { image: string; icon: IconName }> = {
   vampire: { image: vampireImage, icon: "eye" },
   actor: { image: actorImage, icon: "music" },
   politics: { image: politicsImage, icon: "people" },
+  writer: { image: actorImage, icon: "album" },
+  aesthetics: { image: creatorImage, icon: "sparkle" },
 };
 
 function StoreCard({ product, l, onOpen, featured }: {
@@ -101,8 +103,8 @@ function WardrobeTryOn({ product, l, avatar, age }: { product: Collection; l: La
   );
 }
 
-export function PremiumStore({ l, avatar, age, initialProduct, onClose }: {
-  l: Language; avatar: AvatarTraits | null; age: number; initialProduct?: StoreProductId; onClose: () => void;
+export function PremiumStore({ l, avatar, age, initialProduct, owned = [], onPlay, onClose }: {
+  l: Language; avatar: AvatarTraits | null; age: number; initialProduct?: StoreProductId; owned?: readonly StoreProductId[]; onPlay?: (id: StoreProductId) => void; onClose: () => void;
 }) {
   const [selected, setSelected] = useState<StoreProductId | undefined>(initialProduct);
   const product = findStoreProduct(selected);
@@ -130,7 +132,11 @@ export function PremiumStore({ l, avatar, age, initialProduct, onClose }: {
         <div className="store-product-pitch">
           <span>{storeCopy.oneTime[l]}</span>
           <p>{product.pitch[l]}</p>
-          <strong>{storeCopy.comingSoon[l]}</strong>
+          {owned.includes(product.id) && onPlay
+            ? <button type="button" className="primary-button" data-testid="premium-play" onClick={() => onPlay(product.id)}>
+                {l === "bg" ? "Отвори в играта" : "Open in game"}
+              </button>
+            : <strong>{storeCopy.comingSoon[l]}</strong>}
         </div>
       </div>
       {product.category === "packs" ? <PreviewScene key={product.id} product={product} l={l} />
