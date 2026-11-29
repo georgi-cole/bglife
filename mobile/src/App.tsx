@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, StatusBar, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { initialWindowMetrics, SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -27,6 +27,14 @@ const theme = {
     border: color.line, primary: color.green,
   },
 };
+
+function StoreBackButton({ language, onPress }: { language: Language; onPress: () => void }) {
+  return <Pressable testID="store-go-back" accessibilityRole="button"
+    accessibilityLabel={translation(language, "Назад", "Back")} onPress={onPress}
+    style={styles.storeBack}>
+    <Text accessible={false} style={styles.storeArrow}>‹</Text>
+  </Pressable>;
+}
 
 function GameApp({ storage }: { storage: SaveStore }) {
   const billing = usePremiumBilling();
@@ -90,14 +98,18 @@ function GameApp({ storage }: { storage: SaveStore }) {
           })} />
           <Stack.Screen name="Album" component={AlbumScreen} options={{ title: wording.album }} />
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: wording.settings }} />
-          <Stack.Screen name="Store" component={StoreScreen} options={{ title: storeCopy.title[language] }} />
+          <Stack.Screen name="Store" component={StoreScreen} options={({ navigation }) => ({
+            title: storeCopy.title[language],
+            headerLeft: () => <StoreBackButton language={language} onPress={() => navigation.goBack()} />,
+          })} />
           <Stack.Screen name="Agenda" component={AgendaScreen}
             options={{ title: translation(language, "Предстоящи", "Upcoming") }} />
           <Stack.Screen name="Premium" component={PremiumScreen} options={({ route }) => ({
             title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
           })} />
-          <Stack.Screen name="StoreProduct" component={StoreProductScreen} options={({ route }) => ({
+          <Stack.Screen name="StoreProduct" component={StoreProductScreen} options={({ route, navigation }) => ({
             title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
+            headerLeft: () => <StoreBackButton language={language} onPress={() => navigation.goBack()} />,
           })} />
         </Stack.Navigator>
       </NavigationContainer>
@@ -138,6 +150,9 @@ export function App() {
 }
 
 const styles = StyleSheet.create({
+  storeBack: { minWidth: 44, minHeight: 44, alignItems: "flex-start", justifyContent: "center", paddingLeft: 7 },
+  storeArrow: { color: color.green, fontSize: 34, lineHeight: 36 },
+
   launch: { alignItems: "center", justifyContent: "center", gap: 18 },
   error: { gap: 10, paddingHorizontal: 24, alignItems: "center" },
 });

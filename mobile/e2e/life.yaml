@@ -24,28 +24,14 @@ appId: com.georgicole.bglife.playtest
     text: '^(Използвай синтетичния запас|Use the synthetic supply)$'
 - assertVisible:
     id: store-scene-outcome
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - back
-      - assertVisible:
-          id: store-product-vampire
-      - back
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - swipe:
-          start: '1%, 50%'
-          end: '80%, 50%'
-          duration: 450
-      - assertVisible:
-          id: store-product-vampire
-      - swipe:
-          start: '1%, 50%'
-          end: '80%, 50%'
-          duration: 450
+- tapOn:
+    id: store-go-back
+- waitForAnimationToEnd
+- assertVisible:
+    id: premium-store
+- tapOn:
+    id: store-go-back
+- waitForAnimationToEnd
 - assertVisible:
     id: home-screen
 - tapOn:
