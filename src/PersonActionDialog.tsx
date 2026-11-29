@@ -30,19 +30,19 @@ function SpendPreview({option,l}: {option:LifeActivityOption;l:Language}) {
     <span><Icon name="wallet" size={14}/>{money(-option.cashDelta,l)}</span>
   </span>;
 }
-export function PersonActionDialog({flow,life,l,onClose,onChoose,onRepeat}: {
-  flow:PersonActionFlow;life:GameState;l:Language;onClose:()=>void;onChoose:(id:string)=>void;onRepeat:(id:string)=>void;
+export function PersonActionDialog({flow,life,l,onClose,onChoose}: {
+  flow:PersonActionFlow;life:GameState;l:Language;onClose:()=>void;onChoose:(id:string)=>void;
 }) {
   const ref=useRef<HTMLDialogElement>(null),heading=useRef<HTMLHeadingElement>(null);
   const t=(bg:string,en:string)=>copy(l,bg,en);
-  const options=life.seed===flow.seed&&life.age===flow.age
+  const options=!flow.outcome&&life.seed===flow.seed&&life.age===flow.age
     ?getPersonActivities(life,flow.contact).filter(option=>flow.ids.includes(option.id)):[];
-  const stage=flow.outcome?"outcome":"choose";
-  const title=flow.outcome?.title[l]??flow.branch?.label[l]??t("Действие","Activity");
+  const confirmation=options.length===1&&options[0].confirm?options[0]:null;
+  const stage=flow.outcome?"outcome":confirmation?"confirm":"choose";
+  const title=flow.outcome?.title[l]??confirmation?.label[l]??flow.branch?.label[l]??t("Действие","Activity");
   const contact=personName(life,flow.contact)[l];
   const portrait=getAvatarLook(personAvatarTraits(life,flow.contact),personAge(life,flow.contact)??life.age);
   const outcome=flow.outcome?.entry;
-  const repeat=outcome && options.find(option=>option.id===outcome.id&&option.repeatable&&!option.blocked);
   const prefix=contact+" · ";
   const original=outcome?.text[l];
   const result=outcome && (familyActivityLine(outcome,l,life) ?? activityMoment(outcome,life.seed,false)?.[l]
@@ -63,7 +63,7 @@ export function PersonActionDialog({flow,life,l,onClose,onChoose,onRepeat}: {
   },[stage,outcome]);
 
   return <dialog ref={ref} className="modal-card person-action-dialog" aria-labelledby="person-action-heading"
-    aria-describedby={outcome ? "person-action-result" : undefined} data-action-phase={stage}
+    aria-describedby={outcome ? "person-action-result" : confirmation ? "person-action-confirmation" : undefined} data-action-phase={stage}
     onCancel={e=>{e.preventDefault();onClose();}}
     onClick={e=>{
       if(!outcome||e.target!==e.currentTarget)return;
@@ -85,16 +85,22 @@ export function PersonActionDialog({flow,life,l,onClose,onChoose,onRepeat}: {
           </span>
           <span className="person-option-arrow"><Icon name={option.blocked?"key":"next"} size={16}/></span>
         </button>)}</div>:<p className="person-dialog-lock">{t("Вариантите вече не са достъпни.","These choices are no longer available.")}</p>)}
+      {confirmation && <>
+        <p id="person-action-confirmation">{confirmation.description[l]}</p>
+        {confirmation.blocked&&<p className="person-dialog-lock">{confirmation.blocked[l]}</p>}
+        <div className="person-dialog-confirm-actions">
+          <button type="button" className="secondary-button" onClick={onClose}>{t("Назад","Back")}</button>
+          <button type="button" className="primary-button" disabled={Boolean(confirmation.blocked)}
+            onClick={()=>onChoose(confirmation.id)}>{t("Потвърди","Confirm")}</button>
+        </div>
+      </>}
       {outcome && <>
         <p id="person-action-result" className="person-dialog-result">{result}</p>
         {relation && <div className="person-reaction" data-direction={wentDown?"down":"up"}>
           <span id="person-reaction-label">{reactionLabel}</span>
           <meter aria-labelledby="person-reaction-label" min={0} max={100} value={relation.after}/>
         </div>}
-        <div className="person-dialog-actions">
-          {repeat&&<button type="button" className="secondary-button" onClick={()=>onRepeat(repeat.id)}>{t("Повтори","Repeat")}</button>}
-          <button type="button" className="person-dialog-done" onClick={onClose}>{t("Продължи","Continue")}<Icon name="next" size={14}/></button>
-        </div>
+        <button type="button" className="person-dialog-done" onClick={onClose}>{t("Продължи","Continue")}<Icon name="next" size={14}/></button>
       </>}
     </div>
   </dialog>;

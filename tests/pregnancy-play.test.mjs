@@ -226,7 +226,7 @@ test("five- and ten-year milestones use separate relationship and wedding dates"
   const later = grow(s, 30);
   assert.deepEqual(later.history.filter(event => event.id === "relationship-anniversary").map(event => event.age), [23, 28]);
   assert.deepEqual(later.history.filter(event => event.id === "wedding-anniversary").map(event => event.age), [25, 30]);
-  const ended = grow(act(later, "family.break-up"), 35);
+  const ended = grow(act(later, "family.divorce"), 35);
   assert.equal(ended.history.filter(event => event.id === "relationship-anniversary").length, 2);
   replay(ended);
 });

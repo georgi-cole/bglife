@@ -254,7 +254,7 @@ function App(){
     if(!firstOption||personAction)return;
     const flow:PersonActionFlow={contact,seed:s.seed,age:s.age,ids:options.map(option=>option.id),
       branch:firstOption.branch,outcome:null};
-    if(options.length===1)takePersonAction(flow,firstOption.id);
+    if(options.length===1&&!firstOption.confirm)takePersonAction(flow,firstOption.id);
     else setPersonAction(flow);
   }
   function takePersonAction(flow:PersonActionFlow,id:string){
@@ -265,7 +265,9 @@ function App(){
     const updated=doLifeActivity(s,option.id,s.age);
     const entry=updated.history.at(-1);
     if(updated===s||updated.history.length===s.history.length||!entry)return;
-    const before=personRelationship(s,flow.contact),after=personRelationship(updated,flow.contact);
+    const before=personRelationship(s,flow.contact);
+    const relationshipEnded=s.lifeSystems.family.partner===flow.contact&&updated.lifeSystems.family.partner!==flow.contact;
+    const after=relationshipEnded?null:personRelationship(updated,flow.contact);
     setPersonAction(updated.lifeSystems.reproduction.notice ? null
       : {...flow,outcome:{entry,title:option.branch?.label??option.label,
         relationship:before!==null&&after!==null&&before!==after?{before,after}:null}});
@@ -454,8 +456,7 @@ function App(){
       onClose={()=>act(v=>skipDecision(v,pendingDecision.id,s.age))}
       onChoose={id=>act(v=>pendingDecision.kind==="story"?choose(v,id,s.age):doAction(v,id,s.age))}/>}
     {personAction&&<PersonActionDialog flow={personAction} life={s} l={l} onClose={()=>setPersonAction(null)}
-      onChoose={id=>takePersonAction(personAction,id)}
-      onRepeat={id=>takePersonAction({...personAction,outcome:null},id)}/>}
+      onChoose={id=>takePersonAction(personAction,id)}/>}
     {dialog&&<dialog key={dialog} ref={dialogRef} className={menuDialog?"modal-card game-menu-dialog":dialog==="profile"?"modal-card player-profile-dialog":"modal-card"} onCancel={close} aria-labelledby="dialog-heading" onClick={e=>{if(e.target===e.currentTarget){const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}}}>
       {menuDialog&&screen!=="home"&&<div className="game-menu-profile"><CharacterHeader life={s} l={l}/></div>}
       <div className={menuDialog?(slideMenu&&showJournal?"game-menu-content menu-enter":"game-menu-content"):undefined}>

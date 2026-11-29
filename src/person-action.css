@@ -43,6 +43,7 @@
 .person-reaction meter::-webkit-meter-bar { border: 0; border-radius: 1rem; background: var(--reaction-track); }
 .person-reaction meter::-webkit-meter-optimum-value { border-radius: 1rem; background: var(--reaction-fill); }
 .person-reaction meter::-moz-meter-bar { border-radius: 1rem; background: var(--reaction-fill); }
+.person-dialog-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem; margin-top: .85rem; }
 .person-dialog-done {
   display: flex; align-items: center; gap: .25rem; min-height: 2.75rem; margin: .3rem 0 0 auto;
   padding: .2rem .32rem; color: #ddd1f9; background: transparent; border: 0; border-radius: .45rem; font-size: .8rem; font-weight: 720;

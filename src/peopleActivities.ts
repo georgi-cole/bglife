@@ -5,9 +5,9 @@ import { weddingInvitation } from "./contactLives.ts";
 import { cityCulture } from "./cityCulture.ts";
 import type {GameState,Text} from "./engine.ts";
 import {partnerIntimacy} from "./lifeReproduction.ts";
-import {relationshipActivities} from "./relationships.ts";
+import {relationshipActivities, relationshipChangeActivities} from "./relationships.ts";
 import type {ActivityBranch,ActivityResolution,LifeActivityDefinition,LifeSystems} from "./lifeActivities.ts";
-import {childIndex,isChild,isKnownPerson,personAge,personCity,personRelationship,personSeed,storyPeople,type ContactId,type PeopleId} from "./peopleIdentity.ts";
+import {childIndex,isChild,isKnownPerson,personAge,personCity,personGender,personRelationship,personSeed,storyPeople,type ContactId,type PeopleId} from "./peopleIdentity.ts";
 
 const t = (bg:string, en:string):Text => ({bg,en});
 type Context = "relative" | "cousin" | "mentor" | "friend" | "partner" | "former" | "child";
@@ -114,15 +114,16 @@ const contextualActivities = (contact: ContactId): LifeActivityDefinition[] =>
 type BranchVariant = {
   id:string;label:Text;description:Text;city?:City;cost?:number;request?:number;
   minAge?:number;maxAge?:number;impact?:number;reaction?:Text;sameCity?:true;
+  requestPenalty?:number;replayOnly?:true;
 };
 type BranchGroup = ActivityBranch & {variants:BranchVariant[]; minAge?:number; sameCity?:true; available?: (kind:Context)=>boolean};
 
 const variant=(id:string,bg:string,en:string,detailBg:string,detailEn:string,extras:Omit<BranchVariant,"id"|"label"|"description">={}):BranchVariant=>
   ({id,label:t(bg,en),description:t(detailBg,detailEn),...extras});
-const moneyChoice=(amount:number,request=false):BranchVariant=>variant(String(amount),amount+" €","€"+amount,
+const moneyChoice=(amount:number,request=false,details:Pick<BranchVariant,"requestPenalty"|"replayOnly">={}):BranchVariant=>variant(String(amount),amount+" €","€"+amount,
   request?"Попитай дали може да ти помогне с тази сума.":"Предложи тази сума като помощ.",
   request?"Ask whether they can help with this amount.":"Offer this amount as a little help.",
-  request?{request:amount*100}:{cost:amount*100,impact:amount===10?3:5});
+  request?{request:amount*100,...details}:{cost:amount*100,impact:amount===10?3:5});
 
 const groups:BranchGroup[] = [
   {id:"compliment",label:t("Комплимент","Compliment"),description:t("Кажи нещо хубаво и конкретно.","Say something kind and specific."),minAge:3,variants:[
@@ -147,8 +148,12 @@ const groups:BranchGroup[] = [
     variant("old-leva","Отърви се от старите левове","Pass on some old leva","Подари шепа монети като спомен.","Pass on a handful of coins as a keepsake.",{sameCity:true,impact:2,reaction:t("Прие монетите за спомен и веднага започна да ги разглежда.","They kept the coins as a souvenir and started looking through them.")}),
     variant("billa-voucher","Ваучер за BILLA","BILLA voucher","Дай ваучер за следващото пазаруване.","Give a voucher for their next shop.",{minAge:10,cost:1500,impact:5,reaction:t("Прие ваучера и вече имаше план за половината покупки.","They accepted the voucher and already had plans for half the shopping.")})]},
   {id:"ask-money",label:t("Поискай пари","Ask for money"),description:t("Избери сума и попитай дали човекът може да ти помогне.","Choose an amount and ask whether they can help."),minAge:18,
-    available:kind=>kind!=="former"&&kind!=="mentor",variants:[moneyChoice(10,true),moneyChoice(30,true),moneyChoice(50,true),
-    variant("doner","5 € за дюнер","€5 for a döner","Попитай дали може да те почерпи, че си огладнял.","Ask whether they can spot you something to eat.",{request:500})]},
+    available:kind=>kind!=="former"&&kind!=="mentor",variants:[
+      moneyChoice(10,true),moneyChoice(50,true),moneyChoice(100,true,{requestPenalty:54}),moneyChoice(1000,true,{requestPenalty:78}),
+      // Keep the old choices available when replaying a saved life.
+      moneyChoice(30,true,{replayOnly:true}),
+      variant("doner","5 € за дюнер","€5 for a döner","Попитай дали може да те почерпи.","Ask whether they can spot you something to eat.",{request:500,replayOnly:true}),
+    ]},
   {id:"walk",sameCity:true,label:t("Разходка","Go for a walk"),description:t("Избери къде да се видите.","Choose where to meet."),variants:[
     ...cityIds.filter(city => city !== "sofia" && city !== "tryavna").map(city => ({
       id: "local-" + city, city, label: cityCulture[city].places[0],
@@ -192,7 +197,8 @@ function reaction(s:GameState,contact:PeopleId,group:BranchGroup,choice:BranchVa
   const roll=(Math.imul(seed^s.age,0x45d9f3b)>>>0)%100;
   const bond=personRelationship(s,contact)??42;
   if(group.id==="ask-money"){
-    const agreed=roll<Math.max(12,Math.min(88,bond+12-(choice.request??0)/130));
+    const penalty=choice.requestPenalty??(choice.request??0)/130;
+    const agreed=roll<Math.max(12,Math.min(88,bond+12-penalty));
     return agreed ? {amount:choice.request??0,delta:-2,joy:3,result:t("Съгласи се да ти даде парите.","They agreed to give you the money.")}
       : {amount:0,delta:-2,joy:-2,result:t("Отказа да ти даде парите.","They turned down your request for money.")};
   }
@@ -218,7 +224,11 @@ const branchActivities = (contact: PeopleId): LifeActivityDefinition[] => groups
   const kinMinAge = Math.max(4, group.id === "ask-money" ? 10 : group.minAge ?? 0, choice.minAge ?? 0);
   return {
     id:"people."+contact+"."+group.id+"."+choice.id, category:"family", contact, branch:{id:group.id,label:group.label,description:group.description},
-    label:choice.label, description:choice.description, result:choice.description, city:choice.city, cost:choice.cost,
+    label:choice.label, description:choice.request && !choice.replayOnly ? s=>t(
+      personGender(s,contact)==="male" ? "Попитай го дали може да ти помогне с тази сума." : "Попитай я дали може да ти помогне с тази сума.",
+      choice.description.en,
+    ) : choice.description,
+    result:choice.description, city:choice.city, cost:choice.cost, replayOnly:choice.replayOnly,
     walletDelta:choice.request?s=>reaction(s,contact,group,choice).amount:undefined,
     person:knownContact,
     sameCity:group.sameCity || choice.sameCity ? kin ? "always" : "new-actions" : undefined,
@@ -317,5 +327,5 @@ export const remoteBranchLabels: Readonly<Partial<Record<string, Text>>> = {
 export function getPeopleActivityDefinitions(contact: PeopleId): LifeActivityDefinition[] {
   const social = [...weddingActivities(contact), ...remoteActivities(contact), ...branchActivities(contact)];
   if (isKin(contact)) return social;
-  return [...relationshipActivities(contact), ...partnerIntimacy(contact), ...contextualActivities(contact), ...social];
+  return [...relationshipActivities(contact), ...partnerIntimacy(contact), ...relationshipChangeActivities(contact), ...contextualActivities(contact), ...social];
 }

@@ -112,6 +112,7 @@ const actionIcons: Record<string,IconName> = {
   "family-time":"heart", "family-story":"journal", "family-advice":"people", "family-help":"heart",
   "family-recipe":"food", "family-album":"photo", "remote-message":"phone", "remote-parcel":"bag", visit:"places", wedding:"heart", "hold-hands":"heart", "first-kiss":"heart", kiss:"heart",
   "inside-joke":"sparkle", "sunday-ritual":"clock", "future-together":"people",
+  "call-off-engagement":"back", separate:"back", divorce:"back",
 };
 
 function ActionRow({options,l,onClick}: {options:LifeActivityOption[];l:Language;onClick:()=>void}) {
