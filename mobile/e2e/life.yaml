@@ -13,7 +13,7 @@ appId: com.georgicole.bglife.playtest
 - assertVisible:
     id: store-product-details
 - assertVisible:
-    text: '^(Покупките предстоят|Purchases coming soon)$'
+    text: '^(Офертата е недостъпна\.|This offer is unavailable\.)$'
 - assertNotVisible:
     id: buy-premium-product
 - scrollUntilVisible:
