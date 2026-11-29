@@ -36,6 +36,9 @@ const diaryLines: Readonly<Partial<Record<string, Text>>> = {
   "family.marry": t("Сключихме брак пред най-близките си.", "We got married with the people closest to us there."),
   "family.baby": t("Очакваме дете.", "We’re expecting a child."),
   "family.adopt": t("Осинових дете.", "I adopted a child."),
+  "family.call-off-engagement": t("Отменихме годежа и останахме заедно.", "We called off the engagement and stayed together."),
+  "family.separate": t("Разделихме се.", "We broke up."),
+  "family.divorce": t("Разведохме се.", "We got divorced."),
   "family.break-up": t("Разделихме се след спокоен разговор.", "We talked it through and split up."),
   "pets.adopt": t("Прибрах куче от приюта.", "I brought a dog home from the shelter."),
   "pets.rescue": t("Прибрах бездомна котка, след като не намерих стопанина ѝ.", "I took in a stray cat after looking for its owner."),
@@ -220,6 +223,12 @@ function personLine(event: Memory, l: Language, contactOverride?: string): strin
       }
       return l === "bg" ? "Поисках пари от " + contact + ". Получих отказ."
         : "I asked " + contact + " for money and was turned down.";
+    case "call-off-engagement":
+      return (l === "bg" ? "Отменихме годежа си " : "I called off my engagement ") + withContact + ".";
+    case "separate":
+      return (l === "bg" ? "Разделих се " : "I broke up ") + withContact + ".";
+    case "divorce":
+      return (l === "bg" ? "Разведох се " : "I got divorced ") + withContact + ".";
     case "conversation":
       if (choice === "doner") return l === "bg" ? "Обсъдих " + withContact + " кой е правилният сос за дюнер."
         : "I debated the right döner sauce " + withContact + ".";

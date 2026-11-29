@@ -141,7 +141,7 @@ test("a former partner remains in the life history after a save is replayed", ()
   let s = pick(toAge(18));
   s = doActivity(s, "family.dating-service");
   const portrait = personAvatarTraits(s, s.lifeSystems.family.partner);
-  s = doActivity(s, "family.break-up");
+  s = doActivity(s, "family.separate");
   assert.equal(s.lifeSystems.family.stage, "single");
   assert.deepEqual(s.lifeSystems.family.formerPartners, [{ id: "serviceMatch", endedAt: 18 }]);
   assert.deepEqual(personAvatarTraits(decodeSave(encodeSave(s)), "serviceMatch"), portrait);
@@ -308,9 +308,75 @@ test("localized branch choices use actual wallet and relationship changes", () =
   assert.strictEqual(doLifeActivity(voucher,"people.rumi.give-money.old-leva"),voucher);
   const insult=doLifeActivity(voucher,"people.rumi.insult.filmar");
   assert.ok(insult.trust.rumi<voucher.trust.rumi);
-  const asked=doLifeActivity(initial,"people.rumi.ask-money.doner");
-  assert.ok([0,500].includes(asked.cash-initial.cash));
+  const asked=doLifeActivity(initial,"people.rumi.ask-money.10");
+  assert.ok([0,1000].includes(asked.cash-initial.cash));
   assert.equal(asked.history.at(-1).cashDelta,asked.cash-initial.cash);
   roundTrip(asked);
   roundTrip(insult);
+});
+
+test("money requests use the four new amounts and keep older tapes replayable", () => {
+  const s = pick(toAge(18));
+  const maleContact = doActivity(s, "family.tinder");
+  const femaleContact = doActivity(s, "family.dating-service");
+  const amounts = (life, contact) => getPersonActivities(life, contact).filter(row => row.branch?.id === "ask-money");
+  for (const [life, contact, pronoun] of [[maleContact, "appMatch", "го"], [femaleContact, "serviceMatch", "я"]]) {
+    const choices = amounts(life, contact);
+    assert.deepEqual(choices.map(row => row.label.bg), ["10 €", "50 €", "100 €", "1000 €"]);
+    for (const choice of choices) {
+      assert.match(choice.description.bg, new RegExp("Попитай " + pronoun + " дали"));
+      const after = doLifeActivity(life, choice.id);
+      const requestedCents = Number(choice.id.split(".").at(-1)) * 100;
+      assert.ok([0, requestedCents].includes(after.cash - life.cash));
+      roundTrip(after);
+    }
+  }
+  for (const [oldChoice, cents] of [["30", 3000], ["doner", 500]]) {
+    const after = replayLegacyAction(maleContact, "people.appMatch.ask-money." + oldChoice);
+    assert.ok([0, cents].includes(after.cash - maleContact.cash));
+    roundTrip(after);
+  }
+});
+
+test("partner actions reflect the stage and preserve the family on replay", () => {
+  const contact = "serviceMatch";
+  const s = pick(toAge(18));
+  const dating = doActivity(s, "family.dating-service");
+  const actionIds = life => getPersonActivities(life, contact).filter(row => row.confirm).map(row => row.id);
+  assert.deepEqual(actionIds(dating), ["people.serviceMatch.separate"]);
+  assert.strictEqual(doLifeActivity(dating, "people.serviceMatch.divorce"), dating);
+  assert.strictEqual(doLifeActivity(dating, "people.friend.separate"), dating);
+
+  const committed = doActivity(doActivity(dating, "family.time-together"), "family.commit");
+  const next = pick(advance(committed));
+  const engaged = doActivity(doActivity(next, "family.time-together"), "family.engage");
+  assert.deepEqual(actionIds(engaged), ["people.serviceMatch.call-off-engagement", "people.serviceMatch.separate"]);
+  const together = doLifeActivity(engaged, "people.serviceMatch.call-off-engagement");
+  assert.equal(together.lifeSystems.family.stage, "committed");
+  assert.equal(together.lifeSystems.family.partner, contact);
+  assert.deepEqual(together.lifeSystems.family.relationship, engaged.lifeSystems.family.relationship);
+  assert.deepEqual(together.lifeSystems.family.formerPartners, []);
+  assert.deepEqual(actionIds(together), ["people.serviceMatch.separate"]);
+  roundTrip(together);
+  const apart = doLifeActivity(engaged, "people.serviceMatch.separate");
+  assert.equal(apart.lifeSystems.family.stage, "single");
+  assert.equal(apart.lifeSystems.family.partner, null);
+  roundTrip(apart);
+
+  let married = doActivity(pick(advance(engaged)), "family.marry");
+  married = doActivity(married, "legacy.add.partner");
+  married = doActivity(married, "legacy.prepare");
+  assert.deepEqual(actionIds(married), ["people.serviceMatch.divorce"]);
+  assert.equal(option(married, "family.separate"), undefined);
+  assert.strictEqual(doLifeActivity(married, "people.serviceMatch.separate"), married);
+  const divorced = doLifeActivity(married, "people.serviceMatch.divorce");
+  assert.equal(divorced.lifeSystems.family.stage, "single");
+  assert.equal(divorced.lifeSystems.family.partner, null);
+  assert.equal(divorced.lifeSystems.family.relationship, null);
+  assert.deepEqual(divorced.lifeSystems.family.formerPartners, [{ id: contact, endedAt: married.age }]);
+  assert.deepEqual(divorced.lifeSystems.legacy, { heirs: [], prepared: false });
+  assert.deepEqual(actionIds(divorced), []);
+  roundTrip(divorced);
+  const legacy = replayLegacyAction(married, "family.break-up");
+  assert.deepEqual(legacy.lifeSystems, divorced.lifeSystems);
 });

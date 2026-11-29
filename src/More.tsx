@@ -190,7 +190,7 @@ const activityIcons: Record<string, IconName> = {
   "pets.adopt":"home", "pets.rescue":"heart", "pets.vet":"plus", "pets.play":"sun",
   "family.tinder":"phone", "family.dating-service":"people", "family.casual":"sparkle", "family.date-eli":"heart",
   "family.time-together":"clock", "family.commit":"check", "family.engage":"ring", "family.marry":"home",
-  "family.break-up":"back", "fertility.checkup":"plus", "fertility.treatment":"heart",
+  "family.call-off-engagement":"back", "family.separate":"back", "family.divorce":"back", "fertility.checkup":"plus", "fertility.treatment":"heart",
   "fertility.iui":"plus", "fertility.ivf":"heart", "fertility.donor-ivf":"heart",
   "fertility.contraception-pill":"plus", "fertility.contraception-iud":"plus",
   "fertility.contraception-tubal":"plus", "fertility.contraception-stop":"close",

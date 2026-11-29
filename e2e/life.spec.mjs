@@ -131,7 +131,10 @@ test("intimacy can repeat and a confirmed pregnancy changes Play until the birth
   await page.getByRole("button", { name: /Without protection/ }).tap();
   const result = page.locator('dialog[data-action-phase="outcome"]');
   await expect(result).toBeVisible();
-  await result.getByRole("button", { name: "Repeat", exact: true }).tap();
+  await expect(result.getByRole("button", { name: "Repeat", exact: true })).toHaveCount(0);
+  await result.getByRole("button", { name: "Continue", exact: true }).tap();
+  await page.locator('[data-action-group="intimacy"]').tap();
+  await page.getByRole("button", { name: /Without protection/ }).tap();
 
   const alert = page.locator("[data-pregnancy-notice]");
   await expect(alert).toHaveAttribute("data-pregnancy-notice", "test");
@@ -602,4 +605,35 @@ test("special careers keep casting, the current role and side projects on distin
   expect(Number(await page.locator(".career-row").filter({ hasText: "Followers" }).locator("strong").textContent())).toBeGreaterThan(0);
   await page.getByTestId("open-workplace").tap();
   await expect(work.getByRole("heading", { name: "Under the Last Bridge" })).toBeVisible();
+});
+
+test("a partner offers four amounts and a breakup requires confirmation", async ({ page }) => {
+  let life = newChapterLife(108);
+  while (life.age < 18) life = playYear(choose(life, getChoices(life)[0].id));
+  life = doLifeActivity(choose(life, getChoices(life)[0].id), "family.tinder");
+  expect(life.lifeSystems.family.partner).toBe("appMatch");
+  await page.addInitScript(saved => {
+    localStorage.setItem("bglife.language", "en");
+    if (!localStorage.getItem("bglife.journal.v1")) localStorage.setItem("bglife.journal.v1", saved);
+  }, serialize({ life, album: [] }));
+  await page.goto("./");
+  await page.getByRole("button", { name: /^Continue.*Mila Nikolova/ }).tap();
+  await page.locator('[data-tab="people"]').tap();
+  await page.locator('[data-person="appMatch"]').tap();
+  await page.getByRole("button", { name: "Ask for money" }).tap();
+  const chooser = page.getByRole("dialog", { name: "Ask for money" });
+  await expect(chooser.locator("[data-person-option] strong")).toHaveText(["€10", "€50", "€100", "€1000"]);
+  await chooser.getByRole("button", { name: "Close" }).tap();
+  await page.getByRole("button", { name: "Break up" }).tap();
+  const confirmation = page.getByRole("dialog", { name: "Break up" });
+  await expect(confirmation).toHaveAttribute("data-action-phase", "confirm");
+  await confirmation.getByRole("button", { name: "Back" }).tap();
+  await expect(page.locator(".people-profile")).toContainText("Dating");
+  await page.getByRole("button", { name: "Break up" }).tap();
+  await confirmation.getByRole("button", { name: "Confirm" }).tap();
+  await expect(confirmation).toHaveAttribute("data-action-phase", "outcome");
+  await confirmation.getByRole("button", { name: "Continue" }).tap();
+  await page.getByRole("button", { name: "Back to People" }).tap();
+  await expect(page.getByRole("heading", { name: "Former partners" })).toBeVisible();
+  await expect(page.locator('[data-person="appMatch"]')).toContainText("Relationship ended at age " + life.age);
 });

@@ -145,7 +145,7 @@ test("newborns receive an editable Bulgarian name and a surname from the parents
   assert.strictEqual(nameNewborns(married, ["Димитър"], "mother"), married);
   replay(nameNewborns(married, ["Димитър"], "father"));
 
-  const apart = birthday(activity(expecting, "family.break-up"));
+  const apart = birthday(activity(expecting, "people.appMatch.separate"));
   assert.deepEqual(apart.lifeSystems.reproduction.naming.surnames, ["mother", "father"]);
   assert.equal(apart.lifeSystems.reproduction.naming.father.id, partner);
   replay(apart);

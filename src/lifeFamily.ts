@@ -2,6 +2,7 @@ import type { GameState, Text } from "./engine.ts";
 import type { Heir, LifeActivityDefinition } from "./lifeActivities.ts";
 import { hasLivingChildren, newChildProfile, personCity, type PeopleId } from "./peopleIdentity.ts";
 import { isExpecting } from "./reproduction.ts";
+import { endRelationship, relationshipChangeActivities } from "./relationships.ts";
 
 type Systems = GameState["lifeSystems"];
 type Family = Systems["family"];
@@ -143,23 +144,12 @@ const familyActivities: LifeActivityDefinition[] = [
       childProfiles: [...s.lifeSystems.family.childProfiles, newChildProfile(s, s.age, 3, 45)],
     }),
   }, {
-    id: "family.break-up", category: "family", minAge: 18, requires: withPartner,
+    id: "family.break-up", category: "family", minAge: 18, requires: withPartner, replayOnly: true,
     label: t("Прекрати връзката", "End the relationship"),
-    description: t("Кажи, че искаш да се разделите, и прегледай кого си посочила за наследник.", "Say you want to separate and review any inheritance plans involving your partner."),
+    description: t("Кажи, че искаш да се разделите, и прегледай плана си за наследство.", "Say you want to separate and review any inheritance plans involving your partner."),
     result: t("Разделяте се след спокоен разговор. Уговорките за децата, ако имате такива, остават в сила.", "You separate after a calm conversation. Any arrangements for your children stay in place."),
     stats: { joy: -7 },
-    update: s => {
-      const { partner, formerPartners } = s.lifeSystems.family;
-      const systems = updateFamily(s, {
-        partner: null, stage: "single", bond: 0,
-        formerPartners: partner ? [...formerPartners.filter(entry => entry.id !== partner), { id: partner, endedAt: s.age }] : formerPartners,
-      });
-      if (!systems.legacy.heirs.includes("partner")) return systems;
-      return {
-        ...systems,
-        legacy: { heirs: systems.legacy.heirs.filter(heir => heir !== "partner"), prepared: false },
-      };
-    },
+    update: endRelationship,
   },
 ];
 
@@ -243,7 +233,7 @@ const heirActivities: LifeActivityDefinition[] = heirs.flatMap(({ id, add, remov
 ]);
 
 export const lifeFamily: LifeActivityDefinition[] = [
-  ...petActivities, ...familyActivities, ...heirActivities,
+  ...petActivities, ...familyActivities, ...relationshipChangeActivities(), ...heirActivities,
   {
     id: "legacy.prepare", category: "legacy", minAge: 18,
     label: t("Подреди делата си", "Put your affairs in order"),

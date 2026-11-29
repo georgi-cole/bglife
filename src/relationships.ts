@@ -31,6 +31,65 @@ export function trackRelationship(s: GameState, systems: LifeSystems, action: st
   return relationship === family.relationship ? systems : { ...systems, family: { ...family, relationship } };
 }
 
+export function endRelationship(s: GameState): LifeSystems {
+  const { family, legacy } = s.lifeSystems;
+  const { partner } = family;
+  if (!partner) return s.lifeSystems;
+  return {
+    ...s.lifeSystems,
+    family: {
+      ...family, partner: null, stage: "single", bond: 0, relationship: null,
+      formerPartners: [...family.formerPartners.filter(entry => entry.id !== partner), { id: partner, endedAt: s.age }],
+    },
+    legacy: legacy.heirs.includes("partner")
+      ? { heirs: legacy.heirs.filter(heir => heir !== "partner"), prepared: false }
+      : legacy,
+  };
+}
+
+type RelationshipChange = Pick<LifeActivityDefinition, "id" | "label" | "description" | "result" | "stats" | "update"> & {
+  stages: LifeSystems["family"]["stage"][];
+};
+
+const relationshipChanges: RelationshipChange[] = [
+  {
+    id: "call-off-engagement", stages: ["engaged"],
+    label: t("Отмени годежа", "Call off the engagement"),
+    description: t("Отменете сватбените планове и останете заедно като двойка.", "Cancel your wedding plans and stay together as a couple."),
+    result: t("Отменихте годежа и решихте да останете заедно.", "You called off the engagement and decided to stay together."),
+    stats: { joy: -4 },
+    update: s => {
+      const { family } = s.lifeSystems;
+      return { ...s.lifeSystems, family: { ...family, stage: "committed", bond: Math.max(0, family.bond - 8) } };
+    },
+  },
+  {
+    id: "separate", stages: ["dating", "committed", "engaged"],
+    label: t("Раздели се", "Break up"),
+    description: t("Прекрати връзката си. Ако сте сгодени, годежът също приключва.", "End the relationship. If you’re engaged, the engagement ends too."),
+    result: t("Разделихте се след разговор за това какво искате занапред.", "You broke up after talking about what you both want going forward."),
+    stats: { joy: -7 }, update: endRelationship,
+  },
+  {
+    id: "divorce", stages: ["married"],
+    label: t("Разведи се", "Get divorced"),
+    description: t("Прекрати брака и връзката си.", "End your marriage and relationship."),
+    result: t("Разведохте се и всеки пое по своя път.", "You got divorced and went your separate ways."),
+    stats: { joy: -10 }, update: endRelationship,
+  },
+];
+
+export function relationshipChangeActivities(contact?: ContactId): LifeActivityDefinition[] {
+  const prefix = contact ? "people." + contact : "family";
+  return relationshipChanges.map(({ id, stages, ...change }) => ({
+    ...change, id: prefix + "." + id, category: "family", contact, minAge: 18, confirm: true,
+    visible: s => {
+      const { partner, stage } = s.lifeSystems.family;
+      return partner !== null && (!contact || partner === contact) && !s.deceased[partner] && stages.includes(stage);
+    },
+  }));
+}
+
 const significant = (years: number) => years > 0 && years % 5 === 0;
 
 export function markAnniversaries(s: GameState): GameState {

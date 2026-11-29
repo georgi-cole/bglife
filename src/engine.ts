@@ -572,7 +572,7 @@ export function getPersonActivities(s: GameState, contact: PeopleId): LifeActivi
     ...(isKin(contact) ? kinActivities(s, contact) : []),
     ...getPeopleActivityDefinitions(contact),
   ];
-  return definitions.filter(definition => (!definition.visible || definition.visible(s))
+  return definitions.filter(definition => !definition.replayOnly && (!definition.visible || definition.visible(s))
     && (!definition.sameCity || !remote) && (!definition.city || definition.city === s.city))
     .map(definition => {
       const option = lifeActivityOption(s, definition);

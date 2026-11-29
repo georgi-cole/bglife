@@ -62,7 +62,7 @@ export type LifeActivityDefinition = {
   id: string;
   category: LifeActivityCategory;
   label: Text;
-  description: Text;
+  description: Text | ((s: GameState) => Text);
   result: Text;
   historyTitle?: Text;
   cost?: number;
@@ -71,6 +71,7 @@ export type LifeActivityDefinition = {
   minAge?: number;
   city?: City;
   beforeChoice?: boolean;
+  confirm?: true;
   trust?: Partial<Record<PersonId, number>>;
   person?: PersonId;
   requires?: (s: GameState) => Text | null;
@@ -86,7 +87,8 @@ export type LifeActivityDefinition = {
   resolve?: (s: GameState) => ActivityResolution;
 };
 
-export type LifeActivityOption = Pick<LifeActivityDefinition, "id" | "category" | "label" | "description" | "minAge" | "branch"> & {
+export type LifeActivityOption = Pick<LifeActivityDefinition, "id" | "category" | "label" | "minAge" | "branch" | "confirm"> & {
+  description: Text;
   group?: Text;
   repeatable?: boolean;
   cashDelta: number;
@@ -167,7 +169,9 @@ export function lifeActivityOption(s: GameState, definition: LifeActivityDefinit
   const cashDelta = definition.walletDelta?.(s) ?? (definition.cost ? -definition.cost : 0);
   const platform = definition.category === "social" ? platformNames[definition.id.split(".")[1] as Platform] : undefined;
   return {
-    id: definition.id, category: definition.category, label: definition.label, description: definition.description,
+    id: definition.id, category: definition.category, label: definition.label,
+    description: typeof definition.description === "function" ? definition.description(s) : definition.description,
+    confirm: definition.confirm,
     minAge: definition.minAge, branch: definition.branch, repeatable: definition.repeatable && familyPlayEnabled(s),
     group: platform ? { bg: platform, en: platform } : undefined,
     cashDelta,
