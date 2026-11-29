@@ -1,4 +1,5 @@
 import type { AvatarLook, AvatarStage, AvatarTraits } from "./avatar.ts";
+import { wardrobeEyes, wardrobeHair, wardrobeLips, wardrobeMakeup, wardrobeOutfits } from "./premiumAvatarArt.ts";
 
 export type AvatarPaint = string | {
   kind: "linear";
@@ -176,8 +177,9 @@ function drawBackdrop(ctx: AvatarPainter) {
 
 function drawClothing(ctx: AvatarPainter, look: AvatarLook, pose: Pose, chin: number) {
   const male = look.traits.presentation === "male";
-  const cloth = male ? mix(pose.clothing, "#436184", .52) : pose.clothing;
-  const seam = mix(cloth, "#d9c9ac", .48);
+  const outfit = look.wardrobe?.outfit ? wardrobeOutfits[look.wardrobe.outfit] : undefined;
+  const cloth = outfit?.cloth ?? (male ? mix(pose.clothing, "#436184", .52) : pose.clothing);
+  const seam = outfit?.edge ?? mix(cloth, "#d9c9ac", .48);
   const shadow = mix(look.skin, "#4a272e", .4);
   if (look.stage.id === "baby") {
     ctx.fillPath("M32 210Q29 160 59 143Q90 133 119 143Q151 154 153 210Z",
@@ -195,7 +197,10 @@ function drawClothing(ctx: AvatarPainter, look: AvatarLook, pose: Pose, chin: nu
     + (180 - shoulder) + " 208Z", gradient(25, 169, 144, 216, seam, cloth, mix(cloth, "#202933", .53)));
   line(ctx, "M69 167Q89 191 111 167", seam, 2.5);
   line(ctx, "M43 181Q45 192 43 207M137 181Q135 192 137 207", mix(cloth, "#263340", .5));
-  if (look.stage.tier < 3) {
+  if (outfit) {
+    ctx.fillPath(outfit.outline, outfit.inset);
+    line(ctx, outfit.detail, seam, 1.6);
+  } else if (look.stage.tier < 3) {
     ctx.fillPath("M69 167Q80 177 90 184Q80 195 69 186L60 172ZM111 167Q100 177 90 184Q100 195 111 186L120 172Z",
       mix(seam, "#fff0d6", .65));
   } else {
@@ -204,8 +209,8 @@ function drawClothing(ctx: AvatarPainter, look: AvatarLook, pose: Pose, chin: nu
   }
 }
 
-function drawEye(ctx: AvatarPainter, look: AvatarLook) {
-  const eye = eyes[look.traits.eyes];
+function drawEye(ctx: AvatarPainter, look: AvatarLook, makeup?: typeof wardrobeMakeup[keyof typeof wardrobeMakeup]) {
+  const eye = look.wardrobe?.eyes ? wardrobeEyes[look.wardrobe.eyes] : eyes[look.traits.eyes];
   const aperture = eye.lid + eye.bottom;
   ctx.fillPath(aperture, gradient(0, -5, 0, 6, "#e0c9b9", "#fff1da"));
   ctx.save();
@@ -216,13 +221,14 @@ function drawEye(ctx: AvatarPainter, look: AvatarLook) {
   ctx.fillEllipse(-2.35, -2.5, 1.3, 1.3, "#fff7e2");
   ctx.fillEllipse(1.3, 1.1, .65, .65, "#e2d9c6");
   ctx.restore();
-  line(ctx, eye.lid, mix(look.skin, "#30222a", .83), look.makeup ? 1.95 : 1.4);
+  line(ctx, eye.lid, mix(look.skin, makeup?.liner ?? "#30222a", .83), makeup?.lineWeight ?? (look.makeup ? 1.95 : 1.4));
   line(ctx, eye.lid + eye.bottom, mix(look.skin, "#43252e", .66), .65);
-  if (look.traits.eyes === "hooded") line(ctx, "M-8-3Q0-8 8-4", mix(look.skin, "#613336", .42), .7);
+  if (look.wardrobe?.eyes === "deep-set" || (!look.wardrobe?.eyes && look.traits.eyes === "hooded")) line(ctx, "M-8-3Q0-8 8-4", mix(look.skin, "#613336", .42), .7);
 }
 
 function drawFace(ctx: AvatarPainter, look: AvatarLook, pose: Pose) {
   const { cheeks, jaw: baseJaw, chin: baseChin, length } = faces[look.traits.face];
+  const makeup = look.wardrobe?.makeup ? wardrobeMakeup[look.wardrobe.makeup] : undefined;
   const male = look.traits.presentation === "male";
   const jaw = baseJaw + (male && look.stage.tier >= 3 ? 3 : 0);
   const chin = baseChin + (male && look.stage.tier >= 3 ? 2 : 0);
@@ -244,7 +250,8 @@ function drawFace(ctx: AvatarPainter, look: AvatarLook, pose: Pose) {
   glow(ctx, -12, 44, 37, "#fff3ce", look.radiance ? .28 : .16);
   glow(ctx, 23, 76, 26, contour, .14 + mature * .18);
   for (const side of [-1, 1]) {
-    glow(ctx, side * 29, pose.eyes + 17, 17, "#c25b69", look.makeup ? .57 : look.stage.tier < 2 ? .44 : .31);
+    glow(ctx, side * 29, pose.eyes + 17, 17, makeup?.cheek ?? "#c25b69",
+      makeup?.cheekStrength ?? (look.makeup ? .57 : look.stage.tier < 2 ? .44 : .31));
   }
   glow(ctx, -7, 97, 17, "#ffebc9", .13);
 
@@ -254,7 +261,7 @@ function drawFace(ctx: AvatarPainter, look: AvatarLook, pose: Pose) {
     ctx.save();
     ctx.translate(side * 19, pose.eyes);
     ctx.scale(side * pose.eyeSize, pose.eyeSize);
-    drawEye(ctx, look);
+    drawEye(ctx, look, makeup);
     ctx.translate(0, look.stage.id === "baby" ? -10 : -13);
     ctx.setOpacity(look.stage.id === "baby" ? .48 : .96);
     line(ctx, brow.line, browColor, look.stage.tier < 2 ? brow.weight * .62 : brow.weight);
@@ -268,11 +275,12 @@ function drawFace(ctx: AvatarPainter, look: AvatarLook, pose: Pose) {
   line(ctx, "M-4.2 3.8q1.1-1.3 2.6-.1m3.6.1q1.5-1.4 2.6-.2", contour, .65);
   ctx.restore();
 
-  const mouth = mouths[look.traits.lips];
+  const mouth = look.wardrobe?.lips ? wardrobeLips[look.wardrobe.lips] : mouths[look.traits.lips];
   ctx.save();
   ctx.translate(0, pose.mouth);
   ctx.scale(look.stage.id === "baby" ? .82 : 1, look.lipVolume);
-  const lip = mix(look.skin, look.makeup ? "#b65366" : "#be6971", look.makeup ? .71 : male ? .27 : .43);
+  const lip = mix(look.skin, makeup?.lip ?? (look.makeup ? "#b65366" : "#be6971"),
+    makeup?.lipStrength ?? (look.makeup ? .71 : male ? .27 : .43));
   ctx.fillPath(mouth.outline, gradient(0, -6, 0, 8, mix(lip, "#63383e", .22), lip, mix(lip, "#f2b0a0", .43)));
   line(ctx, mouth.seam, mix(lip, "#442834", .57), .92);
   ctx.restore();
@@ -298,8 +306,8 @@ function drawPortrait(ctx: AvatarPainter, look: AvatarLook) {
   const hair = mix(look.hair, "#c6bbb6", look.gray * .78);
   const shadedHair = mix(hair, "#28242a", .61);
   const litHair = mix(hair, "#f1d1a9", look.gloss ? .38 : .28);
-  const style: Haircut = look.stage.id === "baby"
-    ? look.traits.hair === "part" ? babyHair.part : babyHair.crop
+  const style: Haircut = look.wardrobe?.hair ? wardrobeHair[look.wardrobe.hair]
+    : look.stage.id === "baby" ? (look.traits.hair === "part" ? babyHair.part : babyHair.crop)
     : haircuts[look.traits.hair];
 
   drawBackdrop(ctx);
@@ -328,7 +336,7 @@ export function drawAvatar(ctx: AvatarPainter, look: AvatarLook, region: Portrai
   const mouth = pose.top + pose.mouth * pose.y;
   const crops: Record<PortraitRegion, readonly [number, number, number]> = {
     portrait: [0, 0, 180],
-    badge: [14, 1, 152],
+    badge: look.wardrobe?.outfit ? [0, 0, 180] : [14, 1, 152],
     face: [12, 9, 156],
     hair: [0, 0, 180],
     eyes: [40, eye - 27, 100],

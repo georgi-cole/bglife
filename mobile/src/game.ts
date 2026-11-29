@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import type { AssetPage } from "../../src/assetMenu.ts";
+import type { StoreProductId } from "../../src/premiumStore.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
 import type { SaveNotice } from "./saveStore";
 
@@ -11,6 +12,8 @@ export type Screens = {
   Occupation: { section: "career" | "work" };
   Album: undefined;
   Settings: undefined;
+  Store: undefined;
+  StoreProduct: { id: StoreProductId };
 };
 
 export const Game = createContext<{

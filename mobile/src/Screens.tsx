@@ -52,6 +52,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
               <Button label={text.newLife} secondary onPress={() => navigation.navigate("NewLife")} testID="new-life" />
             </>
           ) : <Button label={text.newLife} onPress={() => navigation.navigate("NewLife")} testID="new-life" />}
+          <Button label={t("Магазин", "Store")} secondary onPress={() => navigation.navigate("Store")} testID="open-store" />
           <View style={styles.shortcuts}>
             <Button label={text.album} secondary style={styles.shortcut} onPress={() => navigation.navigate("Album")} testID="open-album" />
             <Button label={text.settings} secondary style={styles.shortcut} onPress={() => navigation.navigate("Settings")} testID="open-settings" />

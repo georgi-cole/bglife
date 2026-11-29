@@ -12,13 +12,14 @@ type Props = {
   onContinue: () => void;
   onNewLife: () => void;
   onAlbum: () => void;
+  onStore: () => void;
   onGuide: () => void;
   intro: boolean;
   onIntroEnd: () => void;
   children: React.ReactNode;
 };
 
-export function HomeHub({ life, l, onContinue, onNewLife, onAlbum, onGuide, intro, onIntroEnd, children }: Props) {
+export function HomeHub({ life, l, onContinue, onNewLife, onAlbum, onStore, onGuide, intro, onIntroEnd, children }: Props) {
   const t = (bg: string, en: string) => copy(l, bg, en);
   const [scene] = useState(pickHomeScene);
   const artwork = useRef<HTMLImageElement>(null);
@@ -58,6 +59,12 @@ export function HomeHub({ life, l, onContinue, onNewLife, onAlbum, onGuide, intr
           <span>{t("Нов живот", "New life")}</span>
           <Icon name="next" size={17} />
         </button>}
+
+        <button className="start-option start-option-wide" data-testid="open-store" onClick={onStore}>
+          <Icon name="bag" size={20} />
+          <span>{t("Магазин", "Store")}</span>
+          <Icon name="next" size={17} />
+        </button>
 
         <div className="start-shortcuts">
           <button className="start-option" onClick={onAlbum}><Icon name="album" size={20} />{t("Албум", "Album")}</button>

@@ -1,3 +1,5 @@
+import { fitWardrobe, type WardrobeSelection } from "./premiumWardrobe.ts";
+
 type Label = Readonly<{ bg: string; en: string }>;
 
 const label = (bg: string, en: string): Label => ({ bg, en });
@@ -178,7 +180,12 @@ export function getAvatarTreatments(history: readonly { kind: string; id: string
 
 const fraction = (value: number) => Math.max(0, Math.min(1, value));
 
-export function getAvatarLook(traits: AvatarTraits | null, age: number, treatments: readonly AvatarTreatment[] = []) {
+export function getAvatarLook(
+  traits: AvatarTraits | null,
+  age: number,
+  treatments: readonly AvatarTreatment[] = [],
+  wardrobe?: WardrobeSelection,
+) {
   const base = traits ?? defaultAvatar;
   const stage = getAvatarStage(age);
   const tier = stage.tier;
@@ -199,6 +206,7 @@ export function getAvatarLook(traits: AvatarTraits | null, age: number, treatmen
 
   return {
     traits: fitted, stage,
+    wardrobe: fitWardrobe(wardrobe, base.presentation ?? "female", stage),
     skin: avatarPalettes.skin.find(shade => shade.id === base.skin)!.color,
     hair: avatarPalettes.hairColor.find(shade => shade.id === base.hairColor)!.color,
     iris: avatarPalettes.eyeColor.find(shade => shade.id === base.eyeColor)!.color,

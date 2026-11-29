@@ -4,6 +4,7 @@ import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { initialWindowMetrics, SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { assetTitle } from "../../src/assetMenu.ts";
+import { findStoreProduct, storeCopy } from "../../src/premiumStore.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
 import { AssetsScreen } from "./AssetsScreen";
 import { Game, type Screens } from "./game";
@@ -11,6 +12,7 @@ import { JournalScreen } from "./JournalScreen";
 import { NewLifeScreen } from "./NewLifeScreen";
 import { OccupationScreen } from "./OccupationScreen";
 import { AlbumScreen, HomeScreen, SettingsScreen } from "./Screens";
+import { StoreProductScreen, StoreScreen } from "./StoreScreen";
 import { openSaveStore, type SaveStore } from "./saveStore";
 import { base, Button, color, labels, translation } from "./ui";
 
@@ -84,6 +86,10 @@ function GameApp({ storage }: { storage: SaveStore }) {
           })} />
           <Stack.Screen name="Album" component={AlbumScreen} options={{ title: wording.album }} />
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: wording.settings }} />
+          <Stack.Screen name="Store" component={StoreScreen} options={{ title: storeCopy.title[language] }} />
+          <Stack.Screen name="StoreProduct" component={StoreProductScreen} options={({ route }) => ({
+            title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
+          })} />
         </Stack.Navigator>
       </NavigationContainer>
     </Game.Provider>

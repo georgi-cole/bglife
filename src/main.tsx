@@ -22,6 +22,8 @@ import {Icon,MenuTitle,NavigationButton,PlaySymbol,copy,lifeName,tabLabels,type 
 import {deserialize,initialLanguage,initialTrialVip,LANGUAGE_KEY,loadSession,persist,restoreSession,SAVE_KEY,serialize,VIP_TRIAL_KEY,type Session} from "./session.ts";
 import "./style.css";
 import {HomeHub,StartGuide} from "./HomeHub.tsx";
+import { PremiumStore } from "./PremiumStore.tsx";
+import { storeCopy, wardrobeProductFor, type StoreProductId } from "./premiumStore.ts";
 import {AvatarCreator} from "./AvatarCreator.tsx";
 import {CharacterHeader,CityBadge,PlayerProfile} from "./PlayerProfile.tsx";
 import type {NewLifeDraft} from "./lifeProfile.ts";
@@ -29,7 +31,7 @@ import {DecisionDialog} from "./DecisionDialog.tsx";
 import {cityDecision,storyDecision,weddingDecision} from "./journalDecisions.ts";
 
 type Dialog="profile"|"settings"|"replay"|"guide"|"give-up"|"pregnancy-end"|null;
-type Screen = "home" | "game" | "album" | "avatar";
+type Screen = "home" | "game" | "album" | "avatar" | "store";
 type MoreParent = "journal" | "people" | "places";
 type LogPosition = {age: number; focus?: boolean; activityId?: string};
 
@@ -48,6 +50,7 @@ function App(){
   const [first]=useState(loadSession),[session,setSession]=useState(first.session),[notice,setNotice]=useState(first.notice);
   const [l,setLanguage]=useState(initialLanguage),[tab,setTab]=useState<Tab>("journal"),[dialog,setDialog]=useState<Dialog>(null);
   const [screen,setScreen]=useState<Screen>("home");
+  const [storeProduct,setStoreProduct]=useState<StoreProductId>();
   const [homeIntro,setHomeIntro]=useState(()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const finishHomeIntro=useCallback(()=>setHomeIntro(false),[]);
   const [vip,setVip]=useState(initialTrialVip);
@@ -62,6 +65,7 @@ function App(){
   const mainRef=useRef<HTMLElement>(null);
   const focusScreen=useRef(false);
   const avatarOrigin=useRef<"home"|"game">("home");
+  const storeOrigin=useRef<"home"|"profile">("home");
   const endTarget=useRef<GameState|null>(null);
   const pregnancyEndTarget=useRef<GameState|null>(null);
   const nextLogPosition=useRef<LogPosition|null>(null);
@@ -99,6 +103,7 @@ function App(){
     if(screen==="game")document.title="BgLife · "+lifeName(l,s);
     else if(screen==="album")document.title="BgLife · "+t("Албум","Album");
     else if(screen==="avatar")document.title="BgLife · "+t("Създай аватар","Create avatar");
+    else if(screen==="store")document.title="BgLife · "+storeCopy.title[l];
     else document.title="BgLife";
   },[l,screen,s]);
   useLayoutEffect(()=>{
@@ -122,6 +127,18 @@ function App(){
   function setLocale(){
     const next=l==="bg"?"en":"bg";setLanguage(next);
     try{localStorage.setItem(LANGUAGE_KEY,next)}catch{/* In-memory language still works. */}
+  }
+  function openStore(from: "home" | "profile") {
+    storeOrigin.current = from;
+    setStoreProduct(from === "profile" ? wardrobeProductFor(s.avatar?.presentation) : undefined);
+    setDialog(null);
+    setScreen("store");
+  }
+  function closeStore() {
+    const from = storeOrigin.current;
+    focusScreen.current = true;
+    setScreen(from === "profile" ? "game" : "home");
+    if (from === "profile") setDialog("profile");
   }
   function openMenuScreen(which:"home"|"album"){
     if(screen===which)return;
@@ -349,10 +366,11 @@ function App(){
         onWallet={showNav?()=>openAssets("funds"):undefined}/>
     </header>}
     {notice&&<div className="save-notice" role="status"><span>{notice==="temporary"?t("Браузърът не запази играта. Можеш да изтеглиш копие от Настройки.","This browser couldn’t save your game. Download a backup in Settings."):notice==="recovered"?t("Дневникът е възстановен от предишния запис.","Your journal was restored from its previous save."):t("Предишният запис е повреден. Започваш нова глава.","The previous save was damaged. A new chapter has begun.")}</span><NavigationButton label={t("Затвори","Dismiss")} onClick={()=>setNotice(null)}/></div>}
-    <div className={screen==="avatar"?"game-layout avatar-layout":screen==="game"?(tab==="journal"?"game-layout journal-layout":tab==="more"||tab==="people"||tab==="assets"?"game-layout more-layout":"game-layout"):"game-layout start-layout"} ref={viewportRef}>
+    <div className={screen==="store"?"game-layout store-layout":screen==="avatar"?"game-layout avatar-layout":screen==="game"?(tab==="journal"?"game-layout journal-layout":tab==="more"||tab==="people"||tab==="assets"?"game-layout more-layout":"game-layout"):"game-layout start-layout"} ref={viewportRef}>
       <main className={screen==="home"?"main-column start-column":((tab==="people"||tab==="assets")&&screen==="game"&&slideMenu)?"main-column menu-enter":"main-column"} id="main" ref={mainRef} tabIndex={-1}>
       {screen==="home"?<HomeHub life={s} l={l} intro={homeIntro} onIntroEnd={finishHomeIntro} onContinue={()=>openJournal(live.current.life)} onNewLife={startLife}
-        onAlbum={()=>openMenuScreen("album")} onGuide={()=>setDialog("guide")}>{toolbar}</HomeHub>:
+        onAlbum={()=>openMenuScreen("album")} onStore={()=>openStore("home")} onGuide={()=>setDialog("guide")}>{toolbar}</HomeHub>:
+       screen==="store"?<PremiumStore l={l} avatar={s.avatar} age={s.age} initialProduct={storeProduct} onClose={closeStore}/>:
        screen==="avatar"?<AvatarCreator l={l} vip={vip} onVip={toggleTrialVip} onClose={cancelAvatarCreator} onStart={startWithAvatar}/>:
        screen==="album"?<Album {...menuProps} back s={s} archive={session.album} l={l}/>:
        tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")}/>:
@@ -393,7 +411,7 @@ function App(){
       {menuDialog&&screen!=="home"&&<div className="game-menu-profile"><CharacterHeader life={s} l={l}/></div>}
       <div className={menuDialog?(slideMenu&&showJournal?"game-menu-content menu-enter":"game-menu-content"):undefined}>
       {menuDialog?<MenuTitle onClose={close} back={screen==="home"} closeLabel={screen==="home"?t("Назад към менюто","Back to main menu"):t("Затвори","Close")}><h2 id="dialog-heading">{dialogTitle}</h2></MenuTitle>:<div className="dialog-head"><h2 id="dialog-heading">{dialogTitle}</h2><NavigationButton label={t("Затвори","Close")} onClick={close}/></div>}
-      {dialog==="profile"?<PlayerProfile life={s} l={l} onAesthetics={()=>{close();openMore("aesthetics");}}/>:
+      {dialog==="profile"?<PlayerProfile life={s} l={l} onAesthetics={()=>{close();openMore("aesthetics");}} onWardrobe={()=>openStore("profile")}/>:
       dialog==="guide"?<StartGuide l={l}/>:dialog==="pregnancy-end"?<>
         <p>{t("Потвърди, че избираш да прекъснеш бременността. След това Play се връща към годишния цикъл.",
           "Confirm your decision to end the pregnancy. Play returns to the yearly cycle afterwards.")}</p>

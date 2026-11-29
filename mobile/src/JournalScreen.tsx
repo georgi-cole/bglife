@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Alert, FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
+import { wardrobeProductFor } from "../../src/premiumStore.ts";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { selectionAsync } from "expo-haptics";
@@ -276,6 +277,10 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
               {life.path.work.job && !maternity && <Button label={t("Работа", "Work")} secondary testID="open-workplace"
                 onPress={() => navigation.navigate("Occupation", { section: "work" })}/>}
             </View>}
+            {!archived && !life.finished && <Pressable accessibilityRole="button" testID="open-wardrobe"
+              onPress={() => navigation.navigate("StoreProduct", { id: wardrobeProductFor(life.avatar?.presentation) })}>
+              <Text style={styles.wardrobe}>{t("Гардероб", "Wardrobe")} ›</Text>
+            </Pressable>}
             {life.finished && <Text style={base.section} testID="life-ended">{t("Животът приключи", "Life ended")}</Text>}
             {!archived && pregnancy && <View style={base.card}>
               <Text style={base.section}>{pregnancy[language]}</Text>
@@ -323,6 +328,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
 
 const styles = StyleSheet.create({
   journalHeader: { gap: 16 },
+  wardrobe: { color: color.green, fontWeight: "800", paddingVertical: 12, alignSelf: "flex-start" },
   pregnancyPlay: { backgroundColor: "#7B3656" },
   modalShade: { flex: 1, justifyContent: "center", alignItems: "center", padding: 20, backgroundColor: "#231924B3" },
   modalCard: { width: "100%", maxWidth: 450 },
