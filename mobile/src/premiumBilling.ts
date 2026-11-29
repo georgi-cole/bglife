@@ -138,7 +138,12 @@ export function usePremiumBilling() {
   }
 
   function restore() {
-    return run(async () => receive(await Purchases.restorePurchases()) === null ? "error" : "restored");
+    return run(async () => {
+      const owned = receive(await Purchases.restorePurchases());
+      if (owned === null) return "error";
+      setAccess(current => ({ ...current, pending: [] }));
+      return "restored";
+    });
   }
 
   return {
