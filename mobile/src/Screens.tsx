@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getDocumentAsync } from "expo-document-picker";
@@ -84,7 +84,7 @@ export function AlbumScreen({ navigation }: NativeStackScreenProps<Screens, "Alb
 }
 
 export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "Settings">) {
-  const { language, session, saving, updateLanguage, updateSession } = useGame();
+  const { language, session, saving, updateLanguage, updateSession, analyticsConsent, updateAnalyticsConsent } = useGame();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const [working, setWorking] = useState(false);
   const [backup, setBackup] = useState<Session | null>(null);
@@ -147,6 +147,17 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
           </View>
         </View>
         <View style={base.card}>
+          <View style={styles.analyticsRow}>
+            <View style={styles.analyticsCopy}>
+              <Text style={base.section} accessibilityRole="header">{t("Анонимни анализи на играта", "Anonymous game analytics")}</Text>
+              <Text style={base.muted}>{t("По избор. Изпращат се само отваряне, нов живот, напредък по години и край на живот. Не се изпращат имена или съдържание от дневника.", "Optional. Sends only app opens, new lives, years advanced and life ends. No names or journal contents are sent.")}</Text>
+            </View>
+            <Switch testID="analytics-consent" accessibilityLabel={t("Анонимни анализи на играта", "Anonymous game analytics")}
+              value={analyticsConsent} onValueChange={value => { void updateAnalyticsConsent(value); }}
+              trackColor={{ false: color.line, true: color.green }} />
+          </View>
+        </View>
+        <View style={base.card}>
           <Text style={base.section} accessibilityRole="header">{t("Запазени животи", "Saved lives")}</Text>
           <Button label={t("Избери резервно копие", "Choose a backup")} secondary onPress={() => { void pickBackup(); }}
             disabled={working || saving} testID="choose-backup" />
@@ -170,6 +181,8 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
 }
 
 const styles = StyleSheet.create({
+  analyticsRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  analyticsCopy: { flex: 1, gap: 5 },
   hero: { borderRadius: 23, overflow: "hidden", backgroundColor: color.deep },
   heroImage: { width: "100%", aspectRatio: 1.2 },
   wordmark: { paddingHorizontal: 23, paddingTop: 10, paddingBottom: 16, flexDirection: "row", alignItems: "center", gap: 13 },

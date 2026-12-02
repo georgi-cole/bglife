@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Platform, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { initialWindowMetrics, SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { assetTitle } from "../../src/assetMenu.ts";
+import { hasStartedLife } from "../../src/engine.ts";
 import { findStoreProduct, storeCopy } from "../../src/premiumStore.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
 import { usePremiumBilling } from "./premiumBilling";
+import { beginMobileAnalyticsSession, trackMobileGameEvent } from "./gameAnalytics";
 import { AgendaScreen } from "./AgendaScreen";
 import { PremiumScreen } from "./PremiumScreen";
 import { AssetsScreen } from "./AssetsScreen";
@@ -42,9 +44,17 @@ function GameApp({ storage }: { storage: SaveStore }) {
   const [language, setLanguage] = useState(storage.language);
   const [notice, setNotice] = useState(storage.notice);
   const [saving, setSaving] = useState(false);
+  const [analyticsConsent, setAnalyticsConsent] = useState(storage.analyticsConsent);
+  const analyticsSessionStarted = useRef(false);
   const current = useRef(session);
   const writing = useRef(false);
   const wording = labels(language);
+
+  useEffect(() => {
+    if (!analyticsConsent || analyticsSessionStarted.current) return;
+    analyticsSessionStarted.current = true;
+    void beginMobileAnalyticsSession(storage);
+  }, [analyticsConsent, storage]);
 
   async function persist(operation: () => Promise<void>) {
     if (writing.current) return false;
@@ -65,13 +75,29 @@ function GameApp({ storage }: { storage: SaveStore }) {
 
   function updateSession(update: (session: Session) => Session) {
     return persist(async () => {
-      const next = update(current.current);
-      if (next === current.current) return;
+      const previous = current.current;
+      const next = update(previous);
+      if (next === previous) return;
       await storage.save(next);
       current.current = next;
       setSession(next);
       setNotice(null);
+      if (analyticsConsent) {
+        if ((!hasStartedLife(previous.life) && hasStartedLife(next.life)) || (previous.life.seed !== next.life.seed && hasStartedLife(next.life))) {
+          void trackMobileGameEvent(storage, "life_started");
+        }
+        if (next.life.age > previous.life.age) void trackMobileGameEvent(storage, "year_advanced");
+        if (!previous.life.finished && next.life.finished) void trackMobileGameEvent(storage, "life_ended");
+      }
     });
+  }
+
+  async function updateAnalyticsConsent(enabled: boolean): Promise<boolean> {
+    try {
+      await storage.setAnalyticsConsent(enabled);
+      setAnalyticsConsent(enabled);
+      return true;
+    } catch { return false; }
   }
 
   function updateLanguage(value: Language) {
@@ -82,7 +108,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   }
 
   return (
-    <Game.Provider value={{ session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage }}>
+    <Game.Provider value={{ session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent }}>
       <NavigationContainer theme={theme}>
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",

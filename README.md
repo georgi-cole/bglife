@@ -106,3 +106,8 @@ npm run android
 The Android command requires Android Studio's SDK and a device or emulator. On a Mac with Xcode and an iOS device or simulator, use `npm run ios`. These commands generate the platform projects and compile the app locally.
 
 The **BgLife native playtest** GitHub Actions workflow compiles an Android test APK and an iOS Simulator app. It verifies new-life creation, a birthday, and reopening the saved life, and exercises web backup import on Android in airplane mode. The test apps use `com.georgicole.bglife.playtest` as their identifier.
+
+
+## Supabase backend
+
+BgLife has a dedicated Supabase project for private save storage and optional anonymous gameplay analytics. The app keeps local saves as its default. Analytics are off until a player opts in. See [the Supabase setup notes](docs/SUPABASE.md) for what is stored, the privacy controls, and the limits of client-reported metrics.
