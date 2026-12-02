@@ -31,6 +31,8 @@ export const Game = createContext<{
   dismissNotice: () => void;
   updateSession: (update: (session: Session) => Session) => Promise<boolean>;
   updateLanguage: (language: Language) => Promise<boolean>;
+  analyticsConsent: boolean;
+  updateAnalyticsConsent: (enabled: boolean) => Promise<boolean>;
 } | null>(null);
 
 export function useGame() {
