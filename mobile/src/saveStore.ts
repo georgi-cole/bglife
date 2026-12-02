@@ -1,4 +1,5 @@
 import { openDatabaseAsync } from "expo-sqlite";
+import { Platform } from "react-native";
 import { newLife, startCareerLife } from "../../src/engine.ts";
 import { deserialize, serialize, type Language, type Session } from "../../src/sessionCodec.ts";
 
@@ -47,7 +48,7 @@ export async function openSaveStore() {
     const analytics = await db.getFirstAsync<AnalyticsRow>("SELECT consent, install_id, first_open_sent FROM analytics_state WHERE id = 1");
     if (!analytics) throw new Error("BgLife’s analytics settings row is missing");
     const analyticsSessionId = newAnalyticsId();
-    const analyticsPlatform = process.env.EXPO_OS === "ios" ? "ios" as const : "android" as const;
+    const analyticsPlatform = Platform.OS === "ios" ? "ios" as const : "android" as const;
     const current = deserialize(row.current_save);
     const previous = current ? null : deserialize(row.previous_save);
     const loaded = current ?? previous;
