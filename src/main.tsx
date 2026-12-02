@@ -22,6 +22,7 @@ import {More,StatsBars} from "./More.tsx";
 import {Icon,MenuTitle,NavigationButton,PlaySymbol,copy,lifeName,tabLabels,type Tab} from "./ui.tsx";
 import {deserialize,initialLanguage,initialTrialVip,LANGUAGE_KEY,loadSession,persist,restoreSession,SAVE_KEY,serialize,VIP_TRIAL_KEY,type Session} from "./session.ts";
 import "./style.css";
+import { beginWebAnalyticsSession, readAnalyticsConsent, trackWebGameEvent, writeAnalyticsConsent } from "./gameAnalytics.ts";
 import {HomeHub,StartGuide} from "./HomeHub.tsx";
 import { PremiumStore } from "./PremiumStore.tsx";
 import { PremiumGameplayScreen } from "./PremiumGameplayScreen.tsx";
@@ -55,6 +56,7 @@ function scrollToLog(position: LogPosition) {
 
 function App(){
   const [first]=useState(loadSession),[session,setSession]=useState(first.session),[notice,setNotice]=useState(first.notice);
+  const [analyticsConsent,setAnalyticsConsent]=useState(readAnalyticsConsent);
   const [l,setLanguage]=useState(initialLanguage),[tab,setTab]=useState<Tab>("journal"),[dialog,setDialog]=useState<Dialog>(null);
   const [screen,setScreen]=useState<Screen>("home");
   const [storeProduct,setStoreProduct]=useState<StoreProductId>();
@@ -109,6 +111,7 @@ function App(){
     }
     window.addEventListener("storage",sync);return ()=>window.removeEventListener("storage",sync);
   },[]);
+  useEffect(()=>{ if(analyticsConsent) void beginWebAnalyticsSession(); },[analyticsConsent]);
   useEffect(()=>{
     document.documentElement.lang=l;
     if(screen==="game")document.title="BgLife · "+lifeName(l,s);
@@ -229,6 +232,10 @@ function App(){
     setSlideMenu(showJournal);
     setDialog("settings");
   }
+  function updateAnalyticsConsent(enabled:boolean){
+    writeAnalyticsConsent(enabled);
+    setAnalyticsConsent(enabled);
+  }
   function backFromCategory(){
     route(moreMenu.parent);
   }
@@ -247,6 +254,7 @@ function App(){
     close();
     if(ended===current.life)return;
     commit({...current,life:ended});
+    if(ended.finished&&!current.life.finished)trackWebGameEvent("life_ended");
     openJournal(ended);
   }
   function openPersonAction(contact:PeopleId,options:LifeActivityOption[]){
@@ -302,6 +310,8 @@ function App(){
     const latestEvent = next.history.slice(s.history.length).filter(entry => entry.kind === "event" || entry.kind === "end" || entry.kind === "path").at(-1);
     nextLogPosition.current={age:latestEvent?.age ?? next.age,focus:true,activityId:pregnancyTurn ? latestEvent?.id : undefined};
     commit({...current,life:next});
+    if(next.age>s.age)trackWebGameEvent("year_advanced");
+    if(next.finished&&!s.finished)trackWebGameEvent("life_ended");
     setTab("journal");
   }
   function pregnancyAction(kind:PregnancyAction){
@@ -350,6 +360,7 @@ function App(){
     if (next === current) return;
     const life = nightInheritance ? doPremiumAction(next.life, "vampire", "vampire.origin.legacy", premiumOwned) : next.life;
     commit({ ...next, life });
+    trackWebGameEvent("life_started");
     openJournal(life, true);
   }
   function exportSave(){
@@ -479,6 +490,8 @@ function App(){
         </div>
       </>:dialog==="replay"?<><p>{t("Избираш нов град на раждане. Страниците от този живот остават в албума.","Choose a birth city for the next life. The pages from this life stay in your album.")}</p><div className="dialog-actions"><button className="secondary-button" onClick={close}>{t("Назад","Back")}</button><button className="primary-button" data-testid="confirm-replay" onClick={openAvatarCreator}>{t("Към новия живот","Set up a new life")}</button></div></>:
       <div className="settings-list"><button onClick={setLocale}>{t("Език","Language")}<strong>{l==="bg"?"Български → English":"English → Български"}</strong></button>
+      <button type="button" aria-pressed={analyticsConsent} onClick={()=>updateAnalyticsConsent(!analyticsConsent)}>{t("Анонимни анализи на играта","Anonymous game analytics")}<strong>{analyticsConsent?t("Включени","On"):t("Изключени","Off")}</strong></button>
+      <p className="settings-analytics-note">{t("По избор. Изпращат се само отваряне, нов живот, напредък по години и край на живот. Не се изпращат имена или съдържание от дневника.","Optional. Sends only app opens, new lives, years advanced and life ends. No names or journal contents are sent.")}</p>
       <button onClick={exportSave}>{t("Изтегли резервно копие","Download a backup")}<Icon name="down"/></button>
       <label className="import-label">{t("Възстанови от файл","Restore from a file")}<input type="file" accept=".json,application/json" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{const value=file.size<5_000_000?deserialize(await file.text()):null;importRef.current=value;setImportMessage(value?"ready":"invalid")}catch{setImportMessage("invalid")}e.target.value=""}}/></label>
       {importMessage==="ready"&&<><p>{t("Текущият живот ще остане в албума.","Your current life will stay in the album.")}</p><button className="secondary-button" onClick={importBackup}>{t("Възстанови избрания запис","Restore selected save")}</button></>}
