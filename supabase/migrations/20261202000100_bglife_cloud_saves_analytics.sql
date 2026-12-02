@@ -58,7 +58,7 @@ create table public.game_analytics_events (
   )),
   platform text not null check (platform in ('web', 'ios', 'android')),
   app_version text not null default '0.1.0'
-    check (app_version ~ '^[0-9]+\\.[0-9]+\\.[0-9]+$'),
+    check (app_version ~ '^[0-9]+[.][0-9]+[.][0-9]+$'),
   recorded_at timestamptz not null default now()
 );
 
