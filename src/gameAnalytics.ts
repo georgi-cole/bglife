@@ -55,7 +55,7 @@ function analyticsIds(): { installId: string; sessionId: string } | null {
   } catch { return null; }
 }
 
-async function submit(eventName: GameAnalyticsEvent, ids: { installId: string; sessionId: string }): Promise<boolean> {
+export async function submitGameAnalyticsEvent(eventName: GameAnalyticsEvent, ids: { installId: string; sessionId: string }, platform: "web" | "ios" | "android" = "web"): Promise<boolean> {
   try {
     const response = await fetch(PROJECT_URL + "/rest/v1/game_analytics_events", {
       method: "POST",
@@ -69,7 +69,7 @@ async function submit(eventName: GameAnalyticsEvent, ids: { installId: string; s
         install_id: ids.installId,
         session_id: ids.sessionId,
         event_name: eventName,
-        platform: "web",
+        platform,
         app_version: "0.1.0",
       }),
       keepalive: true,
@@ -83,15 +83,15 @@ export async function beginWebAnalyticsSession(): Promise<void> {
   const ids = analyticsIds();
   if (!ids) return;
   try {
-    if (localStorage.getItem(FIRST_OPEN_KEY) !== "sent" && await submit("first_open", ids)) {
+    if (localStorage.getItem(FIRST_OPEN_KEY) !== "sent" && await submitGameAnalyticsEvent("first_open", ids, "web")) {
       localStorage.setItem(FIRST_OPEN_KEY, "sent");
     }
   } catch { return; }
-  await submit("session_started", ids);
+  await submitGameAnalyticsEvent("session_started", ids, "web");
 }
 
 export function trackWebGameEvent(eventName: Exclude<GameAnalyticsEvent, "first_open" | "session_started">): void {
   if (!readAnalyticsConsent()) return;
   const ids = analyticsIds();
-  if (ids) void submit(eventName, ids);
+  if (ids) void submitGameAnalyticsEvent(eventName, ids, "web");
 }
