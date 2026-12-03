@@ -23,10 +23,18 @@ test("the shop shows each pack and its interactive scene without updating the cu
   await page.goto("./");
   const savedLife = () => page.evaluate(() => localStorage.getItem("bglife.journal.v1"));
   const before = await savedLife();
+  await expect(page.getByRole("navigation", { name: "Начално меню" }).getByRole("button", { name: "Албум", exact: true })).toHaveCount(0);
   await page.getByTestId("open-store").tap();
   const store = page.getByTestId("premium-store");
   await expect(store.getByRole("heading", { name: "Магазин" })).toBeVisible();
-  await expect(store.locator('[data-testid^="store-product-"]')).toHaveCount(8);
+  await expect(store.locator('[data-testid^="store-product-"]')).toHaveCount(10);
+  await store.getByRole("button", { name: "Кариери", exact: true }).tap();
+  await expect(store.locator('[data-testid^="store-product-"]')).toHaveCount(4);
+  await store.getByRole("button", { name: "Всички", exact: true }).tap();
+
+  const images = await store.locator(".store-card-art img").evaluateAll(items => items.map(image => image.src));
+  expect(images).toHaveLength(8);
+  expect(new Set(images).size).toBe(8);
 
   for (const id of ["vip", "rentals", "creator", "vampire", "actor", "politics", "writer", "aesthetics"]) {
     await store.getByTestId("store-product-" + id).tap();

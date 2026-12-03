@@ -54,9 +54,8 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
           ) : <Button label={text.newLife} onPress={() => navigation.navigate("NewLife")} testID="new-life" />}
           {premiumOwned.includes("vip") && <Button label={t("Животи", "Lives")} secondary
             onPress={() => navigation.navigate("Premium", { id: "vip" })} />}
-          <Button label={t("Магазин", "Store")} secondary onPress={() => navigation.navigate("Store")} testID="open-store" />
           <View style={styles.shortcuts}>
-            <Button label={text.album} secondary style={styles.shortcut} onPress={() => navigation.navigate("Album")} testID="open-album" />
+            <Button label={t("Магазин", "Store")} secondary style={styles.shortcut} onPress={() => navigation.navigate("Store")} testID="open-store" />
             <Button label={text.settings} secondary style={styles.shortcut} onPress={() => navigation.navigate("Settings")} testID="open-settings" />
           </View>
         </View>
@@ -159,6 +158,7 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
         </View>
         <View style={base.card}>
           <Text style={base.section} accessibilityRole="header">{t("Запазени животи", "Saved lives")}</Text>
+          <Button label={labels(language).album} secondary onPress={() => navigation.navigate("Album")} testID="open-album" />
           <Button label={t("Избери резервно копие", "Choose a backup")} secondary onPress={() => { void pickBackup(); }}
             disabled={working || saving} testID="choose-backup" />
           {backup && (
