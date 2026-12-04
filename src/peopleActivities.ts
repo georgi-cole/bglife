@@ -88,7 +88,7 @@ function changeBond(s:GameState,id:ContactId,amount:number):LifeSystems {
   return {...s.lifeSystems,family:{...family,bond:Math.max(0,Math.min(100,family.bond+amount))}};
 }
 
-function contactReaction(s: GameState, contact: PeopleId, amount: number): Pick<ActivityResolution, "trust" | "lifeSystems"> {
+export function contactReaction(s: GameState, contact: PeopleId, amount: number): Pick<ActivityResolution, "trust" | "lifeSystems"> {
   if (isKin(contact)) return { lifeSystems: changeKinBond(s, contact, amount) };
   if (isChild(contact) || s.lifeSystems.family.partner === contact) return { lifeSystems: changeBond(s, contact, amount) };
   const person = storyPeople.find(id => id === contact);

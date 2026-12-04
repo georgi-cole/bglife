@@ -1,4 +1,5 @@
 import { applyStats, statsChange } from "./lifeActivities.ts";
+import { inCustody, justiceRestriction } from "./justiceState.ts";
 import type { GameState, Memory, Text } from "./engine.ts";
 import { wardrobeCollections } from "./premiumWardrobe.ts";
 import { applyActor, actorAgenda, actorView, closeActor, settleActorContactDeath, settleActorOffice, type ActorState } from "./premiumActor.ts";
@@ -55,6 +56,8 @@ export function savedPremiumRules(life: GameState, product: PremiumProduct): Pre
 
 export function premiumView(life: GameState, product: PremiumProduct, rules: PremiumRules = 2): PremiumView {
   const view = routePremiumView(life, product, rules);
+  const legalBlock = justiceRestriction(life);
+  if (legalBlock) return { ...view, actions: view.actions.map(action => ({ ...action, disabled: legalBlock })) };
   if (rules === 1) return view;
   const held = premiumAgenda(life).filter(event => event.pack === product && event.action && event.heldTitle);
   if (!held.length) return view;
@@ -294,9 +297,11 @@ export function settlePremiumYear(life: GameState, finished: boolean): GameState
       premium: { ...next.premium, [key]: result.state }, history: [...next.history, ...events] };
   }
   settle("politics", closePolitics);
-  settle("actor", closeActor);
-  settle("writer", closeWriter);
-  settle("creator", closeCreator);
+  if (!inCustody(life) || finished) {
+    settle("actor", closeActor);
+    settle("writer", closeWriter);
+    settle("creator", closeCreator);
+  }
   settle("rentals", closeRentals);
   if (publicRelease && next.premium?.rules?.vampire === 2) {
     const vampire = vampirePublicity(next, next.premium.vampire);

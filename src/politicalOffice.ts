@@ -1,4 +1,5 @@
 import type { GameState, Memory, Text } from "./engine.ts";
+import { justiceRestriction, type OfficeCorruptionReport } from "./justiceState.ts";
 import { limit, pathRoll } from "./pathActions.ts";
 import { pathMoney, pathText as t } from "./pathCatalog.ts";
 import type { CareerDecision } from "./specialCareers.ts";
@@ -33,7 +34,7 @@ export type PoliticalOfficeState = {
   reputation: number;
   pending?: Pending;
   lastIncident?: Incident;
-  accepted?: { kind: CorruptionCase; age: number };
+  accepted?: { kind: CorruptionCase; age: number; reviewId?: number };
 };
 
 const choices = {
@@ -125,7 +126,7 @@ function copyFor(kind: Incident) {
 export function politicalOfficeDecision(life: GameState): CareerDecision | null {
   const pending = life.politicalOffice?.pending;
   const { naming, notice, pregnancy } = life.lifeSystems.reproduction;
-  if (!pending || life.finished || pending.age !== life.age || naming || notice || pregnancy?.gestation) return null;
+  if (!pending || life.finished || justiceRestriction(life) || pending.age !== life.age || naming || notice || pregnancy?.gestation) return null;
   if (pending.kind !== "scandal" && !publicOfficeRole(life)) return null;
   const key = "public-office." + pending.kind;
   const options: Choice[] = pending.kind === "press" ? ["answer", "deflect", "silence"]
@@ -139,7 +140,7 @@ export function politicalOfficeDecision(life: GameState): CareerDecision | null 
     choices: options.map(choice => ({ id: key + "." + choice, label: choices[choice] })) };
 }
 
-export function choosePoliticalOfficeDecision(life: GameState, id: string): GameState {
+export function choosePoliticalOfficeDecision(life: GameState, id: string, criminalReview: boolean): GameState {
   const decision = politicalOfficeDecision(life);
   const option = decision?.choices.find(choice => choice.id === id);
   const office = life.politicalOffice;
@@ -151,9 +152,10 @@ export function choosePoliticalOfficeDecision(life: GameState, id: string): Game
   let delta = 0;
   let note: Text;
   let accepted = office.accepted;
+  const review = criminalReview && choice === "accept" && (pending.kind === "bribe" || pending.kind === "procurement");
   if (choice === "accept" && pending.kind !== "press" && pending.kind !== "scandal") {
     const offer = cases[pending.kind];
-    accepted = { kind: pending.kind, age: life.age };
+    accepted = { kind: pending.kind, age: life.age, ...(review && { reviewId: life.commands.length }) };
     cash = pathMoney(offer.reward);
     ratings = { support: offer.backing, integrity: -18 };
     delta = -12;
@@ -193,16 +195,16 @@ export function choosePoliticalOfficeDecision(life: GameState, id: string): Game
   return {
     ...applyRatings(life, ratings), cash: life.cash + cash,
     politicalOffice: { ...office, accepted, pending: undefined, reputation: nextReputation },
-    history: [...life.history, memory], commands: [...life.commands, { age: life.age, kind: "path", id }],
+    history: [...life.history, memory], commands: [...life.commands, { age: life.age, kind: "path", id, ...(review && { criminalReview: 1 as const }) }],
   };
 }
 
-export function advancePoliticalOversight(before: GameState, life: GameState): GameState {
+export function advancePoliticalOversight(before: GameState, life: GameState): { life: GameState; report?: OfficeCorruptionReport } {
   const office = life.politicalOffice;
-  if (!office || life.finished) return life;
+  if (!office || life.finished) return { life };
   const previous = publicOfficeRole(before);
   const current = publicOfficeRole(life);
-  if (!previous && !current && !office.accepted && !office.pending) return life;
+  if (!previous && !current && !office.accepted && !office.pending) return { life };
   let visibility = office.visibility;
   let standing = office.reputation;
   const history: Memory[] = [];
@@ -225,6 +227,7 @@ export function advancePoliticalOversight(before: GameState, life: GameState): G
     news("public-office.coverage", t("Политически обзор", "Political coverage"), report);
   }
   let pending: Pending | undefined;
+  let report: OfficeCorruptionReport | undefined;
   let next = life;
   const accepted = office.accepted;
   if (accepted && accepted.age < life.age) {
@@ -234,6 +237,8 @@ export function advancePoliticalOversight(before: GameState, life: GameState): G
       visibility = recognition(visibility + 10);
       next = applyRatings(next, { support: -18, integrity: -7, approval: -23, trust: -20 });
       pending = { kind: "scandal", age: life.age };
+      if (accepted.reviewId !== undefined) report = { id: accepted.reviewId, age: accepted.age,
+        procurement: accepted.kind === "procurement", proceeds: pathMoney(cases[accepted.kind].reward) };
       news("public-office.exposed", scandalCopy.title, t("Предишната уговорка излезе наяве. Доверието и подкрепата ми спаднаха.",
         "The previous deal came to light. Trust and political support fell."));
     } else {
@@ -248,7 +253,7 @@ export function advancePoliticalOversight(before: GameState, life: GameState): G
     const kind = available[Math.floor(pathRoll(life, "public-office.incident." + current) * available.length)];
     pending = { kind, age: life.age };
   }
-  return { ...next, politicalOffice: { ...office, visibility, reputation: standing, pending,
+  return { report, life: { ...next, politicalOffice: { ...office, visibility, reputation: standing, pending,
     lastIncident: pending?.kind ?? office.lastIncident, accepted: accepted && accepted.age >= life.age ? accepted : undefined },
-    history: [...next.history, ...history] };
+    history: [...next.history, ...history] } };
 }

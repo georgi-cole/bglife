@@ -3,6 +3,7 @@ import { cityPaths, jobTypes } from "./cityPaths.ts";
 import { findJob } from "./employment.ts";
 import type { GameState, Text } from "./engine.ts";
 import { pathOccupation } from "./lifePath.ts";
+import { custodyTitle, inCustody } from "./justiceState.ts";
 import { HEIR_CASH } from "./lifeProfile.ts";
 import { lifeDraw } from "./mortality.ts";
 import { currentSchool, gradeName } from "./school.ts";
@@ -76,6 +77,7 @@ export function playerEducation(life: GameState): Text {
 export function playerStatus(life: GameState): Text {
   const male = life.avatar?.presentation === "male";
   if (life.finished) return t("Животът приключи", "Life ended");
+  if (inCustody(life)) return custodyTitle(life);
   const job = playerJob(life);
   if (job) return job;
   if (life.path?.work.pension || life.retirement) return t(male ? "Пенсионер" : "Пенсионерка", "Retired");

@@ -18,6 +18,8 @@ import {
 import { maternityPay, maternityStatus, maternityYear } from "../../src/maternity.ts";
 import { canEndPregnancy, pregnancyNoticeCopy, pregnancyTurnLabel } from "../../src/pregnancyTimeline.ts";
 import { newbornName, newbornSurname, pregnancyStatus, type BirthNaming } from "../../src/reproduction.ts";
+import { justiceShortcut } from "../../src/justice.ts";
+import { hasCourtDecision, inCustody } from "../../src/justiceState.ts";
 import { cityDecision, familyDecision, storyDecision, weddingDecision } from "../../src/journalDecisions.ts";
 import { familyActivityLine, journalLine } from "../../src/journalCopy.ts";
 import type { Language } from "../../src/sessionCodec.ts";
@@ -223,7 +225,10 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const pregnancy = pregnancyStatus(life);
   const pregnancyPrompt = !archived && focused && notice ? pregnancyNoticeCopy(notice) : null;
   const maternity = maternityStatus(life);
-  const showDecision = !archived && focused && !birth && !notice;
+  const court = hasCourtDecision(life);
+  const confined = inCustody(life);
+  const legalStatus = justiceShortcut(life);
+  const showDecision = !archived && focused && !birth && !notice && !court && !confined;
   const story = showDecision && !turn ? storyDecision(life) : null;
   const opportunity = archived ? null : getCityOpportunity(life);
   const workDecision = showDecision && !story ? (getWorkDecision(life) ?? getSpecialDecision(life)) : null;
@@ -246,8 +251,16 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
 
   async function advance() {
     void selectionAsync().catch(() => {});
-    const changed = await changeLife(current => playYear(current, age));
-    if (changed) list.current?.scrollToOffset({ offset: 0, animated: true });
+    if (court && !turn) {
+      navigation.navigate("Justice");
+      return;
+    }
+    const next = playYear(life, age);
+    const changed = await changeLife(() => next);
+    if (!changed) return;
+    list.current?.scrollToOffset({ offset: 0, animated: true });
+    const { naming, notice, pregnancy } = next.lifeSystems.reproduction;
+    if (hasCourtDecision(next) && !naming && !notice && !pregnancy?.gestation) navigation.navigate("Justice");
   }
 
   function proceedWithPregnancyNotice() {
@@ -284,7 +297,10 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
                 {archived && <Text style={styles.profileDetail}>{text.fromArchive}</Text>}
               </View>
             </View>
-            {!archived && !life.finished && life.path && age >= 7 && <View style={base.row}>
+            {!archived && !life.finished && age >= 10 && <Button
+              label={legalStatus?.[language] ?? t("Престъпления", "Crime")} secondary testID="open-justice"
+              onPress={() => navigation.navigate("Justice")}/>}
+            {!archived && !life.finished && life.path && age >= 7 && !confined && !court && <View style={base.row}>
               <Button label={age < 18 ? t("Даскало", "Education") : t("Кариера", "Career")} secondary testID="open-career"
                 onPress={() => navigation.navigate("Occupation", { section: "career" })}/>
               {(life.path.work.job || politicalEmploymentBlock(life)) && !maternity && <Button label={t("Работа", "Work")} secondary testID="open-workplace"
@@ -332,7 +348,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
         <View style={styles.dock}>
           {life.finished
             ? <Button style={styles.play} label={text.newLife} onPress={() => navigation.replace("NewLife")} />
-            : <Button label={turn?.[language] ?? text.ageUp} style={[styles.play, turn && styles.pregnancyPlay]}
+            : <Button label={turn?.[language] ?? (court ? t("Виж делото", "Open criminal case") : text.ageUp)}
+                style={[styles.play, turn && styles.pregnancyPlay]}
                 testID="advance-year" disabled={saving || blocked} onPress={() => { void advance(); }} />}
           <Button label={assetTitle[language]} testID="assets" secondary onPress={() => navigation.navigate("Assets")} />
         </View>

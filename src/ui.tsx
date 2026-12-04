@@ -8,6 +8,7 @@ import type { Language } from "./session.ts";
 import { isSchoolAge, pathOccupation } from "./lifePath.ts";
 
 const paths = {
+  justice:"M3 21h18m-9-3V4m-7 3h14M5 7l-3 7h6L5 7Zm14 0-3 7h6l-3-7Z",
   school:"m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 4 9 4 12 0v-5m4-2v7",
   journal:"M4 4h13a2 2 0 0 1 2 2v14H6a3 3 0 0 1-3-3V6a2 2 0 0 1 1-2Zm0 12h15M7 8h8m-8 3h6",
   people:"M15 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m14-6a4 4 0 0 1 3 4v2M13 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Zm3-3a3.5 3.5 0 0 1 0 7",

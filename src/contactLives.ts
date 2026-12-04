@@ -2,6 +2,7 @@ import { currentCaregiver, isKin, getRelative, relativeLabel, relativesOf, type 
 import { cities, cityIds, inCityBg, type City } from "./cities.ts";
 import { cityPaths, jobTypes, type JobId } from "./cityPaths.ts";
 import type { GameState, Memory, Text } from "./engine.ts";
+import { justiceRestriction } from "./justiceState.ts";
 import { bilingualName, genderedSurname, localNames } from "./lifeProfile.ts";
 import { lifeDraw } from "./mortality.ts";
 import {
@@ -252,7 +253,7 @@ export function advanceContactLives(s: GameState): GameState {
 
 export function weddingInvitation(s: GameState) {
   const wedding = s.lifeSystems.contacts?.wedding;
-  if (!wedding || s.finished || wedding.age !== s.age || s.deceased[wedding.contact]) return null;
+  if (!wedding || s.finished || justiceRestriction(s) || wedding.age !== s.age || s.deceased[wedding.contact]) return null;
   const id = "contact-wedding-" + wedding.contact;
   if (s.skippedDecisions.includes(id) || s.usedActions.some(action => action.startsWith("people." + wedding.contact + ".wedding."))) return null;
   return { ...wedding, id };

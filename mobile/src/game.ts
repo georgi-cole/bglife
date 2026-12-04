@@ -21,6 +21,7 @@ export type Screens = {
   StoreProduct: { id: StoreProductId; action?: string; fromPremium?: boolean };
   Premium: { id: PremiumProduct; action?: string };
   Agenda: undefined;
+  Justice: undefined;
 };
 
 export const Game = createContext<{

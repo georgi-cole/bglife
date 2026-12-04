@@ -2,6 +2,8 @@ import React from "react";
 import {conditionLabel} from "./lifeHealth.ts";
 import {getActions, getEstate, lifeHeirLabel, type GameState, type LifeActivityCategory} from "./engine.ts";
 import {LifeTimeline} from "./LifeTimeline.tsx";
+import {justiceShortcut} from "./justice.ts";
+import {justiceTitle} from "./justiceState.ts";
 import {maternityStatus} from "./maternity.ts";
 import {endingCopy} from "./story.ts";
 import {adoptionStatus, pregnancyStatus} from "./reproduction.ts";
@@ -20,8 +22,9 @@ type Props = {
   onMore: (category?: LifeActivityCategory) => void;
   onEndPregnancy: () => void;
   onCareer: () => void;
+  onJustice: () => void;
 };
-export function Journal({s, l, onCityDecision, onWeddingDecision, onAction, onReplay, onAlbum, onMore, onEndPregnancy, onCareer}: Props) {
+export function Journal({s, l, onCityDecision, onWeddingDecision, onAction, onReplay, onAlbum, onMore, onEndPregnancy, onCareer, onJustice}: Props) {
   const actions = getActions(s);
   const ending = s.endReason === "chapter" ? endingCopy(s) : null;
   const { healthCondition } = s.lifeSystems;
@@ -30,7 +33,14 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onAction, onRe
   const maternity = maternityStatus(s);
   const adoptionOffer = !s.finished && s.lifeSystems.reproduction.adoption?.stage === "offer" ? adoptionStatus(s) : null;
 
+  const justice = justiceShortcut(s);
   return <>
+    {justice && <div className="journal-health-alert journal-family-alert">
+      <span><strong>{justiceTitle(s)[l]}</strong></span>
+      <button className="secondary-button" onClick={onJustice} data-testid="open-court">
+        {justice[l]}<Icon name="next" size={15}/>
+      </button>
+    </div>}
     {!s.finished && s.lifeSystems.medicalIssue && <div className={"journal-health-alert " + (s.lifeSystems.medicalIssue==="urgent"?"urgent":"")}>
       <span><strong>{healthCondition ? conditionLabel(healthCondition)[l] : s.lifeSystems.medicalIssue==="urgent"
         ? copy(l,"Спешен случай в историята","In-game emergency") : copy(l,"Здравословен проблем","Health concern")}</strong>

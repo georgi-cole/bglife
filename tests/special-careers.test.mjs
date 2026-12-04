@@ -301,7 +301,20 @@ test("municipal election registration, voting, a paid term and the term end repl
   assert.ok(exposed.politicalOffice.reputation < 0);
   assert.ok(exposed.history.some(entry => entry.id === "public-office.exposed"));
   assert.ok(politicalOfficeDecision(exposed)?.key.startsWith("public-office.scandal."));
+  assert.equal(accepted.commands.at(-1).criminalReview, 1);
+  assert.equal(exposed.justice.case.stage, "investigation");
+  assert.equal(exposed.justice.case.offence, "bribery");
+  assert.equal(exposed.justice.case.proceeds, accepted.cash - firstHeadline.cash);
+  assert.deepEqual(decodeSave(encodeSave(exposed)).justice, exposed.justice);
   replay(exposed);
+
+  const oldTranscript = JSON.parse(encodeSave(accepted));
+  delete oldTranscript.commands.at(-1).criminalReview;
+  const oldDecision = decodeSave(JSON.stringify(oldTranscript));
+  assert.ok(oldDecision);
+  const oldExposure = playYear(act(oldDecision, "special.politics.work.resign"));
+  assert.ok(oldExposure.history.some(entry => entry.id === "public-office.exposed"));
+  assert.equal(oldExposure.justice, undefined);
   const end = toAge(reported, voted.age + 4);
   assert.equal(end.path.work.job, null);
   assert.equal(politicalEmploymentBlock(end), undefined);

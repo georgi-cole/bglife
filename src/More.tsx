@@ -6,6 +6,7 @@ import {
   type GameState, type LifeActivityCategory, type LifeActivityOption, type LifeStat, type Memory,
 } from "./engine.ts";
 import { marriageSummary } from "./maritalFinances.ts";
+import { justiceTitle } from "./justiceState.ts";
 import { activeContraceptive, contraceptionNames } from "./contraception.ts";
 import { canAccessAdoption, canAccessFertility } from "./lifeReproduction.ts";
 import { adoptionStatus, familyPlayEnabled, pregnancyStatus } from "./reproduction.ts";
@@ -65,6 +66,7 @@ type MoreProps = {
   onJournal?: () => void;
   onAlbum?: () => void;
   onPlaces?: () => void;
+  onJustice: () => void;
   onCategoryBack?: () => void;
   categoryBackLabel: string;
 };
@@ -260,7 +262,7 @@ function ActivityDetails({ option, onChoose, l }: { option: LifeActivityOption; 
   </div>;
 }
 
-export function More({ life, l, onActivity, onGiveUp, initialCategory = null, animateEntry = false, onJournal, onAlbum, onPlaces, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
+export function More({ life, l, onActivity, onGiveUp, initialCategory = null, animateEntry = false, onJournal, onAlbum, onPlaces, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
   const [selected, setSelected] = useState(initialCategory);
   const [platform, setPlatform] = useState<string | null>(null);
   const [activityId, setActivityId] = useState<string | null>(null);
@@ -334,6 +336,12 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
         <span className="activity-category-copy"><strong>{item.title[l]}</strong></span>
         <Icon name="next" size={15} />
       </button>)}
+      {!life.finished && life.age >= 10 && <button type="button" className="activity-category activity-justice"
+        data-category="crime" onClick={onJustice}>
+        <span className="activity-category-icon"><Icon name="justice"/></span>
+        <span className="activity-category-copy"><strong>{justiceTitle(life)[l]}</strong></span>
+        <Icon name="next" size={15}/>
+      </button>}
     </div>
     <div className="more-secondary">
       {onPlaces && <button type="button" onClick={onPlaces}><Icon name="places" size={17}/>{t("Места", "Places")}<Icon name="next" size={15}/></button>}
