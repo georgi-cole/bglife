@@ -4,7 +4,9 @@ import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { initialWindowMetrics, SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { assetTitle } from "../../src/assetMenu.ts";
-import { hasStartedLife } from "../../src/engine.ts";
+import { lifeCue, type AudioPreferences, type GameCue } from "../../src/gameAudio.ts";
+import { useNativeGameAudio } from "./nativeGameAudio";
+import { hasStartedLife, type GameState } from "../../src/engine.ts";
 import { findStoreProduct, storeCopy } from "../../src/premiumStore.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
 import { usePremiumBilling } from "./premiumBilling";
@@ -45,6 +47,11 @@ function GameApp({ storage }: { storage: SaveStore }) {
   const [notice, setNotice] = useState(storage.notice);
   const [saving, setSaving] = useState(false);
   const [analyticsConsent, setAnalyticsConsent] = useState(storage.analyticsConsent);
+  const [audioPreferences, setAudioPreferences] = useState(storage.audioPreferences);
+  const [onHome, setOnHome] = useState(true);
+  const playCue = useNativeGameAudio(onHome, audioPreferences);
+  const actionableLife = useRef<GameState | null>(null);
+  const lastDecisionSound = useRef<string | null>(null);
   const analyticsSessionStarted = useRef(false);
   const current = useRef(session);
   const writing = useRef(false);
@@ -73,7 +80,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
     }
   }
 
-  function updateSession(update: (session: Session) => Session) {
+  function updateSession(update: (session: Session) => Session, sound?: GameCue | false) {
     return persist(async () => {
       const previous = current.current;
       const next = update(previous);
@@ -82,6 +89,11 @@ function GameApp({ storage }: { storage: SaveStore }) {
       current.current = next;
       setSession(next);
       setNotice(null);
+      if (previous.life !== next.life) {
+        actionableLife.current = sound === false ? null : next.life;
+        const cue = sound ?? lifeCue(previous.life, next.life);
+        if (cue) playCue(cue);
+      }
       if (analyticsConsent) {
         if ((!hasStartedLife(previous.life) && hasStartedLife(next.life)) || (previous.life.seed !== next.life.seed && hasStartedLife(next.life))) {
           void trackMobileGameEvent(storage, "life_started");
@@ -89,6 +101,19 @@ function GameApp({ storage }: { storage: SaveStore }) {
         if (next.life.age > previous.life.age) void trackMobileGameEvent(storage, "year_advanced");
         if (!previous.life.finished && next.life.finished) void trackMobileGameEvent(storage, "life_ended");
       }
+    });
+  }
+
+  function revealDecision(key: string, life: GameState, explicit: boolean) {
+    if (lastDecisionSound.current === key) return;
+    lastDecisionSound.current = key;
+    if (explicit || actionableLife.current === life) playCue("popup");
+  }
+
+  function updateAudioPreference(key: keyof AudioPreferences, enabled: boolean) {
+    return persist(async () => {
+      await storage.saveAudioPreference(key, enabled);
+      setAudioPreferences(previous => ({ ...previous, [key]: enabled }));
     });
   }
 
@@ -108,8 +133,8 @@ function GameApp({ storage }: { storage: SaveStore }) {
   }
 
   return (
-    <Game.Provider value={{ session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent }}>
-      <NavigationContainer theme={theme}>
+    <Game.Provider value={{ session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision }}>
+      <NavigationContainer theme={theme} onStateChange={state => setOnHome(state?.routes[state.index]?.name === "Home")}>
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",
           headerTitleStyle: { color: color.ink, fontSize: 19, fontWeight: "800" },

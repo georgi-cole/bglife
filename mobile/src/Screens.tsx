@@ -84,7 +84,8 @@ export function AlbumScreen({ navigation }: NativeStackScreenProps<Screens, "Alb
 }
 
 export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "Settings">) {
-  const { language, session, saving, updateLanguage, updateSession, analyticsConsent, updateAnalyticsConsent } = useGame();
+  const { language, session, saving, updateLanguage, updateSession, analyticsConsent, updateAnalyticsConsent,
+    audioPreferences, updateAudioPreference } = useGame();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const [working, setWorking] = useState(false);
   const [backup, setBackup] = useState<Session | null>(null);
@@ -131,7 +132,7 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
 
   async function restoreBackup() {
     if (!backup) return;
-    if (await updateSession(current => restoreSession(current, backup))) {
+    if (await updateSession(current => restoreSession(current, backup), false)) {
       navigation.reset({ index: 1, routes: [{ name: "Home" }, { name: "Journal" }] });
     }
   }
@@ -144,6 +145,20 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
           <View style={base.row}>
             <Chip label="Български" selected={language === "bg"} testID="language-bg" onPress={() => { void updateLanguage("bg"); }} />
             <Chip label="English" selected={language === "en"} testID="language-en" onPress={() => { void updateLanguage("en"); }} />
+          </View>
+        </View>
+        <View style={base.card}>
+          <View style={styles.analyticsRow}>
+            <Text style={[base.body, styles.analyticsCopy]}>{t("Музика", "Music")}</Text>
+            <Switch testID="audio-music" accessibilityLabel={t("Музика", "Music")} disabled={saving}
+              value={audioPreferences.music} onValueChange={value => { void updateAudioPreference("music", value); }}
+              trackColor={{ false: color.line, true: color.green }} />
+          </View>
+          <View style={styles.analyticsRow}>
+            <Text style={[base.body, styles.analyticsCopy]}>{t("Звукови ефекти", "Sound effects")}</Text>
+            <Switch testID="audio-effects" accessibilityLabel={t("Звукови ефекти", "Sound effects")} disabled={saving}
+              value={audioPreferences.effects} onValueChange={value => { void updateAudioPreference("effects", value); }}
+              trackColor={{ false: color.line, true: color.green }} />
           </View>
         </View>
         <View style={base.card}>

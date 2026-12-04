@@ -126,7 +126,7 @@ export function NewLifeScreen({ navigation, route }: NativeStackScreenProps<Scre
       }, slot);
       if (next === current || !nightInheritance) return next;
       return { ...next, life: doPremiumAction(next.life, "vampire", "vampire.origin.legacy", premiumOwned) };
-    });
+    }, "birth");
     if (started) navigation.replace("Journal");
   }
 

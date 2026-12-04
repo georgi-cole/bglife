@@ -5,7 +5,8 @@
     "version": "0.1.0",
     "plugins": [
       "./plugins/with-billing-activity.cjs",
-      "expo-iap"
+      "expo-iap",
+      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false }]
     ],
     "platforms": [
       "ios",

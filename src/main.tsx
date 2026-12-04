@@ -22,6 +22,8 @@ import {More,StatsBars} from "./More.tsx";
 import {Icon,MenuTitle,NavigationButton,PlaySymbol,copy,lifeName,tabLabels,type Tab} from "./ui.tsx";
 import {deserialize,initialLanguage,initialTrialVip,LANGUAGE_KEY,loadSession,persist,restoreSession,SAVE_KEY,serialize,VIP_TRIAL_KEY,type Session} from "./session.ts";
 import "./style.css";
+import { lifeCue, type AudioPreferences, type GameCue } from "./gameAudio.ts";
+import { readAudioPreferences, saveAudioPreferences, useWebGameAudio } from "./webGameAudio.ts";
 import { beginWebAnalyticsSession, readAnalyticsConsent, trackWebGameEvent, writeAnalyticsConsent } from "./gameAnalytics.ts";
 import {HomeHub,StartGuide} from "./HomeHub.tsx";
 import { PremiumStore } from "./PremiumStore.tsx";
@@ -59,6 +61,10 @@ function App(){
   const [analyticsConsent,setAnalyticsConsent]=useState(readAnalyticsConsent);
   const [l,setLanguage]=useState(initialLanguage),[tab,setTab]=useState<Tab>("journal"),[dialog,setDialog]=useState<Dialog>(null);
   const [screen,setScreen]=useState<Screen>("home");
+  const [audioPreferences,setAudioPreferences]=useState(readAudioPreferences);
+  const playCue=useWebGameAudio(screen==="home",audioPreferences);
+  const actionableLife=useRef<GameState|null>(null);
+  const lastDecisionSound=useRef<string|null>(null);
   const [storeProduct,setStoreProduct]=useState<StoreProductId>();
   const [premiumAction, setPremiumAction] = useState<string>();
   const [premiumProduct, setPremiumProduct] = useState<PremiumProduct>("vip");
@@ -97,7 +103,13 @@ function App(){
     : null;
   const pendingDecision=story??optional;
   const dialogTitle=dialog==="profile"?t("Профил","Profile"):dialog==="settings"?t("Настройки","Settings"):dialog==="guide"?t("Как се играе","How to play"):dialog==="give-up"?t("Приключване на живота","End this life"):dialog==="pregnancy-end"?t("Прекъсване на бременността","End the pregnancy"):t("Нов живот","New life");
-  function commit(next:Session){
+  function commit(next:Session,sound?:GameCue|false){
+    const previous=live.current.life;
+    if(next.life!==previous){
+      actionableLife.current=sound===false ? null : next.life;
+      const cue=sound ?? lifeCue(previous,next.life);
+      if(cue)playCue(cue);
+    }
     live.current=next;setSession(next);
     if(!persist(next))setNotice("temporary");
   }
@@ -105,12 +117,25 @@ function App(){
     if(!persist(live.current))setNotice("temporary");
     function sync(e:StorageEvent){
       if(e.key===SAVE_KEY&&e.newValue){const saved=deserialize(e.newValue);if(saved){
+        actionableLife.current=null;
         const next={...saved,life:startCareerLife(saved.life)};live.current=next;setSession(next);
       }}
       if(e.key===LANGUAGE_KEY&&(e.newValue==="bg"||e.newValue==="en"))setLanguage(e.newValue);
     }
     window.addEventListener("storage",sync);return ()=>window.removeEventListener("storage",sync);
   },[]);
+  const decisionSoundKey=workDecision?.key??pendingDecision?.key
+    ?? (showJournal&&pregnancyNotice ? [s.seed,s.age,pregnancyNotice.kind].join("-") : null);
+  useEffect(()=>{
+    if(!decisionSoundKey||decisionSoundKey===lastDecisionSound.current)return;
+    lastDecisionSound.current=decisionSoundKey;
+    if(actionableLife.current===s||optional)playCue("popup");
+  },[decisionSoundKey,optional,playCue,s]);
+  function toggleAudio(key:keyof AudioPreferences){
+    const preferences={...audioPreferences,[key]:!audioPreferences[key]};
+    setAudioPreferences(preferences);
+    saveAudioPreferences(preferences);
+  }
   useEffect(()=>{ if(analyticsConsent) void beginWebAnalyticsSession(); },[analyticsConsent]);
   useEffect(()=>{
     document.documentElement.lang=l;
@@ -359,7 +384,7 @@ function App(){
     newVipSlot.current = undefined;
     if (next === current) return;
     const life = nightInheritance ? doPremiumAction(next.life, "vampire", "vampire.origin.legacy", premiumOwned) : next.life;
-    commit({ ...next, life });
+    commit({ ...next, life }, "birth");
     trackWebGameEvent("life_started");
     openJournal(life, true);
   }
@@ -379,7 +404,7 @@ function App(){
   function importBackup(){
     if(!importRef.current)return;
     const restored=restoreSession(live.current,importRef.current);
-    commit(restored);
+    commit(restored,false);
     close();
     openJournal(restored.life);
   }
@@ -490,6 +515,8 @@ function App(){
         </div>
       </>:dialog==="replay"?<><p>{t("Избираш нов град на раждане. Страниците от този живот остават в албума.","Choose a birth city for the next life. The pages from this life stay in your album.")}</p><div className="dialog-actions"><button className="secondary-button" onClick={close}>{t("Назад","Back")}</button><button className="primary-button" data-testid="confirm-replay" onClick={openAvatarCreator}>{t("Към новия живот","Set up a new life")}</button></div></>:
       <div className="settings-list"><button onClick={setLocale}>{t("Език","Language")}<strong>{l==="bg"?"Български → English":"English → Български"}</strong></button>
+      <button type="button" data-testid="audio-music" aria-pressed={audioPreferences.music} onClick={()=>toggleAudio("music")}>{t("Музика","Music")}<strong>{audioPreferences.music?t("Включена","On"):t("Изключена","Off")}</strong></button>
+      <button type="button" data-testid="audio-effects" aria-pressed={audioPreferences.effects} onClick={()=>toggleAudio("effects")}>{t("Звукови ефекти","Sound effects")}<strong>{audioPreferences.effects?t("Включени","On"):t("Изключени","Off")}</strong></button>
       <button type="button" aria-pressed={analyticsConsent} onClick={()=>updateAnalyticsConsent(!analyticsConsent)}>{t("Анонимни анализи на играта","Anonymous game analytics")}<strong>{analyticsConsent?t("Включени","On"):t("Изключени","Off")}</strong></button>
       <p className="settings-analytics-note">{t("По избор. Изпращат се само отваряне, нов живот, напредък по години и край на живот. Не се изпращат имена или съдържание от дневника.","Optional. Sends only app opens, new lives, years advanced and life ends. No names or journal contents are sent.")}</p>
       <button onClick={exportSave}>{t("Изтегли резервно копие","Download a backup")}<Icon name="down"/></button>

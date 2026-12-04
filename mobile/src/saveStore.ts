@@ -1,5 +1,6 @@
 import { openDatabaseAsync } from "expo-sqlite";
 import { Platform } from "react-native";
+import type { AudioPreferences } from "../../src/gameAudio.ts";
 import { newLife, startCareerLife } from "../../src/engine.ts";
 import { deserialize, serialize, type Language, type Session } from "../../src/sessionCodec.ts";
 
@@ -41,12 +42,19 @@ export async function openSaveStore() {
         install_id TEXT,
         first_open_sent INTEGER NOT NULL DEFAULT 0 CHECK (first_open_sent IN (0, 1))
       );
-      INSERT OR IGNORE INTO analytics_state (id) VALUES (1);`);
+      INSERT OR IGNORE INTO analytics_state (id) VALUES (1);
+      CREATE TABLE IF NOT EXISTS audio_preferences (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        music INTEGER NOT NULL DEFAULT 1 CHECK (music IN (0, 1)),
+        effects INTEGER NOT NULL DEFAULT 1 CHECK (effects IN (0, 1))
+      );
+      INSERT OR IGNORE INTO audio_preferences (id) VALUES (1);`);
 
     const row = await db.getFirstAsync<SaveRow>("SELECT * FROM game WHERE id = 1");
     if (!row) throw new Error("BgLife’s save row is missing");
     const analytics = await db.getFirstAsync<AnalyticsRow>("SELECT consent, install_id, first_open_sent FROM analytics_state WHERE id = 1");
     if (!analytics) throw new Error("BgLife’s analytics settings row is missing");
+    const audio = await db.getFirstAsync<{ music: number; effects: number }>("SELECT music, effects FROM audio_preferences WHERE id = 1");
     const analyticsSessionId = newAnalyticsId();
     const analyticsPlatform = Platform.OS === "ios" ? "ios" as const : "android" as const;
     const current = deserialize(row.current_save);
@@ -65,6 +73,12 @@ export async function openSaveStore() {
       language,
       notice,
       analyticsConsent: analytics.consent === 1,
+      audioPreferences: { music: audio?.music !== 0, effects: audio?.effects !== 0 },
+      async saveAudioPreference(key: keyof AudioPreferences, enabled: boolean) {
+        const statement = key === "music" ? "UPDATE audio_preferences SET music = ? WHERE id = 1"
+          : "UPDATE audio_preferences SET effects = ? WHERE id = 1";
+        await db.runAsync(statement, enabled ? 1 : 0);
+      },
       async getAnalyticsState() {
         const current = await db.getFirstAsync<AnalyticsRow>("SELECT consent, install_id, first_open_sent FROM analytics_state WHERE id = 1");
         if (!current) return { consent: false, installId: null, firstOpenSent: false, sessionId: analyticsSessionId, platform: analyticsPlatform };
