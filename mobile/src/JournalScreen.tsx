@@ -23,6 +23,7 @@ import { familyActivityLine, journalLine } from "../../src/journalCopy.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { getWorkDecision } from "../../src/workplace.ts";
 import { getSpecialDecision, type CareerDecision } from "../../src/specialCareers.ts";
+import { politicalEmploymentBlock } from "../../src/politicalOffice.ts";
 import { Avatar } from "./Avatar";
 import { DecisionModal } from "./DecisionModal";
 import { RelationshipsCard } from "./RelationshipsCard";
@@ -145,7 +146,9 @@ function WorkPrompt({ life, decision }: { life: GameState; decision: CareerDecis
       return next === life ? current : { ...current, life: next };
     });
   };
-  return <Modal transparent visible animationType="fade" onRequestClose={() => chooseWork(decision.dismiss)}>
+  const dismiss = decision.dismiss;
+  const skip = dismiss ? () => chooseWork(dismiss) : undefined;
+  return <Modal transparent visible animationType="fade" onRequestClose={() => skip?.()}>
     <View style={styles.workBackdrop}>
       <View style={[base.card, styles.workPrompt]} accessibilityViewIsModal testID="work-decision">
         <ScrollView contentContainerStyle={base.field}>
@@ -154,7 +157,7 @@ function WorkPrompt({ life, decision }: { life: GameState; decision: CareerDecis
           <Text style={base.body}>{decision.situation[language]}</Text>
           {decision.choices.map(choice => <Button key={choice.id} label={choice.label[language]}
             testID={choice.id} disabled={saving} onPress={() => chooseWork(choice.id)}/>)}
-          <Button label={translation(language, "Пропусни", "Skip")} secondary disabled={saving} onPress={() => chooseWork(decision.dismiss)}/>
+          {skip && <Button label={translation(language, "Пропусни", "Skip")} secondary disabled={saving} onPress={skip}/>}
         </ScrollView>
       </View>
     </View>
@@ -284,7 +287,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
             {!archived && !life.finished && life.path && age >= 7 && <View style={base.row}>
               <Button label={age < 18 ? t("Даскало", "Education") : t("Кариера", "Career")} secondary testID="open-career"
                 onPress={() => navigation.navigate("Occupation", { section: "career" })}/>
-              {life.path.work.job && !maternity && <Button label={t("Работа", "Work")} secondary testID="open-workplace"
+              {(life.path.work.job || politicalEmploymentBlock(life)) && !maternity && <Button label={t("Работа", "Work")} secondary testID="open-workplace"
                 onPress={() => navigation.navigate("Occupation", { section: "work" })}/>}
             </View>}
             {!archived && !life.finished && <Pressable accessibilityRole="button" testID="open-wardrobe"

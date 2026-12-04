@@ -2,6 +2,8 @@ import type { GameState, Text } from "./engine.ts";
 import { limit, pathRoll } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
 import { hasLivingChildren, isKnownPerson, personAge, personName, personRelationship, storyPeople, type PeopleId } from "./peopleIdentity.ts";
+import { politicalCommitteeHelp, politicalContacts, politicalExpertise, politicalPreparation, type CircleAction } from "./politicalConnections.ts";
+import { politicalEmploymentBlock, politicalMediaSummary, politicalReputationEffect } from "./politicalOffice.ts";
 import { candidacyBlock, chamberVote, civicEligibility, groupQualifies, partyQualifies, politicalRulebook, presidentialFirstRound, type CivicRecord, type PoliticalBallot } from "./premiumPoliticsRules.ts";
 import type { OfficeSettlement, PremiumAction, PremiumAgendaEvent, PremiumRules, PremiumUpdate, PremiumView, PremiumYear } from "./premiumModel.ts";
 
@@ -355,6 +357,7 @@ function resolveElection(life: GameState, state: PoliticsState, campaign: Campai
     + Math.min(20, campaign.meetings * 3) + (campaign.funded ? 5 : 0)
     + (campaign.issue === preferredIssue(life) ? 11 : 0)
     + mediaRecognition(life)
+    + (state.rules ? politicalExpertise(life) * .65 : 0) + politicalReputationEffect(life)
     + pathRoll(life, "premium.politics.vote." + campaign.role) * 23;
   if (state.rules) return resolveElectionV2(life, state, campaign, score);
   const share = Math.round(limit(score * .83, 2, 88));
@@ -396,21 +399,23 @@ function resolveElection(life: GameState, state: PoliticsState, campaign: Campai
 type Option = PremiumAction & { run: () => PremiumUpdate<PoliticsState> };
 
 function officeSettlements(life: GameState, role: Office): OfficeSettlement {
+  const work = life.politicalOffice && life.path?.work.job ? "end" as const : undefined;
   const creator = Boolean(life.premium?.creator?.deals.length);
   const actor = Boolean(life.premium?.actor?.contract || life.premium?.actor?.queued);
   const rentals = life.premium?.rentals?.properties.some(property => !property.managed);
   if (role === "president" || role === "vicePresident" || role === "premier")
-    return { creator: creator ? "cancel" : undefined, actor: actor ? "withdraw" : undefined, rentals: rentals ? "delegate" : undefined };
+    return { work, creator: creator ? "cancel" : undefined, actor: actor ? "withdraw" : undefined, rentals: rentals ? "delegate" : undefined };
   if (role === "minister" || role === "mayor")
-    return { creator: creator ? role === "minister" ? "cancel" : "suspend" : undefined,
+    return { work, creator: creator ? role === "minister" ? "cancel" : "suspend" : undefined,
       actor: actor ? "defer" : undefined, rentals: rentals ? "delegate" : undefined };
-  if (role === "ambassador")
-    return { creator: creator ? "suspend" : undefined, actor: actor ? "defer" : undefined, rentals: rentals ? "freeze" : undefined };
+  if (role === "ambassador" || life.politicalOffice)
+    return { work, creator: creator ? "suspend" : undefined, actor: actor ? "defer" : undefined, rentals: rentals ? "freeze" : undefined };
   return {};
 }
 
 function officeSettlementText(settlement: OfficeSettlement): Text {
   const rows: Text[] = [];
+  if (settlement.work) rows.push(t("Приключи текущата си работа", "End your current employment"));
   if (settlement.creator) rows.push(settlement.creator === "cancel" ? t("Прекрати платената кампания", "Cancel the paid campaign")
     : t("Спри временно платената кампания", "Suspend the paid campaign"));
   if (settlement.actor) rows.push(settlement.actor === "withdraw" ? t("Освободи филмовия договор", "Leave the film contract")
@@ -474,6 +479,33 @@ function civicActions(life: GameState, state: PoliticsState, add: AddOption) {
   }
 }
 
+function politicalCircleOptions(life: GameState, state: PoliticsState, ageUsed: string[]): Option[] {
+  const { introductions, people } = politicalContacts(life, state);
+  const preparation = politicalPreparation(life);
+  function toOption(option: CircleAction, colleague = false): Option {
+    return {
+      id: option.id, label: option.label, detail: option.detail, disabled: option.disabled,
+      section: colleague ? "politicalColleagues" : "politicalCircle",
+      run: () => ({ text: option.note, politicalCircle: option.circle, state: {
+        ...state, usedAge: life.age, used: [...ageUsed, option.id],
+        support: round(state.support + (option.support ?? 0)),
+        integrity: round(state.integrity + (option.integrity ?? 0)),
+        approval: round(state.approval + (option.approval ?? 0)),
+      } }),
+    };
+  }
+  return [
+    ...preparation.actions.map(option => toOption(option)),
+    ...introductions.map(option => toOption(option, option.colleague)),
+    ...people.flatMap(person => person.actions.map(option => toOption({
+      ...option,
+      label: label(t(person.name.bg + " · ", person.name.en + " · "), option.label),
+      detail: option.detail ?? t(person.detail.bg + " · Доверие " + person.trust + "%",
+        person.detail.en + " · Trust " + person.trust + "%"),
+    }, person.colleague))),
+  ];
+}
+
 function options(life: GameState, state: PoliticsState): Option[] {
   const result: Option[] = [];
   const done = t("Вече избра това тази година.", "Already chosen this year.");
@@ -509,7 +541,10 @@ function options(life: GameState, state: PoliticsState): Option[] {
       { officeOffer: undefined, ...(offer.role === "ambassador" && { nomination: undefined }) });
     return result;
   }
-  if (state.rules) civicActions(life, state, add);
+  if (state.rules) {
+    civicActions(life, state, add);
+    if (state.civic?.privateAbroadSince === undefined) result.push(...politicalCircleOptions(life, state, ageUsed));
+  }
   add("community", t("Работи по местна кауза", "Work on a local cause"),
     { support: round(state.support + 6), publicTrust: round(state.publicTrust + 2) },
     label(t("Подготви доброволческа инициатива · ", "Organized a local volunteer initiative · "), issueTitles[preferredIssue(life)]));
@@ -570,7 +605,8 @@ function options(life: GameState, state: PoliticsState): Option[] {
     add("canvass", t("Срещни се с избиратели", "Meet voters"),
       { support: round(state.support + 3), campaign: { ...campaign, meetings: Math.min(10, campaign.meetings + 2) } });
     choice("debate", t("Влез в предизборен дебат", "Join an election debate"), () => {
-      const success = life.stats.brains * .007 + pathRoll(life, "premium.politics.debate." + campaign.issue) > .66;
+      const expertise = state.rules ? politicalExpertise(life) * .025 : 0;
+      const success = life.stats.brains * .007 + expertise + pathRoll(life, "premium.politics.debate." + campaign.issue) > .66;
       return { state: { ...state, support: round(state.support + (success ? 5 : -2)),
         campaign: { ...campaign, meetings: Math.min(10, campaign.meetings + (success ? 2 : 1)) } },
       text: success ? t("С ясен отговор спечели колебаещи се избиратели.", "A clear answer won over undecided voters.")
@@ -584,7 +620,7 @@ function options(life: GameState, state: PoliticsState): Option[] {
       choice("vote", t("Премини към изборния ден", "Go to election day"), () => resolveElection(life, state, campaign), state.rules
         ? registrationBlock(life, state, campaign)
           ?? (!campaign.registered ? t("Първо регистрирай кандидатурата.", "Register the candidacy first.") : undefined)
-          ?? electionEmploymentBlock(life, state, campaign.role)
+          ?? (life.politicalOffice ? undefined : electionEmploymentBlock(life, state, campaign.role))
           ?? (campaign.meetings < 2 ? t("Проведи среща с избирателите преди вота.", "Meet voters before the election.") : undefined)
         :
         eligibility(life, state, campaign.role)
@@ -599,7 +635,8 @@ function options(life: GameState, state: PoliticsState): Option[] {
     add("runoff.appeal", t("Потърси подкрепа за балотажа", "Seek runoff endorsements"),
       { support: round(state.support + 5), publicTrust: round(state.publicTrust + 2) });
     choice("runoff.vote", t("Премини към балотажа", "Go to the runoff"), () => resolveElection(life, state, campaign),
-      (state.rules ? registrationBlock(life, state, campaign) : eligibility(life, state, campaign.role)) ?? (!mayTakeOffice(life, state, campaign.role)
+      (state.rules ? registrationBlock(life, state, campaign) : eligibility(life, state, campaign.role))
+      ?? (!(state.rules && life.politicalOffice) && !mayTakeOffice(life, state, campaign.role)
         ? t("Приключи несъвместимата работа преди встъпване.", "Leave incompatible employment before taking office.") : undefined));
   }
   if (campaign) add("withdraw", t("Оттегли кандидатурата", "Withdraw candidacy"), { campaign: undefined });
@@ -656,7 +693,7 @@ type AddChoice = (id: string, name: Text, run: () => { state: PoliticsState; tex
 
 function mayTakeOffice(life: GameState, state: PoliticsState, role?: Office): boolean {
   if (life.path?.work.job?.special?.kind === "politics" && state.legacyOffice) return false;
-  if (state.rules === 2 && role === "council") return true;
+  if (!life.politicalOffice && state.rules === 2 && role === "council") return true;
   return !life.path?.work.job && (state.rules === 2 || !life.premium?.actor?.contract);
 }
 
@@ -698,6 +735,7 @@ function recordGroupDeparture(state: PoliticsState, group: Parties, playerLeft: 
 function legislatureVote(life: GameState, state: PoliticsState, parliament: Parliament, key: string,
   issue: Issue, amended: boolean, partyLine?: "support" | "oppose", playerVote?: "for" | "against" | "abstain") {
   const partyFavours: Record<Parties, Issue> = { renewal: "education", civic: "culture", regions: "transport", social: "economy" };
+  const committeeHelp = state.rules && amended ? politicalCommitteeHelp(life, issue) : 0;
   let present = playerVote ? 1 : 0;
   let yes = playerVote === "for" ? 1 : 0;
   for (const [group, total] of Object.entries(parliament.seats) as [Group, number][]) {
@@ -707,7 +745,8 @@ function legislatureVote(life: GameState, state: PoliticsState, parliament: Parl
     const attend = Math.round(members * limit(.26 + supplies * .65 + (ownLine ? .13 : 0), 0, 1));
     const stance = ownLine === "support" ? .88 : ownLine === "oppose" ? .12
       : .22 + (group !== "independent" && partyFavours[group] === issue ? .29 : 0)
-        + (amended ? .20 : 0) + state.integrity * .002 + pathRoll(life, "premium.politics." + key + ".views." + group) * .20;
+        + (amended ? .20 : 0) + (group === "independent" ? 0 : committeeHelp)
+        + state.integrity * .002 + pathRoll(life, "premium.politics." + key + ".views." + group) * .20;
     present += attend;
     yes += Math.round(attend * limit(stance, 0, 1));
   }
@@ -1195,6 +1234,7 @@ function diplomatActionsV2(life: GameState, state: PoliticsState, add: AddOption
 }
 
 export function commerceRestricted(life: GameState, rules: 1 | 2 = 2): boolean {
+  if (life.politicalOffice) return Boolean(politicalEmploymentBlock(life));
   const state = life.premium?.politics;
   const legacy = life.path?.work.job?.special;
   return (rules === 2 && state?.rules === 2 && state.mandate?.role === "mayor")
@@ -1217,6 +1257,9 @@ export function politicsView(life: GameState, saved?: PoliticsState, rules: Prem
     "Support " + state.support + " · Integrity " + state.integrity + " · Approval " + state.approval),
     t("Години служба " + state.service + " · Резултати " + state.results,
       "Years in office " + state.service + " · Results " + state.results)];
+  const media = politicalMediaSummary(life);
+  if (media) facts.push(media);
+  if (state.rules && life.age >= 16 && !life.finished) facts.push(politicalPreparation(life).detail);
   if (state.campaign) {
     const campaign = state.campaign;
     facts.push(t("Кампания за " + officeTitles[campaign.role].bg + " · Избори на " + campaign.election + " г. · " + issueTitles[campaign.issue].bg,
@@ -1357,7 +1400,7 @@ export function closePolitics(life: GameState, state: PoliticsState, ended: bool
     }
   }
   const tookOfficeAt = (oldExecutive ?? oldMandate)?.from;
-  const hasPublicDuty = state.used.some(id => /^(local\.|assembly\.|cabinet\.|executive\.|diplomacy\.|president\.|vice\.)/.test(id));
+  const hasPublicDuty = state.used.some(id => /^(local\.|assembly\.|cabinet\.|executive\.|diplomacy\.|president\.|vice\.|circle\.project\.)/.test(id));
   if (role && tookOfficeAt !== undefined && life.age > tookOfficeAt && !hasPublicDuty) {
     next.approval = round(next.approval - 3);
     events.push({ id: "duty-missed", text: t("Годината без видима работа намали общественото одобрение.",

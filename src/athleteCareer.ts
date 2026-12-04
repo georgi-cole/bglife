@@ -4,6 +4,7 @@ import { onMaternityLeave } from "./maternity.ts";
 import { limit, pathRoll, type PathEvent } from "./pathActions.ts";
 import { pathCities, pathText as t } from "./pathCatalog.ts";
 import { netMonthly, policy } from "./pathPolicy.ts";
+import { politicalEmploymentBlock } from "./politicalOffice.ts";
 import { clubLeague, clubs, findClub, sports, type Club } from "./specialCareerCatalog.ts";
 import {
   action, change, currentRole, endsContract, euros, inUse, needsAdult, needsFreeContract, needsWorkingHealth,
@@ -206,7 +207,7 @@ export function closeSportYear(ctx: SpecialContext) {
   const job = currentRole(ctx, "athlete"), club = job && findClub(job.special.club);
   const rest = { ...sport, offer: undefined, fatigue: range(sport.fatigue - 36), form: range(sport.form - 9), injury: Math.max(0, sport.injury - 1) };
   const events: PathEvent[] = [];
-  if (!job || !club || onMaternityLeave(life)) return { sport: rest, events, prize: 0, fame: 0 };
+  if (!job || !club || onMaternityLeave(life) || politicalEmploymentBlock(life)) return { sport: rest, events, prize: 0, fame: 0 };
   const track = sports[club.sport], skill = sport.skills[club.sport] ?? 0;
   const rating = limit(skill * .37 + sport.form * .20 + job.performance * .28 + life.stats.health * .15
     - Math.max(0, life.age - track.peak) * 1.6 - (sport.injury ? 22 : 0) - sport.fatigue * .12, 8, 100);

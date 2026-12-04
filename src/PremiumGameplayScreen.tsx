@@ -6,6 +6,7 @@ import { getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval } from
 import { wardrobeItemsFor, type HairLengthFilter, type WardrobeSlot } from "./premiumWardrobe.ts";
 import { WardrobeFilters } from "./WardrobeFilters.tsx";
 import { premiumView } from "./premiumGameplay.ts";
+import { politicalActionSections } from "./politicalConnections.ts";
 import { archiveLifeSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, vipSlots, type VipSlot } from "./premiumLives.ts";
 import { findStoreProduct } from "./premiumStore.ts";
 import type { PremiumAction, PremiumProduct } from "./premiumModel.ts";
@@ -112,6 +113,13 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
   const heading = useRef<HTMLHeadingElement | null>(null);
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); }, [product]);
   const t = (bg: string, en: string) => l === "bg" ? bg : en;
+  const directActions = visibleActions.filter(action => !action.section);
+  const renderAction = (action: PremiumAction) => <div key={action.id}>
+    <button className="store-choice" type="button" aria-expanded={selected === action.id} data-testid={"premium-action-" + action.id}
+      onClick={() => { setSelected(selected === action.id ? undefined : action.id); setReceipt(undefined); }}>{action.label[l]}</button>
+    {selected === action.id && <ActionDetail {...{action, life, l, product, onStore, onAppearanceApproval}} owned={playtest}
+      onAction={(id, input) => { const entry = onAction(id, input); if (entry) { setSelected(undefined); setReceipt(entry); } return entry; }} />}
+  </div>;
   return <section className="premium-store premium-gameplay" data-testid={"premium-gameplay-" + product} aria-labelledby="premium-heading">
     <MenuTitle back onClose={onClose} closeLabel={t("Назад", "Back")}>
       <h1 id="premium-heading" ref={heading} tabIndex={-1}>{definition?.name[l]}</h1>
@@ -131,13 +139,14 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
       <WardrobeFilters l={l} slot={slot} length={length}
         onSlot={value => { setSlot(value); setSelected(undefined); }} onLength={setLength} />
     </div>}
-    {visibleActions.length > 0 && <div className="store-panel premium-actions">
-      {visibleActions.map(action => <div key={action.id}>
-        <button className="store-choice" type="button" aria-expanded={selected === action.id} data-testid={"premium-action-" + action.id}
-          onClick={() => { setSelected(selected === action.id ? undefined : action.id); setReceipt(undefined); }}>{action.label[l]}</button>
-        {selected === action.id && <ActionDetail {...{action, life, l, product, onStore, onAppearanceApproval}} owned={playtest}
-          onAction={(id, input) => { const entry = onAction(id, input); if (entry) { setSelected(undefined); setReceipt(entry); } return entry; }} />}
-      </div>)}
-    </div>}
+    {Object.entries(politicalActionSections).map(([id, title]) => {
+      const items = visibleActions.filter(action => action.section === id);
+      return items.length > 0 && <details className="store-panel premium-actions" key={id}
+        open={items.some(action => action.id === initialAction) || undefined}>
+        <summary className="store-choice">{title[l]}</summary>
+        {items.map(renderAction)}
+      </details>;
+    })}
+    {directActions.length > 0 && <div className="store-panel premium-actions">{directActions.map(renderAction)}</div>}
   </section>;
 }

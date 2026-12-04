@@ -27,7 +27,7 @@ export const subjects = {
 } satisfies Record<string, Text>;
 export type Subject = keyof typeof subjects;
 export type Field = "art" | "tech" | "business" | "law" | "medicine" | "nursing"
-  | "engineering" | "transport" | "agriculture" | "education" | "humanities" | "tourism" | "science" | "veterinary";
+  | "engineering" | "transport" | "agriculture" | "education" | "humanities" | "tourism" | "science" | "veterinary" | "publicPolicy";
 export const fields: Record<Field, Text> = {
   art: t("Приложни изкуства", "Applied arts"), tech: t("Информатика и технологии", "Computing and technology"),
   business: t("Икономика", "Economics"), law: t("Право", "Law"), medicine: t("Медицина", "Medicine"),
@@ -36,6 +36,7 @@ export const fields: Record<Field, Text> = {
   agriculture: t("Земеделие", "Agriculture"), education: t("Педагогика", "Education"),
   humanities: t("Хуманитарни науки", "Humanities"), tourism: t("Туризъм", "Tourism"),
   science: t("Природни науки", "Natural sciences"), veterinary: t("Ветеринарна медицина", "Veterinary medicine"),
+  publicPolicy: t("Публични политики", "Public policy"),
 };
 
 export type School = {
@@ -155,6 +156,12 @@ const expanded: Partial<Record<City, Pick<CityCatalog, "zones" | "schools" | "pr
         fee: { state: 450, paid: 2150 }, admission: { subject: "math", state: 4.75, paid: 3.9 } },
       { id: "su-law", institution: su, title: t("Право", "Law"), field: "law", years: 5,
         fee: { state: 510, paid: 2450 }, admission: { subject: "bulgarian", state: 4.95, paid: 4.2 } },
+      { id: "su-politics", institution: su, title: t("Политология", "Political science"), field: "publicPolicy", years: 4,
+        coursework: [t("Сравнителна политология", "Comparative politics"), t("Партийни системи", "Party systems")],
+        fee: { state: 440, paid: 2050 }, admission: { subject: "bulgarian", state: 4.55, paid: 3.75 } },
+      { id: "unwe-public-admin", institution: unwe, title: t("Публична администрация", "Public administration"), field: "publicPolicy", years: 4,
+        coursework: [t("Местно самоуправление", "Local government"), t("Бюджет на публичния сектор", "Public sector budgeting")],
+        fee: { state: 420, paid: 2000 }, admission: { subject: "bulgarian", state: 4.4, paid: 3.65 } },
       { id: "tu-software", institution: tu, title: t("Компютърно и софтуерно инженерство", "Computer and software engineering"), field: "tech", years: 4,
         fee: { state: 485, paid: 2300 }, admission: { subject: "math", state: 4.6, paid: 3.75 } },
       { id: "unwe-econ", institution: unwe, title: t("Икономика", "Economics"), field: "business", years: 4,
@@ -317,7 +324,7 @@ export function fallbackSchool(city: City, grade: number, zone: string): School 
 export const fieldSubject: Record<Field, Subject> = {
   art: "art", tech: "math", business: "math", law: "bulgarian", medicine: "biology", nursing: "biology",
   engineering: "math", transport: "math", agriculture: "biology", education: "bulgarian", humanities: "history",
-  tourism: "geography", science: "chemistry", veterinary: "biology",
+  tourism: "geography", science: "chemistry", veterinary: "biology", publicPolicy: "bulgarian",
 };
 
 export const programSubjects: Record<Field, readonly Text[]> = {
@@ -335,6 +342,7 @@ export const programSubjects: Record<Field, readonly Text[]> = {
   tourism: [t("Управление на туризма", "Tourism management"), t("Туристическа география", "Tourism geography")],
   science: [t("Лабораторни методи", "Laboratory methods"), t("Аналитична химия", "Analytical chemistry")],
   veterinary: [t("Анатомия на животните", "Animal anatomy"), t("Клинична практика", "Clinical practice")],
+  publicPolicy: [t("Публични институции", "Public institutions"), t("Анализ на политики", "Policy analysis")],
 };
 
 export const pathCities = Object.fromEntries(cityIds.map(city => [city, catalog(city)])) as Record<City, CityCatalog>;

@@ -1,6 +1,7 @@
 import { limit, pathRoll, type PathEvent } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
 import { platforms } from "./specialCareerCatalog.ts";
+import { politicalEmploymentBlock } from "./politicalOffice.ts";
 import {
   action, change, euros, independentPay, needsAdult, noIndependentPay, range,
   type Channel, type Niche, type Platform, type SpecialAction, type SpecialCard, type SpecialContext,
@@ -47,7 +48,7 @@ function post(ctx: SpecialContext, channel: Channel, format: "long" | "short" | 
 function partnershipActions(ctx: SpecialContext, channel: Channel): SpecialAction[] {
   const { life, progress } = ctx;
   const agreement = channel.sponsor?.age === life.age ? channel.sponsor : undefined;
-  const publicOffice = ctx.path.work.job?.special?.kind === "politics";
+  const publicOffice = Boolean(politicalEmploymentBlock(life)) || ctx.path.work.job?.special?.kind === "politics";
   const blocked = life.age < 18 ? needsAdult : publicOffice
     ? t("В играта платените партньорства се паузират по време на мандат.", "Paid partnerships pause while holding office in the game.") : undefined;
   if (agreement) {
@@ -82,7 +83,7 @@ export function creatorView(ctx: SpecialContext): SpecialCard[] {
   const platform = platforms[channel.platform];
   const paid = channel.sponsor?.age === life.age ? channel.sponsor.gross : undefined;
   const allowedAds = channel.followers >= 1000 && (channel.watchHours >= 4000 || channel.shorts >= 10_000_000);
-  const publicOffice = ctx.path.work.job?.special?.kind === "politics";
+  const publicOffice = Boolean(politicalEmploymentBlock(life)) || ctx.path.work.job?.special?.kind === "politics";
   const channelActions: SpecialAction[] = [
     action("creator", "publish.long", platform.format, () => post(ctx, channel, "long")),
     action("creator", "publish.short", platform.short, () => post(ctx, channel, "short")),
@@ -134,7 +135,7 @@ export function closeCreatorYear(ctx: SpecialContext) {
   const { channel } = ctx.progress;
   if (!channel) return { channel, pay: noIndependentPay, events: [] as PathEvent[] };
   const { life } = ctx;
-  const publicOffice = ctx.path.work.job?.special?.kind === "politics";
+  const publicOffice = Boolean(politicalEmploymentBlock(life)) || ctx.path.work.job?.special?.kind === "politics";
   const pay = channel.monetized && !publicOffice ? independentPay(euros(Math.round(channel.views / 1000 * 2.4))) : noIndependentPay;
   const followers = channel.posts || !channel.followers ? channel.followers : Math.floor(channel.followers * .96);
   return {

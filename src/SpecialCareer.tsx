@@ -7,10 +7,10 @@ import type { SpecialAction, SpecialCard, SpecialCareerId } from "./specialCaree
 import { Icon, copy, money, type IconName } from "./ui.tsx";
 import "./special-career.css";
 
-type Props = { s: GameState; l: Language; renderActions: (actions: SpecialAction[]) => ReactNode };
+type Props = { s: GameState; l: Language; renderActions: (actions: SpecialAction[]) => ReactNode; onEducation?: () => void };
 const icons: Record<SpecialCareerId, IconName> = { creator: "video", actor: "sparkle", athlete: "shoes", politics: "people" };
 
-export function SpecialCards({ cards, l, renderActions }: Pick<Props, "l" | "renderActions"> & { cards: SpecialCard[] }) {
+export function SpecialCards({ cards, l, renderActions, onEducation }: Pick<Props, "l" | "renderActions" | "onEducation"> & { cards: SpecialCard[] }) {
   return <>{cards.map(card => {
     const body = <div className="special-card-body">
       {card.detail && !card.fold && <p>{card.detail[l]}</p>}
@@ -22,6 +22,9 @@ export function SpecialCards({ cards, l, renderActions }: Pick<Props, "l" | "ren
         <progress aria-label={label[l]} value={value} max={100}/>
       </div>)}
       {card.actions && renderActions(card.actions)}
+      {card.id === "political-preparation" && onEducation && <button type="button" className="career-route-link" onClick={onEducation}>
+        <Icon name="school" size={16}/>{copy(l, "Виж специалностите", "Browse degree programmes")}<Icon name="next" size={13}/>
+      </button>}
     </div>;
     return card.fold ? <details className="career-card career-fold special-career-card" key={card.id}>
       <summary><span><strong>{card.title[l]}</strong>{card.detail && <small>{card.detail[l]}</small>}</span><Icon name="down" size={16}/></summary>
@@ -32,7 +35,7 @@ export function SpecialCards({ cards, l, renderActions }: Pick<Props, "l" | "ren
   })}</>;
 }
 
-export function SpecialCareerPanel({ s, l, renderActions }: Props) {
+export function SpecialCareerPanel({ s, l, renderActions, onEducation }: Props) {
   const [active, setActive] = useState<SpecialCareerId | null>(null);
   const [showAway, setShowAway] = useState(false);
   const t = (bg: string, en: string) => copy(l, bg, en);
@@ -65,7 +68,7 @@ export function SpecialCareerPanel({ s, l, renderActions }: Props) {
         <Icon name="back" size={15}/>{t("Кариери", "Careers")}
       </button>
     </header>
-    <SpecialCards cards={here} l={l} renderActions={renderActions}/>
+    <SpecialCards cards={here} l={l} renderActions={renderActions} onEducation={s.age >= 18 ? onEducation : undefined}/>
     {away.length > 0 && <button type="button" className="career-action-row special-away" aria-expanded={showAway} onClick={() => setShowAway(!showAway)}>
       <strong>{t("Други градове", "Other cities")}</strong><Icon name="down" size={16}/>
     </button>}

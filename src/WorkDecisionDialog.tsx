@@ -12,7 +12,8 @@ export function WorkDecisionDialog({ decision, l, onChoose }: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const skip = () => onChoose(decision.dismiss);
+  const dismiss = decision.dismiss;
+  const skip = dismiss ? () => onChoose(dismiss) : undefined;
   useLayoutEffect(() => {
     const panel = dialog.current;
     if (!panel) return;
@@ -21,11 +22,11 @@ export function WorkDecisionDialog({ decision, l, onChoose }: {
     return () => { if (panel.open) panel.close(); };
   }, []);
   return <dialog ref={dialog} className="work-decision" data-testid="work-decision" aria-labelledby="work-decision-title"
-    aria-describedby="work-decision-situation" onCancel={event => { event.preventDefault(); skip(); }}>
+    aria-describedby="work-decision-situation" onCancel={event => { event.preventDefault(); skip?.(); }}>
     <header className="work-decision-head">
       <span className="workplace-emblem"><Icon name="bag" size={22}/></span>
       <span>{decision.employer[l]}</span>
-      <button type="button" className="work-decision-skip" onClick={skip}>{copy(l, "Пропусни", "Skip")}</button>
+      {skip && <button type="button" className="work-decision-skip" onClick={skip}>{copy(l, "Пропусни", "Skip")}</button>}
     </header>
     <h2 id="work-decision-title" ref={heading} tabIndex={-1}>{decision.title[l]}</h2>
     <p id="work-decision-situation">{decision.situation[l]}</p>

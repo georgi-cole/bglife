@@ -14,6 +14,7 @@ import type { Language } from "./session.ts";
 import { Icon, MenuTitle, copy, money, type IconName } from "./ui.tsx";
 import { allPrograms, findProgram, fundingName, scholarshipAmount, universityCosts, universityCoursework, universityView } from "./university.ts";
 import { SpecialCareerPanel } from "./SpecialCareer.tsx";
+import { politicalEmploymentBlock } from "./politicalOffice.ts";
 import "./career.css";
 
 type Props = {
@@ -366,6 +367,8 @@ function Vacancies({ s, l, onAction }: TrackProps) {
   const city = pathCities[s.city];
   const track = { s, l, onAction };
   const t = (bg: string, en: string) => copy(l, bg, en);
+  const block = politicalEmploymentBlock(s);
+  if (block) return <section className="career-card"><p>{block[l]}</p></section>;
   return (
     <section className="career-card">
       <h2>{t("Свободни позиции", "Vacancies")} · {city.name[l]}</h2>
@@ -489,7 +492,7 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onMaternityReturn
         closeLabel={subject ? t("Към предметите", "Back to subjects") : t("Към дневника", "Back to journal")} back>
         <h1 id="career-title" ref={heading} tabIndex={-1}>{subject ? subjects[subject][l] : child ? t("Даскало", "Education") : t("Кариера", "Career")}</h1>
       </MenuTitle>
-      {!subject && (path?.work.job && !s.finished && !onMaternityLeave(s)
+      {!subject && ((path?.work.job || politicalEmploymentBlock(s)) && !s.finished && !onMaternityLeave(s)
         ? <button type="button" className="career-route-link" data-testid="open-workplace" onClick={onWorkplace}>
           <Icon name="bag" size={16}/>{t("Работа", "Work")}<Icon name="next" size={13}/>
         </button>
@@ -511,7 +514,8 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onMaternityReturn
             {findStoreProduct(id)?.name[l]} <Icon name="sparkle" size={14}/>
           </button>)}
         </div>}
-        <SpecialCareerPanel s={s} l={l} renderActions={items => <Actions {...track} items={items}/>}/>
+        <SpecialCareerPanel s={s} l={l} renderActions={items => <Actions {...track} items={items}/>}
+          onEducation={() => setSelected("education")}/>
       </>
         : <Insurance {...track}/>}
     </> : <section className="career-card"><p>{t("Тази история е приключила. Можеш да разгледаш дневника ѝ.", "This life has ended. You can still read its journal.")}</p></section>}

@@ -1,6 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { defaultAvatar } from "../src/avatar.ts";
-import { doPremiumAction, hasPendingStoryDecision, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { doPathAction, doPremiumAction, hasPendingStoryDecision, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { politicalOfficeDecision } from "../src/politicalOffice.ts";
 import { premiumAgenda, premiumView } from "../src/premiumGameplay.ts";
 
 const cities = ["sofia", "plovdiv", "varna", "tryavna"];
@@ -310,6 +311,16 @@ function runLife(pack, definition, profile, report) {
       : strategy === "experimental" ? definition.turns - 1 : definition.turns;
     let actions = 0;
     let seasonEvents = 0;
+    const officePrompt = politicalOfficeDecision(life);
+    if (officePrompt) {
+      const preferred = strategy === "experimental" ? /\.(accept|deflect)$/ : /\.(report|answer|account)$/;
+      const response = officePrompt.choices.find(choice => preferred.test(choice.id)) ?? officePrompt.choices[0];
+      const next = doPathAction(life, response.id);
+      if (next !== life) {
+        actions++;
+        life = next;
+      }
+    }
     const { pregnancy, naming, notice } = life.lifeSystems.reproduction;
     const globallyBlocked = hasPendingStoryDecision(life) || naming || notice || pregnancy?.gestation;
     if (globallyBlocked) report.globalBlockedYears++;

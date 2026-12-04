@@ -23,6 +23,8 @@ import { recordContactDeath, settlePeople } from "./lifeLoss.ts";
 import { applyPremium, premiumAgenda, premiumView, savedPremiumRules, settlePremiumYear, type PremiumState } from "./premiumGameplay.ts";
 import { isPremiumProduct, type PremiumProduct, type PremiumRules } from "./premiumModel.ts";
 import { isAgendaUrgent } from "./premiumAgenda.ts";
+import { advancePoliticalCircle, type PoliticalCircle } from "./politicalConnections.ts";
+import { advancePoliticalOversight, choosePoliticalOfficeDecision, politicalOfficeDecision, startPoliticalOversight, type PoliticalOfficeState } from "./politicalOffice.ts";
 import { isAwakenedVampire, vampireDeath, vampireDeathText, vampireImportantEvent } from "./premiumVampire.ts";
 import { deathCauses, MAX_AGE, rollDeath, type Death } from "./mortality.ts";
 import { actions, hasPendingStoryDecision, scenes } from "./story.ts";
@@ -150,6 +152,8 @@ export type GameState = {
   stats: LifeStats;
   lifeSystems: LifeSystems;
   premium?: PremiumState;
+  politicalCircle?: PoliticalCircle;
+  politicalOffice?: PoliticalOfficeState;
 };
 
 export const FIRST_AGE = 0;
@@ -207,7 +211,7 @@ function createLife(seed: number, avatar: AvatarTraits | null, birthCity: City, 
   };
   s.sceneId = sceneForYear(s);
   if (!chapter) s.history.push(birthEntry(s));
-  return chapter ? s : startFamilyDrama(startPregnancyPlay(s));
+  return chapter ? s : startPoliticalOversight(startFamilyDrama(startPregnancyPlay(s)));
 }
 
 export function newLife(seed = randomSeed(), avatar: AvatarTraits | null = null, city: City = "tryavna"): GameState {
@@ -234,10 +238,10 @@ export function continueLife(s: GameState): GameState {
   if (s.lifespanStart !== null || s.endReason === "gaveUp") return s;
   if (!hasStartedLife(s)) return newLife(s.seed);
   const life = { ...s, lifespanStart: s.commands.length };
-  if (s.endReason !== "chapter") return life;
+  if (s.endReason !== "chapter") return startPoliticalOversight(life);
   const next: GameState = { ...life, age: CHAPTER_END + 1, finished: false, endReason: null };
   const moment = yearlyMoment(next);
-  return settleReproductionYear(moment ? { ...next, history: [...next.history, moment] } : next);
+  return startPoliticalOversight(settleReproductionYear(moment ? { ...next, history: [...next.history, moment] } : next));
 }
 
 /** Attach Career after the previous rules have replayed to the saved checkpoint. */
@@ -621,7 +625,9 @@ function applyLifeActivity(s: GameState, id: string, expectedAge: number, replay
 }
 
 export function doPathAction(s: GameState, id: string, expectedAge = s.age): GameState {
-  if (s.finished || s.age !== expectedAge || !s.path || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
+  if (s.finished || s.age !== expectedAge || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
+  if (id.startsWith("public-office.")) return choosePoliticalOfficeDecision(s, id);
+  if (!s.path) return s;
   let result = resolvePathAction(s, id);
   if (!result) return s;
   let base = s;
@@ -642,7 +648,8 @@ export function doPathAction(s: GameState, id: string, expectedAge = s.age): Gam
     witnesses: [], cashDelta, statsDelta: statsChange(base.stats, stats),
     ...(result.decision && { decision: { choice: result.label, situation: result.decision.situation } }),
     ...(result.workImpact && { workImpact: result.workImpact }) };
-  return { ...base, path, cash: base.cash + cashDelta, stats, history: [...base.history, memory], commands };
+  return { ...base, path, cash: base.cash + cashDelta, stats, history: [...base.history, memory], commands,
+    ...(result.politicalCircle && { politicalCircle: result.politicalCircle }) };
 }
 
 export function nameNewborns(s: GameState, names: string[], surname: SurnameSource, expectedAge = s.age): GameState {
@@ -692,6 +699,7 @@ function replayPremiumAction(s: GameState, pack: PremiumProduct, id: string, inp
   const stats = update.statsDelta ? applyStats(s.stats, update.statsDelta) : s.stats;
   if (update.statsDelta) memory.statsDelta = statsChange(s.stats, stats);
   const next = { ...s, stats, cash: s.cash + cashDelta, premium: update.state,
+    ...(update.politicalCircle && { politicalCircle: update.politicalCircle }),
     history: [...s.history, memory], commands: [...s.commands, command] };
   return update.deathOf ? recordContactDeath(next, update.deathOf.id, update.deathOf.cause) : next;
 }
@@ -726,7 +734,7 @@ export function advance(s: GameState, expectedAge = s.age): GameState {
 function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRoll | null | "draw" | undefined,
   workResult?: string, contactLives?: 1): GameState {
   const { pregnancy, naming, notice } = s.lifeSystems.reproduction;
-  if (s.finished || s.age !== expectedAge || hasPendingStoryDecision(s) || naming || notice || pregnancy?.gestation) return s;
+  if (s.finished || s.age !== expectedAge || hasPendingStoryDecision(s) || naming || notice || pregnancy?.gestation || politicalOfficeDecision(s)) return s;
   const full = s.lifespanStart !== null;
   const vampire = s.premium?.vampire;
   const death = isAwakenedVampire(vampire) ? vampireDeath(s, vampire) : full ? rollDeath({
@@ -846,7 +854,7 @@ function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRol
   // Follow the version on the recorded annual command. Old journals did not simulate contact milestones.
   if (contactLives === 1) yearCommand.contactLives = contactLives;
   const contactYear = contactLives === 1 ? advanceContactLives(familyYear) : familyYear;
-  const year = advanceFamilyDrama(contactYear);
+  const year = advancePoliticalOversight(s, advancePoliticalCircle(advanceFamilyDrama(contactYear)));
   const workId = workResult === "draw" ? drawWorkEvent(year) : workResult;
   if (!workId && !year.path?.special) return year;
   const otherDecision = year.sceneId || year.lifeSystems.reproduction.naming || year.lifeSystems.reproduction.notice || getCityOpportunity(year);
@@ -866,6 +874,7 @@ export function encodeSave(s: GameState): string {
     format: FORMAT, seed: s.seed, ...(s.avatar && { avatar: s.avatar }),
     ...(familyEventsFrom !== null && { familyEventsFrom }), ...(familyPlayFrom !== null && { familyPlayFrom }),
     ...(drama && { familyDramaFrom: drama.from }),
+    ...(s.politicalOffice && { politicalOfficeFrom: s.politicalOffice.from }),
     ...(s.careerFrom !== null && { careerFrom: s.careerFrom }), commands: s.commands,
   };
   if (s.lifespanStart === null) return JSON.stringify({ ...base, version: 1, content: ORIGINAL_CONTENT });
@@ -906,6 +915,9 @@ export function decodeSave(raw: string): GameState | null {
     const dramaFrom = saved.familyDramaFrom ?? null;
     if (dramaFrom !== null && (typeof dramaFrom !== "number" || !Number.isInteger(dramaFrom)
       || dramaFrom < 0 || dramaFrom > saved.commands.length)) return null;
+    const politicalOfficeFrom = saved.politicalOfficeFrom ?? null;
+    if (politicalOfficeFrom !== null && (typeof politicalOfficeFrom !== "number" || !Number.isInteger(politicalOfficeFrom)
+      || politicalOfficeFrom < 0 || politicalOfficeFrom > saved.commands.length || legacy)) return null;
     const avatar = "avatar" in saved ? parseAvatar(saved.avatar) : null;
     if ("avatar" in saved && !avatar) return null;
     const upgradeAt = (full || (career && !profiled)) && "upgradeAt" in saved ? saved.upgradeAt : null;
@@ -920,10 +932,12 @@ export function decodeSave(raw: string): GameState | null {
       : newLife(saved.seed, avatar, saved.birthCity as City);
     s = { ...s, lifeSystems: updateReproduction(s, { familyEventsFrom, familyPlayFrom: null }) };
     delete s.lifeSystems.familyDrama;
+    delete s.politicalOffice;
     function checkpoints(index: number): boolean {
       if (index === upgradeAt) {
         s = continueLife(s);
         if (s.lifespanStart !== index) return false;
+        if (politicalOfficeFrom !== index) delete s.politicalOffice;
       }
       if (index === careerFrom) {
         s = startCareerLife(s);
@@ -936,6 +950,10 @@ export function decodeSave(raw: string): GameState | null {
       if (index === dramaFrom) {
         s = startFamilyDrama(s);
         if (s.lifeSystems.familyDrama?.from !== index) return false;
+      }
+      if (index === politicalOfficeFrom) {
+        s = startPoliticalOversight(s);
+        if (s.politicalOffice?.from !== index) return false;
       }
       return true;
     }

@@ -1,9 +1,10 @@
 import { useRef, useState, type ComponentRef } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { doPremiumAction, hasPendingStoryDecision, type GameState } from "../../src/engine.ts";
 import { premiumView } from "../../src/premiumGameplay.ts";
+import { politicalActionSections } from "../../src/politicalConnections.ts";
 import { archiveLifeSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, vipSlots, type VipSlot } from "../../src/premiumLives.ts";
 import { getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval } from "../../src/premiumLooks.ts";
 import type { PremiumAction } from "../../src/premiumModel.ts";
@@ -251,6 +252,7 @@ function PlayPack({ product, navigation, initialAction }: {
   const [candidate, setCandidate] = useState(initialAction);
   const [slot, setSlot] = useState<WardrobeSlot>("hair");
   const [length, setLength] = useState<HairLengthFilter>("all");
+  const [expandedSection, setExpandedSection] = useState<string>();
   const [receipt, setReceipt] = useState<{ id: string; text: string; age: number }>();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const blocked = gameplayBlock(life, owned, language);
@@ -264,6 +266,7 @@ function PlayPack({ product, navigation, initialAction }: {
   const previewEnabled = !saving && !blocked && previewAction && !previewAction.disabled;
   const highlighted = !aesthetics && initialAction ? actions.find(action => action.id === initialAction) : undefined;
   const orderedActions = highlighted ? [highlighted, ...actions.filter(action => action !== highlighted)] : actions;
+  const directActions = orderedActions.filter(action => !action.section);
 
   function preview(id: string) {
     setCandidate(id);
@@ -298,6 +301,11 @@ function PlayPack({ product, navigation, initialAction }: {
     return false;
   }
 
+  const renderAction = (action: PremiumAction) => <ActionCard key={action.id} action={action} act={act}
+    language={language} saving={saving} blocked={blocked} selected={candidate === action.id}
+    preview={aesthetics ? () => preview(action.id) : undefined} shop={aesthetics && !owned ? () => openStore(action.id) : undefined}
+    receipt={!aesthetics && currentReceipt?.id === action.id ? currentReceipt.text : undefined}/>;
+
   return <SafeAreaView style={base.page} edges={["bottom"]} testID={"premium-" + product.id}>
     <ScrollView ref={scroll} contentContainerStyle={base.scroll} keyboardShouldPersistTaps="handled">
       <View style={[base.card, styles.hero, { borderTopColor: product.accent }]}>
@@ -323,16 +331,22 @@ function PlayPack({ product, navigation, initialAction }: {
       {owned && product.category === "wardrobe" && <View style={base.card}>
         <WardrobeFilters l={language} slot={slot} length={length} onSlot={setSlot} onLength={setLength} />
       </View>}
-      {(owned || aesthetics) && actions.length > 0 && <View style={base.card}>
+      {owned && Object.entries(politicalActionSections).map(([id, title]) => {
+        const items = orderedActions.filter(action => action.section === id);
+        const expanded = (expandedSection ?? highlighted?.section) === id;
+        return items.length > 0 && <View style={base.card} key={id}>
+          <Pressable accessibilityRole="button" accessibilityState={{ expanded }}
+            onPress={() => setExpandedSection(expanded ? "" : id)}>
+            <Text style={base.section}>{title[language]}</Text>
+          </Pressable>
+          {expanded && items.map(renderAction)}
+        </View>;
+      })}
+      {(owned || aesthetics) && directActions.length > 0 && <View style={base.card}>
         <Text accessibilityRole="header" style={base.section}>{aesthetics ? t("Процедури", "Treatments") : t("Действия", "Actions")}</Text>
-        {orderedActions.map(action => <ActionCard key={action.id} action={action} act={act} language={language} saving={saving} blocked={blocked}
-          selected={candidate === action.id} preview={aesthetics ? () => preview(action.id) : undefined}
-          shop={aesthetics && !owned ? () => openStore(action.id) : undefined}
-          receipt={!aesthetics && currentReceipt?.id === action.id ? currentReceipt.text : undefined} />)}
-        {!aesthetics && currentReceipt && !actions.some(action => action.id === currentReceipt.id) &&
-          <Text accessibilityLiveRegion="polite" style={[base.body, styles.receipt]}>{currentReceipt.text}</Text>}
+        {directActions.map(renderAction)}
       </View>}
-      {!aesthetics && currentReceipt && actions.length === 0 &&
+      {!aesthetics && currentReceipt && !actions.some(action => action.id === currentReceipt.id) &&
         <Text accessibilityLiveRegion="polite" style={[base.body, styles.receipt]}>{currentReceipt.text}</Text>}
     </ScrollView>
   </SafeAreaView>;

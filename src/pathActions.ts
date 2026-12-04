@@ -1,5 +1,6 @@
 import type { City, GameState, Text } from "./engine.ts";
 import type { StatDelta } from "./lifeActivities.ts";
+import type { PoliticalCircle } from "./politicalConnections.ts";
 import type { WorkImpact } from "./workplace.ts";
 
 export type PathResult<T> = {
@@ -11,6 +12,7 @@ export type PathResult<T> = {
   silent?: true;
   decision?: { title: Text; situation: Text };
   workImpact?: WorkImpact;
+  politicalCircle?: PoliticalCircle;
 };
 export type PathAction<T> = {
   id: string;

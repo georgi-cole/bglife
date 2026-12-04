@@ -3,6 +3,8 @@ import test from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
 import { decodeSave, doPremiumAction, encodeSave, newLife, newProfileLife, playYear, startCareerLife } from "../src/engine.ts";
 import { pathRoll } from "../src/pathActions.ts";
+import { closeEmploymentYear, employmentIncome, workView } from "../src/employment.ts";
+import { politicalEmploymentBlock } from "../src/politicalOffice.ts";
 import { applyPolitics, closePolitics, commerceRestricted, politicsAgenda, politicsView, settlePoliticsContactDeath } from "../src/premiumPolitics.ts";
 import { candidacyBlock, chamberVote, groupQualifies, partyQualifies, presidentialFirstRound } from "../src/premiumPoliticsRules.ts";
 
@@ -120,6 +122,37 @@ function v2Deputy(life = lifeAt(23), seats = { renewal: 90, civic: 51, regions: 
       formation: { groups: ["renewal", "regions", "civic"], contender: 0, complete: false, coalition: ["renewal", "civic"] } },
   };
 }
+
+test("a paid council win awaits incompatible employment and blocks work through the term", () => {
+  const started = startCareerLife(lifeAt(25));
+  const work = { ...started.path.work, job: { job: "tryavna-workshop", city: "tryavna", gross: 180_000,
+    hours: 8, monthsLeft: null, tenure: 24, performance: 75, startedAt: 23 } };
+  const working = { ...started, path: { ...started.path, work } };
+  const candidate = v2(working, undefined, "candidate.council");
+  const ready = { ...candidate, support: 100, publicTrust: 100, integrity: 100,
+    campaign: { ...candidate.campaign, registered: true, meetings: 10, funded: 500_000 } };
+
+  assert.ok(workView(working, work).vacancies.length > 0);
+  const elected = v2(working, ready, "vote");
+  assert.equal(elected.mandate, undefined);
+  assert.equal(elected.officeOffer.role, "council");
+  assert.equal(elected.officeOffer.settlement.work, "end");
+  assert.equal(applyPolitics(working, elected, "office.confirm", undefined, 2), null);
+  const compatible = { ...working, path: { ...working.path, work: { ...work, job: null } } };
+  const confirmed = v2(compatible, elected, "office.confirm");
+  const incoming = { ...compatible, premium: { politics: confirmed } };
+  assert.ok(politicalEmploymentBlock(incoming));
+  assert.equal(workView(incoming, incoming.path.work).vacancies.length, 0);
+  const overlap = { ...working, age: confirmed.mandate.from, premium: incoming.premium };
+  assert.equal(employmentIncome(overlap, work).wage, 0);
+  assert.deepEqual(closeEmploymentYear(overlap, work).work.job, work.job);
+  const after = { ...overlap, age: confirmed.mandate.until };
+  assert.equal(politicalEmploymentBlock(after), undefined);
+  assert.ok(workView(after, after.path.work).vacancies.length > 0);
+
+  const old = { ...working, politicalOffice: undefined };
+  assert.equal(v2(old, ready, "vote").mandate.role, "council");
+});
 
 test("candidacy checks role-specific citizenship, age, residence, and a late move at election", () => {
   const base = { age: 40, citizenship: "bulgarian-born", localMonths: 6, countryMonths: 60, abroad: false };

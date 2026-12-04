@@ -4,6 +4,8 @@ import { onMaternityLeave } from "./maternity.ts";
 import { limit, pathRoll, type PathEvent } from "./pathActions.ts";
 import { pathCities, pathText as t } from "./pathCatalog.ts";
 import { netMonthly, policy } from "./pathPolicy.ts";
+import { politicalContacts, politicalExpertise, politicalListBacking, politicalPreparation, type CircleAction } from "./politicalConnections.ts";
+import { politicalEmploymentBlock, politicalMediaSummary, politicalReputationEffect } from "./politicalOffice.ts";
 import { agendas, officeEmployer, offices } from "./specialCareerCatalog.ts";
 import {
   action, change, currentRole, endsContract, euros, fundsRequired, needsFreeContract, range, signContract,
@@ -73,17 +75,19 @@ function campaignActions(ctx: SpecialContext, campaign: Campaign): SpecialAction
       { fieldwork: Math.min(10, campaign.fieldwork + 2) },
       t("Събрах подкрепа за регистрацията.", "I gathered support for registration.")));
     const rule = offices[campaign.office];
-    const missing = campaign.nomination === "list" ? politics.standing < rule.backing : campaign.fieldwork < (rule.local ? 2 : 4);
+    const missing = campaign.nomination === "list" ? politics.standing + politicalListBacking(life) < rule.backing
+      : campaign.fieldwork < (rule.local ? 2 : 4);
     actions.push(commit("register", t("Регистрирай кандидатурата", "Register your candidacy"), { registered: true },
       t("Кандидатурата ми беше регистрирана.", "My candidacy was registered."),
       eligibility(ctx, campaign.office) ?? (life.age !== campaign.election ? t("Регистрацията е в годината на изборите.", "Registration opens in the election year.")
         : campaign.office === "president" && !campaign.runningMate ? t("Първо състави кандидатска двойка.", "Choose a running mate first.") : missing ? campaign.nomination === "list"
-        ? t("В играта са нужни " + rule.backing + "% подкрепа за тази листа.", "The game requires " + rule.backing + "% support for this list.")
+        ? t("Листата иска " + rule.backing + "% подкрепа. Публично застъпничество от познат също помага.",
+          "The list requires " + rule.backing + "% support. Public endorsements from contacts also count.")
         : t("Първо събери подкрепа за подписката.", "Build petition support first.") : undefined)));
   } else {
     actions.push(commit("meeting", t("Срещни се с избиратели", "Meet voters"), { fieldwork: Math.min(10, campaign.fieldwork + 2) },
       t("Изслушах избирателите и представих програмата си.", "I listened to voters and presented my programme.")));
-    const debate = life.stats.brains > 55 || pathRoll(life, "campaign.debate." + campaign.office) > .35;
+    const debate = life.stats.brains + politicalExpertise(life) * 3 > 55 || pathRoll(life, "campaign.debate." + campaign.office) > .35;
     actions.push(commit("debate", t("Участвай в дебат", "Take part in a debate"), { fieldwork: Math.min(10, campaign.fieldwork + (debate ? 3 : 1)) },
       debate ? t("Защитих програмата си убедително в дебата.", "I made a persuasive case for my programme in the debate.")
         : t("Дебатът беше труден, но изясних позицията си.", "The debate was difficult, but I clarified my position.")));
@@ -122,6 +126,50 @@ const duties: Record<Office, { id: string; label: Text; note: Text; effect: numb
   ],
 };
 
+function politicalCircleCards(ctx: SpecialContext, atWork = false): SpecialCard[] {
+  const { life, progress: { politics } } = ctx;
+  const job = currentRole(ctx, "politics");
+  function toAction(option: CircleAction) {
+    const work = job && option.approval ? { ...ctx.path.work, worked: true,
+      job: { ...job, performance: range(job.performance + option.approval) } } : ctx.path.work;
+    return action("politics", (atWork ? "work." : "") + option.id, option.label, () => change(ctx, {
+      politics: {
+        ...politics, standing: range(politics.standing + (option.support ?? 0)),
+        integrity: range(politics.integrity + (option.integrity ?? 0)), approval: range(politics.approval + (option.approval ?? 0)),
+      },
+    }, option.note, { politicalCircle: option.circle }, work), option.disabled);
+  }
+  const { introductions, people } = politicalContacts(life, null);
+  const nearby = atWork ? introductions.filter(person => person.colleague) : introductions;
+  const cards: SpecialCard[] = [];
+  if (!atWork) {
+    const preparation = politicalPreparation(life);
+    cards.push({
+      id: "political-preparation", title: t("Подготовка за политика", "Preparing for politics"), fold: true,
+      detail: preparation.detail, facts: [{ label: t("Подготовка за дебати", "Debate preparation"), value: preparation.expertise }],
+      actions: preparation.actions.map(toAction),
+    });
+  }
+  if (!atWork || nearby.length) cards.push({
+    id: "political-introductions", fold: true,
+    title: atWork ? t("Нови колеги", "New colleagues") : t("Политически познанства", "Political contacts"),
+    detail: t("Едно ново познанство годишно. Кампаниите и мандатите отварят нови срещи.",
+      "Meet one new person a year. Campaigns and public office open up new encounters."),
+    actions: nearby.map(toAction),
+  });
+  for (const person of people) {
+    if (atWork && !person.colleague) continue;
+    const offer = person.actions.find(option => option.id === "circle.patron.accept")?.detail;
+    cards.push({
+      id: "political-" + person.id, title: person.name, detail: person.detail, fold: true,
+      ...(offer && { facts: [{ label: t("Предложението", "The offer"), value: offer }] }),
+      meters: [{ label: t("Доверие", "Trust"), value: person.trust }],
+      actions: person.actions.map(toAction),
+    });
+  }
+  return cards;
+}
+
 export function politicsView(ctx: SpecialContext): SpecialView {
   const { life, progress } = ctx, politics = progress.politics;
   const job = currentRole(ctx, "politics");
@@ -153,7 +201,7 @@ export function politicsView(ctx: SpecialContext): SpecialView {
         t("Встъпих в длъжност с мандат от " + office.years + " години.", "I took office for a " + office.years + "-year term."),
         { stats: { influence: 3 } }, signContract(ctx, { kind: "politics", office: pending.office, agenda: pending.agenda },
           executivePay(pending.office, ctx), office.years * 12, 55, pending.office === "council" ? 4 : 8)),
-        ctx.path.work.job ? needsFreeContract : office.local && pending.city !== life.city ? housingRequirement : eligibility(ctx, pending.office))] });
+        ctx.path.work.job ? needsFreeContract : politicalEmploymentBlock(life) ?? (office.local && pending.city !== life.city ? housingRequirement : eligibility(ctx, pending.office)))] });
   }
   const previous = politics.last;
   if (previous) cards.push({ id: "last", title: t("Последни избори", "Last election"),
@@ -185,6 +233,10 @@ export function politicsView(ctx: SpecialContext): SpecialView {
     });
   }
 
+  const media = politicalMediaSummary(life);
+  const coverage: SpecialCard | undefined = media ? { id: "political-media", title: t("Медийно внимание", "Media coverage"), detail: media } : undefined;
+  if (coverage) cards.push(coverage);
+  cards.push(...politicalCircleCards(ctx));
   const work: SpecialCard[] = [];
   if (job) {
     const { office, agenda } = job.special;
@@ -215,7 +267,7 @@ export function politicsView(ctx: SpecialContext): SpecialView {
         { label: t("Нетно на месец", "Net per month"), value: netMonthly(job.gross), money: true }],
       meters: [{ label: approval, value: politics.approval }, { label: integrity, value: politics.integrity }],
       actions: dutiesHere,
-    }, { id: "mandate-exit", title: t("Мандат", "Mandate"), fold: true,
+    }, ...(coverage ? [coverage] : []), ...politicalCircleCards(ctx, true), { id: "mandate-exit", title: t("Мандат", "Mandate"), fold: true,
       actions: [action("politics", "work.resign", t("Подай оставка", "Resign from office"), () =>
         change(ctx, {}, t("Подадох оставка от публичната длъжност.", "I resigned from public office."), {}, endsContract(ctx)))],
     });
@@ -228,6 +280,7 @@ function electionResult(ctx: SpecialContext, campaign: Campaign): NonNullable<Po
   const roll = pathRoll(life, "vote." + office);
   const support = politics.standing * .38 + politics.integrity * .10 + progress.fame * .12
     + life.stats.influence * .09 + campaign.fieldwork * 2.5 + Math.min(8, Math.sqrt(campaign.funded / euros(30)))
+    + politicalExpertise(life) * .55 + politicalReputationEffect(life)
     + (politics.service ? (politics.approval - 44) * .21 : 0) + (roll - .5) * 21
     + (campaign.runningMate && campaign.runningMate !== campaign.agenda ? 4 : 0);
   const result = { office, age: life.age };
