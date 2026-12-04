@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const require = createRequire(import.meta.url);
 const dist = path.join(root, 'dist');
 const release = path.join(root, 'release');
-const iconName = 'bglife-icon.png';
+const iconName = 'bulgarity-icon.png';
 const serve = process.argv.includes('--serve');
 const template = await readFile(path.join(root, 'index.html'), 'utf8');
 const [artCredits, ...licenseTexts] = await Promise.all([
@@ -69,7 +69,7 @@ if (serve) {
   const ctx = await context(config);
   await ctx.watch();
   const server = await ctx.serve({ host: '127.0.0.1', port, servedir: dist });
-  console.log('BgLife is running at http://127.0.0.1:' + server.port + '/');
+  console.log('Bulgarity is running at http://127.0.0.1:' + server.port + '/');
 } else {
   await build(config);
   await writeWebEntry();

@@ -3,6 +3,7 @@ import { ActivityIndicator, Alert, Platform, Pressable, StatusBar, StyleSheet, T
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { initialWindowMetrics, SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { gameName } from "../../src/brand.ts";
 import { assetTitle } from "../../src/assetMenu.ts";
 import { lifeCue, type AudioPreferences, type GameCue } from "../../src/gameAudio.ts";
 import { useNativeGameAudio } from "./nativeGameAudio";
@@ -186,7 +187,7 @@ export function App() {
       <StatusBar barStyle="dark-content" />
       {storage ? <GameApp storage={storage} /> : (
         <SafeAreaView style={[base.page, styles.launch]}>
-          <Text style={base.heading}>BgLife</Text>
+          <Text style={base.heading}>{gameName.en}</Text>
           {error ? (
             <View style={styles.error}>
               <Text style={base.body}>Записът не може да се отвори.</Text>

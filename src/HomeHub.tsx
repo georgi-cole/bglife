@@ -4,6 +4,7 @@ import { hasStartedLife, type GameState } from "./engine.ts";
 import type { Language } from "./session.ts";
 import { Icon, PlaySymbol, ageLabel, copy, lifeName, town } from "./ui.tsx";
 import { KolequantSplash } from "./KolequantSplash.tsx";
+import { gameName } from "./brand.ts";
 import "./start.css";
 
 type Props = {
@@ -42,7 +43,7 @@ export function HomeHub({ life, l, onContinue, onNewLife, onAlbum, onStore, onLi
 
       <h1 className="start-cover-title">
         <span ref={flag} className="bg-flag" aria-hidden="true" />
-        <span className="start-wordmark">BgLife</span>
+        <span className="start-wordmark">{gameName[l]}</span>
       </h1>
 
       <nav className="start-actions" aria-label={t("Начално меню", "Main menu")}>

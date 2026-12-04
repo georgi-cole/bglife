@@ -8,6 +8,7 @@ import type {ActivityBranch} from "./lifeActivities.ts";
 import {personAge,personAvatarTraits,personName,type PeopleId} from "./peopleIdentity.ts";
 import type {Language} from "./session.ts";
 import {Icon,NavigationButton,copy,money} from "./ui.tsx";
+import { gameName } from "./brand.ts";
 import "./person-action.css";
 
 export type PersonActionFlow = {
@@ -15,12 +16,12 @@ export type PersonActionFlow = {
   outcome:{entry:Memory;title:Text;relationship:{before:number;after:number}|null}|null;
 };
 
-export function BgLifeMark() {
-  return <span className="game-brand" aria-label="BgLife">
+export function GameMark({ l }: { l: Language }) {
+  return <span className="game-brand" aria-label={gameName[l]}>
     <svg viewBox="0 0 28 32" width="21" height="24" fill="none" aria-hidden="true">
       <path d="M3 5h22v12c0 6-4.5 10-11 13-6.5-3-11-7-11-13z" fill="#542d37" stroke="#ddb975" strokeWidth="1.2"/>
       <path d="m10 10 1-3 3 2 3-2 1 3zm5 3 4-1-1 4-2 2 2 3-1 3h-3l1-3-2-2-2 2v3H8l1-5 2-3-2-1-2 2-1-1 3-4 3 1 1-2zm4 6c3 0 3-2 2-3" fill="#e9bf74" stroke="#e9bf74" strokeWidth=".8" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg><span aria-hidden="true">BgLife</span>
+    </svg><span>{gameName[l]}</span>
   </span>;
 }
 

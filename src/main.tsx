@@ -1,3 +1,4 @@
+import { backupFilename, gameName } from "./brand.ts";
 import { PremiumAgendaScreen } from "./PremiumAgendaScreen.tsx";
 import React,{useCallback,useEffect,useLayoutEffect,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
@@ -15,7 +16,7 @@ import {PregnancyDialog} from "./PregnancyDialog.tsx";
 import {canEndPregnancy,pregnancyTurnLabel} from "./pregnancyTimeline.ts";
 import type {SurnameSource} from "./reproduction.ts";
 import {People} from "./People.tsx";
-import {BgLifeMark,PersonActionDialog,type PersonActionFlow} from "./PersonActionDialog.tsx";
+import {GameMark,PersonActionDialog,type PersonActionFlow} from "./PersonActionDialog.tsx";
 import {personRelationship,type PeopleId} from "./peopleIdentity.ts";
 import {Journal} from "./Journal.tsx";
 import {More,StatsBars} from "./More.tsx";
@@ -139,11 +140,11 @@ function App(){
   useEffect(()=>{ if(analyticsConsent) void beginWebAnalyticsSession(); },[analyticsConsent]);
   useEffect(()=>{
     document.documentElement.lang=l;
-    if(screen==="game")document.title="BgLife · "+lifeName(l,s);
-    else if(screen==="album")document.title="BgLife · "+t("Албум","Album");
-    else if(screen==="avatar")document.title="BgLife · "+t("Създай аватар","Create avatar");
-    else if(screen==="store")document.title="BgLife · "+storeCopy.title[l];
-    else document.title="BgLife";
+    if(screen==="game")document.title=gameName[l]+" · "+lifeName(l,s);
+    else if(screen==="album")document.title=gameName[l]+" · "+t("Албум","Album");
+    else if(screen==="avatar")document.title=gameName[l]+" · "+t("Създай аватар","Create avatar");
+    else if(screen==="store")document.title=gameName[l]+" · "+storeCopy.title[l];
+    else document.title=gameName[l];
   },[l,screen,s]);
   useLayoutEffect(()=>{
     const position=nextLogPosition.current;
@@ -390,7 +391,7 @@ function App(){
   }
   function exportSave(){
     const b=new Blob([serialize(live.current)],{type:"application/json"});
-    const url=URL.createObjectURL(b),a=document.createElement("a");a.href=url;a.download="BgLife-save.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    const url=URL.createObjectURL(b),a=document.createElement("a");a.href=url;a.download=backupFilename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
   }
   const [importMessage,setImportMessage]=useState<"invalid"|"ready"|null>(null);
   const importRef=useRef<Session|null>(null);
@@ -433,7 +434,7 @@ function App(){
     {(screen==="game"||screen==="album")&&<header className={"masthead"+(showNav?" journal-masthead":"")}>
       {showNav&&<div className="journal-banner">
         <button type="button" className="icon-button" aria-label={t("Главно меню","Main menu")} onClick={()=>openMenuScreen("home")}><Icon name="menu" size={18}/></button>
-        <div className="banner-identity"><BgLifeMark/><CityBadge city={s.city} l={l}/></div>
+        <div className="banner-identity"><GameMark l={l}/><CityBadge city={s.city} l={l}/></div>
         {showJournal && (s.premium || premiumPlaytest) && <button type="button" className="icon-button" data-testid="open-agenda"
           aria-label={t("Предстоящи","Upcoming")} onClick={()=>setScreen("agenda")}><Icon name="album" size={18}/></button>}
         {toolbar}
@@ -522,7 +523,7 @@ function App(){
       <button onClick={exportSave}>{t("Изтегли резервно копие","Download a backup")}<Icon name="down"/></button>
       <label className="import-label">{t("Възстанови от файл","Restore from a file")}<input type="file" accept=".json,application/json" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{const value=file.size<5_000_000?deserialize(await file.text()):null;importRef.current=value;setImportMessage(value?"ready":"invalid")}catch{setImportMessage("invalid")}e.target.value=""}}/></label>
       {importMessage==="ready"&&<><p>{t("Текущият живот ще остане в албума.","Your current life will stay in the album.")}</p><button className="secondary-button" onClick={importBackup}>{t("Възстанови избрания запис","Restore selected save")}</button></>}
-      {importMessage==="invalid"&&<p role="alert">{t("Този файл не е съвместим запис на BgLife.","This file is not a compatible BgLife save.")}</p>}
+      {importMessage==="invalid"&&<p role="alert">{t("Този файл не е съвместим запис на Булгарити.","This file is not a compatible Bulgarity save.")}</p>}
       {screen==="game"&&<button data-testid="replay" onClick={()=>{setDialog("replay");setImportMessage(null);importRef.current=null}}>{t("Започни друг живот","Start another life")}<Icon name="right"/></button>}</div>}
     </div></dialog>}
   </div>;

@@ -23,11 +23,11 @@ def main():
     for folder in ["scripts", "src", "public", "tests", "dist"]:
         sources.extend(sorted(p for p in (project / folder).rglob("*")
                               if p.is_file() and "__pycache__" not in p.parts))
-    archive = destination / "BgLife-First-Chapter.zip"
+    archive = destination / "Bulgarity-First-Chapter.zip"
     with ZipFile(archive, "w", ZIP_DEFLATED) as package:
         package.write(standalone, "BgLife-Playable.html")
         for source in sources:
-            package.write(source, "BgLife/" + source.relative_to(project).as_posix())
+            package.write(source, "Bulgarity/" + source.relative_to(project).as_posix())
     with ZipFile(archive) as package:
         failed_member = package.testzip()
         if failed_member is not None:
