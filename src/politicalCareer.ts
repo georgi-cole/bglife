@@ -127,7 +127,7 @@ const duties: Record<Office, { id: string; label: Text; note: Text; effect: numb
 
 function politicalCircleCards(ctx: SpecialContext, atWork = false): SpecialCard[] {
   const { life, progress: { politics } } = ctx;
-  const job = atWork ? currentRole(ctx, "politics") : null;
+  const job = currentRole(ctx, "politics");
   function toAction(option: CircleAction) {
     const work = job && option.approval ? { ...ctx.path.work, worked: true,
       job: { ...job, performance: range(job.performance + option.approval) } } : ctx.path.work;
