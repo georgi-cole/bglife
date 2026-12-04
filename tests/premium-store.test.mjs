@@ -3,7 +3,7 @@ import test from "node:test";
 import { avatarPalettes, defaultAvatar, defaultMaleAvatar, getAvatarLook } from "../src/avatar.ts";
 import { drawAvatar } from "../src/avatarArt.ts";
 import { storePortrait, storeProducts, wardrobeStages } from "../src/premiumStore.ts";
-import { fitWardrobe, toggleWardrobePiece, wardrobeCollections, wardrobeOpeningLook } from "../src/premiumWardrobe.ts";
+import { fitWardrobe, toggleWardrobePiece, wardrobeCollections, wardrobeOpeningLook, wardrobeHairLengths, wardrobeItemsFor } from "../src/premiumWardrobe.ts";
 
 function portraitSignature(look, region) {
   const operations = [];
@@ -15,16 +15,23 @@ function portraitSignature(look, region) {
   return JSON.stringify(operations);
 }
 
-test("the store lists eight independent packs and two distinct 12-piece collections", () => {
+test("the store keeps the existing packs and expands both wardrobe collections", () => {
   assert.deepEqual(storeProducts.filter(product => product.category === "packs").map(product => product.id),
     ["vip", "rentals", "creator", "vampire", "actor", "politics", "writer", "aesthetics"]);
   assert.deepEqual(storeProducts.filter(product => product.category === "wardrobe").map(product => product.presentation),
     ["female", "male"]);
   const ids = Object.values(wardrobeCollections).flat().map(piece => piece.id);
-  assert.equal(new Set(ids).size, 24);
-  for (const collection of Object.values(wardrobeCollections)) {
-    assert.deepEqual(Object.groupBy(collection, piece => piece.slot).hair.length, 4);
-    assert.equal(collection.length, 12);
+  assert.equal(new Set(ids).size, 70);
+  for (const [presentation, collection] of Object.entries(wardrobeCollections)) {
+    assert.equal(new Set(collection.map(piece => piece.id)).size, collection.length);
+    const bySlot = Object.groupBy(collection, piece => piece.slot);
+    assert.deepEqual(Object.fromEntries(Object.entries(bySlot).map(([slot, pieces]) => [slot, pieces.length])), {
+      hair: presentation === "female" ? 14 : 12, eyes: 2, lips: 2, makeup: 5, outfit: 2, hairColor: 10,
+      liner: 5, lashes: 5, hairAccessory: 4, jewelry: 4,
+    });
+    const lengths = Object.keys(wardrobeHairLengths).filter(length => length !== "all");
+    for (const length of lengths) assert.ok(wardrobeItemsFor(presentation, "hair", length).length > 0);
+    assert.equal(lengths.flatMap(length => wardrobeItemsFor(presentation, "hair", length)).length, bySlot.hair.length);
   }
 });
 
@@ -55,7 +62,10 @@ test("the preview fits the matching collection and leaves younger or incompatibl
   assert.equal(getAvatarLook(defaultAvatar, 12, [], wardrobeOpeningLook.female).wardrobe, undefined);
   for (const [presentation, other] of [["female", "male"], ["male", "female"]]) {
     const stage = wardrobeStages[0];
-    assert.ok(Object.values(fitWardrobe(wardrobeOpeningLook[other], presentation, stage)).every(value => value === undefined));
+    const fitted = fitWardrobe(wardrobeOpeningLook[other], presentation, stage);
+    assert.equal(fitted.eyes, undefined);
+    assert.equal(fitted.outfit, undefined);
+    assert.equal(fitted.hairColor, wardrobeOpeningLook[other].hairColor);
     const [first, next] = wardrobeCollections[presentation];
     const initial = wardrobeOpeningLook[presentation];
     const firstSelection = toggleWardrobePiece({}, first);

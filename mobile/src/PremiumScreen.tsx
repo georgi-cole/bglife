@@ -8,7 +8,8 @@ import { archiveLifeSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBi
 import { getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval } from "../../src/premiumLooks.ts";
 import type { PremiumAction } from "../../src/premiumModel.ts";
 import { findStoreProduct, type StoreProduct } from "../../src/premiumStore.ts";
-import { wardrobeCollections, wardrobeSlots, type WardrobeSlot } from "../../src/premiumWardrobe.ts";
+import { wardrobeItemsFor, type HairLengthFilter, type WardrobeSlot } from "../../src/premiumWardrobe.ts";
+import { WardrobeFilters } from "./WardrobeFilters";
 import type { Language, Session } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
 import { useGame, type Screens } from "./game";
@@ -249,13 +250,14 @@ function PlayPack({ product, navigation, initialAction }: {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [candidate, setCandidate] = useState(initialAction);
   const [slot, setSlot] = useState<WardrobeSlot>("hair");
+  const [length, setLength] = useState<HairLengthFilter>("all");
   const [receipt, setReceipt] = useState<{ id: string; text: string; age: number }>();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const blocked = gameplayBlock(life, owned, language);
   const view = premiumView(life, product.id);
-  const actions = product.category === "wardrobe"
-    ? view.actions.filter(action => wardrobeCollections[product.presentation].some(piece => piece.slot === slot && piece.id === action.id))
-    : view.actions;
+  const pieceIds = product.category === "wardrobe"
+    ? new Set(wardrobeItemsFor(product.presentation, slot, length).map(piece => piece.id as string)) : undefined;
+  const actions = pieceIds ? view.actions.filter(action => pieceIds.has(action.id)) : view.actions;
   const currentReceipt = receipt?.age === life.age ? receipt : undefined;
   const previewAction = aesthetics && candidate ? actions.find(action => action.id === candidate) : undefined;
   const alternatives = previewAction?.id.startsWith("extensions") ? actions.filter(action => action.id.startsWith("extensions.")) : [];
@@ -318,10 +320,8 @@ function PlayPack({ product, navigation, initialAction }: {
         <Text accessibilityRole="header" style={base.section}>{t("Състояние", "Status")}</Text>
         {view.facts.map((fact, index) => <Text key={index} style={base.body}>{fact[language]}</Text>)}
       </View>}
-      {owned && product.category === "wardrobe" && <View style={base.row} accessibilityRole="radiogroup"
-        accessibilityLabel={t("Категории дрехи и стил", "Wardrobe categories")}>
-        {(Object.keys(wardrobeSlots) as WardrobeSlot[]).map(key => <Chip key={key} label={wardrobeSlots[key][language]}
-          selected={slot === key} onPress={() => setSlot(key)} testID={"wardrobe-slot-" + key} />)}
+      {owned && product.category === "wardrobe" && <View style={base.card}>
+        <WardrobeFilters l={language} slot={slot} length={length} onSlot={setSlot} onLength={setLength} />
       </View>}
       {(owned || aesthetics) && actions.length > 0 && <View style={base.card}>
         <Text accessibilityRole="header" style={base.section}>{aesthetics ? t("Процедури", "Treatments") : t("Действия", "Actions")}</Text>

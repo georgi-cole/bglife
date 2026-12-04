@@ -71,7 +71,10 @@ export type LooksState = {
 
 const emptyLooks: LooksState = { wardrobe: {}, procedures: {} };
 const procedureIds = Object.keys(looksProcedures) as ProcedureId[];
-const shortOrTiedHair = new Set(["crop", "buzz", "bun", "textured-crop", "low-knot"]);
+const shortOrTiedHair = new Set([
+  "crop", "buzz", "bun", "textured-crop", "low-knot", "polished-pixie", "tailored-buzz",
+  "french-crop", "tapered-curls", "twin-braids", "low-ponytail",
+]);
 const hairConflict = t("Избери свободна, съвместима прическа за екстеншъните.", "Choose a compatible loose hairstyle for extensions.");
 const busySet = t("Снимачният договор пази текущата ти визия. Изчакай края на проекта.", "Your shooting contract preserves your current look. Wait until the project is finished.");
 const castingApproval = t("Договорът пази текущата ти визия. Изчакай края на проекта или поискай разрешение от „Актьор“.",

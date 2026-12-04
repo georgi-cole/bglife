@@ -78,6 +78,47 @@ test("women’s and men’s wardrobes each allow age changes and independent try
   }
 });
 
+test("try-on layers color, eyeliner, lashes and jewelry over a long hairstyle without saving", async ({ page }) => {
+  await page.goto("./");
+  const savedLife = () => page.evaluate(() => localStorage.getItem("bglife.journal.v1"));
+  const before = await savedLife();
+  await page.getByTestId("open-store").tap();
+  const store = page.getByTestId("premium-store");
+  await store.getByRole("button", { name: "Гардероб" }).tap();
+  await store.getByTestId("store-product-after-eight-female").tap();
+  await store.getByRole("button", { name: "Изчисти визията" }).tap();
+  const portrait = store.getByRole("img", { name: "Пробна визия" });
+  const image = () => portrait.evaluate(canvas => canvas.toDataURL());
+  let previous = await image();
+
+  async function wear(id) {
+    const piece = store.getByTestId("wardrobe-piece-" + id);
+    await piece.tap();
+    await expect(piece).toHaveAttribute("aria-pressed", "true");
+    const updated = await image();
+    expect(updated).not.toBe(previous);
+    previous = updated;
+  }
+
+  await store.getByTestId("wardrobe-length-long").tap();
+  await expect(store.getByTestId("wardrobe-piece-french-bob")).toHaveCount(0);
+  await wear("xxl-waves");
+  await store.getByTestId("wardrobe-slot-hairColor").tap();
+  await wear("mocha-balayage");
+  await store.getByRole("button", { name: "Лице", exact: true }).tap();
+  await store.getByTestId("wardrobe-slot-liner").tap();
+  await wear("cobalt-wing");
+  await store.getByTestId("wardrobe-slot-lashes").tap();
+  await wear("cat-eye-clusters");
+  await store.getByRole("button", { name: "Аксесоари", exact: true }).tap();
+  await wear("pearl-barrette");
+  await store.getByTestId("wardrobe-slot-jewelry").tap();
+  await wear("gold-hoops");
+  await store.getByRole("button", { name: "Коса", exact: true }).tap();
+  await expect(store.getByTestId("wardrobe-piece-xxl-waves")).toHaveAttribute("aria-pressed", "true");
+  expect(await savedLife()).toBe(before);
+});
+
 test("test access keeps purchases separate and reopens a real premium action from the save", async ({ page }) => {
   let life = startCareerLife(newLife(41, null, "sofia"));
   for (let age = 0; age < 20; age++) life = playYear(life);
