@@ -1,3 +1,5 @@
+import { markMarriage } from "./maritalFinances.ts";
+import { divorcePayout, separationOutcome, settleSeparation } from "./separation.ts";
 import type { GameState, Text } from "./engine.ts";
 import type { LifeActivityDefinition, LifeSystems } from "./lifeActivities.ts";
 import { isChild, personAge, personName, type ContactId } from "./peopleIdentity.ts";
@@ -20,7 +22,10 @@ export function trackRelationship(s: GameState, systems: LifeSystems, action: st
   if (family.partner !== previous.partner || !relationship) {
     relationship = { startedAt: s.age, firstKissAt: null, marriedAt: null, usesCondom: null };
   }
-  if (family.stage === "married" && previous.stage !== "married") relationship = { ...relationship, marriedAt: s.age };
+  if (family.stage === "married" && previous.stage !== "married") {
+    relationship = { ...relationship, marriedAt: s.age };
+    systems = markMarriage(s, systems);
+  }
   const prefix = "people." + family.partner + ".intimacy.";
   if (action.startsWith(prefix)) {
     relationship = { ...relationship, firstKissAt: relationship.firstKissAt ?? s.age, usesCondom: action === prefix + "protected" };
@@ -31,11 +36,11 @@ export function trackRelationship(s: GameState, systems: LifeSystems, action: st
   return relationship === family.relationship ? systems : { ...systems, family: { ...family, relationship } };
 }
 
-export function endRelationship(s: GameState): LifeSystems {
+export function endRelationship(s: GameState, friendly = false): LifeSystems {
   const { family, legacy } = s.lifeSystems;
   const { partner } = family;
   if (!partner) return s.lifeSystems;
-  return {
+  return settleSeparation(s, {
     ...s.lifeSystems,
     family: {
       ...family, partner: null, stage: "single", bond: 0, relationship: null,
@@ -44,11 +49,13 @@ export function endRelationship(s: GameState): LifeSystems {
     legacy: legacy.heirs.includes("partner")
       ? { heirs: legacy.heirs.filter(heir => heir !== "partner"), prepared: false }
       : legacy,
-  };
+  }, partner, friendly);
 }
 
-type RelationshipChange = Pick<LifeActivityDefinition, "id" | "label" | "description" | "result" | "stats" | "update"> & {
+type RelationshipChange = Pick<LifeActivityDefinition, "id" | "label" | "result" | "stats" | "update"> & {
+  description: Text;
   stages: LifeSystems["family"]["stage"][];
+  mutual?: true;
 };
 
 const relationshipChanges: RelationshipChange[] = [
@@ -76,16 +83,32 @@ const relationshipChanges: RelationshipChange[] = [
     description: t("Прекрати брака и връзката си.", "End your marriage and relationship."),
     result: t("Разведохте се и всеки пое по своя път.", "You got divorced and went your separate ways."),
     stats: { joy: -10 }, update: endRelationship,
+  }, {
+    id: "separate-mutually", stages: ["dating", "committed", "engaged"], mutual: true,
+    label: t("Разделете се приятелски", "Part as friends"),
+    description: t("Обсъдете раздяла по взаимно съгласие.", "Agree together that it’s time to part."),
+    result: t("Разделихте се с уважение и решихте да запазите добрия тон.", "You ended things respectfully and stayed on good terms."), stats: { joy: -3 },
+  }, {
+    id: "divorce-mutually", stages: ["married"], mutual: true,
+    label: t("Развод по взаимно съгласие", "Divorce by mutual consent"),
+    description: t("Подгответе споразумение и приключете брака по взаимно съгласие.", "Agree on the terms and end the marriage by mutual consent."),
+    result: t("Уговорихте условията спокойно и приключихте брака по взаимно съгласие.", "You agreed on the terms and ended the marriage by mutual consent."), stats: { joy: -5 },
   },
 ];
 
 export function relationshipChangeActivities(contact?: ContactId): LifeActivityDefinition[] {
   const prefix = contact ? "people." + contact : "family";
-  return relationshipChanges.map(({ id, stages, ...change }) => ({
+  return relationshipChanges.map(({ id, stages, mutual, ...change }) => ({
     ...change, id: prefix + "." + id, category: "family", contact, minAge: 18, confirm: true,
+    ...(id !== "call-off-engagement" && { resolve: (s: GameState) => ({
+      result: separationOutcome(s, change.result), lifeSystems: endRelationship(s, mutual),
+    }), walletDelta: divorcePayout, description: (s: GameState) => separationOutcome(s, change.description, true) }),
+    ...(mutual && { requires: (s: GameState) => s.lifeSystems.family.bond < 62 || s.lifeSystems.familyDrama?.issue?.kind.endsWith("affair")
+      ? t("За приятелска раздяла трябва и двамата да сте готови да се разберете.", "An amicable split needs enough trust to reach an agreement together.") : null }),
     visible: s => {
       const { partner, stage } = s.lifeSystems.family;
-      return partner !== null && (!contact || partner === contact) && !s.deceased[partner] && stages.includes(stage);
+      return partner !== null && (!contact || partner === contact) && !s.deceased[partner] && stages.includes(stage)
+        && (!mutual || Boolean(s.lifeSystems.familyDrama));
     },
   }));
 }

@@ -1,5 +1,7 @@
 import { cities, inCityBg, isCity } from "./cities.ts";
 import type { City, GameState, PersonId, Text } from "./engine.ts";
+import type { FamilyDrama } from "./familyDrama.ts";
+import type { Parenting } from "./separation.ts";
 import type { ContactWorld } from "./contactLives.ts";
 import type { HealthCondition } from "./lifeHealth.ts";
 import { isKin, type KinId } from "./birthFamily.ts";
@@ -30,6 +32,7 @@ export type PartnerId = PersonId | "appMatch" | "serviceMatch";
 export type ChildProfile = {
   joinedAt: number; ageAtJoin: number; bond: number; gender: AvatarPresentation;
   name?: Text; origin?: "birth" | "adoption";
+  otherParent?: PartnerId; parenting?: Parenting;
 };
 
 export type LifeSystems = {
@@ -37,6 +40,7 @@ export type LifeSystems = {
   healthCondition?: HealthCondition | null;
   kinBonds?: Partial<Record<KinId, number>>;
   contacts?: ContactWorld;
+  familyDrama?: FamilyDrama;
   pets: { adopted: boolean; rescued: boolean; bond: number };
   family: {
     partner: PartnerId | null;

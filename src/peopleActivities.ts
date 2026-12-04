@@ -6,6 +6,8 @@ import { cityCulture } from "./cityCulture.ts";
 import type {GameState,Text} from "./engine.ts";
 import {partnerIntimacy} from "./lifeReproduction.ts";
 import {relationshipActivities, relationshipChangeActivities} from "./relationships.ts";
+import {parentingActivities} from "./separation.ts";
+import {reconciliationActivities} from "./reconciliation.ts";
 import type {ActivityBranch,ActivityResolution,LifeActivityDefinition,LifeSystems} from "./lifeActivities.ts";
 import {childIndex,isChild,isKnownPerson,personAge,personCity,personGender,personRelationship,personSeed,storyPeople,type ContactId,type PeopleId} from "./peopleIdentity.ts";
 
@@ -327,5 +329,5 @@ export const remoteBranchLabels: Readonly<Partial<Record<string, Text>>> = {
 export function getPeopleActivityDefinitions(contact: PeopleId): LifeActivityDefinition[] {
   const social = [...weddingActivities(contact), ...remoteActivities(contact), ...branchActivities(contact)];
   if (isKin(contact)) return social;
-  return [...relationshipActivities(contact), ...partnerIntimacy(contact), ...relationshipChangeActivities(contact), ...contextualActivities(contact), ...social];
+  return [...relationshipActivities(contact), ...partnerIntimacy(contact), ...relationshipChangeActivities(contact), ...parentingActivities(contact), ...reconciliationActivities(contact), ...contextualActivities(contact), ...social];
 }

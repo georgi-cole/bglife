@@ -12,19 +12,20 @@ import { activityMoment } from "../../src/activityMoments.ts";
 import { cleanFirstName } from "../../src/babyNames.ts";
 import { cityWeatherDate } from "../../src/cityLife.ts";
 import {
-  choose, doAction, doMaternityReturn, doPathAction, doPregnancyAction, getCityOpportunity, hasPendingStoryDecision,
+  choose, doAction, doLifeActivity, doMaternityReturn, doPathAction, doPregnancyAction, getCityOpportunity, hasPendingStoryDecision,
   nameNewborns, playYear, skipDecision, type GameState, type Memory,
 } from "../../src/engine.ts";
 import { maternityPay, maternityStatus, maternityYear } from "../../src/maternity.ts";
 import { canEndPregnancy, pregnancyNoticeCopy, pregnancyTurnLabel } from "../../src/pregnancyTimeline.ts";
 import { newbornName, newbornSurname, pregnancyStatus, type BirthNaming } from "../../src/reproduction.ts";
-import { cityDecision, storyDecision, weddingDecision } from "../../src/journalDecisions.ts";
+import { cityDecision, familyDecision, storyDecision, weddingDecision } from "../../src/journalDecisions.ts";
 import { familyActivityLine, journalLine } from "../../src/journalCopy.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { getWorkDecision } from "../../src/workplace.ts";
 import { getSpecialDecision, type CareerDecision } from "../../src/specialCareers.ts";
 import { Avatar } from "./Avatar";
 import { DecisionModal } from "./DecisionModal";
+import { RelationshipsCard } from "./RelationshipsCard";
 import { type Screens, useGame } from "./game";
 import { ageLabel, base, Button, Chip, color, labels, lifeName, money, town, translation } from "./ui";
 
@@ -227,7 +228,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const optional = showDecision && !story && !workDecision && cityPrompt !== null
     ? [cityDecision(life), wedding].find(item => item?.key === cityPrompt)
     : null;
-  const decision = story ?? optional;
+  const decision = story ?? optional ?? (showDecision && !workDecision && !turn ? familyDecision(life) : null);
   const decisionSoundKey = workDecision?.key ?? decision?.key
     ?? (pregnancyPrompt && notice ? [life.seed, age, notice.kind].join("-") : null);
   const blocked = Boolean(birth || notice || (!turn && hasPendingStoryDecision(life)));
@@ -305,6 +306,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
               <Text style={base.body}>{work.shares.map(share => (share.heir === "estate" ? t("Наследство", "Estate")
                 : lifeHeirLabel(life, share.heir)[language]) + " " + Math.round(share.fraction * 100) + "%").join(" · ")}</Text>
             </View>)}
+            {!archived && <RelationshipsCard life={life} language={language} saving={saving}
+              onAction={id => { void changeLife(current => doLifeActivity(current, id, age)); }} />}
             {!archived && pregnancy && <View style={base.card}>
               <Text style={base.section}>{pregnancy[language]}</Text>
               {canEndPregnancy(life) && <Button label={t("Прекъсване по желание", "End the pregnancy")} secondary

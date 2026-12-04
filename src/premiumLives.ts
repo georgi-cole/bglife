@@ -1,5 +1,6 @@
 import { continueLife, decodeSave, encodeSave, hasStartedLife, newLife, newProfileLife, startCareerLife, type GameState } from "./engine.ts";
 import type { NewLifeDraft } from "./lifeProfile.ts";
+import { startFamilyDrama } from "./familyDrama.ts";
 import { startPregnancyPlay } from "./pregnancyTimeline.ts";
 import { startFamilyEvents } from "./reproduction.ts";
 import type { Session } from "./sessionCodec.ts";
@@ -18,7 +19,7 @@ function slotsFor(session: Session): LifeSlots {
 }
 
 function ready(life: GameState) {
-  return startPregnancyPlay(startFamilyEvents(startCareerLife(continueLife(life))));
+  return startFamilyDrama(startPregnancyPlay(startFamilyEvents(startCareerLife(continueLife(life)))));
 }
 
 function archived(album: GameState[], life: GameState, keep?: GameState) {

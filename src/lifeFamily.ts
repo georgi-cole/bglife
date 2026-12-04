@@ -1,3 +1,7 @@
+import { marriageActivities } from "./maritalFinances.ts";
+import { reconciliationActivities } from "./reconciliation.ts";
+import { familyDramaActivities } from "./familyDrama.ts";
+import { parentingActivities } from "./separation.ts";
 import type { GameState, Text } from "./engine.ts";
 import type { Heir, LifeActivityDefinition } from "./lifeActivities.ts";
 import { hasLivingChildren, newChildProfile, personCity, type PeopleId } from "./peopleIdentity.ts";
@@ -22,6 +26,9 @@ const single = (s: GameState): Text | null => s.lifeSystems.family.stage === "si
   : t("Тази дейност е достъпна, когато си без връзка.", "Available when you are single.");
 
 function availableMatch(s: GameState, id: PeopleId): Text | null {
+  if (s.lifeSystems.familyDrama && s.lifeSystems.family.formerPartners.some(ex => ex.id === id)) {
+    return t("Имате общо минало. Подновете връзката от профила на бившия партньор.", "You have a history together. Reconnect from your ex’s profile.");
+  }
   return single(s) ?? (s.deceased[id] ? t("Тази среща вече е недостъпна.", "This person is no longer available.") : null);
 }
 
@@ -233,7 +240,7 @@ const heirActivities: LifeActivityDefinition[] = heirs.flatMap(({ id, add, remov
 ]);
 
 export const lifeFamily: LifeActivityDefinition[] = [
-  ...petActivities, ...familyActivities, ...relationshipChangeActivities(), ...heirActivities,
+  ...petActivities, ...familyActivities, ...relationshipChangeActivities(), ...familyDramaActivities, ...parentingActivities(), ...reconciliationActivities(), ...marriageActivities, ...heirActivities,
   {
     id: "legacy.prepare", category: "legacy", minAge: 18,
     label: t("Подреди делата си", "Put your affairs in order"),

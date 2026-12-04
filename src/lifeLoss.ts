@@ -60,6 +60,8 @@ export function recordContactDeath(s: GameState, id: PeopleId, outcome: Death | 
     statsDelta: statsChange(s.stats, stats),
   };
   const systems = s.lifeSystems;
+  const jointShare = partner ? systems.familyDrama?.marriage?.joint?.player ?? 0 : 0;
+  memory.cashDelta = jointShare;
   const keptHeirs = systems.legacy.heirs.filter(heir =>
     !(heir === "partner" && partner) && heir !== id);
   if (keptHeirs.includes("children") && !systems.family.childProfiles.some((_, index) => {
@@ -67,11 +69,12 @@ export function recordContactDeath(s: GameState, id: PeopleId, outcome: Death | 
     return child !== id && !s.deceased[child];
   })) keptHeirs.splice(keptHeirs.indexOf("children"), 1);
   return settlePremiumContactDeath({
-    ...s, stats, history: [...s.history, memory], deceased: { ...s.deceased, [id]: death },
+    ...s, cash: s.cash + jointShare, stats, history: [...s.history, memory], deceased: { ...s.deceased, [id]: death },
     housing: id === "rumi" && s.housing === "rumi" ? "home" : s.housing,
     lifeSystems: {
       ...systems,
       family: partner ? { ...systems.family, partner: null, bond: 0, stage: "single", relationship: null } : systems.family,
+      ...(partner && systems.familyDrama && { familyDrama: { ...systems.familyDrama, marriage: undefined, marriagePlan: undefined } }),
       legacy: { heirs: keptHeirs, prepared: systems.legacy.prepared && keptHeirs.length > 0 },
     },
   }, id, s);

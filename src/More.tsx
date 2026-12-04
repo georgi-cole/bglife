@@ -5,6 +5,7 @@ import {
   annualBudget, getEstate, getLifeActivities, hasPendingStoryDecision, lifeHeirLabel, lifePartnerLabel,
   type GameState, type LifeActivityCategory, type LifeActivityOption, type LifeStat, type Memory,
 } from "./engine.ts";
+import { marriageSummary } from "./maritalFinances.ts";
 import { activeContraceptive, contraceptionNames } from "./contraception.ts";
 import { canAccessAdoption, canAccessFertility } from "./lifeReproduction.ts";
 import { adoptionStatus, familyPlayEnabled, pregnancyStatus } from "./reproduction.ts";
@@ -102,6 +103,8 @@ function CategoryStatus({ life, category, l }: { life: GameState; category: Life
       if (partner) fields.push({ label: t("Партньор","Partner"), value: partner[l] },
         { label: t("Близост","Bond"), value: family.bond + "%" });
       fields.push({ label: t("Деца","Children"), value: family.children });
+      const finances = marriageSummary(life);
+      if (finances) fields.push({ label: t("Брачни финанси", "Marital finances"), value: finances[l] });
       const pregnancy = pregnancyStatus(life);
       if (pregnancy) fields.push({ label: t("Бременност","Pregnancy"), value: pregnancy[l] });
       break;

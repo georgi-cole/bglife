@@ -200,11 +200,17 @@ export function deliverPregnancy(s: GameState, pregnancy: Pregnancy, babies: Ava
   const newborns: BirthNaming["newborns"] = [];
   const naming: BirthNaming = { mother, father: pregnancy.father, newborns,
     surnames: marriedParents(s, pregnancy) ? ["father"] : pregnancy.father ? ["mother", "father"] : ["mother"] };
+  const other = (mother.id === "player" ? pregnancy.father?.id : mother.id);
+  const otherParent = other && other !== "player" && other !== "casual" ? other : undefined;
+  const parenting = s.lifeSystems.familyDrama && otherParent && family.partner !== otherParent
+    && family.formerPartners.some(entry => entry.id === otherParent) && !s.deceased[otherParent]
+    ? { other: otherParent, home: "player" as const } : undefined;
   for (const [i, gender] of babies.entries()) {
     const firstName = suggestedFirstName(gender, familyRoll(s.seed, s.age, rollKey + ".baby-name." + i), newborns.map(child => child.firstName));
     const name = newbornName(naming, firstName, naming.surnames[0], gender);
     newborns.push({ index: childProfiles.length, firstName });
-    childProfiles.push({ joinedAt: s.age, ageAtJoin: 0, bond: 60, gender, name, origin: "birth" });
+    childProfiles.push({ joinedAt: s.age, ageAtJoin: 0, bond: 60, gender, name, origin: "birth",
+      ...(otherParent && { otherParent }), ...(parenting && { parenting }) });
   }
 
   const lifeSystems = updateReproduction(s, { pregnancy: null, naming, ...(gestation && { deliveredAt: s.age }) });
@@ -279,7 +285,8 @@ export function acceptAdoption(s: GameState, adoption: Extract<Adoption, { stage
   const spouse = adoption.spouse ? contactParent(s, adoption.spouse) : null;
   const source = adopter.gender === "female" && spouse?.gender === "male" ? spouse : adopter;
   const name = bulgarianChildName(adoption.firstName, source.name, familySurname(source.name, adoption.gender), adoption.gender);
-  const child: ChildProfile = { name, gender: adoption.gender, joinedAt: s.age, ageAtJoin: adoption.age, bond: 45, origin: "adoption" };
+  const child: ChildProfile = { name, gender: adoption.gender, joinedAt: s.age, ageAtJoin: adoption.age, bond: 45, origin: "adoption",
+    ...(adoption.spouse && { otherParent: adoption.spouse }) };
   const family = s.lifeSystems.family;
   const lifeSystems = { ...updateReproduction(s, { adoption: null }),
     family: { ...family, children: family.children + 1, childProfiles: [...family.childProfiles, child] } };

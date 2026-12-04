@@ -25,6 +25,33 @@ const test = base.extend({
   },
 });
 
+test("a revealed affair opens a family decision and a breakup survives reload", async ({ page }) => {
+  let life = newProfileLife({ seed: 108, city: "plovdiv", presentation: "female", avatar: defaultAvatar,
+    profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null } });
+  while (life.age < 18 && !life.finished) life = playYear(life);
+  for (const id of ["family.dating-service", "family.time-together", "family.commit", "family.affair", "family.drama-confess"]) {
+    const next = doLifeActivity(life, id);
+    expect(next).not.toBe(life);
+    life = next;
+  }
+  await page.addInitScript(saved => {
+    localStorage.setItem("bglife.language", "en");
+    if (!localStorage.getItem("bglife.journal.v1")) localStorage.setItem("bglife.journal.v1", saved);
+  }, serialize({ life, album: [] }));
+  const resume = page.getByRole("button", { name: /^Continue/ });
+  await page.goto("./");
+  await resume.tap();
+  const decision = page.locator('dialog[data-kind="family"]');
+  await expect(decision.getByRole("heading", { name: "Trust shaken" })).toBeVisible();
+  await decision.getByRole("button", { name: /Break up/ }).tap();
+  await expect(decision).toHaveCount(0);
+  await expect(page.locator('[data-event-id="family.separate"]')).toBeVisible();
+  await page.reload();
+  await resume.tap();
+  await expect(decision).toHaveCount(0);
+  await expect(page.locator('[data-event-id="family.separate"]')).toHaveCount(1);
+});
+
 test("a new life advances, keeps its journal after reload, and recovers the previous save", async ({ page, baseURL }) => {
   const localOrigin = new URL(baseURL).origin + "/";
   const problems = [];

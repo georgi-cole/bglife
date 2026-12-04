@@ -36,7 +36,7 @@ import {AvatarCreator} from "./AvatarCreator.tsx";
 import {CharacterHeader,CityBadge,PlayerProfile} from "./PlayerProfile.tsx";
 import type {NewLifeDraft} from "./lifeProfile.ts";
 import {DecisionDialog} from "./DecisionDialog.tsx";
-import {cityDecision,storyDecision,weddingDecision} from "./journalDecisions.ts";
+import {cityDecision,familyDecision,storyDecision,weddingDecision} from "./journalDecisions.ts";
 
 type Dialog="profile"|"settings"|"replay"|"guide"|"give-up"|"pregnancy-end"|null;
 type Screen = "home" | "game" | "album" | "avatar" | "store" | "premium" | "agenda";
@@ -101,7 +101,7 @@ function App(){
   const optional=showDecision&&!story&&!workDecision&&cityPrompt!==null
     ? [cityDecision(s), weddingDecision(s)].find(item=>item?.key===cityPrompt)
     : null;
-  const pendingDecision=story??optional;
+  const pendingDecision=story??optional??(showDecision&&!workDecision&&!pregnancyTurn?familyDecision(s):null);
   const dialogTitle=dialog==="profile"?t("Профил","Profile"):dialog==="settings"?t("Настройки","Settings"):dialog==="guide"?t("Как се играе","How to play"):dialog==="give-up"?t("Приключване на живота","End this life"):dialog==="pregnancy-end"?t("Прекъсване на бременността","End the pregnancy"):t("Нов живот","New life");
   function commit(next:Session,sound?:GameCue|false){
     const previous=live.current.life;
