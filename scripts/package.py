@@ -17,7 +17,7 @@ def main():
         parser.error("Run npm run build before packaging.")
     source_names = [
         ".gitignore", "README.md", "capacitor.config.ts", "index.html",
-        "package.json", "package-lock.json", "tsconfig.json"
+        "package.json", "package-lock.json", "tsconfig.json", ".github/scripts/native-check-plan.mjs"
     ]
     sources = [project / filename for filename in source_names]
     for folder in ["scripts", "src", "public", "tests", "dist"]:

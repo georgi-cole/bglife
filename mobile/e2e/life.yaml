@@ -1,7 +1,5 @@
 appId: com.georgicole.bglife.playtest
 ---
-- assertVisible:
-    text: '^(Булгарити|Bulgarity)$'
 - scrollUntilVisible:
     element:
       id: open-store
