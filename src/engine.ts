@@ -2,6 +2,8 @@ import { advanceContactLives, weddingInvitation } from "./contactLives.ts";
 import { cleanFirstName } from "./babyNames.ts";
 import { getPeopleActivityDefinitions, personVisitDefinition, remoteBranchLabels } from "./peopleActivities.ts";
 import { applyNewbornNames, familyPlayEnabled, settleReproductionYear, updateReproduction, type SurnameSource } from "./reproduction.ts";
+import { partnerAccountsYear, payPropertySettlement } from "./maritalFinances.ts";
+import { advanceFamilyDrama, familyDramaPrompt, startFamilyDrama } from "./familyDrama.ts";
 import { backgroundPregnancy } from "./lifeReproduction.ts";
 import { advancePregnancy, dismissPregnancyNotice, resolvePregnancyCheck, startPregnancyPlay, terminatePregnancy } from "./pregnancyTimeline.ts";
 import { markAnniversaries, trackRelationship } from "./relationships.ts";
@@ -205,7 +207,7 @@ function createLife(seed: number, avatar: AvatarTraits | null, birthCity: City, 
   };
   s.sceneId = sceneForYear(s);
   if (!chapter) s.history.push(birthEntry(s));
-  return chapter ? s : startPregnancyPlay(s);
+  return chapter ? s : startFamilyDrama(startPregnancyPlay(s));
 }
 
 export function newLife(seed = randomSeed(), avatar: AvatarTraits | null = null, city: City = "tryavna"): GameState {
@@ -310,7 +312,8 @@ export function advanceToNextEvent(life: GameState, maximumYears = 10): GameStat
     && !premiumAgenda(next).some(event => !event.heldBy && isAgendaUrgent(event, next.age))) {
     const year = advance(next, next.age);
     if (year === next) break;
-    const discovered = year.history.slice(next.history.length).some(entry => vampireImportantEvent(entry.id));
+    const discovered = year.history.slice(next.history.length).some(entry => vampireImportantEvent(entry.id)
+      || entry.id.startsWith("family-drama-"));
     next = year;
     if (discovered) break;
   }
@@ -503,7 +506,8 @@ export function choose(s: GameState, optionId: string, expectedAge = s.age): Gam
 export function skipDecision(s: GameState, id: string, expectedAge = s.age): GameState {
   if (s.finished || s.age !== expectedAge || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
   const pendingStory = id === s.sceneId && hasPendingStoryDecision(s);
-  if (!pendingStory && openCityEvent(s)?.entry.id !== id && weddingInvitation(s)?.id !== id) return s;
+  if (s.skippedDecisions.includes(id) || (!pendingStory && openCityEvent(s)?.entry.id !== id
+    && weddingInvitation(s)?.id !== id && familyDramaPrompt(s)?.id !== id)) return s;
   return { ...s, skippedDecisions: [...s.skippedDecisions, id],
     commands: [...s.commands, { age: s.age, kind: "skip-decision", id }] };
 }
@@ -730,11 +734,17 @@ function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRol
     health: s.stats.health, condition: mortalityCondition(s),
   }, s.seed) : null;
   const finished = death !== null || (!full && s.age === CHAPTER_END);
-  const { budget, bank, unpaidCare, unpaidDebt, pathFinances } = annualFinances(s);
+  const finances = annualFinances(s);
+  const { budget, bank, unpaidCare, unpaidDebt, pathFinances } = finances;
   const pathYear = s.path && pathFinances ? closePathYear(s, s.path, pathFinances, finished) : null;
   const wellbeing = settleWellbeing(s, bank, unpaidCare, unpaidDebt, finished);
   const { lifeSystems, notes, healthNote } = wellbeing;
   const assetsYear = settleAssets(s, lifeSystems, finished);
+  assetsYear.lifeSystems = payPropertySettlement(partnerAccountsYear(s, assetsYear.lifeSystems), finances.settlementPaid);
+  const drama = assetsYear.lifeSystems.familyDrama;
+  if (drama) assetsYear.lifeSystems = { ...assetsYear.lifeSystems,
+    familyDrama: { ...drama, settlementDue: finances.settlementDue,
+      ...(finances.supportArrears || drama.supportArrears ? { supportArrears: finances.supportArrears } : {}) } };
   const stats = pathFinances?.shortfall ? applyStats(wellbeing.stats, { joy: -3 }) : wellbeing.stats;
   if (budget.obligations > 0) notes.unshift(billText(budget.obligations));
   const summary: Text = s.age < 19 && (!pathFinances || pathFinances.pay === pathFinances.pocket)
@@ -749,6 +759,12 @@ function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRol
   const maternity = pathFinances?.maternity ?? maternityPay(s);
   if (maternity) notes.push(pathText("Обезщетение за майчинство " + currency(maternity, "bg-BG") + ".",
     "Maternity benefit " + currency(maternity, "en-IE") + "."));
+  for (const [amount, bg, en] of [
+    [finances.supportPaid, "Платена издръжка", "Child support paid"],
+    [finances.supportArrears, "Неплатена издръжка", "Child support owed"],
+    [finances.contribution, "Участие на другия родител", "Other parent's contribution"],
+    [finances.settlementPaid, "Вноска по подялбата", "Property settlement installment"],
+  ] as const) if (amount) notes.push(pathText(bg + " " + currency(amount, "bg-BG") + ".", en + " " + currency(amount, "en-IE") + "."));
   if (pathFinances?.tuition) notes.push(pathText("Такса за обучение " + currency(pathFinances.tuition, "bg-BG") + ".",
     "Tuition " + currency(pathFinances.tuition, "en-IE") + "."));
   if (pathFinances?.health) notes.push(pathText("Лични здравни вноски " + currency(pathFinances.health, "bg-BG") + ".",
@@ -829,7 +845,8 @@ function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRol
   const familyYear = familyPlayEnabled(s) ? backgroundPregnancy(markAnniversaries(markMaternityYear(yearWithMemories, true))) : yearWithMemories;
   // Follow the version on the recorded annual command. Old journals did not simulate contact milestones.
   if (contactLives === 1) yearCommand.contactLives = contactLives;
-  const year = contactLives === 1 ? advanceContactLives(familyYear) : familyYear;
+  const contactYear = contactLives === 1 ? advanceContactLives(familyYear) : familyYear;
+  const year = advanceFamilyDrama(contactYear);
   const workId = workResult === "draw" ? drawWorkEvent(year) : workResult;
   if (!workId && !year.path?.special) return year;
   const otherDecision = year.sceneId || year.lifeSystems.reproduction.naming || year.lifeSystems.reproduction.notice || getCityOpportunity(year);
@@ -844,9 +861,11 @@ function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRol
 /** Store the portrait's starting traits and replay the commands that shaped the life. */
 export function encodeSave(s: GameState): string {
   const { familyEventsFrom, familyPlayFrom } = s.lifeSystems.reproduction;
+  const drama = s.lifeSystems.familyDrama;
   const base = {
     format: FORMAT, seed: s.seed, ...(s.avatar && { avatar: s.avatar }),
     ...(familyEventsFrom !== null && { familyEventsFrom }), ...(familyPlayFrom !== null && { familyPlayFrom }),
+    ...(drama && { familyDramaFrom: drama.from }),
     ...(s.careerFrom !== null && { careerFrom: s.careerFrom }), commands: s.commands,
   };
   if (s.lifespanStart === null) return JSON.stringify({ ...base, version: 1, content: ORIGINAL_CONTENT });
@@ -884,6 +903,9 @@ export function decodeSave(raw: string): GameState | null {
     const familyPlayFrom = saved.familyPlayFrom ?? null;
     if (familyPlayFrom !== null && (typeof familyPlayFrom !== "number" || !Number.isInteger(familyPlayFrom)
       || familyPlayFrom < 0 || familyPlayFrom > saved.commands.length)) return null;
+    const dramaFrom = saved.familyDramaFrom ?? null;
+    if (dramaFrom !== null && (typeof dramaFrom !== "number" || !Number.isInteger(dramaFrom)
+      || dramaFrom < 0 || dramaFrom > saved.commands.length)) return null;
     const avatar = "avatar" in saved ? parseAvatar(saved.avatar) : null;
     if ("avatar" in saved && !avatar) return null;
     const upgradeAt = (full || (career && !profiled)) && "upgradeAt" in saved ? saved.upgradeAt : null;
@@ -897,6 +919,7 @@ export function decodeSave(raw: string): GameState | null {
       ? newProfileLife({ seed: saved.seed, city: saved.birthCity as City, presentation: avatar.presentation ?? "female", avatar, profile })
       : newLife(saved.seed, avatar, saved.birthCity as City);
     s = { ...s, lifeSystems: updateReproduction(s, { familyEventsFrom, familyPlayFrom: null }) };
+    delete s.lifeSystems.familyDrama;
     function checkpoints(index: number): boolean {
       if (index === upgradeAt) {
         s = continueLife(s);
@@ -909,6 +932,10 @@ export function decodeSave(raw: string): GameState | null {
       if (index === familyPlayFrom) {
         s = startPregnancyPlay(s);
         if (s.lifeSystems.reproduction.familyPlayFrom !== index) return false;
+      }
+      if (index === dramaFrom) {
+        s = startFamilyDrama(s);
+        if (s.lifeSystems.familyDrama?.from !== index) return false;
       }
       return true;
     }

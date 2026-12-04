@@ -21,13 +21,14 @@ export type ContactWorld = {
   wedding?: { contact: PeopleId; age: number; city: City };
 };
 
-type NewsKind = "birth" | "wedding" | "move" | "work" | "retire" | "graduate" | "relationship" | "study";
+type NewsKind = "split" | "birth" | "wedding" | "move" | "work" | "retire" | "graduate" | "relationship" | "study";
 type ContactNews = { entry: Memory; priority: number; wedding?: ContactWorld["wedding"] };
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 const universities = cityIds.filter(city => cityPaths[city].schools.some(school => school.level === "higher"));
-const importance: Record<NewsKind, number> = {birth: 40, wedding: 35, move: 25, work: 15, retire: 15, graduate: 12, relationship: 8, study: 5};
+const importance: Record<NewsKind, number> = {split: 30, birth: 40, wedding: 35, move: 25, work: 15, retire: 15, graduate: 12, relationship: 8, study: 5};
 const names: Record<NewsKind, Text> = {
+  split: t("Край на връзка", "Relationship ended"),
   birth: t("Новородено", "New baby"), wedding: t("Сватба", "Wedding"), move: t("Преместване", "Moving"),
   work: t("Работа", "Work"), retire: t("Пенсиониране", "Retirement"), graduate: t("Дипломиране", "Graduation"),
   relationship: t("Нова връзка", "New relationship"), study: t("Следване", "University"),
@@ -196,6 +197,15 @@ export function advanceContactLives(s: GameState): GameState {
     if (age >= 20 && !activePartner && !linkedPartner && !parents?.includes(id as KinId)) {
       const relationship = life.relationship;
       const together = relationship && !s.deceased[relationship.partner];
+      if (s.lifeSystems.familyDrama && together && s.age - relationship.since >= 2
+        && draw(s, id, 0x645c2165) < (relationship.married ? .018 : .055)) {
+        world.lives[id] = { ...life, relationship: undefined };
+        const other = contactName(updated, relationship.partner);
+        note("split", id, city, relationship.married
+          ? t(name.bg + " и " + other.bg + " се разведоха.", name.en + " and " + other.en + " got divorced.")
+          : t(name.bg + " и " + other.bg + " се разделиха.", name.en + " and " + other.en + " broke up."));
+        continue;
+      }
       if (together && !relationship.married && s.age > relationship.since && draw(s, id, 0xcbe84130) < .25) {
         world.lives[id] = {...life, relationship: {...relationship, married: true}};
         note("wedding", id, city, t(name.bg + " сключи брак с " + contactName(updated, relationship.partner).bg + ".",
@@ -273,7 +283,9 @@ export function familyConnection(s: GameState, relative: Relative): Text | undef
   }
   if (relative.role === "contact-partner" && relative.homeWith) {
     const name = contactName(s, relative.homeWith);
-    const married = contactDetails(s, relative.id).relationship?.married;
+    const relationship = contactDetails(s, relative.id).relationship;
+    if (!relationship && s.lifeSystems.familyDrama) return t("Бивша връзка на " + name.bg, "Former partner of " + name.en);
+    const married = relationship?.married;
     const label = married ? relative.gender === "female" ? "Съпруга на " : "Съпруг на "
       : relative.gender === "female" ? "Партньорка на " : "Партньор на ";
     return t(label + name.bg, (married ? "Spouse of " : "Partner of ") + name.en);

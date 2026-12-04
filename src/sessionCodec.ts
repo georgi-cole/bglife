@@ -1,6 +1,7 @@
 import { continueLife, decodeSave, encodeSave, hasStartedLife, startCareerLife, type GameState } from "./engine.ts";
 import { vipSlotIds, type LifeSlots, type VipSlot } from "./premiumLives.ts";
 import { startFamilyEvents } from "./reproduction.ts";
+import { startFamilyDrama } from "./familyDrama.ts";
 import { startPregnancyPlay } from "./pregnancyTimeline.ts";
 
 export type Session = { life: GameState; album: GameState[]; vip?: LifeSlots };
@@ -42,7 +43,7 @@ export function deserialize(raw: string | null): Session | null {
     if (!life || !album.every((entry: GameState | null) => entry !== null)) return null;
     const vip = value.version === 2 ? decodeSlots(value.vip) : undefined;
     if (vip === null) return null;
-    return { life: startPregnancyPlay(startFamilyEvents(continueLife(life))), album, ...(vip && { vip }) };
+    return { life: startFamilyDrama(startPregnancyPlay(startFamilyEvents(continueLife(life)))), album, ...(vip && { vip }) };
   } catch { return null; }
 }
 

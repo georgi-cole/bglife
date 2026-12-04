@@ -6,6 +6,8 @@ import { hasSteadyIncome } from "./lifePath.ts";
 import type { GameState, Text } from "./engine.ts";
 import { hasLivingChildren } from "./peopleIdentity.ts";
 import { assetValues } from "./lifeAssets.ts";
+import { playerJointShare } from "./maritalFinances.ts";
+import { childCareBudget } from "./separation.ts";
 import type { Heir, LifeActivityDefinition, LifeSystems } from "./lifeActivities.ts";
 
 const txt = (bg: string, en: string): Text => ({ bg, en });
@@ -189,9 +191,10 @@ export function settleFinances(s: GameState, baseNet: number) {
   const bank = s.lifeSystems.bank;
   const { adopted, rescued } = s.lifeSystems.pets;
   const { family } = s.lifeSystems;
-  const dependants = s.lifespanStart === null ? family.children : family.childProfiles.filter((child, index) =>
-    !s.deceased[`child-${index}`] && child.ageAtJoin + s.age - child.joinedAt < 18).length;
-  const careDue = (Number(adopted) + Number(rescued)) * 24_000 + dependants * 84_000;
+  const child = s.lifespanStart === null ? { care: family.children * 84_000, support: 0, contribution: 0 } : childCareBudget(s);
+  const careDue = (Number(adopted) + Number(rescued)) * 24_000 + child.care - child.contribution;
+  const supportDue = child.support + (s.lifeSystems.familyDrama?.supportArrears ?? 0);
+  const settlement = s.lifeSystems.familyDrama?.settlementDue ?? 0;
   const loan = bank.loan + Math.ceil(bank.loan * 0.05);
   const { withInterest: mortgage, due: mortgageDue } = mortgageYear(s);
   const loanDue = Math.min(LOAN_INSTALLMENT, loan);
@@ -200,13 +203,17 @@ export function settleFinances(s: GameState, baseNet: number) {
   // Unpaid debt stays on the relevant balance and unmet care changes next year's well-being.
   const available = Math.max(0, s.cash + baseNet);
   const carePaid = Math.min(careDue, available);
-  const mortgagePaid = Math.min(mortgageDue, available - carePaid);
-  const loanPaid = Math.min(loanDue, available - carePaid - mortgagePaid);
-  const obligations = carePaid + mortgagePaid + loanPaid;
+  const supportPaid = Math.min(supportDue, available - carePaid);
+  const mortgagePaid = Math.min(mortgageDue, available - carePaid - supportPaid);
+  const loanPaid = Math.min(loanDue, available - carePaid - supportPaid - mortgagePaid);
+  const settlementPaid = Math.min(settlement, 240_000, available - carePaid - supportPaid - mortgagePaid - loanPaid);
+  const obligations = carePaid + supportPaid + mortgagePaid + loanPaid + settlementPaid;
   return {
     obligations,
     unpaidCare: careDue > carePaid,
-    unpaidDebt: mortgageDue > mortgagePaid || loanDue > loanPaid,
+    unpaidDebt: mortgageDue > mortgagePaid || loanDue > loanPaid || supportDue > supportPaid,
+    supportPaid, supportArrears: supportDue - supportPaid, contribution: child.contribution,
+    settlementPaid, settlementDue: settlement - settlementPaid,
     bank: {
       ...bank,
       balance: bank.balance + Math.floor(bank.balance / 100),
@@ -223,9 +230,10 @@ export function getEstate(s: GameState) {
   const homeEquity = homeValue - bank.mortgage - homePledge;
   const rentalEstate = rentalsEstateValues(s.premium?.rentals);
   const literaryRights = writerInheritedRights(s.premium?.writer);
-  const debt = bank.loan + bank.mortgage + pledgedDebt + rentalEstate.debt;
+  const debt = bank.loan + bank.mortgage + pledgedDebt + rentalEstate.debt
+    + (s.lifeSystems.familyDrama?.settlementDue ?? 0) + (s.lifeSystems.familyDrama?.supportArrears ?? 0);
   const rentalDeposit = s.deposit;
-  const net = s.cash + bank.balance + homeValue + rentalDeposit + investments + belongings + rentalEstate.value - debt;
+  const net = s.cash + bank.balance + playerJointShare(s.lifeSystems.familyDrama?.marriage) + homeValue + rentalDeposit + investments + belongings + rentalEstate.value - debt;
   const heirs = legacy.prepared ? legacy.heirs.filter(heir => (
     heir !== "partner" || family.partner !== null
   ) && (heir !== "children" || hasLivingChildren(s))

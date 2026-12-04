@@ -1,6 +1,8 @@
 import { cities, inCityBg } from "./cities.ts";
 import { weddingInvitation } from "./contactLives.ts";
-import { lifeActivityOption } from "./lifeActivities.ts";
+import { getLifeActivityDefinition, lifeActivityOption } from "./lifeActivities.ts";
+import { separationOutcome } from "./separation.ts";
+import { familyDramaPrompt } from "./familyDrama.ts";
 import { weddingActivities } from "./peopleActivities.ts";
 import { cityWeatherDate } from "./cityLife.ts";
 import { getChoices, getCityOpportunity, getScene, hasPendingStoryDecision, type GameState, type Option, type Text } from "./engine.ts";
@@ -8,7 +10,7 @@ import { getChoices, getCityOpportunity, getScene, hasPendingStoryDecision, type
 export type JournalDecision = {
   id: string;
   key: string;
-  kind: "story" | "city" | "wedding";
+  kind: "story" | "city" | "wedding" | "family";
   title: Text;
   body: Text;
   date?: Text;
@@ -35,6 +37,22 @@ export function cityDecision(life: GameState): JournalDecision | null {
     kind: "city", title: entry.title, body: entry.text, options,
     date: roll ? { bg: cityWeatherDate(roll, "bg"), en: cityWeatherDate(roll, "en") } : undefined,
   };
+}
+
+export function familyDecision(life: GameState): JournalDecision | null {
+  const prompt = familyDramaPrompt(life);
+  if (!prompt || life.skippedDecisions.includes(prompt.id)) return null;
+  const options = prompt.ids.flatMap(id => {
+    const definition = getLifeActivityDefinition(id);
+    if (!definition || definition.visible?.(life) === false) return [];
+    const action = lifeActivityOption(life, definition);
+    return [{ option: { id, label: action.label, result: definition.result, effect: { cash: action.cashDelta } },
+      blocked: Boolean(action.blocked) }];
+  });
+  return options.some(option => !option.blocked) ? {
+    id: prompt.id, key: [life.seed, life.age, prompt.id].join("-"), kind: "family",
+    title: prompt.title, body: prompt.ids.includes("family.divorce") ? separationOutcome(life, prompt.body, true) : prompt.body, options,
+  } : null;
 }
 
 export function weddingDecision(life: GameState): JournalDecision | null {

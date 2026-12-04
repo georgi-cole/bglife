@@ -31,7 +31,14 @@ export function personCity(s: GameState, id: PeopleId): City {
   if (independentCity) return independentCity;
   const homeWith = isKin(id) ? getRelative(s, id)?.homeWith : undefined;
   if (homeWith) return personCity(s, homeWith);
-  if (isChild(id)) return s.city;
+  if (isChild(id)) {
+    const child = s.lifeSystems.family.childProfiles[childIndex(id)];
+    const plan = child?.parenting;
+    if (plan?.home === "other" && !s.deceased[plan.other] && child.ageAtJoin + s.age - child.joinedAt < 18) {
+      return personCity(s, plan.other);
+    }
+    return s.city;
+  }
   if (id === "rumi" || id === "niki") return "sofia";
   return s.birthCity;
 }
