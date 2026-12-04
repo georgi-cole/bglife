@@ -634,6 +634,29 @@ test("special careers keep casting, the current role and side projects on distin
   await expect(work.getByRole("heading", { name: "Under the Last Bridge" })).toBeVisible();
 });
 
+test("politics lets a player meet a contact and find relevant degrees", async ({ page }) => {
+  let life = startCareerLife(newLife(1, defaultAvatar, "sofia"));
+  while (life.age < 19 && !life.finished) life = playYear(life);
+  expect(life.path.school.diploma).toBeTruthy();
+  await page.addInitScript(saved => {
+    localStorage.setItem("bglife.language", "en");
+    localStorage.setItem("bglife.journal.v1", saved);
+  }, serialize({ life, album: [] }));
+  await page.goto("./");
+  await page.getByRole("button", { name: /^Continue/ }).tap();
+  await page.locator('[data-tab="career"]').tap();
+  await page.getByRole("button", { name: "Special", exact: true }).tap();
+  await page.locator('[data-special-career="politics"]').tap();
+  await page.locator("summary").filter({ hasText: "Political contacts" }).tap();
+  await page.locator('[data-career-action="special.politics.circle.meet.yana"]').tap();
+  await expect(page.getByTestId("career-feedback")).toContainText("actual schedule");
+  await expect(page.locator("summary").filter({ hasText: "Yana Kvartalova" })).toBeVisible();
+  await page.locator("summary").filter({ hasText: "Preparing for politics" }).tap();
+  await page.getByRole("button", { name: "Browse degree programmes" }).tap();
+  await expect(page.getByText("Political science", { exact: true })).toBeVisible();
+  await expect(page.getByText("Public administration", { exact: true })).toBeVisible();
+});
+
 test("a partner offers four amounts and a breakup requires confirmation", async ({ page }) => {
   let life = newChapterLife(108);
   while (life.age < 18) life = playYear(choose(life, getChoices(life)[0].id));

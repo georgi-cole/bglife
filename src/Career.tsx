@@ -511,7 +511,8 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onMaternityReturn
             {findStoreProduct(id)?.name[l]} <Icon name="sparkle" size={14}/>
           </button>)}
         </div>}
-        <SpecialCareerPanel s={s} l={l} renderActions={items => <Actions {...track} items={items}/>}/>
+        <SpecialCareerPanel s={s} l={l} renderActions={items => <Actions {...track} items={items}/>}
+          onEducation={() => setSelected("education")}/>
       </>
         : <Insurance {...track}/>}
     </> : <section className="career-card"><p>{t("Тази история е приключила. Можеш да разгледаш дневника ѝ.", "This life has ended. You can still read its journal.")}</p></section>}

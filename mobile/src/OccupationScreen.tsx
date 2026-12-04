@@ -47,7 +47,9 @@ function Meter({ title, value }: { title: string; value: number }) {
 }
 
 
-function CareerCards({ cards, language, onAct }: Pick<Track, "language" | "onAct"> & { cards: SpecialCard[] }) {
+function CareerCards({ cards, language, onAct, onEducation }: Pick<Track, "language" | "onAct"> & {
+  cards: SpecialCard[]; onEducation?: () => void;
+}) {
   const [open, setOpen] = useState<string | null>(null);
   return <>{cards.map(card => {
     const visible = !card.fold || open === card.id;
@@ -67,12 +69,14 @@ function CareerCards({ cards, language, onAct }: Pick<Track, "language" | "onAct
         </View>)}
         {card.meters?.map(meter => <Meter key={meter.label.en} title={meter.label[language] + " · " + meter.value + "%"} value={meter.value}/>)}
         {card.actions && <ActionList actions={card.actions} onAct={onAct}/>}
+        {card.id === "political-preparation" && onEducation && <Button secondary
+          label={translation(language, "Виж специалностите", "Browse degree programmes")} onPress={onEducation}/>}
       </>}
     </View>;
   })}</>;
 }
 
-function SpecialCareers({ life, language, onAct }: Track) {
+function SpecialCareers({ life, language, onAct, onEducation }: Track & { onEducation: () => void }) {
   const [selected, setSelected] = useState<SpecialCareerId | null>(null);
   const [showAway, setShowAway] = useState(false);
   const t = (bg: string, en: string) => translation(language, bg, en);
@@ -97,7 +101,7 @@ function SpecialCareers({ life, language, onAct }: Track) {
       <Text accessibilityRole="header" style={base.heading}>{specialCareers[selected].title[language]}</Text>
       <Button label={t("Към кариерите", "Back to careers")} secondary onPress={() => setSelected(null)}/>
     </View>
-    <CareerCards key={selected} cards={here} language={language} onAct={onAct}/>
+    <CareerCards key={selected} cards={here} language={language} onAct={onAct} onEducation={life.age >= 18 ? onEducation : undefined}/>
     {away.length > 0 && <Button label={showAway ? t("Скрий други градове", "Hide other cities") : t("Други градове", "Other cities")}
       secondary onPress={() => setShowAway(!showAway)}/>}
     {showAway && <CareerCards cards={away} language={language} onAct={onAct}/>}
@@ -291,7 +295,7 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
           {(["creator", "actor", "politics", "writer"] as const).map(id => <Button key={id} secondary
             label={findStoreProduct(id)?.name[language] ?? id} onPress={() => navigation.navigate("Premium", { id })} />)}
         </View>
-        <SpecialCareers {...props}/>
+        <SpecialCareers {...props} onEducation={() => setPanel("education")}/>
       </> : <>
         {work && <View style={base.card}>
           <Text accessibilityRole="header" style={base.section}>{t("Безработица и пенсия", "Unemployment and pension")}</Text>

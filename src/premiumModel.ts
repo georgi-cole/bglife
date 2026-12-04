@@ -2,6 +2,7 @@ import type { StatDelta } from "./lifeActivities.ts";
 import type { Text } from "./engine.ts";
 import type { DeathCause } from "./mortality.ts";
 import type { PeopleId } from "./peopleIdentity.ts";
+import type { politicalActionSections, PoliticalCircle } from "./politicalConnections.ts";
 
 export const gameplayPacks = ["vip", "rentals", "creator", "vampire", "actor", "politics", "writer", "aesthetics"] as const;
 export type GameplayPack = typeof gameplayPacks[number];
@@ -39,6 +40,7 @@ export type PremiumAction = {
   detail?: Text;
   disabled?: Text;
   input?: Text;
+  section?: keyof typeof politicalActionSections;
 };
 
 export type PremiumView = {
@@ -53,6 +55,7 @@ export type PremiumUpdate<State> = {
   statsDelta?: StatDelta;
   officeSettlement?: OfficeSettlement;
   deathOf?: { id: PeopleId; cause: DeathCause };
+  politicalCircle?: PoliticalCircle;
 };
 
 export type PremiumYear<State> = {

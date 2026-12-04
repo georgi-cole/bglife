@@ -23,6 +23,7 @@ import { recordContactDeath, settlePeople } from "./lifeLoss.ts";
 import { applyPremium, premiumAgenda, premiumView, savedPremiumRules, settlePremiumYear, type PremiumState } from "./premiumGameplay.ts";
 import { isPremiumProduct, type PremiumProduct, type PremiumRules } from "./premiumModel.ts";
 import { isAgendaUrgent } from "./premiumAgenda.ts";
+import { advancePoliticalCircle, type PoliticalCircle } from "./politicalConnections.ts";
 import { isAwakenedVampire, vampireDeath, vampireDeathText, vampireImportantEvent } from "./premiumVampire.ts";
 import { deathCauses, MAX_AGE, rollDeath, type Death } from "./mortality.ts";
 import { actions, hasPendingStoryDecision, scenes } from "./story.ts";
@@ -150,6 +151,7 @@ export type GameState = {
   stats: LifeStats;
   lifeSystems: LifeSystems;
   premium?: PremiumState;
+  politicalCircle?: PoliticalCircle;
 };
 
 export const FIRST_AGE = 0;
@@ -642,7 +644,8 @@ export function doPathAction(s: GameState, id: string, expectedAge = s.age): Gam
     witnesses: [], cashDelta, statsDelta: statsChange(base.stats, stats),
     ...(result.decision && { decision: { choice: result.label, situation: result.decision.situation } }),
     ...(result.workImpact && { workImpact: result.workImpact }) };
-  return { ...base, path, cash: base.cash + cashDelta, stats, history: [...base.history, memory], commands };
+  return { ...base, path, cash: base.cash + cashDelta, stats, history: [...base.history, memory], commands,
+    ...(result.politicalCircle && { politicalCircle: result.politicalCircle }) };
 }
 
 export function nameNewborns(s: GameState, names: string[], surname: SurnameSource, expectedAge = s.age): GameState {
@@ -692,6 +695,7 @@ function replayPremiumAction(s: GameState, pack: PremiumProduct, id: string, inp
   const stats = update.statsDelta ? applyStats(s.stats, update.statsDelta) : s.stats;
   if (update.statsDelta) memory.statsDelta = statsChange(s.stats, stats);
   const next = { ...s, stats, cash: s.cash + cashDelta, premium: update.state,
+    ...(update.politicalCircle && { politicalCircle: update.politicalCircle }),
     history: [...s.history, memory], commands: [...s.commands, command] };
   return update.deathOf ? recordContactDeath(next, update.deathOf.id, update.deathOf.cause) : next;
 }
@@ -846,7 +850,7 @@ function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRol
   // Follow the version on the recorded annual command. Old journals did not simulate contact milestones.
   if (contactLives === 1) yearCommand.contactLives = contactLives;
   const contactYear = contactLives === 1 ? advanceContactLives(familyYear) : familyYear;
-  const year = advanceFamilyDrama(contactYear);
+  const year = advancePoliticalCircle(advanceFamilyDrama(contactYear));
   const workId = workResult === "draw" ? drawWorkEvent(year) : workResult;
   if (!workId && !year.path?.special) return year;
   const otherDecision = year.sceneId || year.lifeSystems.reproduction.naming || year.lifeSystems.reproduction.notice || getCityOpportunity(year);

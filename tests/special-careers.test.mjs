@@ -1,10 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { defaultAvatar, defaultMaleAvatar } from "../src/avatar.ts";
-import { decodeSave, doPathAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doPathAction, doPremiumAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
 import { serviceMonths } from "../src/employment.ts";
 import { pathBudget, pathOccupation } from "../src/lifePath.ts";
 import { nextElectionAge } from "../src/politicalCareer.ts";
+import { politicalExpertise } from "../src/politicalConnections.ts";
+import { premiumView } from "../src/premiumGameplay.ts";
 import { getSpecialDecision, specialCareerView } from "../src/specialCareers.ts";
 import { clubs } from "../src/specialCareerCatalog.ts";
 
@@ -196,13 +198,52 @@ test("a special career prompt can be chosen or skipped once and replays cleanly"
   replay(chosen);
 });
 
+test("political introductions follow career stages and carry across the regular and premium paths", () => {
+  const youth = toAge(newCareerLife(1), 16);
+  assert.equal(doPathAction(youth, "special.politics.circle.meet.kvadratov"), youth);
+  assert.equal(doPathAction(youth, "special.politics.circle.meet.gadev"), youth);
+  let life = act(youth, "special.politics.circle.debating");
+  assert.equal(politicalExpertise(life), 2);
+  life = act(life, "special.politics.circle.meet.yana");
+  const premiumAct = (id) => doPremiumAction(life, "politics", id, ["politics"]);
+  assert.equal(premiumAct("circle.scene.yana"), life);
+  life = toAge(life, 17);
+  const talked = premiumAct("circle.scene.yana");
+  assert.notEqual(talked, life);
+  assert.ok(talked.politicalCircle.contacts.yana.trust > life.politicalCircle.contacts.yana.trust);
+  assert.equal(doPathAction(talked, "special.politics.circle.scene.yana"), talked);
+  life = act(toAge(talked, 18), "special.politics.run.council.list");
+  life = act(life, "special.politics.circle.meet.chetirifonov");
+  assert.equal(premiumAct("circle.meet.asfaltov"), life);
+  assert.equal(doPathAction(life, "special.politics.circle.meet.vasilev"), life);
+  assert.ok(premiumView(life, "politics").actions.some(action => action.id === "circle.scene.chetirifonov"));
+  replay(life);
+});
+
+test("the political favour costs integrity and produces one replayable follow-up", () => {
+  let life = toAge(newCareerLife(1), 18);
+  life = act(act(life, "special.politics.circle.debating"), "special.politics.circle.meet.kvadratov");
+  for (const age of [19, 20]) life = act(toAge(life, age), "special.politics.circle.scene.kvadratov");
+  life = act(toAge(life, 21), "special.politics.run.assembly.independent");
+  const accepted = act(life, "special.politics.circle.patron.accept");
+  assert.equal(accepted.path.special.politics.standing, life.path.special.politics.standing + 14);
+  assert.equal(accepted.path.special.politics.integrity, life.path.special.politics.integrity - 12);
+  assert.equal(doPathAction(accepted, "special.politics.circle.patron.refuse"), accepted);
+  const following = toAge(accepted, accepted.age + 2);
+  assert.ok(["exposed", "quiet"].includes(following.politicalCircle.patron.status));
+  assert.equal(following.history.filter(entry => entry.id === "politics.kvadratov.press").length, 1);
+  replay(following);
+});
+
 test("municipal election registration, voting, a paid term and the term end replay", () => {
   let life = toAge(newCareerLife(1), 16);
   assert.equal(doPathAction(life, "special.politics.run.council.independent"), life);
   assert.equal(doPathAction(life, "special.politics.run.president.list"), life);
+  life = act(act(life, "special.politics.circle.debating"), "special.politics.circle.meet.yana");
   for (let age = 16; age <= nextElectionAge(18, "council"); age++) {
     life = toAge(life, age);
     life = act(act(life, "special.politics.civic"), "special.politics.volunteer");
+    if (age > 16) life = act(life, "special.politics.circle.scene.yana");
     if (age === 18) life = act(life, "special.politics.run.council.independent");
     if (age >= 18) life = act(life, "special.politics.campaign.field");
   }
@@ -218,7 +259,10 @@ test("municipal election registration, voting, a paid term and the term end repl
   const voted = act(first, "special.politics.work.vote");
   assert.ok(voted.path.special.politics.approval > first.path.special.politics.approval);
   assert.ok(pathBudget(voted, voted.path).wage > 0);
-  const end = toAge(voted, voted.age + 4);
+  const proposal = act(voted, "special.politics.work.circle.project.yana");
+  assert.ok(proposal.path.special.politics.approval > voted.path.special.politics.approval);
+  assert.equal(doPathAction(proposal, "special.politics.circle.project.yana"), proposal);
+  const end = toAge(proposal, proposal.age + 4);
   assert.equal(end.path.work.job, null);
   assert.equal(end.path.special.politics.service, 4);
   assert.ok(end.history.some(item => item.id === "special.politics.term-end"));
