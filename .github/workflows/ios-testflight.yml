@@ -34,6 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: 83de29b81e63016f697765a2c9972323a1477021
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -49,7 +50,6 @@ jobs:
 
           const file = 'app.json';
           const config = JSON.parse(readFileSync(file, 'utf8'));
-          config.expo.name = 'BgLife';
           Object.assign(config.expo.ios, {
             bundleIdentifier: process.env.IOS_BUNDLE_ID,
             buildNumber: process.env.IOS_BUILD_NUMBER,
@@ -87,7 +87,7 @@ jobs:
           fi
           "$plistbuddy" -c 'Print :CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName' "$plist"
           printf '## BgLife iPhone archive validated\n\nBuild %s from %s.\n' \
-            "$IOS_BUILD_NUMBER" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+            "$IOS_BUILD_NUMBER" "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - name: Sign and upload for TestFlight internal testing
         env:
           IOS_DISTRIBUTION_P12_BASE64: ${{ secrets.IOS_DISTRIBUTION_P12_BASE64 }}
