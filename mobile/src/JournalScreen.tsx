@@ -1,5 +1,5 @@
 import { getEstate, lifeHeirLabel } from "../../src/engine.ts";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
 import { wardrobeProductFor } from "../../src/premiumStore.ts";
@@ -129,6 +129,12 @@ function WorkJournalEntry({ entry, language }: { entry: Memory; language: Langua
   </View>;
 }
 
+function DecisionSound({ decisionKey, life, explicit }: { decisionKey: string; life: GameState; explicit: boolean }) {
+  const { revealDecision } = useGame();
+  useEffect(() => revealDecision(decisionKey, life, explicit), [decisionKey, explicit, life, revealDecision]);
+  return null;
+}
+
 function WorkPrompt({ life, decision }: { life: GameState; decision: CareerDecision }) {
   const { language, saving, updateSession } = useGame();
   const chooseWork = (id: string) => {
@@ -222,6 +228,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
     ? [cityDecision(life), wedding].find(item => item?.key === cityPrompt)
     : null;
   const decision = story ?? optional;
+  const decisionSoundKey = workDecision?.key ?? decision?.key
+    ?? (pregnancyPrompt && notice ? [life.seed, age, notice.kind].join("-") : null);
   const blocked = Boolean(birth || notice || (!turn && hasPendingStoryDecision(life)));
 
   function changeLife(change: (state: GameState) => GameState) {
@@ -312,6 +320,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
             {!archived && birth && <BirthNames key={life.seed + "-" + life.age} life={life} birth={birth} />}
           </View>
         )} />
+      {decisionSoundKey && <DecisionSound decisionKey={decisionSoundKey} life={life} explicit={Boolean(optional)} />}
       {workDecision && <WorkPrompt life={life} decision={workDecision}/>}
       {!archived && (
         <View style={styles.dock}>

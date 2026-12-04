@@ -32,7 +32,7 @@ const config = {
   jsx: 'automatic',
   charset: 'utf8',
   assetNames: 'art/[name]',
-  loader: { '.webp': 'file' },
+  loader: { '.webp': 'file', '.wav': 'file', '.mp3': 'file' },
   legalComments: 'inline',
   define: { 'process.env.NODE_ENV': JSON.stringify(serve ? 'development' : 'production') },
   logLevel: 'warning'
@@ -73,7 +73,7 @@ if (serve) {
 } else {
   await build(config);
   await writeWebEntry();
-  const packed = await build({ ...config, write: false, loader: { '.webp': 'dataurl' } });
+  const packed = await build({ ...config, write: false, loader: { '.webp': 'dataurl', '.wav': 'dataurl', '.mp3': 'dataurl' } });
   const css = packed.outputFiles.find(f => f.path.endsWith('.css')).text.replace(/<\/style/gi, '<\\/style');
   const js = packed.outputFiles.find(f => f.path.endsWith('.js')).text.replace(/<\/script/gi, '<\\/script');
   await mkdir(release, { recursive: true });
