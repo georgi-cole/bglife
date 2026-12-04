@@ -231,7 +231,7 @@ export function getEstate(s: GameState) {
   const rentalEstate = rentalsEstateValues(s.premium?.rentals);
   const literaryRights = writerInheritedRights(s.premium?.writer);
   const debt = bank.loan + bank.mortgage + pledgedDebt + rentalEstate.debt
-    + (s.lifeSystems.familyDrama?.settlementDue ?? 0) + (s.lifeSystems.familyDrama?.supportArrears ?? 0);
+    + (s.lifeSystems.familyDrama?.settlementDue ?? 0) + (s.lifeSystems.familyDrama?.supportArrears ?? 0) + (s.justice?.owed ?? 0);
   const rentalDeposit = s.deposit;
   const net = s.cash + bank.balance + playerJointShare(s.lifeSystems.familyDrama?.marriage) + homeValue + rentalDeposit + investments + belongings + rentalEstate.value - debt;
   const heirs = legacy.prepared ? legacy.heirs.filter(heir => (

@@ -1,6 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { defaultAvatar } from "../src/avatar.ts";
-import { doPathAction, doPremiumAction, hasPendingStoryDecision, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { doJusticeAction, doPathAction, doPremiumAction, hasPendingStoryDecision, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { hasCourtDecision, justiceRestriction } from "../src/justiceState.ts";
 import { politicalOfficeDecision } from "../src/politicalOffice.ts";
 import { premiumAgenda, premiumView } from "../src/premiumGameplay.ts";
 
@@ -311,6 +312,9 @@ function runLife(pack, definition, profile, report) {
       : strategy === "experimental" ? definition.turns - 1 : definition.turns;
     let actions = 0;
     let seasonEvents = 0;
+    if (hasCourtDecision(life)) {
+      for (const id of ["defense", "counsel.appointed", "trial", "accept"]) life = doJusticeAction(life, id);
+    }
     const officePrompt = politicalOfficeDecision(life);
     if (officePrompt) {
       const preferred = strategy === "experimental" ? /\.(accept|deflect)$/ : /\.(report|answer|account)$/;
@@ -322,7 +326,7 @@ function runLife(pack, definition, profile, report) {
       }
     }
     const { pregnancy, naming, notice } = life.lifeSystems.reproduction;
-    const globallyBlocked = hasPendingStoryDecision(life) || naming || notice || pregnancy?.gestation;
+    const globallyBlocked = justiceRestriction(life) || hasPendingStoryDecision(life) || naming || notice || pregnancy?.gestation;
     if (globallyBlocked) report.globalBlockedYears++;
     for (let turn = 0; turn < turns && !globallyBlocked; turn++) {
       const view = premiumView(life, pack);

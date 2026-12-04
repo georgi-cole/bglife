@@ -2,6 +2,7 @@ import { pocketMoney, type City, type GameState, type Text } from "./engine.ts";
 import { closeEmploymentYear, employmentIncome, findJob, insuranceView, startEmployment, workView, type EmploymentState } from "./employment.ts";
 import { limit, type PathAction, type PathEvent } from "./pathActions.ts";
 import { onMaternityLeave } from "./maternity.ts";
+import { custodyTitle, inCustody, justiceRestriction } from "./justiceState.ts";
 import { pathCities, pathMoney, pathText as t } from "./pathCatalog.ts";
 import { politicalEmploymentBlock } from "./politicalOffice.ts";
 import { activePoliticalOffice } from "./premiumPolitics.ts";
@@ -38,6 +39,7 @@ export function hasSteadyIncome(s: GameState) {
 }
 
 export function pathOccupation(s: GameState): Text | null {
+  if (inCustody(s)) return custodyTitle(s);
   if (onMaternityLeave(s)) return t("В майчинство", "On maternity leave");
   const path = s.path;
   if (!path || s.age < 7) return null;
@@ -57,6 +59,8 @@ export function pathOccupation(s: GameState): Text | null {
 export function pathActionBlock(s: GameState, action: Pick<PathAction<unknown>, "id" | "blocked">) {
   if (s.finished) return t("Историята е приключила.", "This life has ended.");
   if (s.lifeSystems.reproduction.naming) return t("Първо запиши името на бебето.", "Name the new baby first.");
+  const restriction = justiceRestriction(s);
+  if (restriction) return restriction;
   if (s.path?.used.includes(action.id)) return t("Вече е направено тази година.", "Already done this year.");
   if (action.id.startsWith("special.") && onMaternityLeave(s))
     return t("Тази дейност е паузирана по време на майчинство.", "This activity is paused during maternity leave.");
@@ -94,16 +98,17 @@ export function resolvePathAction(s: GameState, id: string) {
 export function pathBudget(s: GameState, path: LifePath) {
   const employment = employmentIncome(s, path.work);
   const study = universityCosts(path.university);
-  const pocket = pocketMoney(s);
-  const special = settleSpecialYear(s, path);
+  const confined = inCustody(s);
+  const pocket = confined ? 0 : pocketMoney(s);
+  const special = confined ? undefined : settleSpecialYear(s, path);
   const specialPay = special ? special.independent.net + special.prize : 0;
   const pay = pocket + employment.wage + employment.maternity + employment.benefit + employment.pension + study.scholarship + specialPay;
   const dependent = s.age < 18 || (s.age < 20 && path.school.grade !== null && !path.school.left && s.housing === "home");
   const student = path.university.student && !path.university.student.paused;
   const retired = path.work.pension !== null && !path.work.job;
-  const essentialsDue = dependent ? 0 : Math.round(pathCities[s.city].essentials * 12 * (student ? .48 : retired ? .78 : 1));
+  const essentialsDue = confined || dependent ? 0 : Math.round(pathCities[s.city].essentials * 12 * (student ? .48 : retired ? .78 : 1));
   const ownsLocalHome = s.lifeSystems.bank.ownsHome && (s.lifeSystems.bank.homeCity ?? "tryavna") === s.city;
-  const housingDue = dependent || (s.housing === "home" && ownsLocalHome) ? 0
+  const housingDue = dependent || (s.housing === "home" && (ownsLocalHome || confined)) ? 0
     : Math.round({ home: student ? 0 : pathMoney(1500), rumi: pathMoney(1800), shared: pathMoney(3600) }[s.housing] * (retired ? .80 : 1));
   const available = Math.max(0, s.cash + pay);
   const tuitionPaid = study.due <= available;
@@ -121,7 +126,8 @@ export function pathBudget(s: GameState, path: LifePath) {
 }
 
 export function closePathYear(s: GameState, path: LifePath, budget: ReturnType<typeof pathBudget>, finished: boolean) {
-  const school = s.age === 6 && !finished ? { school: startSchool({ ...s, age: 7 }), events: [] } : closeSchoolYear(s, path.school);
+  const school = inCustody(s) ? { school: path.school, events: [] }
+    : s.age === 6 && !finished ? { school: startSchool({ ...s, age: 7 }), events: [] } : closeSchoolYear(s, path.school);
   const university = closeUniversityYear(s, path.university, path.school.diploma, budget.tuitionPaid);
   const employment = closeEmploymentYear(s, path.work);
   const special = budget.special;

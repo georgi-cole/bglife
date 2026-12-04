@@ -2,6 +2,7 @@ import { cities, type City } from "./cities.ts";
 import { jobTypes, type JobId } from "./cityPaths.ts";
 import type { Career, GameState, Text } from "./engine.ts";
 import { maternityPay, onMaternityLeave } from "./maternity.ts";
+import { inCustody, recentConviction } from "./justiceState.ts";
 import { average, limit, pathRoll, type PathAction, type PathEvent } from "./pathActions.ts";
 import { fields, legacyGenericJob, legacyLocalJobId, pathCities, pathMoney, pathText as t, type Field, type Job } from "./pathCatalog.ts";
 import { netMonthly, policy } from "./pathPolicy.ts";
@@ -134,8 +135,9 @@ export function jobGross(s: GameState, job: Job): number {
 function callbackChance(s: GameState, work: EmploymentState, job: Job, credential: number) {
   const referral = Number(job.id === "tryavna-workshop" && s.flags.includes("apprentice")
     || job.id === "sofia-qa-trainee" && s.flags.includes("qaTrial"));
+  const screening = job.requirement !== "none" && recentConviction(s) ? .18 : 0;
   return limit(.56 + (credential - 4) * .1 + (s.stats.influence - 28) * .005 + Number(work.prepared) * .18
-    + Math.min(work.insuredMonths, 30) * .004 + referral * .16 + Number(job.requirement === "none") * .14, .18, .97);
+    + Math.min(work.insuredMonths, 30) * .004 + referral * .16 + Number(job.requirement === "none") * .14 - screening, .18, .97);
 }
 
 const interviewAnswers = {
@@ -334,6 +336,7 @@ export function insuranceView(s: GameState, work: EmploymentState) {
 }
 
 export function healthCoverage(s: GameState, work: EmploymentState): HealthCoverage {
+  if (inCustody(s)) return "public";
   if (work.job) return "employee";
   if (work.pension) return "pension";
   if (work.benefit) return "benefit";

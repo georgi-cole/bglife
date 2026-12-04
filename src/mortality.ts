@@ -6,7 +6,7 @@ import { annualDeathRates, causeRatesByAge, districtLifeExpectancy, rateCauses, 
 export const MAX_AGE = 131;
 export const PLAYER_MORTALITY_FACTOR = 0.82;
 
-export type DeathCause = typeof rateCauses[number] | "oldAge";
+export type DeathCause = typeof rateCauses[number] | "oldAge" | "homicide";
 export type Death = { age: number; cause: DeathCause };
 
 export const deathCauses: Record<DeathCause, Text> = {
@@ -24,6 +24,7 @@ export const deathCauses: Record<DeathCause, Text> = {
   external: { bg: "Тежък инцидент", en: "Serious incident" },
   illness: { bg: "Усложнения от заболяване", en: "Complications of illness" },
   oldAge: { bg: "Усложнения в напреднала възраст", en: "Complications of advanced age" },
+  homicide: { bg: "Убийство", en: "Homicide" },
 };
 
 const seedScale = 0x1_0000_0000;

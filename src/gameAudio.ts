@@ -21,6 +21,7 @@ export function lifeCue(previous: GameState, next: GameState): GameCue | undefin
   // The naming prompt is added when the birth happens, before the player names the baby.
   if (!previous.lifeSystems.reproduction.naming && next.lifeSystems.reproduction.naming) return "birth";
   if (previousFamily.stage !== "married" && nextFamily.stage === "married") return "milestone";
+  if (next.justice?.case?.stage === "arrest" && previous.justice?.case?.stage !== "arrest") return "popup";
   if (next.history.slice(previous.history.length).some(({ id }) =>
     id.startsWith("school-diploma-") || id.startsWith("degree-") || id.startsWith("work.accept."))) return "milestone";
 }

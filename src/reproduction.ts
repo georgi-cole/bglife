@@ -2,6 +2,7 @@ import { hasSteadyIncome } from "./lifePath.ts";
 import { getAvatarName, type AvatarPresentation } from "./avatar.ts";
 import type { Contraception } from "./contraception.ts";
 import { bulgarianChildName, familySurname, suggestedFirstName } from "./babyNames.ts";
+import { justiceRestriction } from "./justiceState.ts";
 import type { GameState, Text } from "./engine.ts";
 import { birthCount, familyRoll, miscarriageChance, type ConceptionMethod } from "./fertilityModel.ts";
 import { birthMoment, childFreeMoment, lossSupport, pregnancyMoment } from "./familyMoments.ts";
@@ -297,9 +298,12 @@ export function acceptAdoption(s: GameState, adoption: Extract<Adoption, { stage
   };
 }
 
+
+
 export function settleReproductionYear(s: GameState): GameState {
   const { pregnancy, adoption, familyEventsFrom } = s.lifeSystems.reproduction;
   let next = pregnancy && !pregnancy.gestation && s.age >= pregnancy.dueAge ? settlePregnancy(s, pregnancy) : s;
+  if (justiceRestriction(s)) return next;
   if (adoption) next = settleAdoption(next, adoption);
   if (familyEventsFrom !== null && s.commands.length > familyEventsFrom && next === s && !pregnancy && !adoption) {
     const moment = childFreeMoment(s);

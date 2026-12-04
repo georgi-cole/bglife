@@ -26,6 +26,45 @@ const test = base.extend({
   },
 });
 
+test("crime leads to a court hearing, prison actions, and a sentence that resumes after reload", async ({ page }) => {
+  let life = startCareerLife(newLife(5, null, "sofia"));
+  while (life.age < 19 && !life.finished) life = playYear(life);
+  expect(life.age).toBe(19);
+  await page.addInitScript(saved => {
+    localStorage.setItem("bglife.language", "en");
+    if (!localStorage.getItem("bglife.journal.v1")) localStorage.setItem("bglife.journal.v1", saved);
+  }, serialize({ life, album: [] }));
+  const resume = page.getByRole("button", { name: /^Continue/ });
+  await page.goto("./");
+  await resume.tap();
+  await page.locator('[data-tab="more"]').tap();
+  await page.locator('[data-category="crime"]').tap();
+  const court = page.locator(".justice-screen");
+  await expect(court.getByRole("heading", { name: "Crime", exact: true })).toBeVisible();
+  await court.getByTestId("offence.murder").tap();
+  const confirm = court.getByRole("button", { name: "Confirm", exact: true });
+  await expect(confirm).toBeDisabled();
+  await court.getByLabel("Choose a person").selectOption("stranger");
+  await confirm.tap();
+  await expect(court.getByRole("heading", { name: "Criminal case", exact: true })).toBeVisible();
+  await court.getByTestId("defense").tap();
+  await court.getByTestId("counsel.appointed").tap();
+  await court.getByTestId("trial").tap();
+  await court.getByTestId("accept").tap();
+  await expect(court.getByRole("heading", { name: "Prison", exact: true })).toBeVisible();
+  await expect(court.getByTestId("prison.parole")).toBeDisabled();
+  await court.getByTestId("prison.study").tap();
+  await expect(court.getByTestId("prison.study")).toBeDisabled();
+  await court.getByTestId("serve-year").tap();
+  await expect(court.getByRole("progressbar")).toHaveAttribute("value", "1");
+  await page.reload();
+  await resume.tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^20(?!\d)/);
+  await page.getByTestId("open-court").tap();
+  await expect(court.getByRole("progressbar")).toHaveAttribute("value", "1");
+  await expect(court.getByTestId("prison.study")).toBeEnabled();
+});
+
 test("a revealed affair opens a family decision and a breakup survives reload", async ({ page }) => {
   let life = newProfileLife({ seed: 108, city: "plovdiv", presentation: "female", avatar: defaultAvatar,
     profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null } });

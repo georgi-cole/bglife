@@ -19,8 +19,10 @@ import { lifeLeisure } from "./lifeLeisure.ts";
 import { lifeSocial } from "./lifeSocial.ts";
 import { hasPendingStoryDecision, personProfiles } from "./story.ts";
 import { applyStats, statsChange, type StatDelta } from "./lifeStats.ts";
+import { hasCourtDecision, justiceRestriction } from "./justiceState.ts";
 
 export { applyStats, boundStat, lifeStatKeys, startingStats, statsChange } from "./lifeStats.ts";
+
 export type { LifeStat, LifeStats, StatDelta } from "./lifeStats.ts";
 
 export type LifeActivityCategory = "hospital" | "fertility" | "adoption" | "gym" | "pets" | "holidays" | "family" | "bank" | "aesthetics" | "fun" | "social" | "legacy" | "assets";
@@ -140,6 +142,8 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
   if (s.finished) return { bg: "Тази история е приключила.", en: "This story has ended." };
   if (s.lifeSystems.reproduction.naming) return { bg: "Първо запиши името на бебето.", en: "Name the new baby first." };
   if (s.lifeSystems.reproduction.notice) return { bg: "Първо виж съобщението за бременността.", en: "Read the pregnancy update first." };
+  const restriction = justiceRestriction(s);
+  if (restriction && (hasCourtDecision(s) || (definition.category !== "bank" && definition.category !== "hospital"))) return restriction;
   const earlyActivity = definition.id === "gym.walk" || definition.id === "fun.child-play";
   const care = definition.id === "hospital.clinic" || definition.id === "hospital.emergency";
   const specificAge = earlyActivity || (definition.contact && isKin(definition.contact)) ? 4

@@ -17,6 +17,7 @@ import { PremiumScreen } from "./PremiumScreen";
 import { AssetsScreen } from "./AssetsScreen";
 import { Game, type Screens } from "./game";
 import { JournalScreen } from "./JournalScreen";
+import { JusticeScreen } from "./JusticeScreen";
 import { NewLifeScreen } from "./NewLifeScreen";
 import { OccupationScreen } from "./OccupationScreen";
 import { AlbumScreen, HomeScreen, SettingsScreen } from "./Screens";
@@ -143,6 +144,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
           <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
           <Stack.Screen name="NewLife" component={NewLifeScreen} options={{ title: wording.newLife }} />
           <Stack.Screen name="Journal" component={JournalScreen} options={{ title: wording.journal }} />
+          <Stack.Screen name="Justice" component={JusticeScreen} options={{ title: translation(language, "Правосъдие", "Justice") }} />
           <Stack.Screen name="Assets" component={AssetsScreen} options={{ title: assetTitle[language] }} />
           <Stack.Screen name="Occupation" component={OccupationScreen} options={({ route }) => ({
             title: route.params.section === "work" ? translation(language, "Работа", "Work")

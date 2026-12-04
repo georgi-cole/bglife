@@ -2,7 +2,7 @@ import { backupFilename, gameName } from "./brand.ts";
 import { PremiumAgendaScreen } from "./PremiumAgendaScreen.tsx";
 import React,{useCallback,useEffect,useLayoutEffect,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
-import {advanceToNextEvent,choose,doAction,doLifeActivity,doPremiumAction,doMaternityReturn,doPregnancyAction,getPersonActivities,giveUp,nameNewborns,hasStartedLife,hasPendingStoryDecision,playYear,skipDecision,doPathAction,startCareerLife,type City,type GameState,type LifeActivityCategory,type LifeActivityOption,type Memory,type PregnancyAction} from "./engine.ts";
+import {advanceToNextEvent,choose,doAction,doJusticeAction,doLifeActivity,doPremiumAction,doMaternityReturn,doPregnancyAction,getPersonActivities,giveUp,nameNewborns,hasStartedLife,hasPendingStoryDecision,playYear,skipDecision,doPathAction,startCareerLife,type City,type GameState,type LifeActivityCategory,type LifeActivityOption,type Memory,type PregnancyAction} from "./engine.ts";
 import {Album,Places} from "./Views.tsx";
 import {Assets} from "./Assets.tsx";
 import {Career} from "./Career.tsx";
@@ -20,6 +20,8 @@ import {GameMark,PersonActionDialog,type PersonActionFlow} from "./PersonActionD
 import {personRelationship,type PeopleId} from "./peopleIdentity.ts";
 import {Journal} from "./Journal.tsx";
 import {More,StatsBars} from "./More.tsx";
+import {JusticeScreen} from "./JusticeScreen.tsx";
+import {hasCourtDecision,inCustody,justiceTitle} from "./justiceState.ts";
 import {Icon,MenuTitle,NavigationButton,PlaySymbol,copy,lifeName,tabLabels,type Tab} from "./ui.tsx";
 import {deserialize,initialLanguage,initialTrialVip,LANGUAGE_KEY,loadSession,persist,restoreSession,SAVE_KEY,serialize,VIP_TRIAL_KEY,type Session} from "./session.ts";
 import "./style.css";
@@ -40,7 +42,7 @@ import {DecisionDialog} from "./DecisionDialog.tsx";
 import {cityDecision,familyDecision,storyDecision,weddingDecision} from "./journalDecisions.ts";
 
 type Dialog="profile"|"settings"|"replay"|"guide"|"give-up"|"pregnancy-end"|null;
-type Screen = "home" | "game" | "album" | "avatar" | "store" | "premium" | "agenda";
+type Screen = "home" | "game" | "album" | "avatar" | "store" | "premium" | "agenda" | "justice";
 const premiumPlaytest = isWebPremiumPlaytest();
 const premiumOwned = premiumPlaytest ? previewPremiumProducts : [];
 type MoreParent = "journal" | "people" | "places";
@@ -86,6 +88,7 @@ function App(){
   const focusScreen=useRef(false);
   const avatarOrigin=useRef<"home"|"game">("home");
   const storeOrigin=useRef<"home"|"profile"|"premium">("home");
+  const justiceOrigin=useRef<"journal"|"more">("journal");
   const endTarget=useRef<GameState|null>(null);
   const pregnancyEndTarget=useRef<GameState|null>(null);
   const nextLogPosition=useRef<LogPosition|null>(null);
@@ -96,7 +99,8 @@ function App(){
   const menuDialog=dialog==="settings"||dialog==="guide";
   const showJournal=screen==="game"&&tab==="journal";
   const showNav=screen==="game"&&(tab==="journal"||tab==="career"||tab==="workplace");
-  const showDecision=showJournal&&!dialog&&!personAction&&!pregnancyNotice&&!s.lifeSystems.reproduction.naming;
+  const showDecision=showJournal&&!dialog&&!personAction&&!pregnancyNotice&&!s.lifeSystems.reproduction.naming
+    && !hasCourtDecision(s) && !inCustody(s);
   const story=showDecision&&!pregnancyTurn?storyDecision(s):null;
   const workDecision=showDecision&&!story?(getWorkDecision(s)??getSpecialDecision(s)):null;
   const optional=showDecision&&!story&&!workDecision&&cityPrompt!==null
@@ -144,6 +148,7 @@ function App(){
     else if(screen==="album")document.title=gameName[l]+" · "+t("Албум","Album");
     else if(screen==="avatar")document.title=gameName[l]+" · "+t("Създай аватар","Create avatar");
     else if(screen==="store")document.title=gameName[l]+" · "+storeCopy.title[l];
+    else if(screen==="justice")document.title=gameName[l]+" · "+justiceTitle(s)[l];
     else document.title=gameName[l];
   },[l,screen,s]);
   useLayoutEffect(()=>{
@@ -250,6 +255,21 @@ function App(){
     setMoreMenu(menu=>({category,parent,version:menu.version+1}));
     route("more");
   }
+  function openJustice(from:"journal"|"more"="journal"){
+    justiceOrigin.current=from;
+    nextLogPosition.current=null;
+    focusScreen.current=true;
+    setScreen("justice");
+  }
+  function closeJustice(){
+    if(justiceOrigin.current==="more"&&!hasCourtDecision(s)&&!inCustody(s)){
+      focusScreen.current=true;
+      setTab("more");
+      setScreen("game");
+    }else{
+      openJournal(live.current.life);
+    }
+  }
   function openAssets(from:"overview"|"funds"){
     setAssetStart(from);
     route("assets");
@@ -324,13 +344,22 @@ function App(){
     const current=live.current;
     if(current.life!==s)return;
     if(s.finished){setDialog("replay");return;}
+    if(screen==="justice"&&(pregnancyTurn||pregnancyNotice||s.lifeSystems.reproduction.naming)){
+      openJournal(s);
+      return;
+    }
+    if(!pregnancyTurn&&!pregnancyNotice&&!s.lifeSystems.reproduction.naming&&hasCourtDecision(s)){
+      openJustice();
+      return;
+    }
     if(!pregnancyTurn&&hasPendingStoryDecision(s)){
       route("journal");
       return;
     }
     const next=playYear(s);
     if(next===s){
-      route("journal");
+      if(screen==="justice")openJournal(s);
+      else route("journal");
       return;
     }
     const latestEvent = next.history.slice(s.history.length).filter(entry => entry.kind === "event" || entry.kind === "end" || entry.kind === "path").at(-1);
@@ -338,7 +367,10 @@ function App(){
     commit({...current,life:next});
     if(next.age>s.age)trackWebGameEvent("year_advanced");
     if(next.finished&&!s.finished)trackWebGameEvent("life_ended");
-    setTab("journal");
+    const {naming,notice,pregnancy}=next.lifeSystems.reproduction;
+    if(hasCourtDecision(next)&&!naming&&!notice&&!pregnancy?.gestation)openJustice();
+    else if(screen==="justice"&&(naming||notice||pregnancy?.gestation||next.finished))openJournal(next,true);
+    else setTab("journal");
   }
   function pregnancyAction(kind:PregnancyAction){
     const current=live.current;
@@ -409,7 +441,8 @@ function App(){
     close();
     openJournal(restored.life);
   }
-  const playLabel = pregnancyTurn?.[l] ?? (s.finished ? t("Нов живот","New life") : t("Следваща година","Next year"));
+  const playLabel = pregnancyTurn?.[l] ?? (s.finished ? t("Нов живот","New life")
+    : hasCourtDecision(s) ? t("Виж делото","Open criminal case") : t("Следваща година","Next year"));
   function navItem(k:Exclude<Tab,"workplace">) {
     const icon = k==="career" ? isSchoolAge(s.age) ? "school" : "bag" : k;
     const active=tab===k||(k==="career"&&tab==="workplace");
@@ -459,9 +492,11 @@ function App(){
           act(v => doPremiumAction(v, premiumProduct, id, premiumOwned, input, s.age));
           return live.current.life.history.slice(count).find(entry => entry.kind === "action");
         }}/>:
+       screen==="justice"?<JusticeScreen life={s} l={l} onBack={closeJustice} onAdvance={nextYear}
+        onChoose={id=>act(v=>doJusticeAction(v,id,s.age))}/>:
        screen==="avatar"?<AvatarCreator l={l} vip={vip || newVipSlot.current !== undefined} onVip={toggleTrialVip} nightAvailable={premiumOwned.includes("vampire")} onClose={cancelAvatarCreator} onStart={startWithAvatar}/>:
        screen==="album"?<Album {...menuProps} back s={s} archive={session.album} l={l}/>:
-       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")}/>:
+       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")} onJustice={()=>openJustice()}/>:
        tab==="career"?<Career s={s} l={l} onClose={closeMenu} onMaternityReturn={()=>act(v=>doMaternityReturn(v,s.age))} onWorkplace={()=>route("workplace")} onPremium={openPremium} onAction={id=>act(v=>doPathAction(v,id,s.age))}/>:
        tab==="workplace"?<Workplace s={s} l={l} onClose={closeMenu} onCareer={()=>route("career")} onPolitics={()=>openPremium("politics")} onAction={id=>act(v=>doPathAction(v,id,s.age))}/>:
        tab==="people"?<People {...menuProps} s={s} l={l} onFamily={()=>openMore("family","people")} onActivity={openPersonAction} onNight={id => openPremium("vampire", "game", id)}/>:
@@ -470,7 +505,7 @@ function App(){
        tab==="places"?<Places back onClose={()=>openMore()} closeLabel={t("Назад към Още","Back to More")}
         s={s} l={l} onVampire={()=>openPremium("vampire")} onHolidays={()=>openMore("holidays","places")} onMove={relocate}/>:
        tab==="more"?<More {...menuProps} key={moreMenu.version} life={s} l={l} initialCategory={moreMenu.category} animateEntry={slideMenu&&moreMenu.category===null}
-        onActivity={id=>act(v=>doLifeActivity(v,id,s.age))} onGiveUp={requestGiveUp} onJournal={()=>openJournal(live.current.life,true)} onAlbum={()=>openAlbum(true)} onPlaces={()=>route("places")}
+        onActivity={id=>act(v=>doLifeActivity(v,id,s.age))} onGiveUp={requestGiveUp} onJournal={()=>openJournal(live.current.life,true)} onAlbum={()=>openAlbum(true)} onPlaces={()=>route("places")} onJustice={()=>openJustice("more")}
         onAesthetics={()=>{setMoreMenu({...moreMenu,category:"aesthetics"});openPremium("aesthetics");}} onCategoryBack={moreMenu.category?backFromCategory:undefined} categoryBackLabel={categoryBackLabel}/>:
        <Album {...albumMenu} s={s} archive={session.album} l={l}/>}
     </main></div>
@@ -479,7 +514,7 @@ function App(){
         {navItem("career")}{navItem("people")}
         <button className="play-control" data-testid="advance" data-play-mode={pregnancyTurn ? "pregnancy" : "year"} onClick={nextYear}
           aria-label={playLabel} title={playLabel}>
-          <span className="play-face" aria-hidden="true"><PlaySymbol/></span><span>{s.finished || pregnancyTurn ? playLabel : "+1 " + t("година","year")}</span>
+          <span className="play-face" aria-hidden="true"><PlaySymbol/></span><span>{s.finished || pregnancyTurn || hasCourtDecision(s) ? playLabel : "+1 " + t("година","year")}</span>
         </button>
         {navItem("assets")}{navItem("more")}
       </div>
