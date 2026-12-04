@@ -1,4 +1,4 @@
-appId: com.georgicole.bglife.playtest
+appId: ${APP_ID}
 ---
 - scrollUntilVisible:
     element:

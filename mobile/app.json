@@ -17,7 +17,7 @@
     "backgroundColor": "#F9F5EB",
     "icon": "./assets/bulgarity-icon.png",
     "android": {
-      "package": "com.georgicole.bglife.playtest",
+      "package": "com.georgicole.bulgarity",
       "versionCode": 1,
       "predictiveBackGestureEnabled": true,
       "adaptiveIcon": {

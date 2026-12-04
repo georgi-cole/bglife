@@ -17,7 +17,7 @@ test -n "$app"
 echo "Installing $app"
 xcrun simctl install "$simulator" "$app"
 
-app_id=com.georgicole.bglife.playtest
+app_id=$(node -p 'require("./mobile/app.json").expo.ios.bundleIdentifier')
 maestro="$RUNNER_TEMP/maestro/bin/maestro"
 
 capture_failure() {
