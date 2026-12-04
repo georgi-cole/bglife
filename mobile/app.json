@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "BgLife Playtest",
+    "name": "Bulgarity",
     "slug": "bglife-native",
     "version": "0.1.0",
     "plugins": [
@@ -15,13 +15,13 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F9F5EB",
-    "icon": "./assets/bglife-icon.png",
+    "icon": "./assets/bulgarity-icon.png",
     "android": {
       "package": "com.georgicole.bglife.playtest",
       "versionCode": 1,
       "predictiveBackGestureEnabled": true,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/bglife-icon.png",
+        "foregroundImage": "./assets/bulgarity-icon.png",
         "backgroundColor": "#071426"
       }
     },

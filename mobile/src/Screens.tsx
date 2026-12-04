@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { getDocumentAsync } from "expo-document-picker";
 import { File, Paths } from "expo-file-system";
 import { isAvailableAsync, shareAsync } from "expo-sharing";
+import { backupFilename, gameName } from "../../src/brand.ts";
 import { hasStartedLife } from "../../src/engine.ts";
 import { deserialize, restoreSession, serialize, type Session } from "../../src/sessionCodec.ts";
 import { type Screens, useGame } from "./game";
@@ -26,7 +27,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
         <View style={styles.hero}>
           <Image source={cover} style={styles.heroImage} resizeMode="cover" accessible={false} />
           <View style={styles.wordmark}>
-            <Text accessibilityRole="header" style={styles.logo}>Bg<Text style={styles.logoAccent}>Life</Text></Text>
+            <Text accessibilityRole="header" style={styles.logo}>{gameName[language]}</Text>
             <Flag />
           </View>
         </View>
@@ -119,10 +120,10 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
     setFileError(null);
     try {
       if (!await isAvailableAsync()) throw new Error("File sharing unavailable");
-      const file = new File(Paths.cache, "BgLife-save.json");
+      const file = new File(Paths.cache, backupFilename);
       file.create({ overwrite: true });
       file.write(serialize(session));
-      await shareAsync(file.uri, { mimeType: "application/json", UTI: "public.json", dialogTitle: t("Резервно копие", "BgLife backup") });
+      await shareAsync(file.uri, { mimeType: "application/json", UTI: "public.json", dialogTitle: t("Резервно копие", "Bulgarity backup") });
     } catch {
       setFileError("export");
     } finally {
@@ -187,7 +188,7 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
           <Button label={t("Сподели резервно копие", "Share a backup")} secondary onPress={() => { void shareBackup(); }}
             disabled={working || saving || !hasStartedLife(session.life)} testID="share-backup" />
           {fileError && <Text accessibilityLiveRegion="polite" style={styles.error}>{fileError === "invalid"
-            ? t("Файлът не е съвместим запис на BgLife.", "This file isn’t a compatible BgLife save.")
+            ? t("Файлът не е съвместим запис на Булгарити.", "This file isn’t a compatible Bulgarity save.")
             : t("Копието не може да се сподели.", "Couldn’t share this backup.")}</Text>}
         </View>
       </ScrollView>
@@ -201,8 +202,7 @@ const styles = StyleSheet.create({
   hero: { borderRadius: 23, overflow: "hidden", backgroundColor: color.deep },
   heroImage: { width: "100%", aspectRatio: 1.2 },
   wordmark: { paddingHorizontal: 23, paddingTop: 10, paddingBottom: 16, flexDirection: "row", alignItems: "center", gap: 13 },
-  logo: { fontSize: 47, fontWeight: "900", letterSpacing: -1.7, color: color.paper, includeFontPadding: false },
-  logoAccent: { color: color.gold },
+  logo: { flexShrink: 1, fontSize: 39, fontWeight: "900", letterSpacing: -1.4, color: color.gold, includeFontPadding: false },
   actions: { gap: 10 },
   shortcuts: { flexDirection: "row", gap: 10 },
   shortcut: { flex: 1 },

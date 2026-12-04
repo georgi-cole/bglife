@@ -1,12 +1,12 @@
-# BgLife
+# Bulgarity / Булгарити
 
-BgLife follows one life from birth through age 131. Choose a birth city, make decisions between birthdays, and revisit the years in your journal. Lives born in Tryavna can follow the original age 16–26 storyline. The interface and story support Bulgarian and English.
+Bulgarity follows one life from birth through age 131. Choose a birth city, make decisions between birthdays, and revisit the years in your journal. Lives born in Tryavna can follow the original age 16–26 storyline. The interface and story support Bulgarian and English.
 
 ## Play the game
 
-[Play BgLife on GitHub Pages](https://georgi-cole.github.io/bglife/).
+[Play Bulgarity on GitHub Pages](https://georgi-cole.github.io/bglife/).
 
-Open **BgLife-Playable.html** at the top of the downloaded ZIP in a browser. When building from source, the same file is generated under **release/**. The release file includes the game, styles and both location illustrations. It works without a server or network connection. Mobile file viewers sometimes show a document preview, so use a browser or the locally served web build for playtesting.
+Open **BgLife-Playable.html** at the top of the downloaded ZIP in a browser. When building from source, the same file is generated under **release/**. The standalone filename is kept for players who replace an existing copy in place. The release file includes the game, styles and both location illustrations. It works without a server or network connection. Mobile file viewers sometimes show a document preview, so use a browser or the locally served web build for playtesting.
 
 The game saves in browser storage on the current device. Keep the same browser and address to resume. File-URL storage behaviour varies between browsers. A private window or clearing site data may erase a life.
 
@@ -95,7 +95,7 @@ Every new life starts at birth. Education is available through childhood, with f
 
 ## Native mobile playtest
 
-BgLife Mobile uses Expo SDK 58 and React Native. It shares the TypeScript simulation, avatar drawing, and JSON backup format with the browser game. This first playtest includes HomeHub, new lives in all 29 cities, the VIP preview avatar editor, the Journal, the Album, and offline SQLite saves. To bring a browser life over, download its backup from the browser game, then choose it in the native game's Settings and confirm the restore.
+Bulgarity on mobile uses Expo SDK 58 and React Native. It shares the TypeScript simulation, avatar drawing, and JSON backup format with the browser game. This first playtest includes HomeHub, new lives in all 29 cities, the VIP preview avatar editor, the Journal, the Album, and offline SQLite saves. To bring a browser life over, download its backup from the browser game, then choose it in the native game's Settings and confirm the restore.
 
 ```sh
 cd mobile
@@ -107,7 +107,9 @@ The Android command requires Android Studio's SDK and a device or emulator. On a
 
 The **BgLife native playtest** GitHub Actions workflow compiles an Android test APK and an iOS Simulator app. It verifies new-life creation, a birthday, and reopening the saved life, and exercises web backup import on Android in airplane mode. The test apps use `com.georgicole.bglife.playtest` as their identifier.
 
+Branding changes to the native wordmark, app name, and launcher icons use the Expo compatibility and bundle checks. Changes to native behavior, dependencies, app settings beyond branding, or device tests run the affected device suites on PRs ready for review. Both suites also run weekly and can be started manually.
+
 
 ## Supabase backend
 
-BgLife has a dedicated Supabase project for private save storage and optional anonymous gameplay analytics. The app keeps local saves as its default. Analytics are off until a player opts in. See [the Supabase setup notes](docs/SUPABASE.md) for what is stored, the privacy controls, and the limits of client-reported metrics.
+Bulgarity has a dedicated Supabase project for private save storage and optional anonymous gameplay analytics. The app keeps local saves as its default. Analytics are off until a player opts in. See [the Supabase setup notes](docs/SUPABASE.md) for what is stored, the privacy controls, and the limits of client-reported metrics.

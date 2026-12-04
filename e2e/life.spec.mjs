@@ -81,7 +81,11 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
 
   await page.goto("./");
   await expect(page.locator("html")).toHaveAttribute("lang", "bg");
+  await expect(page.getByRole("heading", { name: "Булгарити", exact: true })).toBeVisible();
+  await expect(page).toHaveTitle("Булгарити");
   await page.getByRole("button", { name: "Switch to English" }).tap();
+  await expect(page.getByRole("heading", { name: "Bulgarity", exact: true })).toBeVisible();
+  await expect(page).toHaveTitle("Bulgarity");
   await page.getByRole("button", { name: /^New life/ }).tap();
   await page.getByLabel("Name", { exact: true }).fill("Eva Petrova");
   await page.getByLabel("Birth city").selectOption("sofia");

@@ -17,17 +17,17 @@ def main():
         parser.error("Run npm run build before packaging.")
     source_names = [
         ".gitignore", "README.md", "capacitor.config.ts", "index.html",
-        "package.json", "package-lock.json", "tsconfig.json"
+        "package.json", "package-lock.json", "tsconfig.json", ".github/scripts/native-check-plan.mjs"
     ]
     sources = [project / filename for filename in source_names]
     for folder in ["scripts", "src", "public", "tests", "dist"]:
         sources.extend(sorted(p for p in (project / folder).rglob("*")
                               if p.is_file() and "__pycache__" not in p.parts))
-    archive = destination / "BgLife-First-Chapter.zip"
+    archive = destination / "Bulgarity-First-Chapter.zip"
     with ZipFile(archive, "w", ZIP_DEFLATED) as package:
         package.write(standalone, "BgLife-Playable.html")
         for source in sources:
-            package.write(source, "BgLife/" + source.relative_to(project).as_posix())
+            package.write(source, "Bulgarity/" + source.relative_to(project).as_posix())
     with ZipFile(archive) as package:
         failed_member = package.testzip()
         if failed_member is not None:

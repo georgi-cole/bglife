@@ -1,4 +1,5 @@
 import { avatarStages, defaultAvatar, defaultMaleAvatar, getAvatarLook, type AvatarPresentation, type AvatarTraits } from "./avatar.ts";
+import { gameName } from "./brand.ts";
 import type { WardrobeSelection } from "./premiumWardrobe.ts";
 
 import type { GameplayPack, WardrobePack } from "./premiumModel.ts";
@@ -43,7 +44,7 @@ export const storeCategories = [
 export const storeCopy = {
   title: t("Магазин", "Store"),
   heading: t("Какъв живот ти се живее?", "What kind of life will you live?"),
-  introduction: t("Нови кариери, истории и визии за твоя BgLife.", "New careers, stories and looks for your BgLife."),
+  introduction: t("Нови кариери, истории и визии за живота ти в Булгарити.", "New careers, stories and looks for your life in Bulgarity."),
   previewNote: t("Разгледай колекциите и пробвай сцените. Реалните покупки ще се появят след активиране в мобилния магазин.",
     "Explore the collections and try the scenes. Purchases will be available when the packs launch."),
   comingSoon: t("Покупките предстоят", "Purchases coming soon"),
@@ -72,7 +73,7 @@ const wardrobeEntrance = t("Профил → Гардероб. Пробвай в
 
 export const storeProducts: readonly StoreProduct[] = [
   {
-    id: "vip", category: "packs", name: t("BgLife VIP", "BgLife VIP"), accent: "#DBB47D",
+    id: "vip", category: "packs", name: t(gameName.bg + " VIP", gameName.en + " VIP"), accent: "#DBB47D",
     pitch: t("Върни се на важен рожден ден и виж какво става, когато избереш друг път.",
       "Return to a turning-point birthday and see where a different choice takes you."),
     features: [
