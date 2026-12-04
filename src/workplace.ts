@@ -4,6 +4,7 @@ import type { GameState, Text } from "./engine.ts";
 import { onMaternityLeave } from "./maternity.ts";
 import { limit, pathRoll, type PathAction, type PathResult } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
+import { politicalEmploymentBlock } from "./politicalOffice.ts";
 import { workScenarios, workTrack, type WorkContactId, type WorkEffect } from "./workplaceContent.ts";
 
 export type WorkplaceProgress = {
@@ -28,7 +29,7 @@ const contacts = ["boss", "colleague-1", "colleague-2"] as const;
 const startingWorkBond = (id: WorkContactId) => id === "boss" ? 55 : 50;
 
 function workplaceContext(s: GameState) {
-  if (onMaternityLeave(s)) return null;
+  if (onMaternityLeave(s) || politicalEmploymentBlock(s)) return null;
   const work = s.path?.work;
   const contract = work?.job;
   const job = contract && findJob(contract.city, contract.job);

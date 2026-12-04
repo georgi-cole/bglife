@@ -8,6 +8,7 @@ import { onMaternityLeave } from "./maternity.ts";
 import { pathRoll, type PathEvent } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
 import { closePoliticalYear, politicsView } from "./politicalCareer.ts";
+import { politicalOfficeDecision } from "./politicalOffice.ts";
 import { findClub, officeEmployer, offices, platforms, specialCareers } from "./specialCareerCatalog.ts";
 import {
   action, addPay, change, currentRole, initialSpecialProgress, range,
@@ -77,7 +78,7 @@ function promptKind(life: GameState): SpecialCareerId | undefined {
   if (!progress || life.finished || onMaternityLeave(life) || life.age < 18
     || progress.decision && life.age - progress.decision.age < 2) return undefined;
   const role = life.path?.work.job;
-  if (role?.special && role.tenure >= 12) return role.special.kind;
+  if (role?.special && role.tenure >= 12 && !(life.politicalOffice && role.special.kind === "politics")) return role.special.kind;
   if (progress.channel && progress.channel.followers >= 1500 && role?.special?.kind !== "politics") return "creator";
   return undefined;
 }
@@ -210,7 +211,7 @@ function progressEffects(before: SpecialContext["progress"], patch: Partial<Spec
 
 export type CareerDecision = {
   key: string; title: Text; situation: Text; employer: Text;
-  choices: { id: string; label: Text }[]; dismiss: string;
+  choices: { id: string; label: Text }[]; dismiss?: string;
 };
 
 function specialDecision(life: GameState): (CareerDecision & { actions: SpecialAction[] }) | null {
@@ -239,7 +240,7 @@ function specialDecision(life: GameState): (CareerDecision & { actions: SpecialA
   return { key: kind + "." + key, ...copy, employer, choices, dismiss: skip.id, actions: [...actions, skip] };
 }
 
-export const getSpecialDecision = (life: GameState): CareerDecision | null => specialDecision(life);
+export const getSpecialDecision = (life: GameState): CareerDecision | null => politicalOfficeDecision(life) ?? specialDecision(life);
 
 export function resolveSpecialAction(life: GameState, id: string): SpecialAction | undefined {
   const [, kind, mode] = id.split(".");

@@ -5,6 +5,7 @@ import { maternityPay, onMaternityLeave } from "./maternity.ts";
 import { average, limit, pathRoll, type PathAction, type PathEvent } from "./pathActions.ts";
 import { fields, legacyGenericJob, legacyLocalJobId, pathCities, pathMoney, pathText as t, type Field, type Job } from "./pathCatalog.ts";
 import { netMonthly, policy } from "./pathPolicy.ts";
+import { politicalEmploymentBlock } from "./politicalOffice.ts";
 import type { SpecialJob } from "./specialCareerTypes.ts";
 import type { WorkplaceProgress } from "./workplace.ts";
 
@@ -204,6 +205,7 @@ export function currentJobActions(s: GameState, work: EmploymentState): PathActi
 export function workView(s: GameState, work: EmploymentState) {
   if (onMaternityLeave(s)) return { actions: [], vacancies: [] };
   const actions = currentJobActions(s, work);
+  if (politicalEmploymentBlock(s)) return { actions: actions.filter(action => action.id === "work.leave"), vacancies: [] };
   const vacancies = s.age < MIN_YOUTH_AGE ? [] : pathCities[s.city].jobs.filter(job => s.age >= 18 || job.youth);
   if (s.age < MIN_YOUTH_AGE) return { actions, vacancies };
   const current = work.job;
@@ -310,7 +312,7 @@ export function insuranceView(s: GameState, work: EmploymentState) {
       },
     });
   }
-  if (s.age >= 18 && !work.job && !work.pension && !work.benefit) {
+  if (s.age >= 18 && !work.job && !work.pension && !work.benefit && !politicalEmploymentBlock(s)) {
     const separation = work.separation;
     actions.push({
       id: "insurance.unemployment", label: t("Регистрирай се и подай заявление до НОИ", "Register and apply for unemployment benefit"),
@@ -341,10 +343,15 @@ export function healthCoverage(s: GameState, work: EmploymentState): HealthCover
   return "own";
 }
 
+function payableContract(s: GameState, work: EmploymentState) {
+  return politicalEmploymentBlock(s) && work.job?.special?.kind !== "politics" ? null : work.job;
+}
+
 export function employmentIncome(s: GameState, work: EmploymentState) {
   const maternity = maternityPay(s, work);
-  const wage = work.job && !onMaternityLeave(s) ? activeMonths(work.job) * netMonthly(work.job.gross) : 0;
-  const benefit = work.benefit ? work.benefit.daily * WORKDAYS_PER_MONTH * work.benefit.months : 0;
+  const job = payableContract(s, work);
+  const wage = job && !onMaternityLeave(s) ? activeMonths(job) * netMonthly(job.gross) : 0;
+  const benefit = work.benefit && !politicalEmploymentBlock(s) ? work.benefit.daily * WORKDAYS_PER_MONTH * work.benefit.months : 0;
   const pension = work.pension ? work.pension.monthly * 12 : 0;
   const coverage = healthCoverage(s, work);
   const health = coverage === "own" ? 12 * policy.ownHealth
@@ -357,7 +364,7 @@ export function employmentIncome(s: GameState, work: EmploymentState) {
 }
 
 export function closeEmploymentYear(s: GameState, work: EmploymentState) {
-  const current = work.job;
+  const current = payableContract(s, work);
   const months = current ? activeMonths(current) : 0;
   const insuredGross = current ? Math.min(current.gross, policy.insuranceCeiling) : 0;
   const recent = [...Array<number>(12 - months).fill(0), ...Array<number>(months).fill(insuredGross)];
@@ -386,7 +393,7 @@ export function closeEmploymentYear(s: GameState, work: EmploymentState) {
         note: t("Виж „Осигуряване“, за да провериш дали имаш право на обезщетение.", "Check Social insurance to see if you qualify for benefits.") });
     }
   }
-  if (work.benefit) events.push({
+  if (work.benefit && !politicalEmploymentBlock(s)) events.push({
     id: "benefit-" + s.age, title: t("Обезщетение за безработица", "Unemployment benefit"),
     note: t("Обезщетението за " + work.benefit.months + " месеца е в годишния бюджет.",
       "The " + work.benefit.months + "-month benefit is included in your annual budget."),

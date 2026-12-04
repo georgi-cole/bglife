@@ -5,6 +5,7 @@ import { limit, pathRoll, type PathEvent } from "./pathActions.ts";
 import { pathCities, pathText as t } from "./pathCatalog.ts";
 import { netMonthly, policy } from "./pathPolicy.ts";
 import { politicalContacts, politicalExpertise, politicalListBacking, politicalPreparation, type CircleAction } from "./politicalConnections.ts";
+import { politicalEmploymentBlock, politicalMediaSummary, politicalReputationEffect } from "./politicalOffice.ts";
 import { agendas, officeEmployer, offices } from "./specialCareerCatalog.ts";
 import {
   action, change, currentRole, endsContract, euros, fundsRequired, needsFreeContract, range, signContract,
@@ -200,7 +201,7 @@ export function politicsView(ctx: SpecialContext): SpecialView {
         t("Встъпих в длъжност с мандат от " + office.years + " години.", "I took office for a " + office.years + "-year term."),
         { stats: { influence: 3 } }, signContract(ctx, { kind: "politics", office: pending.office, agenda: pending.agenda },
           executivePay(pending.office, ctx), office.years * 12, 55, pending.office === "council" ? 4 : 8)),
-        ctx.path.work.job ? needsFreeContract : office.local && pending.city !== life.city ? housingRequirement : eligibility(ctx, pending.office))] });
+        ctx.path.work.job ? needsFreeContract : politicalEmploymentBlock(life) ?? (office.local && pending.city !== life.city ? housingRequirement : eligibility(ctx, pending.office)))] });
   }
   const previous = politics.last;
   if (previous) cards.push({ id: "last", title: t("Последни избори", "Last election"),
@@ -232,6 +233,9 @@ export function politicsView(ctx: SpecialContext): SpecialView {
     });
   }
 
+  const media = politicalMediaSummary(life);
+  const coverage: SpecialCard | undefined = media ? { id: "political-media", title: t("Медийно внимание", "Media coverage"), detail: media } : undefined;
+  if (coverage) cards.push(coverage);
   cards.push(...politicalCircleCards(ctx));
   const work: SpecialCard[] = [];
   if (job) {
@@ -263,7 +267,7 @@ export function politicsView(ctx: SpecialContext): SpecialView {
         { label: t("Нетно на месец", "Net per month"), value: netMonthly(job.gross), money: true }],
       meters: [{ label: approval, value: politics.approval }, { label: integrity, value: politics.integrity }],
       actions: dutiesHere,
-    }, ...politicalCircleCards(ctx, true), { id: "mandate-exit", title: t("Мандат", "Mandate"), fold: true,
+    }, ...(coverage ? [coverage] : []), ...politicalCircleCards(ctx, true), { id: "mandate-exit", title: t("Мандат", "Mandate"), fold: true,
       actions: [action("politics", "work.resign", t("Подай оставка", "Resign from office"), () =>
         change(ctx, {}, t("Подадох оставка от публичната длъжност.", "I resigned from public office."), {}, endsContract(ctx)))],
     });
@@ -276,7 +280,7 @@ function electionResult(ctx: SpecialContext, campaign: Campaign): NonNullable<Po
   const roll = pathRoll(life, "vote." + office);
   const support = politics.standing * .38 + politics.integrity * .10 + progress.fame * .12
     + life.stats.influence * .09 + campaign.fieldwork * 2.5 + Math.min(8, Math.sqrt(campaign.funded / euros(30)))
-    + politicalExpertise(life) * .55
+    + politicalExpertise(life) * .55 + politicalReputationEffect(life)
     + (politics.service ? (politics.approval - 44) * .21 : 0) + (roll - .5) * 21
     + (campaign.runningMate && campaign.runningMate !== campaign.agenda ? 4 : 0);
   const result = { office, age: life.age };

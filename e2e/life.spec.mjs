@@ -9,6 +9,7 @@ import { weddingDecision } from "../src/journalDecisions.ts";
 import { familyRoll } from "../src/fertilityModel.ts";
 import { startPregnancyPlay } from "../src/pregnancyTimeline.ts";
 import { getWorkDecision } from "../src/workplace.ts";
+import { nextElectionAge } from "../src/politicalCareer.ts";
 import { personRelationship } from "../src/peopleIdentity.ts";
 import { serialize } from "../src/sessionCodec.ts";
 
@@ -632,6 +633,60 @@ test("special careers keep casting, the current role and side projects on distin
   expect(Number(await page.locator(".career-row").filter({ hasText: "Followers" }).locator("strong").textContent())).toBeGreaterThan(0);
   await page.getByTestId("open-workplace").tap();
   await expect(work.getByRole("heading", { name: "Under the Last Bridge" })).toBeVisible();
+});
+
+test("a political mandate blocks vacancies and requires a response to a bribe", async ({ page }) => {
+  let life = startCareerLife(newLife(1, defaultAvatar, "sofia"));
+  const apply = id => {
+    const next = doPathAction(life, "special.politics." + id);
+    expect(next).not.toBe(life);
+    life = next;
+  };
+  const ageTo = age => {
+    while (life.age < age && !life.finished) {
+      const next = playYear(life);
+      expect(next).not.toBe(life);
+      life = next;
+    }
+  };
+  for (let age = 16; age <= nextElectionAge(18, "council"); age++) {
+    ageTo(age);
+    apply("civic");
+    apply("volunteer");
+    if (age === 18) apply("run.council.independent");
+    if (age >= 18) apply("campaign.field");
+  }
+  apply("campaign.register");
+  apply("campaign.meeting");
+  apply("campaign.debate");
+  life = playYear(life);
+  expect(life.path.special.politics.last.won).toBe(true);
+  apply("swear.council");
+
+  await page.addInitScript(saved => {
+    localStorage.setItem("bglife.language", "en");
+    if (!localStorage.getItem("bglife.journal.v1")) localStorage.setItem("bglife.journal.v1", saved);
+  }, serialize({ life, album: [] }));
+  const resume = page.getByRole("button", { name: /^Continue/ });
+  await page.goto("./");
+  await resume.tap();
+  await page.locator('[data-tab="career"]').tap();
+  await expect(page.getByText("Other paid work is paused for the term in office.", { exact: true })).toBeVisible();
+  await page.getByTestId("open-workplace").tap();
+  await expect(page.getByText("Recognition 0% · Reputation 0", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Back to journal" }).tap();
+  await page.getByTestId("advance").tap();
+  const decision = page.getByTestId("work-decision");
+  await expect(decision.getByRole("heading", { name: "An envelope before the vote" })).toBeVisible();
+  await expect(decision.getByRole("button", { name: "Skip" })).toHaveCount(0);
+  await decision.getByRole("button", { name: "Decline and report it" }).tap();
+  await expect(decision).toHaveCount(0);
+  const reported = page.locator('[data-event-id="public-office.bribe.report"]');
+  await expect(reported).toBeVisible();
+  await page.reload();
+  await resume.tap();
+  await expect(decision).toHaveCount(0);
+  await expect(reported).toBeVisible();
 });
 
 test("politics lets a player meet a contact and find relevant degrees", async ({ page }) => {

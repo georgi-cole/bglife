@@ -25,6 +25,7 @@ export type PremiumAgendaEvent = {
 };
 
 export type OfficeSettlement = {
+  work?: "end";
   creator?: "cancel" | "suspend";
   actor?: "withdraw" | "defer";
   rentals?: "delegate" | "freeze";

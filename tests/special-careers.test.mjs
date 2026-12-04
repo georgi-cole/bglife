@@ -2,11 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { defaultAvatar, defaultMaleAvatar } from "../src/avatar.ts";
 import { decodeSave, doPathAction, doPremiumAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
-import { serviceMonths } from "../src/employment.ts";
+import { serviceMonths, workView } from "../src/employment.ts";
 import { pathBudget, pathOccupation } from "../src/lifePath.ts";
 import { nextElectionAge } from "../src/politicalCareer.ts";
 import { politicalExpertise } from "../src/politicalConnections.ts";
+import { politicalEmploymentBlock, politicalOfficeDecision } from "../src/politicalOffice.ts";
 import { premiumView } from "../src/premiumGameplay.ts";
+import { deserialize, serialize } from "../src/sessionCodec.ts";
 import { getSpecialDecision, specialCareerView } from "../src/specialCareers.ts";
 import { clubs } from "../src/specialCareerCatalog.ts";
 
@@ -14,6 +16,8 @@ const newCareerLife = (seed, city = "sofia", avatar = defaultAvatar) => startCar
 
 function toAge(life, age) {
   while (life.age < age && !life.finished) {
+    const prompt = politicalOfficeDecision(life);
+    if (prompt) life = act(life, prompt.choices.find(choice => /\.(report|answer|account)$/.test(choice.id)).id);
     const next = playYear(life);
     assert.notEqual(next, life, "Year must advance");
     life = next;
@@ -267,8 +271,41 @@ test("municipal election registration, voting, a paid term and the term end repl
   const voted = act(proposal, "special.politics.work.vote");
   assert.ok(voted.path.special.politics.approval > proposal.path.special.politics.approval);
   assert.ok(pathBudget(voted, voted.path).wage > 0);
-  const end = toAge(voted, voted.age + 4);
+  assert.ok(politicalEmploymentBlock(voted));
+  assert.equal(workView(voted, voted.path.work).vacancies.length, 0);
+  const priorSave = { ...voted };
+  delete priorSave.politicalOffice;
+  replay(priorSave);
+  const resumed = deserialize(serialize({ life: priorSave, album: [] })).life;
+  assert.deepEqual(resumed.history, priorSave.history);
+  assert.equal(resumed.politicalOffice.from, priorSave.commands.length);
+  replay(resumed);
+  const firstHeadline = playYear(voted);
+  assert.ok(firstHeadline.politicalOffice.visibility > 0);
+  assert.ok(firstHeadline.politicalOffice.reputation > 0);
+  const decision = politicalOfficeDecision(firstHeadline);
+  assert.equal(decision.key, "public-office.bribe." + firstHeadline.age);
+  assert.equal(decision.dismiss, undefined);
+  assert.equal(playYear(firstHeadline), firstHeadline);
+  const reported = act(firstHeadline, "public-office.bribe.report");
+  assert.equal(reported.cash, firstHeadline.cash);
+  assert.ok(reported.path.special.politics.integrity > firstHeadline.path.special.politics.integrity);
+  const accepted = act(firstHeadline, "public-office.bribe.accept");
+  assert.ok(accepted.cash > firstHeadline.cash);
+  assert.ok(accepted.path.special.politics.integrity < firstHeadline.path.special.politics.integrity);
+  assert.equal(doPathAction(accepted, "public-office.bribe.accept"), accepted);
+  replay(accepted);
+  const resigned = act(accepted, "special.politics.work.resign");
+  assert.equal(politicalEmploymentBlock(resigned), undefined);
+  const exposed = playYear(resigned);
+  assert.ok(exposed.politicalOffice.reputation < 0);
+  assert.ok(exposed.history.some(entry => entry.id === "public-office.exposed"));
+  assert.ok(politicalOfficeDecision(exposed)?.key.startsWith("public-office.scandal."));
+  replay(exposed);
+  const end = toAge(reported, voted.age + 4);
   assert.equal(end.path.work.job, null);
+  assert.equal(politicalEmploymentBlock(end), undefined);
+  assert.ok(workView(end, end.path.work).vacancies.length > 0);
   assert.equal(end.path.special.politics.service, 4);
   assert.ok(end.history.some(item => item.id === "special.politics.term-end"));
   replay(end);

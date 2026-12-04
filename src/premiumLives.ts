@@ -3,6 +3,7 @@ import type { NewLifeDraft } from "./lifeProfile.ts";
 import { startFamilyDrama } from "./familyDrama.ts";
 import { startPregnancyPlay } from "./pregnancyTimeline.ts";
 import { startFamilyEvents } from "./reproduction.ts";
+import { startPoliticalOversight } from "./politicalOffice.ts";
 import type { Session } from "./sessionCodec.ts";
 
 export const vipSlotIds = [0, 1, 2] as const;
@@ -19,7 +20,7 @@ function slotsFor(session: Session): LifeSlots {
 }
 
 function ready(life: GameState) {
-  return startFamilyDrama(startPregnancyPlay(startFamilyEvents(startCareerLife(continueLife(life)))));
+  return startPoliticalOversight(startFamilyDrama(startPregnancyPlay(startFamilyEvents(startCareerLife(continueLife(life))))));
 }
 
 function archived(album: GameState[], life: GameState, keep?: GameState) {
@@ -116,6 +117,7 @@ function replayPrefix(life: GameState, index: number) {
     ...life,
     lifespanStart: keep(life.lifespanStart),
     careerFrom: keep(life.careerFrom),
+    politicalOffice: life.politicalOffice && life.politicalOffice.from <= index ? life.politicalOffice : undefined,
     commands: life.commands.slice(0, index),
     lifeSystems: { ...life.lifeSystems, reproduction: { ...life.lifeSystems.reproduction,
       familyEventsFrom: keep(familyEventsFrom), familyPlayFrom: keep(familyPlayFrom) } },

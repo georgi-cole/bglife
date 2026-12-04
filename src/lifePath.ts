@@ -3,6 +3,8 @@ import { closeEmploymentYear, employmentIncome, findJob, insuranceView, startEmp
 import { limit, type PathAction, type PathEvent } from "./pathActions.ts";
 import { onMaternityLeave } from "./maternity.ts";
 import { pathCities, pathMoney, pathText as t } from "./pathCatalog.ts";
+import { politicalEmploymentBlock } from "./politicalOffice.ts";
+import { activePoliticalOffice } from "./premiumPolitics.ts";
 import { closeSchoolYear, moveSchool, schoolView, startSchool, type SchoolState } from "./school.ts";
 import { closeUniversityYear, startUniversity, universityCosts, universityView, type UniversityState } from "./university.ts";
 import { resolveWorkplaceAction } from "./workplace.ts";
@@ -29,6 +31,7 @@ export function studying(s: GameState) {
 }
 
 export function hasSteadyIncome(s: GameState) {
+  if (politicalEmploymentBlock(s) && activePoliticalOffice(s)) return true;
   if (!s.path) return s.career !== "student";
   const job = s.path.work.job;
   return Boolean(s.path.work.pension || (job && (job.monthsLeft ?? 12) >= 12));
@@ -39,6 +42,8 @@ export function pathOccupation(s: GameState): Text | null {
   const path = s.path;
   if (!path || s.age < 7) return null;
   const masculine = s.avatar?.presentation === "male";
+  const mandate = politicalEmploymentBlock(s) && activePoliticalOffice(s);
+  if (mandate) return mandate;
   if (path.work.job) return specialOccupation(s, path.work.job) ?? findJob(path.work.job.city, path.work.job.job)?.title ?? t("На работа", "Employed");
   if (path.work.pension) return t(masculine ? "Пенсионер" : "Пенсионерка", "Pensioner");
   if (path.university.student && !path.university.student.paused) return t(masculine ? "Студент" : "Студентка", "University student");
@@ -55,6 +60,10 @@ export function pathActionBlock(s: GameState, action: Pick<PathAction<unknown>, 
   if (s.path?.used.includes(action.id)) return t("Вече е направено тази година.", "Already done this year.");
   if (action.id.startsWith("special.") && onMaternityLeave(s))
     return t("Тази дейност е паузирана по време на майчинство.", "This activity is paused during maternity leave.");
+  if (/^special\.(actor|athlete)\.(sign\.|work\.(?!leave$)|event\.)/.test(action.id)) {
+    const block = politicalEmploymentBlock(s);
+    if (block) return block;
+  }
   return action.blocked;
 }
 

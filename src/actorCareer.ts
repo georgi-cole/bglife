@@ -4,6 +4,7 @@ import { onMaternityLeave } from "./maternity.ts";
 import { limit, pathRoll, type PathEvent } from "./pathActions.ts";
 import { pathCities, pathText as t } from "./pathCatalog.ts";
 import { netMonthly, policy } from "./pathPolicy.ts";
+import { politicalEmploymentBlock } from "./politicalOffice.ts";
 import { actingMedia, actingProjects, findProject, type Project } from "./specialCareerCatalog.ts";
 import {
   action, change, currentRole, endsContract, euros, independentPay, needsAdult, needsFreeContract,
@@ -148,7 +149,7 @@ export function closeActorYear(ctx: SpecialContext) {
   const { life, progress } = ctx;
   const actor = progress.actor;
   const job = currentRole(ctx, "actor");
-  const completed = job && job.monthsLeft !== null && job.monthsLeft <= 12 && !onMaternityLeave(life);
+  const completed = job && job.monthsLeft !== null && job.monthsLeft <= 12 && !onMaternityLeave(life) && !politicalEmploymentBlock(life);
   const project = completed && actorProject(job.special.project, job.city);
   const events: PathEvent[] = [];
   const gross = actor.licenses.filter(license => license.until >= life.age).reduce((sum, license) => sum + license.gross, 0);
