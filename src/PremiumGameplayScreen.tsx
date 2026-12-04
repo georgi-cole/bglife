@@ -2,7 +2,9 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { AvatarPortrait } from "./AvatarPortrait.tsx";
 import { MenuTitle } from "./ui.tsx";
 import type { GameState, Memory } from "./engine.ts";
-import { looksComparison, looksNeedsAppearanceApproval } from "./premiumLooks.ts";
+import { getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval } from "./premiumLooks.ts";
+import { wardrobeItemsFor, type HairLengthFilter, type WardrobeSlot } from "./premiumWardrobe.ts";
+import { WardrobeFilters } from "./WardrobeFilters.tsx";
 import { premiumView } from "./premiumGameplay.ts";
 import { archiveLifeSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, vipSlots, type VipSlot } from "./premiumLives.ts";
 import { findStoreProduct } from "./premiumStore.ts";
@@ -99,7 +101,12 @@ function ActionDetail({ action, life, l, product, owned, onAction, onStore, onAp
 export function PremiumGameplayScreen({ product, initialAction, session, l, playtest, onClose, onStore, onAction, onSession, onNewSlot, onAppearanceApproval }: Props) {
   const life = session.life;
   const definition = findStoreProduct(product);
+  const wardrobe = definition?.category === "wardrobe" ? definition : undefined;
+  const [slot, setSlot] = useState<WardrobeSlot>("hair");
+  const [length, setLength] = useState<HairLengthFilter>("all");
   const { actions, facts } = premiumView(life, product);
+  const pieceIds = wardrobe && new Set(wardrobeItemsFor(wardrobe.presentation, slot, length).map(piece => piece.id as string));
+  const visibleActions = pieceIds ? actions.filter(action => pieceIds.has(action.id)) : actions;
   const [selected, setSelected] = useState<string | undefined>(initialAction);
   const [receipt, setReceipt] = useState<Memory>();
   const heading = useRef<HTMLHeadingElement | null>(null);
@@ -117,8 +124,15 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
     </section>}
     {receipt && <p role="status" className="store-outcome">{receipt.text[l]}</p>}
     {life.finished && <p>{t("Този живот е завършен. Дневникът остава в албума.", "This life has ended. The journal stays in the album.")}</p>}
-    {actions.length > 0 && <div className="store-panel premium-actions">
-      {actions.map(action => <div key={action.id}>
+    {wardrobe && <div className="store-panel">
+      <div className="store-preview-portrait" style={{ background: wardrobe.accent }}>
+        <AvatarPortrait look={getLifeAvatarLook(life)} label={t("Текуща визия", "Current look")} />
+      </div>
+      <WardrobeFilters l={l} slot={slot} length={length}
+        onSlot={value => { setSlot(value); setSelected(undefined); }} onLength={setLength} />
+    </div>}
+    {visibleActions.length > 0 && <div className="store-panel premium-actions">
+      {visibleActions.map(action => <div key={action.id}>
         <button className="store-choice" type="button" aria-expanded={selected === action.id} data-testid={"premium-action-" + action.id}
           onClick={() => { setSelected(selected === action.id ? undefined : action.id); setReceipt(undefined); }}>{action.label[l]}</button>
         {selected === action.id && <ActionDetail {...{action, life, l, product, onStore, onAppearanceApproval}} owned={playtest}

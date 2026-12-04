@@ -149,7 +149,13 @@
 }
 .store-chip[aria-pressed="true"] { background: #245041; color: #fffbed; border-color: #245041; }
 .store-piece-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
-.store-piece { text-align: start; }
+.store-piece { display: flex; align-items: center; gap: .45rem; text-align: start; }
+.wardrobe-filters { display: grid; gap: .45rem; }
+.wardrobe-sections { padding-bottom: .45rem; border-bottom: 1px solid #d0d9cc; }
+.wardrobe-lengths .store-chip { font-weight: 650; }
+.wardrobe-swatch {
+  width: 1.05rem; height: 1.05rem; flex: none; border: 1px solid #aeb8ac; border-radius: 50%;
+}
 
 @media (min-width: 610px) {
   .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

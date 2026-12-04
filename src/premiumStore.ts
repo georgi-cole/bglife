@@ -59,9 +59,13 @@ export const storeCopy = {
 } as const;
 
 const wardrobeFeatures = [
-  t("4 прически, 2 форми на очите и 2 форми на устните", "4 hairstyles, 2 eye shapes and 2 lip shapes"),
-  t("2 грима и 2 тоалета за смесване с останалите елементи", "2 makeup looks and 2 outfits to mix with other pieces"),
-  t("Всички 12 елемента са достъпни от 13 г. до старост", "All 12 pieces are wearable from age 13 through elderhood"),
+  t("Къси, средни, дълги и прибрани прически, включително къдрици и дредове",
+    "Short, medium, long, and tied styles, including curls and locs"),
+  t("10 цветови ефекта, включително балеаж, кичури и двуцветно боядисване",
+    "10 color options, including balayage, highlights, and split dye"),
+  t("Гримове, 5 очни линии и 5 вида мигли за комбиниране", "Makeup looks, 5 eyeliners, and 5 lash styles to mix and match"),
+  t("8 аксесоара, 2 тоалета и отделни форми за очи и устни", "8 accessories, 2 outfits, and independent eye and lip shapes"),
+  t("Елементите могат да се носят от 13 г.", "Pieces can be worn from age 13"),
 ];
 const wardrobeEntrance = t("Профил → Гардероб. Пробвай всеки елемент и съчетай няколко в една визия.",
   "Profile → Wardrobe. Try every piece and mix several in a single look.");
@@ -226,15 +230,15 @@ export const storeProducts: readonly StoreProduct[] = [
   {
     id: "after-eight-female", category: "wardrobe", presentation: "female", accent: "#F3C4B5",
     name: t("София след 8 · Женска", "Sofia After 8 · Women’s"),
-    pitch: t("Копринени вълни, сливов акцент и две визии за вечер в града.",
-      "Silk waves, a touch of plum and two looks for a night in the city."),
+    pitch: t("От френско каре до дълги пластове с балеаж. Довърши визията с очна линия, мигли и бижута.",
+      "Go from a French bob to long balayage layers. Finish the look with liner, lashes, and jewelry."),
     features: wardrobeFeatures, entrance: wardrobeEntrance,
   },
   {
     id: "after-eight-male", category: "wardrobe", presentation: "male", accent: "#C8D9ED",
     name: t("София след 8 · Мъжка", "Sofia After 8 · Men’s"),
-    pitch: t("Характерна прическа, мек опушен акцент и градски силуети.",
-      "A distinct haircut, subtle smoked accents and two city silhouettes."),
+    pitch: t("Къс кроп, къдрици или дълги дредове. Добави цвят, опушен грим и аксесоари.",
+      "Try a short crop, curls, or long locs. Add color, smoky makeup, and accessories."),
     features: wardrobeFeatures, entrance: wardrobeEntrance,
   },
 ];

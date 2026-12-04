@@ -4,7 +4,7 @@ import { avatarPalettes, defaultAvatar, defaultMaleAvatar, getAvatarLook, getAva
 import { drawAvatar } from "../src/avatarArt.ts";
 import { decodeSave, doAction, doPremiumAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
 import { applyLooks, currentWardrobe, getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, looksPrice, looksView, wearWardrobe } from "../src/premiumLooks.ts";
-import { wardrobeCollections } from "../src/premiumWardrobe.ts";
+import { wardrobeCollections, wardrobeSlots } from "../src/premiumWardrobe.ts";
 
 function character(age = 45, avatar = defaultAvatar) {
   return { ...newLife(783128, avatar, "sofia"), age, cash: 200_000 };
@@ -88,7 +88,7 @@ test("wardrobe saves exact collection pieces and allows mixing without rewriting
         assert.equal(getLifeAvatarLook(life).wardrobe[item.slot], item.id);
         assert.equal(wearWardrobe(life, life.premium.aesthetics, item.id, presentation === "female" ? "male" : "female"), null);
       }
-      assert.equal(Object.keys(currentWardrobe(life)).length, 5);
+      assert.equal(Object.values(currentWardrobe(life)).filter(Boolean).length, Object.keys(wardrobeSlots).length);
       assert.deepEqual(life.avatar, base.avatar);
     }
   }
@@ -154,6 +154,25 @@ test("normal game commands check each entitlement and reconstruct the visible lo
   assert.equal(aged.age, 19);
   assert.equal(getLifeAvatarLook(aged).procedures.lips, 0);
   assert.equal(getLifeAvatarLook(aged).wardrobe.makeup, "plum-line");
+});
+
+test("wardrobe commands persist a mixed look and remove an individual piece", () => {
+  let life = startCareerLife(newLife(783128, defaultAvatar, "sofia"));
+  while (life.age < 18) life = playYear(life);
+  const product = "after-eight-female";
+  const pieces = {
+    hair: "xxl-waves", hairColor: "mocha-balayage", liner: "emerald-cut", lashes: "cat-eye-clusters",
+    hairAccessory: "pearl-barrette", jewelry: "gold-hoops",
+  };
+  assert.equal(doPremiumAction(life, product, pieces.hairColor, []), life);
+  for (const id of Object.values(pieces)) life = doPremiumAction(life, product, id, [product]);
+  const reloaded = decodeSave(encodeSave(life));
+  assert.ok(reloaded);
+  for (const [slot, id] of Object.entries(pieces)) assert.equal(currentWardrobe(reloaded)[slot], id);
+  const changed = doPremiumAction(reloaded, product, pieces.lashes, [product]);
+  assert.equal(currentWardrobe(changed).lashes, undefined);
+  assert.equal(currentWardrobe(changed).liner, pieces.liner);
+  assert.equal(currentWardrobe(playYear(changed)).hairColor, pieces.hairColor);
 });
 
 test("incompatible hair offers two before-and-after styles with one charge and restores the original hair", () => {

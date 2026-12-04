@@ -1,5 +1,9 @@
 import type { AvatarLook, AvatarStage, AvatarTraits } from "./avatar.ts";
-import { wardrobeEyes, wardrobeHair, wardrobeLips, wardrobeMakeup, wardrobeOutfits } from "./premiumAvatarArt.ts";
+import {
+  wardrobeEyes, wardrobeHair, wardrobeHairColors, wardrobeLashes, wardrobeLiners,
+  wardrobeLips, wardrobeMakeup, wardrobeOutfits,
+} from "./premiumAvatarArt.ts";
+import type { WardrobeId } from "./premiumWardrobe.ts";
 
 export type AvatarPaint = string | {
   kind: "linear";
@@ -209,8 +213,26 @@ function drawClothing(ctx: AvatarPainter, look: AvatarLook, pose: Pose, chin: nu
   }
 }
 
-function drawEye(ctx: AvatarPainter, look: AvatarLook, makeup?: typeof wardrobeMakeup[keyof typeof wardrobeMakeup]) {
+type EyeMakeup = {
+  liner: string; lineWeight: number; shadow?: string; shimmer?: string;
+};
+
+const eyeCorners = {
+  round: [10, 0], almond: [11, -1], upturned: [11, -3], hooded: [11, -1], downturned: [11, 2], narrow: [11, -1],
+  "soft-almond": [11.5, -1.8], "open-round": [10.5, -.8], "level-gaze": [11.8, -.8], "deep-set": [11, -.6],
+} as const;
+
+function drawEye(ctx: AvatarPainter, look: AvatarLook, makeup?: EyeMakeup) {
+  const shape = look.wardrobe?.eyes ?? look.traits.eyes;
   const eye = look.wardrobe?.eyes ? wardrobeEyes[look.wardrobe.eyes] : eyes[look.traits.eyes];
+  if (makeup?.shadow) {
+    glow(ctx, 1, -5.8, 11, makeup.shadow, .86);
+    glow(ctx, 6, -2.6, 8, makeup.shadow, .38);
+  }
+  if (makeup?.shimmer) {
+    line(ctx, "M-8-4Q-4-7 1-7", makeup.shimmer + "AE", 1.15);
+    ctx.fillEllipse(-5, -7, .65, .65, makeup.shimmer);
+  }
   const aperture = eye.lid + eye.bottom;
   ctx.fillPath(aperture, gradient(0, -5, 0, 6, "#e0c9b9", "#fff1da"));
   ctx.save();
@@ -223,7 +245,27 @@ function drawEye(ctx: AvatarPainter, look: AvatarLook, makeup?: typeof wardrobeM
   ctx.restore();
   line(ctx, eye.lid, mix(look.skin, makeup?.liner ?? "#30222a", .83), makeup?.lineWeight ?? (look.makeup ? 1.95 : 1.4));
   line(ctx, eye.lid + eye.bottom, mix(look.skin, "#43252e", .66), .65);
-  if (look.procedures?.lashes) {
+  const liner = look.wardrobe?.liner ? wardrobeLiners[look.wardrobe.liner] : undefined;
+  const lashes = look.wardrobe?.lashes ? wardrobeLashes[look.wardrobe.lashes] : undefined;
+  if (liner || lashes) {
+    if (liner) line(ctx, eye.lid, liner.color, liner.weight);
+    if (lashes?.band) line(ctx, eye.lid, lashes.color, lashes.band);
+    ctx.save();
+    const [outerX, outerY] = eyeCorners[shape];
+    ctx.translate(outerX, outerY);
+    if (liner) {
+      if (liner.smudge) {
+        line(ctx, "M-12 1.5Q-4 4 2 .3", liner.color + "68", 2.4);
+        glow(ctx, -2, -2, 6, liner.color, .3);
+      }
+      if (liner.fill) ctx.fillPath(liner.fill, liner.color);
+      if (liner.shimmer) line(ctx, liner.wing, liner.shimmer, liner.weight + 1);
+      line(ctx, liner.wing, liner.color, liner.weight * .78);
+    }
+    if (lashes) line(ctx, lashes.fringe, lashes.color, lashes.weight);
+    ctx.restore();
+  }
+  if (look.procedures?.lashes && !lashes) {
     line(ctx, "M7-2.1Q9.3-3.4 10.4-6.2M9.2-.8Q11.1-2 13.1-4.7M10.6.1Q12.4-.5 14-2.2",
       mix(look.skin, makeup?.liner ?? "#30222a", .9), 1.3);
   }
@@ -291,6 +333,7 @@ function drawFace(ctx: AvatarPainter, look: AvatarLook, pose: Pose) {
     makeup?.lipStrength ?? (look.makeup ? .71 : male ? .27 : .43));
   ctx.fillPath(mouth.outline, gradient(0, -6, 0, 8, mix(lip, "#63383e", .22), lip, mix(lip, "#f2b0a0", .43)));
   line(ctx, mouth.seam, mix(lip, "#442834", .57), .92);
+  if (makeup && "gloss" in makeup) line(ctx, "M-4 3.8Q-.4 5.3 4 3.5", makeup.gloss + "CE", 1.35);
   ctx.restore();
 
   if (look.upperLines > 0) {
@@ -308,6 +351,108 @@ function drawFace(ctx: AvatarPainter, look: AvatarLook, pose: Pose) {
   ctx.strokePath(face, contour, 1.1);
 }
 
+const hairColorTips: Partial<Record<WardrobeId<"hair"> | AvatarTraits["hair"], number>> = {
+  "silk-wave": 153, "velvet-bob": 104, "city-layers": 132, "low-knot": 74,
+  "french-bob": 101, "collarbone-lob": 132, "midi-blowout": 134, "butterfly-layers": 162,
+  "xxl-waves": 170, "twin-braids": 155, "curly-wolf": 112, "coily-halo": 120, "shoulder-locs": 150,
+  "loose-curtains": 77, "low-ponytail": 139, "mid-flow": 94,
+  bob: 104, curls: 106, ponytail: 112, waves: 142, bangs: 113,
+};
+
+function hairDye(look: AvatarLook, hair: string, light: string) {
+  if (!look.wardrobe?.hairColor) return undefined;
+  const dye = wardrobeHairColors[look.wardrobe.hairColor];
+  const tip = hairColorTips[look.wardrobe.hair ?? look.traits.hair] ?? 46;
+  const root = dye.root ?? hair;
+  const shade = dye.shade;
+  const tipShade = mix(shade, dye.light, .53);
+  let fill: AvatarPaint;
+  switch (dye.mode) {
+    case "balayage":
+      fill = gradient(0, -7, 0, tip, root, root, shade, tipShade);
+      break;
+    case "rooted":
+      fill = gradient(0, -14, 0, tip * .70, root, shade, dye.light);
+      break;
+    case "dip":
+      fill = gradient(0, tip * .52, 0, tip, hair, hair, shade, tipShade);
+      break;
+    case "split":
+      fill = gradient(-11, 0, 13, 0, root, root, shade, shade);
+      break;
+    default:
+      fill = gradient(-48, -12, 54, tip, mix(shade, dye.light, .3), shade, mix(root, "#241D2B", .32));
+      break;
+  }
+  const strand = dye.mode === "balayage" || dye.mode === "rooted" || dye.mode === "dip"
+    ? gradient(0, 0, 0, tip, mix(light, root, .66), mix(shade, dye.light, .42), dye.light)
+    : dye.mode === "split" ? gradient(-18, 0, 18, 0, "#7D728F", "#7D728F", dye.light, dye.light)
+    : dye.light;
+  const ribbons = dye.mode === "ribbons" ? 3.8 : dye.mode === "babylights" ? .85 : dye.mode === "balayage" ? 2 : 1.2;
+  return { fill, strand, ribbons, mode: dye.mode };
+}
+
+function drawHairAccessory(ctx: AvatarPainter, accessory: WardrobeId<"hairAccessory"> | undefined) {
+  switch (accessory) {
+    case "satin-ribbon":
+      ctx.fillPath("M28 11Q10 1 11-10Q24-16 32 6Q42-13 57-9Q59 1 39 13L50 35L41 31L38 38L29 17L21 32L9 33Q17 19 28 11Z",
+        gradient(18, -10, 47, 34, "#EEA0B2", "#A63659", "#532239"));
+      ctx.fillEllipse(32, 10.5, 5, 4.2, "#762D4A");
+      line(ctx, "M14-7Q24-7 30 8M35 8Q46-5 54-5M33 14Q41 26 43 29", "#F8B8C6", 1.1);
+      break;
+    case "pearl-barrette":
+      line(ctx, "M24 13Q36 15 50 24", "#916742", 7);
+      line(ctx, "M24 12Q36 14 50 23", "#F5CB83", 4.8);
+      for (const [x, y] of [[25, 12], [30, 13], [35, 15], [40, 17], [45, 20], [50, 23]]) {
+        ctx.fillEllipse(x, y, 2.9, 2.9, "#FFF2DF");
+        ctx.fillEllipse(x - .5, y - .7, .9, .9, "#FFFFFF");
+      }
+      break;
+    case "zigzag-band": {
+      const band = "M-48 21L-45 12L-40 15L-35 5L-29 9L-22 0L-15 5L-7-2L1 3L9-2L16 5L23 1L30 9L36 6L41 15L46 13L50 23";
+      line(ctx, band, "#412740", 5.5);
+      line(ctx, band, "#BE6F95", 2.5);
+      break;
+    }
+    case "crystal-pins":
+      line(ctx, "M-50 24L-26 16M-48 31L-30 23", "#A6A7BA", 2.7);
+      ctx.fillPath("M-43 15l4 4 4-2-2 4 3 4-5-1-3 4-.3-5-4-3 5-.5ZM-34 25l2.5 2.5 3.5-.3-1.6 3.2 1.3 3.2-3.5-.5-2.7 2-.4-3.4-2.8-2 3.3-.9Z", "#C9DFFF");
+      ctx.fillEllipse(-41, 21, 1.3, 1.3, "#FFF8F3");
+      break;
+  }
+}
+
+function drawJewelry(ctx: AvatarPainter, jewelry: WardrobeId<"jewelry"> | undefined, eyeY: number) {
+  if (!jewelry) return;
+  ctx.save();
+  ctx.translate(0, eyeY);
+  if (jewelry === "tortoise-frames") {
+    const glasses = "M-39-5Q-35-11-18-10Q-6-10-4-4L-6 7Q-8 12-21 12Q-33 12-36 7ZM39-5Q35-11 18-10Q6-10 4-4L6 7Q8 12 21 12Q33 12 36 7ZM-5-3Q0-8 5-3M-39-5l-6-1m84 1 6-1";
+    ctx.fillPath(glasses, "#FFDC953C");
+    line(ctx, glasses, "#432832", 3);
+    line(ctx, "M-36-7l5-2m6-1h5m21 4 3 1m13-5h5m7 1 5 2m-71 10 2 4m68 0 2-4", "#CE8A4F", 1.55);
+  } else {
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side, 1);
+      ctx.translate(45, 18);
+      if (jewelry === "gold-hoops") {
+        line(ctx, "M-1 0C8-1 9 10 4 15C-1 20-6 11-4 5Q-3 2-1 0Z",
+          gradient(-4, 0, 6, 13, "#FFF1B2", "#CB8B48", "#FADD91"), 2.7);
+      } else if (jewelry === "silver-cuffs") {
+        line(ctx, "M-3-7Q4-8 7-5M-3-3Q4-4 7-1M-3 1Q4 0 7 3",
+          gradient(-3, 0, 8, 0, "#AAA6C5", "#FFF4EF", "#A496AB"), 2.4);
+      } else {
+        line(ctx, "M0 0Q5 2 4 10", "#E0AA61", 1.9);
+        ctx.fillEllipse(0, 0, 2.1, 2.2, "#FFF2D3");
+        ctx.fillEllipse(4, 13, 3.6, 4.7, gradient(2, 9, 6, 17, "#FFFFED", "#F0D8D0", "#AA8598"));
+      }
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
 function drawPortrait(ctx: AvatarPainter, look: AvatarLook) {
   const pose = poses[look.stage.id];
   const chin = pose.top + faces[look.traits.face].length * pose.y;
@@ -318,17 +463,21 @@ function drawPortrait(ctx: AvatarPainter, look: AvatarLook) {
     : look.stage.id === "baby" ? (look.traits.hair === "part" ? babyHair.part : babyHair.crop)
     : haircuts[look.traits.hair];
 
+  const dye = hairDye(look, hair, litHair);
   drawBackdrop(ctx);
   ctx.save();
   ctx.translate(90, pose.top);
   ctx.scale(pose.x, pose.y);
   if (look.procedures?.extensions) {
     const extensionShape = "M-40 38C-58 47-58 73-57 92Q-57 120-70 142Q-78 160-59 174Q-58 157-44 153C-32 144-37 110-39 97ZM42 37C59 48 61 73 58 99Q52 126 69 146Q79 161 59 175Q58 158 44 153C33 143 38 108 41 96Z";
-    ctx.fillPath(extensionShape, gradient(-46, 46, 63, 162, litHair, hair, shadedHair));
+    ctx.fillPath(extensionShape, dye?.fill ?? gradient(-46, 46, 63, 162, litHair, hair, shadedHair));
     line(ctx, "M-54 89Q-45 109-55 133Q-62 146-61 158M53 87Q42 112 52 139Q60 148 61 161",
-      mix(hair, "#e3d8cc", .18 + look.gray * .18), 1.25);
+      dye?.strand ?? mix(hair, "#e3d8cc", .18 + look.gray * .18), 1.25);
   }
-  if (style.back) ctx.fillPath(style.back, gradient(-38, 2, 39, 124, hair, shadedHair));
+  if (style.back) {
+    ctx.fillPath(style.back, dye?.fill ?? gradient(-38, 2, 39, 124, hair, shadedHair));
+    if (dye) ctx.fillPath(style.back, "#241D2B30");
+  }
   ctx.restore();
 
   drawClothing(ctx, look, pose, chin);
@@ -336,11 +485,27 @@ function drawPortrait(ctx: AvatarPainter, look: AvatarLook) {
   ctx.translate(90, pose.top);
   ctx.scale(pose.x, pose.y);
   drawFace(ctx, look, pose);
-  ctx.fillPath(style.front, gradient(-45, -17, 49, 98, litHair, hair, shadedHair));
+  ctx.fillPath(style.front, dye?.fill ?? gradient(-45, -17, 49, 98, litHair, hair, shadedHair));
   line(ctx, style.front, mix(hair, "#2b2128", .68), 1.2);
-  for (const strand of style.strands) {
-    line(ctx, strand, mix(litHair, "#e3d8cc", look.gray * .68), look.gloss ? 1.4 : 1.05);
+  if (dye) {
+    ctx.save();
+    ctx.clip(style.front);
+    for (const strand of style.strands) {
+      ctx.setOpacity(dye.mode === "ribbons" || dye.mode === "babylights" ? .64 : .43);
+      line(ctx, strand, dye.strand, dye.ribbons);
+      if (dye.mode === "ribbons") {
+        ctx.setOpacity(.84);
+        line(ctx, strand, dye.strand, .95);
+      }
+    }
+    ctx.restore();
+  } else {
+    for (const strand of style.strands) {
+      line(ctx, strand, mix(litHair, "#e3d8cc", look.gray * .68), look.gloss ? 1.4 : 1.05);
+    }
   }
+  drawHairAccessory(ctx, look.wardrobe?.hairAccessory);
+  drawJewelry(ctx, look.wardrobe?.jewelry, pose.eyes);
   ctx.restore();
 }
 

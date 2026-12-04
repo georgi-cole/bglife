@@ -2,7 +2,9 @@ import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { AvatarPortrait } from "./AvatarPortrait.tsx";
 import type { AvatarTraits } from "./avatar.ts";
 import { findStoreProduct, storeCategories, storeCopy, storePortrait, storeProducts, wardrobeStages, type StoreCategory, type StoreProduct, type StoreProductId } from "./premiumStore.ts";
-import { toggleWardrobePiece, wardrobeCollections, wardrobeOpeningLook, wardrobeSlots, type WardrobeSelection, type WardrobeSlot } from "./premiumWardrobe.ts";
+import { toggleWardrobePiece, wardrobeItemsFor, wardrobeOpeningLook, type HairLengthFilter, type WardrobeSelection, type WardrobeSlot } from "./premiumWardrobe.ts";
+import { wardrobeHairColors, wardrobeLiners } from "./premiumAvatarArt.ts";
+import { WardrobeFilters } from "./WardrobeFilters.tsx";
 import type { Language } from "./session.ts";
 import { Icon, MenuTitle, type IconName } from "./ui.tsx";
 import vipImage from "../public/art/home-stara-planina.webp";
@@ -71,9 +73,10 @@ function PreviewScene({ product, l }: { product: Pack; l: Language }) {
 function WardrobeTryOn({ product, l, avatar, age }: { product: Collection; l: Language; avatar: AvatarTraits | null; age: number }) {
   const [previewAge, setPreviewAge] = useState(age >= 13 ? age : 25);
   const [selectedSlot, setSelectedSlot] = useState<WardrobeSlot>("hair");
+  const [length, setLength] = useState<HairLengthFilter>("all");
   const [look, setLook] = useState<WardrobeSelection>(wardrobeOpeningLook[product.presentation]);
   const portrait = storePortrait(product.presentation, avatar, previewAge, look);
-  const pieces = wardrobeCollections[product.presentation].filter(piece => piece.slot === selectedSlot);
+  const pieces = wardrobeItemsFor(product.presentation, selectedSlot, length);
   return (
     <section className="store-panel store-try-on" aria-labelledby="store-wardrobe-title">
       <h2 id="store-wardrobe-title"><Icon name="sparkle" size={17} />{storeCopy.tryOn[l]}</h2>
@@ -87,16 +90,18 @@ function WardrobeTryOn({ product, l, avatar, age }: { product: Collection; l: La
           {stage.id === "elder" ? (l === "bg" ? "Възрастен" : "Elder") : stage.label[l]}
         </button>)}
       </fieldset>
-      <fieldset className="store-options">
-        <legend>{l === "bg" ? "Елементи" : "Pieces"}</legend>
-        {(Object.keys(wardrobeSlots) as WardrobeSlot[]).map(slot => <button type="button" className="store-chip" key={slot}
-          aria-pressed={slot === selectedSlot} onClick={() => setSelectedSlot(slot)}>{wardrobeSlots[slot][l]}</button>)}
-      </fieldset>
+      <WardrobeFilters l={l} slot={selectedSlot} length={length} onSlot={setSelectedSlot} onLength={setLength} />
       <div className="store-piece-grid">
-        {pieces.map(piece => <button type="button" className="store-chip store-piece" key={piece.id}
-          aria-pressed={look[piece.slot] === piece.id} onClick={() => setLook(current => toggleWardrobePiece(current, piece))}>
-          {piece.name[l]}
-        </button>)}
+        {pieces.map(piece => {
+          const dye = piece.slot === "hairColor" ? wardrobeHairColors[piece.id] : undefined;
+          const liner = piece.slot === "liner" ? wardrobeLiners[piece.id].color : undefined;
+          const swatch = dye ? `linear-gradient(120deg, ${dye.root ?? dye.shade}, ${dye.light})` : liner;
+          return <button type="button" className="store-chip store-piece" key={piece.id} data-testid={"wardrobe-piece-" + piece.id}
+            aria-pressed={look[piece.slot] === piece.id} onClick={() => setLook(current => toggleWardrobePiece(current, piece))}>
+            {swatch && <span aria-hidden="true" className="wardrobe-swatch" style={{ background: swatch }} />}
+            {piece.name[l]}
+          </button>;
+        })}
       </div>
       <button type="button" className="store-secondary" onClick={() => setLook({})}>{storeCopy.resetLook[l]}</button>
     </section>

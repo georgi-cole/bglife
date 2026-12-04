@@ -4,7 +4,9 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { AvatarTraits } from "../../src/avatar.ts";
 import { findStoreProduct, storeCategories, storeCopy, storePortrait, storeProducts, wardrobeStages, type StoreCategory, type StoreProduct } from "../../src/premiumStore.ts";
-import { toggleWardrobePiece, wardrobeCollections, wardrobeOpeningLook, wardrobeSlots, type WardrobeSelection, type WardrobeSlot } from "../../src/premiumWardrobe.ts";
+import { toggleWardrobePiece, wardrobeItemsFor, wardrobeOpeningLook, type HairLengthFilter, type WardrobeSelection, type WardrobeSlot } from "../../src/premiumWardrobe.ts";
+import { wardrobeHairColors, wardrobeLiners } from "../../src/premiumAvatarArt.ts";
+import { WardrobeFilters } from "./WardrobeFilters";
 import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
 import { useGame, type Screens } from "./game";
@@ -107,6 +109,7 @@ function PackScene({ product, l }: { product: Pack; l: Language }) {
 function TryOn({ product, l, avatar, age }: { product: Collection; l: Language; avatar: AvatarTraits | null; age: number }) {
   const [previewAge, setPreviewAge] = useState(age >= 13 ? age : 25);
   const [slot, setSlot] = useState<WardrobeSlot>("hair");
+  const [length, setLength] = useState<HairLengthFilter>("all");
   const [look, setLook] = useState<WardrobeSelection>(wardrobeOpeningLook[product.presentation]);
   const portrait = storePortrait(product.presentation, avatar, previewAge, look);
 
@@ -122,14 +125,12 @@ function TryOn({ product, l, avatar, age }: { product: Collection; l: Language; 
           label={stage.id === "elder" ? (l === "bg" ? "Възрастен" : "Elder") : stage.label[l]}
           selected={portrait.stage.id === stage.id} onPress={() => setPreviewAge(stage.previewAge)} />)}
       </View>
-      <View style={base.row} accessibilityRole="radiogroup" accessibilityLabel={l === "bg" ? "Елементи" : "Pieces"}>
-        {(Object.keys(wardrobeSlots) as WardrobeSlot[]).map(key => <Chip key={key} label={wardrobeSlots[key][l]}
-          selected={key === slot} onPress={() => setSlot(key)} />)}
-      </View>
+      <WardrobeFilters l={l} slot={slot} length={length} onSlot={setSlot} onLength={setLength} />
       <View style={base.row}>
-        {wardrobeCollections[product.presentation].filter(piece => piece.slot === slot).map(piece =>
+        {wardrobeItemsFor(product.presentation, slot, length).map(piece =>
           <Chip key={piece.id} label={piece.name[l]} selected={look[piece.slot] === piece.id}
-            onPress={() => setLook(current => toggleWardrobePiece(current, piece))} />)}
+            swatch={piece.slot === "hairColor" ? wardrobeHairColors[piece.id].light : piece.slot === "liner" ? wardrobeLiners[piece.id].color : undefined}
+            testID={"wardrobe-piece-" + piece.id} onPress={() => setLook(current => toggleWardrobePiece(current, piece))} />)}
       </View>
       <Button label={storeCopy.resetLook[l]} secondary onPress={() => setLook({})} />
     </View>
