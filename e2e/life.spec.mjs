@@ -128,7 +128,11 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
   await expect(page).toHaveTitle("Bulgarity");
   await page.getByRole("button", { name: /^New life/ }).tap();
   await page.getByLabel("Name", { exact: true }).fill("Eva Petrova");
-  await page.getByLabel("Birth city").selectOption("sofia");
+  await page.getByLabel("Birth city").tap();
+  const cities = page.getByRole("dialog", { name: "Choose a city" });
+  await cities.getByRole("searchbox", { name: "Search cities" }).fill("Sofia");
+  await cities.getByRole("button", { name: "Sofia", exact: true }).tap();
+  await expect(page.getByLabel("Birth city")).toHaveText("Sofia");
   await page.getByRole("button", { name: "Start life" }).tap();
 
   const age = page.getByTestId("chapter-age");
@@ -139,7 +143,9 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
   await expect(age).toHaveText(/^1(?!\d)/);
   const firstYear = page.locator('[data-life-year="1"]');
   await expect(firstYear).toBeVisible();
-  const firstYearEvents = firstYear.locator("ul");
+  const firstYearEvents = firstYear.locator(":scope > ul.life-entries");
+  const peopleUpdates = firstYear.getByText("Updates from people", { exact: true });
+  await expect(peopleUpdates).toBeVisible();
   const firstYearText = await firstYearEvents.innerText();
   await advance.tap();
   await expect(age).toHaveText(/^2(?!\d)/);
@@ -150,6 +156,7 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
   await resume.tap();
   await expect(age).toHaveText(/^2(?!\d)/);
   await expect(firstYearEvents).toHaveText(firstYearText, { useInnerText: true });
+  await expect(peopleUpdates).toBeVisible();
   await expect(page.locator('[data-life-year="2"]')).toBeVisible();
 
   await page.evaluate(() => localStorage.setItem("bglife.journal.v1", "invalid save"));
@@ -784,4 +791,29 @@ test("a partner offers four amounts and a breakup requires confirmation", async 
   await page.getByRole("button", { name: "Back to People" }).tap();
   await expect(page.getByRole("heading", { name: "Former partners" })).toBeVisible();
   await expect(page.locator('[data-person="appMatch"]')).toContainText("Relationship ended at age " + life.age);
+});
+
+test("creator keeps the draft while previewing the character at an older age", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("bglife.language", "en");
+    const getValues = crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues = values => {
+      if (values instanceof Uint32Array && values.length === 1) { values[0] = 108; return values; }
+      return getValues(values);
+    };
+  });
+  await page.goto("./");
+  await page.getByRole("button", { name: /^New life/i }).tap();
+  const name = page.getByLabel("Name", { exact: true });
+  await name.fill("Eva Petrova");
+  await page.getByRole("button", { name: /^Appearance/ }).tap();
+  const editor = page.getByRole("dialog", { name: "Appearance" });
+  await editor.getByRole("button", { name: "Teen", exact: true }).tap();
+  await expect(editor.getByRole("img", { name: "Character portrait" })).toHaveAttribute("data-avatar-stage", "teen");
+  await editor.getByRole("button", { name: "Done" }).tap();
+  await expect(name).toHaveValue("Eva Petrova");
+  await expect(page.locator(".setup-baby")).toHaveAttribute("data-avatar-stage", "baby");
+  await page.getByRole("button", { name: "Start life", exact: true }).tap();
+
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^0(?!\d)/);
 });

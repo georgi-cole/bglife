@@ -1,0 +1,34 @@
+import { Canvas, Path } from "@shopify/react-native-skia";
+
+const paths = {
+  career: "M2 9l10-5 10 5-10 5L2 9Zm4 2v5q6 5 12 0v-5m3-1v6",
+  people: "M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM4 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1",
+  assets: "M3 7h17q1 0 1 1v11H3q-1 0-1-1V8q0-1 1-1Zm0 0V5l14-2v4m4 5h-6v4h6m-4-2h1",
+  more: "M4 12h1m6 0h1m6 0h1",
+  play: "M8 5l11 7-11 7V5Z",
+  journal: "M5 3h13a1 1 0 0 1 1 1v16H6q-2 0-2-2V4q0-1 1-1Zm3 1v13m3-8h5m-5 4h4m-9 4h13",
+  wardrobe: "M10 7a2 2 0 1 1 3 2l-1 1v2m0 0 9 5q1 1 0 2H3q-1-1 0-2l9-5Z",
+  appearance: "M12 2c0 6-2 8-8 8 6 0 8 2 8 8 0-6 2-8 8-8-6 0-8-2-8-8ZM5 15v6m-3-3h6m12-5v7m-3-3h6",
+  justice: "M12 4v15m-4 0h8M3 8h18M6 8l-3 6h6L6 8Zm12 0-3 6h6l-3-6Z",
+  agenda: "M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-11 5h6",
+  night: "M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z",
+  store: "M4 8h16l1 13H3L4 8Zm4 0V6a4 4 0 1 1 8 0v2",
+  settings: "M3 6h18M3 12h18M3 18h18M7 3v6m10 0v6m-7 0v6",
+  home: "M3 11 12 3l9 8M5 10v11h14V10m-9 11v-7h4v7",
+  activity: "M3 11h5l2-6 4 14 2-8h5",
+  heart: "M12 20 4 12a5 5 0 1 1 8-6 5 5 0 1 1 8 6l-8 8Z",
+  place: "M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Zm0-10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+  bank: "m2 8 10-5 10 5H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20",
+  vehicle: "m4 10 2-5h12l2 5m-16 0h16l1 3v5H3v-5l1-3Zm2 8v3m12-3v3M6 14h2m8 0h2",
+  chevron: "M9 5l7 7-7 7",
+} as const;
+
+export type LifeIconName = keyof typeof paths;
+
+export function LifeIcon({ name, tint, size = 22 }: { name: LifeIconName; tint: string; size?: number }) {
+  const scale = size / 24;
+  return <Canvas accessible={false} style={{ width: size, height: size }}>
+    <Path path={paths[name]} transform={[{ scale }]} color={tint} style={name === "play" ? "fill" : "stroke"}
+      strokeWidth={name === "more" ? 2.5 : 1.65} strokeCap="round" strokeJoin="round" />
+  </Canvas>;
+}

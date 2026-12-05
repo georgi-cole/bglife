@@ -21,6 +21,7 @@ import { activePoliticalOffice } from "../../src/premiumPolitics.ts";
 import type { SpecialCard, SpecialCareerId } from "../../src/specialCareerTypes.ts";
 import { type Screens, useGame } from "./game";
 import { CityPicker } from "./NewLifeScreen";
+import { LifeIcon } from "./LifeIcon";
 import { base, Button, Chip, color, money, town, translation } from "./ui";
 
 type ActionsProps = { actions: Pick<PathAction<unknown>, "id" | "label" | "blocked">[]; onAct: (id: string) => void };
@@ -138,11 +139,6 @@ function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { 
       <Meter title={t("Представяне", "Performance")} value={work.contract.performance}/>
     </View>
     <View style={base.card}>
-      <Text accessibilityRole="header" style={base.section}>{t("Задачи", "Tasks")}</Text>
-      <ActionList actions={work.tasks} onAct={onAct}/>
-      {work.tasks.every(action => life.path?.used.includes(action.id)) && <Text style={base.muted}>{t("Задачите за тази година са изпълнени.", "This year’s tasks are complete.")}</Text>}
-    </View>
-    <View style={base.card}>
       <Text accessibilityRole="header" style={base.section}>{t("Екип", "Team")}</Text>
       {work.team.map(person => {
         const key = work.key + person.id;
@@ -150,8 +146,12 @@ function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { 
         return <View style={styles.group} key={key} testID={"work-contact-" + person.id}>
           <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} style={styles.contact}
             onPress={() => setContact(open ? null : key)}>
-            <Text style={base.section}>{person.name[language]}</Text>
-            <Text style={base.muted}>{person.id === "boss" && t("Шеф · ", "Supervisor · ")}{person.role[language]}</Text>
+            <View style={styles.contactIcon}><LifeIcon name={person.id === "boss" ? "career" : "people"} tint={color.green} /></View>
+            <View style={styles.contactName}>
+              <Text style={base.section}>{person.name[language]}</Text>
+              <Text style={base.muted}>{person.id === "boss" && t("Шеф · ", "Supervisor · ")}{person.role[language]}</Text>
+            </View>
+            <Text accessible={false} style={styles.contactArrow}>{open ? "−" : "+"}</Text>
           </Pressable>
           {open && <>
             <Meter title={t("Отношения", "Relationship")} value={person.bond}/>
@@ -159,6 +159,11 @@ function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { 
           </>}
         </View>;
       })}
+    </View>
+    <View style={base.card}>
+      <Text accessibilityRole="header" style={base.section}>{t("Задачи", "Tasks")}</Text>
+      <ActionList actions={work.tasks} onAct={onAct}/>
+      {work.tasks.every(action => life.path?.used.includes(action.id)) && <Text style={base.muted}>{t("Задачите за тази година са изпълнени.", "This year’s tasks are complete.")}</Text>}
     </View>
     <View style={base.card}>
       <Button label={t("Трудов договор", "Employment contract")} secondary onPress={() => setContract(!contract)}/>
@@ -287,7 +292,7 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
     <View style={base.row}>
       <Chip label={life.age < 18 ? t("Даскало", "Education") : t("Кариера", "Career")} selected={!currentWork}
         onPress={() => navigation.setParams({ section: "career" })}/>
-      {!maternity && (currentWork || work?.job || politicalEmploymentBlock(life)) && <Chip label={t("Работа", "Work")} selected={currentWork}
+      {!maternity && (currentWork || work?.job || politicalEmploymentBlock(life)) && <Chip label={t("Работа", "Work")} testID="open-workplace" selected={currentWork}
         onPress={() => navigation.setParams({ section: "work" })}/>}
     </View>
     {feedback && <Text accessibilityLiveRegion="polite" style={styles.feedback}>{feedback}</Text>}
@@ -324,7 +329,10 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
 const styles = StyleSheet.create({
   highlight: { backgroundColor: "#EEF1E5", borderColor: "#BBC9AA" },
   action: { gap: 4 },
-  contact: { justifyContent: "center", minHeight: 47 },
+  contact: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10 },
+  contactName: { flex: 1, gap: 2 },
+  contactIcon: { width: 38, height: 38, borderRadius: 11, backgroundColor: "#DAE9DE", alignItems: "center", justifyContent: "center" },
+  contactArrow: { color: color.green, fontWeight: "700", fontSize: 20, paddingRight: 4 },
   group: { padding: 9, backgroundColor: "#EFF2EB", borderRadius: 9, gap: 7 },
   meter: { gap: 5 },
   fact: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 6 },

@@ -1,0 +1,111 @@
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { getAvatarStage, type AvatarLook } from "../../src/avatar.ts";
+import type { GameState } from "../../src/engine.ts";
+import type { Language } from "../../src/sessionCodec.ts";
+import { Avatar } from "./Avatar";
+import { LifeIcon, type LifeIconName } from "./LifeIcon";
+import { ageLabel, color, lifeName, money, town, translation } from "./ui";
+
+const meters = [
+  ["health", "Здраве", "Health", "#94D1A8"],
+  ["looks", "Визия", "Looks", "#EDA7A9"],
+  ["joy", "Радост", "Joy", "#EDC175"],
+  ["brains", "Ум", "Brains", "#A9BDDF"],
+  ["influence", "Влияние", "Influence", "#C6AEED"],
+] as const;
+
+export function JournalProfile({ life, language, look, archived, onAppearance }: {
+  life: GameState;
+  language: Language;
+  look: AvatarLook;
+  archived: boolean;
+  onAppearance?: () => void;
+}) {
+  const name = lifeName(life, language);
+  const city = town(life.city, language);
+  const stage = getAvatarStage(life.age).label[language];
+  const portrait = <View style={[styles.portrait, life.premium?.vip?.frame && styles.vipFrame]}><Avatar look={look} size={48} /></View>;
+  return <View style={[styles.banner, life.premium?.vip?.theme && styles.vipTheme]}>
+    <View style={styles.bannerInner}>
+      <View style={styles.identity}>
+        {onAppearance ? <Pressable onPress={onAppearance} accessibilityRole="button"
+          accessibilityLabel={translation(language, "Промени външния вид", "Change appearance")}
+          testID="open-wardrobe" style={({ pressed }) => [styles.portraitButton, pressed && styles.pressed]}>
+          {portrait}
+        </Pressable> : portrait}
+        <View style={styles.nameplate}>
+          <Text testID="current-name" style={styles.name}>{name}</Text>
+          <View style={styles.profileLine}>
+            <Text testID="current-age" accessibilityLiveRegion="polite" style={styles.profileDetail}>{ageLabel(life.age, language)}</Text>
+            <Text style={styles.profileDetail}>· {city}</Text>
+          </View>
+          {archived && <Text style={styles.profileDetail}>{translation(language, "От албума", "From the album")} · {stage}</Text>}
+        </View>
+        <Text style={styles.wallet} accessibilityLabel={translation(language, "Наличност", "Balance") + " " + money(life.cash, language)}>
+          {money(life.cash, language)}
+        </Text>
+      </View>
+      <View style={styles.meters}>
+        {meters.map(([stat, bg, en, tint]) => {
+          const label = translation(language, bg, en);
+          const value = life.stats[stat];
+          return <View key={stat} accessible accessibilityRole="progressbar" accessibilityLabel={label}
+            accessibilityValue={{ min: 0, max: 100, now: value }} style={styles.meter}>
+            <View style={styles.track}>
+              <View style={[styles.fill, { backgroundColor: tint, width: value + "%" }]} />
+            </View>
+            <Text style={styles.meterText}>{label} <Text style={styles.meterValue}>{value}</Text></Text>
+          </View>;
+        })}
+      </View>
+    </View>
+  </View>;
+}
+
+type DockItem = { label: string; icon: LifeIconName; onPress: () => void; testID?: string; disabled?: boolean; featured?: boolean };
+
+export function JournalDock({ items }: { items: DockItem[] }) {
+  return <View style={styles.dockSurface}>
+    <View style={styles.dock}>
+      {items.map(item => <Pressable key={item.icon} testID={item.testID} accessibilityRole="button"
+        accessibilityLabel={item.label} accessibilityState={{ disabled: item.disabled }} onPress={item.onPress} disabled={item.disabled}
+        style={({ pressed }) => [styles.dockItem, item.featured && styles.featuredItem, pressed && styles.pressed, item.disabled && styles.disabled]}>
+        <View style={item.featured ? styles.playBadge : styles.dockBadge}>
+          <LifeIcon name={item.icon} tint={item.featured ? color.deep : color.green} size={item.featured ? 24 : 21} />
+        </View>
+        <Text style={[styles.dockLabel, item.featured && styles.featuredLabel]}>{item.label}</Text>
+      </Pressable>)}
+    </View>
+  </View>;
+}
+
+const styles = StyleSheet.create({
+  banner: { backgroundColor: color.deep, borderBottomWidth: 1, borderColor: "#4D695B" },
+  bannerInner: { width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 15, paddingVertical: 11, gap: 10 },
+  vipTheme: { backgroundColor: "#352E49" },
+  identity: { flexDirection: "row", alignItems: "center", gap: 10 },
+  portraitButton: { minWidth: 48, minHeight: 48 },
+  portrait: { borderRadius: 11, overflow: "hidden", backgroundColor: "#29483F" },
+  vipFrame: { borderColor: color.gold, borderWidth: 2 },
+  nameplate: { flex: 1, gap: 2 },
+  name: { color: color.surface, fontSize: 18, fontWeight: "800", letterSpacing: -0.25 },
+  profileLine: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 4 },
+  profileDetail: { color: "#D7E4D9", fontSize: 13, lineHeight: 16 },
+  wallet: { color: color.gold, maxWidth: "32%", fontSize: 15, fontWeight: "800", textAlign: "right", fontVariant: ["tabular-nums"] },
+  meters: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  meter: { flexGrow: 1, flexBasis: "17%", minWidth: 47, gap: 3 },
+  meterText: { color: "#DBE7DF", fontSize: 11, lineHeight: 15 },
+  meterValue: { color: color.surface, fontWeight: "800", fontVariant: ["tabular-nums"] },
+  track: { height: 4, backgroundColor: "#49675C", borderRadius: 4, overflow: "hidden" },
+  fill: { height: "100%", borderRadius: 4 },
+  dockSurface: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: color.line, backgroundColor: color.surface },
+  dock: { width: "100%", maxWidth: 580, alignSelf: "center", flexDirection: "row", alignItems: "stretch", paddingHorizontal: 4, paddingVertical: 5 },
+  dockItem: { flex: 1, minWidth: 48, minHeight: 52, alignItems: "center", justifyContent: "center", gap: 3, paddingHorizontal: 2 },
+  dockBadge: { height: 28, alignItems: "center", justifyContent: "center" },
+  featuredItem: { flex: 1.15 },
+  playBadge: { minWidth: 48, minHeight: 34, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: color.gold },
+  dockLabel: { textAlign: "center", color: color.green, fontWeight: "700", fontSize: 11, lineHeight: 14 },
+  featuredLabel: { fontWeight: "900", color: color.deep },
+  pressed: { opacity: 0.72 },
+  disabled: { opacity: 0.46 },
+});

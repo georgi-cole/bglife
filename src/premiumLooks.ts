@@ -267,6 +267,20 @@ export function looksComparison(life: GameState, id: string) {
   };
 }
 
+export function wardrobeComparison(life: GameState, presentation: AvatarPresentation, id: string) {
+  const piece = wardrobeCollections[presentation].find(item => item.id === id);
+  if (!piece) return null;
+  const wardrobe = life.premium?.aesthetics?.wardrobe ?? emptyLooks.wardrobe;
+  const appearanceAge = vampireAppearanceAge(life, life.premium?.vampire);
+  const previewAge = Math.max(appearanceAge, 13);
+  const options = { appearanceAge: previewAge };
+  return {
+    appearanceAge, previewAge, equipped: wardrobe[piece.slot] === piece.id,
+    before: getLifeAvatarLook(life, options),
+    after: getLifeAvatarLook(life, { ...options, wardrobe: toggleWardrobePiece(wardrobe, piece) }),
+  };
+}
+
 export function currentWardrobe(life: GameState): WardrobeSelection {
   const stage = getAvatarStage(life.age);
   return fitWardrobe(life.premium?.aesthetics?.wardrobe, life.avatar?.presentation ?? "female", stage) ?? {};
