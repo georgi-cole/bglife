@@ -185,3 +185,18 @@
 
 .premium-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .premium-compare canvas { max-width: 100%; }
+
+.appearance-preview {
+  background: radial-gradient(ellipse at 50% 0%, #3b5f50, #262b36 82%);
+}
+.appearance-preview .store-preview-portrait { max-width: 13rem; margin-inline: auto; }
+.appearance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: .55rem; }
+.appearance-action {
+  display: grid; place-items: center; align-content: start; gap: .32rem; min-width: 0;
+  background: #283237; border: 1px solid #536a60; border-radius: .75rem; padding: .5rem;
+  color: var(--ink); text-align: center; font-weight: 720; font-size: .79rem; overflow-wrap: anywhere;
+}
+.appearance-action canvas { width: min(100%, 5rem); height: auto; border-radius: .45rem; }
+.appearance-action > svg { margin-block: .9rem; color: var(--gold); }
+.appearance-action small { color: #b6dfb6; }
+.choice-sheet .premium-action-detail { margin: 0; border: 0; }

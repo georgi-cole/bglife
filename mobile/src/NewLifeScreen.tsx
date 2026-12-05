@@ -1,27 +1,47 @@
-import { doPremiumAction } from "../../src/engine.ts";
-import { createLifeInSlot } from "../../src/premiumLives.ts";
-import { useMemo, useState } from "react";
-import {
-  FlatList, Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch,
-  Text, TextInput, View,
-} from "react-native";
+import { useEffect, useMemo, useState } from "react";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { FlatList, Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView,
+  StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import {
-  avatarPalettes, avatarPresets, getAvatarLook, type AvatarPresentation, type AvatarTraits,
-} from "../../src/avatar.ts";
+import { getAvatarLook, type AvatarPresentation, type AvatarTraits } from "../../src/avatar.ts";
 import { cities, cityIds, type City } from "../../src/cities.ts";
-import { automaticAppearance, generatedName, talents, validName, type Talent } from "../../src/lifeProfile.ts";
+import { doPremiumAction } from "../../src/engine.ts";
+import { automaticAppearance, bilingualName, generatedName, talents, validName, type Talent } from "../../src/lifeProfile.ts";
+import { lifeDraw } from "../../src/mortality.ts";
+import { createLifeInSlot, type VipSlot } from "../../src/premiumLives.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
 import { type Screens, useGame } from "./game";
+import { NewbornAppearance } from "./NewbornAppearance";
 import { base, Button, Chip, color, labels, town, translation } from "./ui";
 
 const presentations = ["female", "male"] as const;
 const talentIds = Object.keys(talents) as Talent[];
+const talentIcons: Record<Talent, string> = {
+  none: "○", music: "♪", sport: "◉", craft: "✦", technology: "⌘", languages: "Aa",
+};
 
-function newbornAppearance(sex: AvatarPresentation, seed: number) {
-  return getAvatarLook(automaticAppearance(sex, seed), 0).traits;
+type Draft = {
+  seed: number;
+  city: City;
+  name: string;
+  presentation: AvatarPresentation;
+  talent: Talent;
+  vip: boolean;
+  nightInheritance: boolean;
+  edited: Partial<Record<AvatarPresentation, AvatarTraits>>;
+};
+
+const pausedDrafts = new Map<VipSlot | "active", Draft>();
+
+function newDraft(random = false): Draft {
+  const seed = Math.floor(Math.random() * 2 ** 32);
+  return {
+    seed, name: "", vip: false, nightInheritance: false, edited: {},
+    presentation: random && lifeDraw(seed, 0, 0x531ba287) >= .5 ? "male" : "female",
+    city: random ? cityIds[Math.floor(lifeDraw(seed, 0, 0x9ae82571) * cityIds.length)] : "tryavna",
+    talent: random ? talentIds[Math.floor(lifeDraw(seed, 0, 0x641e8d01) * talentIds.length)] : "none",
+  };
 }
 
 export function CityPicker({ language, selected, title, onSelect, onClose }: {
@@ -35,21 +55,24 @@ export function CityPicker({ language, selected, title, onSelect, onClose }: {
   const search = query.trim().toLowerCase();
   const items = cityIds.filter(id => cities[id].name.bg.toLowerCase().includes(search) || cities[id].name.en.toLowerCase().includes(search));
   return (
-    <Modal visible animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+    <Modal visible animationType="none" presentationStyle="pageSheet" onRequestClose={onClose}>
       <SafeAreaView style={base.page}>
-        <View style={styles.cityPickerHeader}>
+        <View style={[styles.sheet, styles.cityPickerHeader]}>
           <Text accessibilityRole="header" style={base.heading}>{title ?? translation(language, "Роден град", "Birth city")}</Text>
           <TextInput value={query} onChangeText={setQuery} style={base.input} testID="city-search"
             placeholder={translation(language, "Потърси град", "Search cities")}
             accessibilityLabel={translation(language, "Потърси град", "Search cities")} placeholderTextColor={color.muted} />
         </View>
-        <FlatList data={items} keyExtractor={id => id} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.cityList}
+        <FlatList data={items} keyExtractor={id => id} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.sheet, styles.cityList]}
           ListEmptyComponent={<Text style={base.muted}>{translation(language, "Няма намерени градове.", "No cities found.")}</Text>}
           renderItem={({ item }) => (
             <Pressable accessibilityRole="radio" accessibilityState={{ checked: selected === item }} testID={"city-" + item}
               onPress={() => onSelect(item)} style={[styles.cityItem, selected === item && styles.currentCity]}>
-              <Text style={base.body}>{town(item, language)}</Text>
-              {selected === item && <Text style={styles.cityArrow}>✓</Text>}
+              <View style={styles.choiceCopy}>
+                <Text style={styles.choiceValue}>{town(item, language)}</Text>
+                <Text style={base.muted}>{cities[item].landmark[language]}</Text>
+              </View>
+              {selected === item && <Text accessible={false} style={styles.cityArrow}>✓</Text>}
             </Pressable>
           )} />
         <View style={styles.footer}>
@@ -60,158 +83,212 @@ export function CityPicker({ language, selected, title, onSelect, onClose }: {
   );
 }
 
-function AvatarEditor({ language, appearance, onChange }: {
+function TalentPicker({ language, selected, onSelect, onClose }: {
   language: Language;
-  appearance: AvatarTraits;
-  onChange: (appearance: AvatarTraits) => void;
+  selected: Talent;
+  onSelect: (value: Talent) => void;
+  onClose: () => void;
 }) {
-  const t = (bg: string, en: string) => translation(language, bg, en);
   return (
-    <View style={base.field}>
-      <Text style={base.section}>{t("Коса", "Hair")}</Text>
-      <View style={base.row}>
-        {avatarPresets.hair.filter(preset => preset.tier === 0).map(({ id, label }) => (
-          <Chip key={id} label={label[language]} selected={appearance.hair === id} testID={"avatar-hair-" + id}
-            onPress={() => onChange({ ...appearance, hair: id })} />
-        ))}
+    <Modal visible animationType="none" presentationStyle="pageSheet" onRequestClose={onClose}>
+      <SafeAreaView style={base.page}>
+        <ScrollView contentContainerStyle={base.scroll}>
+          <Text accessibilityRole="header" style={base.heading}>{translation(language, "Талант", "Talent")}</Text>
+          <View style={styles.tileRow}>
+            {talentIds.map(value => (
+              <Pressable key={value} testID={"talent-" + value} accessibilityRole="radio"
+                accessibilityState={{ checked: selected === value }} onPress={() => onSelect(value)}
+                style={({ pressed }) => [styles.talentTile, selected === value && styles.currentCity, pressed && styles.pressed]}>
+                <Text accessible={false} style={styles.talentIcon}>{talentIcons[value]}</Text>
+                <Text style={styles.choiceValue}>{talents[value][language]}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </ScrollView>
+        <View style={styles.footer}>
+          <Button label={labels(language).cancel} onPress={onClose} secondary />
+        </View>
+      </SafeAreaView>
+    </Modal>
+  );
+}
+
+function SetupTile({ label, value, testID, icon, full, onPress }: {
+  label: string;
+  value: string;
+  testID: string;
+  icon: string;
+  full?: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable testID={testID} accessibilityRole="button" onPress={onPress}
+      style={({ pressed }) => [styles.setupTile, full && styles.fullTile, pressed && styles.pressed]}>
+      <View style={styles.tileIcon}><Text accessible={false} style={styles.iconText}>{icon}</Text></View>
+      <View style={styles.choiceCopy}>
+        <Text style={styles.choiceLabel}>{label}</Text>
+        <Text style={styles.choiceValue}>{value}</Text>
       </View>
-      <Text style={base.section}>{t("Очи", "Eyes")}</Text>
-      <View style={base.row}>
-        {avatarPresets.eyes.filter(preset => preset.tier === 0).map(({ id, label }) => (
-          <Chip key={id} label={label[language]} selected={appearance.eyes === id}
-            onPress={() => onChange({ ...appearance, eyes: id })} />
-        ))}
-      </View>
-      <Text style={base.section}>{t("Тен на кожата", "Skin tone")}</Text>
-      <View style={base.row}>
-        {avatarPalettes.skin.map(({ id, label, color }) => (
-          <Chip key={id} label={label[language]} swatch={color} selected={appearance.skin === id}
-            onPress={() => onChange({ ...appearance, skin: id })} />
-        ))}
-      </View>
-    </View>
+      <Text accessible={false} style={styles.cityArrow}>›</Text>
+    </Pressable>
   );
 }
 
 export function NewLifeScreen({ navigation, route }: NativeStackScreenProps<Screens, "NewLife">) {
   const { language, saving, updateSession, premiumOwned } = useGame();
-  const [seed] = useState(() => Math.floor(Math.random() * 2 ** 32));
-  const [name, setName] = useState("");
-  const [presentation, setPresentation] = useState<AvatarPresentation>("female");
-  const [city, setCity] = useState<City>("tryavna");
-  const [talent, setTalent] = useState<Talent>("none");
-  const [nightInheritance, setNightInheritance] = useState(false);
-  const [vip, setVip] = useState(false);
-  const [cityPicker, setCityPicker] = useState(false);
-  const [appearance, setAppearance] = useState(() => newbornAppearance("female", seed));
+  const slot = route.params?.vipSlot;
+  const draftKey = slot ?? "active";
+  const [draft, setDraft] = useState(() => pausedDrafts.get(draftKey) ?? newDraft());
+  const [picker, setPicker] = useState<"city" | "talent" | "appearance" | null>(null);
+  const { width } = useWindowDimensions();
   const t = (bg: string, en: string) => translation(language, bg, en);
-  const defaultName = generatedName(seed, presentation);
-  const normalizedName = validName(name.trim() ? name : defaultName);
-  const look = useMemo(() => getAvatarLook(vip ? appearance : automaticAppearance(presentation, seed), 0), [vip, appearance, presentation, seed]);
+  const defaultName = generatedName(draft.seed, draft.presentation);
+  const displayName = bilingualName(draft.name.trim() || defaultName)[language];
+  const normalizedName = validName(draft.name.trim() || defaultName);
+  const automatic = useMemo(() => automaticAppearance(draft.presentation, draft.seed), [draft.presentation, draft.seed]);
+  const edited = draft.edited[draft.presentation] ?? automatic;
+  const look = useMemo(() => getAvatarLook(draft.vip ? edited : automatic, 0), [draft.vip, edited, automatic]);
 
-  function changePresentation(value: AvatarPresentation) {
-    setPresentation(value);
-    setAppearance(newbornAppearance(value, seed));
+  useEffect(() => { pausedDrafts.set(draftKey, draft); }, [draftKey, draft]);
+
+  function changeDraft(patch: Partial<Draft>) {
+    setDraft(current => ({ ...current, ...patch }));
   }
 
-  async function startLife() {
-    if (!normalizedName) return;
+  function showPicker(next: typeof picker) {
     Keyboard.dismiss();
-    const slot = route.params?.vipSlot;
-    if (slot !== undefined && !premiumOwned.includes("vip")) return;
-    const started = await updateSession(current => {
+    setPicker(next);
+  }
+
+  async function startLife(candidate: Draft) {
+    if (saving || (slot !== undefined && !premiumOwned.includes("vip"))) return;
+    const name = validName(candidate.name.trim() || generatedName(candidate.seed, candidate.presentation));
+    if (!name) return;
+    Keyboard.dismiss();
+    let created = false;
+    const saved = await updateSession(current => {
       const next = createLifeInSlot(current, {
-        seed, presentation, city, avatar: appearance,
-        profile: { name: normalizedName, talent, vip, wealthy: false, disposition: null },
+        seed: candidate.seed, presentation: candidate.presentation, city: candidate.city,
+        avatar: candidate.edited[candidate.presentation] ?? automaticAppearance(candidate.presentation, candidate.seed),
+        profile: { name, talent: candidate.talent, vip: candidate.vip, wealthy: false, disposition: null },
       }, slot);
-      if (next === current || !nightInheritance) return next;
+      if (next === current) return current;
+      created = true;
+      if (!candidate.nightInheritance) return next;
       return { ...next, life: doPremiumAction(next.life, "vampire", "vampire.origin.legacy", premiumOwned) };
     }, "birth");
-    if (started) navigation.replace("Journal");
+    if (saved && created) {
+      pausedDrafts.delete(draftKey);
+      navigation.replace("Journal");
+    }
   }
 
   return (
     <SafeAreaView style={base.page} edges={["bottom"]} testID="new-life-screen">
       <KeyboardAvoidingView style={base.page} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <ScrollView contentContainerStyle={base.scroll} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={[base.scroll, styles.setup]} keyboardShouldPersistTaps="handled">
           <View style={styles.portrait}>
-            <Avatar look={look} size={104} label={t("Портрет на новороденото", "Newborn portrait")} full />
+            <View style={styles.portraitImage}>
+              <Avatar look={look} size={Math.round(Math.min(132, width * .37))} label={t("Портрет на новороденото", "Newborn portrait")} full />
+            </View>
             <View style={styles.portraitTitle}>
-              <Text style={base.heading}>{t("При раждането", "At birth")}</Text>
-              <Text style={base.muted}>{town(city, language)}</Text>
+              <Text style={styles.birthLabel}>{t("Новородено", "Newborn")}</Text>
+              <Text accessibilityRole="header" style={styles.name}>{displayName}</Text>
+              <Text style={styles.location}>{town(draft.city, language)}</Text>
             </View>
           </View>
-          <View style={base.field}>
-            <Text style={base.section}>{t("Име", "Name")}</Text>
-            <TextInput value={name} onChangeText={setName} autoCapitalize="words" autoComplete="off" maxLength={48}
-              style={base.input} placeholder={defaultName} placeholderTextColor={color.muted} testID="player-name"
-              accessibilityLabel={t("Име на героя", "Character name")} />
-            {!normalizedName && <Text style={styles.error}>{t("Използвай букви, интервали или тире.", "Use letters, spaces, or a hyphen.")}</Text>}
-          </View>
-          <View style={base.field}>
-            <Text style={base.section}>{t("Пол", "Sex")}</Text>
-            <View style={base.row}>
-              {presentations.map(value => (
-                <Chip key={value} label={value === "female" ? t("Момиче", "Girl") : t("Момче", "Boy")}
-                  selected={presentation === value} onPress={() => changePresentation(value)} />
-              ))}
+          <Button label={t("Започни случаен живот", "Start a random life")} secondary testID="random-life"
+            onPress={() => { void startLife(newDraft(true)); }} disabled={saving} />
+          <View style={styles.identity}>
+            <View style={styles.field}>
+              <Text style={styles.choiceLabel}>{t("Име", "Name")}</Text>
+              <TextInput value={draft.name} onChangeText={name => changeDraft({ name })}
+                autoCapitalize="words" autoComplete="off" maxLength={48}
+                style={base.input} placeholder={bilingualName(defaultName)[language]} placeholderTextColor={color.muted}
+                testID="player-name" accessibilityLabel={t("Име на героя", "Character name")} />
+              {!normalizedName && <Text accessibilityLiveRegion="polite" style={styles.error}>
+                {t("Използвай букви, интервали или тире.", "Use letters, spaces, or a hyphen.")}
+              </Text>}
+            </View>
+            <View style={styles.field}>
+              <Text style={styles.choiceLabel}>{t("Пол", "Sex")}</Text>
+              <View style={base.row}>
+                {presentations.map(value => (
+                  <Chip key={value} label={value === "female" ? t("Момиче", "Girl") : t("Момче", "Boy")}
+                    selected={draft.presentation === value} onPress={() => changeDraft({ presentation: value })} />
+                ))}
+              </View>
             </View>
           </View>
-          <View style={base.field}>
-            <Text style={base.section}>{t("Роден град", "Birth city")}</Text>
-            <Pressable testID="choose-city" accessibilityRole="button" accessibilityLabel={t("Промени родния град", "Change birth city")}
-              onPress={() => { Keyboard.dismiss(); setCityPicker(true); }} style={styles.cityChoice}>
-              <Text style={base.body}>{town(city, language)}</Text>
-              <Text style={styles.cityArrow}>›</Text>
-            </Pressable>
-          </View>
-          <View style={base.field}>
-            <Text style={base.section}>{t("Талант", "Talent")}</Text>
-            <View style={base.row}>
-              {talentIds.map(value => (
-                <Chip key={value} label={talents[value][language]} selected={talent === value} onPress={() => setTalent(value)} />
-              ))}
-            </View>
+          <View style={styles.tileRow}>
+            <SetupTile testID="choose-city" label={t("Роден град", "Birth city")} value={town(draft.city, language)}
+              icon="⌖" onPress={() => showPicker("city")} />
+            <SetupTile testID="choose-talent" label={t("Талант", "Talent")} value={talents[draft.talent][language]}
+              icon={talentIcons[draft.talent]} onPress={() => showPicker("talent")} />
+            <SetupTile testID="choose-appearance" label={t("Външен вид", "Appearance")} full icon="◇"
+              value={draft.vip ? t("По твой избор", "Custom") : t("Автоматичен", "Automatic")}
+              onPress={() => showPicker("appearance")} />
           </View>
           {premiumOwned.includes("vampire") && <Chip label={t("Нощно наследство", "Night inheritance")}
-            selected={nightInheritance} onPress={() => setNightInheritance(value => !value)} />}
-          <View style={base.card}>
-            <Pressable style={styles.vipRow} onPress={() => setVip(value => !value)}
-              accessibilityRole="switch" accessibilityState={{ checked: vip }}
-              accessibilityLabel={t("Пробен VIP", "VIP preview")} testID="vip-preview">
-              <Text style={base.section}>{t("Пробен VIP", "VIP preview")}</Text>
-              <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                <Switch value={vip} trackColor={{ true: color.green }} />
-              </View>
-            </Pressable>
-            {vip && <AvatarEditor language={language} appearance={appearance} onChange={setAppearance} />}
-          </View>
+            selected={draft.nightInheritance} onPress={() => changeDraft({ nightInheritance: !draft.nightInheritance })} />}
         </ScrollView>
         <View style={styles.footer}>
-          <Button label={t("Започни живота", "Start life")} onPress={() => { void startLife(); }}
+          <Button label={t("Започни живота", "Start life")} onPress={() => { void startLife(draft); }}
             disabled={!normalizedName || saving} testID="start-life" />
         </View>
       </KeyboardAvoidingView>
-      {cityPicker && <CityPicker language={language} selected={city}
-        onSelect={value => { setCity(value); setCityPicker(false); }} onClose={() => setCityPicker(false)} />}
+      {picker === "city" && <CityPicker language={language} selected={draft.city}
+        onSelect={city => { changeDraft({ city }); setPicker(null); }} onClose={() => setPicker(null)} />}
+      {picker === "talent" && <TalentPicker language={language} selected={draft.talent}
+        onSelect={talent => { changeDraft({ talent }); setPicker(null); }} onClose={() => setPicker(null)} />}
+      {picker === "appearance" && <NewbornAppearance language={language} initial={edited} automatic={automatic}
+        name={displayName} vip={draft.vip} onClose={() => setPicker(null)}
+        onApply={(avatar, vip) => {
+          changeDraft({ vip, edited: { ...draft.edited, [draft.presentation]: avatar } });
+          setPicker(null);
+        }} />}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  portrait: { ...base.card, flexDirection: "row", alignItems: "center", gap: 16 },
-  portraitTitle: { flex: 1, gap: 5 },
+  setup: { gap: 12, paddingHorizontal: 16 },
+  portrait: {
+    flexDirection: "row", alignItems: "center", gap: 14, padding: 10,
+    backgroundColor: color.deep, borderRadius: 20, overflow: "hidden",
+  },
+  portraitImage: { overflow: "hidden", borderRadius: 13 },
+  portraitTitle: { flex: 1, gap: 3 },
+  birthLabel: { fontSize: 14, fontWeight: "800", color: color.gold },
+  name: { fontSize: 24, fontWeight: "900", lineHeight: 28, color: color.surface },
+  location: { fontSize: 14, fontWeight: "600", color: "#D4E1D8" },
+  identity: { flexDirection: "row", alignItems: "flex-start", flexWrap: "wrap", gap: 12 },
+  field: { flexGrow: 1, flexBasis: 135, gap: 5 },
+  tileRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  setupTile: {
+    ...base.card, flexDirection: "row", alignItems: "center", minHeight: 68, flexGrow: 1, flexBasis: 160,
+    gap: 7, padding: 8,
+  },
+  fullTile: { flexBasis: "100%" },
+  tileIcon: {
+    width: 30, height: 30, alignItems: "center", justifyContent: "center", borderRadius: 8, backgroundColor: color.lightGreen,
+  },
+  iconText: { color: color.green, fontWeight: "800", fontSize: 16 },
+  choiceCopy: { flex: 1, minWidth: 0, gap: 2 },
+  choiceLabel: { color: color.muted, fontSize: 13, fontWeight: "700" },
+  choiceValue: { color: color.ink, fontSize: 16, fontWeight: "800" },
+  talentTile: { ...base.card, flexGrow: 1, flexBasis: 127, gap: 4, minHeight: 85 },
+  talentIcon: { color: color.green, fontSize: 23, fontWeight: "800" },
+  cityArrow: { color: color.green, fontSize: 23, fontWeight: "700" },
   error: { color: color.red },
-  cityChoice: { ...base.input, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  cityArrow: { color: color.green, fontSize: 22, fontWeight: "700" },
-  vipRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  cityPickerHeader: { padding: 20, gap: 12 },
-  cityList: { paddingHorizontal: 20, paddingBottom: 12, gap: 8 },
-  cityItem: { ...base.card, paddingVertical: 12, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  pressed: { opacity: 0.75 },
+  sheet: { width: "100%", maxWidth: 580, alignSelf: "center" },
+  cityPickerHeader: { padding: 16, gap: 9 },
+  cityList: { paddingHorizontal: 16, paddingBottom: 12, gap: 8 },
+  cityItem: { ...base.card, paddingVertical: 10, flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   currentCity: { backgroundColor: color.lightGreen, borderColor: color.green },
   footer: {
     width: "100%", maxWidth: 580, alignSelf: "center", backgroundColor: color.paper,
-    borderTopWidth: StyleSheet.hairlineWidth, borderColor: color.line,
-    paddingHorizontal: 20, paddingVertical: 10,
+    borderTopWidth: StyleSheet.hairlineWidth, borderColor: color.line, paddingHorizontal: 16, paddingVertical: 10,
   },
 });

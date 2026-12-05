@@ -1,4 +1,5 @@
 import type { AvatarLook, AvatarStage, AvatarTraits } from "./avatar.ts";
+import { extendedHair } from "./hairExtensionsArt.ts";
 import {
   wardrobeEyes, wardrobeHair, wardrobeHairColors, wardrobeLashes, wardrobeLiners,
   wardrobeLips, wardrobeMakeup, wardrobeOutfits,
@@ -121,7 +122,7 @@ const babyHair = {
   },
 };
 
-type Haircut = { front: string; back?: string; strands: string[] };
+type Haircut = { front: string; back?: string; strands: readonly string[] };
 
 const eyes = {
   round:     { lid: "M-10 0C-5-9 5-9 10 0", bottom: "C5 7-5 7-10 0Z" },
@@ -359,10 +360,10 @@ const hairColorTips: Partial<Record<WardrobeId<"hair"> | AvatarTraits["hair"], n
   bob: 104, curls: 106, ponytail: 112, waves: 142, bangs: 113,
 };
 
-function hairDye(look: AvatarLook, hair: string, light: string) {
+function hairDye(look: AvatarLook, hair: string, light: string, extendedTip?: number) {
   if (!look.wardrobe?.hairColor) return undefined;
   const dye = wardrobeHairColors[look.wardrobe.hairColor];
-  const tip = hairColorTips[look.wardrobe.hair ?? look.traits.hair] ?? 46;
+  const tip = extendedTip ?? hairColorTips[look.wardrobe.hair ?? look.traits.hair] ?? 46;
   const root = dye.root ?? hair;
   const shade = dye.shade;
   const tipShade = mix(shade, dye.light, .53);
@@ -380,6 +381,9 @@ function hairDye(look: AvatarLook, hair: string, light: string) {
     case "split":
       fill = gradient(-11, 0, 13, 0, root, root, shade, shade);
       break;
+    case "solid":
+      fill = gradient(-48, -12, 54, tip, mix(shade, dye.light, .3), shade, mix(shade, "#241D2B", .32));
+      break;
     default:
       fill = gradient(-48, -12, 54, tip, mix(shade, dye.light, .3), shade, mix(root, "#241D2B", .32));
       break;
@@ -390,6 +394,22 @@ function hairDye(look: AvatarLook, hair: string, light: string) {
     : dye.light;
   const ribbons = dye.mode === "ribbons" ? 3.8 : dye.mode === "babylights" ? .85 : dye.mode === "balayage" ? 2 : 1.2;
   return { fill, strand, ribbons, mode: dye.mode };
+}
+
+function drawHairStrands(ctx: AvatarPainter, shape: string, strands: readonly string[],
+  dye: ReturnType<typeof hairDye>, naturalColor: string, naturalWidth: number,
+) {
+  ctx.save();
+  ctx.clip(shape);
+  for (const strand of strands) {
+    if (dye) ctx.setOpacity(dye.mode === "ribbons" || dye.mode === "babylights" ? .64 : .43);
+    line(ctx, strand, dye?.strand ?? naturalColor, dye?.ribbons ?? naturalWidth);
+    if (dye?.mode === "ribbons") {
+      ctx.setOpacity(.84);
+      line(ctx, strand, dye.strand, .95);
+    }
+  }
+  ctx.restore();
 }
 
 function drawHairAccessory(ctx: AvatarPainter, accessory: WardrobeId<"hairAccessory"> | undefined) {
@@ -459,24 +479,27 @@ function drawPortrait(ctx: AvatarPainter, look: AvatarLook) {
   const hair = mix(look.hair, "#c6bbb6", look.gray * .78);
   const shadedHair = mix(hair, "#28242a", .61);
   const litHair = mix(hair, "#f1d1a9", look.gloss ? .38 : .28);
-  const style: Haircut = look.wardrobe?.hair ? wardrobeHair[look.wardrobe.hair]
+  const original: Haircut = look.wardrobe?.hair ? wardrobeHair[look.wardrobe.hair]
     : look.stage.id === "baby" ? (look.traits.hair === "part" ? babyHair.part : babyHair.crop)
     : haircuts[look.traits.hair];
+  const extension = look.procedures?.extensions && extendedHair[look.wardrobe?.hair ?? look.traits.hair];
+  const style = extension ? {
+    front: extension.front ?? original.front,
+    back: extension.back,
+    strands: extension.strands ?? original.strands,
+  } : original;
 
-  const dye = hairDye(look, hair, litHair);
+  const dye = hairDye(look, hair, litHair, extension ? extension.tip : undefined);
   drawBackdrop(ctx);
   ctx.save();
   ctx.translate(90, pose.top);
   ctx.scale(pose.x, pose.y);
-  if (look.procedures?.extensions) {
-    const extensionShape = "M-40 38C-58 47-58 73-57 92Q-57 120-70 142Q-78 160-59 174Q-58 157-44 153C-32 144-37 110-39 97ZM42 37C59 48 61 73 58 99Q52 126 69 146Q79 161 59 175Q58 158 44 153C33 143 38 108 41 96Z";
-    ctx.fillPath(extensionShape, dye?.fill ?? gradient(-46, 46, 63, 162, litHair, hair, shadedHair));
-    line(ctx, "M-54 89Q-45 109-55 133Q-62 146-61 158M53 87Q42 112 52 139Q60 148 61 161",
-      dye?.strand ?? mix(hair, "#e3d8cc", .18 + look.gray * .18), 1.25);
-  }
   if (style.back) {
-    ctx.fillPath(style.back, dye?.fill ?? gradient(-38, 2, 39, 124, hair, shadedHair));
+    ctx.fillPath(style.back, dye?.fill ?? gradient(-38, 2, 39, extension ? extension.tip : 124, hair, shadedHair));
     if (dye) ctx.fillPath(style.back, "#241D2B30");
+    if (extension) {
+      drawHairStrands(ctx, style.back, extension.backStrands, dye, mix(hair, "#e3d8cc", .18 + look.gray * .18), 1.25);
+    }
   }
   ctx.restore();
 
@@ -485,23 +508,15 @@ function drawPortrait(ctx: AvatarPainter, look: AvatarLook) {
   ctx.translate(90, pose.top);
   ctx.scale(pose.x, pose.y);
   drawFace(ctx, look, pose);
-  ctx.fillPath(style.front, dye?.fill ?? gradient(-45, -17, 49, 98, litHair, hair, shadedHair));
+  ctx.fillPath(style.front, dye?.fill ?? gradient(-45, -17, 49, extension ? extension.tip : 98, litHair, hair, shadedHair));
   line(ctx, style.front, mix(hair, "#2b2128", .68), 1.2);
-  if (dye) {
-    ctx.save();
-    ctx.clip(style.front);
-    for (const strand of style.strands) {
-      ctx.setOpacity(dye.mode === "ribbons" || dye.mode === "babylights" ? .64 : .43);
-      line(ctx, strand, dye.strand, dye.ribbons);
-      if (dye.mode === "ribbons") {
-        ctx.setOpacity(.84);
-        line(ctx, strand, dye.strand, .95);
-      }
-    }
-    ctx.restore();
+  const naturalColor = mix(litHair, "#e3d8cc", look.gray * .68);
+  const naturalWidth = look.gloss ? 1.4 : 1.05;
+  if (dye || extension) {
+    drawHairStrands(ctx, style.front, style.strands, dye, naturalColor, naturalWidth);
   } else {
     for (const strand of style.strands) {
-      line(ctx, strand, mix(litHair, "#e3d8cc", look.gray * .68), look.gloss ? 1.4 : 1.05);
+      line(ctx, strand, naturalColor, naturalWidth);
     }
   }
   drawHairAccessory(ctx, look.wardrobe?.hairAccessory);

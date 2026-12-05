@@ -324,3 +324,25 @@ dialog.game-menu-dialog[open] { display: grid; grid-template-rows: auto minmax(0
   overflow: hidden auto;
   padding: .8rem max(var(--gutter), env(safe-area-inset-right, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px));
 }
+
+.life-event-featured {
+  padding: .62rem .7rem;
+  margin: .2rem 0;
+  background: #d3b88a14;
+  border: 1px solid #d3b88a47;
+  border-inline-start: .2rem solid var(--coral-strong);
+  border-radius: .65rem;
+  color: var(--ink);
+}
+.life-routine { margin-top: .32rem; }
+.life-routine > summary {
+  list-style: none; display: flex; align-items: center; gap: .42rem; min-height: 2.75rem;
+  color: var(--secondary); font-size: .79rem; cursor: pointer;
+}
+.life-routine > summary::-webkit-details-marker { display: none; }
+.life-routine[open] > summary svg:last-child { transform: rotate(180deg); }
+.life-routine-count { color: var(--gold); font-variant-numeric: tabular-nums; }
+.life-routine > ul { padding-inline-start: .7rem; border-inline-start: 1px solid var(--rule); }
+@media (max-width: 360px) {
+  .bottom-nav .nav-item { font-size: .65rem; }
+}

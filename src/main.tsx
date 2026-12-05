@@ -8,8 +8,6 @@ import {Assets} from "./Assets.tsx";
 import {Career} from "./Career.tsx";
 import {Workplace} from "./Workplace.tsx";
 import {WorkDecisionDialog} from "./WorkDecisionDialog.tsx";
-import {getWorkDecision} from "./workplace.ts";
-import {getSpecialDecision} from "./specialCareers.ts";
 import {isSchoolAge} from "./lifePath.ts";
 import {BirthNamingDialog} from "./BirthNamingDialog.tsx";
 import {PregnancyDialog} from "./PregnancyDialog.tsx";
@@ -39,7 +37,7 @@ import {AvatarCreator} from "./AvatarCreator.tsx";
 import {CharacterHeader,CityBadge,PlayerProfile} from "./PlayerProfile.tsx";
 import type {NewLifeDraft} from "./lifeProfile.ts";
 import {DecisionDialog} from "./DecisionDialog.tsx";
-import {cityDecision,familyDecision,storyDecision,weddingDecision} from "./journalDecisions.ts";
+import {childhoodDecision,cityDecision,familyDecision,journalPrompt,weddingDecision} from "./journalDecisions.ts";
 
 type Dialog="profile"|"settings"|"replay"|"guide"|"give-up"|"pregnancy-end"|null;
 type Screen = "home" | "game" | "album" | "avatar" | "store" | "premium" | "agenda" | "justice";
@@ -101,12 +99,8 @@ function App(){
   const showNav=screen==="game"&&(tab==="journal"||tab==="career"||tab==="workplace");
   const showDecision=showJournal&&!dialog&&!personAction&&!pregnancyNotice&&!s.lifeSystems.reproduction.naming
     && !hasCourtDecision(s) && !inCustody(s);
-  const story=showDecision&&!pregnancyTurn?storyDecision(s):null;
-  const workDecision=showDecision&&!story?(getWorkDecision(s)??getSpecialDecision(s)):null;
-  const optional=showDecision&&!story&&!workDecision&&cityPrompt!==null
-    ? [cityDecision(s), weddingDecision(s)].find(item=>item?.key===cityPrompt)
-    : null;
-  const pendingDecision=story??optional??(showDecision&&!workDecision&&!pregnancyTurn?familyDecision(s):null);
+  const {workDecision, decision:pendingDecision, explicit:optional}=showDecision
+    ? journalPrompt(s,cityPrompt) : {workDecision:null,decision:null,explicit:false};
   const dialogTitle=dialog==="profile"?t("Профил","Profile"):dialog==="settings"?t("Настройки","Settings"):dialog==="guide"?t("Как се играе","How to play"):dialog==="give-up"?t("Приключване на живота","End this life"):dialog==="pregnancy-end"?t("Прекъсване на бременността","End the pregnancy"):t("Нов живот","New life");
   function commit(next:Session,sound?:GameCue|false){
     const previous=live.current.life;
@@ -496,7 +490,7 @@ function App(){
         onChoose={id=>act(v=>doJusticeAction(v,id,s.age))}/>:
        screen==="avatar"?<AvatarCreator l={l} vip={vip || newVipSlot.current !== undefined} onVip={toggleTrialVip} nightAvailable={premiumOwned.includes("vampire")} onClose={cancelAvatarCreator} onStart={startWithAvatar}/>:
        screen==="album"?<Album {...menuProps} back s={s} archive={session.album} l={l}/>:
-       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")} onJustice={()=>openJustice()}/>:
+       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onChildhoodDecision={()=>setCityPrompt(childhoodDecision(s)?.key??null)} onFamilyDecision={()=>setCityPrompt(familyDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")} onJustice={()=>openJustice()}/>:
        tab==="career"?<Career s={s} l={l} onClose={closeMenu} onMaternityReturn={()=>act(v=>doMaternityReturn(v,s.age))} onWorkplace={()=>route("workplace")} onPremium={openPremium} onAction={id=>act(v=>doPathAction(v,id,s.age))}/>:
        tab==="workplace"?<Workplace s={s} l={l} onClose={closeMenu} onCareer={()=>route("career")} onPolitics={()=>openPremium("politics")} onAction={id=>act(v=>doPathAction(v,id,s.age))}/>:
        tab==="people"?<People {...menuProps} s={s} l={l} onFamily={()=>openMore("family","people")} onActivity={openPersonAction} onNight={id => openPremium("vampire", "game", id)}/>:

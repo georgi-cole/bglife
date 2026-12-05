@@ -3,6 +3,8 @@ import { weddingInvitation } from "./contactLives.ts";
 import { getCityOpportunity, type GameState, type Memory } from "./engine.ts";
 import { cityWeatherDate } from "./cityLife.ts";
 import { familyActivityLine, isJournalMilestone, journalLine } from "./journalCopy.ts";
+import { childhoodDecision, familyDecision } from "./journalDecisions.ts";
+import { presentJournalYear } from "./journalPresentation.ts";
 import { quietYear } from "./everydayEvents.ts";
 import { activityMoment } from "./activityMoments.ts";
 import type { Language } from "./session.ts";
@@ -27,8 +29,8 @@ function StatChanges({ delta, l }: { delta: Memory["statsDelta"]; l: Language })
 
 const hasStatChanges = (delta: Memory["statsDelta"]) => Object.values(delta ?? {}).some(Boolean);
 
-function LifeEvent({ event, l, life, latestWithId, children }: {
-  event: Memory; l: Language; life: GameState; latestWithId: boolean; children?: ReactNode;
+function LifeEvent({ event, l, life, latestWithId, featured, children }: {
+  event: Memory; l: Language; life: GameState; latestWithId: boolean; featured?: boolean; children?: ReactNode;
 }) {
   const personEvent = event.kind === "action" && event.id.startsWith("people.");
   const cityResult = event.kind === "action" && event.id.startsWith("city-life.");
@@ -48,7 +50,7 @@ function LifeEvent({ event, l, life, latestWithId, children }: {
     || hasStatChanges(event.statsDelta) || impact?.performance || impact?.relationship || impact?.career?.length;
   const content = isJournalMilestone(event) ? <strong>{line}</strong> : <span>{line}</span>;
 
-  return <li className="life-event" data-decision-result={decisionResult || undefined}
+  return <li className={"life-event" + (featured ? " life-event-featured" : "")} data-decision-result={decisionResult || undefined}
     id={focusable ? "life-event-" + event.age + "-" + event.id : undefined}
     tabIndex={focusable ? -1 : undefined} data-person-event={personEvent || undefined} data-event-id={event.id}>
     {familyEvent && <span className="family-event-title">{event.title[l]}</span>}
@@ -126,25 +128,33 @@ export function JournalFinances({ s, l }: { s: GameState; l: Language }) {
   </details>;
 }
 
-export function LifeTimeline({ s, l, children, onCityDecision, onWeddingDecision }: {
+export function LifeTimeline({ s, l, children, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision }: {
   s: GameState; l: Language; children: ReactNode; onCityDecision: () => void; onWeddingDecision: () => void;
+  onChildhoodDecision: () => void; onFamilyDecision: () => void;
 }) {
   const opportunity = getCityOpportunity(s);
   const wedding = weddingInvitation(s);
+  const childhood = childhoodDecision(s);
+  const family = familyDecision(s);
   return <section className="life-timeline" aria-labelledby="timeline-heading">
     <h1 id="timeline-heading" className="timeline-heading"><Icon name="journal" size={16}/>{copy(l, "Дневник", "Journal")}</h1>
-    {groupLifeYears(s).map(({ age, events }) => {
+    {groupLifeYears(s).map(({ age, events: memories }) => {
       const latest = age === s.age;
+      const { entries: events, featured, routine } = presentJournalYear(memories);
       const lastIndex = new Map(events.map((event, index) => [event.id, index]));
       return <section className={"life-year" + (latest ? " life-year-latest" : "")} key={age} data-life-year={age} aria-labelledby={"life-year-" + age}>
         <h2 className="life-year-title" id={"life-year-" + age} tabIndex={-1} aria-current={latest && !s.finished ? "step" : undefined}>
           {ageTitle(age, l)}
         </h2>
         {events.length > 0 ? <ul className="life-entries" role="list">
-          {events.map((event, index) => <LifeEvent key={event.kind + event.id + index} event={event} l={l} life={s} latestWithId={lastIndex.get(event.id)===index}>
+          {events.map((event, index) => <LifeEvent key={event.kind + event.id + index} event={event} l={l} life={s} featured={latest && event === featured} latestWithId={lastIndex.get(event.id)===index}>
             {latest && opportunity?.id === event.id && <button type="button" className="decision-trigger city-decision-trigger"
               data-city-opportunity aria-haspopup="dialog" onClick={onCityDecision}>
               <Icon name="pin" size={15}/><span>{copy(l, "Виж вариантите", "See options")}</span><Icon name="next" size={14}/>
+            </button>}
+            {latest && (childhood?.id === event.id || family?.id === event.id) && <button type="button" className="decision-trigger"
+              aria-haspopup="dialog" onClick={childhood?.id === event.id ? onChildhoodDecision : onFamilyDecision}>
+              <Icon name="sparkle" size={15}/><span>{copy(l, "Вземи решение", "Make a choice")}</span><Icon name="next" size={14}/>
             </button>}
             {latest && wedding?.id === event.id && <button type="button" className="decision-trigger"
               data-wedding-invitation aria-haspopup="dialog" onClick={onWeddingDecision}>
@@ -152,6 +162,14 @@ export function LifeTimeline({ s, l, children, onCityDecision, onWeddingDecision
             </button>}
           </LifeEvent>)}
         </ul> : <p className="life-quiet">{quietYear(s.seed, age)[l]}</p>}
+        {routine.length > 0 && <details className="life-routine">
+          <summary><Icon name="people" size={15}/><span>{copy(l, "Новини за познати", "Updates from people")}</span>
+            <span className="life-routine-count">{routine.length}</span><Icon name="down" size={13}/>
+          </summary>
+          <ul className="life-entries" role="list">
+            {routine.map((event, index) => <LifeEvent key={event.id + index} {...{ event, l }} life={s} latestWithId={false}/>)}
+          </ul>
+        </details>}
         {latest && children}
       </section>;
     })}

@@ -329,11 +329,15 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
     <header className="more-heading">
       <MenuTitle onClose={onClose} closeLabel={closeLabel}><h1 ref={heading} id="more-heading" tabIndex={-1}>{t("Още", "More")}</h1></MenuTitle>
     </header>
-    <div className="activity-directory">
+    <div className="activity-directory more-directory">
       {directory.map(item => <button type="button" key={item.id} data-category={item.id}
+        aria-labelledby={"directory-title-" + item.id} aria-describedby={"directory-clue-" + item.id}
         className={`activity-category activity-${item.id}`} onClick={() => changeCategory(item.id)}>
         <span className="activity-category-icon"><CategoryIcon category={item} /></span>
-        <span className="activity-category-copy"><strong>{item.title[l]}</strong></span>
+        <span className="activity-category-copy">
+          <strong id={"directory-title-" + item.id}>{item.title[l]}</strong>
+          <small id={"directory-clue-" + item.id}>{item.clue[l]}</small>
+        </span>
         <Icon name="next" size={15} />
       </button>)}
       {!life.finished && life.age >= 10 && <button type="button" className="activity-category activity-justice"

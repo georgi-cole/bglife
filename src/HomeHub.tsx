@@ -4,6 +4,8 @@ import { hasStartedLife, type GameState } from "./engine.ts";
 import type { Language } from "./session.ts";
 import { Icon, PlaySymbol, ageLabel, copy, lifeName, town } from "./ui.tsx";
 import { KolequantSplash } from "./KolequantSplash.tsx";
+import { AvatarPortrait } from "./AvatarPortrait.tsx";
+import { getLifeAvatarLook } from "./premiumLooks.ts";
 import { gameName } from "./brand.ts";
 import "./start.css";
 
@@ -48,7 +50,9 @@ export function HomeHub({ life, l, onContinue, onNewLife, onAlbum, onStore, onLi
 
       <nav className="start-actions" aria-label={t("Начално меню", "Main menu")}>
         <button className="start-primary" onClick={hasLife ? onContinue : onNewLife}>
-          <span className="start-play"><PlaySymbol /></span>
+          {hasLife
+            ? <AvatarPortrait look={getLifeAvatarLook(life)} className="start-life-portrait" region="badge"/>
+            : <span className="start-play"><PlaySymbol /></span>}
           <span className="start-primary-text">
             <strong>{hasLife ? t("Продължи", "Continue") : t("Нов живот", "New life")}</strong>
             <small>{(hasLife ? [lifeName(l, life), ...progress] : [t("Избери име, град и талант", "Choose a name, city and talent")]).join(" · ")}</small>

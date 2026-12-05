@@ -1,70 +1,19 @@
 import { useState } from "react";
-import { Image, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getDocumentAsync } from "expo-document-picker";
 import { File, Paths } from "expo-file-system";
 import { isAvailableAsync, shareAsync } from "expo-sharing";
-import { backupFilename, gameName } from "../../src/brand.ts";
+import { backupFilename } from "../../src/brand.ts";
 import { hasStartedLife } from "../../src/engine.ts";
 import { deserialize, restoreSession, serialize, type Session } from "../../src/sessionCodec.ts";
 import { type Screens, useGame } from "./game";
-import { ageLabel, base, Button, Chip, color, Flag, labels, lifeName, town, translation } from "./ui";
+import { ageLabel, base, Button, Chip, color, lifeName, town, translation } from "./ui";
 
-const cover = require("../../public/art/tryavna.webp");
+export { HomeScreen } from "./HomeScreen";
+
 const maxBackupBytes = 24 * 1024 * 1024;
-
-export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home">) {
-  const { session, language, notice, dismissNotice, premiumOwned } = useGame();
-  const life = session.life;
-  const hasLife = hasStartedLife(life);
-  const text = labels(language);
-  const t = (bg: string, en: string) => translation(language, bg, en);
-
-  return (
-    <SafeAreaView style={base.page} testID="home-screen">
-      <ScrollView contentContainerStyle={base.scroll} showsVerticalScrollIndicator={false}>
-        <View style={styles.hero}>
-          <Image source={cover} style={styles.heroImage} resizeMode="cover" accessible={false} />
-          <View style={styles.wordmark}>
-            <Text accessibilityRole="header" style={styles.logo}>{gameName[language]}</Text>
-            <Flag />
-          </View>
-        </View>
-        {notice && (
-          <Pressable accessibilityRole="button" accessibilityHint={t("Скрий съобщението", "Dismiss message")} onPress={dismissNotice} style={base.card}>
-            <Text accessibilityLiveRegion="polite" style={base.body}>
-              {notice === "recovered"
-                ? t("Предишният запис е възстановен.", "Your previous save was recovered.")
-                : t("Записът е повреден. Можеш да заредиш резервно копие от настройките.", "The save is damaged. You can restore a backup in Settings.")}
-            </Text>
-          </Pressable>
-        )}
-        <View style={styles.actions}>
-          {hasLife ? (
-            <>
-              <View style={base.card}>
-                <Text style={base.section}>{lifeName(life, language)}</Text>
-                <Text testID="saved-life-summary" style={base.muted}>
-                  {ageLabel(life.age, language)} · {town(life.city, language)}
-                </Text>
-                <Button label={t("Продължи", "Continue")} onPress={() => navigation.navigate("Journal")} testID="continue-life" />
-              </View>
-              <Button label={text.newLife} secondary onPress={() => navigation.navigate("NewLife")} testID="new-life" />
-            </>
-          ) : <Button label={text.newLife} onPress={() => navigation.navigate("NewLife")} testID="new-life" />}
-          {premiumOwned.includes("vip") && <Button label={t("Животи", "Lives")} secondary
-            onPress={() => navigation.navigate("Premium", { id: "vip" })} />}
-          <Button label={t("Магазин", "Store")} secondary onPress={() => navigation.navigate("Store")} testID="open-store" />
-          <View style={styles.shortcuts}>
-            <Button label={text.album} secondary style={styles.shortcut} onPress={() => navigation.navigate("Album")} testID="open-album" />
-            <Button label={text.settings} secondary style={styles.shortcut} onPress={() => navigation.navigate("Settings")} testID="open-settings" />
-          </View>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
-  );
-}
 
 export function AlbumScreen({ navigation }: NativeStackScreenProps<Screens, "Album">) {
   const { session, language } = useGame();
@@ -199,13 +148,6 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
 const styles = StyleSheet.create({
   analyticsRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   analyticsCopy: { flex: 1, gap: 5 },
-  hero: { borderRadius: 23, overflow: "hidden", backgroundColor: color.deep },
-  heroImage: { width: "100%", aspectRatio: 1.2 },
-  wordmark: { paddingHorizontal: 23, paddingTop: 10, paddingBottom: 16, flexDirection: "row", alignItems: "center", gap: 13 },
-  logo: { flexShrink: 1, fontSize: 39, fontWeight: "900", letterSpacing: -1.4, color: color.gold, includeFontPadding: false },
-  actions: { gap: 10 },
-  shortcuts: { flexDirection: "row", gap: 10 },
-  shortcut: { flex: 1 },
   pressed: { opacity: 0.72 },
   error: { color: color.red, lineHeight: 19 },
 });

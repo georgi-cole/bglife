@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { avatarPalettes, avatarPartColors, avatarParts, avatarPresets, getAvatarLook, type AvatarPart, type AvatarPresentation, type AvatarTraits } from "./avatar.ts";
+import { avatarPalettes, avatarPartColors, avatarParts, avatarPresets, avatarStages, getAvatarLook, type AvatarPart, type AvatarPresentation, type AvatarTraits } from "./avatar.ts";
 import { AvatarPortrait } from "./AvatarPortrait.tsx";
+import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import { CityPicker } from "./CityPicker.tsx";
 import { cities, cityIds, type City } from "./cities.ts";
 import { automaticAppearance, dispositions, generatedName, HEIR_CASH, talents, validName,
@@ -12,8 +13,18 @@ import "./avatar.css";
 import "./newLife.css";
 
 type Props = { l: Language; vip: boolean; onVip: () => void; onClose: () => void; nightAvailable?: boolean; onStart: (draft: NewLifeDraft, nightInheritance?: boolean) => void };
-type Editor = "appearance" | "disposition";
+type Editor = "appearance" | "disposition" | "talent";
 const sampleSeed = () => globalThis.crypto?.getRandomValues(new Uint32Array(1))[0] ?? Date.now() >>> 0;
+
+function randomDraft() {
+  const seed = sampleSeed();
+  const fields = Object.keys(talents) as Talent[];
+  const presentation: AvatarPresentation = lifeDraw(seed,0,0x531ba287) < .5 ? "female" : "male";
+  return {
+    seed, presentation, city: cityIds[Math.floor(lifeDraw(seed,0,0x9ae82571) * cityIds.length)],
+    talent: fields[Math.floor(lifeDraw(seed,0,0x641e8d01) * fields.length)],
+  };
+}
 
 export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable }: Props) {
   const [seed, setSeed] = useState(sampleSeed);
@@ -26,6 +37,8 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
   const [disposition, setDisposition] = useState<Disposition | null>(null);
   const [edited, setEdited] = useState<Partial<Record<AvatarPresentation, AvatarTraits>>>({});
   const [editor, setEditor] = useState<Editor | null>(null);
+  const [previewAge, setPreviewAge] = useState(0);
+  const [previewTraits, setPreviewTraits] = useState<AvatarTraits | null>(null);
   const [selectedPart, setSelectedPart] = useState<AvatarPart>("face");
   const t = (bg: string, en: string) => copy(l, bg, en);
   const suggestedName = generatedName(seed, presentation);
@@ -36,29 +49,48 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
   const availableParts = avatarParts.filter(part => part.tier <= look.stage.tier);
   const part = availableParts.find(part => part.id === selectedPart) ?? availableParts[0];
   const palette = avatarPartColors[part.id];
+  const preview = previewTraits ?? traits;
+  const previewLook = getAvatarLook(preview, previewAge);
+  const editable = previewAge === 0;
   const row = (icon: IconName, label: string, value: string, action: () => void, active: boolean, kind?: Editor) =>
     <button type="button" className="setup-vip-row" data-option={kind ?? "wealthy"} disabled={!vip} onClick={action}
-      aria-pressed={!kind ? active : undefined} aria-expanded={kind ? active : undefined}>
+      aria-pressed={!kind ? active : undefined} aria-expanded={kind ? active : undefined} aria-haspopup={kind === "appearance" ? "dialog" : undefined}>
       <span className="setup-icon"><Icon name={icon} size={19}/></span>
       <span><strong>{label}</strong><small>{value}</small></span>
       <Icon name={vip ? kind ? "down" : wealthy ? "check" : "plus" : "key"} size={16}/>
     </button>;
 
+  function openAppearance() {
+    setPreviewTraits(traits);
+    setPreviewAge(0);
+    setSelectedPart("face");
+    setEditor("appearance");
+  }
+  function applyAppearance() {
+    if (previewTraits) setEdited(current => ({ ...current, [presentation]: previewTraits }));
+    setEditor(null);
+  }
   function changeTraits(patch: Partial<AvatarTraits>) {
-    setEdited(current => ({ ...current, [presentation]: { ...traits, ...patch } }));
+    setPreviewTraits(current => ({ ...(current ?? traits), ...patch }));
   }
   function reroll() {
-    const next = sampleSeed();
-    const fields = Object.keys(talents) as Talent[];
-    setSeed(next);
-    setPresentation(lifeDraw(next,0,0x531ba287) < .5 ? "female" : "male");
-    setBirthCity(cityIds[Math.floor(lifeDraw(next,0,0x9ae82571) * cityIds.length)]);
-    setTalent(fields[Math.floor(lifeDraw(next,0,0x641e8d01) * fields.length)]);
+    const next = randomDraft();
+    setSeed(next.seed);
+    setPresentation(next.presentation);
+    setBirthCity(next.city);
+    setTalent(next.talent);
     setCustomName(null);
     setEdited({});
     setEditor(null);
     setDisposition(null);
     setWealthy(false);
+    setNightInheritance(false);
+  }
+  function startRandom() {
+    const next = randomDraft();
+    onStart({ seed: next.seed, city: next.city, presentation: next.presentation,
+      avatar: automaticAppearance(next.presentation, next.seed),
+      profile: { name: generatedName(next.seed, next.presentation), talent: next.talent, vip, wealthy: false, disposition: null } });
   }
   function toggleVip() {
     if (vip) {
@@ -115,9 +147,18 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
       </div>
       <div className="setup-field">
         <label htmlFor="life-talent">{t("Талант","Talent")}</label>
-        <select id="life-talent" value={talent} onChange={event => setTalent(event.target.value as Talent)}>
-          {(Object.keys(talents) as Talent[]).map(id => <option value={id} key={id}>{talents[id][l]}</option>)}
-        </select>
+        <button id="life-talent" type="button" className="choice-tile choice-tile-trigger" aria-haspopup="dialog"
+          aria-expanded={editor === "talent"} onClick={() => setEditor("talent")}>
+          <Icon name="sparkle" size={16}/><span>{talent === "none" ? t("Без талант", "No talent") : talents[talent][l]}</span><Icon name="next" size={14}/>
+        </button>
+        {editor === "talent" && <ChoiceSheet title={t("Талант", "Talent")} closeLabel={t("Затвори", "Close")} onClose={() => setEditor(null)}>
+          <div className="choice-city-grid">
+            {(Object.keys(talents) as Talent[]).map(id => <button key={id} type="button" className="choice-tile"
+              aria-pressed={id === talent} onClick={() => { setTalent(id); setEditor(null); }}>
+              <span>{talents[id][l]}</span>{id === talent && <Icon name="check" size={16}/>}
+            </button>)}
+          </div>
+        </ChoiceSheet>}
       </div>
     </div>
 
@@ -125,6 +166,10 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
       <input type="checkbox" checked={nightInheritance} onChange={event => setNightInheritance(event.target.checked)} />
       {t("Нощно наследство", "Night inheritance")}
     </label>}
+    <button type="button" className="setup-appearance-entry choice-tile" onClick={openAppearance} aria-haspopup="dialog">
+      <Icon name="eye" size={22}/><span><strong>{t("Външен вид", "Appearance")}</strong>
+      <small>{t("Портрет и преглед по възраст", "Portrait and age preview")}</small></span><Icon name="next" size={17}/>
+    </button>
     <section className="setup-vip" aria-labelledby="setup-vip-title">
       <div className="setup-vip-head">
         <h2 id="setup-vip-title">VIP</h2>
@@ -133,32 +178,45 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
         </button>
       </div>
       {row("wallet", t("Богат наследник","Wealthy heir"), money(HEIR_CASH,l), () => setWealthy(!wealthy), wealthy)}
-      {row("eye", t("Избери външност","Choose appearance"), vip && edited[presentation]
-        ? t("Персонализирана","Custom") : t("Автоматична","Automatic"), () => setEditor(editor === "appearance" ? null : "appearance"), editor === "appearance", "appearance")}
-      {vip && editor === "appearance" && <section className="setup-custom" aria-label={t("Външност на новороденото","Newborn appearance")}>
-        <div className="avatar-feature-tabs" role="group" aria-label={t("Части на лицето", "Facial features")}>
-          {availableParts.map(item => <button type="button" key={item.id} aria-pressed={item.id === part.id}
-            onClick={() => setSelectedPart(item.id)}>{item.label[l]}</button>)}
+      {editor === "appearance" && <ChoiceSheet title={t("Външен вид", "Appearance")} closeLabel={t("Затвори", "Close")}
+        onClose={() => setEditor(null)} footer={<button type="button" className="primary-button"
+          onClick={applyAppearance}>{t("Готово", "Done")}</button>}>
+        <div className="setup-preview setup-editor-preview">
+          <AvatarPortrait look={previewLook} className="setup-baby" label={t("Портрет на героя", "Character portrait")}/>
+          <div><h2>{name.trim() || suggestedName}</h2><p>{previewLook.stage.label[l]}</p></div>
         </div>
-        {palette && <fieldset className="avatar-palette">
-          <legend>{palette.label[l]}</legend>
-          <div className="avatar-swatches">
-            {avatarPalettes[palette.key].map(shade => <button type="button" key={shade.id} aria-label={shade.label[l]}
-              aria-pressed={traits[palette.key] === shade.id} onClick={() => changeTraits({ [palette.key]: shade.id })}>
-              <span style={{ backgroundColor: shade.color }}>{traits[palette.key] === shade.id && <Icon name="check" size={17}/>}</span>
-            </button>)}
+        <div className="avatar-feature-tabs setup-age-tabs" role="group" aria-label={t("Преглед по възраст", "Preview by age")}>
+          {avatarStages.map(stage => <button type="button" key={stage.id} aria-pressed={previewAge === stage.previewAge}
+            onClick={() => setPreviewAge(stage.previewAge)}>{stage.label[l]}</button>)}
+        </div>
+        {vip && editable && <div className="setup-custom">
+          <div className="avatar-feature-tabs" role="group" aria-label={t("Части на лицето", "Facial features")}>
+            {availableParts.map(item => <button type="button" key={item.id} aria-pressed={item.id === part.id}
+              onClick={() => setSelectedPart(item.id)}>{item.label[l]}</button>)}
           </div>
-        </fieldset>}
-        <div className="avatar-option-grid">
-          {avatarPresets[part.id].filter(preset => preset.tier <= look.stage.tier).map(preset => (
-            <button type="button" key={preset.id} aria-pressed={look.traits[part.id] === preset.id}
-              onClick={() => changeTraits({ [part.id]: preset.id })}>
-              <AvatarPortrait look={getAvatarLook({ ...traits, [part.id]: preset.id }, 0)} className="avatar-option-image" region={part.id}/>
-              <span>{preset.label[l]}</span>
-            </button>
-          ))}
-        </div>
-      </section>}
+          {palette && <fieldset className="avatar-palette">
+            <legend>{palette.label[l]}</legend>
+            <div className="avatar-swatches">
+              {avatarPalettes[palette.key].map(shade => <button type="button" key={shade.id} aria-label={shade.label[l]}
+                aria-pressed={preview[palette.key] === shade.id} onClick={() => changeTraits({ [palette.key]: shade.id })}>
+                <span style={{ backgroundColor: shade.color }}>{preview[palette.key] === shade.id && <Icon name="check" size={17}/>}</span>
+              </button>)}
+            </div>
+          </fieldset>}
+          <div className="avatar-option-grid">
+            {avatarPresets[part.id].filter(preset => preset.tier <= look.stage.tier).map(preset => (
+              <button type="button" key={preset.id} aria-pressed={previewLook.traits[part.id] === preset.id}
+                onClick={() => changeTraits({ [part.id]: preset.id })}>
+                <AvatarPortrait look={getAvatarLook({ ...preview, [part.id]: preset.id }, 0)} className="avatar-option-image" region={part.id}/>
+                <span>{preset.label[l]}</span>
+              </button>
+            ))}
+          </div>
+        </div>}
+        {!vip && editable && <button type="button" className="secondary-button" onClick={onVip}>
+          {t("Пробвай VIP външност", "Try VIP customization")}
+        </button>}
+      </ChoiceSheet>}
       {row("sparkle", t("Избери черти","Choose traits"), disposition ? dispositions[disposition].label[l]
         : t("По подразбиране","Default"), () => setEditor(editor === "disposition" ? null : "disposition"), editor === "disposition", "disposition")}
       {vip && editor === "disposition" && <fieldset className="setup-custom setup-traits">
@@ -170,6 +228,7 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
       </fieldset>}
     </section>
     <footer className="setup-footer">
+      <button type="button" className="secondary-button" onClick={startRandom}><Icon name="shuffle" size={18}/>{t("Случаен живот", "Random Life")}</button>
       <button type="button" className="primary-button" disabled={!normalized} onClick={start}>
         {t("Започни живота","Start life")}<Icon name="right" size={19}/>
       </button>
