@@ -8,6 +8,12 @@ The source JSON occupies **198,894 bytes**. The 13 published pack payloads occup
 
 Only manifest-referenced packs are published from a development build. Previously published immutable files remain available on the delivery branch. Content files are excluded from the web and native application bundles.
 
+## Published endpoint verification
+
+The first catalogue is published on the `content-live` branch at commit `7903a95fe2e6084a2acee5c6bd9552ea441cb385`. An independent anonymous HTTPS read of the actual default manifest returned HTTP 200 and `Access-Control-Allow-Origin: *`. All 13 manifest-referenced packs were then fetched from GitHub Raw; their UTF-8 byte lengths, SHA-256 digests, pack IDs and event counts matched the validated build exactly (150,340 bytes total).
+
+The source implementation is submitted separately for review. Publishing these JSON files does not by itself update an existing TestFlight or Play Store installation; the new interpreter must be released once before those installed clients can use the remote source.
+
 ## Executed checks
 
 | Check | Result |

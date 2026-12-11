@@ -19,7 +19,7 @@ The repository is the editorial source of truth. This change uses a separate `co
 | CL09 | Remote operations | Enable/disable events/families, version update/rollback, automated validation/publication | Done |
 | CL10 | Player controls | Update status and manual refresh in web/native settings; concise BG/EN copy | Done |
 | CL11 | Simulation and regression checks | Repeat/coverage report, malformed/withdrawn data, old save replay, network/cache failures | Done — see validation report |
-| CL12 | Deployment and handover | Publish first catalogue, verify actual served hashes/CORS, open implementation PR and report results | Publishing |
+| CL12 | Deployment and handover | Publish first catalogue, verify actual served hashes/CORS, open implementation PR and report results | Done — initial catalogue published; app integration submitted for review |
 
 ## Continued editorial expansion
 

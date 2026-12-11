@@ -30,6 +30,8 @@ The initial source repository is public, so the downloadable text is public too.
 
 For a controlled first publication from an already reviewed checkout, `npm run content:publish` publishes the previously built `content-dist/`. It uses ordinary non-forced Git pushes and preserves previous immutable packs. The normal workflow is a reviewed merge to `main`.
 
+Publication requires Git write credentials for this repository. The GitHub workflow supplies its scoped `contents: write` token. An unauthenticated local checkout can validate and build public content but cannot push a release.
+
 Content-only edits do not match the existing TestFlight workflow's app-code paths and do not require a new IPA/APK. The first release of the interpreter itself does require a new app build. New game operations beyond the built-in schema also require an app release.
 
 ## Stop an event or roll back
