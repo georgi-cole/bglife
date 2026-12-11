@@ -10,7 +10,7 @@ import { getChoices, getCityOpportunity, getScene, hasPendingStoryDecision, type
 export type JournalDecision = {
   id: string;
   key: string;
-  kind: "story" | "city" | "wedding" | "family";
+  kind: "story" | "city" | "wedding" | "family" | "content";
   title: Text;
   body: Text;
   date?: Text;
@@ -34,7 +34,7 @@ export function cityDecision(life: GameState): JournalDecision | null {
   const roll = entry.cityEvent;
   return {
     id: entry.id, key: [life.seed, life.age, entry.id].join("-"),
-    kind: "city", title: entry.title, body: entry.text, options,
+    kind: entry.id.startsWith("remote-content.") ? "content" : "city", title: entry.title, body: entry.text, options,
     date: roll ? { bg: cityWeatherDate(roll, "bg"), en: cityWeatherDate(roll, "en") } : undefined,
   };
 }

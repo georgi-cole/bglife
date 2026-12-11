@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, Platform, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, AppState, Platform, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { initialWindowMetrics, SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -24,6 +24,10 @@ import { AlbumScreen, HomeScreen, SettingsScreen } from "./Screens";
 import { StoreProductScreen, StoreScreen } from "./StoreScreen";
 import { openSaveStore, type SaveStore } from "./saveStore";
 import { base, Button, color, labels, translation } from "./ui";
+import { createContentClient } from "../../src/content/remoteClient.ts";
+import { installContentPacks, setContentHistory } from "../../src/content/runtime.ts";
+import { nativeContentStore } from "./contentStore";
+import { contentContextForLife } from "../../src/content/context.ts";
 
 const Stack = createNativeStackNavigator<Screens>();
 const theme = {
@@ -45,6 +49,9 @@ function StoreBackButton({ language, onPress }: { language: Language; onPress: (
 function GameApp({ storage }: { storage: SaveStore }) {
   const billing = usePremiumBilling();
   const [session, setSession] = useState(storage.session);
+  const [contentLibrary] = useState(() => createContentClient({ store: nativeContentStore(), activate: installContentPacks,
+    sourceUrl: process.env.EXPO_PUBLIC_CONTENT_URL || undefined }));
+  const [contentStatus, setContentStatus] = useState(contentLibrary.getStatus);
   const [language, setLanguage] = useState(storage.language);
   const [notice, setNotice] = useState(storage.notice);
   const [saving, setSaving] = useState(false);
@@ -58,6 +65,18 @@ function GameApp({ storage }: { storage: SaveStore }) {
   const current = useRef(session);
   const writing = useRef(false);
   const wording = labels(language);
+
+  useEffect(() => contentLibrary.subscribe(setContentStatus), [contentLibrary]);
+  useEffect(() => { setContentHistory(session); }, [session]);
+  useEffect(() => { void contentLibrary.refresh(contentContextForLife(session.life)); }, [contentLibrary, session.life.age, session.life.city, session.life.seed]);
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", state => {
+      if (state === "active") void contentLibrary.refresh(contentContextForLife(current.current.life));
+    });
+    return () => subscription.remove();
+  }, [contentLibrary]);
+
+  function refreshContent() { return contentLibrary.refresh(contentContextForLife(current.current.life), true); }
 
   useEffect(() => {
     if (!analyticsConsent || analyticsSessionStarted.current) return;
@@ -88,6 +107,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
       const next = update(previous);
       if (next === previous) return;
       await storage.save(next);
+      setContentHistory(next);
       current.current = next;
       setSession(next);
       setNotice(null);
@@ -135,7 +155,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   }
 
   return (
-    <Game.Provider value={{ session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision }}>
+    <Game.Provider value={{ session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision, contentStatus, refreshContent }}>
       <NavigationContainer theme={theme} onStateChange={state => setOnHome(state?.routes[state.index]?.name === "Home")}>
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",

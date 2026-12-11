@@ -2,6 +2,11 @@ import { expect, test } from "@playwright/test";
 import { once } from "node:events";
 import { builtGameServer, sitePath } from "./serve-built-game.mjs";
 
+// Keep baseline fixtures independent of the live editorial release.
+test.beforeEach(async ({ page }) => {
+  await page.route("https://raw.githubusercontent.com/georgi-cole/bglife/content-live/**", route => route.abort("internetdisconnected"));
+});
+
 test("the HomeHub and newborn play distinct cues, and audio preferences survive reload", async ({ page }) => {
   const server = builtGameServer();
   server.listen(0, "127.0.0.1");

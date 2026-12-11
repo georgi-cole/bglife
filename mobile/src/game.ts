@@ -8,6 +8,7 @@ import type { GameState } from "../../src/engine.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
 import type { PremiumBilling } from "./premiumBilling";
 import type { SaveNotice } from "./saveStore";
+import type { ContentStatus } from "../../src/content/remoteClient.ts";
 
 export type Screens = {
   Home: undefined;
@@ -39,6 +40,8 @@ export const Game = createContext<{
   updateLanguage: (language: Language) => Promise<boolean>;
   analyticsConsent: boolean;
   updateAnalyticsConsent: (enabled: boolean) => Promise<boolean>;
+  contentStatus: ContentStatus;
+  refreshContent: () => Promise<void>;
 } | null>(null);
 
 export function useGame() {

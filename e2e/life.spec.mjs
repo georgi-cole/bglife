@@ -26,6 +26,11 @@ const test = base.extend({
   },
 });
 
+// Keep baseline fixtures independent of the live editorial release.
+test.beforeEach(async ({ page }) => {
+  await page.route("https://raw.githubusercontent.com/georgi-cole/bglife/content-live/**", route => route.abort("internetdisconnected"));
+});
+
 test("crime leads to a court hearing, prison actions, and a sentence that resumes after reload", async ({ page }) => {
   let life = startCareerLife(newLife(5, null, "sofia"));
   while (life.age < 19 && !life.finished) life = playYear(life);

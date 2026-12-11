@@ -8,6 +8,7 @@ import { isAvailableAsync, shareAsync } from "expo-sharing";
 import { backupFilename, gameName } from "../../src/brand.ts";
 import { hasStartedLife } from "../../src/engine.ts";
 import { deserialize, restoreSession, serialize, type Session } from "../../src/sessionCodec.ts";
+import { contentStatusText } from "../../src/content/status.ts";
 import { type Screens, useGame } from "./game";
 import { ageLabel, base, Button, Chip, color, Flag, labels, lifeName, town, translation } from "./ui";
 
@@ -86,7 +87,7 @@ export function AlbumScreen({ navigation }: NativeStackScreenProps<Screens, "Alb
 
 export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "Settings">) {
   const { language, session, saving, updateLanguage, updateSession, analyticsConsent, updateAnalyticsConsent,
-    audioPreferences, updateAudioPreference } = useGame();
+    audioPreferences, updateAudioPreference, contentStatus, refreshContent } = useGame();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const [working, setWorking] = useState(false);
   const [backup, setBackup] = useState<Session | null>(null);
@@ -172,6 +173,12 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
               value={analyticsConsent} onValueChange={value => { void updateAnalyticsConsent(value); }}
               trackColor={{ false: color.line, true: color.green }} />
           </View>
+        </View>
+        <View style={base.card}>
+          <Text style={base.section} accessibilityRole="header">{t("Истории и случки", "Stories and events")}</Text>
+          <Text style={base.muted} accessibilityLiveRegion="polite" testID="content-status">{contentStatusText(contentStatus)[language]}</Text>
+          <Button label={t("Обнови историите", "Refresh stories")} secondary onPress={() => { void refreshContent(); }}
+            disabled={contentStatus.state === "loading" || contentStatus.state === "updating"} testID="refresh-content" />
         </View>
         <View style={base.card}>
           <Text style={base.section} accessibilityRole="header">{t("Запазени животи", "Saved lives")}</Text>

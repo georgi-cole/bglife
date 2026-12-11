@@ -1,0 +1,529 @@
+[
+  {
+    "id": "partner-thermostat",
+    "version": 1,
+    "family": "partner-thermostat",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Домашната климатична конференция",
+      "en": "The household climate conference"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} смята, че у дома е студено. На мен ми се струва топло. Термостатът явно е дипломатическа длъжност.",
+          "en": "{{actor}} thinks it is cold at home. I am sure it is warm. The thermostat is apparently a diplomatic position."
+        }
+      }
+    ],
+    "tone": "humour",
+    "actor": {
+      "role": "partner"
+    },
+    "conditions": {
+      "relationship": "partnered"
+    },
+    "choices": [
+      {
+        "id": "compromise",
+        "label": {
+          "bg": "Потърсете обща настройка",
+          "en": "Find a shared setting"
+        },
+        "result": {
+          "bg": "Уговорихме настройка и проверихме как се чувстваме след час. Компромисът се оказа измерим.",
+          "en": "We agreed on a setting and checked how we felt an hour later. The compromise turned out to be measurable."
+        },
+        "effect": {
+          "bond": 2
+        }
+      },
+      {
+        "id": "layers",
+        "label": {
+          "bg": "Решете го с малки промени",
+          "en": "Try small practical changes"
+        },
+        "result": {
+          "bg": "Променихме дрехите и мястото за сядане. Дебатът приключи без победител и без студени погледи.",
+          "en": "We changed layers and seats. The debate ended without a winner or cold looks."
+        },
+        "effect": {
+          "bond": 1,
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "partner-unheard-story",
+    "version": 1,
+    "family": "partner-unheard-story",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Непозната история",
+      "en": "A story I had not heard"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} разказва нещо от по-рано, което не знам. За момент познатият човек има непозната глава.",
+          "en": "{{actor}} tells me something from earlier life that I did not know. For a moment, a familiar person has an unfamiliar chapter."
+        }
+      }
+    ],
+    "tone": "warm",
+    "actor": {
+      "role": "partner"
+    },
+    "conditions": {
+      "relationship": "partnered"
+    }
+  },
+  {
+    "id": "partner-plans-alone",
+    "version": 1,
+    "family": "partner-plans-alone",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Време поотделно",
+      "en": "Time apart"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} иска един следобед за свои занимания. Първата ми реакция е да го приема лично, но няма причина всичко да правим заедно.",
+          "en": "{{actor}} wants an afternoon for their own interests. My first reaction is to take it personally, but we do not need to do everything together."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "actor": {
+      "role": "partner"
+    },
+    "conditions": {
+      "relationship": "partnered"
+    },
+    "choices": [
+      {
+        "id": "support",
+        "label": {
+          "bg": "Подкрепи идеята",
+          "en": "Support the idea"
+        },
+        "result": {
+          "bg": "Уговорихме се да се чуем после. Всеки се върна с нещо ново за разказване.",
+          "en": "We agreed to catch up later. Each of us returned with something new to tell."
+        },
+        "effect": {
+          "bond": 2,
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "talk",
+        "label": {
+          "bg": "Сподели чувството си спокойно",
+          "en": "Share how you feel calmly"
+        },
+        "result": {
+          "bg": "Казах как се почувствах, без да настоявам за промяна. Разговорът ни помогна да не гадаем.",
+          "en": "I explained how I felt without demanding a change. The conversation helped us avoid guessing."
+        },
+        "effect": {
+          "bond": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "single-dinner-question",
+    "version": 1,
+    "family": "single-dinner-question",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Вечният въпрос",
+      "en": "The recurring question"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На вечеря ме питат защо нямам партньор. Отговорът явно трябва да е по-подробен от въпроса.",
+          "en": "At dinner I am asked why I do not have a partner. Apparently the answer is expected to be more detailed than the question."
+        }
+      }
+    ],
+    "tone": "humour",
+    "conditions": {
+      "relationship": "single"
+    },
+    "choices": [
+      {
+        "id": "humour",
+        "label": {
+          "bg": "Отговори с хумор",
+          "en": "Answer with humour"
+        },
+        "result": {
+          "bg": "Казах, че кандидатурите се разглеждат, но комисията е в отпуск. Разговорът се премести към десерта.",
+          "en": "I said applications were under review, but the committee was on leave. The conversation moved on to dessert."
+        },
+        "effect": {
+          "stats": {
+            "joy": 2
+          }
+        }
+      },
+      {
+        "id": "boundary",
+        "label": {
+          "bg": "Кажи, че темата е лична",
+          "en": "Say the subject is personal"
+        },
+        "result": {
+          "bg": "Казах, че предпочитам друга тема. Не дадох отчет за личния си живот.",
+          "en": "I said I preferred another subject. I did not provide a report on my personal life."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1,
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "married-calendar-joke",
+    "version": 1,
+    "family": "married-calendar-joke",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Общият календар",
+      "en": "The shared calendar"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В общия календар с {{actor}} се появи събитие „спонтанна вечер“. Насрочено е две седмици предварително.",
+          "en": "In the calendar I share with {{actor}}, an event appeared called “spontaneous evening”. It is scheduled two weeks in advance."
+        }
+      }
+    ],
+    "tone": "humour",
+    "actor": {
+      "role": "partner"
+    },
+    "conditions": {
+      "relationship": "married"
+    }
+  },
+  {
+    "id": "partner-gift-hint",
+    "version": 1,
+    "family": "partner-gift-hint",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Прозрачният намек",
+      "en": "The transparent hint"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} изпраща линк към нещо харесано с пояснение „просто ти показвам“. Простото показване включва цвят и наличност.",
+          "en": "{{actor}} sends a link to something they like, adding “just showing you”. The simple demonstration includes a colour and stock availability."
+        }
+      }
+    ],
+    "tone": "humour",
+    "actor": {
+      "role": "partner"
+    },
+    "conditions": {
+      "relationship": "partnered"
+    }
+  },
+  {
+    "id": "friend-boundary-loan",
+    "version": 1,
+    "family": "friend-boundary-loan",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Услуга с уговорка",
+      "en": "A favour with an agreement"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} иска помощ за личен проект. Иска ми се да участвам, но не мога да обещая неограничено време.",
+          "en": "{{actor}} asks for help with a personal project. I would like to take part, but I cannot promise unlimited time."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "actor": {
+      "role": "friend"
+    },
+    "choices": [
+      {
+        "id": "defined",
+        "label": {
+          "bg": "Предложи конкретна помощ",
+          "en": "Offer a specific contribution"
+        },
+        "result": {
+          "bg": "Поех една ясна част. Приятелството не трябваше да носи и тежестта на неясните очаквания.",
+          "en": "I took on one defined part. The friendship did not have to carry unclear expectations as well."
+        },
+        "effect": {
+          "bond": 2
+        }
+      },
+      {
+        "id": "advice",
+        "label": {
+          "bg": "Помогни с обсъждане",
+          "en": "Help them think it through"
+        },
+        "result": {
+          "bg": "Обсъдихме идеята и направихме списък с следващи стъпки. Не обещах повече, отколкото мога.",
+          "en": "We discussed the idea and listed next steps. I did not promise more than I could give."
+        },
+        "effect": {
+          "bond": 1,
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "partner-wrong-shopping",
+    "version": 1,
+    "family": "partner-wrong-shopping",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Списъкът с две значения",
+      "en": "The ambiguous list"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С {{actor}} разбрахме едно и също нещо от списъка по различен начин. Вкъщи вече има достатъчно от единия продукт за малък магазин.",
+          "en": "{{actor}} and I interpreted the same shopping-list item differently. We now have enough of one product for a small shop."
+        }
+      }
+    ],
+    "tone": "humour",
+    "actor": {
+      "role": "partner"
+    },
+    "conditions": {
+      "relationship": "partnered"
+    }
+  },
+  {
+    "id": "friend-good-news",
+    "version": 1,
+    "family": "friend-good-news",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Чуждата хубава новина",
+      "en": "Someone else’s good news"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} споделя успех. Радвам се, но усещам и онова неприятно сравнение със собствените си планове.",
+          "en": "{{actor}} shares a success. I am pleased, but also feel the uncomfortable comparison with my own plans."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "actor": {
+      "role": "friend"
+    },
+    "choices": [
+      {
+        "id": "celebrate",
+        "label": {
+          "bg": "Поздрави и попитай за подробности",
+          "en": "Congratulate them and ask for details"
+        },
+        "result": {
+          "bg": "Поздравих искрено и изслушах историята. Чуждият успех не отне място от моя.",
+          "en": "I congratulated them sincerely and listened. Their success did not take space away from mine."
+        },
+        "effect": {
+          "bond": 3,
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "reflect",
+        "label": {
+          "bg": "Поздрави и после помисли за себе си",
+          "en": "Congratulate them, then reflect privately"
+        },
+        "result": {
+          "bg": "Поздравих, а после записах една стъпка за собствените си цели. Сравнението стана по-полезно.",
+          "en": "I congratulated them, then wrote down one step towards my own goals. The comparison became more useful."
+        },
+        "effect": {
+          "bond": 1,
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "partner-quiet-evening",
+    "version": 1,
+    "family": "partner-quiet-evening",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Тихата вечер",
+      "en": "The quiet evening"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С {{actor}} прекарахме вечер без специален план. Най-хубавото беше, че никой не трябваше да измисля какво да бъде специално.",
+          "en": "{{actor}} and I spent an evening without a special plan. The best part was that nobody had to decide what made it special."
+        }
+      }
+    ],
+    "tone": "warm",
+    "actor": {
+      "role": "partner"
+    },
+    "conditions": {
+      "relationship": "partnered"
+    }
+  },
+  {
+    "id": "friend-old-joke",
+    "version": 1,
+    "family": "friend-old-joke",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Шегата без начало",
+      "en": "The joke without a beginning"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} каза една дума и се разсмяхме заедно. Никой отстрани не би разбрал историята, а ние вече не помним как е започнала.",
+          "en": "{{actor}} said one word and we both laughed. Nobody else would understand the story, and we no longer remember how it began."
+        }
+      }
+    ],
+    "tone": "warm",
+    "actor": {
+      "role": "friend"
+    }
+  },
+  {
+    "id": "partner-small-thanks",
+    "version": 1,
+    "family": "partner-small-thanks",
+    "topic": "relationships",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Благодаря за дребното",
+      "en": "Thanks for the small things"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} пое дребна задача, която обикновено забелязвам само когато не е свършена.",
+          "en": "{{actor}} has done a small task I usually only notice when it has not been done."
+        }
+      }
+    ],
+    "tone": "warm",
+    "actor": {
+      "role": "partner"
+    },
+    "conditions": {
+      "relationship": "partnered"
+    },
+    "choices": [
+      {
+        "id": "thank",
+        "label": {
+          "bg": "Кажи конкретно благодаря",
+          "en": "Give specific thanks"
+        },
+        "result": {
+          "bg": "Казах за какво благодаря. Дребното усилие най-после имаше видим получател.",
+          "en": "I said exactly what I appreciated. The small effort finally had a visible recipient."
+        },
+        "effect": {
+          "bond": 3
+        }
+      },
+      {
+        "id": "reciprocate",
+        "label": {
+          "bg": "Поеми друга малка задача",
+          "en": "Take care of another small task"
+        },
+        "result": {
+          "bg": "Поех друго нещо, без да правя размяна на услуги. Вечерта стана малко по-лека и за нас.",
+          "en": "I took care of something else without turning it into a trade. The evening became a little easier for both of us."
+        },
+        "effect": {
+          "bond": 2,
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  }
+]

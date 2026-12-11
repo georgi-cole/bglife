@@ -1,0 +1,166 @@
+# Bulgarity remote content: authoring, review and expansion
+
+The new library consists of **153 original bilingual event templates**. It is an initial catalogue, not a million independently authored events. It uses the game's existing economy, relationships, NPC identities, journal and saved-life replay. It does not create another social or economic simulator.
+
+## What is actually in this release
+
+| Measure | Count |
+| --- | ---: |
+| Authored event templates | 153 |
+| Explicit event families | 153 |
+| Topic groups | 13 |
+| Authored body variants | 159 |
+| Reusable fragment alternatives | 24 |
+| Choices with their own outcomes | 126 |
+| Follow-up events | 6 |
+| Connected three-step stories | 3 |
+| Bilingual text units | 588 |
+| Theoretical rendered bodies | 191 |
+
+A bilingual unit contains BG and EN versions of one title, body, fragment, choice label or outcome. It is counted once, not once per language. The rendered-body estimate multiplies body variants by compatible fragment alternatives within each event. It does not multiply by NPC names, city names, player seeds or choices. It is not a count of distinct plotlines or an assurance that every combination is equally interesting.
+
+The 13 topics are early years, school, teen life, work, community, family, money, leisure, travel, later life, civic life, relationships and shared stories. Each regular topic has 12 templates; shared stories has nine nodes. They include small observations, warm moments, Bulgarian social humour, decisions and longer consequences. Conditions determine which are available. For example, school scenes need current schooling, workplace scenes need employment, and a child helping with a phone must be at least eight years old.
+
+The three initial story chains concern letters to a future self, a notebook of shared projects, and an annotated book exchange. They require the actual earlier choice and keep the same NPC identity. An NPC death, an expired window or changed eligibility can prevent a continuation; the engine does not replace the person with a different friend to force the story to continue.
+
+## Files and publication
+
+- `content/catalog/*.json`: reviewed source arrays. Edit these in GitHub or locally. These files are never imported into the app bundle.
+- `content/control.json`: catalogue version, global on/off switch, disabled event IDs and disabled family IDs.
+- `content/proposals/`: optional imported batches awaiting editorial review. The publisher does not read this folder.
+- `scripts/content-build.mjs`: shared-schema validation, counts, graph checks and immutable pack compilation.
+- `scripts/content-import.mjs`: validate and stage an incoming batch without publishing it.
+- `scripts/content-simulate.mjs`: deterministic exposure and replay diagnostics.
+- `content-dist/`: generated output, excluded from source commits and app packaging.
+- `content-reports/`: generated diagnostic reports, also excluded from the app.
+
+The content workflow runs the checks, builds the catalogue and publishes approved source changes from `main` to the separate `content-live` branch. The client reads a manifest there and downloads selected, SHA-256-addressed JSON packs. It has a bounded cache and continues with cached or existing built-in content if the network is unavailable. The content endpoint can later be moved to another HTTPS host without changing the source format. See the remote-content architecture notes for app/client setup.
+
+The native app needs the runtime change once. Afterwards, edits to supported JSON content can be delivered separately. New executable mechanics, new effect types or unsupported schema changes still require an app update.
+
+## Stable IDs and versions
+
+Each source file becomes exactly one stable pack: `community.json` becomes `community-001`. Adding another source file does not renumber it. A changed pack receives a new content hash and URL while retaining its logical pack ID. Its version is derived from its event data, so changing only the global controls or catalogue version leaves unchanged pack URLs intact. The source filename is therefore part of the compatibility contract.
+
+Keep released event, family, choice, variant and fragment IDs stable. Correcting a sentence can preserve the event ID and increment its event `version`. A materially different situation should receive a new event ID. Related paraphrases should retain the same family so that changing a few words cannot evade the repetition policy.
+
+Keep all nodes of a story in the same source file. Cross-file parent references, cycles, unknown parent choices, incompatible actor roles and impossible continuation age windows fail validation. A pack that would exceed 250 events or 512 KiB is rejected instead of silently moving a released story to another pack. Add **new independent content** in a new source file. Moving a released arc requires an explicit migration design because saved delivery hints pin the old logical pack ID until its continuation window closes.
+
+Increment `catalogVersion` in `content/control.json` when publishing a changed catalogue. Example:
+
+```json
+{
+  "catalogVersion": "2026-12-11.2",
+  "enabled": true,
+  "disabledEventIds": ["an-event-to-withdraw"],
+  "disabledFamilies": []
+}
+```
+
+A disable entry prevents new draws after a client receives the new controls. It does not rewrite a past journal or erase the choices in an already-open decision. An offline device cannot receive a new withdrawal until it reconnects. `enabled: false` disables new remote selection; the existing game remains available. Rollback means restoring the desired reviewed source/control revision and publishing another catalogue, while retaining historical immutable pack files.
+
+## Author a source event
+
+Every source file is a JSON array with 1–250 events. The shared parser in `src/content/schema.ts` is authoritative. All money amounts are integer euro cents.
+
+```json
+[
+  {
+    "id": "example-neighbour-project",
+    "version": 1,
+    "family": "neighbour-project",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": { "bg": "Малък общ проект", "en": "A small shared project" },
+    "variants": [
+      {
+        "id": "notice",
+        "text": {
+          "bg": "В квартала търсят помощ за малък общ проект. Мога да предложа време, но не и цял уикенд.",
+          "en": "A small neighbourhood project needs help. I can offer some time, but not an entire weekend."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "limited-help",
+        "label": { "bg": "Предложи един час", "en": "Offer one hour" },
+        "result": { "bg": "Поех ясна част и я довърших.", "en": "I took on a defined part and finished it." },
+        "effect": { "stats": { "influence": 2 } }
+      },
+      {
+        "id": "suggest",
+        "label": { "bg": "Предложи полезна идея", "en": "Offer a useful idea" },
+        "result": { "bg": "Обсъдихме по-прост начин да започнат.", "en": "We discussed a simpler way to begin." },
+        "effect": { "stats": { "brains": 1 } }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5
+  }
+]
+```
+
+Events may be journal-only, with no choices, or have two to five choices. Provide a sensible free alternative when another option costs money. The client blocks unaffordable choices. An event must remain coherent whichever body variant or fragment is selected: do not put a choice about a dog under a body that might describe a bicycle.
+
+Available hard conditions cover age bounds; cities; employed, unemployed or retired status; school, university or neither; single, partnered or married status; living children; money bounds; and scoped content flags. Conditions are not relaxed when the candidate pool is empty.
+
+Actor roles are friend, partner, parent, sibling, child or any known person. Optional actor conditions include `sameCity`, `minBond`, `minAge` and `maxAge`. The actor must exist and be alive. Use `sameCity: true` for a physical exchange. Use age limits when a child must be able to perform the described action. For remote conversations, write that context clearly rather than pretending that two people are in the same room.
+
+Supported effects are bounded cash changes, the five existing life stats, an existing actor's relationship bond, and flags beginning with `content.`. A content file cannot grant an IAP, execute code, invent a new system or call an arbitrary function. Do not describe a promotion, arrest, pregnancy, property purchase or death as a real result unless the built-in engine has an expressly supported operation for it. In this initial schema those operations are intentionally absent.
+
+## Fragments, humour and grammar
+
+Use named `slots` when several details fit the same actual situation. Each slot contains stable IDs and bilingual text. Tokens use `{{slotName}}`; built-in tokens are `{{city}}` and, for a bound actor, `{{actor}}`. Each token is chosen once per scene and reused in the body and all choices. BG and EN must reference the same tokens. Slot text cannot contain nested tokens.
+
+Check every combination for grammatical agreement. A Bulgarian template containing “кой го направи” may fail if one fragment is feminine or plural. Prefer a neutral clause that works for every option. Avoid gendered first-person participles or actor descriptions when the schema does not select by gender. The initial text received an agent editorial pass for these issues; user playtesting and broader editorial review remain useful.
+
+A family is an explicit authoring judgement about semantic similarity. Runtime repetition controls use those families; they are not an AI model deciding whether two stories feel the same. The compiler rejects exact normalized duplicate bodies and supplies bounded, topic-based lexical-similarity warnings. Those warnings are a review aid, not semantic deduplication certification. Their index is capped at 10,000 events and 32 entries per candidate bucket, with skipped coverage reported. At larger sizes, run editorial comparisons per relevant thematic batch.
+
+## Importing a generated or externally prepared batch
+
+Use the same JSON schema as any hand-authored source. Generation itself is an editorial process; this pipeline does not invent an API key, start a paid AI job or silently approve model output.
+
+```sh
+node scripts/content-import.mjs --input /path/to/batch.json --name community-next --check
+node scripts/content-import.mjs --input /path/to/batch.json --name community-next
+```
+
+The first command validates only. The second writes a proposal and a review checklist under `content/proposals/`. It validates the batch against the existing catalogue, including duplicate IDs and copied body text. An existing proposal is never overwritten. The proposal does not enter the manifest until its reviewed source is moved into `content/catalog/` through a repository change. An extension to a released story belongs in that story's existing source file, not a new independent batch.
+
+After editing approved source:
+
+```sh
+npm run content:validate
+npm run content:build
+npm run content:simulate
+node --test tests/content-*.test.mjs
+```
+
+`build-report.json` and the manifest report exact counts. They never treat renamed copies, random seeds or rendered NPC names as new authored events. The compiler bounds each source and output pack; it keeps metadata indexes for uniqueness across the whole catalogue. A million-record compilation and editorial review have not been benchmarked or completed.
+
+## What the simulator proves and what it does not
+
+The default diagnostic uses 250 deterministic lives, rotates through the playable cities and alternates character presentations. It advances birthdays and chooses affordable city/content options. Consecutive groups of five lives share a local album to exercise cross-life selection. The simulator uses the real pack chooser, eight-pack limit, event engine and saved arc delivery hints. It samples saved-life reconstruction with no catalogue installed.
+
+The report includes age violations, selections beyond configured per-life limits, observed follow-ups, topic exposure, unobserved event IDs, stalled progress and replay failures. Age errors, forbidden repeats, missing replay fidelity and unexplained stalls fail the command. An event never observed under this baseline policy is not automatically unreachable: the baseline does not deliberately apply for work, start relationships, become a parent or buy premium packs. Focused runtime tests cover the corresponding filters; detailed play policies can be added as those modules receive new content.
+
+The report measures the **remote extension**. Existing built-in scenes and ordinary journal text have their own rules. A zero remote repeat count is not a promise that an entire playthrough contains no repeated sentence. Long runs can exhaust a narrow eligible pool; the client then uses the existing game rather than violating age, NPC or setting constraints.
+
+## Verified starter-catalogue run
+
+On the checked starter revision, the compiler produced 13 active packs totalling **150,340 bytes**, plus a **3,934-byte** manifest. Source JSON occupied **198,894 bytes**. The largest pack was **13,234 bytes**. These measurements describe this 153-event catalogue, not a projection for one million records.
+
+The 250-life baseline advanced **17,652 years**, selected **9,011 remote events** and observed **125 of 153 event templates**, including **101 follow-up selections**. It recorded zero remote event/family repeats beyond configured limits, zero age violations and zero unexplained stalls. All nine sampled saved lives replayed identically with no catalogue installed. The largest sampled encoded life was **66,945 bytes**. The 28 unobserved templates mostly require contexts this baseline does not deliberately create; they remain listed in the generated report for targeted playtesting.
+
+The factory's ten focused regression tests passed, including immutable hashes, control-only releases, stable shard identities, oversized-source rejection, duplicate detection, invalid/untrusted fields, linked-story consistency, truthful counts and proposal isolation. These are structural and simulation checks, alongside agent editorial review. They are not a claim that every scene has had player feedback.
+
+## Expansion backlog and current limits
+
+The runtime and pack protocol can address large catalogues while downloading a small relevant subset. This release adds one small coherent starter library. It does not ship a million records, claim a million-record quality audit or have a measured million-record compiler performance result.
+
+Content still to author in depth includes universities and qualifications, job-specific events, pregnancy and parenting milestones, medical and ageing scenarios, crime/court/prison narratives, premium careers, immigration, and richer regional arcs. Existing built-in modules remain responsible for their actual mechanics. Remote events are currently suppressed during custody and urgent compulsory decision flows; there is no remote prison pack in this release. Civic content is written from a citizen's perspective, and generic workplace content uses broad employment conditions rather than asserting a specific profession.
+
+The proposed world, social and narrative functions are integrated with the game's current simulation: actors have existing identities and relationships, the economy still controls income and expenses, and narrative choices can schedule later eligibility. There is no separate new macroeconomic world simulation, no real-time generative NPC dialogue, and no server account-wide exposure history. Cross-life memory comes from the current device's archived lives and saved slots. Extending those areas requires explicit implementation and measurement rather than increasing a catalogue counter.

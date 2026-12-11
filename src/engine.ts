@@ -1,3 +1,4 @@
+import { applyContentYear, chooseRemoteContent, drawContentEvent, getRemoteOpportunity, parseResolvedContentEvent, skipRemoteContent, type ContentState, type ResolvedContentEvent } from "./content/runtime.ts";
 import { advanceContactLives, weddingInvitation } from "./contactLives.ts";
 import { cleanFirstName } from "./babyNames.ts";
 import { getPeopleActivityDefinitions, personVisitDefinition, remoteBranchLabels } from "./peopleActivities.ts";
@@ -38,9 +39,9 @@ import { settleAssets } from "./lifeAssets.ts";
 import { settleWellbeing, storyStats } from "./lifeWellbeing.ts";
 import { closePathYear, pathBudget, relocatePath, resolvePathAction, startPath, type LifePath } from "./lifePath.ts";
 import { pathText } from "./pathCatalog.ts";
-import { openSpecialYear } from "./specialCareers.ts";
+import { getSpecialDecision, openSpecialYear } from "./specialCareers.ts";
 import { serviceMonths } from "./employment.ts";
-import { drawWorkEvent, queueWorkEvent, type WorkImpact } from "./workplace.ts";
+import { drawWorkEvent, getWorkDecision, queueWorkEvent, type WorkImpact } from "./workplace.ts";
 import { applyJusticeAction, reportOfficeCorruption, settleJusticeYear } from "./justice.ts";
 import { hasCourtDecision, inCustody, justiceRestriction, type JusticeState } from "./justiceState.ts";
 
@@ -97,7 +98,7 @@ export type PregnancyAction = keyof typeof pregnancyActions;
 export type Command =
   | { age: number; kind: "choice" | "action" | "skip-decision"; id: string }
   | { age: number; kind: "path"; id: string; criminalReview?: 1 }
-  | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; contactLives?: 1 }
+  | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; contactLives?: 1; contentEvent?: ResolvedContentEvent | null }
   | { age: number; kind: "end" | "maternity-return" | PregnancyAction }
   | { age: number; kind: "premium"; rules: PremiumRules; pack: PremiumProduct; id: string; input?: string }
   | { age: number; kind: "name-children"; names: string[]; surname: SurnameSource }
@@ -159,6 +160,7 @@ export type GameState = {
   politicalCircle?: PoliticalCircle;
   politicalOffice?: PoliticalOfficeState;
   justice?: JusticeState;
+  content?: ContentState;
 };
 
 export const FIRST_AGE = 0;
@@ -525,15 +527,15 @@ export function skipDecision(s: GameState, id: string, expectedAge = s.age): Gam
   if (s.finished || s.age !== expectedAge || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
   const pendingStory = id === s.sceneId && hasPendingStoryDecision(s);
   if (s.skippedDecisions.includes(id) || (!pendingStory && openCityEvent(s)?.entry.id !== id
-    && weddingInvitation(s)?.id !== id && familyDramaPrompt(s)?.id !== id)) return s;
-  return { ...s, skippedDecisions: [...s.skippedDecisions, id],
+    && weddingInvitation(s)?.id !== id && familyDramaPrompt(s)?.id !== id && getRemoteOpportunity(s)?.id !== id)) return s;
+  return { ...skipRemoteContent(s, id), skippedDecisions: [...s.skippedDecisions, id],
     commands: [...s.commands, { age: s.age, kind: "skip-decision", id }] };
 }
 
 export function getCityOpportunity(s: GameState) {
   if (justiceRestriction(s)) return null;
   const open = openCityEvent(s);
-  if (!open) return null;
+  if (!open) return getRemoteOpportunity(s);
   const friendHere = !s.deceased.friend && isKnownPerson(s, "friend") && personCity(s, "friend") === s.city;
   const options = cityChoices(open.event, open.roll).map(choice => {
     const friend = choice.withFriend && friendHere ? personName(s, "friend") : null;
@@ -559,6 +561,7 @@ export function doAction(s: GameState, actionId: string, expectedAge = s.age): G
 
 function applyAction(s: GameState, actionId: string, expectedAge: number, replaying = false): GameState {
   if (s.age !== expectedAge || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
+  if (actionId.startsWith("remote-content.")) return chooseRemoteContent(s, actionId);
   if (actionId.startsWith("city-life.")) {
     const choice = getCityOpportunity(s)?.options.find(row => row.option.id === actionId);
     return choice && !choice.blocked ? applyOption(s, "action", choice.option, choice.option.label) : s;
@@ -754,10 +757,33 @@ function currency(amount: number, locale: keyof typeof formatters): string {
 }
 
 export function advance(s: GameState, expectedAge = s.age): GameState {
-  return advanceYear(s, expectedAge, s.path ? "draw" : undefined, s.path ? "draw" : undefined, s.lifespanStart !== null ? 1 : undefined);
+  return advanceYear(s, expectedAge, s.path ? "draw" : undefined, s.path ? "draw" : undefined, s.lifespanStart !== null ? 1 : undefined, s.lifespanStart !== null ? "draw" : undefined);
 }
 
 function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRoll | null | "draw" | undefined,
+  workResult?: string, contactLives?: 1, contentResult?: ResolvedContentEvent | null | "draw"): GameState {
+  const next = advanceYearCore(s, expectedAge, cityResult, workResult, contactLives);
+  if (next === s || contentResult === undefined) return next;
+  const command = next.commands.at(-1);
+  if (command?.kind !== "year" || next.commands.length !== s.commands.length + 1) return s;
+  let snapshot = contentResult === "draw" ? null : contentResult;
+  if (contentResult === "draw" && !next.finished && !justiceRestriction(next)) {
+    const reproduction = next.lifeSystems.reproduction;
+    const allowDecision = !hasPendingStoryDecision(next) && !openCityEvent(next) && !familyDramaPrompt(next)
+      && !weddingInvitation(next) && !getWorkDecision(next) && !getSpecialDecision(next)
+      && !reproduction.naming && !reproduction.notice && !reproduction.pregnancy?.gestation;
+    const opening = next.history.slice(s.history.length).filter(entry => entry.age === next.age && entry.kind === "event");
+    // Replace a routine memory, or use one remaining slot. Busy years retain their existing stories.
+    if (opening.some(entry => entry.id.startsWith("diary-") && entry.id !== "diary-remembrance") || opening.length < 2) {
+      snapshot = drawContentEvent(next, allowDecision);
+    }
+  }
+  if (snapshot && (next.finished || snapshot.age !== next.age || snapshot.city !== next.city)) return s;
+  const result = snapshot ? applyContentYear(next, snapshot) : next;
+  return { ...result, commands: [...result.commands.slice(0, -1), { ...command, contentEvent: snapshot }] };
+}
+
+function advanceYearCore(s: GameState, expectedAge: number, cityResult: CityEventRoll | null | "draw" | undefined,
   workResult?: string, contactLives?: 1): GameState {
   const { pregnancy, naming, notice } = s.lifeSystems.reproduction;
   if (s.finished || s.age !== expectedAge || hasCourtDecision(s) || hasPendingStoryDecision(s)
@@ -1008,8 +1034,14 @@ export function decodeSave(raw: string): GameState | null {
         }
         if ("workEvent" in c && (!s.path || typeof c.workEvent !== "string" || !/^[a-z-]{3,40}$/.test(c.workEvent) || c.workEvent === "draw")) return null;
         if ("contactLives" in c && (c.contactLives !== 1 || s.lifespanStart === null)) return null;
+        let contentResult: ResolvedContentEvent | null | undefined;
+        if ("contentEvent" in c) {
+          if (s.lifespanStart === null) return null;
+          contentResult = c.contentEvent === null ? null : parseResolvedContentEvent(c.contentEvent);
+          if (contentResult === null && c.contentEvent !== null) return null;
+        }
         next = advanceYear(s, s.age, cityResult, typeof c.workEvent === "string" ? c.workEvent : undefined,
-          c.contactLives === 1 ? 1 : undefined);
+          c.contactLives === 1 ? 1 : undefined, contentResult);
         const recorded = next.commands.at(-1);
         if (c.contactLives === 1 && (recorded?.kind !== "year" || recorded.contactLives !== 1)) return null;
       } else if (c.kind === "justice") {

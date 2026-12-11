@@ -1,0 +1,54 @@
+# Remote-content validation — 11 December 2026
+
+## Measured catalogue
+
+The first catalogue, `2026-12-11.1`, contains 153 original BG/EN event templates in 13 source/topic files. It contains 159 body variants, 24 fragment alternatives, 126 choices and six follow-up nodes forming three three-part stories. There are 588 bilingual text units and 191 theoretical rendered bodies. Those counts do not represent a million original events.
+
+The source JSON occupies **198,894 bytes**. The 13 published pack payloads occupy **150,340 bytes** in total; the manifest is **3,934 bytes**. The largest pack is **13,234 bytes**. The largest conservative resolved-event estimate is **2,960 JSON characters**, below the saved-event cap.
+
+Only manifest-referenced packs are published from a development build. Previously published immutable files remain available on the delivery branch. Content files are excluded from the web and native application bundles.
+
+## Executed checks
+
+| Check | Result |
+|---|---|
+| Complete Node game/regression suite | 353 passed; 0 failed |
+| Browser mobile Chromium suite | 27 passed; 0 failed, including three new remote-content scenarios |
+| Browser mobile WebKit suite | Delegated to the normal GitHub CI matrix; no local pass claimed |
+| Web TypeScript | Passed |
+| Native TypeScript | Passed |
+| Production browser and standalone HTML builds | Passed |
+| Expo iOS and Android production bundle export | Passed for both platforms |
+| Shared-schema catalogue validation and deterministic compilation | Passed |
+| Factory/import/duplicate/story-graph regression tests | 10 passed, included in the complete suite |
+| Synthetic million-record descriptor capacity | 4,000 × 250 descriptors; selection stays within 8 packs / 4 MiB |
+
+The Chromium run used a locally installed, scratch-only browser executable because the standard Playwright browser download was unavailable in the execution environment. Repository dependencies and the normal Chromium/WebKit CI configuration were unchanged. Native bundle export is not a signed TestFlight/Play Store submission or an installed-device smoke test.
+
+## Baseline simulation
+
+The diagnostic exercised 250 fixed-seed lives across the playable cities, alternating character presentations, using actual remote-pack selection and saved arc pins. It took affordable city/content choices and advanced years; it did not deliberately pursue jobs, romance, pregnancy or premium paths.
+
+| Measure | Result |
+|---|---:|
+| Years advanced | 17,652 |
+| Remote event selections | 9,011 |
+| Distinct templates observed | 125 / 153 |
+| Follow-up selections | 101 |
+| Mean remote events per life | 36.04 |
+| Event/family repetitions beyond configured per-life limits | 0 |
+| Age violations | 0 |
+| Unexplained stalls | 0 |
+| Sampled saves replayed without any installed catalogue | 9 |
+| Replay failures | 0 |
+| Largest sampled encoded life | 66,945 bytes |
+
+The 28 unobserved templates remain listed in the generated report for targeted play policies. This coverage figure does not prove they are unreachable; the baseline does not enter several of their required states. The zero-repeat result covers the remote extension's configured limits, not every existing sentence in the game and not a guarantee of no similarity between separate lives.
+
+Reproduce the reports with `npm run content:simulate`. Detailed JSON appears in `content-reports/simulation.json` and `content-reports/build.json`; publication CI retains both as artifacts.
+
+## Tested failure and continuity properties
+
+Focused tests cover malformed schemas, unknown effects, duplicated event IDs, incorrect hashes/sizes, oversized responses, incompatible engines, path traversal, corrupt cache, storage failures, offline first launch, cold cached launch, concurrent refreshes, request backoff and remote withdrawals.
+
+Event tests cover exact old-save replay, unresolved choices after cache removal, consistent BG/EN fragments, existing NPC identity/age/location/death, per-life family limits, local-session novelty, choice-dependent continuations and active-arc retention across a five-year shard rotation. Catalogue edits do not rewrite previously resolved event snapshots.

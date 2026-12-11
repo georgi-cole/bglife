@@ -19,6 +19,11 @@ const test = base.extend({
 
 test.use({ reducedMotion: "reduce" });
 
+// Keep baseline fixtures independent of the live editorial release.
+test.beforeEach(async ({ page }) => {
+  await page.route("https://raw.githubusercontent.com/georgi-cole/bglife/content-live/**", route => route.abort("internetdisconnected"));
+});
+
 test("the shop shows each pack and its interactive scene without updating the current life", async ({ page }) => {
   await page.goto("./");
   const savedLife = () => page.evaluate(() => localStorage.getItem("bglife.journal.v1"));

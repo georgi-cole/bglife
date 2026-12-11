@@ -1,0 +1,451 @@
+[
+  {
+    "id": "consultation-microphone",
+    "version": 1,
+    "family": "consultation-microphone",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Общественото обсъждане",
+      "en": "The public consultation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На обществено обсъждане има микрофон, но почти всички говорят едновременно. Само най-тихият човек е прочел документите.",
+          "en": "There is a microphone at the public consultation, but nearly everyone speaks at once. Only the quietest person has read the documents."
+        }
+      }
+    ],
+    "tone": "humour"
+  },
+  {
+    "id": "citizen-question",
+    "version": 1,
+    "family": "citizen-question",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Един конкретен въпрос",
+      "en": "One specific question"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На местна среща отговорите са дълги, а въпросът за срока още няма дата. Мога да поискам уточнение.",
+          "en": "At a local meeting, the answers are long but the question about timing still has no date. I can ask for clarification."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "choices": [
+      {
+        "id": "date",
+        "label": {
+          "bg": "Попитай за срок и отговорник",
+          "en": "Ask for a date and a responsible person"
+        },
+        "result": {
+          "bg": "Поисках две конкретни неща. Получих поне записан срок, към който може да се върнем.",
+          "en": "I asked for two concrete details. We obtained a recorded deadline to follow up."
+        },
+        "effect": {
+          "stats": {
+            "influence": 2
+          }
+        }
+      },
+      {
+        "id": "written",
+        "label": {
+          "bg": "Поискай писмен отговор",
+          "en": "Request a written response"
+        },
+        "result": {
+          "bg": "Оставихме въпроса писмено. Този път обещанието имаше следа извън залата.",
+          "en": "We submitted the question in writing. This time the promise had a record beyond the room."
+        },
+        "effect": {
+          "stats": {
+            "brains": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ribbon-before-path",
+    "version": 1,
+    "family": "ribbon-before-path",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Лентата и пътеката",
+      "en": "The ribbon and the path"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На откриване на обновено място лентата е готова, а пътеката до нея още се заобикаля. Снимките внимателно пропускат обувките.",
+          "en": "At an opening ceremony, the ribbon is ready but the path to it still requires a detour. The photographs carefully omit the shoes."
+        }
+      }
+    ],
+    "tone": "humour"
+  },
+  {
+    "id": "poster-covering-poster",
+    "version": 1,
+    "family": "poster-covering-poster",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Плакат върху плакат",
+      "en": "A poster over a poster"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Нов плакат е залепен върху старо обещание. Отдолу още се вижда думата „окончателно“.",
+          "en": "A new poster has been pasted over an old promise. The word “definitively” is still visible underneath."
+        }
+      }
+    ],
+    "tone": "humour"
+  },
+  {
+    "id": "accessible-form",
+    "version": 1,
+    "family": "accessible-form",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Формулярът с пояснения",
+      "en": "The form with explanations"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Онлайн формулярът ми връща грешка, без да казва къде е тя. До бутона пише, че услугата е улеснена.",
+          "en": "An online form returns an error without saying where it is. Beside the button it says the service has been simplified."
+        }
+      }
+    ],
+    "tone": "humour",
+    "choices": [
+      {
+        "id": "save",
+        "label": {
+          "bg": "Запази данните и потърси помощ",
+          "en": "Save the details and ask for help"
+        },
+        "result": {
+          "bg": "Запазих въведеното и поисках конкретно обяснение. Следващият опит поне не започна от нулата.",
+          "en": "I saved my entries and requested a specific explanation. At least the next attempt did not start from scratch."
+        },
+        "effect": {
+          "stats": {
+            "brains": 2
+          }
+        }
+      },
+      {
+        "id": "report",
+        "label": {
+          "bg": "Изпрати описание на проблема",
+          "en": "Send a description of the problem"
+        },
+        "result": {
+          "bg": "Описах коя стъпка не работи. Отговорът не дойде веднага, но проблемът вече беше ясен.",
+          "en": "I described the failing step. The reply was not immediate, but the problem was now clear."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1,
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "volunteer-count",
+    "version": 1,
+    "family": "volunteer-count",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Списъкът с доброволци",
+      "en": "The volunteer list"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За доброволческа акция онлайн се записаха много хора. На място бяхме малко, но носехме повече ръкавици от необходимото.",
+          "en": "Many people signed up online for a volunteer activity. Fewer arrived, but we had more gloves than we needed."
+        }
+      }
+    ],
+    "tone": "humour"
+  },
+  {
+    "id": "park-petition",
+    "version": 1,
+    "family": "park-petition",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Подписката за градинката",
+      "en": "The petition for the garden"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Събират подписи за промяна в кварталната градинка. Заглавието звучи добре, но подробностите са на втория лист.",
+          "en": "People are collecting signatures for a change to the neighbourhood garden. The title sounds good, but the details are on the second sheet."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "choices": [
+      {
+        "id": "read",
+        "label": {
+          "bg": "Прочети целия текст",
+          "en": "Read the full text"
+        },
+        "result": {
+          "bg": "Прочетох и втория лист. Въпросите ми станаха по-конкретни, преди да взема решение.",
+          "en": "I read the second sheet too. My questions became more specific before I made a decision."
+        },
+        "effect": {
+          "stats": {
+            "brains": 2
+          }
+        }
+      },
+      {
+        "id": "ask",
+        "label": {
+          "bg": "Попитай как ще се използват подписите",
+          "en": "Ask how the signatures will be used"
+        },
+        "result": {
+          "bg": "Поисках ясна цел и начин за обратна връзка. Организаторът добави липсващото обяснение.",
+          "en": "I asked for a clear purpose and a way to receive updates. The organiser added the missing explanation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "roundabout-naming",
+    "version": 1,
+    "family": "roundabout-naming",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Името на кръговото",
+      "en": "Naming the roundabout"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В града спорят как да нарекат ново кръгово. Повечето хора вече го наричат „онова, на което пак обърках изхода“.",
+          "en": "The town is debating a name for a new roundabout. Most people already call it “the one where I missed the exit again”."
+        }
+      }
+    ],
+    "tone": "humour"
+  },
+  {
+    "id": "citizen-map",
+    "version": 1,
+    "family": "citizen-map",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Карта на дребните проблеми",
+      "en": "A map of small problems"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Съседи събират на карта малки проблеми по улиците. Най-обсъжданата точка е {{problem}}, а коментарът отдолу гласи: {{remark}}.",
+          "en": "Neighbours are mapping small street problems. The most discussed entry is {{problem}}, with the comment: {{remark}}."
+        }
+      }
+    ],
+    "tone": "humour",
+    "slots": {
+      "problem": [
+        {
+          "id": "puddle",
+          "text": {
+            "bg": "локвата на пешеходната пътека",
+            "en": "the puddle on the crossing"
+          }
+        },
+        {
+          "id": "sign",
+          "text": {
+            "bg": "табелата, скрита зад клон",
+            "en": "the sign hidden behind a branch"
+          }
+        },
+        {
+          "id": "bin",
+          "text": {
+            "bg": "кошчето, което никой не достига",
+            "en": "the bin nobody can reach"
+          }
+        }
+      ],
+      "remark": [
+        {
+          "id": "temporary",
+          "text": {
+            "bg": "„Временно е, само от три години“",
+            "en": "“It is temporary; it has only been three years”"
+          }
+        },
+        {
+          "id": "known",
+          "text": {
+            "bg": "„Местните го знаят наизуст“",
+            "en": "“The locals know it by heart”"
+          }
+        },
+        {
+          "id": "landmark",
+          "text": {
+            "bg": "„Вече го ползваме за ориентир“",
+            "en": "“We use it as a landmark now”"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "proper-request",
+    "version": 1,
+    "family": "proper-request",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Нужният документ",
+      "en": "The required document"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Поискаха документ, че друг документ е подаден. За момент папката ми заприлича на родословно дърво на хартията.",
+          "en": "I was asked for a document proving another document had been submitted. For a moment my folder resembled a paper family tree."
+        }
+      }
+    ],
+    "tone": "humour"
+  },
+  {
+    "id": "town-debate-moderator",
+    "version": 1,
+    "family": "town-debate-moderator",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Ред на изказванията",
+      "en": "A speaking order"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На квартална среща всички имат какво да кажат. След половин час никой не е довършил едно изречение.",
+          "en": "Everyone at the neighbourhood meeting has something to say. Half an hour later, nobody has finished a sentence."
+        }
+      }
+    ],
+    "tone": "humour",
+    "choices": [
+      {
+        "id": "queue",
+        "label": {
+          "bg": "Предложи ред на изказване",
+          "en": "Suggest a speaking order"
+        },
+        "result": {
+          "bg": "Направихме кратък ред. Оказа се, че част от хората всъщност искат едно и също.",
+          "en": "We established a short speaking order. It turned out that some people actually wanted the same thing."
+        },
+        "effect": {
+          "stats": {
+            "influence": 2
+          }
+        }
+      },
+      {
+        "id": "write",
+        "label": {
+          "bg": "Съберете предложенията писмено",
+          "en": "Collect proposals in writing"
+        },
+        "result": {
+          "bg": "Записахме предложенията на лист. Спорът вече имаше точки, по които да се говори.",
+          "en": "We wrote down the proposals. The discussion finally had specific points to address."
+        },
+        "effect": {
+          "stats": {
+            "brains": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "grand-opening-small-work",
+    "version": 1,
+    "family": "grand-opening-small-work",
+    "topic": "civic-life",
+    "minAge": 18,
+    "maxAge": 100,
+    "title": {
+      "bg": "Голямо откриване",
+      "en": "A grand opening"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За дребен ремонт имаше тържествено откриване. Ако съдя по броя на речите, са построили поне още един етаж от думи.",
+          "en": "A minor repair received a grand opening. Judging by the speeches, they built at least another storey out of words."
+        }
+      }
+    ],
+    "tone": "humour"
+  }
+]
