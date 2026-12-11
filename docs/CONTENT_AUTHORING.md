@@ -49,6 +49,8 @@ Keep released event, family, choice, variant and fragment IDs stable. Correcting
 
 Keep all nodes of a story in the same source file. Cross-file parent references, cycles, unknown parent choices, incompatible actor roles and impossible continuation age windows fail validation. A pack that would exceed 250 events or 512 KiB is rejected instead of silently moving a released story to another pack. Add **new independent content** in a new source file. Moving a released arc requires an explicit migration design because saved delivery hints pin the old logical pack ID until its continuation window closes.
 
+Plan pack density as the catalogue grows. The starter and early review batches deliberately use small files; repeating today's average file size to one million records would exceed the 10,000-descriptor limit. Reviewed new records can extend an appropriate existing stable source while staying within both size limits, or start a new source when it is full. Keep complete arcs together and preserve existing IDs. The million-record capacity fixture uses 250 records per pack and 4,000 descriptors; that result does not apply to a million individually fragmented files or uniformly maximum-size scenes.
+
 Increment `catalogVersion` in `content/control.json` when publishing a changed catalogue. Example:
 
 ```json

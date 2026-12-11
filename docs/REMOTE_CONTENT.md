@@ -66,10 +66,11 @@ Past-life novelty is based on the last 30 distinct saved/archived/VIP lives in t
 | Active packs | 8 |
 | Active downloaded payload | 4 MiB |
 | Cached pack payload on device | 16 MiB |
+| Cached packs on device | 2,000, also subject to the 16 MiB payload cap |
 | Simultaneous pack requests | 2 |
 | One request including body read | 8 seconds |
 
-These are serialized payload limits, not claims about total JavaScript RAM or physical database file size. Parsed objects, cache metadata, manifests and SQLite journal pages add overhead. No operation loads a million records into the phone's memory.
+These are serialized payload limits, not claims about total JavaScript RAM or physical database file size. Parsed objects, cache metadata, manifests and SQLite journal pages add overhead. The cache writer and reader enforce the same byte and pack-count bounds, so many tiny valid shards cannot produce a cache that is discarded on the next offline startup. No operation loads a million records into the phone's memory.
 
 The client validates schemas, byte sizes, SHA-256, pack identity and event counts. It stages updates before activation, rejects duplicate IDs and invalid files, and retains usable cached data when requests or persistent storage fail. First-install offline play uses the existing built-in content. Pack payloads contain data only: there is no remote JavaScript, expression evaluation or downloadable effect implementation.
 

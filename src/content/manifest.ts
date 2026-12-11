@@ -4,6 +4,7 @@ import { CONTENT_ENGINE_VERSION, MAX_PACK_BYTES, MAX_PACK_EVENTS, contentId } fr
 export const MAX_MANIFEST_BYTES = 4 * 1024 * 1024;
 export const MAX_ACTIVE_BYTES = 4 * 1024 * 1024;
 export const MAX_CACHE_BYTES = 16 * 1024 * 1024;
+export const MAX_CACHE_PACKS = 2000;
 export const MAX_ACTIVE_PACKS = 8;
 export const DEFAULT_CONTENT_URL = "https://raw.githubusercontent.com/georgi-cole/bglife/content-live/manifest.json";
 

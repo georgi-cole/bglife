@@ -1,5 +1,5 @@
 import { type ContentPack, type ContentControl, parseContentPack } from "./schema.ts";
-import { chooseContentPacks, DEFAULT_CONTENT_URL, MAX_CACHE_BYTES, MAX_MANIFEST_BYTES,
+import { chooseContentPacks, DEFAULT_CONTENT_URL, MAX_CACHE_BYTES, MAX_CACHE_PACKS, MAX_MANIFEST_BYTES,
   parseContentManifest, type ContentContext, type ContentManifest, type PackDescriptor } from "./manifest.ts";
 import { sha256, utf8Bytes } from "./sha256.ts";
 
@@ -59,7 +59,7 @@ function readCache(raw: string | null, sourceUrl: string): CacheSnapshot {
   if (!raw || raw.length > MAX_CACHE_BYTES * 3) return empty(sourceUrl);
   try {
     const value = JSON.parse(raw);
-    if (value?.schemaVersion !== 1 || value.sourceUrl !== sourceUrl || !Array.isArray(value.entries) || value.entries.length > 2000) return empty(sourceUrl);
+    if (value?.schemaVersion !== 1 || value.sourceUrl !== sourceUrl || !Array.isArray(value.entries) || value.entries.length > MAX_CACHE_PACKS) return empty(sourceUrl);
     const manifest = value.manifest === null ? null : parseContentManifest(value.manifest);
     if (value.manifest !== null && !manifest) return empty(sourceUrl);
     // Validate persisted controls with the same bounded lists used for remote manifests.
@@ -235,6 +235,9 @@ export function createContentClient(options: {
       const entries = [...staged];
       let total = staged.reduce((sum, entry) => sum + entry.descriptor.bytes, 0);
       for (const entry of [...snapshot.entries].sort((a, b) => b.lastUsed - a.lastUsed)) {
+        // The active selection is already protected. Match both cache-reader
+        // bounds so tiny shards cannot make the next offline boot discard it.
+        if (entries.length >= MAX_CACHE_PACKS) break;
         if (seen.has(entry.descriptor.sha256) || total + entry.descriptor.bytes > MAX_CACHE_BYTES) continue;
         entries.push(entry); seen.add(entry.descriptor.sha256); total += entry.descriptor.bytes;
       }

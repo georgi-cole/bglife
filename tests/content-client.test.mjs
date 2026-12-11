@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
 import { browserContentStore } from "../src/content/cacheWeb.ts";
-import { chooseContentPacks, DEFAULT_CONTENT_URL, MAX_ACTIVE_BYTES, MAX_ACTIVE_PACKS, MAX_MANIFEST_BYTES, parseContentManifest } from "../src/content/manifest.ts";
+import { chooseContentPacks, DEFAULT_CONTENT_URL, MAX_ACTIVE_BYTES, MAX_ACTIVE_PACKS, MAX_CACHE_BYTES, MAX_CACHE_PACKS, MAX_MANIFEST_BYTES, parseContentManifest } from "../src/content/manifest.ts";
 import { createContentClient } from "../src/content/remoteClient.ts";
 import { CONTENT_ENGINE_VERSION, MAX_PACK_BYTES, MAX_PACK_EVENTS } from "../src/content/schema.ts";
 import { sha256, utf8Bytes } from "../src/content/sha256.ts";
@@ -140,6 +140,38 @@ test("cached refresh within the manifest interval performs no network request", 
   await client.refresh(context);
   assert.equal(state.requests.length, 0);
   assert.deepEqual(current(state).packs, [item.pack]);
+});
+
+test("cache entry limits retain active tiny shards and survive a cold offline restart", async () => {
+  const history = Array.from({ length: MAX_CACHE_PACKS - 1 }, (_, index) => fixture("cached-" + index));
+  const additions = [fixture("new-a"), fixture("new-b")];
+  const initial = JSON.parse(cached(history, manifest([history[0]])));
+  initial.entries.forEach((entry, index) => { entry.lastUsed = clockStart - history.length + index; });
+  assert.ok([...history, ...additions].reduce((sum, item) => sum + item.descriptor.bytes, 0) < MAX_CACHE_BYTES);
+
+  // The oldest cached shard is still active. Two downloads exceed the former
+  // persisted-entry limit while total raw bytes remain below the byte budget.
+  const wanted = [history[0], ...additions];
+  const { client, store, state } = setup(wanted, JSON.stringify(initial));
+  await client.refresh(context, true);
+  assert.equal(client.getStatus().state, "ready");
+  assert.equal(state.requests.length, 3, "one manifest plus two new pack requests");
+  const expected = chooseContentPacks(state.manifest, context).map(descriptor => wanted.find(item => item.descriptor.id === descriptor.id).pack);
+  assert.deepEqual(current(state).packs, expected);
+  const retained = JSON.parse(store.raw).entries;
+  assert.equal(retained.length, MAX_CACHE_PACKS);
+  assert.ok(retained.some(entry => entry.descriptor.id === history[0].descriptor.id), "active oldest shard remains protected");
+  assert.ok(!retained.some(entry => entry.descriptor.id === history[1].descriptor.id), "oldest inactive shard is evicted");
+  assert.ok(retained.some(entry => entry.descriptor.id === history.at(-1).descriptor.id), "recent inactive history survives");
+  assert.ok(client.getStatus().cacheBytes <= MAX_CACHE_BYTES);
+
+  const boot = setup(wanted, store.raw);
+  boot.state.offline = true; boot.state.now += interval;
+  await boot.client.refresh(context);
+  assert.equal(boot.client.getStatus().state, "offline");
+  assert.equal(boot.state.requests.length, 1, "offline restart only attempts the manifest");
+  assert.deepEqual(current(boot.state).packs, expected);
+  assert.equal(JSON.parse(boot.store.raw).entries.length, MAX_CACHE_PACKS);
 });
 
 test("corrupt cache and cache copied from another source are discardable", async () => {

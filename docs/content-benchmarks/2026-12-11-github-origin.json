@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "sourceUrl": "https://raw.githubusercontent.com/georgi-cole/bglife/content-live/manifest.json",
+  "node": "v24.24.0",
+  "scope": "Three sequential public manifest GETs and up to two selected pack GETs. Exact bytes, hashes and client schemas verified. This is a point-in-time reachability/latency observation, not a load, SLA, regional network or mobile-device benchmark. Proxy/CDN cache state is not controlled.",
+  "observedCatalogue": {
+    "version": "2026-12-11.1",
+    "packs": 13,
+    "events": 153,
+    "minEngineVersion": 1
+  },
+  "localSelection": {
+    "age": 40,
+    "city": "sofia",
+    "seed": 20261211,
+    "selectedPacks": 8,
+    "fetchedPacks": 2
+  },
+  "measurements": [
+    {
+      "kind": "manifest",
+      "sample": 1,
+      "version": "2026-12-11.1",
+      "url": "https://raw.githubusercontent.com/georgi-cole/bglife/content-live/manifest.json",
+      "status": 200,
+      "bytes": 3934,
+      "elapsedMs": 5513.209,
+      "sha256": "1f779d537e38610438519758af8ba7de02956bc5153031f220cf506f287671a6",
+      "cors": "*",
+      "cacheControl": "max-age=300",
+      "contentEncoding": "gzip"
+    },
+    {
+      "kind": "manifest",
+      "sample": 2,
+      "version": "2026-12-11.1",
+      "url": "https://raw.githubusercontent.com/georgi-cole/bglife/content-live/manifest.json",
+      "status": 200,
+      "bytes": 3934,
+      "elapsedMs": 15.163,
+      "sha256": "1f779d537e38610438519758af8ba7de02956bc5153031f220cf506f287671a6",
+      "cors": "*",
+      "cacheControl": "max-age=300",
+      "contentEncoding": "gzip"
+    },
+    {
+      "kind": "manifest",
+      "sample": 3,
+      "version": "2026-12-11.1",
+      "url": "https://raw.githubusercontent.com/georgi-cole/bglife/content-live/manifest.json",
+      "status": 200,
+      "bytes": 3934,
+      "elapsedMs": 13.298,
+      "sha256": "1f779d537e38610438519758af8ba7de02956bc5153031f220cf506f287671a6",
+      "cors": "*",
+      "cacheControl": "max-age=300",
+      "contentEncoding": "gzip"
+    },
+    {
+      "kind": "pack",
+      "id": "shared-stories-001",
+      "events": 9,
+      "url": "https://raw.githubusercontent.com/georgi-cole/bglife/content-live/packs/shared-stories-001.c7bcc85f184b453a9f12b1f6be32119e8af22d040e8c8d34c45113f1c4ad2d3c.json",
+      "status": 200,
+      "bytes": 11537,
+      "elapsedMs": 156.534,
+      "sha256": "c7bcc85f184b453a9f12b1f6be32119e8af22d040e8c8d34c45113f1c4ad2d3c",
+      "cors": "*",
+      "cacheControl": "max-age=300",
+      "contentEncoding": "gzip"
+    },
+    {
+      "kind": "pack",
+      "id": "civic-life-001",
+      "events": 12,
+      "url": "https://raw.githubusercontent.com/georgi-cole/bglife/content-live/packs/civic-life-001.2e84d31cf03c51e0a77ede7d80db41eb93b9ed4c0246b6c9876815024af6772f.json",
+      "status": 200,
+      "bytes": 11386,
+      "elapsedMs": 97.721,
+      "sha256": "2e84d31cf03c51e0a77ede7d80db41eb93b9ed4c0246b6c9876815024af6772f",
+      "cors": "*",
+      "cacheControl": "max-age=300",
+      "contentEncoding": "gzip"
+    }
+  ],
+  "allChecksPassed": true
+}
