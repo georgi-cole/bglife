@@ -1,6 +1,10 @@
 # Remote-content validation — 11 December 2026
 
-## Measured catalogue
+## Current source and published state
+
+The reviewed source candidate is `2026-12-11.3`: **309 BG/EN templates in 277 families**, including the CE02 expansion and nine new four-part CE03 stories. The completed CE03 audit selected all 309 templates across 2,000 real-action lives; its detailed measurements appear below. The publicly published `content-live` catalogue is still the initial `2026-12-11.1` until the implementation change is integrated and the content workflow publishes the new source. A compatible app release is also required; a source commit or JSON publication does not update a store installation.
+
+## Initial measured catalogue
 
 The first catalogue, `2026-12-11.1`, contains 153 original BG/EN event templates in 13 source/topic files. It contains 159 body variants, 24 fragment alternatives, 126 choices and six follow-up nodes forming three three-part stories. There are 588 bilingual text units and 191 theoretical rendered bodies. Those counts do not represent a million original events.
 
@@ -14,7 +18,7 @@ The first catalogue is published on the `content-live` branch at commit `7903a95
 
 The source implementation is submitted separately for review. Publishing these JSON files does not by itself update an existing TestFlight or Play Store installation; the new interpreter must be released once before those installed clients can use the remote source.
 
-## Executed checks
+## Initial delivery checks
 
 | Check | Result |
 |---|---|
@@ -115,3 +119,61 @@ The expanded five-cohort audit completed **1,250/1,250 lives** and **97,629 year
 All university-only scenes appeared in the university cohort and none in the other cohorts. The family pack reached 20/20 in both relationship-oriented cohorts; the baseline, employment and university cohorts reached the nine family scenes appropriate to their contexts. University enrollment and graduation remained actual game milestones, with 248 enrolled and 247 graduated out of 250 lives.
 
 The full expanded audit took **160.110 seconds** with the ordered-pack cache. Factory and small-cohort simulator regressions also passed **14/14** after promotion. These results establish template reachability through the documented strategies, not exhaustive coverage of every choice outcome, fragment combination, gender, city or seed. Sources are proposed in the implementation PR; publishing and the first compatible app release are separate steps.
+
+## CE03 — deeper stories and actual professional routes
+
+Catalogue `2026-12-11.3` adds **36 nodes in nine four-part stories**, with nine shared semantic families, 27 exact-choice followups and 72 free choices. Regional stories begin in Burgas, Ruse or Tryavna and retain the same friend and original project through explicitly remote later contact. Family stories retain a real parent, sibling or child, with elapsed time and child age limits checked again at every step. Professional stories require the current job's existing classification: QA/software, health administration or logistics. The logistics plot was rewritten after root review found that its original notebook progression resembled the other professional arcs too closely.
+
+Interpreter version 2 adds these occupation conditions while retaining version 1 content and historical snapshot compatibility. Eligible continuations approaching their deadline take priority over generic scenes, using the earliest of their prior-event window, player age ceiling and bound actor's age ceiling. Hard eligibility, withdrawal, sensitive-year and mandatory-decision checks remain in force.
+
+| Catalogue measure | Result |
+|---|---:|
+| Templates / semantic families / topics | 309 / 277 / 18 |
+| Active source packs | 22 |
+| Source JSON bytes | 535,781 |
+| Active pack bytes | 416,362 |
+| Manifest bytes | 6,599 |
+| Largest pack bytes | 33,447 |
+| Largest conservative resolved-event estimate | 4,065 characters |
+| Body variants / fragment alternatives / choices | 322 / 44 / 344 |
+| Followup nodes / bilingual text units | 33 / 1,363 |
+| Theoretical rendered bodies | 367 |
+| Exact duplicate or schema/graph errors | 0 |
+| Bounded lexical warnings | 0; 164 comparisons, all 309 events indexed |
+
+The audit now uses eight cohorts, with 250 matched births each. The new software, healthcare and logistics policies earn required qualifications, apply and interview, accept actual jobs, and make paid recorded moves when needed. Their reports identify the real job, work track and qualifications; generic employment does not count as a specialist milestone. The health cohort deliberately uses secondary-qualified administrative roles, not a fictional clinical qualification.
+
+| Gameplay audit | Result |
+|---|---:|
+| Completed lives | 2,000 / 2,000 |
+| Years advanced | 158,182 |
+| Remote selections | 110,319 |
+| Distinct templates selected | 309 / 309 |
+| New CE03 nodes selected | 36 / 36 |
+| New four-part story finales selected | 9 / 9 |
+| All-catalogue continuation selections | 1,960 |
+| Exact catalogue-cleared replay checks | 72 / 72 |
+| Largest sampled encoded save | 136,887 bytes |
+| Age, context, actor, continuation, repeat and cooldown violations | 0 |
+| Unknown/unloaded selections, stalls and exhausted turn budgets | 0 |
+| Elapsed time in this environment | 257.966 seconds |
+
+The specialist milestones were reached by **248/250** lives in each respective professional cohort. The full denominators include natural early deaths; no state was repaired to improve coverage. The software cohort produced 248 actual tech graduates, and both QA and software job categories were observed. Parenthood reached 247 parents with a living child at least eight years old; the ordinary university cohort retained 248 enrollments and 247 graduations.
+
+Every new terminal node appeared in actual annual selections. Its exact-choice predecessor requirements establish that the earlier steps occurred in the same saved life; merely observing four IDs across unrelated lives is not counted as completing an arc. These are deterministic reachability witnesses, not population completion probabilities or an exhaustive audit of every branch and seed.
+
+| New arc | Observed openings | Full-chain terminal selections |
+|---|---:|---:|
+| Software evidence | 46 | 10 |
+| Health administration communication | 49 | 12 |
+| Logistics shared responsibility | 72 | 19 |
+| Reciprocal repair with a parent | 355 | 61 |
+| Sibling feedback | 311 | 139 |
+| Child's paper dragon | 10 | 1 |
+| Burgas audio walk | 12 | 2 |
+| Ruse river game | 8 | 2 |
+| Tryavna decorative pattern | 5 | 1 |
+
+There were **247 complete new arcs** in these cohorts. The paper-dragon and Tryavna finales have one concrete witness each, so their reachability is established without claiming broad statistical robustness. Conditions, player choices, the chance of loading the relevant pack, mandatory decisions and natural NPC/player changes all influence whether an opening finishes. Professional, family and regional sources produced 374, 1,601 and 58 selections respectively; each source reached all 12 of its nodes.
+
+All **367 Node tests**, web and native TypeScript, and the production browser/standalone build passed after the runtime changes. The **14 factory and simulation regressions** were repeated against the final promoted 309-event source and passed. Eight new runtime regressions cover real-job classification, legacy/maternity/pension distinctions, contradictory authoring conditions, pending decisions and offline replay, final-year priority, actor ageing, deterministic competing deadlines and all hard exclusion gates. Previous remote CI results apply to the earlier published source revision; the new commit must pass its own CI checks.

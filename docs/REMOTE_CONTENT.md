@@ -32,7 +32,7 @@ For a controlled first publication from an already reviewed checkout, `npm run c
 
 Publication requires Git write credentials for this repository. The GitHub workflow supplies its scoped `contents: write` token. An unauthenticated local checkout can validate and build public content but cannot push a release.
 
-Content-only edits do not match the existing TestFlight workflow's app-code paths and do not require a new IPA/APK. The first release of the interpreter itself does require a new app build. New game operations beyond the built-in schema also require an app release.
+Content-only edits do not match the existing TestFlight workflow's app-code paths and do not require a new IPA/APK. The first release of the interpreter itself does require a new app build. New game operations beyond the built-in schema also require an app release. The CE03 occupation conditions require interpreter version 2; its manifest rejects older interpreters while version 2 continues to accept version 1 content and historical saved snapshots.
 
 ## Stop an event or roll back
 
@@ -50,6 +50,8 @@ Bulgarity stores a command transcript rather than a full snapshot of its world. 
 Older annual commands do not introduce downloaded events during replay. Resolved event snapshots are limited to 8,000 JSON characters, with at most one new remote event per year. Existing story, court, family, pregnancy, work and special-career prompts retain priority. A remote event replaces an ordinary diary item when possible; a busy year can skip remote selection entirely.
 
 Follow-ups can require a previous choice, a year interval and the same actor. The actor comes from existing NPC data and is checked for current life status, relationship and location. Keep a linked arc together in one source pack. The selected event saves its continuation deadline and relevant choice IDs; the client prioritizes those packs until the deadline, including after an offline restart. Pins are bounded to eight packs, ordered by nearest deadline, and still respect the payload budget. Skipped/closed choices do not pin irrelevant branches. If no compatible continuation is available, the game never substitutes an unrelated person or relaxes hard eligibility rules.
+
+Among currently eligible scenes, continuations in their final two possible annual ages receive priority; the earliest deadline wins, with deterministic weighted ties. The deadline accounts for the prior scene's time window, the player's allowed age and an explicitly bounded actor age. Job, actor, location, withdrawal, sensitive-year and mandatory-decision checks still apply. The interpreter does not promise that every started story will finish.
 
 Past-life novelty is based on the last 30 distinct saved/archived/VIP lives in the current session. It travels with those saves. This is not a new account-wide tracking service. Clearing all saves also clears that history. Existing NPC autonomy, finances and politics continue to run through their original systems.
 

@@ -1,27 +1,30 @@
 # Bulgarity remote content: authoring, review and expansion
 
-The authored library now contains **273 bilingual event templates in 268 semantic families**, including the first 120-template CE02 expansion. It uses the game's existing economy, relationships, NPC identities, journal and saved-life replay. A million-record target remains a capacity/editorial-growth goal; it is not the current authored count.
+The authored library now contains **309 bilingual event templates in 277 semantic families**, including the 120-template CE02 expansion and nine new four-part CE03 stories. It uses the game's existing economy, relationships, NPC identities, journal and saved-life replay. A million-record target remains a capacity/editorial-growth goal; it is not the current authored count.
 
 ## What is actually in this release
 
 | Measure | Count |
 | --- | ---: |
-| Authored event templates | 273 |
-| Explicit event families | 268 |
-| Topic groups | 16 |
-| Authored body variants | 286 |
+| Authored event templates | 309 |
+| Explicit event families | 277 |
+| Topic groups | 18 |
+| Authored body variants | 322 |
 | Reusable fragment alternatives | 44 |
-| Choices with their own outcomes | 272 |
-| Follow-up events | 6 |
+| Choices with their own outcomes | 344 |
+| Follow-up events | 33 |
 | Connected three-step stories | 3 |
-| Bilingual text units | 1,147 |
-| Theoretical rendered bodies | 331 |
+| Connected four-step stories | 9 |
+| Bilingual text units | 1,363 |
+| Theoretical rendered bodies | 367 |
 
 A bilingual unit contains BG and EN versions of one title, body, fragment, choice label or outcome. It is counted once, not once per language. The rendered-body estimate multiplies body variants by compatible fragment alternatives within each event. It does not multiply by NPC names, city names, player seeds or choices. It is not a count of distinct plotlines or an assurance that every combination is equally interesting.
 
 The 153-template starter covered early years, school, teen life, work, community, family, money, leisure, travel, later life, civic life, relationships and shared stories. CE02 adds six packs for university, career transitions, digital life, home and neighbours, family moments and later-life learning; some packs reuse existing topics. They include observations, warm moments, Bulgarian social humour and decisions. Conditions determine availability: university scenes require active enrollment, workplace scenes require employment, and a child helping with a phone must be at least eight years old. The independent editorial/context review and intentional family aliases are recorded in [CONTENT_EDITORIAL_REVIEW.md](CONTENT_EDITORIAL_REVIEW.md).
 
 The three initial story chains concern letters to a future self, a notebook of shared projects, and an annotated book exchange. They require the actual earlier choice and keep the same NPC identity. An NPC death, an expired window or changed eligibility can prevent a continuation; the engine does not replace the person with a different friend to force the story to continue.
+
+CE03 adds three regional projects originating in Burgas, Ruse and Tryavna; three family arcs about reciprocal help, asking before giving feedback and a child's growing creative control; and three professional arcs about software evidence, clear administrative communication and shared responsibility in logistics. Each four-part arc shares one semantic family. Regional openings require the real city and a local friend; later scenes explicitly use remote contact and retain the original project and actor. Family scenes retain the same living relative and suitable ages. Work scenes require the actual recognized job track and follow the player's experience across employers, without pretending that an anonymous coworker has a persistent identity.
 
 ## Files and publication
 
@@ -50,7 +53,7 @@ Increment `catalogVersion` in `content/control.json` when publishing a changed c
 
 ```json
 {
-  "catalogVersion": "2026-12-11.2",
+  "catalogVersion": "2026-12-11.3",
   "enabled": true,
   "disabledEventIds": ["an-event-to-withdraw"],
   "disabledFamilies": []
@@ -105,7 +108,9 @@ Every source file is a JSON array with 1–250 events. The shared parser in `src
 
 Events may be journal-only, with no choices, or have two to five choices. Provide a sensible free alternative when another option costs money. The client blocks unaffordable choices. An event must remain coherent whichever body variant or fragment is selected: do not put a choice about a dog under a body that might describe a bicycle.
 
-Available hard conditions cover age bounds; cities; employed, unemployed or retired status; school, university or neither; single, partnered or married status; living children; money bounds; and scoped content flags. Conditions are not relaxed when the candidate pool is empty.
+Available hard conditions cover age bounds; cities; employed, unemployed or retired status; actual occupation tracks; school, university or neither; single, partnered or married status; living children; money bounds; and scoped content flags. Conditions are not relaxed when the candidate pool is empty.
+
+Engine version 2 adds `conditions.workTracks`, a nonempty array of canonical workplace categories: `cafe`, `craft`, `culture`, `health`, `hospitality`, `industry`, `logistics`, `office`, `qa`, `retail`, `service` or `software`. The runtime classifies the current real job contract with the existing workplace model. A legacy career label or placeholder is insufficient; maternity leave makes a work-specific event unavailable. Receiving a pension while still working does not invalidate a real current job. Combining a work track with `employment: "unemployed"` or `"retired"` is rejected. Broad tracks do not establish a narrower qualification: `health` includes clinic and veterinary administration, so it cannot by itself authorize a story that assumes the player is a surgeon. New conditions require this interpreter release; engine 2 still accepts engine 1 content and historical saved snapshots.
 
 Actor roles are friend, partner, parent, sibling, child or any known person. Optional actor conditions include `sameCity`, `minBond`, `minAge` and `maxAge`. The actor must exist and be alive. Use `sameCity: true` for a physical exchange. Use age limits when a child must be able to perform the described action. For remote conversations, write that context clearly rather than pretending that two people are in the same room.
 
@@ -143,11 +148,15 @@ node --test tests/content-*.test.mjs
 
 ## What the simulator proves and what it does not
 
-The diagnostic uses five deterministic gameplay cohorts: the original birthday-only baseline, employment and retirement, university, romance and marriage, and parenthood. The default is 250 matched births per cohort (1,250 lives total). Each cohort uses the same seeds, rotates through the playable cities and alternates character presentations. Consecutive groups of five lives share a local album to exercise cross-life selection. All targeted actions use the game's ordinary commands and eligibility rules; no state or selected event is injected. Pregnancy subturns and baby naming are counted separately from annual transitions.
+The diagnostic uses eight deterministic gameplay cohorts: the original birthday-only baseline, employment and retirement, university, romance and marriage, parenthood, software/QA, healthcare administration and logistics. The default is 250 matched births per cohort (2,000 lives total). Each cohort uses the same seeds, rotates through the playable cities and alternates character presentations. Consecutive groups of five lives share a local album to exercise cross-life selection. All targeted actions use the game's ordinary commands and eligibility rules; no state or selected event is injected. Pregnancy subturns and baby naming are counted separately from annual transitions.
+
+The professional cohorts obtain actual qualifications where required, apply, interview and accept real jobs. If needed, they save wages, leave an existing job and pay for a normal move. Software uses QA/software jobs requiring a tech qualification; healthcare deliberately targets secondary-qualified administrative work, not clinical practice; logistics uses existing coordination jobs. Reports include actual contract IDs, recognized tracks, qualification witnesses and annual track counts. Generic employment cannot satisfy a professional milestone. The original five cohorts remain independently selectable with `--policy baseline,employment,university,romance,parenthood`.
 
 Run all cohorts with `npm run content:simulate`, or select a diagnostic subset, for example `npm run content:simulate -- --lives 20 --policy university,parenthood`. A small cohort can establish a concrete witnessed route, but its coverage must not be presented as the full catalogue audit. The original baseline is available with `--policy baseline`.
 
 The simulator uses the real pack chooser, eight-pack limit, event engine and saved arc delivery hints. Per-event metrics distinguish context-eligible years, years when an eligible event's pack was actually loaded, and actual selections. Only actual selections establish event reachability. Context eligibility intentionally excludes cooldowns, tone, busy-year slots and random weighting. The report also records ordinary action counts, cohort-specific milestones, and witnesses for successful employment, university, relationship, parenthood and retirement states.
+
+For eligible continuations, the final two possible annual ages take priority over generic content, with the earliest deadline first and deterministic weighted selection for ties. The deadline combines the prior scene's allowed interval, the player's maximum age for the scene, and a bound actor's explicit age ceiling. This does not predict death, job changes or future decisions. Expired stories, withdrawn content, absent actors, changed conditions, recent sensitive events and busy compulsory decision slots still block a continuation. A story may naturally remain unfinished.
 
 The report includes age, condition, actor, continuation and cooldown violations; selections beyond configured per-life limits; observed follow-ups; unobserved event IDs; stalled progress; exhausted turn budgets; and offline replay failures. Invalid selection, forbidden repeats, missing replay fidelity or unexplained incomplete lives fail the command. Requested targeted-cohort milestones and the fixed list of 28 originally unobserved starter events have explicit gates. University has no exclusive template in the original starter catalogue: its cohort measures enrollment and graduation themselves. Natural refusals, household changes, pregnancy loss and death remain possible and are never repaired to improve a result.
 
@@ -165,8 +174,8 @@ The factory's ten focused regression tests passed, including immutable hashes, c
 
 ## Expansion backlog and current limits
 
-The runtime and pack protocol can address large catalogues while downloading a small relevant subset. This release adds one small coherent starter library. It does not ship a million records, claim a million-record quality audit or have a measured million-record compiler performance result.
+The runtime and pack protocol can address large catalogues while downloading a small relevant subset. This release adds a reviewed starter library and two editorial expansions. It does not ship a million authored records or claim a million-record quality audit. See the capacity measurements separately from editorial counts.
 
-Content still to author in depth includes universities and qualifications, job-specific events, pregnancy and parenting milestones, medical and ageing scenarios, crime/court/prison narratives, premium careers, immigration, and richer regional arcs. Existing built-in modules remain responsible for their actual mechanics. Remote events are currently suppressed during custody and urgent compulsory decision flows; there is no remote prison pack in this release. Civic content is written from a citizen's perspective, and generic workplace content uses broad employment conditions rather than asserting a specific profession.
+Content still to author in depth includes more universities and qualifications, occupations beyond the three initial specialist stories, pregnancy and parenting milestones, medical and ageing scenarios, crime/court/prison narratives, premium careers, immigration, and more regional arcs. Existing built-in modules remain responsible for their actual mechanics. Remote events are currently suppressed during custody and urgent compulsory decision flows; there is no remote prison pack in this release. Civic content is written from a citizen's perspective. Generic workplace scenes use broad employment conditions; specialist scenes use the current job's recognized track and respect the breadth of that classification.
 
 The proposed world, social and narrative functions are integrated with the game's current simulation: actors have existing identities and relationships, the economy still controls income and expenses, and narrative choices can schedule later eligibility. There is no separate new macroeconomic world simulation, no real-time generative NPC dialogue, and no server account-wide exposure history. Cross-life memory comes from the current device's archived lives and saved slots. Extending those areas requires explicit implementation and measurement rather than increasing a catalogue counter.

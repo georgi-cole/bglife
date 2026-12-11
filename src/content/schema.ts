@@ -1,9 +1,10 @@
 import { isCity, type City } from "../cities.ts";
 import type { Text } from "../engine.ts";
 import type { StatDelta } from "../lifeStats.ts";
+import { workTrackIds, type TrackId } from "../workplaceContent.ts";
 
 /** Data only. New operations require a reviewed app release, never downloaded code. */
-export const CONTENT_ENGINE_VERSION = 1;
+export const CONTENT_ENGINE_VERSION = 2;
 export const MAX_PACK_EVENTS = 250;
 export const MAX_PACK_BYTES = 512 * 1024;
 export type ContentEffect = { cash?: number; stats?: StatDelta; bond?: number; flags?: string[] };
@@ -11,6 +12,7 @@ export type ContentChoice = { id: string; label: Text; result: Text; effect?: Co
 export type ContentConditions = {
   cities?: City[];
   employment?: "employed" | "unemployed" | "retired";
+  workTracks?: TrackId[];
   schooling?: "school" | "university" | "none";
   relationship?: "single" | "partnered" | "married";
   children?: boolean;
@@ -67,9 +69,12 @@ export const validContentChoice = (value: unknown): value is ContentChoice => ob
   && validContentText(value.label, 240) && validContentText(value.result)
   && optional(value.effect, validContentEffect);
 export const validContentConditions = (value: unknown): value is ContentConditions => obj(value)
-  && keys(value, ["cities", "employment", "schooling", "relationship", "children", "minCash", "maxCash", "flags", "without"])
+  && keys(value, ["cities", "employment", "workTracks", "schooling", "relationship", "children", "minCash", "maxCash", "flags", "without"])
   && optional(value.cities, v => list(v, isCity, 29) && v.length > 0)
   && optional(value.employment, v => oneOf(v, ["employed", "unemployed", "retired"]))
+  && optional(value.workTracks, v => list(v, id => oneOf(id, workTrackIds), workTrackIds.length)
+    && v.length > 0 && new Set(v).size === v.length)
+  && (value.workTracks === undefined || value.employment === undefined || value.employment === "employed")
   && optional(value.schooling, v => oneOf(v, ["school", "university", "none"]))
   && optional(value.relationship, v => oneOf(v, ["single", "partnered", "married"]))
   && optional(value.children, v => typeof v === "boolean")

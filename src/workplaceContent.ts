@@ -171,7 +171,9 @@ const workTracks = {
   },
 } satisfies Record<string, Track>;
 
-type TrackId = keyof typeof workTracks;
+export type TrackId = keyof typeof workTracks;
+/** Canonical IDs shared by workplace gameplay and declarative content validation. */
+export const workTrackIds: readonly TrackId[] = Object.freeze(Object.keys(workTracks) as TrackId[]);
 const legacyTracks: Partial<Record<string, TrackId>> = {
   software: "qa", electronics: "industry", agronomy: "industry", agriculture: "industry", food: "industry",
   building: "industry", machine: "industry", machinery: "industry", energy: "industry", glass: "industry",

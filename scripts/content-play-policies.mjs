@@ -1,9 +1,13 @@
 import { choose, defaultPlayChoice, doAction, doLifeActivity, doPathAction, doPregnancyAction,
   getChoices, getCityOpportunity, getLifeActivities, getPersonActivities, nameNewborns } from '../src/engine.ts';
-import { insuranceView, workView } from '../src/employment.ts';
+import { findJob, insuranceView, workView } from '../src/employment.ts';
 import { pathActionBlock } from '../src/lifePath.ts';
+import { isCity } from '../src/cities.ts';
+import { onMaternityLeave } from '../src/maternity.ts';
+import { legacyGenericJob, pathCities } from '../src/pathCatalog.ts';
 import { allPrograms, universityView } from '../src/university.ts';
 import { getWorkDecision } from '../src/workplace.ts';
+import { workTrack } from '../src/workplaceContent.ts';
 import { personAge } from '../src/peopleIdentity.ts';
 
 /** These are reproducible player strategies, never event-selection overrides. */
@@ -13,13 +17,31 @@ export const CONTENT_PLAY_POLICIES = [
   { id: 'university', description: 'Study at school, apply to a local non-practical university course (or move through the normal enrollment action), support tuition with a real job, complete coursework and exams, and apply for scholarships. Then continue the employment strategy.', targets: ['universityEnrolled', 'universityGraduated'] },
   { id: 'romance', description: 'Use the employment strategy, meet an available partner through the normal dating actions, spend time together, commit, become engaged and marry when the normal bond and cash requirements are met.', targets: ['partnered', 'married'] },
   { id: 'parenthood', description: 'Use the romance strategy. From age 24, alternating pairs of lives attempt natural conception or apply for adoption. Complete pregnancy notices, trimesters and baby naming or accept an offered adoption. Stop deliberate attempts after the first child and continue normal birthdays.', targets: ['parent', 'childAtLeast8'] },
+  { id: 'software', description: 'Earn a tech qualification through ordinary school or university actions while working for tuition. Seek a permanent QA/software role, moving to Sofia through the normal paid action if the current city has none. Apply and interview, resign from the old job only for a move or an actual offer, then accept the qualified role. Continue the employment strategy.', targets: ['softwareWork'] },
+  { id: 'healthcare', description: 'Earn the school diploma and seek a permanent health-track administrative role whose actual qualification is secondary education. Use a local opening or pay to move to Vratsa. Apply, interview and accept through the ordinary work actions; this cohort does not claim a clinical qualification. Continue the employment strategy.', targets: ['healthcareWork'] },
+  { id: 'logistics', description: 'Seek a permanent logistics role with no formal qualification requirement. Use a local opening or save wages and pay to move to Plovdiv. Apply, interview and accept through the ordinary work actions, then continue the employment strategy.', targets: ['logisticsWork'] },
 ];
+export const ORIGINAL_CONTENT_PLAY_POLICY_IDS = Object.freeze(['baseline', 'employment', 'university', 'romance', 'parenthood']);
 
-export const POLICY_MILESTONES = ['employed', 'universityEnrolled', 'universityGraduated', 'partnered', 'married', 'parent', 'childAtLeast8', 'retired', 'age80'];
+export const POLICY_MILESTONES = ['employed', 'universityEnrolled', 'universityGraduated', 'partnered', 'married', 'parent', 'childAtLeast8', 'retired', 'age80', 'softwareWork', 'healthcareWork', 'logisticsWork'];
+
+const professionalStrategies = {
+  software: { tracks: ['qa', 'software'], requirements: ['tech'], destination: 'sofia' },
+  healthcare: { tracks: ['health'], requirements: ['none', 'secondary'], destination: 'vratsa' },
+  logistics: { tracks: ['logistics'], requirements: ['none'], destination: 'plovdiv' },
+};
+
+/** A legacy career label, placeholder or inactive maternity contract is not evidence. */
+export function recognizedPolicyWorkTrack(life) {
+  const contract = life.path?.work.job;
+  const job = contract && isCity(contract.city) ? findJob(contract.city, contract.job) : null;
+  return job && job.id !== legacyGenericJob.id && !onMaternityLeave(life) ? workTrack(job).id : null;
+}
 
 export function policyMilestones(life) {
   const family = life.lifeSystems.family;
   const children = family.childProfiles.map((_, index) => 'child-' + index).filter(id => !life.deceased[id]);
+  const track = recognizedPolicyWorkTrack(life);
   return {
     employed: Boolean(life.path?.work.job),
     universityEnrolled: Boolean(life.path?.university.student && !life.path.university.student.paused),
@@ -30,11 +52,14 @@ export function policyMilestones(life) {
     childAtLeast8: children.some(id => (personAge(life, id) ?? -1) >= 8),
     retired: Boolean(life.path?.work.pension && !life.path.work.job),
     age80: life.age >= 80,
+    softwareWork: track === 'qa' || track === 'software',
+    healthcareWork: track === 'health',
+    logisticsWork: track === 'logistics',
   };
 }
 
 export function createPolicyProgress() {
-  return { actedAt: new Set(), successfulActions: 0, attemptedActions: 0, actionCounts: new Map(), milestones: {}, milestoneActions: {}, maximumActionsInOneTurn: 0 };
+  return { actedAt: new Set(), successfulActions: 0, attemptedActions: 0, actionCounts: new Map(), milestones: {}, milestoneActions: {}, milestoneContexts: {}, maximumActionsInOneTurn: 0 };
 }
 
 export function observePolicyState(life, progress, action = null) {
@@ -42,6 +67,11 @@ export function observePolicyState(life, progress, action = null) {
     if (achieved && progress.milestones[name] === undefined) {
       progress.milestones[name] = life.age;
       progress.milestoneActions[name] = action;
+      progress.milestoneContexts[name] = { city: life.city, job: life.path?.work.job?.job ?? null,
+        jobCity: life.path?.work.job?.city ?? null, workTrack: recognizedPolicyWorkTrack(life),
+        secondaryDiploma: Boolean(life.path?.school.diploma),
+        vocationalField: life.path?.school.diploma?.vocational ?? null,
+        degreeFields: [...new Set(life.path?.university.degrees.map(degree => degree.field) ?? [])] };
     }
   }
 }
@@ -148,11 +178,16 @@ export function applyContentPlayPolicy(initial, policyId, index, progress) {
     }
   };
 
-  if (policyId === 'university' && life.path && life.age >= 18 && life.age <= 35 && !life.path.university.degrees.length) {
+  const professional = professionalStrategies[policyId];
+  const hasTechQualification = () => life.path?.school.diploma?.vocational === 'tech'
+    || life.path?.university.degrees.some(degree => degree.field === 'tech');
+  if ((policyId === 'university' || policyId === 'software') && life.path && life.age >= 18 && life.age <= 35
+    && (policyId === 'software' ? !hasTechQualification() : !life.path.university.degrees.length)) {
     if (!life.path.university.student && life.path.school.diploma) {
       // Local courses first. A move, if needed, is paid for and recorded by
       // university.enroll; no city, diploma, money or admission result is injected.
-      const programs = allPrograms.filter(({ program }) => !program.admission.practical && !program.admission.exam)
+      const programs = allPrograms.filter(({ program }) => !program.admission.practical && !program.admission.exam
+        && (policyId !== 'software' || program.field === 'tech'))
         .sort((a, b) => Number(b.city === life.city) - Number(a.city === life.city)
           || (a.program.admission.state ?? 7) - (b.program.admission.state ?? 7)
           || a.program.years - b.program.years || a.program.id.localeCompare(b.program.id));
@@ -170,6 +205,46 @@ export function applyContentPlayPolicy(initial, policyId, index, progress) {
     if (life.path.university.student) {
       if (life.path.university.student.paused) path('university.resume');
       for (const id of ['university.study', 'university.coursework', 'university.session', 'university.scholarship']) path(id);
+    }
+  }
+  if (professional && life.path && life.age >= 18 && !life.path.work.pension
+    && !professional.tracks.includes(recognizedPolicyWorkTrack(life))) {
+    const qualified = policyId === 'software' ? hasTechQualification()
+      : policyId === 'healthcare' ? Boolean(life.path.school.diploma) : true;
+    const targetJob = job => !job.termMonths && professional.tracks.includes(workTrack(job).id)
+      && professional.requirements.includes(job.requirement);
+    if (qualified) {
+      // The job catalogue identifies destinations, not successful applications.
+      // A paid move and every hiring step still run through public game commands.
+      if (!pathCities[life.city].jobs.some(targetJob) && !life.path.university.student
+        && life.cash >= 200_000 && !life.usedActions.some(id => id.startsWith('move.'))) {
+        if (life.path.work.job) path('work.leave');
+        apply('move', professional.destination, state => doAction(state, 'move.' + professional.destination));
+      }
+      path('work.prepare');
+      const vacancies = workView(life, life.path.work).vacancies.filter(targetJob)
+        .sort((a, b) => {
+          // Both existing software tracks are exercised without changing their gates.
+          const preferred = index % 2 ? 'software' : 'qa';
+          return Number(workTrack(b).id === preferred) - Number(workTrack(a).id === preferred)
+            || a.id.localeCompare(b.id);
+        });
+      let applications = 0;
+      for (const vacancy of vacancies) {
+        if (professional.tracks.includes(recognizedPolicyWorkTrack(life)) || applications === 3) break;
+        const applyId = 'work.apply.' + vacancy.id;
+        const allowed = workView(life, life.path.work).actions.find(row => row.id === applyId && !pathActionBlock(life, row));
+        if (!allowed) continue;
+        applications++;
+        path(applyId);
+        if (life.path.work.applications[vacancy.id] === 'interview') {
+          path('work.interview.' + vacancy.id + (policyId === 'software' ? '.task' : '.learn'));
+        }
+        if (life.path.work.applications[vacancy.id] === 'offer') {
+          if (life.path.work.job) path('work.leave');
+          path('work.accept.' + vacancy.id);
+        }
+      }
     }
   }
   maintainEmployment();

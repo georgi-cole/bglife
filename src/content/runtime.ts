@@ -1,11 +1,14 @@
 import { isKin, relativesOf } from "../birthFamily.ts";
 import { cities, isCity, type City } from "../cities.ts";
+import { findJob } from "../employment.ts";
 import type { GameState, Memory, Option, Text } from "../engine.ts";
 import { hasCourtDecision, justiceRestriction } from "../justiceState.ts";
 import { applyStats, statsChange } from "../lifeStats.ts";
 import { onMaternityLeave } from "../maternity.ts";
 import { lifeDraw } from "../mortality.ts";
+import { legacyGenericJob } from "../pathCatalog.ts";
 import { childIndex, hasLivingChildren, isChild, isContactId, isKnownPerson, personAge, personCity, personName, personRelationship, storyPeople, type PeopleId } from "../peopleIdentity.ts";
+import { workTrack } from "../workplaceContent.ts";
 import {
   contentId, parseContentPack, validContentActor, validContentConditions, validContentEffect, validContentText,
   type ContentActor, type ContentChoice, type ContentConditions, type ContentControl, type ContentPack, type RemoteEvent,
@@ -93,6 +96,14 @@ export function contentConditionsMatch(s: GameState, conditions?: ContentConditi
   if (conditions.employment === "employed" && (!employed || onMaternityLeave(s))) return false;
   if (conditions.employment === "unemployed" && (employed || retired)) return false;
   if (conditions.employment === "retired" && !retired) return false;
+  if (conditions.workTracks) {
+    const contract = s.path?.work.job;
+    const job = contract && isCity(contract.city) ? findJob(contract.city, contract.job) : undefined;
+    // A broad legacy career label or placeholder cannot establish a profession.
+    // Pension recipients who still have a real job follow the existing employed model.
+    if (!job || job.id === legacyGenericJob.id || onMaternityLeave(s)
+      || !conditions.workTracks.includes(workTrack(job).id)) return false;
+  }
   const university = Boolean(s.path?.university.student && !s.path.university.student.paused);
   const school = Boolean(s.path ? s.path.school.grade !== null && s.path.school.enrolled && !s.path.school.left : s.enrollment && s.age < s.enrollment.graduationAge);
   if (conditions.schooling === "school" && !school) return false;
@@ -169,9 +180,24 @@ export function drawContentEvent(s: GameState, allowDecision: boolean): Resolved
     const topicWeight = activeTopic === event.topic ? .25 : 1;
     const dramaWeight = sensitiveYear && event.tone === "dramatic" ? .1 : 1;
     const followupWeight = event.after ? 3 : 1;
-    return [{ ...row, actor, score: (event.weight ?? 1) * novelty * topicWeight * dramaWeight * followupWeight }];
+    let continuationDeadline = ancestor && event.after ? Math.min(event.maxAge, ancestor.age + event.after.maxYears) : undefined;
+    if (continuationDeadline !== undefined && actor?.rule.maxAge !== undefined) {
+      const age = personAge(s, actor.id);
+      if (age !== null && Number.isFinite(age)) {
+        continuationDeadline = Math.min(continuationDeadline, s.age + actor.rule.maxAge - age);
+      }
+    }
+    return [{ ...row, actor, continuationDeadline, score: (event.weight ?? 1) * novelty * topicWeight * dramaWeight * followupWeight }];
   });
   if (!candidates.length) return null;
+  // In the final two eligible annual ages, finish the earliest expiring story
+  // before drawing generic filler. Every hard gate above still applies; an arc
+  // cannot override a missing actor, a withdrawn event or a busy decision slot.
+  const due = candidates.filter(row => row.continuationDeadline !== undefined && row.continuationDeadline - s.age < 2);
+  if (due.length) {
+    const earliest = Math.min(...due.map(row => row.continuationDeadline!));
+    candidates = due.filter(row => row.continuationDeadline === earliest);
+  }
   const newFamilies = candidates.filter(row => row.event.after || !accountFamilies.has(row.event.family));
   if (newFamilies.length) candidates = newFamilies;
   const total = candidates.reduce((sum, row) => sum + row.score, 0);

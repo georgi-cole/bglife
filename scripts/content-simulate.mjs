@@ -11,7 +11,7 @@ import { chooseContentPacks } from '../src/content/manifest.ts';
 import { contentContextForLife } from '../src/content/context.ts';
 import { clearContentPacks, contentConditionsMatch, installContentPacks, setContentHistory } from '../src/content/runtime.ts';
 import { buildContentCatalog, REPO_ROOT } from './content-build.mjs';
-import { CONTENT_PLAY_POLICIES, POLICY_MILESTONES, applyContentPlayPolicy, createPolicyProgress, observePolicyState } from './content-play-policies.mjs';
+import { CONTENT_PLAY_POLICIES, ORIGINAL_CONTENT_PLAY_POLICY_IDS, POLICY_MILESTONES, applyContentPlayPolicy, createPolicyProgress, observePolicyState, recognizedPolicyWorkTrack } from './content-play-policies.mjs';
 
 // Freeze the original CE01 question independently of future simulation output.
 // These IDs were absent from the 250-life, 125/153 birthday-only report at a21cb561.
@@ -64,7 +64,7 @@ function witness(life, snapshot, index) {
   return { life: index + 1, seed: life.seed, birthCity: life.birthCity, city: life.city,
     presentation: life.avatar?.presentation, age: life.age, eventId: snapshot.eventId,
     actorId: snapshot.actor?.id ?? null, actorAge: snapshot.actor ? personAge(life, snapshot.actor.id) : null,
-    job: life.path?.work.job?.job ?? null, pension: life.path?.work.pension?.kind ?? null,
+    job: life.path?.work.job?.job ?? null, workTrack: recognizedPolicyWorkTrack(life), pension: life.path?.work.pension?.kind ?? null,
     university: life.path?.university.student?.program ?? null, relationship: life.lifeSystems.family.stage,
     children: life.lifeSystems.family.childProfiles.length };
 }
@@ -89,7 +89,7 @@ export function simulationGateFailures(report) {
 
 /** Deterministic reachability cohorts; these are not population probabilities. */
 export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POLICIES.map(policy => policy.id), maxTurns = 300,
-  requirePolicyTargets = lives >= 25, requireOriginal28 = lives >= 250 && CONTENT_PLAY_POLICIES.every(policy => policies.includes(policy.id)),
+  requirePolicyTargets = lives >= 25, requireOriginal28 = lives >= 250 && ORIGINAL_CONTENT_PLAY_POLICY_IDS.every(id => policies.includes(id)),
   outputDir = join(REPO_ROOT, 'content-dist'), reportDir = join(REPO_ROOT, 'content-reports') } = {}) {
   if (!Number.isInteger(lives) || lives < 1 || lives > 10000) throw new Error('lives must be an integer from 1 through 10000');
   if (!Number.isInteger(maxTurns) || maxTurns < 1 || maxTurns > 1000) throw new Error('maxTurns must be an integer from 1 through 1000');
@@ -107,7 +107,7 @@ export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POL
     for (const id of policies) {
       installedSignature = null;
       const definition = CONTENT_PLAY_POLICIES.find(policy => policy.id === id);
-      const archive = [], exposure = new Map(), topicCounts = new Map(), actionCounts = new Map();
+      const archive = [], exposure = new Map(), topicCounts = new Map(), actionCounts = new Map(), workTrackYears = new Map();
       const eventMetrics = new Map(catalogue.map(event => [event.id, { contextEligibleYears: 0, loadedContextEligibleYears: 0, selected: 0, livesSelected: 0, firstWitness: null }]));
       const milestoneMetrics = Object.fromEntries(POLICY_MILESTONES.map(name => [name, { livesAchieving: 0, cohortLives: lives, firstAge: null, witnesses: [] }]));
       const result = { id, description: definition.description, targets: definition.targets, lives,
@@ -163,6 +163,8 @@ export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POL
           if (life.age > before.age) result.yearsAdvanced++;
           const command = life !== before && life.commands.at(-1)?.kind === 'year' ? life.commands.at(-1) : null;
           if (!command || life.finished) continue;
+          const currentTrack = recognizedPolicyWorkTrack(life);
+          if (currentTrack) increment(workTrackYears, currentTrack);
           const priorSeen = before.content?.seen ?? [];
           for (const event of catalogue) {
             if (contentContextFailure(event, life, priorSeen)) continue;
@@ -212,7 +214,8 @@ export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POL
         for (const [name, age] of Object.entries(progress.milestones)) {
           const metric = milestoneMetrics[name]; metric.livesAchieving++;
           metric.firstAge = metric.firstAge === null ? age : Math.min(metric.firstAge, age);
-          if (metric.witnesses.length < 2) metric.witnesses.push({ life: index + 1, seed, birthCity: life.birthCity, presentation, age, action: progress.milestoneActions[name] });
+          if (metric.witnesses.length < 2) metric.witnesses.push({ life: index + 1, seed, birthCity: life.birthCity, presentation, age,
+            action: progress.milestoneActions[name], ...progress.milestoneContexts[name] });
         }
         totalFamilies += new Set(life.content?.seen.map(row => row.family) ?? []).size;
         totalAge += life.age;
@@ -222,7 +225,7 @@ export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POL
         distinctEventsObserved: exposure.size, authoredEvents: build.counts.events,
         distinctEventCoverage: Number((exposure.size / build.counts.events).toFixed(4)),
         meanEventsPerLife: average(result.selectedEvents, lives), meanUniqueFamiliesPerLife: average(totalFamilies, lives), meanFinalAge: average(totalAge, lives),
-        milestones: milestoneMetrics, actions: sortedObject(actionCounts), topics: sortedObject(topicCounts), eventExposure: sortedObject(eventMetrics),
+        milestones: milestoneMetrics, actions: sortedObject(actionCounts), workTrackYears: sortedObject(workTrackYears), topics: sortedObject(topicCounts), eventExposure: sortedObject(eventMetrics),
         unobservedInThisPolicy: [...metadata.keys()].filter(eventId => !exposure.has(eventId)).sort(),
         original28Observed: ORIGINAL_UNOBSERVED_EVENTS.filter(eventId => exposure.has(eventId)),
       });
@@ -250,7 +253,7 @@ export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POL
     },
     unobservedAcrossPolicies: [...metadata.keys()].filter(id => !observed.has(id)).sort(),
     gates: { requirePolicyTargets, requireOriginal28, maxTurnsPerLife: maxTurns, failures: [] }, policies: policyReports,
-    observations: 'A selected event is reachability evidence for these deterministic strategies, not a population frequency or exhaustive coverage of every branch, fragment, gender, city or seed. University has no exclusive starter template; its enrollment and graduation are measured as gameplay milestones. The original birthday cohort remains separate, including changes exposed by runtime fixes.',
+    observations: 'A selected event is reachability evidence for these deterministic strategies, not a population frequency or exhaustive coverage of every branch, fragment, gender, city or seed. Professional milestones and workTrackYears require an actual recognized current job; generic employment is not proof of a profession. Healthcare deliberately uses secondary-qualified administrative roles and does not establish a clinical qualification. The original five cohorts remain separately selectable, including the original birthday strategy and changes exposed by runtime fixes.',
   };
   report.gates.failures = simulationGateFailures(report);
   await mkdir(reportDir, { recursive: true });
@@ -266,7 +269,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const [key, value] = args.slice(index, index + 2);
     if (key === '--lives' && value) options.lives = Number(value);
     else if (key === '--policy' && value) options.policies = value.split(',');
-    else throw new Error('Usage: node scripts/content-simulate.mjs [--lives 250] [--policy baseline,employment,university,romance,parenthood]');
+    else throw new Error('Usage: node scripts/content-simulate.mjs [--lives 250] [--policy ' + CONTENT_PLAY_POLICIES.map(policy => policy.id).join(',') + ']');
   }
   const result = await simulateContent(options);
   console.log(JSON.stringify({ ...result, policies: result.policies.map(({ eventExposure, actions, samples, ...policy }) => policy) }, null, 2));

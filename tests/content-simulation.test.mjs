@@ -17,9 +17,9 @@ async function directories(t) {
 
 test('matched real-play cohorts attain their states, select contextual events and replay offline', async t => {
   const report = await simulateContent({ ...await directories(t), lives: 4, requirePolicyTargets: true });
-  assert.equal(report.lives, 20);
-  assert.equal(report.policies.length, 5);
-  assert.equal(report.replayChecksWithoutCatalogue, 20);
+  assert.equal(report.lives, 32);
+  assert.equal(report.policies.length, 8);
+  assert.equal(report.replayChecksWithoutCatalogue, 32);
   assert.equal(report.replayFailures, 0);
   assert.deepEqual(report.gates.failures, []);
   assert.equal(report.originalBaseline.previouslyUnobserved.length, 28);
@@ -57,6 +57,26 @@ test('matched real-play cohorts attain their states, select contextual events an
   assert.ok(byId.parenthood.actions['naming:name-children'] > 0);
   assert.ok(byId.parenthood.pregnancyTurns > 0);
   assert.ok(byId.parenthood.turns > byId.parenthood.yearsAdvanced);
+
+  for (const [policyId, milestone, tracks] of [['software', 'softwareWork', ['qa', 'software']],
+    ['healthcare', 'healthcareWork', ['health']], ['logistics', 'logisticsWork', ['logistics']]]) {
+    const policy = byId[policyId];
+    assert.ok(Object.keys(policy.actions).some(id => id.startsWith('path:work.accept.')), policyId);
+    assert.ok(tracks.some(track => policy.workTrackYears[track] > 0), policyId);
+    for (const witness of policy.milestones[milestone].witnesses) {
+      assert.ok(witness.job && tracks.includes(witness.workTrack), policyId);
+      assert.ok(witness.action.startsWith('path:work.accept.'), policyId);
+      if (policyId === 'software') assert.ok(witness.degreeFields.includes('tech') || witness.vocationalField === 'tech');
+      if (policyId === 'healthcare') {
+        assert.ok(witness.secondaryDiploma);
+        assert.match(witness.job, /^local-(clinic|animal)$/);
+      }
+    }
+  }
+  assert.ok(byId.software.workTrackYears.qa > 0);
+  assert.ok(byId.software.workTrackYears.software > 0);
+  assert.ok(Object.keys(byId.software.actions).some(id => id.startsWith('path:university.enroll.')));
+  assert.ok(byId.software.actions['path:work.leave'] > 0);
 
   // These are actual selected scenes with state evidence, not eligible IDs
   // being counted as if the weighted engine had selected them.
