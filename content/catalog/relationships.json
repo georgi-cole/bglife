@@ -1,7 +1,7 @@
 [
   {
     "id": "partner-thermostat",
-    "version": 1,
+    "version": 2,
     "family": "partner-thermostat",
     "topic": "relationships",
     "minAge": 18,
@@ -14,14 +14,15 @@
       {
         "id": "main",
         "text": {
-          "bg": "{{actor}} смята, че у дома е студено. На мен ми се струва топло. Термостатът явно е дипломатическа длъжност.",
-          "en": "{{actor}} thinks it is cold at home. I am sure it is warm. The thermostat is apparently a diplomatic position."
+          "bg": "{{actor}} е на гости у мен и намира стаята студена. На мен ми се струва топло. Термостатът явно е дипломатическа длъжност.",
+          "en": "{{actor}} is visiting me and finds the room cold. I think it is warm. The thermostat is apparently a diplomatic position."
         }
       }
     ],
     "tone": "humour",
     "actor": {
-      "role": "partner"
+      "role": "partner",
+      "sameCity": true
     },
     "conditions": {
       "relationship": "partnered"
@@ -267,7 +268,7 @@
   },
   {
     "id": "friend-boundary-loan",
-    "version": 1,
+    "version": 2,
     "family": "friend-boundary-loan",
     "topic": "relationships",
     "minAge": 18,
@@ -311,7 +312,7 @@
           "en": "Help them think it through"
         },
         "result": {
-          "bg": "Обсъдихме идеята и направихме списък с следващи стъпки. Не обещах повече, отколкото мога.",
+          "bg": "Обсъдихме идеята и направихме списък със следващи стъпки. Не обещах повече, отколкото мога.",
           "en": "We discussed the idea and listed next steps. I did not promise more than I could give."
         },
         "effect": {
@@ -325,7 +326,7 @@
   },
   {
     "id": "partner-wrong-shopping",
-    "version": 1,
+    "version": 2,
     "family": "partner-wrong-shopping",
     "topic": "relationships",
     "minAge": 18,
@@ -338,14 +339,15 @@
       {
         "id": "main",
         "text": {
-          "bg": "С {{actor}} разбрахме едно и също нещо от списъка по различен начин. Вкъщи вече има достатъчно от единия продукт за малък магазин.",
-          "en": "{{actor}} and I interpreted the same shopping-list item differently. We now have enough of one product for a small shop."
+          "bg": "С {{actor}} подготвяме общ пикник, но разбрахме едно и също нещо от списъка по различен начин. Събрахме достатъчно от единия продукт за малък магазин.",
+          "en": "{{actor}} and I are preparing a picnic together, but we interpreted the same list item differently. Between us, we brought enough of one product for a small shop."
         }
       }
     ],
     "tone": "humour",
     "actor": {
-      "role": "partner"
+      "role": "partner",
+      "sameCity": true
     },
     "conditions": {
       "relationship": "partnered"
@@ -414,7 +416,7 @@
   },
   {
     "id": "partner-quiet-evening",
-    "version": 1,
+    "version": 2,
     "family": "partner-quiet-evening",
     "topic": "relationships",
     "minAge": 18,
@@ -434,7 +436,8 @@
     ],
     "tone": "warm",
     "actor": {
-      "role": "partner"
+      "role": "partner",
+      "sameCity": true
     },
     "conditions": {
       "relationship": "partnered"
@@ -442,7 +445,7 @@
   },
   {
     "id": "friend-old-joke",
-    "version": 1,
+    "version": 2,
     "family": "friend-old-joke",
     "topic": "relationships",
     "minAge": 18,
@@ -455,8 +458,8 @@
       {
         "id": "main",
         "text": {
-          "bg": "{{actor}} каза една дума и се разсмяхме заедно. Никой отстрани не би разбрал историята, а ние вече не помним как е започнала.",
-          "en": "{{actor}} said one word and we both laughed. Nobody else would understand the story, and we no longer remember how it began."
+          "bg": "По телефона {{actor}} каза една дума и се разсмяхме заедно. Никой друг не би разбрал историята, а ние вече не помним как е започнала.",
+          "en": "On the phone, {{actor}} said one word and we both laughed. Nobody else would understand the story, and we no longer remember how it began."
         }
       }
     ],
@@ -467,7 +470,7 @@
   },
   {
     "id": "partner-small-thanks",
-    "version": 1,
+    "version": 2,
     "family": "partner-small-thanks",
     "topic": "relationships",
     "minAge": 18,
@@ -480,8 +483,8 @@
       {
         "id": "main",
         "text": {
-          "bg": "{{actor}} пое дребна задача, която обикновено забелязвам само когато не е свършена.",
-          "en": "{{actor}} has done a small task I usually only notice when it has not been done."
+          "bg": "{{actor}} провери подробностите за общото ни излизане — дребна задача, която иначе вероятно щяхме да си прехвърляме.",
+          "en": "{{actor}} checked the details for our outing together — a small task we would probably otherwise have kept passing back and forth."
         }
       }
     ],
@@ -514,8 +517,8 @@
           "en": "Take care of another small task"
         },
         "result": {
-          "bg": "Поех друго нещо, без да правя размяна на услуги. Вечерта стана малко по-лека и за нас.",
-          "en": "I took care of something else without turning it into a trade. The evening became a little easier for both of us."
+            "bg": "Поех друга част от подготовката, без да правя размяна на услуги. Подготовката стана малко по-лека.",
+            "en": "I took care of another part of the preparation without turning it into a trade. Getting ready became a little easier."
         },
         "effect": {
           "bond": 2,

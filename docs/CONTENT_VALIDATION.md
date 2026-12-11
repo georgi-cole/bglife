@@ -94,3 +94,24 @@ The original starter catalogue has no university-exclusive template; the univers
 The full audit took 247.44 seconds before a safe optimization that avoids repeatedly validating and cloning an unchanged ordered set of downloaded packs. A complete four-life-per-cohort report was identical before and after that optimization; cache identity resets on catalogue clearing and between policies. The 300-turn cap counts pregnancy subturns separately from birthdays and fails explicitly if a life remains unfinished.
 
 After the CE01 changes, all **359 Node tests** and web TypeScript passed. Four focused simulator tests cover genuine action/replay behavior, input immutability with nonzero school-age actions, unfinished-turn rejection, and the requirement for actual selection to satisfy historical event coverage. Reproduce the full audit with `npm run content:simulate` or a smaller named cohort with `--lives` and `--policy` as documented in the authoring guide. These tests are separate from CI evidence for the previously published PR revision.
+
+## CE02 — first expansion
+
+Catalogue `2026-12-11.2` adds six reviewed packs with 120 templates in 115 semantic families. With the starter catalogue it contains **273 templates / 268 families / 16 topics / 19 packs**. All new BG/EN variants, fragments, choices and outcomes received an independent agent editorial/context review. Fifteen starter events were also corrected with stable IDs and incremented versions. See [CONTENT_EDITORIAL_REVIEW.md](CONTENT_EDITORIAL_REVIEW.md) and the per-source checksums in `content-reviews/`.
+
+Measured source JSON is **427,675 bytes**, active immutable packs **330,183 bytes** and the manifest **5,708 bytes**. The largest pack is **33,447 bytes** and the largest conservative saved-event estimate **3,830 characters**. No exact duplicate body or structural errors were found; the bounded lexical checker reported no warnings across 132 comparisons with all 273 events indexed. Independent reading found five related pairs, which now share families, including two overlaps between university and later-life topics.
+
+The expanded five-cohort audit completed **1,250/1,250 lives** and **97,629 years**, recording **67,911 actual selections** and **446 continuations**. It selected **273/273 template IDs**, all 120 new records and all original 28 tracked IDs. All age, context, actor, continuation, repeat, cooldown, unloaded-selection, stall, turn-budget and replay error counters were zero. There were **45 exact offline replay checks**; the largest sampled encoded save was **135,107 bytes**.
+
+| New pack | Templates actually selected | Selections |
+|---|---:|---:|
+| University life | 20 / 20 | 182 |
+| Career transitions | 20 / 20 | 3,218 |
+| Digital life | 20 / 20 | 6,010 |
+| Home and neighbours | 20 / 20 | 6,838 |
+| Family moments | 20 / 20 | 2,938 |
+| Later-life learning | 20 / 20 | 4,853 |
+
+All university-only scenes appeared in the university cohort and none in the other cohorts. The family pack reached 20/20 in both relationship-oriented cohorts; the baseline, employment and university cohorts reached the nine family scenes appropriate to their contexts. University enrollment and graduation remained actual game milestones, with 248 enrolled and 247 graduated out of 250 lives.
+
+The full expanded audit took **160.110 seconds** with the ordered-pack cache. Factory and small-cohort simulator regressions also passed **14/14** after promotion. These results establish template reachability through the documented strategies, not exhaustive coverage of every choice outcome, fragment combination, gender, city or seed. Sources are proposed in the implementation PR; publishing and the first compatible app release are separate steps.

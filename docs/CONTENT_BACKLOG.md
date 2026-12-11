@@ -28,7 +28,7 @@ Content volume is grown only with measured eligibility/novelty and editorial rev
 | ID | Next content work | Status |
 |---|---|---|
 | CE01 | Add targeted play policies for jobs, marriage, children and university; cover the 28 templates absent from the birthday-only baseline | Done — 1,250 real-action lives selected 153/153 starter templates and all original 28; 359 tests passed |
-| CE02 | Expand original event families in reviewed thematic batches using the import/proposal workflow | Open |
+| CE02 | Expand original event families in reviewed thematic batches using the import/proposal workflow | Done — first expansion adds 120 reviewed templates / 115 families; all 273 catalogue templates selected in 1,250 real-action lives |
 | CE03 | Add deeper regional, specialist-career and family arcs; expand the schema only when actual mechanics support their effects | Open |
 | CE04 | Measure complete compiler and host performance before scaling toward 10,000, 50,000 and eventually 1,000,000 records | Open |
 

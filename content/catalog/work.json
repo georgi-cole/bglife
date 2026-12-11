@@ -1,7 +1,7 @@
 [
   {
     "id": "reply-all-lunch",
-    "version": 1,
+    "version": 2,
     "family": "reply-all-lunch",
     "topic": "work",
     "minAge": 18,
@@ -14,8 +14,8 @@
       {
         "id": "main",
         "text": {
-          "bg": "Съобщение за обяда на работа стигна до хора, които не познавам. Един от тях попита дали може без лук.",
-          "en": "A message about lunch at work reached people I have never met. One of them asked whether theirs could come without onions."
+          "bg": "В общия чат за обедната почивка се включиха хора, които не познавам. Един от тях попита дали неговото може без лук.",
+          "en": "People I had never met joined the group chat for our lunch break. One of them asked whether theirs could come without onions."
         }
       }
     ],
@@ -86,21 +86,21 @@
   },
   {
     "id": "fridge-label",
-    "version": 1,
+    "version": 2,
     "family": "fridge-label",
     "topic": "work",
     "minAge": 18,
     "maxAge": 80,
     "title": {
-      "bg": "Надпис в хладилника",
-      "en": "A label in the fridge"
+      "bg": "Надпис върху кутията",
+      "en": "The lunchbox label"
     },
     "variants": [
       {
         "id": "main",
         "text": {
-          "bg": "Надписах храната си с име и дата. До вечерта някой беше добавил „дано оцелееш до петък“.",
-          "en": "I labelled my food with a name and a date. By evening someone had added, “Hope you make it to Friday.”"
+          "bg": "Надписах кутията си за обяд с име и дата. До края на почивката някой беше добавил „дано оцелееш до петък“.",
+          "en": "I labelled my lunchbox with a name and a date. By the end of the break, someone had added, “Hope you make it to Friday.”"
         }
       }
     ],
@@ -170,7 +170,7 @@
   },
   {
     "id": "printer-instructions",
-    "version": 1,
+    "version": 2,
     "family": "printer-instructions",
     "topic": "work",
     "minAge": 18,
@@ -183,8 +183,8 @@
       {
         "id": "main",
         "text": {
-          "bg": "До общия принтер има бележка да се чете втората бележка. На втората пише, че инструкцията е сменена.",
-          "en": "The shared printer has a note telling people to read the second note. The second says the instructions have changed."
+          "bg": "В копирния център до принтера има бележка да се чете втората бележка. На втората пише, че инструкцията е сменена.",
+          "en": "At the copy shop, a note by the printer tells people to read the second note. The second says the instructions have changed."
         }
       }
     ],
@@ -256,7 +256,7 @@
   },
   {
     "id": "meeting-about-meetings",
-    "version": 1,
+    "version": 2,
     "family": "meeting-about-meetings",
     "topic": "work",
     "minAge": 18,
@@ -269,15 +269,15 @@
       {
         "id": "main",
         "text": {
-          "bg": "Насрочиха среща за намаляване на срещите. Поканата дойде с предварителна среща за подготовка.",
-          "en": "A meeting was scheduled to reduce meetings. The invitation included a preparatory meeting."
+          "bg": "Получих покана за отворена дискусия „Как да намалим срещите“. Към нея имаше покана за предварителна среща.",
+          "en": "I received an invitation to an open discussion on reducing meetings. Attached was an invitation to a preliminary meeting."
         }
       },
       {
         "id": "another",
         "text": {
-          "bg": "За да обсъдим защо нямаме време, запазихме един час в календара на всички.",
-          "en": "To discuss why we had no time, we reserved an hour in everyone’s calendar."
+          "bg": "В отворена дискусия за работния ден отделихме един час, за да обясним защо все не ни остава свободен час.",
+          "en": "At an open discussion about the working day, we spent an hour explaining why we never had an hour to spare."
         }
       }
     ],
@@ -432,7 +432,7 @@
   },
   {
     "id": "training-password",
-    "version": 1,
+    "version": 2,
     "family": "training-password",
     "topic": "work",
     "minAge": 18,
@@ -445,8 +445,8 @@
       {
         "id": "main",
         "text": {
-          "bg": "На обучение по сигурност линкът за материали изисква парола, която никой не знае. За първи път всички са убедени, че достъпът е добре защитен.",
-          "en": "The materials for our security training require a password nobody knows. For once, everyone agrees that access is well protected."
+          "bg": "В доброволна онлайн работилница по сигурност материалите изискват парола, която никой не знае. За първи път всички са убедени, че достъпът е добре защитен.",
+          "en": "In an optional online security workshop, the materials require a password nobody knows. For once, everyone agrees that access is well protected."
         }
       }
     ],

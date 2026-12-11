@@ -148,7 +148,7 @@
   },
   {
     "id": "parent-kept-drawing",
-    "version": 1,
+    "version": 2,
     "family": "parent-kept-drawing",
     "topic": "family",
     "minAge": 18,
@@ -168,7 +168,8 @@
     ],
     "tone": "warm",
     "actor": {
-      "role": "parent"
+      "role": "parent",
+      "sameCity": true
     }
   },
   {
@@ -260,7 +261,7 @@
   },
   {
     "id": "shared-storage",
-    "version": 1,
+    "version": 2,
     "family": "shared-storage",
     "topic": "family",
     "minAge": 18,
@@ -281,7 +282,8 @@
     "tone": "humour",
     "actor": {
       "role": "sibling",
-      "sameCity": true
+      "sameCity": true,
+      "minAge": 18
     },
     "choices": [
       {
@@ -399,7 +401,7 @@
   },
   {
     "id": "old-object-value",
-    "version": 1,
+    "version": 2,
     "family": "old-object-value",
     "topic": "family",
     "minAge": 18,
@@ -419,7 +421,8 @@
     ],
     "tone": "warm",
     "actor": {
-      "role": "parent"
+      "role": "parent",
+      "sameCity": true
     },
     "choices": [
       {

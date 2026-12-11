@@ -1,25 +1,25 @@
 # Bulgarity remote content: authoring, review and expansion
 
-The new library consists of **153 original bilingual event templates**. It is an initial catalogue, not a million independently authored events. It uses the game's existing economy, relationships, NPC identities, journal and saved-life replay. It does not create another social or economic simulator.
+The authored library now contains **273 bilingual event templates in 268 semantic families**, including the first 120-template CE02 expansion. It uses the game's existing economy, relationships, NPC identities, journal and saved-life replay. A million-record target remains a capacity/editorial-growth goal; it is not the current authored count.
 
 ## What is actually in this release
 
 | Measure | Count |
 | --- | ---: |
-| Authored event templates | 153 |
-| Explicit event families | 153 |
-| Topic groups | 13 |
-| Authored body variants | 159 |
-| Reusable fragment alternatives | 24 |
-| Choices with their own outcomes | 126 |
+| Authored event templates | 273 |
+| Explicit event families | 268 |
+| Topic groups | 16 |
+| Authored body variants | 286 |
+| Reusable fragment alternatives | 44 |
+| Choices with their own outcomes | 272 |
 | Follow-up events | 6 |
 | Connected three-step stories | 3 |
-| Bilingual text units | 588 |
-| Theoretical rendered bodies | 191 |
+| Bilingual text units | 1,147 |
+| Theoretical rendered bodies | 331 |
 
 A bilingual unit contains BG and EN versions of one title, body, fragment, choice label or outcome. It is counted once, not once per language. The rendered-body estimate multiplies body variants by compatible fragment alternatives within each event. It does not multiply by NPC names, city names, player seeds or choices. It is not a count of distinct plotlines or an assurance that every combination is equally interesting.
 
-The 13 topics are early years, school, teen life, work, community, family, money, leisure, travel, later life, civic life, relationships and shared stories. Each regular topic has 12 templates; shared stories has nine nodes. They include small observations, warm moments, Bulgarian social humour, decisions and longer consequences. Conditions determine which are available. For example, school scenes need current schooling, workplace scenes need employment, and a child helping with a phone must be at least eight years old.
+The 153-template starter covered early years, school, teen life, work, community, family, money, leisure, travel, later life, civic life, relationships and shared stories. CE02 adds six packs for university, career transitions, digital life, home and neighbours, family moments and later-life learning; some packs reuse existing topics. They include observations, warm moments, Bulgarian social humour and decisions. Conditions determine availability: university scenes require active enrollment, workplace scenes require employment, and a child helping with a phone must be at least eight years old. The independent editorial/context review and intentional family aliases are recorded in [CONTENT_EDITORIAL_REVIEW.md](CONTENT_EDITORIAL_REVIEW.md).
 
 The three initial story chains concern letters to a future self, a notebook of shared projects, and an annotated book exchange. They require the actual earlier choice and keep the same NPC identity. An NPC death, an expired window or changed eligibility can prevent a continuation; the engine does not replace the person with a different friend to force the story to continue.
 
@@ -159,7 +159,7 @@ The report measures the **remote extension**. Existing built-in scenes and ordin
 
 On the checked starter revision, the compiler produced 13 active packs totalling **150,340 bytes**, plus a **3,934-byte** manifest. Source JSON occupied **198,894 bytes**. The largest pack was **13,234 bytes**. These measurements describe this 153-event catalogue, not a projection for one million records.
 
-The 250-life baseline advanced **17,652 years**, selected **9,011 remote events** and observed **125 of 153 event templates**, including **101 follow-up selections**. It recorded zero remote event/family repeats beyond configured limits, zero age violations and zero unexplained stalls. All nine sampled saved lives replayed identically with no catalogue installed. The largest sampled encoded life was **66,945 bytes**. The 28 unobserved templates mostly require contexts this baseline does not deliberately create; they remain listed in the generated report for targeted playtesting.
+The original 250-life baseline advanced **17,652 years**, selected **9,011 remote events** and observed **125 of 153 event templates**, including **101 follow-up selections**. It recorded zero remote event/family repeats beyond configured limits, zero age violations and zero unexplained stalls. All nine sampled saved lives replayed identically with no catalogue installed. The largest sampled encoded life was **66,945 bytes**. CE01 subsequently corrected financial-ledger tone classification and added real gameplay cohorts: all 153 starter templates, including the original 28 missing IDs, were selected across 1,250 completed lives. See [CONTENT_VALIDATION.md](CONTENT_VALIDATION.md) for the separate historical and current measurements.
 
 The factory's ten focused regression tests passed, including immutable hashes, control-only releases, stable shard identities, oversized-source rejection, duplicate detection, invalid/untrusted fields, linked-story consistency, truthful counts and proposal isolation. These are structural and simulation checks, alongside agent editorial review. They are not a claim that every scene has had player feedback.
 

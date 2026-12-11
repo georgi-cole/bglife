@@ -1,0 +1,1070 @@
+[
+  {
+    "id": "career-cv-evidence",
+    "version": 1,
+    "family": "career-cv-evidence",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Думите в автобиографията",
+      "en": "The words in the CV"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Докато търся работа, преглеждам чернова на автобиографията си. В нея има „организираност“ и „инициативност“, но нито един пример, по който друг човек да разбере какво имам предвид.",
+          "en": "While looking for work, I review a draft of my CV. It says “organised” and “proactive”, but gives no example that would help someone else understand what I mean."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "unemployed"
+    },
+    "choices": [
+      {
+        "id": "concrete-example",
+        "label": {
+          "bg": "Замени едно общо качество с пример",
+          "en": "Replace one general quality with an example"
+        },
+        "result": {
+          "bg": "Описах конкретна задача от всекидневието си и моята част в нея. Изречението стана по-кратко, но каза повече.",
+          "en": "I described a specific everyday task and my part in it. The sentence became shorter, but said more."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "honest-list",
+        "label": {
+          "bg": "Отдели сигурните умения от желаните",
+          "en": "Separate actual skills from desired ones"
+        },
+        "result": {
+          "bg": "Разделих нещата, които мога да покажа, от онези, които искам да науча. Черновата започна да прилича повече на мен.",
+          "en": "I separated what I could demonstrate from what I wanted to learn. The draft began to sound more like me."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-posting-vocabulary",
+    "version": 1,
+    "family": "career-posting-vocabulary",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Обявата с настроение",
+      "en": "An advert full of atmosphere"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В обява за работа обещават „{{promise}}“. За обичайния работен ден няма почти нищо. Най-конкретната част засега е цветът на бутона за кандидатстване.",
+          "en": "A job advert promises “{{promise}}”. It says almost nothing about a typical working day. So far, its most specific detail is the colour of the application button."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "unemployed"
+    },
+    "slots": {
+      "promise": [
+        {
+          "id": "dynamic",
+          "text": {
+            "bg": "динамична среда",
+            "en": "a dynamic environment"
+          }
+        },
+        {
+          "id": "potential",
+          "text": {
+            "bg": "пространство за потенциала ти",
+            "en": "room for your potential"
+          }
+        },
+        {
+          "id": "horizons",
+          "text": {
+            "bg": "нови хоризонти",
+            "en": "new horizons"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "career-practice-answer",
+    "version": 1,
+    "family": "career-practice-answer",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Разкажи за себе си",
+      "en": "Tell me about yourself"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Упражнявам отговор на въпроса „Разкажи за себе си“, докато търся работа. След няколко минути още обяснявам предисторията. Човекът в огледалото вече знае повече, отколкото му трябва.",
+          "en": "While looking for work, I practise answering “Tell me about yourself”. Several minutes later I am still explaining the background. The person in the mirror already knows more than they need to."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "unemployed"
+    },
+    "choices": [
+      {
+        "id": "one-minute",
+        "label": {
+          "bg": "Събери основното в една минута",
+          "en": "Put the essentials into one minute"
+        },
+        "result": {
+          "bg": "Избрах един пример, едно умение и един въпрос за работата. Този път стигнах до края, преди да забравя началото.",
+          "en": "I chose one example, one skill and one question about the work. This time I reached the end before forgetting the beginning."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "listen-back",
+        "label": {
+          "bg": "Запиши и изслушай кратък опит",
+          "en": "Record and listen to a short attempt"
+        },
+        "result": {
+          "bg": "Прослушах краткия запис и чух къде се отклонявам. Задрасках обясненията, които не помагаха на отговора.",
+          "en": "I listened to the short recording and heard where I wandered off. I crossed out the explanations that did not help the answer."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-search-routine",
+    "version": 1,
+    "family": "career-search-routine",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Обявите без край",
+      "en": "The endless adverts"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След дълго разглеждане на обяви имам много отворени страници и почти никаква представа кои ми подхождат. Всяка нова обява ме връща в началото на сравнението.",
+          "en": "After browsing job adverts for a long time, I have many pages open and little idea which ones suit me. Every new advert sends me back to the beginning of the comparison."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "unemployed"
+    },
+    "choices": [
+      {
+        "id": "three-criteria",
+        "label": {
+          "bg": "Запиши три основни условия",
+          "en": "Write down three essential criteria"
+        },
+        "result": {
+          "bg": "Записах трите неща, които са важни за мен сега. Част от страниците отпаднаха без още един час колебание.",
+          "en": "I wrote down the three things that matter to me now. Some pages dropped out without another hour of hesitation."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "shortlist",
+        "label": {
+          "bg": "Ограничи се до малък списък",
+          "en": "Make a short list"
+        },
+        "result": {
+          "bg": "Оставих малък списък за внимателно четене и затворих останалите страници. Поне вече имах край на днешното разглеждане.",
+          "en": "I kept a short list to read carefully and closed the other pages. At least today’s browsing now had an endpoint."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-pay-and-hours",
+    "version": 1,
+    "family": "career-pay-and-hours",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Двете големи числа",
+      "en": "Two impressive numbers"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сравнявам две обяви за работа с различно възнаграждение. Сумите са изписани едро, а часовете и начинът на плащане се обясняват на различни места. Още не сравнявам едно и също.",
+          "en": "I am comparing two job adverts with different pay. The amounts are printed prominently, while the hours and payment arrangements are explained in different places. I am not comparing like with like yet."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "unemployed"
+    },
+    "choices": [
+      {
+        "id": "side-by-side",
+        "label": {
+          "bg": "Подреди посочените условия едно до друго",
+          "en": "Put the stated terms side by side"
+        },
+        "result": {
+          "bg": "Подредих наличните условия и оставих празни полета за липсващото. Големите числа вече не изглеждаха като целия отговор.",
+          "en": "I set out the stated terms and left blank spaces for what was missing. The large numbers no longer looked like the entire answer."
+        },
+        "effect": {
+          "stats": {
+            "brains": 2
+          }
+        }
+      },
+      {
+        "id": "ask-details",
+        "label": {
+          "bg": "Подготви въпроси за липсващите подробности",
+          "en": "Prepare questions about the missing details"
+        },
+        "result": {
+          "bg": "Записах какво трябва да уточня, преди да правя изводи. Въпросите се оказаха по-полезни от първото ми впечатление.",
+          "en": "I wrote down what I needed to clarify before drawing conclusions. The questions proved more useful than my first impression."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "influence": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-requirements-wishlist",
+    "version": 1,
+    "family": "career-requirements-wishlist",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Списъкът с желания",
+      "en": "The wish list"
+    },
+    "variants": [
+      {
+        "id": "experience",
+        "text": {
+          "bg": "Обява за работа започва с „опитът не е задължителен“. Следват толкова изисквания, че и аз започнах да се тревожа за въображаемия идеален кандидат.",
+          "en": "A job advert opens with “experience is not essential”. So many requirements follow that I begin to worry about the imaginary ideal applicant too."
+        }
+      },
+      {
+        "id": "learning",
+        "text": {
+          "bg": "В обява пише, че най-много ценят желанието за учене. Списъкът отдолу подсказва, че ученето трябва да е приключило преди запознанството ни.",
+          "en": "An advert says they value a willingness to learn above all. The list underneath suggests the learning needs to be complete before we meet."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "unemployed"
+    }
+  },
+  {
+    "id": "career-sample-task-scope",
+    "version": 1,
+    "family": "career-sample-task-scope",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Колко малка е пробната задача",
+      "en": "How small is the sample task?"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Разглеждам кандидатстване, в което има „кратка пробна задача“. Описанието ѝ се разраства до няколко различни резултата, а очакваното време изобщо не е посочено.",
+          "en": "I am considering an application with a “short sample task”. Its description expands into several different deliverables, and the expected time is not stated at all."
+        }
+      }
+    ],
+    "tone": "dramatic",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "unemployed"
+    },
+    "choices": [
+      {
+        "id": "ask-scope",
+        "label": {
+          "bg": "Попитай за обхвата и очакваното време",
+          "en": "Ask about scope and expected time"
+        },
+        "result": {
+          "bg": "Изпратих конкретни въпроси, преди да отделя часове за задачата. Засега оставих подготовката си на пауза.",
+          "en": "I sent specific questions before setting aside hours for the task. For now, I paused my preparation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "skip-task",
+        "label": {
+          "bg": "Откажи да продължиш с тази задача",
+          "en": "Decide not to pursue this task"
+        },
+        "result": {
+          "bg": "Реших да не отделям време за толкова неясна задача. Върнах се към обявите с по-разбираеми условия.",
+          "en": "I decided not to spend time on such an unclear task. I returned to adverts with more understandable terms."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-reference-permission",
+    "version": 1,
+    "family": "career-reference-permission",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Името като препоръка",
+      "en": "A name as a reference"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В подготовката за търсене на работа обмислям да посоча {{actor}} като човек, който ме познава. Преди да напиша чужд телефон, трябва да разбера дали тази роля изобщо е удобна.",
+          "en": "While preparing to look for work, I consider naming {{actor}} as someone who knows me. Before writing down another person’s phone number, I need to find out whether they are comfortable with that role."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "unemployed"
+    },
+    "actor": {
+      "role": "friend",
+      "minAge": 18
+    },
+    "choices": [
+      {
+        "id": "ask-first",
+        "label": {
+          "bg": "Изпрати въпрос преди да посочваш контакт",
+          "en": "Send a question before listing a contact"
+        },
+        "result": {
+          "bg": "Писах на {{actor}} какво обмислям и оставих място за отказ. Не добавих контакт, докато нямам ясен отговор.",
+          "en": "I wrote to {{actor}} about what I was considering and made room for a refusal. I did not add contact details without a clear answer."
+        },
+        "effect": {
+          "bond": 1,
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave-blank",
+        "label": {
+          "bg": "Остави препоръката за по-късно",
+          "en": "Leave the reference for later"
+        },
+        "result": {
+          "bg": "Не посочих {{actor}} без предварителна уговорка. Продължих с частите от подготовката, които зависеха от мен.",
+          "en": "I did not list {{actor}} without agreeing it beforehand. I continued with the parts of the preparation that depended on me."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-open-workshop",
+    "version": 1,
+    "family": "career-open-workshop",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Разговор без състезание",
+      "en": "A conversation without a competition"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На отворено занимание за търсене на работа чувам въпроси, които досега мислех за свой личен провал. След края си разменяме полезни източници, без да се състезаваме чия подготовка е по-впечатляваща.",
+          "en": "At an open job-search workshop I hear questions I had treated as personal failures. Afterwards we exchange useful resources without competing over whose preparation looks more impressive."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "unemployed"
+    }
+  },
+  {
+    "id": "career-commute-trial",
+    "version": 1,
+    "family": "career-commute-trial",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Маршрутът до обявата",
+      "en": "The route to the advert"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Интересна обява е за място, до което рядко пътувам. На картата разстоянието изглежда приемливо, но пристигането в посочения час изисква повече планиране.",
+          "en": "An interesting job advert is for a place I rarely travel to. The distance on the map looks manageable, but arriving at the stated time takes more planning."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "unemployed"
+    },
+    "choices": [
+      {
+        "id": "check-route",
+        "label": {
+          "bg": "Провери връзките и времето за чакане",
+          "en": "Check connections and waiting time"
+        },
+        "result": {
+          "bg": "Разгледах целия маршрут, включително чакането между връзките. Вече знаех какво да попитам за работното време.",
+          "en": "I checked the whole route, including the waits between connections. I now knew what to ask about the working hours."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "ask-location",
+        "label": {
+          "bg": "Уточни точното място и графика",
+          "en": "Clarify the exact location and schedule"
+        },
+        "result": {
+          "bg": "Подготвих въпроси за мястото и началния час. Оставих решението отворено, докато разбера как би изглеждал обичайният ден.",
+          "en": "I prepared questions about the location and starting time. I left the decision open until I understood what a typical day would look like."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-newcomer-language",
+    "version": 1,
+    "family": "career-work-jargon",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Думите, които сме пропуснали",
+      "en": "The words we forgot to explain"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човек, който се запознава с работата ни, пита какво значи съкращение, което използваме постоянно. Обясняваме го с още две съкращения. Налага се да започнем от по-далеч.",
+          "en": "Someone getting to know our work asks what an abbreviation we use constantly means. We explain it using two more abbreviations. We need to start further back."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "employed"
+    },
+    "choices": [
+      {
+        "id": "plain-example",
+        "label": {
+          "bg": "Дай пример без съкращения",
+          "en": "Give an example without abbreviations"
+        },
+        "result": {
+          "bg": "Описах една обичайна задача с нормални думи. Едва тогава пролича кои подробности приемаме за очевидни.",
+          "en": "I described a routine task in ordinary words. Only then did it become clear which details we took for granted."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1,
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "small-glossary",
+        "label": {
+          "bg": "Запиши кратък речник",
+          "en": "Write a short glossary"
+        },
+        "result": {
+          "bg": "Записахме няколко често използвани думи и какво означават тук. И хора с повече стаж провериха по нещо в списъка.",
+          "en": "We wrote down several common terms and what they meant here. Even people who had been around longer checked something on the list."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-new-method-trial",
+    "version": 1,
+    "family": "career-new-method-trial",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Проба на малка промяна",
+      "en": "Trying a small change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На работа обсъждаме нов начин за една рутинна задача. Част от хората го харесват само защото е нов, а други го отхвърлят по същата причина. Още не сме сравнили какво прави.",
+          "en": "At work we are discussing a new way to do a routine task. Some people like it simply because it is new, while others reject it for the same reason. We have not compared what it actually does yet."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "employed"
+    },
+    "choices": [
+      {
+        "id": "small-trial",
+        "label": {
+          "bg": "Предложи ограничена проба",
+          "en": "Suggest a limited trial"
+        },
+        "result": {
+          "bg": "Предложих да сравним двата подхода върху малък пример. Разговорът получи конкретен въпрос вместо два лагера.",
+          "en": "I suggested comparing the two approaches on a small example. The conversation gained a specific question instead of two opposing camps."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "define-problem",
+        "label": {
+          "bg": "Попитай какъв проблем решаваме",
+          "en": "Ask what problem we are solving"
+        },
+        "result": {
+          "bg": "Записахме какво ни затруднява в сегашния подход. Вече имахме мярка за промяната, различна от възрастта ѝ.",
+          "en": "We wrote down what was difficult about the current approach. We now had a way to judge the change other than how new it was."
+        },
+        "effect": {
+          "stats": {
+            "brains": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-pay-talk-preparation",
+    "version": 1,
+    "family": "career-pay-talk-preparation",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Преди разговора за заплащането",
+      "en": "Before the pay conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Обмислям разговор за възнаграждението си. В главата ми има силно чувство, че нещо трябва да се промени, но още нямам подредени въпроси и примери.",
+          "en": "I am considering a conversation about my pay. I strongly feel that something should change, but I have not yet organised my questions and examples."
+        }
+      }
+    ],
+    "tone": "dramatic",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "employed"
+    },
+    "choices": [
+      {
+        "id": "prepare-examples",
+        "label": {
+          "bg": "Подреди конкретни примери от работата",
+          "en": "Organise specific examples from the work"
+        },
+        "result": {
+          "bg": "Записах какво поемам и кои резултати мога да опиша точно. Подготовката ми стана по-конкретна; заплащането още беше същото.",
+          "en": "I noted what I take on and which results I could describe precisely. My preparation became more concrete; my pay was still the same."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "ask-criteria",
+        "label": {
+          "bg": "Подготви въпроси за критериите",
+          "en": "Prepare questions about the criteria"
+        },
+        "result": {
+          "bg": "Подготвих въпроси как се обсъждат възнагражденията и отговорностите. Поне вече знаех какво искам да изясня.",
+          "en": "I prepared questions about how pay and responsibilities are discussed. At least I now knew what I wanted to clarify."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-learning-after-work",
+    "version": 1,
+    "family": "career-learning-after-work",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Ученето след работа",
+      "en": "Learning after work"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След работа отварям безплатно въведение в умение, което ме интересува. Планът ми е за цял раздел, а вниманието ми стига до втория абзац.",
+          "en": "After work I open a free introduction to a skill that interests me. My plan is to finish a whole section; my attention lasts until the second paragraph."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "employed"
+    },
+    "choices": [
+      {
+        "id": "small-piece",
+        "label": {
+          "bg": "Направи една кратка част",
+          "en": "Complete one short part"
+        },
+        "result": {
+          "bg": "Избрах един малък пример и го проследих докрай. Не приключих раздела, но знаех какво точно ми е станало по-ясно.",
+          "en": "I chose one small example and followed it through. I did not finish the section, but knew exactly what had become clearer."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "different-time",
+        "label": {
+          "bg": "Запази мястото за по-подходящ момент",
+          "en": "Save the place for a better time"
+        },
+        "result": {
+          "bg": "Отбелязах откъде да продължа и затворих материала. Планът ми вече включваше и реалното ми внимание.",
+          "en": "I marked where to continue and closed the material. My plan now made room for the attention I actually had."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-other-side-of-work",
+    "version": 1,
+    "family": "career-other-side-of-work",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Другата страна на работата",
+      "en": "Another side of the work"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговор на работа чувам за задача, с която почти не се занимавам. Интересната част е видима, но зад нея има подготовка, за която досега не подозирах.",
+          "en": "In a conversation at work I hear about a task I rarely deal with. The interesting part is visible, but behind it is preparation I had never considered."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "employed"
+    },
+    "choices": [
+      {
+        "id": "ask-routine",
+        "label": {
+          "bg": "Попитай за обикновената част",
+          "en": "Ask about the ordinary part"
+        },
+        "result": {
+          "bg": "Попитах как изглежда задачата в обичаен ден. Разказът за повторенията ми помогна повече от най-впечатляващия пример.",
+          "en": "I asked what the task looked like on an ordinary day. The account of the repetition helped me more than the most impressive example."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "ask-example",
+        "label": {
+          "bg": "Поискай да ти покажат малък пример",
+          "en": "Ask to see a small example"
+        },
+        "result": {
+          "bg": "Обсъдихме един конкретен пример и къде са трудните му места. Любопитството ми вече имаше по-точен въпрос.",
+          "en": "We discussed one specific example and where its difficult points lay. My curiosity now had a more precise question."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "influence": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-farewell-phrase",
+    "version": 1,
+    "family": "career-farewell-phrase",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Сбогуването с общите фрази",
+      "en": "A farewell beyond stock phrases"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човек от работата се сбогува с групата. В бележките за изпращане почти всички сме написали „успех занапред“. После някой добавя спомен за една смешна дреболия и разговорът най-после става личен.",
+          "en": "Someone at work is saying goodbye to the group. Almost all our farewell notes say “best of luck”. Then someone adds a memory of one funny little incident, and the conversation finally becomes personal."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "employed"
+    }
+  },
+  {
+    "id": "career-title-inflation",
+    "version": 1,
+    "family": "career-work-jargon",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Обикновена работа, необикновени думи",
+      "en": "Ordinary work, extraordinary words"
+    },
+    "variants": [
+      {
+        "id": "conversation",
+        "text": {
+          "bg": "В разговор за работа чух всекидневна задача, описана с толкова внушителни думи, че първо не я познах. Простото обяснение дойде чак след въпроса „А какво правиш всъщност?“.",
+          "en": "In a conversation about work, I heard an everyday task described in such impressive words that I did not recognise it at first. The plain explanation only arrived after someone asked, “But what do you actually do?”"
+        }
+      },
+      {
+        "id": "plain-words",
+        "text": {
+          "bg": "Опитах да разкажа за работата си с професионални изрази. После преведох същото на обикновен език. Втората версия беше по-кратка и за първи път предизвика истински въпрос.",
+          "en": "I tried describing my work in professional jargon. Then I translated the same thing into ordinary language. The second version was shorter and, for the first time, prompted a real question."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "employed"
+    }
+  },
+  {
+    "id": "career-instant-quit-advice",
+    "version": 1,
+    "family": "career-instant-quit-advice",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Лесният съвет отвън",
+      "en": "Easy advice from outside"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споделих труден момент от работата и веднага чух „Тогава просто напусни“. Съветът е кратък; въпросите за дохода, времето и следващата стъпка остават при мен.",
+          "en": "I shared a difficult moment from work and immediately heard, “Then just quit.” The advice is short; the questions about income, timing and what comes next remain mine."
+        }
+      }
+    ],
+    "tone": "dramatic",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "employed"
+    },
+    "choices": [
+      {
+        "id": "name-the-need",
+        "label": {
+          "bg": "Кажи от какъв разговор имаш нужда",
+          "en": "Say what kind of conversation you need"
+        },
+        "result": {
+          "bg": "Обясних, че сега искам да подредя случилото се, а не да вземам решение на момента. Разговорът стана по-полезен.",
+          "en": "I explained that I wanted to sort out what had happened, rather than make an immediate decision. The conversation became more useful."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1,
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "list-questions",
+        "label": {
+          "bg": "Запиши какво трябва да изясниш",
+          "en": "Write down what you need to clarify"
+        },
+        "result": {
+          "bg": "Записах въпросите преди голямото решение. Продължих деня с по-ясна представа какво още не знам.",
+          "en": "I wrote down the questions that came before a big decision. I continued the day with a clearer idea of what I did not yet know."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "career-quiet-progress",
+    "version": 1,
+    "family": "career-quiet-progress",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Напредъкът без фанфари",
+      "en": "Progress without fanfare"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На работа направих нещо, което преди изискваше дълго обмисляне. Този път мина спокойно и почти не го забелязах. Явно понякога напредъкът просто спира да вдига шум.",
+          "en": "At work I did something that used to take a lot of thought. This time it went smoothly and I almost did not notice. Apparently progress sometimes just becomes less noisy."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "employed"
+    }
+  },
+  {
+    "id": "career-correct-the-time",
+    "version": 1,
+    "family": "career-correct-the-time",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 85,
+    "title": {
+      "bg": "Грешният час",
+      "en": "The wrong time"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Предадох грешен час за обща задача на работа. Забелязвам го, преди да е дошъл моментът, но съобщението вече е стигнало до други хора.",
+          "en": "I passed on the wrong time for a shared task at work. I notice before the time arrives, but the message has already reached other people."
+        }
+      }
+    ],
+    "tone": "dramatic",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "conditions": {
+      "employment": "employed"
+    },
+    "choices": [
+      {
+        "id": "clear-correction",
+        "label": {
+          "bg": "Изпрати ясно поправения час",
+          "en": "Send a clear correction"
+        },
+        "result": {
+          "bg": "Изпратих поправката до същите хора и посочих коя информация заменя. Признах грешката без дълго оправдание.",
+          "en": "I sent the correction to the same people and stated which information it replaced. I acknowledged the mistake without a long excuse."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "check-recipients",
+        "label": {
+          "bg": "Провери докъде е стигнала информацията",
+          "en": "Check how far the information travelled"
+        },
+        "result": {
+          "bg": "Първо уточних кой е получил грешния час, после предадох поправката. Не разчитах тя сама да настигне първото съобщение.",
+          "en": "I checked who had received the wrong time, then passed on the correction. I did not rely on it catching up with the original message by itself."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "influence": 1
+          }
+        }
+      }
+    ]
+  }
+]

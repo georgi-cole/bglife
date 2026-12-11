@@ -280,7 +280,7 @@
   },
   {
     "id": "citizen-map",
-    "version": 1,
+    "version": 2,
     "family": "citizen-map",
     "topic": "civic-life",
     "minAge": 18,
@@ -327,22 +327,22 @@
         {
           "id": "temporary",
           "text": {
-            "bg": "„Временно е, само от три години“",
-            "en": "“It is temporary; it has only been three years”"
+            "bg": "„Положението е временно, само от три години“",
+            "en": "“The situation is temporary; it has only been three years”"
           }
         },
         {
           "id": "known",
           "text": {
-            "bg": "„Местните го знаят наизуст“",
-            "en": "“The locals know it by heart”"
+            "bg": "„Местните не се нуждаят от карта“",
+            "en": "“The locals do not need a map”"
           }
         },
         {
           "id": "landmark",
           "text": {
-            "bg": "„Вече го ползваме за ориентир“",
-            "en": "“We use it as a landmark now”"
+            "bg": "„Това място вече е ориентир“",
+            "en": "“This spot is a landmark now”"
           }
         }
       ]

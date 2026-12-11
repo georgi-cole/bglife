@@ -1,0 +1,1038 @@
+[
+  {
+    "id": "digital-backup-check",
+    "version": 1,
+    "family": "digital-backup-check",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Копието, което трябва да се отвори",
+      "en": "The copy that needs to open"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пазя копие на важен за мен личен файл, но от последната проверка на съдържанието мина доста време. Името на папката „резервно“ звучи по-успокоително от това, което действително знам.",
+          "en": "I keep a copy of a personal file that matters to me, but I have not checked its contents in a long time. The folder name “backup” sounds more reassuring than what I actually know."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "open-copy",
+        "label": {
+          "bg": "Отвори копието и провери съдържанието",
+          "en": "Open the copy and check its contents"
+        },
+        "result": {
+          "bg": "Отворих копието и сравних важните части с оригинала. Папката вече означаваше нещо проверено, а не само добра надежда.",
+          "en": "I opened the copy and compared the important parts with the original. The folder now represented something checked, rather than a hopeful name."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "make-new-copy",
+        "label": {
+          "bg": "Направи отделно ново копие и го провери",
+          "en": "Make a separate new copy and check it"
+        },
+        "result": {
+          "bg": "Направих ново отделно копие, без да променям старото, и го отворих за проверка. Отбелязах кое съдържание проверих.",
+          "en": "I made a separate new copy without changing the old one and opened it to check. I noted which contents I had compared."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-sync-conflict",
+    "version": 1,
+    "family": "digital-sync-conflict",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Две различни последни версии",
+      "en": "Two different latest versions"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Редактирах личен списък на две устройства, докато едното беше без връзка. Сега имам два различни края и всеки изглежда последен. И в двата има нещо, което искам да запазя.",
+          "en": "I edited a personal list on two devices while one was offline. Now I have two different endings, and each looks like the latest one. Both contain something I want to keep."
+        }
+      }
+    ],
+    "tone": "dramatic",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "compare-copies",
+        "label": {
+          "bg": "Сравни двете копия ред по ред",
+          "en": "Compare the two copies line by line"
+        },
+        "result": {
+          "bg": "Сравних промените и събрах нужните части в отделно копие. Запазих изходните версии, докато проверя новата.",
+          "en": "I compared the changes and combined the parts I needed in a separate copy. I kept the original versions while checking the new one."
+        },
+        "effect": {
+          "stats": {
+            "brains": 2
+          }
+        }
+      },
+      {
+        "id": "label-for-later",
+        "label": {
+          "bg": "Отбележи разликите за по-късно",
+          "en": "Mark the differences for later"
+        },
+        "result": {
+          "bg": "Добавих ясни бележки кое копие съдържа всяка промяна. Не реших всичко веднага, но спрях да гадая кое гледам.",
+          "en": "I added clear notes showing which copy contained each change. I did not solve everything immediately, but stopped guessing which one I was looking at."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-caption-repair",
+    "version": 1,
+    "family": "digital-caption-repair",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Думите под клипа",
+      "en": "The words below the clip"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Проверявам автоматичните субтитри на кратък собствен клип. Една дума е разпозната така, че целият съвет вече звучи като покана за обяд. Гласът ми явно има кулинарен акцент.",
+          "en": "I am checking the automatic captions on a short clip I made. One word has been recognised in a way that turns the whole tip into a lunch invitation. Apparently my voice has a culinary accent."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "edit-captions",
+        "label": {
+          "bg": "Поправи субтитрите след прослушване",
+          "en": "Correct the captions after listening"
+        },
+        "result": {
+          "bg": "Прослушах клипа и поправих думите в субтитрите. Шегата остана за мен, а смисълът отново съвпадна със звука.",
+          "en": "I listened to the clip and corrected the captions. I kept the joke to myself, and the meaning matched the audio again."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "write-summary",
+        "label": {
+          "bg": "Добави собствено текстово резюме",
+          "en": "Add your own written summary"
+        },
+        "result": {
+          "bg": "Добавих кратко точно резюме и отбелязах, че автоматичният текст има грешка. Основното вече можеше да се разбере и без него.",
+          "en": "I added a short accurate summary and noted the error in the automatic text. The main point could now be understood without relying on it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-screen-preview",
+    "version": 1,
+    "family": "digital-screen-preview",
+    "topic": "digital-life",
+    "minAge": 16,
+    "maxAge": 100,
+    "title": {
+      "bg": "Краищата на споделения екран",
+      "en": "The edges of the shared screen"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Преди неформална онлайн демонстрация поглеждам какво ще се вижда на споделения ми екран. Около нужния прозорец са се наредили лични бележки, които нямат отношение към разговора.",
+          "en": "Before an informal online demonstration, I preview what will be visible on my shared screen. Around the window I need are personal notes that have nothing to do with the conversation."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "one-window",
+        "label": {
+          "bg": "Избери само нужния прозорец",
+          "en": "Select only the window you need"
+        },
+        "result": {
+          "bg": "Избрах нужния прозорец и проверих изгледа още веднъж. Разговорът получи само материала, който исках да покажа.",
+          "en": "I selected the window I needed and checked the preview again. The conversation got only the material I wanted to show."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "clear-desktop",
+        "label": {
+          "bg": "Прибери личните бележки преди споделянето",
+          "en": "Put personal notes away before sharing"
+        },
+        "result": {
+          "bg": "Прибрах личните прозорци и направих нова проверка. Няколко спокойни секунди преди началото ми спестиха излишно притеснение.",
+          "en": "I put the personal windows away and checked again. A few quiet seconds before starting saved me unnecessary worry."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-old-alias",
+    "version": 1,
+    "family": "digital-old-alias",
+    "topic": "digital-life",
+    "minAge": 16,
+    "maxAge": 100,
+    "title": {
+      "bg": "Старият псевдоним",
+      "en": "The old alias"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Влязох в обикновена онлайн среща през стар личен профил. Едва в списъка с участници видях, че още се представям като „ПалачинкаНаМисия“. Поне настроението ми беше ясно преди поздрава.",
+          "en": "I joined an ordinary online meeting through an old personal profile. Only in the participant list did I notice I was still introducing myself as “PancakeOnAMission”. At least my mood was clear before I said hello."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5
+  },
+  {
+    "id": "digital-notification-channels",
+    "version": 1,
+    "family": "digital-notification-channels",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Кой заслужава звънче",
+      "en": "Which messages need a bell?"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Телефонът ми дава еднакъв сигнал за лична уговорка, нов коментар и предложение да погледна нещо. Всички звучат спешно, а аз вече ги отварям по навик.",
+          "en": "My phone uses the same alert for a personal arrangement, a new comment and a suggestion to look at something. They all sound urgent, and I have started opening them out of habit."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "choose-alerts",
+        "label": {
+          "bg": "Прегледай кои известия да имат звук",
+          "en": "Review which notifications need sound"
+        },
+        "result": {
+          "bg": "Оставих звук за избраните от мен разговори и успокоих останалите известия. Телефонът най-после имаше повече от един тон на важност.",
+          "en": "I kept sound for the conversations I chose and quietened the other notifications. My phone finally had more than one level of importance."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "check-on-purpose",
+        "label": {
+          "bg": "Отдели време за преглед на съобщенията",
+          "en": "Set aside time to review messages"
+        },
+        "result": {
+          "bg": "Прегледах съобщенията наведнъж и после оставих телефона настрани за малко. Не всяко звънче получи незабавен отговор.",
+          "en": "I reviewed the messages together, then put the phone aside for a while. Not every alert received an immediate response."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1,
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-autoplay-detour",
+    "version": 1,
+    "family": "digital-autoplay-detour",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Само един кратък клип",
+      "en": "Just one short clip"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отворих кратък клип за {{topic}}. След няколко автоматично пуснати продължения знаех много повече за чужди занимания, а моето собствено занимание още ме чакаше.",
+          "en": "I opened a short clip about {{topic}}. After several automatically played follow-ups, I knew much more about other people’s activities and still had not started my own."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "slots": {
+      "topic": [
+        {
+          "id": "paper",
+          "text": {
+            "bg": "сгъване на хартия",
+            "en": "paper folding"
+          }
+        },
+        {
+          "id": "clouds",
+          "text": {
+            "bg": "рисуване на облаци",
+            "en": "painting clouds"
+          }
+        },
+        {
+          "id": "shelf",
+          "text": {
+            "bg": "подреждане на рафт",
+            "en": "organising a shelf"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "digital-moved-button",
+    "version": 1,
+    "family": "digital-moved-button",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Пръстът помни друго меню",
+      "en": "My finger remembers another menu"
+    },
+    "variants": [
+      {
+        "id": "finger",
+        "text": {
+          "bg": "В приложение разместват менюто. Чета новите надписи, а пръстът ми продължава да натиска старото място. За кратко имам две различни мнения как се ползва телефонът.",
+          "en": "An app rearranges its menu. I read the new labels, while my finger keeps tapping the old position. For a while, I have two different opinions about how to use my phone."
+        }
+      },
+      {
+        "id": "habit",
+        "text": {
+          "bg": "След промяна в менюто на приложение намерих търсения бутон сравнително бързо. По-трудно беше да убедя навика си, че вече не живее на стария адрес.",
+          "en": "After an app changed its menu, I found the button I needed fairly quickly. The harder part was convincing my habit that it no longer lived at the old address."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5
+  },
+  {
+    "id": "digital-link-permission",
+    "version": 1,
+    "family": "digital-link-permission",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Линкът с ключалката",
+      "en": "The link with a lock"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Изпратих на {{actor}} линк към личен документ, който искам да обсъдим. Отговорът е снимка на екран с „нямате достъп“. За мен всичко се отваря, което явно не е достатъчна проверка.",
+          "en": "I sent {{actor}} a link to a personal document I want us to discuss. The reply is a screenshot saying “access denied”. Everything opens for me, which apparently is not a sufficient check."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "actor": {
+      "role": "friend",
+      "minAge": 12
+    },
+    "choices": [
+      {
+        "id": "specific-access",
+        "label": {
+          "bg": "Дай достъп на конкретния човек",
+          "en": "Grant access to that specific person"
+        },
+        "result": {
+          "bg": "Уточних профила на {{actor}} и изпратих покана само до този профил. После поисках да проверим дали документът вече се отваря.",
+          "en": "I confirmed the account used by {{actor}} and sent an invitation only to that account. Then I asked us to check whether the document opened."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          },
+          "bond": 1
+        }
+      },
+      {
+        "id": "share-excerpt",
+        "label": {
+          "bg": "Изпрати само откъса за обсъждане",
+          "en": "Send only the excerpt for discussion"
+        },
+        "result": {
+          "bg": "Копирах необходимия откъс в съобщение до {{actor}}. За краткия ни разговор не беше нужен целият документ.",
+          "en": "I copied the relevant excerpt into a message to {{actor}}. Our short discussion did not need the whole document."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-time-zone-invite",
+    "version": 1,
+    "family": "digital-time-zone-invite",
+    "topic": "digital-life",
+    "minAge": 14,
+    "maxAge": 100,
+    "title": {
+      "bg": "В колко часа е онлайн?",
+      "en": "What time is online?"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За неформална онлайн среща хора от различни места пишат „в седем“. В разговора вече има съгласие за часа и три различни представи кога е той.",
+          "en": "For an informal online gathering, people in different places write “at seven”. The conversation now has agreement on the time and three different ideas about when it is."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "state-zone",
+        "label": {
+          "bg": "Уточни датата и часовата зона",
+          "en": "Specify the date and time zone"
+        },
+        "result": {
+          "bg": "Уточнихме датата и часовата зона, а всеки провери своя местен час. Едно изречение стана по-дълго, но уговорката се скъси.",
+          "en": "We specified the date and time zone, and everyone checked their local time. One sentence grew longer, but the arranging became shorter."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "confirm-locally",
+        "label": {
+          "bg": "Поискай потвърждение на местния час",
+          "en": "Ask everyone to confirm their local time"
+        },
+        "result": {
+          "bg": "Сравнихме кой какъв час вижда за уговорката. Разминаването излезе наяве, докато още можеше спокойно да се поправи.",
+          "en": "We compared the local time each person had for the gathering. The mismatch surfaced while it could still be corrected calmly."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-streak-purpose",
+    "version": 1,
+    "family": "digital-streak-purpose",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Серията и причината за нея",
+      "en": "The streak and its purpose"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В безплатно приложение за учене събирам поредни дни. Днес повтарям най-лесното упражнение само за да не прекъсна серията. Броячът напредва по-уверено от любопитството ми.",
+          "en": "In a free learning app I am building a streak of consecutive days. Today I repeat the easiest exercise just to keep it going. The counter is progressing more confidently than my curiosity."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "new-question",
+        "label": {
+          "bg": "Избери нещо, което още те затруднява",
+          "en": "Choose something you still find difficult"
+        },
+        "result": {
+          "bg": "Опитах едно по-трудно упражнение и видях къде се колебая. За днес това ми каза повече от брояча.",
+          "en": "I tried a harder exercise and saw where I hesitated. Today that told me more than the counter."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "allow-pause",
+        "label": {
+          "bg": "Остави брояча и си вземи пауза",
+          "en": "Leave the counter and take a break"
+        },
+        "result": {
+          "bg": "Затворих приложението, без да довърша повторението. Реших кога и с какво искам да се върна към ученето.",
+          "en": "I closed the app without finishing the repetition. I decided when and with what I wanted to return to learning."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-long-voice-note",
+    "version": 1,
+    "family": "digital-arrangement-details",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Трите подробности в гласовото съобщение",
+      "en": "Three details in a voice message"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Получих дълго гласово съобщение за проста уговорка. В него има дата, час и едно важно уточнение, разделени от няколко странични истории.",
+          "en": "I received a long voice message about a simple arrangement. It contains a date, a time and one important detail, separated by several side stories."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "write-summary",
+        "label": {
+          "bg": "Изпрати кратко писмено обобщение",
+          "en": "Send a short written summary"
+        },
+        "result": {
+          "bg": "Изписах трите подробности и поисках потвърждение, че са точни. Уговорката вече можеше да се провери с един поглед.",
+          "en": "I wrote out the three details and asked for confirmation that they were accurate. The arrangement could now be checked at a glance."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "ask-text",
+        "label": {
+          "bg": "Помоли основното да бъде написано",
+          "en": "Ask for the essentials in writing"
+        },
+        "result": {
+          "bg": "Помолих за кратък текст с основното, без да споря за начина на разказване. Исках да помня уговорката, а не минутата в записа.",
+          "en": "I asked for a short text with the essentials, without arguing about the way the story was told. I wanted to remember the arrangement, not the timestamp in the recording."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-answer-for-next-person",
+    "version": 1,
+    "family": "digital-answer-for-next-person",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Отговорът за следващия човек",
+      "en": "An answer for the next person"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Търсех решение на дребен проблем с личен файл и попаднах на стара дискусия със същия въпрос. Последното съобщение е „Оправих го“, без нито дума как. Накрая намерих своя начин, но онзи край още ме дразни.",
+          "en": "While looking for a way to solve a small problem with a personal file, I found an old discussion asking the same question. The last message says “Fixed it”, without a word about how. I eventually found my own way, but that ending still bothers me."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "explain-steps",
+        "label": {
+          "bg": "Опиши кратко какво помогна при теб",
+          "en": "Briefly describe what helped you"
+        },
+        "result": {
+          "bg": "Написах какво опитах и кое помогна в моя случай. Не обещах, че ще е същото за всеки, но оставих повече от „готово“.",
+          "en": "I wrote down what I tried and what helped in my case. I did not promise it would work for everyone, but left more than “done”."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "keep-note",
+        "label": {
+          "bg": "Запази ясна бележка за следващия път",
+          "en": "Keep a clear note for next time"
+        },
+        "result": {
+          "bg": "Записах стъпките и условията, при които ми помогнаха. Поне бъдещото ми аз нямаше да започва от същото загадъчно изречение.",
+          "en": "I noted the steps and the circumstances in which they helped. At least my future self would not have to start from the same mysterious sentence."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-cooperative-game",
+    "version": 1,
+    "family": "digital-cooperative-game",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Планът за общата игра",
+      "en": "The plan for the shared game"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Играем онлайн с {{actor}}. След неуспешен общ опит се оказва, че сме чакали сигнал, без да уговорим кой да го даде. Мълчаливата ни координация е била забележително последователна.",
+          "en": "I am playing online with {{actor}}. After an unsuccessful shared attempt, it turns out we were each waiting for the other to give a signal. Our silent coordination was remarkably consistent."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "actor": {
+      "role": "friend",
+      "minAge": 12
+    },
+    "choices": [
+      {
+        "id": "agree-signal",
+        "label": {
+          "bg": "Уговорете ясен сигнал",
+          "en": "Agree on a clear signal"
+        },
+        "result": {
+          "bg": "С {{actor}} уговорихме прост сигнал преди следващия опит. Не си обещахме победа, само по-малко телепатия.",
+          "en": "With {{actor}}, I agreed on a simple signal before the next attempt. We did not promise each other victory, just less telepathy."
+        },
+        "effect": {
+          "bond": 2,
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "laugh-pause",
+        "label": {
+          "bg": "Посмейте се и направете пауза",
+          "en": "Have a laugh and take a break"
+        },
+        "result": {
+          "bg": "С {{actor}} се посмяхме на общото недоразумение и спряхме за малко. Вечерта не се нуждаеше от победа, за да остане приятна.",
+          "en": "With {{actor}}, I laughed about the shared misunderstanding and took a break. The evening did not need a victory to stay enjoyable."
+        },
+        "effect": {
+          "bond": 1,
+          "stats": {
+            "joy": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-image-only-invite",
+    "version": 1,
+    "family": "digital-arrangement-details",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Поканата, която не може да се потърси",
+      "en": "The invitation I cannot search"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В чат пристига красива покана като изображение. По-късно търся адреса по дума, но в разговора няма написан нито адрес, нито дата. Красотата се помни по-лесно от подробностите.",
+          "en": "A beautiful invitation arrives in a chat as an image. Later I try searching for a word in the address, but neither the address nor the date is written in the conversation. The beauty is easier to remember than the details."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "add-details",
+        "label": {
+          "bg": "Напиши основните подробности под поканата",
+          "en": "Write the essential details below the invitation"
+        },
+        "result": {
+          "bg": "Преписах датата, часа и адреса под изображението и ги сверих. Сега можехме да ги намираме и без да отваряме картинката.",
+          "en": "I copied the date, time and address below the image and checked them. We could now find them without opening the picture."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "ask-organiser",
+        "label": {
+          "bg": "Помоли за текстова версия",
+          "en": "Ask for a text version"
+        },
+        "result": {
+          "bg": "Поисках кратка текстова версия на поканата. Обясних кои подробности търся, вместо просто да кажа, че картинката не ми върши работа.",
+          "en": "I asked for a short text version of the invitation. I explained which details I needed instead of simply saying the picture was not useful to me."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-queue-progress",
+    "version": 1,
+    "family": "digital-queue-progress",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Малко остава",
+      "en": "Nearly there"
+    },
+    "variants": [
+      {
+        "id": "time",
+        "text": {
+          "bg": "Екран за изчакване ми показва оставащо време. То първо намалява, после пораства. Харесвам, че поне едно нещо на екрана не се страхува да променя плановете си.",
+          "en": "A waiting screen shows me the remaining time. It goes down, then grows again. I like that at least one thing on the screen is not afraid to change its plans."
+        }
+      },
+      {
+        "id": "bar",
+        "text": {
+          "bg": "Лентата за напредък стигна почти до края и реши да остане там. Последното парче явно има собствено разбиране за думата „почти“.",
+          "en": "The progress bar reached almost the end and decided to stay there. The final piece apparently has its own understanding of the word “almost”."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5
+  },
+  {
+    "id": "digital-borrowed-interest",
+    "version": 1,
+    "family": "digital-borrowed-interest",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Едно любопитно натискане",
+      "en": "One curious click"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Разгледах страница за {{interest}} от чисто любопитство. След това предложенията на екрана започнаха да се държат така, сякаш това вече е основното ми занимание. Една случайна минута получи прекалено голяма биография.",
+          "en": "I looked at a page about {{interest}} out of curiosity. Afterwards, the suggestions on my screen began behaving as though it was now my main activity. One incidental minute acquired an oversized biography."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "slots": {
+      "interest": [
+        {
+          "id": "cameras",
+          "text": {
+            "bg": "стари фотоапарати",
+            "en": "old cameras"
+          }
+        },
+        {
+          "id": "teapots",
+          "text": {
+            "bg": "чайници",
+            "en": "teapots"
+          }
+        },
+        {
+          "id": "maps",
+          "text": {
+            "bg": "градски карти",
+            "en": "city maps"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "digital-undo-history",
+    "version": 1,
+    "family": "digital-undo-history",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Следата от опитите",
+      "en": "The trail of attempts"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В лична дигитална рисунка промених една част и загубих нещо, което харесвах. Прегледът на предишните стъпки показа не само къде да се върна, но и колко различни опита вече има по пътя.",
+          "en": "In a personal digital drawing I changed one part and lost something I liked. Reviewing the earlier steps showed not only where I could return, but also how many different attempts I had made along the way."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "return-step",
+        "label": {
+          "bg": "Върни се до избраната стъпка",
+          "en": "Return to the chosen step"
+        },
+        "result": {
+          "bg": "Запазих сегашния опит отделно и се върнах до мястото, което исках да развия. Грешният завой не изтри целия път.",
+          "en": "I saved the current attempt separately and returned to the point I wanted to develop. A wrong turn did not erase the whole path."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "keep-two",
+        "label": {
+          "bg": "Запази два различни опита",
+          "en": "Keep two different attempts"
+        },
+        "result": {
+          "bg": "Оставих двата варианта един до друг. Не беше нужно веднага да решавам кой заслужава да остане.",
+          "en": "I kept the two versions side by side. I did not need to decide immediately which one deserved to stay."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-unfinished-thanks",
+    "version": 1,
+    "family": "digital-unfinished-thanks",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Благодарността в черновите",
+      "en": "The thanks left in drafts"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сред личните си чернови намирам кратко съобщение с благодарност за полезно онлайн обяснение. Текстът е готов отдавна; изглежда само изпращането е чакало идеален момент.",
+          "en": "Among my personal drafts I find a short message thanking someone for a useful online explanation. The text has been ready for a while; apparently only the sending was waiting for a perfect moment."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "choices": [
+      {
+        "id": "send-thanks",
+        "label": {
+          "bg": "Изпрати кратката благодарност",
+          "en": "Send the short thank-you"
+        },
+        "result": {
+          "bg": "Прочетох отново съобщението и го изпратих без нов увод. Не получих мигновен отговор, но думите най-после стигнаха отвъд черновата.",
+          "en": "I reread the message and sent it without adding a new introduction. I did not get an instant reply, but the words finally went beyond the draft."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1,
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "make-specific",
+        "label": {
+          "bg": "Уточни точно какво е помогнало",
+          "en": "Specify exactly what helped"
+        },
+        "result": {
+          "bg": "Замених общото „много полезно“ с едно конкретно нещо и изпратих съобщението. Благодарността стана по-ясна, без да става по-дълга.",
+          "en": "I replaced a general “very useful” with one specific detail and sent the message. The thanks became clearer without becoming longer."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-travelling-font",
+    "version": 1,
+    "family": "digital-travelling-font",
+    "topic": "digital-life",
+    "minAge": 12,
+    "maxAge": 100,
+    "title": {
+      "bg": "Шрифтът на другия екран",
+      "en": "The font on another screen"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Подготвих дигитална картичка с изискан шрифт и внимателно подредени редове. На друг екран поздравът се размести като списък за пазаруване. Добрите пожелания поне оцеляха в новия жанр.",
+          "en": "I made a digital greeting card with an elegant font and carefully arranged lines. On another screen the greeting rearranged itself like a shopping list. At least the good wishes survived the new genre."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5
+  }
+]
