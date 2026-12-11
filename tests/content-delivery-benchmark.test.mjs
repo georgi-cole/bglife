@@ -54,7 +54,8 @@ test('delivery benchmark uses real streaming client, warm cache and a new offlin
   assert.equal(report.phases.cold.active.events, 12);
   assert.ok(report.phases.cold.receivedChunks >= 5);
   assert.equal(report.phases.warm.requests, 0);
-  assert.equal(report.phases.warm.storeWrites, 1);
+  assert.equal(report.phases.warm.storeWrites, 0);
+  assert.equal(report.phases.warm.activations, 0);
   assert.ok(report.phases.warm.elapsedMs > 0);
   assert.ok(report.phases.warm.processCpuMs.total >= 0);
   assert.equal(report.phases.offlineBoot.storeReads, 1);

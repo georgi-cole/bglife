@@ -146,7 +146,7 @@ npm run content:simulate
 node --test tests/content-*.test.mjs
 ```
 
-`build-report.json` and the manifest report exact counts. They never treat renamed copies, random seeds or rendered NPC names as new authored events. The compiler bounds each source and output pack; it keeps metadata indexes for uniqueness across the whole catalogue. A million-record compilation and editorial review have not been benchmarked or completed.
+`build-report.json` and the manifest report exact counts. They never treat renamed copies, random seeds or rendered NPC names as new authored events. The compiler bounds each source and output pack; it keeps metadata indexes for uniqueness across the whole catalogue. The complete compiler has now been measured with one million synthetic records, including independent verification of every written pack. That is a capacity measurement, not a million-record editorial review; see [CONTENT_CAPACITY.md](CONTENT_CAPACITY.md) for timings, memory, data sizes and the limits of the experiment.
 
 ## What the simulator proves and what it does not
 

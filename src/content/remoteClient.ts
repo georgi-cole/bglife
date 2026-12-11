@@ -138,6 +138,9 @@ export function createContentClient(options: {
   let active: ContentPack[] = [];
   let lastAttempt: number | null = null;
   const failedPacks = new Map<string, number>();
+  let reusableSelection: string | null = null;
+
+  const selectionSignature = (descriptors: PackDescriptor[]) => JSON.stringify([descriptors, snapshot.control]);
 
   function report(state: ContentStatus["state"]) {
     status = { ...status, state, version: snapshot.manifest?.catalogVersion ?? null,
@@ -176,12 +179,17 @@ export function createContentClient(options: {
 
   async function update(context: ContentContext, force: boolean) {
     await initialize();
+    let manifest = snapshot.manifest;
+    const due = force || !snapshot.checkedAt || now() - snapshot.checkedAt >= REFRESH_INTERVAL;
+    // Reuse only this client's fully verified, installed and persisted selection.
+    // Full ordered descriptors and controls matter even when pack IDs stay the same.
+    if (!due && manifest && reusableSelection !== null && status.state === "ready" && status.persistent
+      && selectionSignature(chooseContentPacks(manifest, context)) === reusableSelection) return;
+    reusableSelection = null;
     for (const [hash, failedAt] of failedPacks) if (now() - failedAt >= REFRESH_INTERVAL) failedPacks.delete(hash);
     if (snapshot.manifest) activate(cachedSelection(snapshot.manifest, context));
     else activate([]);
     report(snapshot.control.enabled === false ? "disabled" : active.length ? "ready" : "offline");
-    let manifest = snapshot.manifest;
-    const due = force || !snapshot.checkedAt || now() - snapshot.checkedAt >= REFRESH_INTERVAL;
     // Back off failed background requests too; an explicit refresh can retry immediately.
     const attempt = force || lastAttempt === null || now() - lastAttempt >= REFRESH_INTERVAL;
     let networkFailed = false;
@@ -247,6 +255,7 @@ export function createContentClient(options: {
       await persist();
       activate(packs);
       report(networkFailed ? "offline" : "ready");
+      if (!networkFailed && status.persistent) reusableSelection = selectionSignature(wanted);
     } catch {
       // Keep the last complete valid selection and its journal snapshots intact.
       activate(active);

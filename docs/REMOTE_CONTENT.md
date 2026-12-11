@@ -74,9 +74,11 @@ These are serialized payload limits, not claims about total JavaScript RAM or ph
 
 The client validates schemas, byte sizes, SHA-256, pack identity and event counts. It stages updates before activation, rejects duplicate IDs and invalid files, and retains usable cached data when requests or persistent storage fail. First-install offline play uses the existing built-in content. Pack payloads contain data only: there is no remote JavaScript, expression evaluation or downloadable effect implementation.
 
+An initialized client reuses an identical ordered selection and controls within the 15-minute refresh interval once that selection has been validated, installed and persisted successfully. That unchanged refresh performs no repeated activation or whole-store write. A fresh client, manual refresh, expired interval, selection or metadata change, and network/storage failure recovery take the full validation/update path.
+
 ## Capacity and hosting
 
-A synthetic manifest test covers 4,000 descriptors representing one million records, while selection remains bounded to eight packs. This is a descriptor-capacity test, not a claim that the initial catalogue contains a million original scenarios or that the full content factory has been benchmarked with that volume.
+A complete synthetic factory benchmark now covers 10,000, 50,000 and one million records. The million-record fixture writes and verifies 4,000 real packs, with 1,543,199,000 bytes of pack data and a 1,173,032-byte manifest. The actual client is measured separately against a streaming local HTTP server; its active selection remains bounded to eight packs. See [CONTENT_CAPACITY.md](CONTENT_CAPACITY.md) for the full results, performance findings and rollout limits. The authored catalogue contains 309 templates, and local transport results do not establish mobile responsiveness or production hosting capacity.
 
 GitHub remains the editorial source of truth. GitHub Raw is the initial public delivery endpoint, with observed cross-origin access for browser clients. It has no project-specific availability or traffic guarantee. Before substantial traffic or multi-gigabyte content growth, use a suitable static object/CDN origin without changing the schema or save format:
 

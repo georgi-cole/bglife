@@ -33,8 +33,8 @@ function manifest(fixtures, extra = {}) {
 }
 
 function memoryStore(initial = null) {
-  return { raw: initial, writes: 0,
-    async read() { return this.raw; },
+  return { raw: initial, reads: 0, writes: 0,
+    async read() { this.reads++; return this.raw; },
     async write(raw) { this.raw = raw; this.writes++; },
   };
 }
@@ -56,6 +56,8 @@ function setup(fixtures, initial = null) {
 }
 
 const current = state => state.activations.at(-1);
+const operationCounts = ({ store, state }) => ({ requests: state.requests.length,
+  activations: state.activations.length, reads: store.reads, writes: store.writes });
 const cached = (fixtures, contentManifest = manifest(fixtures)) => JSON.stringify({
   schemaVersion: 1, sourceUrl: DEFAULT_CONTENT_URL, manifest: contentManifest,
   control: { enabled: true, disabledEventIds: [], disabledFamilies: [] }, checkedAt: clockStart,
@@ -133,13 +135,150 @@ test("downloads verified packs without credentials and boots the same catalogue 
   assert.equal(reloaded.state.requests.length, 1);
 });
 
-test("cached refresh within the manifest interval performs no network request", async () => {
+test("an unchanged verified selection reuses installation and persistence, while a new client still restores its cache", async () => {
   const item = fixture();
-  const { client, state } = setup([item], cached([item]));
+  const run = setup([item]);
+  const { client, state, store } = run;
+  let notifications = 0;
+  client.subscribe(() => { notifications++; });
   await client.refresh(context);
-  await client.refresh(context);
-  assert.equal(state.requests.length, 0);
+  const before = operationCounts(run), original = store.raw, ready = client.getStatus(), notified = notifications;
+  state.now += 1000;
+  await client.refresh({ ...context, age: context.age + 1 });
+  assert.deepEqual(operationCounts(run), before);
+  assert.equal(store.raw, original, "identical selection retains its persisted use timestamps");
+  assert.equal(client.getStatus(), ready);
+  assert.equal(notifications, notified);
   assert.deepEqual(current(state).packs, [item.pack]);
+
+  const boot = setup([item], store.raw);
+  boot.state.now = state.now;
+  await boot.client.refresh(context);
+  assert.equal(boot.state.requests.length, 0);
+  assert.equal(boot.store.reads, 1);
+  assert.equal(boot.store.writes, 1);
+  assert.ok(boot.state.activations.length > 0, "persisted freshness does not count as an installation in this client");
+  assert.deepEqual(current(boot.state).packs, [item.pack]);
+  const restored = operationCounts(boot);
+  await boot.client.refresh(context);
+  assert.deepEqual(operationCounts(boot), restored);
+});
+
+test("changed ordered selections reinstall cached packs and newly eligible packs still download", async () => {
+  const first = fixture("first", "first", [0, 60]), second = fixture("second", "second", [0, 60]);
+  const later = fixture("later", "later", [65, 131]);
+  const run = setup([first, second, later]);
+  const { client, state, store } = run;
+  await client.refresh({ ...context, pinnedPackIds: [first.pack.id, second.pack.id] });
+  const before = operationCounts(run);
+  state.now += 1000;
+  const reversed = { ...context, pinnedPackIds: [second.pack.id, first.pack.id] };
+  await client.refresh(reversed);
+  assert.equal(state.requests.length, before.requests);
+  assert.equal(store.writes, before.writes + 1);
+  assert.ok(state.activations.length > before.activations);
+  assert.deepEqual(current(state).packs.map(pack => pack.id), [second.pack.id, first.pack.id]);
+  const reordered = operationCounts(run);
+  await client.refresh(reversed);
+  assert.deepEqual(operationCounts(run), reordered);
+
+  state.now += 1000;
+  await client.refresh({ ...context, age: 70 });
+  assert.equal(state.requests.length, reordered.requests + 1);
+  assert.ok(state.requests.at(-1).url.endsWith(later.descriptor.path));
+  assert.deepEqual(current(state).packs, [later.pack]);
+});
+
+test("force and exact manifest interval expiry bypass reuse without redownloading unchanged verified packs", async () => {
+  const item = fixture();
+  const run = setup([item]);
+  const { client, state, store } = run;
+  await client.refresh(context);
+  const beforeForce = operationCounts(run);
+  state.now += 1000;
+  await client.refresh(context, true);
+  assert.equal(state.requests.length, beforeForce.requests + 1);
+  assert.equal(state.requests.at(-1).url, DEFAULT_CONTENT_URL);
+  assert.ok(store.writes > beforeForce.writes && state.activations.length > beforeForce.activations);
+  assert.equal(client.getStatus().checkedAt, state.now);
+
+  const refreshed = operationCounts(run);
+  state.now += interval - 1;
+  await client.refresh(context);
+  assert.deepEqual(operationCounts(run), refreshed);
+  state.now++;
+  await client.refresh(context);
+  assert.equal(state.requests.length, refreshed.requests + 1);
+  assert.equal(state.requests.at(-1).url, DEFAULT_CONTENT_URL);
+  assert.ok(store.writes > refreshed.writes && state.activations.length > refreshed.activations);
+  assert.equal(client.getStatus().checkedAt, state.now);
+});
+
+test("same-ID descriptor changes still validate fully and changed withdrawal controls survive failure", async () => {
+  const item = fixture();
+  const run = setup([item]);
+  const { client, state, store } = run;
+  await client.refresh(context);
+  const before = operationCounts(run);
+  state.manifest = manifest([item], { catalogVersion: "v2", disabledEventIds: [item.pack.events[0].id] });
+  state.manifest.packs[0] = { ...item.descriptor, eventCount: 2 };
+  state.now += 1000;
+  await client.refresh(context, true);
+  assert.equal(state.requests.length, before.requests + 2, "manifest and payload are rechecked against changed metadata");
+  assert.equal(client.getStatus().state, "offline");
+  assert.deepEqual(current(state).packs, [item.pack]);
+  assert.deepEqual(current(state).control.disabledEventIds, [item.pack.events[0].id]);
+  const persisted = JSON.parse(store.raw);
+  assert.equal(persisted.manifest.packs[0].eventCount, 1, "invalid new metadata cannot replace the last valid manifest");
+  assert.deepEqual(persisted.control.disabledEventIds, [item.pack.events[0].id]);
+});
+
+test("a failed refresh cannot reuse a former successful selection on its next cache-only recovery", async () => {
+  const item = fixture();
+  const run = setup([item]);
+  const { client, state, store } = run;
+  await client.refresh(context);
+  state.offline = true;
+  state.now += 1000;
+  await client.refresh(context, true);
+  assert.equal(client.getStatus().state, "offline");
+  const failed = operationCounts(run);
+  await client.refresh(context);
+  assert.equal(state.requests.length, failed.requests, "fresh cached manifest avoids retrying the failed network request");
+  assert.equal(store.writes, failed.writes + 1);
+  assert.ok(state.activations.length > failed.activations);
+  assert.equal(client.getStatus().state, "ready");
+  assert.deepEqual(current(state).packs, [item.pack]);
+  const recovered = operationCounts(run);
+  await client.refresh(context);
+  assert.deepEqual(operationCounts(run), recovered);
+});
+
+test("failed persistence is retried before an unchanged selection becomes reusable", async () => {
+  const item = fixture();
+  const run = setup([item]);
+  const { client, state, store } = run;
+  let failWrites = true;
+  store.write = async function (raw) {
+    this.writes++;
+    if (failWrites) throw new Error("Temporary persistence failure");
+    this.raw = raw;
+  };
+  await client.refresh(context);
+  assert.equal(client.getStatus().state, "ready");
+  assert.equal(client.getStatus().persistent, false);
+  assert.equal(store.raw, null);
+  const failed = operationCounts(run);
+  failWrites = false; state.now += 1000;
+  await client.refresh(context);
+  assert.equal(state.requests.length, failed.requests);
+  assert.equal(store.writes, failed.writes + 1);
+  assert.ok(state.activations.length > failed.activations);
+  assert.equal(client.getStatus().persistent, true);
+  assert.deepEqual(JSON.parse(store.raw).entries.map(entry => entry.descriptor.id), [item.pack.id]);
+  const recovered = operationCounts(run);
+  await client.refresh(context);
+  assert.deepEqual(operationCounts(run), recovered);
 });
 
 test("cache entry limits retain active tiny shards and survive a cold offline restart", async () => {

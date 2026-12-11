@@ -30,7 +30,7 @@ Content volume is grown only with measured eligibility/novelty and editorial rev
 | CE01 | Add targeted play policies for jobs, marriage, children and university; cover the 28 templates absent from the birthday-only baseline | Done — 1,250 real-action lives selected 153/153 starter templates and all original 28; 359 tests passed |
 | CE02 | Expand original event families in reviewed thematic batches using the import/proposal workflow | Done — first expansion adds 120 reviewed templates / 115 families; all 273 catalogue templates selected in 1,250 real-action lives |
 | CE03 | Add deeper regional, specialist-career and family arcs; expand the schema only when actual mechanics support their effects | Done — nine reviewed four-part arcs; 309/309 templates and all nine new arc finales selected in 2,000 real-action lives; 367 code tests plus 14 final-data regressions passed |
-| CE04 | Measure complete compiler and host performance before scaling toward 10,000, 50,000 and eventually 1,000,000 records | In progress — isolated full compiler and actual local-HTTP client benchmarks with synthetic data; public-origin spot checks and explicit hosting limits |
+| CE04 | Measure complete compiler and host performance before scaling toward 10,000, 50,000 and eventually 1,000,000 records | Done — complete baseline and optimized matrices at all three sizes; every emitted pack verified; bounded client/cache and origin observations; million-record warm refresh 853.096 → 14.760 ms in the measured workload; see capacity report |
 
 The initial delivery completes the remote-content system and starter corpus. The one-million-record editorial target is not completed by this change. Existing economy, politics and NPC autonomy supply world context; a separate new macroeconomic simulator or generative live-dialogue service is outside this delivery.
 
@@ -38,4 +38,4 @@ At larger volume, move delivery to a suitable static object/CDN origin while ret
 
 ## Validation evidence
 
-See [CONTENT_VALIDATION.md](CONTENT_VALIDATION.md) for measured starter size, simulation findings and executed checks. Native device/store releases are distinct from publishing JSON content.
+See [CONTENT_VALIDATION.md](CONTENT_VALIDATION.md) for authored catalogue size, simulation findings and executed checks, and [CONTENT_CAPACITY.md](CONTENT_CAPACITY.md) for complete capacity measurements and their limits. Native device/store releases are distinct from publishing JSON content.

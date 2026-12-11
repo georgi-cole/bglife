@@ -136,7 +136,7 @@ export async function benchmarkDelivery({ outputDir }) {
     const evicted = new Set();
     let evictionOccurrences = 0, evictionBytes = 0;
 
-    const cacheMetadata = wanted => {
+    const cacheMetadata = (wanted, wroteSnapshot) => {
       assert.ok(serialized, 'Actual client must persist a cache snapshot');
       const snapshot = JSON.parse(serialized);
       assert.equal(snapshot.manifest.packs.length, manifest.packs.length, 'Cached manifest lost descriptors');
@@ -165,12 +165,13 @@ export async function benchmarkDelivery({ outputDir }) {
       const activeHashes = new Set(wanted.map(pack => pack.sha256));
       const previousByHash = new Map(previousCache.map(entry => [entry.descriptor.sha256, entry]));
       for (const entry of current) {
-        if (activeHashes.has(entry.descriptor.sha256)) {
+        if (wroteSnapshot && activeHashes.has(entry.descriptor.sha256)) {
           assert.equal(entry.lastUsed, clock, 'Selected pack must have its use timestamp refreshed');
         } else {
           const previous = previousByHash.get(entry.descriptor.sha256);
           assert.ok(previous, 'An unrequested new pack appeared in the cache');
-          assert.equal(entry.lastUsed, previous.lastUsed, 'Retained inactive pack timestamp changed');
+          assert.equal(entry.lastUsed, previous.lastUsed, wroteSnapshot
+            ? 'Retained inactive pack timestamp changed' : 'Persisted timestamp changed without a cache write');
         }
       }
       for (const entry of previousCache) if (!hashes.has(entry.descriptor.sha256)) {
@@ -197,7 +198,7 @@ export async function benchmarkDelivery({ outputDir }) {
       sampleRss();
       assert.deepEqual(activePacks.map(pack => pack.id), wanted.map(pack => pack.id), name + ': incomplete or wrong active selection');
       assert.equal(client.getStatus().state, offline ? 'offline' : 'ready', name + ': client must complete the requested phase');
-      const cache = cacheMetadata(wanted);
+      const cache = cacheMetadata(wanted, writes > startWrites);
       assert.equal(client.getStatus().cacheBytes, cache.rawPackBytes);
       const phaseRequests = requests.slice(startRequests);
       for (const request of phaseRequests.filter(request => request.kind === 'pack' && request.completed)) {
@@ -227,7 +228,8 @@ export async function benchmarkDelivery({ outputDir }) {
     const warm = await phase('warm-same-context', initialContext);
     assert.equal(warm.requests, 0, 'Warm same-context refresh must reuse downloaded packs');
     assert.equal(warm.storeReads, 0, 'Existing client should reuse its initialized snapshot');
-    assert.ok(warm.storeWrites > 0, 'Report warm cache persistence rather than implying it is free');
+    assert.equal(warm.storeWrites, 0, 'Unchanged validated active selection should not rewrite its cache');
+    assert.equal(warm.activations, 0, 'Unchanged validated active selection should not reinstall its runtime data');
 
     const rotations = [];
     let lastContext = initialContext;
@@ -286,7 +288,7 @@ export async function benchmarkDelivery({ outputDir }) {
         environment: 'Node.js on the recorded host; actual remote client and runtime installer; memory ContentStore; local static HTTP server.',
         transport: 'HTTPS source URL remapped only to 127.0.0.1 HTTP. Native fetch response bodies are streamed and counted; normal client UTF-8/length/SHA-256/schema checks remain active.',
         cold: 'Empty client cache; operating-system filesystem/page cache is uncontrolled.',
-        warm: 'Same initialized client and context. Time includes its real repeated validation, activation and whole-snapshot persistence; individual hash calls are not separately instrumented.',
+        warm: 'Same initialized client and context before the manifest refresh interval. Observed request/write/activation counts verify reuse of the already validated active selection. Elapsed and CPU times still measure the selector and reuse decision; persisted use timestamps remain unchanged when no cache write occurs.',
         offline: 'A new client restores the serialized cache with no installed runtime data and a failing fetch adapter. This is not a new operating-system process or a disk/SQLite read.',
         timing: 'Phase wall/CPU timers cover client.refresh, including loopback server work, stream instrumentation and the memory-store adapter. Independent cache assertions and selector microbenchmarks are outside phase timers but inside total wall time and process RSS.',
         excluded: ['TLS negotiation', 'WAN latency or bandwidth', 'CDN behavior', 'HTTP compression', 'native SQLite', 'IndexedDB', 'mobile hardware or native startup', 'gameplay event drawing'],
