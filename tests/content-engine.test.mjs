@@ -246,10 +246,33 @@ test("corrupt historical content is rejected before oversized or unauthorized ef
 test("humour does not interrupt an acute bereavement and remote content replaces a routine slot", () => {
   installContentPacks([pack(event({ tone: "humour" }))]);
   const s = atAge(20);
-  assert.equal(drawContentEvent({ ...s, history: [{ age: 20, id: "loss-friend" }] }, true), null);
+  assert.equal(drawContentEvent({ ...s, history: [{ age: 20, kind: "event", id: "loss-friend" }] }, true), null);
   const selected = drawContentEvent(s, true);
   const before = { ...s, history: [{ age: 20, id: "diary-keys", title: t(), text: t(), kind: "event", city: "sofia", witnesses: [], cashDelta: 0 }] };
   const after = applyContentYear(before, selected);
   assert.equal(after.history.length, before.history.length);
   assert.equal(after.history[0].id, "remote-content.shared-table");
+});
+
+test("health contribution ledgers and ordinary care descriptions do not suppress humour", () => {
+  installContentPacks([pack(event({ tone: "humour" }))]);
+  const s = atAge(20);
+  for (const entry of [
+    { age: 20, kind: "path", id: "health-contributions-20" },
+    { age: 20, kind: "event", id: "health-contributions-20" },
+    { age: 20, kind: "path", id: "health-20" },
+    { age: 20, kind: "event", id: "caregiver-book" },
+  ]) assert.ok(drawContentEvent({ ...s, history: [entry] }, true), entry.kind + ":" + entry.id);
+});
+
+test("actual health, grief and care changes retain a bounded two-year humour pause", () => {
+  installContentPacks([pack(event({ tone: "humour" }))]);
+  const s = atAge(20);
+  for (const id of ["health-20", "caregiver-20", "loss-friend", "pregnancy-loss"]) {
+    for (const age of [19, 20]) {
+      assert.equal(drawContentEvent({ ...s, history: [{ age, kind: "event", id }] }, true), null, id);
+    }
+    assert.ok(drawContentEvent({ ...s, history: [{ age: 18, kind: "event", id }] }, true), id + " expires");
+    assert.ok(drawContentEvent({ ...s, history: [{ age: 21, kind: "event", id }] }, true), id + " is not in the past");
+  }
 });

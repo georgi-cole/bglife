@@ -143,13 +143,19 @@ node --test tests/content-*.test.mjs
 
 ## What the simulator proves and what it does not
 
-The default diagnostic uses 250 deterministic lives, rotates through the playable cities and alternates character presentations. It advances birthdays and chooses affordable city/content options. Consecutive groups of five lives share a local album to exercise cross-life selection. The simulator uses the real pack chooser, eight-pack limit, event engine and saved arc delivery hints. It samples saved-life reconstruction with no catalogue installed.
+The diagnostic uses five deterministic gameplay cohorts: the original birthday-only baseline, employment and retirement, university, romance and marriage, and parenthood. The default is 250 matched births per cohort (1,250 lives total). Each cohort uses the same seeds, rotates through the playable cities and alternates character presentations. Consecutive groups of five lives share a local album to exercise cross-life selection. All targeted actions use the game's ordinary commands and eligibility rules; no state or selected event is injected. Pregnancy subturns and baby naming are counted separately from annual transitions.
 
-The report includes age violations, selections beyond configured per-life limits, observed follow-ups, topic exposure, unobserved event IDs, stalled progress and replay failures. Age errors, forbidden repeats, missing replay fidelity and unexplained stalls fail the command. An event never observed under this baseline policy is not automatically unreachable: the baseline does not deliberately apply for work, start relationships, become a parent or buy premium packs. Focused runtime tests cover the corresponding filters; detailed play policies can be added as those modules receive new content.
+Run all cohorts with `npm run content:simulate`, or select a diagnostic subset, for example `npm run content:simulate -- --lives 20 --policy university,parenthood`. A small cohort can establish a concrete witnessed route, but its coverage must not be presented as the full catalogue audit. The original baseline is available with `--policy baseline`.
+
+The simulator uses the real pack chooser, eight-pack limit, event engine and saved arc delivery hints. Per-event metrics distinguish context-eligible years, years when an eligible event's pack was actually loaded, and actual selections. Only actual selections establish event reachability. Context eligibility intentionally excludes cooldowns, tone, busy-year slots and random weighting. The report also records ordinary action counts, cohort-specific milestones, and witnesses for successful employment, university, relationship, parenthood and retirement states.
+
+The report includes age, condition, actor, continuation and cooldown violations; selections beyond configured per-life limits; observed follow-ups; unobserved event IDs; stalled progress; exhausted turn budgets; and offline replay failures. Invalid selection, forbidden repeats, missing replay fidelity or unexplained incomplete lives fail the command. Requested targeted-cohort milestones and the fixed list of 28 originally unobserved starter events have explicit gates. University has no exclusive template in the original starter catalogue: its cohort measures enrollment and graduation themselves. Natural refusals, household changes, pregnancy loss and death remain possible and are never repaired to improve a result.
+
+Clinical health notes, bereavement, pregnancy loss and changes of caregiver retain a recent-history pause for humour. Financial path entries such as unpaid health contributions are not clinical events. Existing clinical memories do not encode illness severity, so the pacing rule applies to actual health-note events without inferring severity from translated prose.
 
 The report measures the **remote extension**. Existing built-in scenes and ordinary journal text have their own rules. A zero remote repeat count is not a promise that an entire playthrough contains no repeated sentence. Long runs can exhaust a narrow eligible pool; the client then uses the existing game rather than violating age, NPC or setting constraints.
 
-## Verified starter-catalogue run
+## Original starter-catalogue baseline
 
 On the checked starter revision, the compiler produced 13 active packs totalling **150,340 bytes**, plus a **3,934-byte** manifest. Source JSON occupied **198,894 bytes**. The largest pack was **13,234 bytes**. These measurements describe this 153-event catalogue, not a projection for one million records.
 

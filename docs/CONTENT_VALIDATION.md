@@ -61,3 +61,36 @@ Reproduce the reports with `npm run content:simulate`. Detailed JSON appears in 
 Focused tests cover malformed schemas, unknown effects, duplicated event IDs, incorrect hashes/sizes, oversized responses, incompatible engines, path traversal, corrupt cache, storage failures, offline first launch, cold cached launch, concurrent refreshes, request backoff and remote withdrawals.
 
 Event tests cover exact old-save replay, unresolved choices after cache removal, consistent BG/EN fragments, existing NPC identity/age/location/death, per-life family limits, local-session novelty, choice-dependent continuations and active-arc retention across a five-year shard rotation. Catalogue edits do not rewrite previously resolved event snapshots.
+
+## CE01 — targeted gameplay coverage
+
+The next audit uses five cohorts of 250 ordinary newborn profiles with matched seeds, cities and presentations: the original birthday-only baseline, employment and retirement, university, romance and marriage, and parenthood. Every transition uses a recorded public game command. No money, stats, qualifications, partner, child or selected event is injected. The reports distinguish contextual eligibility, eligibility in downloaded packs, and actual selected events.
+
+| Measure | Observed result |
+|---|---:|
+| Completed lives | 1,250 / 1,250 |
+| Years advanced | 97,629 |
+| Selected remote events | 66,001 |
+| Distinct starter templates selected | 153 / 153 |
+| Previously unobserved templates now selected | 28 / 28 |
+| Story continuations | 916 |
+| Exact offline save replays | 45 / 45 |
+| Largest sampled encoded save | 118,221 bytes |
+| Age, context, actor, continuation, repeat and cooldown violations | 0 |
+| Unknown/unloaded selections, stalls or exhausted turn budgets | 0 |
+
+| Cohort (250 lives each) | Templates selected | Actual gameplay milestones |
+|---|---:|---|
+| Birthday baseline | 131 / 153 | No deliberate employment, study or relationship actions |
+| Employment | 144 / 153 | 248 employed; 214 retired |
+| University | 144 / 153 | 248 enrolled; 247 graduated |
+| Romance | 153 / 153 | 248 partnered and married |
+| Parenthood | 153 / 153 | 247 became parents; 247 had a living child reach age eight |
+
+The audit exposed and fixed a real tone-selection error: ordinary `health-contributions-*` path ledger entries were being classified as clinical events, suppressing humour year after year. The corrected classifier checks actual event kinds and the health/loss/caregiver event IDs. Genuine clinical notes and bereavement retain their recent-history pause. The refreshed unchanged baseline therefore reaches six additional templates; the notebook continuation also appears without changing that baseline's choice rule. No claim is made that the former parity rule made the continuation impossible.
+
+The original starter catalogue has no university-exclusive template; the university cohort proves actual enrollment and graduation. Natural early death, refusals and family changes remain possible, so milestone counts retain their full 250-life denominators.
+
+The full audit took 247.44 seconds before a safe optimization that avoids repeatedly validating and cloning an unchanged ordered set of downloaded packs. A complete four-life-per-cohort report was identical before and after that optimization; cache identity resets on catalogue clearing and between policies. The 300-turn cap counts pregnancy subturns separately from birthdays and fails explicitly if a life remains unfinished.
+
+After the CE01 changes, all **359 Node tests** and web TypeScript passed. Four focused simulator tests cover genuine action/replay behavior, input immutability with nonzero school-age actions, unfinished-turn rejection, and the requirement for actual selection to satisfy historical event coverage. Reproduce the full audit with `npm run content:simulate` or a smaller named cohort with `--lives` and `--policy` as documented in the authoring guide. These tests are separate from CI evidence for the previously published PR revision.

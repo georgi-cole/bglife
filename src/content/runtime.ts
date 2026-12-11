@@ -134,13 +134,16 @@ function actorStillEligible(s: GameState, actor: ResolvedContentEvent["actor"]):
 export function drawContentEvent(s: GameState, allowDecision: boolean): ResolvedContentEvent | null {
   if (control.enabled === false || !catalogue.length || s.finished || justiceRestriction(s) || s.lifespanStart === null) return null;
   const seen = s.content?.seen ?? [];
-  const severeYear = s.history.some(entry => entry.age >= s.age - 1 && /^(loss-|pregnancy-loss|caregiver-|health-)/.test(entry.id));
+  // Only actual health/loss/care events affect the tone. Annual path entries such
+  // as health-contributions-42 describe a budget shortfall, not a medical episode.
+  const sensitiveYear = s.history.some(entry => entry.kind === "event" && entry.age >= s.age - 1 && entry.age <= s.age
+    && (entry.id.startsWith("loss-") || entry.id === "pregnancy-loss" || /^(health|caregiver)-\d+$/.test(entry.id)));
   const activeTopic = seen.at(-1)?.topic;
   let candidates = catalogue.flatMap(row => {
     const event = row.event;
     if (control.disabledEventIds?.includes(event.id) || control.disabledFamilies?.includes(event.family)
       || s.age < event.minAge || s.age > event.maxAge || !contentConditionsMatch(s, event.conditions)
-      || (!allowDecision && event.choices?.length) || (severeYear && event.tone === "humour")) return [];
+      || (!allowDecision && event.choices?.length) || (sensitiveYear && event.tone === "humour")) return [];
     const eventSeen = seen.filter(entry => entry.eventId === event.id);
     if (eventSeen.length >= (event.maxPerLife ?? 1)) return [];
     const familySeen = seen.filter(entry => entry.family === event.family);
@@ -164,7 +167,7 @@ export function drawContentEvent(s: GameState, allowDecision: boolean): Resolved
     if (event.choices?.length && event.choices.every(choice => effectBlocked(s, choice))) return [];
     const novelty = 1 / (1 + (accountFamilies.get(event.family) ?? 0));
     const topicWeight = activeTopic === event.topic ? .25 : 1;
-    const dramaWeight = severeYear && event.tone === "dramatic" ? .1 : 1;
+    const dramaWeight = sensitiveYear && event.tone === "dramatic" ? .1 : 1;
     const followupWeight = event.after ? 3 : 1;
     return [{ ...row, actor, score: (event.weight ?? 1) * novelty * topicWeight * dramaWeight * followupWeight }];
   });
