@@ -19,17 +19,20 @@ The source implementation is submitted separately for review. Publishing these J
 | Check | Result |
 |---|---|
 | Complete Node game/regression suite | 353 passed; 0 failed |
-| Browser mobile Chromium suite | 27 passed; 0 failed, including three new remote-content scenarios |
-| Browser mobile WebKit suite | Delegated to the normal GitHub CI matrix; no local pass claimed |
+| Browser mobile Chromium suite | 27 passed locally and in GitHub CI; 0 failed, including three new remote-content scenarios |
+| Browser mobile WebKit suite | 27 passed in GitHub CI; 0 failed, including the same three remote-content scenarios |
 | Web TypeScript | Passed |
 | Native TypeScript | Passed |
+| Expo native dependency compatibility | Passed locally after aligning the four dependencies requested by Expo's check |
 | Production browser and standalone HTML builds | Passed |
 | Expo iOS and Android production bundle export | Passed for both platforms |
 | Shared-schema catalogue validation and deterministic compilation | Passed |
 | Factory/import/duplicate/story-graph regression tests | 10 passed, included in the complete suite |
 | Synthetic million-record descriptor capacity | 4,000 × 250 descriptors; selection stays within 8 packs / 4 MiB |
 
-The Chromium run used a locally installed, scratch-only browser executable because the standard Playwright browser download was unavailable in the execution environment. Repository dependencies and the normal Chromium/WebKit CI configuration were unchanged. Native bundle export is not a signed TestFlight/Play Store submission or an installed-device smoke test.
+The local Chromium run used a scratch-only browser executable because the standard Playwright browser download was unavailable in the execution environment. Repository browser dependencies and the normal Chromium/WebKit CI configuration were unchanged. The complete [GitHub browser job](https://github.com/georgi-cole/bglife/actions/runs/48814853171/job/150087674584) passed all 54 cases in 2.5 minutes at source commit `2550f9e691b792dcff11d10a1acf90452f786076`. Native bundle export is not a signed TestFlight/Play Store submission or an installed-device smoke test.
+
+The first native CI run exposed a dependency compatibility mismatch. Expo, Expo File System, React Native and React Native Screens were updated to the versions required by Expo's official compatibility metadata. `expo install --check`, native TypeScript and both production platform exports then passed locally; the native CI gates were left intact.
 
 ## Baseline simulation
 
