@@ -488,7 +488,7 @@ function App(){
     <div className={screen==="store"||screen==="premium"||screen==="agenda"?"game-layout store-layout":screen==="avatar"?"game-layout avatar-layout":screen==="game"?(tab==="journal"?"game-layout journal-layout":tab==="more"||tab==="people"||tab==="assets"?"game-layout more-layout":"game-layout"):"game-layout start-layout"} ref={viewportRef}>
       <main className={screen==="home"?"main-column start-column":((tab==="people"||tab==="assets")&&screen==="game"&&slideMenu)?"main-column menu-enter":"main-column"} id="main" ref={mainRef} tabIndex={-1}>
       {screen==="home"?<HomeHub life={s} l={l} intro={homeIntro} onIntroEnd={finishHomeIntro} onContinue={()=>openJournal(live.current.life)} onNewLife={startLife}
-        onAlbum={()=>openMenuScreen("album")} onStore={()=>openStore("home")} onLives={premiumPlaytest ? () => openPremium("vip", "home") : undefined} onGuide={()=>setDialog("guide")}>{toolbar}</HomeHub>:
+        onStore={()=>openStore("home")} onLives={premiumPlaytest ? () => openPremium("vip", "home") : undefined} onGuide={()=>setDialog("guide")}>{toolbar}</HomeHub>:
        screen==="store"?<PremiumStore l={l} avatar={s.avatar} age={s.age} initialProduct={storeProduct} owned={premiumOwned} onPlay={id => openPremium(id, "store")} onClose={closeStore}/>:
        screen==="agenda"?<PremiumAgendaScreen life={s} l={l} onBack={()=>openJournal(live.current.life)}
         onAdvance={()=>{const current=live.current; if(current.life!==s)return; const life=advanceToNextEvent(s); if(life!==s)commit({...current,life});}}

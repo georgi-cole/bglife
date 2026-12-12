@@ -34,17 +34,36 @@ type Collection = ProductDetails & {
 
 export type StoreProduct = Pack | Collection;
 export type StoreProductId = StoreProduct["id"];
-export type StoreCategory = StoreProduct["category"];
+export const featuredStoreProduct = "vampire";
 
-export const storeCategories = [
-  { id: "packs", label: t("Пакети", "Packs") },
-  { id: "wardrobe", label: t("Гардероб", "Wardrobe") },
+export const storeSections = [
+  { id: "packs", label: t("Разширения", "Expansions"), products: ["vip", "rentals", "aesthetics"] },
+  { id: "careers", label: t("Кариери", "Careers"), products: ["creator", "actor", "politics", "writer"] },
+  { id: "wardrobe", label: t("Гардероб", "Wardrobe"), products: ["after-eight-female", "after-eight-male"] },
+] as const satisfies readonly { id: string; label: Localized; products: readonly StoreProductId[] }[];
+
+export type StoreFilter = "all" | (typeof storeSections)[number]["id"];
+
+export const storeFilters = [
+  { id: "all", label: t("Всички", "All") },
+  ...storeSections,
 ] as const;
+
+export const storeCardCopy: Record<StoreProductId, Localized> = {
+  vip: t("Три живота и втори шанс за важните решения.", "Three lives and a second chance at life’s big decisions."),
+  rentals: t("Купувай имоти и управлявай наематели.", "Buy property and manage tenants."),
+  vampire: t("Пробуди се в Трявна. Живей през вековете.", "Awaken in Tryavna. Live through the centuries."),
+  creator: t("Изгради публика и сключвай сделки с марки.", "Build an audience and sign brand deals."),
+  actor: t("От първи кастинг до голямата сцена.", "From your first audition to the big stage."),
+  politics: t("Спечели избори и управлявай мандат.", "Win elections and serve a term."),
+  writer: t("Напиши книга и намери своята публика.", "Write a book and find your audience."),
+  aesthetics: t("Пробвай процедури върху аватара си.", "Preview treatments on your avatar."),
+  "after-eight-female": t("Прически, грим и аксесоари за женска вечерна визия.", "Hairstyles, makeup, and accessories for a women’s evening look."),
+  "after-eight-male": t("Прически, грим и аксесоари за мъжка вечерна визия.", "Hairstyles, makeup, and accessories for a men’s evening look."),
+};
 
 export const storeCopy = {
   title: t("Магазин", "Store"),
-  heading: t("Какъв живот ти се живее?", "What kind of life will you live?"),
-  introduction: t("Нови кариери, истории и визии за живота ти в Булгарити.", "New careers, stories and looks for your life in Bulgarity."),
   previewNote: t("Разгледай колекциите и пробвай сцените. Реалните покупки ще се появят след активиране в мобилния магазин.",
     "Explore the collections and try the scenes. Purchases will be available when the packs launch."),
   comingSoon: t("Покупките предстоят", "Purchases coming soon"),

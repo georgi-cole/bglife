@@ -94,7 +94,6 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
           <View style={styles.shortcuts}>
             <HomeShortcut testID="open-store" label={t("Магазин", "Store")} onPress={() => navigation.navigate("Store")} />
             {premiumOwned.includes("vip") && <HomeShortcut label={t("Животи", "Lives")} onPress={() => navigation.navigate("Premium", { id: "vip" })} />}
-            <HomeShortcut testID="open-album" label={text.album} onPress={() => navigation.navigate("Album")} />
             <HomeShortcut testID="open-settings" label={text.settings} onPress={() => navigation.navigate("Settings")} />
           </View>
         </ScrollView>
