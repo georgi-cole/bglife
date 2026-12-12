@@ -174,9 +174,18 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
   const { bank, assets } = s.lifeSystems;
   const ownedGoodIds = goodIds.filter(id => assets.goods[id]);
   switch (page.kind) {
-    case "overview":
-      return { title: sections.overview, rows: [menuRow("finances", "wallet"), menuRow("property", "home"), menuRow("other", "bag")],
-        banner: menuRow("spend", "bag") };
+    case "overview": {
+      const vehicles = ownedGoodIds.filter(id => goods[id].shop === "vehicles").length;
+      const property = vehicles + Number(bank.ownsHome);
+      const belongings = ownedGoodIds.length - vehicles;
+      return { title: sections.overview, rows: [
+        menuRow("finances", "wallet", { hint: t("Средства и вложения", "Funds and investments") }),
+        menuRow("property", "home", { hint: property ? t(property + (property === 1 ? " притежание" : " притежания"), property + (property === 1 ? " asset" : " assets"))
+          : t("Без жилище и автомобил", "No home or vehicle") }),
+        menuRow("other", "bag", { hint: belongings ? t(belongings + (belongings === 1 ? " вещ" : " вещи"), belongings + (belongings === 1 ? " item" : " items"))
+          : t("Без лични вещи", "No personal items") }),
+      ], banner: menuRow("spend", "bag") };
+    }
     case "spend":
       return { title: sections.spend, rows: [menuRow("realtor", "home", { hint: cities[s.city].name }),
         ...shopIds.map(shop => goodsRow(shop, true)), menuRow("fund-market", "trend")] };

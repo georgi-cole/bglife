@@ -1,8 +1,9 @@
 import { findStoreProduct } from "./premiumStore.ts";
 import type { PremiumProduct } from "./premiumModel.ts";
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { movingCost, type GameState } from "./engine.ts";
 import { CityPicker } from "./CityPicker.tsx";
+import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import { applicationLabel, employmentIncome, findJob, healthCoverage, insuranceView, jobGross, recentInsuredMonths, requirementName, workView } from "./employment.ts";
 import { isSchoolAge, pathActionBlock } from "./lifePath.ts";
 import { maternityPay, maternityStatus, maternityYear, onMaternityLeave } from "./maternity.ts";
@@ -75,7 +76,6 @@ type Listing = {
 
 function CatalogList({ items, track }: { items: Listing[]; track: TrackProps }) {
   const [expanded, setExpanded] = useState<string | null>(null);
-  const listId = useId();
   const { s, l, onAction } = track;
   return <ul className="career-list" role="list">
     {items.map(item => {
@@ -84,8 +84,7 @@ function CatalogList({ items, track }: { items: Listing[]; track: TrackProps }) 
       const reason = inline && pathActionBlock(s, inline)?.[l];
       const hasDetails = Boolean(item.details || controls.length > 1);
       const open = expanded === item.id;
-      const detailsId = listId + item.id;
-      const toggle = () => setExpanded(open ? null : item.id);
+      const openDetails = () => setExpanded(item.id);
       const body = <>
         <strong>{item.title}</strong>
         {item.subtitle && <span className="career-entry-subtitle">{item.subtitle}</span>}
@@ -94,20 +93,21 @@ function CatalogList({ items, track }: { items: Listing[]; track: TrackProps }) 
       </>;
       return <li className="career-list-item" key={item.id}>
         <div className="career-entry">
-          {hasDetails && inline ? <button type="button" className="career-entry-copy" aria-expanded={open}
-            aria-controls={detailsId} onClick={toggle}>{body}<Icon name="down" size={13}/></button>
+          {hasDetails && inline ? <button type="button" className="career-entry-copy" aria-haspopup="dialog"
+            onClick={openDetails}>{body}<Icon name="next" size={13}/></button>
             : <div className="career-entry-copy">{body}</div>}
           {inline ? <button type="button" className="career-inline-action" data-career-action={inline.id}
             disabled={Boolean(reason)} onClick={() => onAction(inline.id)}>{inline.label[l]}</button>
-            : hasDetails && <button type="button" className="career-inline-action career-inline-disclosure" aria-expanded={open}
-              aria-controls={detailsId} onClick={toggle}>{controls.length > 1 ? copy(l, "Избери", "Choose") : copy(l, "Виж", "View")}
-              <Icon name="down" size={13}/>
+            : hasDetails && <button type="button" className="career-inline-action career-inline-disclosure" aria-haspopup="dialog"
+              onClick={openDetails}>{controls.length > 1 ? copy(l, "Избери", "Choose") : copy(l, "Виж", "View")}
+              <Icon name="next" size={13}/>
             </button>}
         </div>
-        {hasDetails && <div className="career-entry-details" id={detailsId} hidden={!open}>
-          {item.details}
-          {!inline && <Actions {...track} items={controls}/>}
-        </div>}
+        {open && <ChoiceSheet title={item.title} closeLabel={copy(l, "Затвори", "Close")} onClose={() => setExpanded(null)}>
+          {item.subtitle && <p className="career-entry-subtitle">{item.subtitle}</p>}
+          <div className="career-listing-details">{item.details}</div>
+          {!inline && <Actions {...track} items={controls} onAction={id => { setExpanded(null); onAction(id); }}/>}
+        </ChoiceSheet>}
       </li>;
     })}
   </ul>;
@@ -118,14 +118,16 @@ export function Row({ label, children }: { label: string; children: ReactNode })
 }
 
 function ToggleStrip<T extends string>({ options, selected, onSelect, label }: {
-  options: readonly { id: T; label: string }[];
+  options: readonly { id: T; label: string; icon?: IconName }[];
   selected: T;
   onSelect: (id: T) => void;
   label: string;
 }) {
-  return <div className="career-toggles" role="group" aria-label={label}>
+  return <div className={options.some(option => option.icon) ? "career-toggles career-panel-tabs" : "career-toggles"} role="group" aria-label={label}>
     {options.map(option => <button type="button" aria-pressed={option.id === selected}
-      key={option.id} onClick={() => onSelect(option.id)}>{option.label}</button>)}
+      key={option.id} onClick={() => onSelect(option.id)}>
+      {option.icon && <Icon name={option.icon} size={19}/>}<span>{option.label}</span>
+    </button>)}
   </div>;
 }
 
@@ -192,9 +194,15 @@ function School({ s, l, onAction, onSubject }: TrackProps & { onSubject: (subjec
   const exams = view.actions.filter(action => action.id === "school.nvo" || action.id.startsWith("school.final."));
   const secondSubject = view.actions.filter(action => action.id.startsWith("school.final-subject."));
   return <>
-    <section className="career-card">
-      <div className="career-card-title"><Icon name="journal"/><h2>{school.left ? t("Прекъснато обучение", "School interrupted") : gradeName(grade)[l]}</h2></div>
-      <p>{view.active.name[l]}{view.active.profile && grade >= 8 && " · " + view.active.profile[l]}</p>
+    <section className="career-card career-school-summary">
+      <div className="career-school-identity">
+        <span className="career-school-emblem"><Icon name="school" size={25}/></span>
+        <div>
+          <h2>{view.active.name[l]}</h2>
+          <p>{school.left ? t("Прекъснато обучение", "School interrupted") : gradeName(grade)[l]}
+            {view.active.profile && grade >= 8 && " · " + view.active.profile[l]}</p>
+        </div>
+      </div>
       {!school.left && <div className="career-progress">
         <Row label={t("Учебно време", "Study time")}>{school.effort}/{SCHOOL_EFFORT}</Row>
         <progress max={SCHOOL_EFFORT} value={school.effort} aria-label={t("Използвано учебно време", "Study time used")}/>
@@ -461,10 +469,12 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onMaternityReturn
   const path = s.path;
   const child = isSchoolAge(s.age);
   const [selected, setSelected] = useState<Panel>(!onMaternityLeave(s) && (child || (path?.school.grade != null && !path.school.left) || path?.university.student) ? "education" : "vacancies");
-  const panels: { id: Panel; label: string }[] = [{ id: "education", label: child ? t("Училище", "School") : t("Образование", "Education") }];
-  if (s.age >= 16) panels.push({ id: "vacancies", label: child ? t("Летни обяви", "Summer jobs") : t("Обяви", "Vacancies") });
-  if (s.age >= 7) panels.push({ id: "special", label: t("Специални", "Special") });
-  if (!child) panels.push({ id: "insurance", label: t("Осигуряване", "Social insurance") });
+  const panels: { id: Panel; label: string; icon: IconName }[] = [
+    { id: "education", label: child ? t("Училище", "School") : t("Образование", "Education"), icon: "school" },
+  ];
+  if (s.age >= 16) panels.push({ id: "vacancies", label: child ? t("Летни обяви", "Summer jobs") : t("Обяви", "Vacancies"), icon: "bag" });
+  if (s.age >= 7) panels.push({ id: "special", label: t("Специални", "Special"), icon: "sparkle" });
+  if (!child) panels.push({ id: "insurance", label: t("Осигуряване", "Social insurance"), icon: "heart" });
   const panel = panels.some(item => item.id === selected) ? selected : panels[0].id;
   const [requestedSubject, setSubject] = useState<{ id: Subject; age: number; city: GameState["city"] } | null>(null);
   const subject = panel === "education" && path?.school.grade != null && !path.school.left

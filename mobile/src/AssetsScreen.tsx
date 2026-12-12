@@ -2,10 +2,17 @@ import { useLayoutEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { assetPageData, paidDeposit, type AssetPage, type AssetRow } from "../../src/assetMenu.ts";
+import { assetPageData, paidDeposit, type AssetIcon, type AssetPage, type AssetRow } from "../../src/assetMenu.ts";
 import { doLifeActivity, type Memory } from "../../src/engine.ts";
 import { type Screens, useGame } from "./game";
+import { LifeIcon, type LifeIconName } from "./LifeIcon";
 import { ageLabel, base, Button, color, money, town, translation } from "./ui";
+
+const assetIcons: Record<AssetIcon, LifeIconName> = {
+  assets: "assets", wallet: "assets", bank: "bank", trend: "activity", journal: "journal", home: "home",
+  car: "vehicle", laptop: "assets", photo: "journal", bag: "store", ring: "appearance",
+  music: "appearance", sparkle: "appearance", people: "people",
+};
 
 export function AssetsScreen({ navigation, route }: NativeStackScreenProps<Screens, "Assets">) {
   const { language, session, saving, updateSession } = useGame();
@@ -42,16 +49,22 @@ export function AssetsScreen({ navigation, route }: NativeStackScreenProps<Scree
     return <Pressable key={row.label.en} accessibilityRole="button" accessibilityState={{ disabled: saving }}
       disabled={saving} onPress={() => navigation.push("Assets", { page: row.page })}
       style={({ pressed }) => [styles.row, banner && styles.banner, pressed && styles.pressed]}>
+      <View style={[styles.rowIcon, banner && styles.bannerIcon]}>
+        <LifeIcon name={assetIcons[row.icon]} tint={color.green} />
+      </View>
       <View style={styles.rowText}>
         <Text style={styles.label}>{row.label[language]}</Text>
         {row.hint && <Text style={base.muted}>{row.hint[language]}</Text>}
+        {banner && page.kind === "overview" && <Text style={base.muted}>
+          {t("Имоти, автомобили и лични вещи", "Property, vehicles and personal items")}
+        </Text>}
       </View>
       {row.value !== undefined && <Text style={styles.value}>{format(row.value)}</Text>}
       <Text importantForAccessibility="no" accessibilityElementsHidden style={styles.arrow}>›</Text>
     </Pressable>;
   }
 
-  return <SafeAreaView style={base.page} edges={["bottom"]}>
+  return <SafeAreaView style={base.page} edges={["bottom"]} testID="assets-screen">
     <ScrollView contentContainerStyle={[base.scroll, styles.scroll]}>
       {page.kind === "property" && <Button secondary label={t("Имоти и наеми", "Property & Rentals")}
         onPress={() => navigation.navigate("Premium", { id: "rentals" })} />}
@@ -129,6 +142,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 13, paddingVertical: 9, flexDirection: "row", alignItems: "center", gap: 10,
   },
   rowText: { flex: 1, gap: 2 },
+  rowIcon: { width: 40, height: 40, borderRadius: 10, backgroundColor: color.lightGreen,
+    alignItems: "center", justifyContent: "center" },
+  bannerIcon: { backgroundColor: "#EBD0A2" },
   label: { color: color.ink, fontSize: 16, fontWeight: "700" },
   value: { color: color.green, fontSize: 15, fontWeight: "700", maxWidth: "43%", textAlign: "right",
     fontVariant: ["tabular-nums"] },

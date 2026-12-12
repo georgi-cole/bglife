@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { avatarPalettes, defaultAvatar, defaultMaleAvatar, getAvatarLook, getAvatarTreatments } from "../src/avatar.ts";
+import { avatarPalettes, avatarPresets, defaultAvatar, defaultMaleAvatar, getAvatarLook, getAvatarTreatments } from "../src/avatar.ts";
 import { drawAvatar } from "../src/avatarArt.ts";
 import { decodeSave, doAction, doPremiumAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
-import { applyLooks, currentWardrobe, getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, looksPrice, looksView, wearWardrobe } from "../src/premiumLooks.ts";
+import { applyLooks, currentWardrobe, getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, looksPrice, looksView, wardrobeComparison, wearWardrobe } from "../src/premiumLooks.ts";
 import { wardrobeCollections, wardrobeSlots } from "../src/premiumWardrobe.ts";
 
 function character(age = 45, avatar = defaultAvatar) {
@@ -19,13 +19,17 @@ function withLooks(life, update) {
   };
 }
 
-function portraitSignature(look, region) {
+function portraitOperations(look, region) {
   const operations = [];
   const painter = Object.fromEntries(["save", "restore", "translate", "scale", "setOpacity", "clip",
     "fillPath", "strokePath", "fillEllipse", "fillRect"]
     .map(name => [name, (...args) => operations.push([name, ...args])]));
   drawAvatar(painter, look, region, 152);
-  return JSON.stringify(operations);
+  return operations;
+}
+
+function portraitSignature(look, region) {
+  return JSON.stringify(portraitOperations(look, region));
 }
 
 test("every named aesthetics procedure visibly applies over a wardrobe and expires at the next birthday", () => {
@@ -202,6 +206,53 @@ test("incompatible hair offers two before-and-after styles with one charge and r
     assert.equal(getLifeAvatarLook(birthday).procedures.extensions, false);
     assert.equal(getLifeAvatarLook(birthday).wardrobe.hair, shortHairId);
   }
+});
+
+test("each compatible cut renders a fitted extension silhouette with its chosen dye", () => {
+  const silhouettes = new Map();
+  const cases = [
+    ...avatarPresets.hair.map(({ id }) => [id, character(34, { ...defaultAvatar, hair: id })]),
+    ...Object.entries(wardrobeCollections).flatMap(([presentation, pieces]) => {
+      const avatar = presentation === "female" ? defaultAvatar : defaultMaleAvatar;
+      const base = character(34, avatar);
+      const dyed = withLooks(base, wearWardrobe(base, undefined, "mocha-balayage", presentation));
+      return pieces.filter(piece => piece.slot === "hair").map(({ id }) =>
+        [id, withLooks(dyed, wearWardrobe(dyed, dyed.premium.aesthetics, id, presentation))]);
+    }),
+  ];
+  for (const [id, life] of cases) {
+    const active = applyLooks(life, life.premium?.aesthetics, "extensions");
+    if (!active) continue;
+    const comparison = looksComparison(life, "extensions");
+    assert.deepEqual(comparison.after, getLifeAvatarLook(withLooks(life, active)), id);
+    assert.equal(comparison.after.wardrobe?.hairColor, comparison.before.wardrobe?.hairColor, id);
+    const baseOutline = portraitOperations(comparison.before, "portrait").find(([op]) => op === "fillPath")[1];
+    const extended = portraitOperations(comparison.after, "portrait");
+    const outline = extended.find(([op]) => op === "fillPath")[1];
+    assert.notEqual(outline, baseOutline, id);
+    assert.ok(extended.some(([op, art]) => op === "clip" && art === outline), id);
+    silhouettes.set(id, outline);
+  }
+  assert.ok(silhouettes.has("brushed-back") && silhouettes.has("silk-wave") && silhouettes.has("curly-wolf"));
+  assert.equal(new Set(silhouettes.values()).size, silhouettes.size, "each compatible cut owns its outline");
+});
+
+test("wardrobe previews show the exact added or removed piece without committing it", () => {
+  const life = character(30);
+  const before = encodeSave(life);
+  const add = wardrobeComparison(life, "female", "mocha-balayage");
+  assert.equal(add.equipped, false);
+  assert.equal(add.previewAge, life.age);
+  assert.equal(encodeSave(life), before);
+  const dressed = withLooks(life, wearWardrobe(life, undefined, "mocha-balayage", "female"));
+  assert.deepEqual(add.after, getLifeAvatarLook(dressed));
+  const remove = wardrobeComparison(dressed, "female", "mocha-balayage");
+  assert.equal(remove.equipped, true);
+  assert.deepEqual(remove.after, getLifeAvatarLook(life));
+  const child = wardrobeComparison(character(7), "female", "mocha-balayage");
+  assert.equal(child.appearanceAge, 7);
+  assert.equal(child.previewAge, 13);
+  assert.equal(child.after.wardrobe.hairColor, "mocha-balayage");
 });
 
 test("partial pregnancy turns and a cancelled or unopened preview leave the same earnings and effects", () => {

@@ -1,6 +1,7 @@
 import { choose, defaultPlayChoice, doAction, doLifeActivity, doPathAction, doPregnancyAction,
   getChoices, getCityOpportunity, getLifeActivities, getPersonActivities, nameNewborns } from '../src/engine.ts';
 import { findJob, insuranceView, workView } from '../src/employment.ts';
+import { childhoodDecision } from '../src/journalDecisions.ts';
 import { pathActionBlock } from '../src/lifePath.ts';
 import { isCity } from '../src/cities.ts';
 import { onMaternityLeave } from '../src/maternity.ts';
@@ -12,7 +13,7 @@ import { personAge } from '../src/peopleIdentity.ts';
 
 /** These are reproducible player strategies, never event-selection overrides. */
 export const CONTENT_PLAY_POLICIES = [
-  { id: 'baseline', description: 'Original birthday-only policy: alternate affordable city/content choices by life index plus age. No deliberate study, employment, relationship, parenthood or health actions.', targets: [] },
+  { id: 'baseline', description: 'Birthday policy: alternate childhood and affordable city/content choices by life index plus age. No deliberate study, employment, relationship, parenthood or health actions.', targets: [] },
   { id: 'employment', description: 'Study at school, apply and interview for permanent local work, practise, request earned raises, claim an eligible pension and resign. Walk and obtain care for existing health problems. Choose the first affordable displayed city/content option.', targets: ['employed', 'retired'] },
   { id: 'university', description: 'Study at school, apply to a local non-practical university course (or move through the normal enrollment action), support tuition with a real job, complete coursework and exams, and apply for scholarships. Then continue the employment strategy.', targets: ['universityEnrolled', 'universityGraduated'] },
   { id: 'romance', description: 'Use the employment strategy, meet an available partner through the normal dating actions, spend time together, commit, become engaged and marry when the normal bond and cash requirements are met.', targets: ['partnered', 'married'] },
@@ -126,6 +127,14 @@ export function applyContentPlayPolicy(initial, policyId, index, progress) {
     return finish();
   }
   if (reproduction.pregnancy?.gestation) return finish();
+  // Every strategy answers the displayed childhood prompt through the same
+  // recorded command as the UI, so later years exercise its actual consequence.
+  const childhood = childhoodDecision(life);
+  if (childhood) {
+    const options = childhood.options.filter(row => !row.blocked);
+    const selected = options[policyId === 'baseline' ? (index + life.age) % options.length : 0]?.option;
+    if (selected) apply('decision', selected.id, state => doAction(state, selected.id));
+  }
   if (policyId === 'baseline') { chooseOpportunity(); return finish(); }
 
   const story = defaultPlayChoice(life) ?? getChoices(life)[0];

@@ -175,7 +175,7 @@ test("first launch without a downloaded library keeps the original game playable
   await closeSettings(page);
   await page.getByTestId("advance").tap();
   await expect(page.getByTestId("chapter-age")).toHaveText(new RegExp("^" + (fixture.age + 1) + "(?!\\d)"));
-  await expect(page.locator(`[data-life-year="${fixture.age + 1}"] .life-entries`)).toContainText(/\S/);
+  await expect(page.locator(`[data-life-year="${fixture.age + 1}"] > ul.life-entries`)).toContainText(/\S/);
   expect((await savedLife(page)).commands.at(-1)).toMatchObject({ kind: "year", contentEvent: null });
   await expect(page.locator('[data-event-id^="remote-content."]')).toHaveCount(0);
 });

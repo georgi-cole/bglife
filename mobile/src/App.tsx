@@ -17,6 +17,8 @@ import { PremiumScreen } from "./PremiumScreen";
 import { AssetsScreen } from "./AssetsScreen";
 import { Game, type Screens } from "./game";
 import { JournalScreen } from "./JournalScreen";
+import { ActivitiesScreen, LifeDirectoryScreen, activityScreenTitle } from "./LifeDirectoryScreen";
+import { PeopleScreen, PersonScreen } from "./PeopleScreen";
 import { JusticeScreen } from "./JusticeScreen";
 import { NewLifeScreen } from "./NewLifeScreen";
 import { OccupationScreen } from "./OccupationScreen";
@@ -163,7 +165,15 @@ function GameApp({ storage }: { storage: SaveStore }) {
         }}>
           <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
           <Stack.Screen name="NewLife" component={NewLifeScreen} options={{ title: wording.newLife }} />
-          <Stack.Screen name="Journal" component={JournalScreen} options={{ title: wording.journal }} />
+          <Stack.Screen name="Journal" component={JournalScreen} options={({ route }) => ({
+            headerShown: route.params?.archive !== undefined, title: wording.journal,
+          })} />
+          <Stack.Screen name="People" component={PeopleScreen} options={{ title: translation(language, "Хора", "People") }} />
+          <Stack.Screen name="Person" component={PersonScreen} options={{ title: translation(language, "Профил", "Profile") }} />
+          <Stack.Screen name="More" component={LifeDirectoryScreen} options={{ title: translation(language, "Още", "More") }} />
+          <Stack.Screen name="Activities" component={ActivitiesScreen} options={({ route }) => ({
+            title: activityScreenTitle(route.params.category, language),
+          })} />
           <Stack.Screen name="Justice" component={JusticeScreen} options={{ title: translation(language, "Правосъдие", "Justice") }} />
           <Stack.Screen name="Assets" component={AssetsScreen} options={{ title: assetTitle[language] }} />
           <Stack.Screen name="Occupation" component={OccupationScreen} options={({ route }) => ({

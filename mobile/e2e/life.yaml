@@ -56,12 +56,15 @@ appId: ${APP_ID}
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
-      id: vip-preview
+      id: choose-appearance
     direction: DOWN
     centerElement: true
 - tapOn:
+    id: choose-appearance
+- tapOn:
     id: vip-preview
-    retryTapIfNoChange: true
+- tapOn:
+    id: avatar-preview-teen
 - scrollUntilVisible:
     element:
       id: avatar-hair-crop
@@ -69,6 +72,8 @@ appId: ${APP_ID}
     centerElement: true
 - tapOn:
     id: avatar-hair-crop
+- tapOn:
+    id: apply-newborn-appearance
 - tapOn:
     id: start-life
 - assertVisible:
@@ -81,3 +86,13 @@ appId: ${APP_ID}
 - assertVisible:
     id: current-age
     text: '1 г\.'
+- assertVisible:
+    id: open-people
+- assertVisible:
+    id: assets
+- assertVisible:
+    id: open-more
+- tapOn:
+    id: open-people
+- assertVisible:
+    id: people-screen
