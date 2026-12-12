@@ -44,3 +44,9 @@ Local browser execution was unavailable because the browser-binary host returned
 The first combined native preflight found that Expo's expected patch versions had changed since the previous green run, although the dependency files were identical to the original #35 head. The three reported packages were updated together with the lockfile: `expo ~58.1.3`, `expo-file-system ~58.0.18`, and `expo-sqlite ~58.0.19`. The existing compatibility, typecheck, bundle and device gates remain in place; final-head results are linked from the PR.
 
 The refreshed dependencies passed local Expo compatibility checking, native TypeScript and complete iOS/Android bundle exports. The first combined GitHub run also passed all 393 Node tests, the browser suite and the full content audit; its only failed gate was the superseded dependency preflight. The final patch receives fresh checks on its own head before merge.
+
+## Native device verification
+
+The combined iOS simulator passed the storefront, appearance, new-life, first-birthday, People and cold-restart save-restoration flows. The first Android attempt was blocked by a Pixel Launcher ANR dialog; the captured screenshot and accessibility hierarchy identify that system modal as the obstruction. A targeted retry reused the successful APK and passed the storefront, gameplay and cold restart.
+
+The retry then exposed a smoke-flow assumption in Settings: after selecting a valid backup, the extra Stories and Album sections put the restore confirmation below the viewport. The captured preview (`Nikolay Iliev · 3 г.`) confirms decoding succeeded. The Android import flow now scrolls to `restore-backup` before tapping it, preserving the existing restoration, name/age and subsequent cold-restart assertions. This correction changes only the test interaction, not the application or its cached native binaries. Final workflow results are linked from the PR.
