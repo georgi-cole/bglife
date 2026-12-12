@@ -34,6 +34,13 @@ Native suites passed for [#24](https://github.com/georgi-cole/bglife/actions/run
 
 The integrated source passed **393 Node tests**, both web/native TypeScript checks and the production browser build. Six new cross-feature tests exercise independent annual feature markers, old transcripts, childhood priority, saved remote decisions, withdrawals, offline replay and normal simulation-policy choices. Store/wardrobe tests preserve the expanded collections while accepting the new storefront.
 
-The full content simulation runs against the combined engine and now answers childhood prompts through ordinary recorded actions. Baseline browser fixtures isolate the live editorial endpoint; the dedicated content tests still exercise downloads, withdrawal controls and offline replay. Their journal selector targets the primary event list explicitly, preserving the new grouped people updates.
+The full local content simulation passed **2,000 lives / 158,182 years**, selecting **107,266 events** and reaching **309/309 authored templates**. It observed **1,960 continuations**, completed **72 exact offline replays**, and reported zero gate or replay failures; the largest save was **135,665 bytes**. The simulation now answers childhood prompts through ordinary recorded actions. Baseline browser fixtures isolate the live editorial endpoint; the dedicated content tests still exercise downloads, withdrawal controls and offline replay. Their journal selector targets the primary event list explicitly, preserving the new grouped people updates.
 
 Local browser execution was unavailable because the browser-binary host returned HTTP 403. Browser and native device validation therefore use the existing GitHub workflows. Review the [combined PR checks](https://github.com/georgi-cole/bglife/pull/35/checks), rather than treating the original-head runs above as proof of the merged result. No check requirement, workflow gate or failure assertion was removed.
+
+
+## Compatibility refresh during verification
+
+The first combined native preflight found that Expo's expected patch versions had changed since the previous green run, although the dependency files were identical to the original #35 head. The three reported packages were updated together with the lockfile: `expo ~58.1.3`, `expo-file-system ~58.0.18`, and `expo-sqlite ~58.0.19`. The existing compatibility, typecheck, bundle and device gates remain in place; final-head results are linked from the PR.
+
+The refreshed dependencies passed local Expo compatibility checking, native TypeScript and complete iOS/Android bundle exports. The first combined GitHub run also passed all 393 Node tests, the browser suite and the full content audit; its only failed gate was the superseded dependency preflight. The final patch receives fresh checks on its own head before merge.
