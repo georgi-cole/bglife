@@ -1,4 +1,18 @@
 .people-screen { background: #241c21; min-width: 0; }
+.people-directory {
+  display: grid;
+  gap: .7rem;
+  padding: .65rem var(--gutter) .9rem;
+}
+.people-group {
+  border: 1px solid #594148;
+  border-radius: .8rem;
+  overflow: hidden;
+  background: #2e242a;
+}
+.people-group .people-row:last-child { border-bottom: 0; }
+.people-group .people-group-heading { background: linear-gradient(110deg, #553843, #3c2c37); }
+.people-group .people-row .people-portrait { border-radius: 50%; }
 .people-group-heading {
   margin: 0;
   padding: .42rem var(--gutter);
@@ -46,10 +60,13 @@
   display: flex;
   align-items: center;
   gap: .85rem;
-  padding: .85rem var(--gutter);
-  background: #372a31;
+  margin: .65rem var(--gutter);
+  padding: .85rem;
+  border: 1px solid #684854;
+  border-radius: .9rem;
+  background: radial-gradient(ellipse at 5% 0%, #593e47, transparent 80%), #372a31;
 }
-.people-profile .people-portrait { width: 3.75rem; height: 3.75rem; flex: none; }
+.people-profile .people-portrait { width: 4.25rem; height: 4.25rem; border-radius: 50%; flex: none; }
 .people-profile-copy { min-width: 0; }
 .people-profile-copy h2 { margin: 0 0 .22rem; color: #f6e4df; font-size: 1.12rem; line-height: 1.12; overflow-wrap: anywhere; }
 .people-profile-copy > small { color: var(--secondary); font-size: .76rem; }

@@ -6,14 +6,21 @@ import type { StoreProductId } from "../../src/premiumStore.ts";
 import type { AudioPreferences, GameCue } from "../../src/gameAudio.ts";
 import type { GameState } from "../../src/engine.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
+import type { PeopleId } from "../../src/peopleIdentity.ts";
+import type { ActivityCategory } from "./LifeDirectoryScreen";
 import type { PremiumBilling } from "./premiumBilling";
 import type { SaveNotice } from "./saveStore";
+import type { ContentStatus } from "../../src/content/remoteClient.ts";
 
 export type Screens = {
   Home: undefined;
   NewLife: { vipSlot?: VipSlot } | undefined;
   Journal: { archive: number } | undefined;
   Assets: { page: AssetPage } | undefined;
+  People: undefined;
+  Person: { id: PeopleId };
+  More: undefined;
+  Activities: { category: ActivityCategory };
   Occupation: { section: "career" | "work" };
   Album: undefined;
   Settings: undefined;
@@ -39,6 +46,8 @@ export const Game = createContext<{
   updateLanguage: (language: Language) => Promise<boolean>;
   analyticsConsent: boolean;
   updateAnalyticsConsent: (enabled: boolean) => Promise<boolean>;
+  contentStatus: ContentStatus;
+  refreshContent: () => Promise<void>;
 } | null>(null);
 
 export function useGame() {

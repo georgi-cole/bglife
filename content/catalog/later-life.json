@@ -1,0 +1,382 @@
+[
+  {
+    "id": "archive-no-names",
+    "version": 1,
+    "family": "archive-no-names",
+    "topic": "later-life",
+    "minAge": 60,
+    "maxAge": 131,
+    "title": {
+      "bg": "Снимките без имена",
+      "en": "Photos without names"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Подреждам стари снимки. На една пише само „с хората“, което очевидно някога е било достатъчно подробна архивна система.",
+          "en": "I am sorting old photos. One is labelled only “with the people”, which was apparently once a sufficiently detailed archive."
+        }
+      }
+    ],
+    "tone": "humour"
+  },
+  {
+    "id": "old-lesson-new-class",
+    "version": 1,
+    "family": "old-lesson-new-class",
+    "topic": "later-life",
+    "minAge": 60,
+    "maxAge": 131,
+    "title": {
+      "bg": "Нов курс, стар навик",
+      "en": "A new class, an old habit"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записвам се на кратко свободно занимание. Още преди началото проверявам дали имам химикал, както едно време преди първия час.",
+          "en": "I join a short open class. Before it begins I check that I have a pen, just as I once did before the first lesson."
+        }
+      }
+    ],
+    "tone": "warm"
+  },
+  {
+    "id": "story-for-record",
+    "version": 1,
+    "family": "story-for-record",
+    "topic": "later-life",
+    "minAge": 60,
+    "maxAge": 131,
+    "title": {
+      "bg": "История за запис",
+      "en": "A story worth recording"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Местна доброволческа група събира спомени за квартала. Имам история, но се чудя дали е достатъчно „голяма“.",
+          "en": "A local volunteer group is collecting neighbourhood memories. I have a story but am unsure whether it is “big” enough."
+        }
+      }
+    ],
+    "tone": "warm",
+    "choices": [
+      {
+        "id": "tell",
+        "label": {
+          "bg": "Разкажи обикновения спомен",
+          "en": "Tell the everyday memory"
+        },
+        "result": {
+          "bg": "Разказах за място, което вече го няма. Човекът със записващото устройство поиска още подробности.",
+          "en": "I spoke about a place that no longer exists. The person recording asked for more details."
+        },
+        "effect": {
+          "stats": {
+            "joy": 2,
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "write",
+        "label": {
+          "bg": "Запиши го първо",
+          "en": "Write it down first"
+        },
+        "result": {
+          "bg": "Записах няколко подробности и една миризма, която още помня. Историята доби собствена форма.",
+          "en": "I wrote down a few details and a smell I still remembered. The story took its own shape."
+        },
+        "effect": {
+          "stats": {
+            "brains": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "patient-chess",
+    "version": 1,
+    "family": "patient-chess",
+    "topic": "later-life",
+    "minAge": 60,
+    "maxAge": 131,
+    "title": {
+      "bg": "Шах без часовник",
+      "en": "Chess without a clock"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На шах никой не бързаше. Най-голямото напрежение дойде от човек, който минаваше и искаше да даде съвет и на двамата.",
+          "en": "Nobody was rushing during a game of chess. The greatest pressure came from a passer-by who wanted to advise both players."
+        }
+      }
+    ],
+    "tone": "humour"
+  },
+  {
+    "id": "younger-neighbour",
+    "version": 1,
+    "family": "younger-neighbour",
+    "topic": "later-life",
+    "minAge": 60,
+    "maxAge": 131,
+    "title": {
+      "bg": "Размяна на умения",
+      "en": "An exchange of skills"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Съсед предложи да ми покаже нова дигитална услуга. В замяна поиска да разбере как се прави нещо вкъщи, което аз смятам за елементарно.",
+          "en": "A neighbour offered to show me a new digital service. In return they wanted help with something at home that I consider straightforward."
+        }
+      }
+    ],
+    "tone": "warm",
+    "choices": [
+      {
+        "id": "exchange",
+        "label": {
+          "bg": "Уговорете си време за размяна",
+          "en": "Arrange time to exchange skills"
+        },
+        "result": {
+          "bg": "Всеки показваше бавно това, което знае. Оказа се, че и двамата имаме полезна професия извън работата.",
+          "en": "We each slowly demonstrated what we knew. It turned out we both had a useful profession outside work."
+        },
+        "effect": {
+          "stats": {
+            "brains": 2,
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "notes",
+        "label": {
+          "bg": "Направете си кратки бележки",
+          "en": "Make short notes for each other"
+        },
+        "result": {
+          "bg": "Оставихме си бележки с ясни стъпки. След това всеки можеше да повтори без чужда помощ.",
+          "en": "We left one another notes with clear steps. Afterwards we could each repeat the task independently."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1,
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "retirement-schedule",
+    "version": 1,
+    "family": "retirement-schedule",
+    "topic": "later-life",
+    "minAge": 60,
+    "maxAge": 100,
+    "title": {
+      "bg": "Свободният график",
+      "en": "The free schedule"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След пенсионирането хората решиха, че винаги имам свободно време. Наложи се да си запиша в календара „свободно време за мен“.",
+          "en": "After retirement, people decided I was always available. I had to put “free time for myself” in the calendar."
+        }
+      }
+    ],
+    "tone": "humour",
+    "conditions": {
+      "employment": "retired"
+    }
+  },
+  {
+    "id": "old-fashion-return",
+    "version": 1,
+    "family": "old-fashion-return",
+    "topic": "later-life",
+    "minAge": 60,
+    "maxAge": 131,
+    "title": {
+      "bg": "Модата се върна",
+      "en": "Fashion returned"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Видях дреха, обявена за смело ново течение. Спомням си как навремето обещах повече да не нося точно такава.",
+          "en": "I saw a garment advertised as a bold new trend. I remember promising never to wear that exact style again."
+        }
+      },
+      {
+        "id": "another",
+        "text": {
+          "bg": "Нещо от старите ми снимки се появи във витрина като последен писък на модата. Значи снимките просто са изпреварили времето.",
+          "en": "Something from my old photos appeared in a window as the latest fashion. Apparently the photos had simply been ahead of their time."
+        }
+      }
+    ],
+    "tone": "humour"
+  },
+  {
+    "id": "favourite-route-change",
+    "version": 1,
+    "family": "favourite-route-change",
+    "topic": "later-life",
+    "minAge": 60,
+    "maxAge": 131,
+    "title": {
+      "bg": "Нов завой по стария път",
+      "en": "A new turn on an old route"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Познатият ми маршрут е затворен за ремонт. По обхода открих малко спокойно място, покрай което преди все бързах.",
+          "en": "My usual route is closed for repairs. The detour led me to a quiet little place I used to hurry past."
+        }
+      }
+    ],
+    "tone": "warm"
+  },
+  {
+    "id": "recipe-annotation",
+    "version": 1,
+    "family": "recipe-annotation",
+    "topic": "later-life",
+    "minAge": 60,
+    "maxAge": 131,
+    "title": {
+      "bg": "Пояснение към „на око“",
+      "en": "Explaining “by eye”"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой поиска да запиша любима рецепта. „На око“ не беше прието като мерна единица и за първи път измерих чашата си.",
+          "en": "Someone asked me to write down a favourite recipe. “By eye” was not accepted as a unit, so I measured my cup for the first time."
+        }
+      }
+    ],
+    "tone": "humour"
+  },
+  {
+    "id": "say-no-helpfully",
+    "version": 1,
+    "family": "say-no-helpfully",
+    "topic": "later-life",
+    "minAge": 60,
+    "maxAge": 131,
+    "title": {
+      "bg": "Помощ с мярка",
+      "en": "Help within limits"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пак ме помолиха да поема чужда задача, защото „сега имам повече време“. Иска ми се да помогна, но вече имам свои планове.",
+          "en": "I was asked to take on someone else’s task because I “have more time now”. I want to help, but I already have plans."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "choices": [
+      {
+        "id": "limited",
+        "label": {
+          "bg": "Предложи ограничена помощ",
+          "en": "Offer limited help"
+        },
+        "result": {
+          "bg": "Предложих час, който наистина мога да отделя. Помощта остана помощ, вместо да стане цял ден.",
+          "en": "I offered an hour I could actually spare. Helping stayed a favour rather than becoming an entire day."
+        },
+        "effect": {
+          "stats": {
+            "joy": 2
+          }
+        }
+      },
+      {
+        "id": "decline",
+        "label": {
+          "bg": "Откажи спокойно",
+          "en": "Decline calmly"
+        },
+        "result": {
+          "bg": "Отказах, без да защитавам целия си календар. Собствените ми планове също останаха важни.",
+          "en": "I declined without defending my entire calendar. My own plans remained important too."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1,
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "birthday-question",
+    "version": 1,
+    "family": "birthday-question",
+    "topic": "later-life",
+    "minAge": 80,
+    "maxAge": 131,
+    "title": {
+      "bg": "Тайната на възрастта",
+      "en": "The secret of age"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На рождения ми ден попитаха каква е тайната. Отговорих, че досега все дочаквах следващия.",
+          "en": "On my birthday someone asked for my secret. I replied that so far I had always managed to wait for the next one."
+        }
+      }
+    ],
+    "tone": "humour"
+  },
+  {
+    "id": "centenary-not-the-number",
+    "version": 1,
+    "family": "centenary-not-the-number",
+    "topic": "later-life",
+    "minAge": 100,
+    "maxAge": 131,
+    "title": {
+      "bg": "Повече от числото",
+      "en": "More than a number"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговор всички се вторачиха във възрастта ми. Попитах дали някой иска да чуе и нещо, което направих тази седмица.",
+          "en": "Everyone in a conversation focused on my age. I asked whether anyone wanted to hear about something I had done this week."
+        }
+      }
+    ],
+    "tone": "warm"
+  }
+]

@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { AvatarPortrait } from "./AvatarPortrait.tsx";
-import { MenuTitle } from "./ui.tsx";
+import { Icon, MenuTitle } from "./ui.tsx";
+import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import type { GameState, Memory } from "./engine.ts";
-import { getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval } from "./premiumLooks.ts";
+import { getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, wardrobeComparison } from "./premiumLooks.ts";
 import { wardrobeItemsFor, type HairLengthFilter, type WardrobeSlot } from "./premiumWardrobe.ts";
 import { WardrobeFilters } from "./WardrobeFilters.tsx";
 import { premiumView } from "./premiumGameplay.ts";
@@ -75,14 +76,19 @@ function ActionDetail({ action, life, l, product, owned, onAction, onStore, onAp
   const [input, setInput] = useState("");
   const [result, setResult] = useState<Memory>();
   const [blocked, setBlocked] = useState(false);
-  const comparison = product === "aesthetics" ? looksComparison(life, action.id) : undefined;
+  const wardrobe = findStoreProduct(product);
+  const comparison = product === "aesthetics" ? looksComparison(life, action.id)
+    : wardrobe?.category === "wardrobe" ? wardrobeComparison(life, wardrobe.presentation, action.id) : null;
   return <div className="premium-action-detail">
     {action.detail && <p>{action.detail[l]}</p>}
     {comparison && <div className="premium-compare">
       <div className="premium-portrait"><span>{l === "bg" ? "Преди" : "Before"}</span><AvatarPortrait look={comparison.before}/></div>
       <div className="premium-portrait"><span>{l === "bg" ? "След" : "After"}</span><AvatarPortrait look={comparison.after}/></div>
     </div>}
-    {owned && comparison && onAppearanceApproval && looksNeedsAppearanceApproval(life) &&
+    {comparison && comparison.previewAge !== comparison.appearanceAge && <p className="store-preview-note">
+      {l === "bg" ? "Преглед на " : "Preview at age "}{comparison.previewAge}{l === "bg" ? " г." : ""}
+    </p>}
+    {owned && product === "aesthetics" && comparison && onAppearanceApproval && looksNeedsAppearanceApproval(life) &&
       <button className="store-chip" type="button" onClick={onAppearanceApproval}>{l === "bg" ? "Предоговори визията" : "Negotiate the look"}</button>}
     {owned && action.input && <label className="premium-input">{action.input[l]}
       <input type="text" value={input} maxLength={100} onChange={event => setInput(event.target.value)} />
@@ -91,7 +97,7 @@ function ActionDetail({ action, life, l, product, owned, onAction, onStore, onAp
       : !life.finished && <button className="primary-button" type="button"
           disabled={Boolean(action.disabled || action.input && !input.trim())}
           onClick={() => { const entry = onAction(action.id, action.input ? input : undefined); setResult(entry); setBlocked(!entry); }}>
-          {l === "bg" ? "Потвърди" : "Confirm"}
+          {comparison ? (l === "bg" ? "Приложи" : "Apply") : (l === "bg" ? "Потвърди" : "Confirm")}
         </button>}
     {action.disabled && <p>{action.disabled[l]}</p>}
     {result && <p role="status" className="store-outcome">{result.text[l]}</p>}
@@ -114,11 +120,28 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); }, [product]);
   const t = (bg: string, en: string) => l === "bg" ? bg : en;
   const directActions = visibleActions.filter(action => !action.section);
+  const appearance = Boolean(wardrobe || product === "aesthetics");
+  const selectedAppearance = appearance && directActions.find(action => action.id === selected);
+  const applyAction = (id: string, input?: string) => {
+    const entry = onAction(id, input);
+    if (entry) { setSelected(undefined); setReceipt(entry); }
+    return entry;
+  };
+  function renderLook(action: PremiumAction) {
+    const preview = wardrobe ? wardrobeComparison(life, wardrobe.presentation, action.id) : looksComparison(life, action.id);
+    return <button className="appearance-action" type="button" aria-haspopup="dialog"
+      data-testid={"premium-action-" + action.id} key={action.id}
+      onClick={() => { setSelected(action.id); setReceipt(undefined); }}>
+      {preview ? <AvatarPortrait look={preview.after} region="badge"/> : <Icon name="scissors" size={24}/>}
+      <span>{action.label[l]}</span>
+      {preview && "equipped" in preview && preview.equipped === true && <small>{t("Сложено", "Wearing")}</small>}
+    </button>;
+  }
   const renderAction = (action: PremiumAction) => <div key={action.id}>
     <button className="store-choice" type="button" aria-expanded={selected === action.id} data-testid={"premium-action-" + action.id}
       onClick={() => { setSelected(selected === action.id ? undefined : action.id); setReceipt(undefined); }}>{action.label[l]}</button>
     {selected === action.id && <ActionDetail {...{action, life, l, product, onStore, onAppearanceApproval}} owned={playtest}
-      onAction={(id, input) => { const entry = onAction(id, input); if (entry) { setSelected(undefined); setReceipt(entry); } return entry; }} />}
+      onAction={applyAction} />}
   </div>;
   return <section className="premium-store premium-gameplay" data-testid={"premium-gameplay-" + product} aria-labelledby="premium-heading">
     <MenuTitle back onClose={onClose} closeLabel={t("Назад", "Back")}>
@@ -132,12 +155,12 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
     </section>}
     {receipt && <p role="status" className="store-outcome">{receipt.text[l]}</p>}
     {life.finished && <p>{t("Този живот е завършен. Дневникът остава в албума.", "This life has ended. The journal stays in the album.")}</p>}
-    {wardrobe && <div className="store-panel">
-      <div className="store-preview-portrait" style={{ background: wardrobe.accent }}>
+    {appearance && <div className="store-panel appearance-preview">
+      <div className="store-preview-portrait" style={{ background: wardrobe?.accent }}>
         <AvatarPortrait look={getLifeAvatarLook(life)} label={t("Текуща визия", "Current look")} />
       </div>
-      <WardrobeFilters l={l} slot={slot} length={length}
-        onSlot={value => { setSlot(value); setSelected(undefined); }} onLength={setLength} />
+      {wardrobe && <WardrobeFilters l={l} slot={slot} length={length}
+        onSlot={value => { setSlot(value); setSelected(undefined); }} onLength={setLength} />}
     </div>}
     {Object.entries(politicalActionSections).map(([id, title]) => {
       const items = visibleActions.filter(action => action.section === id);
@@ -147,6 +170,12 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
         {items.map(renderAction)}
       </details>;
     })}
-    {directActions.length > 0 && <div className="store-panel premium-actions">{directActions.map(renderAction)}</div>}
+    {directActions.length > 0 && <div className={appearance ? "appearance-grid" : "store-panel premium-actions"}>
+      {directActions.map(appearance ? renderLook : renderAction)}
+    </div>}
+    {selectedAppearance && <ChoiceSheet title={selectedAppearance.label[l]} closeLabel={t("Затвори", "Close")} onClose={() => setSelected(undefined)}>
+      <ActionDetail key={selectedAppearance.id} action={selectedAppearance} {...{life, l, product, onStore, onAppearanceApproval}}
+        owned={playtest} onAction={applyAction}/>
+    </ChoiceSheet>}
   </section>;
 }

@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Actions, Row } from "./Career.tsx";
+import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import type { GameState } from "./engine.ts";
 import { maternityStatus } from "./maternity.ts";
 import { netMonthly } from "./pathPolicy.ts";
@@ -64,11 +65,7 @@ export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics }: {
           <progress max={100} value={work.contract.performance} aria-label={t("Представяне на работа", "Job performance")}/>
         </div>
       </section>
-      <section className="career-card">
-        <h2>{t("Задачи", "Tasks")}</h2>
-        <Actions {...track} items={work.tasks}/>
-      </section>
-      <section className="career-card">
+      <section className="workplace-directory">
         <h2>{t("Екип", "Team")}</h2>
         <ul role="list" className="workplace-team">
           {work.team.map(person => {
@@ -76,26 +73,33 @@ export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics }: {
             const boss = person.id === "boss";
             const initials = person.name[l].split(" ").map(word => word[0]).join("");
             return <li key={work.key + person.id} data-work-contact={person.id}>
-              <button className="workplace-person" type="button" aria-expanded={open} aria-controls={"team-" + person.id}
-                onClick={() => setOpenPerson(open ? null : work.key + person.id)}>
+              <button className="workplace-person" type="button" aria-haspopup="dialog"
+                onClick={() => setOpenPerson(work.key + person.id)}>
                 <span className={"workplace-initials" + (boss ? " workplace-boss" : "")} aria-hidden="true">{initials}</span>
                 <span className="workplace-person-name"><strong>{person.name[l]}</strong>
                   <small>{boss ? t("Шеф", "Supervisor") + " · " : ""}{person.role[l]}</small></span>
-                <Icon name="down" size={15}/>
+                <Icon name="next" size={15}/>
               </button>
-              <div className="workplace-contact-actions" id={"team-" + person.id} hidden={!open}>
-                <div className="career-progress">
-                  <p>{t("Отношения", "Relationship")}</p>
-                  <progress className="workplace-bond" max={100} value={person.bond}
-                    data-tone={person.bond < 25 ? "red" : person.bond < 40 ? "orange" : person.bond < 55 ? "yellow" : "green"}
-                    aria-label={t("Отношения с ", "Relationship with ") + person.name[l]}/>
+              {open && <ChoiceSheet title={person.name[l]} closeLabel={t("Затвори", "Close")} onClose={() => setOpenPerson(null)}>
+                <div className="workplace-contact-summary">
+                  <span className={"workplace-initials" + (boss ? " workplace-boss" : "")} aria-hidden="true">{initials}</span>
+                  <div className="career-progress">
+                    <p>{person.role[l]}</p>
+                    <progress className="workplace-bond" max={100} value={person.bond}
+                      data-tone={person.bond < 25 ? "red" : person.bond < 40 ? "orange" : person.bond < 55 ? "yellow" : "green"}
+                      aria-label={t("Отношения с ", "Relationship with ") + person.name[l]}/>
+                  </div>
                 </div>
-                <Actions {...track} items={person.actions}/>
-              </div>
+                <Actions {...track} items={person.actions} onAction={id => { setOpenPerson(null); onAction(id); }}/>
+              </ChoiceSheet>}
             </li>;
           })}
         </ul>
       </section>
+      {work.tasks.length > 0 && <section className="career-card">
+        <h2>{t("Задачи", "Tasks")}</h2>
+        <Actions {...track} items={work.tasks}/>
+      </section>}
       <details className="career-card career-fold workplace-contract-details">
         <summary><strong>{t("Трудов договор", "Employment contract")}</strong><Icon name="down" size={16}/></summary>
         <div className="career-fold-content">

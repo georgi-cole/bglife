@@ -8,7 +8,7 @@ const run = promisify(execFile);
 async function testFlow(flow, variables = []) {
   const runner = spawn(maestro, [
     "--device", simulator, "test", "--debug-output", "smoke-results",
-    ...variables, flow,
+    "-e", `APP_ID=${appId}`, ...variables, flow,
   ], { stdio: "inherit", timeout: 9 * 60_000, killSignal: "SIGKILL" });
   const [code, signal] = await once(runner, "exit");
   if (code !== 0) throw new Error(`${flow} exited with ${signal ?? code}`);

@@ -1,4 +1,4 @@
-appId: com.georgicole.bglife.playtest
+appId: ${APP_ID}
 ---
 - scrollUntilVisible:
     element:
@@ -17,6 +17,11 @@ appId: com.georgicole.bglife.playtest
       - tapOn: Show roots
       - tapOn: Downloads
 - tapOn: BgLife-Web-Backup.json
+- scrollUntilVisible:
+    element:
+      id: restore-backup
+    direction: DOWN
+    centerElement: true
 - tapOn:
     id: restore-backup
 - assertVisible:

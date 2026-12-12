@@ -1,0 +1,779 @@
+[
+  {
+    "id": "home-drawer-dividers",
+    "version": 1,
+    "family": "home-drawer-dividers",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Чекмеджето без категория",
+      "en": "The drawer without a category"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Изсипвам едно домашно чекмедже на масата. Ластици, моливи и дребни части образуват купчина, която не се подчинява на нито една от подготвените ми категории.",
+          "en": "I empty a drawer onto the table. Rubber bands, pencils and small parts form a pile that refuses to fit any of the categories I prepared."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "neutral",
+    "choices": [
+      {
+        "id": "by-use",
+        "label": {
+          "bg": "Подреди според употребата",
+          "en": "Sort by use"
+        },
+        "result": {
+          "bg": "Сложих най-често използваното отпред. Остана и малко място за неща без ясна категория.",
+          "en": "I put the most-used things at the front. I left a little room for things without a clear category."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "small-section",
+        "label": {
+          "bg": "Подреди само една част",
+          "en": "Sort just one section"
+        },
+        "result": {
+          "bg": "Прибрах едната купчина както трябва, вместо пак да изсипя всичко наведнъж. Вече намирам поне моливите.",
+          "en": "I sorted one pile properly instead of putting everything back together. At least I can find the pencils now."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "home-spice-labels",
+    "version": 1,
+    "family": "home-spice-labels",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Двата еднакви буркана",
+      "en": "The two identical jars"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След подреждане в кухнята двата буркана за {{spices}} останаха с капачки без надписи. Знам кое в кой буркан сложих, но вече не вярвам на обещанието си „няма да забравя“.",
+          "en": "After tidying the kitchen, the two jars for {{spices}} have unlabelled lids. I know what I put in each, but I no longer trust my promise that I will remember."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "humour",
+    "choices": [
+      {
+        "id": "label-now",
+        "label": {
+          "bg": "Надпиши ги сега",
+          "en": "Label them now"
+        },
+        "result": {
+          "bg": "Надписах съдържанието и датата. Паметта ми получи почивен ден.",
+          "en": "I wrote down the contents and the date. My memory got a day off."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "keep-apart",
+        "label": {
+          "bg": "Остави ги на различни места",
+          "en": "Keep them in different places"
+        },
+        "result": {
+          "bg": "Раздалечих бурканите и оставих бележка до всеки. Красивата симетрия загуби, вечерята спечели.",
+          "en": "I separated the jars and left a note by each. The attractive symmetry lost; dinner won."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "slots": {
+      "spices": [
+        {
+          "id": "savory-salt",
+          "text": {
+            "bg": "сушена чубрица и шарена сол",
+            "en": "dried savory and Bulgarian seasoned salt"
+          }
+        },
+        {
+          "id": "cumin-paprika",
+          "text": {
+            "bg": "кимион и червен пипер",
+            "en": "cumin and paprika"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "home-floor-finish",
+    "version": 1,
+    "family": "home-floor-finish",
+    "topic": "community",
+    "minAge": 14,
+    "maxAge": 110,
+    "title": {
+      "bg": "Последните следи",
+      "en": "The final footprints"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След измиването на пода остана само една задача: да изляза от средата на стаята, без да оставя нови следи. Планът за почистване явно не включваше изход.",
+          "en": "After mopping the floor, one task remained: getting out of the middle of the room without leaving new footprints. My cleaning plan had apparently omitted an exit."
+        }
+      },
+      {
+        "id": "doorway-first",
+        "text": {
+          "bg": "Започнах да мия пода откъм вратата и чак в средата на стаята се сетих, че ще трябва и да изляза. Следващия път маршрутът ще е част от подготовката.",
+          "en": "I started mopping by the doorway and only remembered in the middle of the room that I would need to get out. Next time, the route will be part of the preparation."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "humour"
+  },
+  {
+    "id": "home-loose-button",
+    "version": 1,
+    "family": "home-loose-button",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Копчето преди излизане",
+      "en": "The button before going out"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Точно преди да изляза забелязвам разхлабено копче на дрехата, която искам да облека. Има време за малък шев, но и друга подходяща дреха е подръка.",
+          "en": "Just before going out, I notice a loose button on the garment I want to wear. There is time for a few stitches, and another suitable garment is within reach."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "neutral",
+    "choices": [
+      {
+        "id": "mend",
+        "label": {
+          "bg": "Заший копчето",
+          "en": "Sew the button on"
+        },
+        "result": {
+          "bg": "Използвах наличните игла и конец и закрепих копчето. Дребният ремонт този път не остана за „някой ден“.",
+          "en": "I used the needle and thread at hand to secure the button. This small repair did not get left for some unspecified day."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "change",
+        "label": {
+          "bg": "Смени дрехата",
+          "en": "Change clothes"
+        },
+        "result": {
+          "bg": "Смених дрехата и оставих тази с копчето отделно за поправка. Излязох навреме.",
+          "en": "I changed clothes and set the one with the loose button aside for repair. I left on time."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "home-pot-portions",
+    "version": 1,
+    "family": "home-pot-portions",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Тенджера за повече хора",
+      "en": "A pot for more people"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Докато варях боб, всяко „още малко“ изглеждаше разумно. Накрая порциите станаха повече, отколкото планирах. Подготвих кутии за следващите хранения и прибрах черпака, преди да започне нова партида.",
+          "en": "While cooking beans, every little extra seemed reasonable. I ended up with more portions than planned. I prepared containers for later meals and put the ladle away before it could start another batch."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "humour"
+  },
+  {
+    "id": "home-two-timers",
+    "version": 1,
+    "family": "home-two-timers",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Кой таймер звънна",
+      "en": "Which timer rang"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пуснах два кухненски таймера с един и същ звук. Когато звънна първият, трябваше да си припомня не само какво готвя, а и реда, в който проявих този оптимизъм.",
+          "en": "I set two kitchen timers with the same sound. When the first rang, I had to remember not only what I was cooking, but the order in which I had become so optimistic."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "humour"
+  },
+  {
+    "id": "home-short-power-cut",
+    "version": 1,
+    "family": "home-short-power-cut",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Тишината след щракването",
+      "en": "The quiet after the click"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За кратко спря токът. Без обичайното бръмчене у дома чух разговор от улицата и птица, която явно не се нуждаеше от електричество. Когато лампата светна, ми се стори изненадващо шумна.",
+          "en": "The power went out briefly. Without the usual hum at home, I heard a conversation outside and a bird that clearly needed no electricity. When the light came back, it somehow seemed surprisingly loud."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "warm"
+  },
+  {
+    "id": "home-water-notice",
+    "version": 1,
+    "family": "home-water-notice",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Бележката за водата",
+      "en": "The water notice"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Има съобщение за кратко спиране на водата по-късно днес. Повечето домашни задачи могат да почакат, но готвенето ми е планирано точно в обявения час.",
+          "en": "There is a notice of a brief water interruption later today. Most household tasks can wait, but my cooking plans fall exactly within the announced time."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "neutral",
+    "choices": [
+      {
+        "id": "prepare-earlier",
+        "label": {
+          "bg": "Подготви храната по-рано",
+          "en": "Prepare the food earlier"
+        },
+        "result": {
+          "bg": "Преместих подготовката по-рано и оставих следобеда за задачи без вода. Бележката този път свърши работа.",
+          "en": "I moved the preparation earlier and left tasks that needed no water for the afternoon. This time the notice was useful."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "change-menu",
+        "label": {
+          "bg": "Промени менюто за деня",
+          "en": "Change the day’s menu"
+        },
+        "result": {
+          "bg": "Избрах нещо от готовата храна у дома. Планът се промени, обядът остана.",
+          "en": "I chose from the food already prepared at home. The plan changed; lunch survived."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "home-table-turn",
+    "version": 1,
+    "family": "home-table-turn",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Масата на друг ъгъл",
+      "en": "The table at another angle"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Завъртам малката маса у дома, за да освободя място. Получава се повече проход, но светлината вече пада от неудобна страна. Една промяна явно може да реши и да създаде проблем едновременно.",
+          "en": "I turn the small table at home to make room. There is more space to walk past, but the light now comes from an awkward direction. One change can apparently solve and create a problem at the same time."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "neutral",
+    "choices": [
+      {
+        "id": "try-one-day",
+        "label": {
+          "bg": "Пробвай така за един ден",
+          "en": "Try it for a day"
+        },
+        "result": {
+          "bg": "Оставих масата така, за да преценя при истинско ползване. Не всичко трябва да се реши от вратата.",
+          "en": "I left the table there to judge it in use. Not every decision needs to be made from the doorway."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "restore",
+        "label": {
+          "bg": "Върни удобната светлина",
+          "en": "Restore the useful light"
+        },
+        "result": {
+          "bg": "Върнах масата и освободих прохода от по-дребни неща. Оказа се, че голямата мебел не е единствената възможност.",
+          "en": "I put the table back and cleared smaller things from the walkway. Moving the main piece of furniture was not the only option."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "home-drying-patch",
+    "version": 1,
+    "family": "home-drying-patch",
+    "topic": "community",
+    "minAge": 14,
+    "maxAge": 110,
+    "title": {
+      "bg": "Петното слънце",
+      "en": "The patch of sunlight"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Преместих сушилника в слънчевото петно до прозореца. След малко слънцето се премести. За миг обмислях преследване из стаята, после оставих прането да си има собствен график.",
+          "en": "I moved the drying rack into the sunny patch by the window. A little later, the sun moved. I briefly considered a chase around the room, then let the laundry keep its own schedule."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "humour"
+  },
+  {
+    "id": "home-page-draught",
+    "version": 1,
+    "family": "home-page-draught",
+    "topic": "community",
+    "minAge": 12,
+    "maxAge": 110,
+    "title": {
+      "bg": "Читателят от прозореца",
+      "en": "The reader at the window"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отвореният прозорец разлисти книгата ми с няколко страници напред. Върнах се на страницата, която четях. Течението явно четеше по-бързо, но пропускаше важни подробности.",
+          "en": "The open window turned several pages of my book. I returned to the page I had been reading. The draught was apparently a faster reader, but it was missing important details."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "humour"
+  },
+  {
+    "id": "home-task-domino",
+    "version": 1,
+    "family": "home-task-domino",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Пет започнати задачи",
+      "en": "Five tasks started"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Тръгвам да прибера чашата, забелязвам неприбрана торба, после се сещам за прането. След десет минути има пет започнати задачи и чаша, която още е в ръката ми.",
+          "en": "I set out to put away a cup, notice a bag that needs unpacking, then remember the laundry. Ten minutes later, five tasks are under way and the cup is still in my hand."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "humour",
+    "choices": [
+      {
+        "id": "finish-cup",
+        "label": {
+          "bg": "Довърши първата задача",
+          "en": "Finish the first task"
+        },
+        "result": {
+          "bg": "Прибрах чашата и приключих една задача докрай. Поне началото получи и край.",
+          "en": "I put the cup away and finished one task completely. At least the beginning now had an ending."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "make-order",
+        "label": {
+          "bg": "Запиши реда на задачите",
+          "en": "Write down an order"
+        },
+        "result": {
+          "bg": "Направих кратък списък и започнах от най-спешното. Чашата най-сетне престана да участва в обиколката.",
+          "en": "I made a short list and began with the most urgent item. The cup finally stopped coming on the tour."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "neighbour-practice-hour",
+    "version": 1,
+    "family": "neighbour-noise",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Часът за упражнение",
+      "en": "The practice hour"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Съсед ме пита кога музикалните упражнения се чуват най-неудобно при мен. За първи път разговорът започва с въпрос, вместо с оплакване.",
+          "en": "A neighbour asks when their music practice is most inconvenient to hear from my place. For once, the conversation starts with a question rather than a complaint."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "warm",
+    "choices": [
+      {
+        "id": "specific-hour",
+        "label": {
+          "bg": "Посочи конкретен час",
+          "en": "Name a specific time"
+        },
+        "result": {
+          "bg": "Казах кога ми е нужна тишина. Разбрахме се да опитаме с друг час за упражненията.",
+          "en": "I explained when I needed quiet. We agreed to try another practice time."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "short-blocks",
+        "label": {
+          "bg": "Предложи кратки серии",
+          "en": "Suggest short sessions"
+        },
+        "result": {
+          "bg": "Предложих по-кратки серии с паузи. Съседът реши да пробва и после пак да поговорим.",
+          "en": "I suggested shorter sessions with breaks. The neighbour agreed to try it and check in afterwards."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "neighbour-known-by-dog",
+    "version": 1,
+    "family": "neighbour-known-by-dog",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Името след поздрава",
+      "en": "The name after the greeting"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Поздравяваме се със съсед от месеци, но досега знаех само името на кучето. Днес най-после се представихме. Кучето наблюдаваше как наваксваме основни сведения.",
+          "en": "A neighbour and I have exchanged greetings for months, but I only knew the dog’s name. Today we finally introduced ourselves. The dog watched us catch up on basic information."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "humour"
+  },
+  {
+    "id": "neighbour-bread-compliment",
+    "version": 1,
+    "family": "neighbour-bread-compliment",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Миризмата стига първа",
+      "en": "The smell arrives first"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Край дома усетих миризма на прясно изпечена питка и казах на съседката колко хубаво ухае. Тя се усмихна: това бил първият опит, при който никой не пита дали нещо гори.",
+          "en": "Near home, I smelled a freshly baked round loaf and told a neighbour how good it smelled. She smiled: it was the first attempt that had not made anyone ask whether something was burning."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "warm"
+  },
+  {
+    "id": "neighbour-rain-canopy",
+    "version": 1,
+    "family": "neighbour-rain-canopy",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Разговор под навеса",
+      "en": "A conversation under the awning"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дъждът ни събра с непознат съсед под навеса на близък магазин. Докато чакахме, разбрахме, че всеки мисли другия за човека, който винаги бърза.",
+          "en": "Rain brought a neighbour I barely knew and me under a nearby shop’s awning. While we waited, we discovered that each of us thought of the other as the person who was always in a hurry."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "warm"
+  },
+  {
+    "id": "neighbour-found-glove",
+    "version": 1,
+    "family": "neighbour-found-glove",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Ръкавицата на видно място",
+      "en": "The glove in plain sight"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Намирам ръкавица на тротоара близо до дома. Изглежда паднала съвсем скоро. Мога да я оставя по-видимо, без да я отдалечавам от мястото.",
+          "en": "I find a glove on the pavement near home. It looks as though it was dropped recently. I can make it more visible without taking it away from where it was found."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "neutral",
+    "choices": [
+      {
+        "id": "raise",
+        "label": {
+          "bg": "Остави я на сухо и видимо",
+          "en": "Leave it dry and visible"
+        },
+        "result": {
+          "bg": "Оставих ръкавицата върху сухия край на близък перваз. Оттам поне няма да я настъпят.",
+          "en": "I placed the glove on a dry part of a nearby ledge. At least it would not be stepped on there."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "ask-nearby",
+        "label": {
+          "bg": "Попитай хората наблизо",
+          "en": "Ask the people nearby"
+        },
+        "result": {
+          "bg": "Попитах хората до магазина дали са я загубили. Никой не я позна, затова я оставих на видно място до тротоара.",
+          "en": "I asked the people by the shop whether they had lost it. Nobody recognised it, so I left it visible beside the pavement."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "neighbour-pavement-dance",
+    "version": 1,
+    "family": "neighbour-pavement-dance",
+    "topic": "community",
+    "minAge": 12,
+    "maxAge": 110,
+    "title": {
+      "bg": "Две крачки на същата страна",
+      "en": "Two steps to the same side"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На тесния тротоар край дома отстъпих настрани, за да пропусна съсед. Съседът отстъпи в същата посока. След втория опит спряхме, посмяхме се и най-после въведохме ред на движение.",
+          "en": "On the narrow pavement near home, I stepped aside for a neighbour. The neighbour stepped the same way. After a second attempt, we stopped, laughed and finally established a traffic order."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "humour"
+  },
+  {
+    "id": "neighbour-container-lid",
+    "version": 1,
+    "family": "neighbour-container-lid",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Капакът от другата кутия",
+      "en": "The lid from the other container"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах кутия за храна на съсед, а капакът отказа да пасне. Оказа се, че след няколко размени и двамата имаме правилния брой части, но не и правилните двойки.",
+          "en": "I returned a food container to a neighbour, but the lid would not fit. After several exchanges, we each had the right number of pieces, just not the right pairs."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "humour"
+  },
+  {
+    "id": "neighbour-spare-key-call",
+    "version": 1,
+    "family": "neighbour-spare-key-call",
+    "topic": "community",
+    "minAge": 18,
+    "maxAge": 110,
+    "title": {
+      "bg": "Телефон за резервния ключ",
+      "en": "A call for the spare key"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Съсед остана пред затворената си врата без ключове и телефон. Дадох му да се обади на човек с резервен ключ. Докато чакахме, си разказахме по една подобна случка — явно този клуб има доста членове.",
+          "en": "A neighbour was locked out without keys or a phone. I let him call someone with a spare key. While we waited, we each shared a similar story; apparently this club has quite a few members."
+        }
+      }
+    ],
+    "maxPerLife": 1,
+    "cooldownYears": 6,
+    "tone": "warm"
+  }
+]

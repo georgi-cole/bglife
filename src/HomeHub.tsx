@@ -4,6 +4,8 @@ import { hasStartedLife, type GameState } from "./engine.ts";
 import type { Language } from "./session.ts";
 import { Icon, PlaySymbol, ageLabel, copy, lifeName, town } from "./ui.tsx";
 import { KolequantSplash } from "./KolequantSplash.tsx";
+import { AvatarPortrait } from "./AvatarPortrait.tsx";
+import { getLifeAvatarLook } from "./premiumLooks.ts";
 import { gameName } from "./brand.ts";
 import "./start.css";
 
@@ -12,7 +14,6 @@ type Props = {
   l: Language;
   onContinue: () => void;
   onNewLife: () => void;
-  onAlbum: () => void;
   onStore: () => void;
   onLives?: () => void;
   onGuide: () => void;
@@ -21,7 +22,7 @@ type Props = {
   children: React.ReactNode;
 };
 
-export function HomeHub({ life, l, onContinue, onNewLife, onAlbum, onStore, onLives, onGuide, intro, onIntroEnd, children }: Props) {
+export function HomeHub({ life, l, onContinue, onNewLife, onStore, onLives, onGuide, intro, onIntroEnd, children }: Props) {
   const t = (bg: string, en: string) => copy(l, bg, en);
   const [scene] = useState(pickHomeScene);
   const artwork = useRef<HTMLImageElement>(null);
@@ -48,7 +49,9 @@ export function HomeHub({ life, l, onContinue, onNewLife, onAlbum, onStore, onLi
 
       <nav className="start-actions" aria-label={t("Начално меню", "Main menu")}>
         <button className="start-primary" onClick={hasLife ? onContinue : onNewLife}>
-          <span className="start-play"><PlaySymbol /></span>
+          {hasLife
+            ? <AvatarPortrait look={getLifeAvatarLook(life)} className="start-life-portrait" region="badge"/>
+            : <span className="start-play"><PlaySymbol /></span>}
           <span className="start-primary-text">
             <strong>{hasLife ? t("Продължи", "Continue") : t("Нов живот", "New life")}</strong>
             <small>{(hasLife ? [lifeName(l, life), ...progress] : [t("Избери име, град и талант", "Choose a name, city and talent")]).join(" · ")}</small>
@@ -62,18 +65,12 @@ export function HomeHub({ life, l, onContinue, onNewLife, onAlbum, onStore, onLi
           <Icon name="next" size={17} />
         </button>}
 
-        <button className="start-option start-option-wide" data-testid="open-store" onClick={onStore}>
-          <Icon name="bag" size={20} />
-          <span>{t("Магазин", "Store")}</span>
-          <Icon name="next" size={17} />
-        </button>
-
         {onLives && <button className="start-option start-option-wide" onClick={onLives}>
           <Icon name="sparkle" size={20}/><span>{t("Животи", "Lives")}</span><Icon name="next" size={17}/>
         </button>}
 
         <div className="start-shortcuts">
-          <button className="start-option" onClick={onAlbum}><Icon name="album" size={20} />{t("Албум", "Album")}</button>
+          <button className="start-option" data-testid="open-store" onClick={onStore}><Icon name="bag" size={20} />{t("Магазин", "Store")}</button>
           <button className="start-option" onClick={onGuide}><Icon name="help" size={20} />{t("Как се играе", "How to play")}</button>
         </div>
       </nav>
@@ -89,6 +86,6 @@ export function StartGuide({ l }: { l: Language }) {
     <li>{t("В „Даскало“ избираш училище. След 18 г. в „Кариера“ намираш следване, работа и осигуряване.", "Use Education to choose a school. From age 18, Career covers university, work and social insurance.")}</li>
     <li>{t("Натисни „+1 година“, за да продължиш. Дневникът показва какво се е случило през годината.", "Tap “+1 year” to move on. The journal shows what happened that year.")}</li>
     <li>{t("В „Още“ ще намериш различни дейности. Показателите под навигацията се променят с решенията, дейностите и изминалите години.", "Open More to find activities. The bars below navigation change with decisions, activities, and the passing years.")}</li>
-    <li>{t("Играта се запазва автоматично в този браузър. Миналите истории са в „Албум“.", "The game saves automatically in this browser. Past stories are in Album.")}</li>
+    <li>{t("Играта се запазва автоматично в този браузър. Миналите истории са в „Още → Албум“.", "The game saves automatically in this browser. Find past stories under More → Album.")}</li>
   </ol>;
 }

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import {
   Canvas, ClipOp, PaintStyle, Picture, Skia, StrokeCap, StrokeJoin, TileMode,
 } from "@shopify/react-native-skia";
-import { drawAvatar, type AvatarPaint, type PortraitRegion } from "../../src/avatarArt.ts";
+import { drawAvatar, portraitPixels, type AvatarPaint, type PortraitRegion } from "../../src/avatarArt.ts";
 import { type AvatarLook } from "../../src/avatar.ts";
 
 function makePortrait(look: AvatarLook, region: PortraitRegion, width: number, height: number) {
@@ -62,17 +62,18 @@ function makePortrait(look: AvatarLook, region: PortraitRegion, width: number, h
   return recorder.finishRecordingAsPicture();
 }
 
-export function Avatar({ look, size, label, full }: {
+export function Avatar({ look, size, label, full, region = full ? "portrait" : "badge" }: {
   look: AvatarLook;
   size: number;
-  label: string;
+  label?: string;
   full?: boolean;
+  region?: PortraitRegion;
 }) {
-  const height = full ? Math.round(size * 408 / 360) : size;
-  const region = full ? "portrait" : "badge";
+  const [width, heightAtWidth] = portraitPixels[region];
+  const height = Math.round(size * heightAtWidth / width);
   const picture = useMemo(() => makePortrait(look, region, size, height), [look, region, size, height]);
   return (
-    <Canvas accessible accessibilityRole="image" accessibilityLabel={label} style={{ width: size, height }}>
+    <Canvas accessible={Boolean(label)} accessibilityRole={label ? "image" : undefined} accessibilityLabel={label} style={{ width: size, height }}>
       <Picture picture={picture} />
     </Canvas>
   );

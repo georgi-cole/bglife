@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { acquiredHome, assetPageData, assetParent, paidDeposit, type AssetPage, type AssetRow } from "./assetMenu.ts";
 import type { GameState, LifeActivityOption, Memory } from "./engine.ts";
 import { JournalFinances } from "./LifeTimeline.tsx";
+import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import type { Language } from "./session.ts";
 import { ageLabel, copy, Icon, MenuTitle, money, town } from "./ui.tsx";
 import "./assets.css";
@@ -39,19 +40,22 @@ function Transaction({ option, active, direct, l, onOpen, onConfirm }: {
   </div>;
 
   return <div className="asset-transaction">
-    <button type="button" className="asset-row" onClick={onOpen} aria-expanded={active}>
+    <button type="button" className="asset-row" onClick={onOpen} aria-haspopup="dialog">
       <span className="asset-icon"><Icon name={option.blocked ? "key" : "wallet"} size={17}/></span>
       <span className="asset-row-text"><strong>{option.label[l]}</strong></span>
       {price && <span className="asset-row-value">{price}</span>}
-      <Icon name={active ? "down" : "next"} size={14}/>
+      <Icon name="next" size={14}/>
     </button>
-    {active && <div className="asset-transaction-body">
-      <p>{option.description[l]}</p>
-      {option.blocked ? <p className="asset-blocked">{option.blocked[l]}</p> :
-        <button type="button" className="primary-button asset-confirm" data-asset-confirm={option.id} onClick={onConfirm}>
-          {copy(l, "Потвърди", "Confirm")}<Icon name="check" size={16}/>
-        </button>}
-    </div>}
+    {active && <ChoiceSheet title={option.label[l]} closeLabel={copy(l, "Отказ", "Cancel")} onClose={onOpen}
+      footer={!option.blocked && <button type="button" className="primary-button asset-confirm" data-asset-confirm={option.id} onClick={onConfirm}>
+        {copy(l, "Потвърди", "Confirm")}<Icon name="check" size={16}/>
+      </button>}>
+      <div className="asset-transaction-details">
+        <p>{option.description[l]}</p>
+        {price && <p className="asset-transaction-price"><Icon name="wallet" size={18}/>{price}</p>}
+        {option.blocked && <p className="asset-blocked">{option.blocked[l]}</p>}
+      </div>
+    </ChoiceSheet>}
   </div>;
 }
 
@@ -66,6 +70,7 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
   const [selected, setSelected] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<Memory | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const receiptStatus = useRef<HTMLDivElement>(null);
   const data = assetPageData(life, page);
   const parent = assetParent(page);
   const t = (bg: string, en: string) => copy(l, bg, en);
@@ -76,6 +81,12 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
     if (viewport) viewport.scrollTop = 0;
     element?.focus({ preventScroll: true });
   }, [page]);
+
+  useLayoutEffect(() => {
+    if (!receipt) return;
+    receiptStatus.current?.scrollIntoView({ block: "nearest" });
+    receiptStatus.current?.focus({ preventScroll: true });
+  }, [receipt]);
 
   function open(next: AssetPage) {
     setSelected(null);
@@ -98,7 +109,7 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
       </MenuTitle>
     </header>
     {receipt && <div className="asset-receipt">
-      <div role="status"><strong>{receipt.title[l]}</strong><p>{receipt.text[l]}</p></div>
+      <div role="status" tabIndex={-1} ref={receiptStatus}><strong>{receipt.title[l]}</strong><p>{receipt.text[l]}</p></div>
       <button type="button" className="secondary-button" onClick={() => onJournal(receipt)}>
         {t("Към дневника", "View in journal")}<Icon name="next" size={14}/>
       </button>
@@ -126,7 +137,7 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
       </div>)}</dl>
     </section>)}
     {page.kind === "funds" && <JournalFinances s={life} l={l}/>}
-    {page.kind !== "funds" && Boolean(data.rows?.length) && <div className="asset-list">
+    {page.kind !== "funds" && Boolean(data.rows?.length) && <div className={page.kind === "overview" ? "asset-list asset-overview" : "asset-list"}>
       {data.rows?.map(row => <AssetsRow key={row.label.en} row={row} l={l} onOpen={open}/>)}
     </div>}
     {data.banner && <AssetsRow row={data.banner} l={l} onOpen={open} banner/>}

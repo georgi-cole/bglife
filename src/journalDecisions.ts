@@ -5,16 +5,24 @@ import { separationOutcome } from "./separation.ts";
 import { familyDramaPrompt } from "./familyDrama.ts";
 import { weddingActivities } from "./peopleActivities.ts";
 import { cityWeatherDate } from "./cityLife.ts";
+import { openChildhoodMoment } from "./childhoodEvents.ts";
+import { hasCourtDecision, inCustody } from "./justiceState.ts";
+import { politicalOfficeDecision } from "./politicalOffice.ts";
+import { getSpecialDecision, type CareerDecision } from "./specialCareers.ts";
+import { getWorkDecision } from "./workplace.ts";
 import { getChoices, getCityOpportunity, getScene, hasPendingStoryDecision, type GameState, type Option, type Text } from "./engine.ts";
+
+type DecisionOption = Pick<Option, "id" | "label" | "effect">;
 
 export type JournalDecision = {
   id: string;
   key: string;
-  kind: "story" | "city" | "wedding" | "family";
+  kind: "story" | "city" | "wedding" | "family" | "childhood" | "work" | "content";
   title: Text;
   body: Text;
   date?: Text;
-  options: { option: Option; blocked: boolean }[];
+  context?: Text;
+  options: { option: DecisionOption; blocked: boolean; blockedReason?: Text }[];
 };
 
 export function storyDecision(life: GameState): JournalDecision | null {
@@ -34,7 +42,10 @@ export function cityDecision(life: GameState): JournalDecision | null {
   const roll = entry.cityEvent;
   return {
     id: entry.id, key: [life.seed, life.age, entry.id].join("-"),
-    kind: "city", title: entry.title, body: entry.text, options,
+    kind: entry.id.startsWith("remote-content.") ? "content" : "city", title: entry.title, body: entry.text,
+    options: options.map(row => ({ ...row, ...(row.blocked && { blockedReason: {
+      bg: "Нямаш достатъчно средства.", en: "You don’t have enough money.",
+    } }) })),
     date: roll ? { bg: cityWeatherDate(roll, "bg"), en: cityWeatherDate(roll, "en") } : undefined,
   };
 }
@@ -46,8 +57,8 @@ export function familyDecision(life: GameState): JournalDecision | null {
     const definition = getLifeActivityDefinition(id);
     if (!definition || definition.visible?.(life) === false) return [];
     const action = lifeActivityOption(life, definition);
-    return [{ option: { id, label: action.label, result: definition.result, effect: { cash: action.cashDelta } },
-      blocked: Boolean(action.blocked) }];
+    return [{ option: { id, label: action.label, effect: { cash: action.cashDelta } },
+      blocked: Boolean(action.blocked), blockedReason: action.blocked ?? undefined }];
   });
   return options.some(option => !option.blocked) ? {
     id: prompt.id, key: [life.seed, life.age, prompt.id].join("-"), kind: "family",
@@ -60,13 +71,66 @@ export function weddingDecision(life: GameState): JournalDecision | null {
   if (!wedding) return null;
   return {
     id: wedding.id, key: [life.seed, life.age, wedding.id].join("-"), kind: "wedding",
+    context: cities[wedding.city].name,
     title: { bg: "Покана за сватба", en: "Wedding invitation" },
     body: { bg: "Поканен си на сватбата " + inCityBg(wedding.city) + ".",
       en: "You were invited to the wedding in " + cities[wedding.city].name.en + "." },
     options: weddingActivities(wedding.contact).map(definition => {
       const action = lifeActivityOption(life, definition);
-      return { option: { id: action.id, label: action.label, result: definition.result, effect: {cash: action.cashDelta} },
-        blocked: Boolean(action.blocked) };
+      return { option: { id: action.id, label: action.label, effect: {cash: action.cashDelta} },
+        blocked: Boolean(action.blocked), blockedReason: action.blocked ?? undefined };
     }),
+  };
+}
+
+export function childhoodDecision(life: GameState): JournalDecision | null {
+  const scene = openChildhoodMoment(life);
+  if (!scene) return null;
+  const { entry, choices } = scene;
+  return {
+    id: entry.id, key: [life.seed, life.age, entry.id].join("-"), kind: "childhood",
+    title: entry.title, body: entry.text, context: cities[entry.city].name,
+    options: choices.map(option => ({ option, blocked: false })),
+  };
+}
+
+const emptyPrompt = { workDecision: null, decision: null, explicit: false } as const;
+
+export function journalPrompt(life: GameState, explicitKey: string | null = null): {
+  workDecision: CareerDecision | null;
+  decision: JournalDecision | null;
+  explicit: boolean;
+} {
+  const { naming, notice, pregnancy } = life.lifeSystems.reproduction;
+  if (life.finished || naming || notice || hasCourtDecision(life) || inCustody(life)) return emptyPrompt;
+
+  const story = !pregnancy?.gestation ? storyDecision(life) : null;
+  if (story) return { ...emptyPrompt, decision: story };
+  const workDecision = politicalOfficeDecision(life) ?? getWorkDecision(life) ?? getSpecialDecision(life);
+  if (workDecision) return { ...emptyPrompt, workDecision };
+
+  const childhood = childhoodDecision(life);
+  const family = pregnancy?.gestation ? null : familyDecision(life);
+  const selected = explicitKey && [cityDecision(life), weddingDecision(life), childhood, family]
+    .find(item => item?.key === explicitKey && !(childhood && item.kind === "content"));
+  if (selected) return { ...emptyPrompt, decision: selected, explicit: true };
+  if (childhood) return { ...emptyPrompt, decision: childhood };
+
+  const alreadyResponded = family?.options.some(({ option }) => life.usedActions.includes(option.id));
+  const birthdayFamilyEvent = family && life.history.some(entry =>
+    entry.kind === "event" && entry.age === life.age && entry.id === family.id);
+  const respondedToWork = birthdayFamilyEvent && life.commands.some(command =>
+    command.age === life.age && command.kind === "path" && command.id.includes(".event."));
+  return { ...emptyPrompt, decision: alreadyResponded || respondedToWork ? null : family };
+}
+
+export function shownDecisionCash(option: DecisionOption, language: keyof Text): number {
+  return option.label[language].includes("€") ? 0 : option.effect?.cash ?? 0;
+}
+
+export function careerJournalDecision(decision: CareerDecision): JournalDecision {
+  return {
+    id: decision.key, key: decision.key, kind: "work", title: decision.title, body: decision.situation,
+    context: decision.employer, options: decision.choices.map(option => ({ option, blocked: false })),
   };
 }

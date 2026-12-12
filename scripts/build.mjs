@@ -34,9 +34,16 @@ const config = {
   assetNames: 'art/[name]',
   loader: { '.webp': 'file', '.wav': 'file', '.mp3': 'file' },
   legalComments: 'inline',
-  define: { 'process.env.NODE_ENV': JSON.stringify(serve ? 'development' : 'production') },
+  metafile: true,
+  define: { 'process.env.NODE_ENV': JSON.stringify(serve ? 'development' : 'production'),
+    '__BULGARITY_CONTENT_URL__': JSON.stringify(process.env.BULGARITY_CONTENT_URL || '') },
   logLevel: 'warning'
 };
+
+function verifyExternalContent(result) {
+  const bundled = Object.keys(result.metafile?.inputs ?? {}).filter(input => /^(?:content\/|content-dist\/)/.test(input));
+  if (bundled.length) throw new Error('Remote catalogue data must not be included in the game bundle: ' + bundled.join(', '));
+}
 
 function page(style, script, icon = '') {
   const safeNotices = JSON.stringify(notices).replaceAll('<', '\\u003c');
@@ -71,9 +78,10 @@ if (serve) {
   const server = await ctx.serve({ host: '127.0.0.1', port, servedir: dist });
   console.log('Bulgarity is running at http://127.0.0.1:' + server.port + '/');
 } else {
-  await build(config);
+  verifyExternalContent(await build(config));
   await writeWebEntry();
   const packed = await build({ ...config, write: false, loader: { '.webp': 'dataurl', '.wav': 'dataurl', '.mp3': 'dataurl' } });
+  verifyExternalContent(packed);
   const css = packed.outputFiles.find(f => f.path.endsWith('.css')).text.replace(/<\/style/gi, '<\\/style');
   const js = packed.outputFiles.find(f => f.path.endsWith('.js')).text.replace(/<\/script/gi, '<\\/script');
   await mkdir(release, { recursive: true });

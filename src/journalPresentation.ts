@@ -1,0 +1,27 @@
+import type { Memory } from "./engine.ts";
+import { isJournalMilestone } from "./journalCopy.ts";
+
+const routineContact = /^contact-(work|study|relationship|retire)-/;
+
+export function presentJournalYear(yearEntries: readonly Memory[]) {
+  const entries: Memory[] = [];
+  const routine: Memory[] = [];
+  let featured: Memory | undefined;
+  let priority = 0;
+  for (const entry of yearEntries) {
+    if (entry.kind === "year") continue;
+    if (entry.kind === "event" && routineContact.test(entry.id)) {
+      routine.push(entry);
+      continue;
+    }
+    entries.push(entry);
+    const rank = entry.kind === "choice" || entry.decision ? 4
+      : isJournalMilestone(entry) ? 3
+      : entry.cityEvent || entry.kind === "action" || entry.id.startsWith("childhood") ? 2 : 1;
+    if (rank > priority) {
+      featured = entry;
+      priority = rank;
+    }
+  }
+  return { featured, entries, routine };
+}

@@ -8,8 +8,6 @@ import {Assets} from "./Assets.tsx";
 import {Career} from "./Career.tsx";
 import {Workplace} from "./Workplace.tsx";
 import {WorkDecisionDialog} from "./WorkDecisionDialog.tsx";
-import {getWorkDecision} from "./workplace.ts";
-import {getSpecialDecision} from "./specialCareers.ts";
 import {isSchoolAge} from "./lifePath.ts";
 import {BirthNamingDialog} from "./BirthNamingDialog.tsx";
 import {PregnancyDialog} from "./PregnancyDialog.tsx";
@@ -39,7 +37,11 @@ import {AvatarCreator} from "./AvatarCreator.tsx";
 import {CharacterHeader,CityBadge,PlayerProfile} from "./PlayerProfile.tsx";
 import type {NewLifeDraft} from "./lifeProfile.ts";
 import {DecisionDialog} from "./DecisionDialog.tsx";
-import {cityDecision,familyDecision,storyDecision,weddingDecision} from "./journalDecisions.ts";
+import {childhoodDecision,cityDecision,familyDecision,journalPrompt,weddingDecision} from "./journalDecisions.ts";
+import { createWebContentLibrary } from "./content/webLibrary.ts";
+import { setContentHistory } from "./content/runtime.ts";
+import { contentStatusText } from "./content/status.ts";
+import { contentContextForLife } from "./content/context.ts";
 
 type Dialog="profile"|"settings"|"replay"|"guide"|"give-up"|"pregnancy-end"|null;
 type Screen = "home" | "game" | "album" | "avatar" | "store" | "premium" | "agenda" | "justice";
@@ -61,6 +63,8 @@ function scrollToLog(position: LogPosition) {
 
 function App(){
   const [first]=useState(loadSession),[session,setSession]=useState(first.session),[notice,setNotice]=useState(first.notice);
+  const [contentLibrary]=useState(createWebContentLibrary);
+  const [contentStatus,setContentStatus]=useState(contentLibrary.getStatus);
   const [analyticsConsent,setAnalyticsConsent]=useState(readAnalyticsConsent);
   const [l,setLanguage]=useState(initialLanguage),[tab,setTab]=useState<Tab>("journal"),[dialog,setDialog]=useState<Dialog>(null);
   const [screen,setScreen]=useState<Screen>("home");
@@ -93,6 +97,15 @@ function App(){
   const pregnancyEndTarget=useRef<GameState|null>(null);
   const nextLogPosition=useRef<LogPosition|null>(null);
   const s=session.life,t=(bg:string,en:string)=>copy(l,bg,en);
+  useEffect(()=>contentLibrary.subscribe(setContentStatus),[contentLibrary]);
+  useEffect(()=>{setContentHistory(session);},[session]);
+  useEffect(()=>{void contentLibrary.refresh(contentContextForLife(s));},[contentLibrary,s.age,s.city,s.seed]);
+  useEffect(()=>{
+    function resume(){if(document.visibilityState==="visible")void contentLibrary.refresh(contentContextForLife(live.current.life));}
+    window.addEventListener("online",resume);
+    document.addEventListener("visibilitychange",resume);
+    return ()=>{window.removeEventListener("online",resume);document.removeEventListener("visibilitychange",resume);};
+  },[contentLibrary]);
   const labels=tabLabels(l,s.age);
   const pregnancyNotice=s.lifeSystems.reproduction.notice;
   const pregnancyTurn=pregnancyTurnLabel(s);
@@ -101,12 +114,8 @@ function App(){
   const showNav=screen==="game"&&(tab==="journal"||tab==="career"||tab==="workplace");
   const showDecision=showJournal&&!dialog&&!personAction&&!pregnancyNotice&&!s.lifeSystems.reproduction.naming
     && !hasCourtDecision(s) && !inCustody(s);
-  const story=showDecision&&!pregnancyTurn?storyDecision(s):null;
-  const workDecision=showDecision&&!story?(getWorkDecision(s)??getSpecialDecision(s)):null;
-  const optional=showDecision&&!story&&!workDecision&&cityPrompt!==null
-    ? [cityDecision(s), weddingDecision(s)].find(item=>item?.key===cityPrompt)
-    : null;
-  const pendingDecision=story??optional??(showDecision&&!workDecision&&!pregnancyTurn?familyDecision(s):null);
+  const {workDecision, decision:pendingDecision, explicit:optional}=showDecision
+    ? journalPrompt(s,cityPrompt) : {workDecision:null,decision:null,explicit:false};
   const dialogTitle=dialog==="profile"?t("Профил","Profile"):dialog==="settings"?t("Настройки","Settings"):dialog==="guide"?t("Как се играе","How to play"):dialog==="give-up"?t("Приключване на живота","End this life"):dialog==="pregnancy-end"?t("Прекъсване на бременността","End the pregnancy"):t("Нов живот","New life");
   function commit(next:Session,sound?:GameCue|false){
     const previous=live.current.life;
@@ -115,7 +124,7 @@ function App(){
       const cue=sound ?? lifeCue(previous,next.life);
       if(cue)playCue(cue);
     }
-    live.current=next;setSession(next);
+    setContentHistory(next);live.current=next;setSession(next);
     if(!persist(next))setNotice("temporary");
   }
   useEffect(()=>{
@@ -123,7 +132,7 @@ function App(){
     function sync(e:StorageEvent){
       if(e.key===SAVE_KEY&&e.newValue){const saved=deserialize(e.newValue);if(saved){
         actionableLife.current=null;
-        const next={...saved,life:startCareerLife(saved.life)};live.current=next;setSession(next);
+        const next={...saved,life:startCareerLife(saved.life)};setContentHistory(next);live.current=next;setSession(next);
       }}
       if(e.key===LANGUAGE_KEY&&(e.newValue==="bg"||e.newValue==="en"))setLanguage(e.newValue);
     }
@@ -479,7 +488,7 @@ function App(){
     <div className={screen==="store"||screen==="premium"||screen==="agenda"?"game-layout store-layout":screen==="avatar"?"game-layout avatar-layout":screen==="game"?(tab==="journal"?"game-layout journal-layout":tab==="more"||tab==="people"||tab==="assets"?"game-layout more-layout":"game-layout"):"game-layout start-layout"} ref={viewportRef}>
       <main className={screen==="home"?"main-column start-column":((tab==="people"||tab==="assets")&&screen==="game"&&slideMenu)?"main-column menu-enter":"main-column"} id="main" ref={mainRef} tabIndex={-1}>
       {screen==="home"?<HomeHub life={s} l={l} intro={homeIntro} onIntroEnd={finishHomeIntro} onContinue={()=>openJournal(live.current.life)} onNewLife={startLife}
-        onAlbum={()=>openMenuScreen("album")} onStore={()=>openStore("home")} onLives={premiumPlaytest ? () => openPremium("vip", "home") : undefined} onGuide={()=>setDialog("guide")}>{toolbar}</HomeHub>:
+        onStore={()=>openStore("home")} onLives={premiumPlaytest ? () => openPremium("vip", "home") : undefined} onGuide={()=>setDialog("guide")}>{toolbar}</HomeHub>:
        screen==="store"?<PremiumStore l={l} avatar={s.avatar} age={s.age} initialProduct={storeProduct} owned={premiumOwned} onPlay={id => openPremium(id, "store")} onClose={closeStore}/>:
        screen==="agenda"?<PremiumAgendaScreen life={s} l={l} onBack={()=>openJournal(live.current.life)}
         onAdvance={()=>{const current=live.current; if(current.life!==s)return; const life=advanceToNextEvent(s); if(life!==s)commit({...current,life});}}
@@ -496,7 +505,7 @@ function App(){
         onChoose={id=>act(v=>doJusticeAction(v,id,s.age))}/>:
        screen==="avatar"?<AvatarCreator l={l} vip={vip || newVipSlot.current !== undefined} onVip={toggleTrialVip} nightAvailable={premiumOwned.includes("vampire")} onClose={cancelAvatarCreator} onStart={startWithAvatar}/>:
        screen==="album"?<Album {...menuProps} back s={s} archive={session.album} l={l}/>:
-       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")} onJustice={()=>openJustice()}/>:
+       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onChildhoodDecision={()=>setCityPrompt(childhoodDecision(s)?.key??null)} onFamilyDecision={()=>setCityPrompt(familyDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")} onJustice={()=>openJustice()}/>:
        tab==="career"?<Career s={s} l={l} onClose={closeMenu} onMaternityReturn={()=>act(v=>doMaternityReturn(v,s.age))} onWorkplace={()=>route("workplace")} onPremium={openPremium} onAction={id=>act(v=>doPathAction(v,id,s.age))}/>:
        tab==="workplace"?<Workplace s={s} l={l} onClose={closeMenu} onCareer={()=>route("career")} onPolitics={()=>openPremium("politics")} onAction={id=>act(v=>doPathAction(v,id,s.age))}/>:
        tab==="people"?<People {...menuProps} s={s} l={l} onFamily={()=>openMore("family","people")} onActivity={openPersonAction} onNight={id => openPremium("vampire", "game", id)}/>:
@@ -555,6 +564,12 @@ function App(){
       <button type="button" data-testid="audio-effects" aria-pressed={audioPreferences.effects} onClick={()=>toggleAudio("effects")}>{t("Звукови ефекти","Sound effects")}<strong>{audioPreferences.effects?t("Включени","On"):t("Изключени","Off")}</strong></button>
       <button type="button" aria-pressed={analyticsConsent} onClick={()=>updateAnalyticsConsent(!analyticsConsent)}>{t("Анонимни анализи на играта","Anonymous game analytics")}<strong>{analyticsConsent?t("Включени","On"):t("Изключени","Off")}</strong></button>
       <p className="settings-analytics-note">{t("По избор. Изпращат се само отваряне, нов живот, напредък по години и край на живот. Не се изпращат имена или съдържание от дневника.","Optional. Sends only app opens, new lives, years advanced and life ends. No names or journal contents are sent.")}</p>
+      <section aria-label={t("Истории и случки","Stories and events")}>
+        <h3>{t("Истории и случки","Stories and events")}</h3>
+        <p role="status" data-testid="content-status">{contentStatusText(contentStatus)[l]}</p>
+        <button type="button" data-testid="refresh-content" disabled={contentStatus.state==="loading"||contentStatus.state==="updating"}
+          onClick={()=>{void contentLibrary.refresh(contentContextForLife(live.current.life),true);}}>{t("Обнови историите","Refresh stories")}</button>
+      </section>
       <button onClick={exportSave}>{t("Изтегли резервно копие","Download a backup")}<Icon name="down"/></button>
       <label className="import-label">{t("Възстанови от файл","Restore from a file")}<input type="file" accept=".json,application/json" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{const value=file.size<5_000_000?deserialize(await file.text()):null;importRef.current=value;setImportMessage(value?"ready":"invalid")}catch{setImportMessage("invalid")}e.target.value=""}}/></label>
       {importMessage==="ready"&&<><p>{t("Текущият живот ще остане в албума.","Your current life will stay in the album.")}</p><button className="secondary-button" onClick={importBackup}>{t("Възстанови избрания запис","Restore selected save")}</button></>}

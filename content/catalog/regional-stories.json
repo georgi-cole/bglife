@@ -1,0 +1,882 @@
+[
+  {
+    "id": "regional-burgas-guide-start",
+    "version": 1,
+    "family": "regional-burgas-guide",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 65,
+    "title": {
+      "bg": "Три звука от Бургас",
+      "en": "Three sounds from Burgas"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На разходка край морето в Бургас {{actor}} предлага да направим малка лична аудиоразходка. Три спирки, три снимки и три кратки записа: вълни, стъпки по алеята и морски вятър. Идеята е да покажем как ние чуваме мястото.",
+          "en": "On a walk by the sea in Burgas, {{actor}} suggests making a small personal audio walk. Three stops, three photographs and three short recordings: waves, footsteps on the promenade and sea wind. The idea is to share how we hear the place."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 1,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25,
+      "sameCity": true
+    },
+    "conditions": {
+      "cities": [
+        "burgas"
+      ]
+    },
+    "choices": [
+      {
+        "id": "record-three",
+        "label": {
+          "bg": "Направете трите записа",
+          "en": "Make the three recordings"
+        },
+        "result": {
+          "bg": "Направихме кратките записи и снимки и си разменихме копия. Първата ни версия съдържаше повече вятър от обяснения, но вече съществуваше.",
+          "en": "We made the short recordings and photographs and exchanged copies. Our first version contained more wind than explanation, but it existed."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          },
+          "bond": 2
+        }
+      },
+      {
+        "id": "just-listen",
+        "label": {
+          "bg": "Останете на разходката без проект",
+          "en": "Keep the walk free of a project"
+        },
+        "result": {
+          "bg": "Оставихме телефоните прибрани и просто послушахме морето. Не започнахме общ запис; тази разходка си остана приятен следобед.",
+          "en": "We left the phones put away and simply listened to the sea. We did not start a shared recording; the walk remained a pleasant afternoon."
+        },
+        "effect": {
+          "stats": {
+            "joy": 2
+          },
+          "bond": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "regional-burgas-guide-wind",
+    "version": 1,
+    "family": "regional-burgas-guide",
+    "topic": "regional-stories",
+    "minAge": 20,
+    "maxAge": 73,
+    "title": {
+      "bg": "Гласът зад морския вятър",
+      "en": "The voice behind the sea wind"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} ми изпраща старите ни три записа от Бургас. В един от тях вятърът почти скрива пояснението. По телефона обсъждаме дали да добавим отделен кратък разказ към снимките, вместо да се преструваме, че всичко се чува.",
+          "en": "{{actor}} sends me our three old recordings from Burgas. In one, the wind almost hides the explanation. Over the phone we discuss adding a separate short narration to the photographs instead of pretending that everything is audible."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 3,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25
+    },
+    "after": {
+      "eventId": "regional-burgas-guide-start",
+      "choiceId": "record-three",
+      "minYears": 2,
+      "maxYears": 8,
+      "sameActor": true
+    },
+    "choices": [
+      {
+        "id": "edit-together",
+        "label": {
+          "bg": "Добавете ясен разказ към снимките",
+          "en": "Add a clear narration to the photographs"
+        },
+        "result": {
+          "bg": "Разменихме кратки нови пояснения и ги сложихме до оригиналните записи. Морският шум остана, но вече не трябваше да носи и цялата история.",
+          "en": "We exchanged short new explanations and placed them alongside the original recordings. The sea sounds remained, but no longer had to carry the whole story."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          },
+          "bond": 2
+        }
+      },
+      {
+        "id": "keep-postcard",
+        "label": {
+          "bg": "Запазете ги като лична звукова картичка",
+          "en": "Keep them as a personal sound postcard"
+        },
+        "result": {
+          "bg": "Решихме да не правим разказ за други слушатели. Прибрахме трите записа като личен спомен и приключихме работата по аудиоразходката.",
+          "en": "We decided not to make a narration for other listeners. We kept the three recordings as a personal memory and ended work on the audio walk."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          },
+          "bond": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "regional-burgas-guide-directions",
+    "version": 1,
+    "family": "regional-burgas-guide",
+    "topic": "regional-stories",
+    "minAge": 22,
+    "maxAge": 81,
+    "title": {
+      "bg": "Ориентирът, който само ние знаем",
+      "en": "The landmark only we know"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При ново прослушване на бургаската ни аудиоразходка {{actor}} забелязва израза „там, където спряхме“. За нас той пази цял следобед; за човек, който не е бил с нас, не казва почти нищо. Разглеждаме старите снимки по видеовръзка.",
+          "en": "While listening again to our Burgas audio walk, {{actor}} notices the phrase “where we stopped”. For us it holds an entire afternoon; for someone who was not there, it says almost nothing. We look through the old photographs on a video call."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 3,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25
+    },
+    "after": {
+      "eventId": "regional-burgas-guide-wind",
+      "choiceId": "edit-together",
+      "minYears": 2,
+      "maxYears": 8,
+      "sameActor": true
+    },
+    "choices": [
+      {
+        "id": "add-context",
+        "label": {
+          "bg": "Свържете всяко пояснение със снимка и дата",
+          "en": "Link each explanation to a photograph and date"
+        },
+        "result": {
+          "bg": "Подредихме трите снимки до съответните записи и добавихме кога са направени. Разказът вече пазеше мястото и времето, вместо да разчита на чужди догадки.",
+          "en": "We placed each of the three photographs beside its recording and added when it was made. The story now preserved the place and time instead of relying on someone else’s guesses."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "influence": 1
+          },
+          "bond": 1
+        }
+      },
+      {
+        "id": "private-context",
+        "label": {
+          "bg": "Оставете разказа само между вас",
+          "en": "Keep the story between you"
+        },
+        "result": {
+          "bg": "Решихме, че недоизказаното има смисъл само между нас. Запазихме личната версия и не продължихме подготовката за споделяне.",
+          "en": "We decided the unspoken details made sense only between us. We kept the personal version and did not continue preparing it for sharing."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          },
+          "bond": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "regional-burgas-guide-share",
+    "version": 1,
+    "family": "regional-burgas-guide",
+    "topic": "regional-stories",
+    "minAge": 24,
+    "maxAge": 89,
+    "title": {
+      "bg": "Разходката, която се побира в съобщение",
+      "en": "A walk that fits in a message"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} изпраща подредените три звукови спирки от Бургас. Снимките и датите вече стоят до разказа. Това е малък завършен спомен от общото ни място, който можем да изпратим, дори когато не сме край морето.",
+          "en": "{{actor}} sends the three organised sound stops from Burgas. The photographs and dates now sit beside the narration. It is a small finished memory of a place we shared, which we can send even when we are not by the sea."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 3,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25
+    },
+    "after": {
+      "eventId": "regional-burgas-guide-directions",
+      "choiceId": "add-context",
+      "minYears": 2,
+      "maxYears": 8,
+      "sameActor": true
+    },
+    "choices": [
+      {
+        "id": "share-with-friends",
+        "label": {
+          "bg": "Изпратете го на няколко близки",
+          "en": "Send it to a few people close to you"
+        },
+        "result": {
+          "bg": "Изпратихме аудиоразходката с кратко обяснение как се е родила. Не преброявахме слушатели; беше хубаво общият ни труд да стигне и до друг човек.",
+          "en": "We sent the audio walk with a short explanation of how it began. We did not count listeners; it felt good for our shared work to reach someone else."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1,
+            "joy": 1
+          },
+          "bond": 2
+        }
+      },
+      {
+        "id": "keep-shared-copy",
+        "label": {
+          "bg": "Запазете завършено копие за вас",
+          "en": "Keep a finished copy for yourselves"
+        },
+        "result": {
+          "bg": "Запазихме по едно подредено копие и благодарихме за търпението през годините. Проектът приключи без нужда от публика.",
+          "en": "We each kept an organised copy and thanked each other for the patience over the years. The project was complete without needing an audience."
+        },
+        "effect": {
+          "stats": {
+            "joy": 2
+          },
+          "bond": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "regional-ruse-game-start",
+    "version": 1,
+    "family": "regional-ruse-game",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 65,
+    "title": {
+      "bg": "Лодки край Русе — на картон",
+      "en": "Boats by Ruse, on cardboard"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Край Дунав в Русе {{actor}} рисува на картон две пристанища и няколко измислени речни маршрута. Предлага настолна игра с хартиени лодки. Истинската река ни дава идеята, но правилата ще са изцяло наши.",
+          "en": "Beside the Danube in Ruse, {{actor}} draws two ports and several imaginary river routes on cardboard. The idea is a board game with paper boats. The real river provides the inspiration, but the rules will be entirely ours."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 1,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25,
+      "sameCity": true
+    },
+    "conditions": {
+      "cities": [
+        "ruse"
+      ]
+    },
+    "choices": [
+      {
+        "id": "make-board",
+        "label": {
+          "bg": "Измислете първи кратък кръг",
+          "en": "Invent a first short round"
+        },
+        "result": {
+          "bg": "Начертахме малко игрално поле и пробвахме с хартиени лодки. Снимахме полето и правилата, за да запази всеки свое копие на „Лодки край Русе“.",
+          "en": "We drew a small board and tried it with paper boats. We photographed the board and rules so each of us could keep a copy of “Boats by Ruse”."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "joy": 1
+          },
+          "bond": 1
+        }
+      },
+      {
+        "id": "watch-river",
+        "label": {
+          "bg": "Останете да гледате истинската река",
+          "en": "Stay and watch the real river"
+        },
+        "result": {
+          "bg": "Прибрахме картона, без да започнем игра. Преминаващите кораби имаха достатъчно свои маршрути за нашия следобед.",
+          "en": "We put the cardboard away without starting a game. The passing ships had enough routes of their own for our afternoon."
+        },
+        "effect": {
+          "stats": {
+            "joy": 2
+          },
+          "bond": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "regional-ruse-game-balance",
+    "version": 1,
+    "family": "regional-ruse-game",
+    "topic": "regional-stories",
+    "minAge": 20,
+    "maxAge": 73,
+    "title": {
+      "bg": "Пристанището с нечестното предимство",
+      "en": "The port with an unfair advantage"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} ми изпраща снимки от нови проби на „Лодки край Русе“. Едната начална позиция печели подозрително често. По видеовръзка разменяме страните и виждаме, че предимството е нарисувано на картона, а не е в играча.",
+          "en": "{{actor}} sends photographs of new trials of “Boats by Ruse”. One starting position wins suspiciously often. On a video call we swap sides and see that the advantage is drawn on the cardboard rather than belonging to the player."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 3,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25
+    },
+    "after": {
+      "eventId": "regional-ruse-game-start",
+      "choiceId": "make-board",
+      "minYears": 2,
+      "maxYears": 8,
+      "sameActor": true
+    },
+    "choices": [
+      {
+        "id": "rebalance",
+        "label": {
+          "bg": "Променете една връзка и сравнете",
+          "en": "Change one connection and compare"
+        },
+        "result": {
+          "bg": "Променихме една връзка между измислените пристанища и записахме резултатите от няколко опита. Вече проверявахме една идея, вместо да спорим кой играе по-добре.",
+          "en": "We changed one connection between the imaginary ports and recorded several trial results. We were testing an idea instead of arguing over who played better."
+        },
+        "effect": {
+          "stats": {
+            "brains": 2
+          },
+          "bond": 1
+        }
+      },
+      {
+        "id": "leave-quirk",
+        "label": {
+          "bg": "Оставете старата игра като шега между вас",
+          "en": "Keep the old game as a joke between you"
+        },
+        "result": {
+          "bg": "Запазихме старите правила и се разбрахме да сменяме страните само за забавление. Не продължихме разработването на обща версия.",
+          "en": "We kept the old rules and agreed to swap sides just for fun. We did not continue developing a shared edition."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          },
+          "bond": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "regional-ruse-game-fold",
+    "version": 1,
+    "family": "regional-ruse-game",
+    "topic": "regional-stories",
+    "minAge": 22,
+    "maxAge": 81,
+    "title": {
+      "bg": "Реката, която трябва да се сгъне",
+      "en": "The river that needs to fold"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Поправените правила на „Лодки край Русе“ вече се разбират, но {{actor}} показва по камерата друго затруднение: копията ни са на големи листове, а лодките лесно се разпиляват. Играта е пораснала повече от папката си.",
+          "en": "The revised rules of “Boats by Ruse” now make sense, but {{actor}} shows another problem on camera: our copies are on large sheets, and the boats are easily scattered. The game has outgrown its folder."
+        }
+      }
+    ],
+    "tone": "humour",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 3,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25
+    },
+    "after": {
+      "eventId": "regional-ruse-game-balance",
+      "choiceId": "rebalance",
+      "minYears": 2,
+      "maxYears": 8,
+      "sameActor": true
+    },
+    "choices": [
+      {
+        "id": "portable-board",
+        "label": {
+          "bg": "Направете сгъваемо поле и плик за лодките",
+          "en": "Make a folding board and an envelope for the boats"
+        },
+        "result": {
+          "bg": "Прерисувахме същите измислени маршрути върху сгъваем лист и прибрахме лодките в надписан плик. Смяната на мястото вече не означаваше да изгубим половината пристанище.",
+          "en": "We redrew the same imaginary routes on a folding sheet and put the boats in a labelled envelope. Moving the game no longer meant losing half the port."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "joy": 1
+          },
+          "bond": 1
+        }
+      },
+      {
+        "id": "keep-table-copy",
+        "label": {
+          "bg": "Оставете я като игра за собствената маса",
+          "en": "Keep it as a game for your own table"
+        },
+        "result": {
+          "bg": "Оставихме голямото поле както е и спряхме подготовката на преносима версия. За редките ни общи игри това беше достатъчно.",
+          "en": "We left the large board as it was and stopped preparing a portable version. That was enough for our occasional games together."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          },
+          "bond": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "regional-ruse-game-next-players",
+    "version": 1,
+    "family": "regional-ruse-game",
+    "topic": "regional-stories",
+    "minAge": 24,
+    "maxAge": 89,
+    "title": {
+      "bg": "Следващите капитани",
+      "en": "The next captains"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} изпраща снимка на сгъваемата ни игра от Русе с лодките в плика. Към нея има кратки правила, които вече не изискват ние да обясняваме всеки ход. Дошъл е моментът да решим за кого е това завършено копие.",
+          "en": "{{actor}} sends a photograph of our folding game from Ruse, with its boats in the envelope. It now has short rules that no longer need us to explain every turn. It is time to decide whom this finished copy is for."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 3,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25
+    },
+    "after": {
+      "eventId": "regional-ruse-game-fold",
+      "choiceId": "portable-board",
+      "minYears": 2,
+      "maxYears": 8,
+      "sameActor": true
+    },
+    "choices": [
+      {
+        "id": "share-copy",
+        "label": {
+          "bg": "Изпратете копие на хора, които искат да пробват",
+          "en": "Send a copy to people who want to try it"
+        },
+        "result": {
+          "bg": "Изпратихме полето и правилата с историята за първия картон край Дунав. Пожелахме приятна игра и оставихме новите играчи да намерят свой ритъм.",
+          "en": "We sent the board and rules with the story of that first piece of cardboard by the Danube. We wished the new players a good game and let them find their own rhythm."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1,
+            "joy": 1
+          },
+          "bond": 2
+        }
+      },
+      {
+        "id": "play-finished",
+        "label": {
+          "bg": "Отпразнувайте края с обща игра по видео",
+          "en": "Celebrate finishing with a game on video"
+        },
+        "result": {
+          "bg": "Разгънахме своите копия пред камерите и изиграхме един кръг без доизписване на правила. Този път просто играехме.",
+          "en": "We unfolded our copies in front of the cameras and played a round without adding rules as we went. This time we were simply playing."
+        },
+        "effect": {
+          "stats": {
+            "joy": 2
+          },
+          "bond": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "regional-tryavna-pattern-start",
+    "version": 1,
+    "family": "regional-tryavna-pattern",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 65,
+    "title": {
+      "bg": "Нашият малък мотив от Трявна",
+      "en": "Our small pattern from Tryavna"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След разглеждане на резбарски витрини в Трявна {{actor}} предлага да скицираме собствен прост мотив. Не се опитваме да повторим сложните резби. На масата има хартия и идея за розета с шест лъча.",
+          "en": "After looking at woodcarving displays in Tryavna, {{actor}} suggests sketching a simple pattern of our own. We are not trying to reproduce the intricate carvings. On the table are paper and an idea for a six-ray rosette."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 1,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25,
+      "sameCity": true
+    },
+    "conditions": {
+      "cities": [
+        "tryavna"
+      ]
+    },
+    "choices": [
+      {
+        "id": "draw-pattern",
+        "label": {
+          "bg": "Нарисувайте собствената розета",
+          "en": "Draw your own rosette"
+        },
+        "result": {
+          "bg": "Нарисувахме шестте лъча и запазихме по снимка на общата скица. Разликите между нашите линии ѝ дадоха повече характер от опитите за съвършена симетрия.",
+          "en": "We drew the six rays and each kept a photograph of our shared sketch. The differences between our lines gave it more character than our attempts at perfect symmetry."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1,
+            "joy": 1
+          },
+          "bond": 1
+        }
+      },
+      {
+        "id": "enjoy-displays",
+        "label": {
+          "bg": "Оставете идеята като разговор за видяното",
+          "en": "Let the idea remain a conversation about the displays"
+        },
+        "result": {
+          "bg": "Не започнахме обща скица. Поговорихме кое в резбите ни е харесало и продължихме разходката из Трявна.",
+          "en": "We did not begin a shared sketch. We talked about what we liked in the carvings and continued our walk through Tryavna."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          },
+          "bond": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "regional-tryavna-pattern-panel",
+    "version": 1,
+    "family": "regional-tryavna-pattern",
+    "topic": "regional-stories",
+    "minAge": 20,
+    "maxAge": 73,
+    "title": {
+      "bg": "Лъчът, който не се изправи",
+      "en": "The ray that would not straighten"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} изпраща снимка на малък дървен панел по нашата скица от Трявна. Шестлъчевата розета се познава веднага, но един лъч е по-къс. По телефона обсъждаме дали да гоним скицата до последната линия.",
+          "en": "{{actor}} sends a photograph of a small wooden panel based on our sketch from Tryavna. The six-ray rosette is instantly recognisable, but one ray is shorter. Over the phone we discuss whether to chase the sketch down to its last line."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 3,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25
+    },
+    "after": {
+      "eventId": "regional-tryavna-pattern-start",
+      "choiceId": "draw-pattern",
+      "minYears": 2,
+      "maxYears": 8,
+      "sameActor": true
+    },
+    "choices": [
+      {
+        "id": "keep-trace",
+        "label": {
+          "bg": "Приемете малката разлика и завършете мотива",
+          "en": "Accept the small difference and finish the pattern"
+        },
+        "result": {
+          "bg": "Предложих да оставим по-късия лъч и да завършим простия мотив около него. {{actor}} ми показа резултата на снимка; панелът вече беше наша работа, а не гонене на чертежа.",
+          "en": "I suggested leaving the shorter ray and finishing the simple pattern around it. {{actor}} showed me the result in a photograph; the panel was now our work rather than a pursuit of the drawing."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          },
+          "bond": 2
+        }
+      },
+      {
+        "id": "keep-study",
+        "label": {
+          "bg": "Оставете панела като учебен опит",
+          "en": "Keep the panel as a practice piece"
+        },
+        "result": {
+          "bg": "Решихме да не го доработваме. Запазихме снимка на опита до първата скица и приключихме общата работа по панела.",
+          "en": "We decided not to work on it further. We kept a photograph of the attempt beside the first sketch and ended our shared work on the panel."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          },
+          "bond": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "regional-tryavna-pattern-origin",
+    "version": 1,
+    "family": "regional-tryavna-pattern",
+    "topic": "regional-stories",
+    "minAge": 22,
+    "maxAge": 81,
+    "title": {
+      "bg": "Бележката на гърба",
+      "en": "The note on the back"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговор по видео {{actor}} показва шестлъчевия ни панел. Някой го е харесал, но без нашия разказ той изглежда като поредната украса. Обмисляме кратка бележка за общата скица в Трявна и работата след нея.",
+          "en": "On a video call, {{actor}} shows our six-ray panel. Someone has admired it, but without our story it looks like another decoration. We consider a short note about the sketch we made together in Tryavna and the work that followed."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 3,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25
+    },
+    "after": {
+      "eventId": "regional-tryavna-pattern-panel",
+      "choiceId": "keep-trace",
+      "minYears": 2,
+      "maxYears": 8,
+      "sameActor": true
+    },
+    "choices": [
+      {
+        "id": "write-origin",
+        "label": {
+          "bg": "Запишете произхода и общия принос",
+          "en": "Write down its origin and your shared contribution"
+        },
+        "result": {
+          "bg": "Подготвихме кратък надпис с мястото, първата скица и приноса на всеки. {{actor}} го добави на гърба на панела и ми изпрати снимка.",
+          "en": "We prepared a short note naming the place, the original sketch and each person’s contribution. {{actor}} added it to the back of the panel and sent me a photograph."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          },
+          "bond": 2
+        }
+      },
+      {
+        "id": "keep-spoken",
+        "label": {
+          "bg": "Оставете историята в личните си разговори",
+          "en": "Keep the story in your personal conversations"
+        },
+        "result": {
+          "bg": "Решихме, че панелът може да остане без надпис. Разказахме си спомена още веднъж и приключихме проекта като лично общо занимание.",
+          "en": "We decided the panel could remain without a note. We told each other the memory once more and closed the project as a personal activity we had shared."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          },
+          "bond": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "regional-tryavna-pattern-share",
+    "version": 1,
+    "family": "regional-tryavna-pattern",
+    "topic": "regional-stories",
+    "minAge": 24,
+    "maxAge": 89,
+    "title": {
+      "bg": "Шестте лъча и чуждият първи опит",
+      "en": "Six rays and someone else’s first attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} ми изпраща запитване от познат човек за простия мотив на панела. До снимката стои и бележката за Трявна. Нашият несъвършен първи опит вече може да помогне на друг човек да започне със собствена скица.",
+          "en": "{{actor}} forwards a question from an acquaintance about the panel’s simple pattern. Beside its photograph is the note about Tryavna. Our imperfect first attempt could now help someone else begin with a sketch of their own."
+        }
+      }
+    ],
+    "tone": "warm",
+    "maxPerLife": 1,
+    "cooldownYears": 5,
+    "weight": 3,
+    "actor": {
+      "role": "friend",
+      "minAge": 18,
+      "minBond": 25
+    },
+    "after": {
+      "eventId": "regional-tryavna-pattern-origin",
+      "choiceId": "write-origin",
+      "minYears": 2,
+      "maxYears": 8,
+      "sameActor": true
+    },
+    "choices": [
+      {
+        "id": "share-sketch",
+        "label": {
+          "bg": "Споделете скицата с кратък личен разказ",
+          "en": "Share the sketch with a short personal account"
+        },
+        "result": {
+          "bg": "Изпратихме скицата и разказахме за по-късия лъч. Оставихме другия човек да измисли своя версия; нашият общ проект вече имаше завършен разказ.",
+          "en": "We sent the sketch and told the story of the shorter ray. We left the other person to invent their own version; our shared project now had a complete story."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1,
+            "joy": 1
+          },
+          "bond": 2
+        }
+      },
+      {
+        "id": "send-encouragement",
+        "label": {
+          "bg": "Отговорете с насърчение, без да давате модел",
+          "en": "Reply with encouragement rather than a pattern"
+        },
+        "result": {
+          "bg": "Поблагодарихме за интереса и предложихме началото да бъде собствена рисунка. Запазихме нашата скица като общ спомен и приключихме темата спокойно.",
+          "en": "We thanked them for their interest and suggested beginning with an original drawing. We kept our sketch as a shared memory and closed the subject comfortably."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          },
+          "bond": 2
+        }
+      }
+    ]
+  }
+]

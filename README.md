@@ -1,5 +1,13 @@
 # Bulgarity / Булгарити
 
+## Downloadable stories
+
+The expanding BG/EN story catalogue lives in this repository under `content/`, separately from the application bundle. Validated, versioned JSON packs are published to the `content-live` branch and downloaded selectively for the current life. Browser IndexedDB and native SQLite keep bounded offline copies. Settings includes **Stories and events → Refresh stories**; the built-in game stays playable without a connection.
+
+Events support context conditions, compatible text components, choices, consequences and multi-year continuations using existing NPCs. Stable semantic families and saved-life history reduce repeats. The exact selected event is saved with each annual command, so later content edits cannot rewrite an old journal or remove an unresolved choice.
+
+See [remote-content operations](docs/REMOTE_CONTENT.md), [authoring guidance](docs/CONTENT_AUTHORING.md), and the [implementation backlog](docs/CONTENT_BACKLOG.md). Counts distinguish authored scenarios from possible combinations; the initial corpus is not presented as a million original events.
+
 Bulgarity follows one life from birth through age 131. Choose a birth city, make decisions between birthdays, and revisit the years in your journal. Lives born in Tryavna can follow the original age 16–26 storyline. The interface and story support Bulgarian and English.
 
 ## Play the game
@@ -105,7 +113,7 @@ npm run android
 
 The Android command requires Android Studio's SDK and a device or emulator. On a Mac with Xcode and an iOS device or simulator, use `npm run ios`. These commands generate the platform projects and compile the app locally.
 
-The **BgLife native playtest** GitHub Actions workflow compiles an Android test APK and an iOS Simulator app. It verifies new-life creation, a birthday, and reopening the saved life, and exercises web backup import on Android in airplane mode. The test apps use `com.georgicole.bglife.playtest` as their identifier.
+The **BgLife native playtest** GitHub Actions workflow compiles an Android test APK and an iOS Simulator app. It verifies new-life creation, a birthday, and reopening the saved life, and exercises web backup import on Android in airplane mode. The Android package is `com.georgicole.bulgarity`, matching the Google Play record. The iOS simulator app uses `com.georgicole.bglife.playtest`.
 
 Branding changes to the native wordmark, app name, and launcher icons use the Expo compatibility and bundle checks. Changes to native behavior, dependencies, app settings beyond branding, or device tests run the affected device suites on PRs ready for review. Both suites also run weekly and can be started manually.
 
