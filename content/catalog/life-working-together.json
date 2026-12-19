@@ -1,0 +1,6827 @@
+[
+  {
+    "id": "life-working-together-field-meaning",
+    "version": 1,
+    "family": "life-working-together-field-meaning",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Какво значи полето",
+      "en": "What does the field mean?"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В общ документ една колона има две употреби и не знаем коя е замислената.",
+          "en": "One shared document column has two uses and no one knows which was intended."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покажи как се започва",
+          "en": "Show how to start"
+        },
+        "result": {
+          "bg": "Показах първата стъпка, а после оставих другите да опитат.",
+          "en": "I showed the first step and then let the others try it."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Остави кратко упътване",
+          "en": "Leave short instructions"
+        },
+        "result": {
+          "bg": "Описах една стъпка и отбелязах къде може да възникне въпрос.",
+          "en": "I described one step and marked where a question might come up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави да опитат сами",
+          "en": "Let them try on their own"
+        },
+        "result": {
+          "bg": "Изчаках да видя как ще започнат по свой начин.",
+          "en": "I waited to see how they would begin in their own way."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-field-meaning-again",
+    "version": 1,
+    "family": "life-working-together-field-meaning",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Какво значи полето · Нов опит",
+      "en": "What does the field mean? · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия опит сравних моята първа стъпка с тяхната. Един попълнен ред дава пример и за двете значения.",
+          "en": "On the next attempt I compared my first step with theirs. One completed row gives an example of both meanings."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай по техния начин",
+          "en": "Try their way"
+        },
+        "result": {
+          "bg": "Повторих началото, използвайки чуждия начин.",
+          "en": "I repeated the start using their method."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Покажи кога грешката се вижда",
+          "en": "Show when the mistake appears"
+        },
+        "result": {
+          "bg": "Посочих момента, в който грешката вече личи.",
+          "en": "I pointed out the point at which the mistake becomes visible."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-field-meaning",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-field-meaning-talk",
+    "version": 1,
+    "family": "life-working-together-field-meaning",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Какво значи полето · Друг поглед",
+      "en": "What does the field mean? · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към упътването, когато някой поиска уточнение. Отделен формуляр има същото заглавие, но друг въпрос.",
+          "en": "I went back to the instructions when someone asked what I'd meant. A separate form uses the same heading for a different question."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави пример",
+          "en": "Add an example"
+        },
+        "result": {
+          "bg": "Допълних упътването с малък пример.",
+          "en": "I added a small example to the instructions."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Съкрати упътването",
+          "en": "Shorten the instructions"
+        },
+        "result": {
+          "bg": "Махнах онова, което вече ставаше ясно от самия опит.",
+          "en": "I removed what was already clear from trying it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-field-meaning",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-field-meaning-wait",
+    "version": 1,
+    "family": "life-working-together-field-meaning",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Какво значи полето · Отложеното решение",
+      "en": "What does the field mean? · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Техният начин се оказа различен и ми даде работа, която не ми беше хрумвала. При прехвърляне на данните объркването излезе наяве.",
+          "en": "Their way turned out to be different and gave me a job I hadn't considered. The confusion surfaced when the entries were transferred."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-field-meaning",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-field-meaning-a-check",
+    "version": 1,
+    "family": "life-working-together-field-meaning",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Какво значи полето · Проверка след време",
+      "en": "What does the field mean? · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Все още използвах чуждия начин, когато трябваше да започна набързо. В следващия документ примерът стоеше до самото заглавие.",
+          "en": "I still used their way when I needed to get started quickly. In the next document the example was beside the heading."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-field-meaning-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-field-meaning-a-change",
+    "version": 1,
+    "family": "life-working-together-field-meaning",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Какво значи полето · След промяната",
+      "en": "What does the field mean? · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Един човек разпозна грешката навреме и сам показа момента на следващия. В следващия документ примерът стоеше до самото заглавие.",
+          "en": "Someone recognised the mistake in time and showed the next person where to see it. In the next document the example was beside the heading."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-field-meaning-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-field-meaning-b-keep",
+    "version": 1,
+    "family": "life-working-together-field-meaning",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Какво значи полето · Какво запазих",
+      "en": "What does the field mean? · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При нов въпрос се върнахме към примера, затова беше лесно да обясним къде се разминаваме. В следващия документ примерът стоеше до самото заглавие.",
+          "en": "When there was another question we went back to the example, and it was easy to explain where we disagreed. In the next document the example was beside the heading."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-field-meaning-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-field-meaning-b-share",
+    "version": 1,
+    "family": "life-working-together-field-meaning",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Какво значи полето · Следващият разговор",
+      "en": "What does the field mean? · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След съкращението хората стигаха до въпроса, преди да изгубят желание да пробват. В следващия документ примерът стоеше до самото заглавие.",
+          "en": "After the instructions were shortened, people got to the question before they lost interest in trying. In the next document the example was beside the heading."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-field-meaning-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-field-meaning-c-return",
+    "version": 1,
+    "family": "life-working-together-field-meaning",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Какво значи полето · Развръзката",
+      "en": "What does the field mean? · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Запомних различния начин и го предложих, когато първият не можеше да се използва. В следващия документ примерът стоеше до самото заглавие.",
+          "en": "I remembered the different approach and suggested it when the first one couldn't be used. In the next document the example was beside the heading."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-field-meaning-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-field-meaning-day",
+    "version": 1,
+    "family": "life-working-together-field-meaning-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Разпилени кламери",
+      "en": "Scattered clips"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Един кламер събра останалите, докато го издърпвах от кутийката.",
+          "en": "One paper clip gathered the others as I pulled it from the box."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-meeting-cut",
+    "version": 1,
+    "family": "life-working-together-meeting-cut",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Десет минути общо",
+      "en": "Ten minutes together"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За общо обсъждане всички имаме само десет минути наведнъж.",
+          "en": "Everyone has only the same ten minutes free for a discussion."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Уговори точен момент",
+          "en": "Agree on a time"
+        },
+        "result": {
+          "bg": "Предложих конкретен момент и изчаках потвърждение.",
+          "en": "I suggested a specific time and waited for confirmation."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Опитай с малка уговорка",
+          "en": "Try a small arrangement"
+        },
+        "result": {
+          "bg": "Уговорих само първата стъпка и оставих останалото отворено.",
+          "en": "I arranged only the first step and left the rest open."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай промените",
+          "en": "Wait for things to change"
+        },
+        "result": {
+          "bg": "Оставих предложението за момент, в който условията са по-ясни.",
+          "en": "I saved my suggestion for when things were clearer."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-meeting-cut-again",
+    "version": 1,
+    "family": "life-working-together-meeting-cut",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Десет минути общо · Нов опит",
+      "en": "Ten minutes together · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващата уговорка проверих какво се случи в първия избран момент. Първата тема не изискваше всички присъстващи.",
+          "en": "At the next arrangement I checked what had happened at the first appointed time. Not everyone needed to be there for the first topic."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави резервен час",
+          "en": "Add a fallback time"
+        },
+        "result": {
+          "bg": "Уговорихме и резервен час, който устройваше всички.",
+          "en": "We agreed on a fallback time that worked for everyone."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Промени началото",
+          "en": "Move the start"
+        },
+        "result": {
+          "bg": "Преместихме началото, за да оставим място за закъснения.",
+          "en": "We moved the start to allow for delays."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-meeting-cut",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-meeting-cut-talk",
+    "version": 1,
+    "family": "life-working-together-meeting-cut",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Десет минути общо · Друг поглед",
+      "en": "Ten minutes together · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След малката първа стъпка вече знаех кое си заслужава да уговорим докрай. Въпросът за предаването засягаше хора от две смени.",
+          "en": "After the small first step I knew which part was worth settling properly. The handover question affected people on two shifts."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Довърши подробностите",
+          "en": "Settle the details"
+        },
+        "result": {
+          "bg": "Записахме кой какво поема за следващата стъпка.",
+          "en": "We noted who would take care of what for the next step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Остави гъвкав край",
+          "en": "Keep the ending flexible"
+        },
+        "result": {
+          "bg": "Запазихме общата цел и оставихме края да се реши на място.",
+          "en": "We kept the shared goal and decided to work out the ending on the spot."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-meeting-cut",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-meeting-cut-wait",
+    "version": 1,
+    "family": "life-working-together-meeting-cut",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Десет минути общо · Отложеното решение",
+      "en": "Ten minutes together · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дойде нова възможност и пречката се оказа различна. Последният човек успя да зададе само началото на въпроса си.",
+          "en": "Another opportunity came up and the obstacle had changed. The last person only got through the start of their question."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-meeting-cut",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-meeting-cut-a-check",
+    "version": 1,
+    "family": "life-working-together-meeting-cut",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Десет минути общо · Проверка след време",
+      "en": "Ten minutes together · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Стигна се до резервния час. Този път никой не трябваше да гадае дали уговорката важи. Следващата среща започна с онова, което всички трябваше да решат заедно.",
+          "en": "We fell back on the second time. This time nobody had to guess whether the arrangement was still on. The next meeting started with the part everyone had to decide together."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-meeting-cut-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-meeting-cut-a-change",
+    "version": 1,
+    "family": "life-working-together-meeting-cut",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Десет минути общо · След промяната",
+      "en": "Ten minutes together · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новото начало свърши работа. Използвахме освободеното време за нещо, което преди все отпадаше. Следващата среща започна с онова, което всички трябваше да решат заедно.",
+          "en": "The new start worked. We used the extra time for something we'd always had to drop before. The next meeting started with the part everyone had to decide together."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-meeting-cut-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-meeting-cut-b-keep",
+    "version": 1,
+    "family": "life-working-together-meeting-cut",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Десет минути общо · Какво запазих",
+      "en": "Ten minutes together · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато задачите се разместиха, списъкът показа точно коя от тях още няма човек. Следващата среща започна с онова, което всички трябваше да решат заедно.",
+          "en": "When the jobs shifted, the list showed exactly which one still had no one assigned. The next meeting started with the part everyone had to decide together."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-meeting-cut-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-meeting-cut-b-share",
+    "version": 1,
+    "family": "life-working-together-meeting-cut",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Десет минути общо · Следващият разговор",
+      "en": "Ten minutes together · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Накрая сменихме решението на място. Това беше възможно, защото всички помнеха общата цел. Следващата среща започна с онова, което всички трябваше да решат заедно.",
+          "en": "We changed the decision on the spot. It worked because everyone remembered the shared goal. The next meeting started with the part everyone had to decide together."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-meeting-cut-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-meeting-cut-c-return",
+    "version": 1,
+    "family": "life-working-together-meeting-cut",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Десет минути общо · Развръзката",
+      "en": "Ten minutes together · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към предложението едва когато разбрах кое е променило условията. Следващата среща започна с онова, което всички трябваше да решат заедно.",
+          "en": "I picked up the suggestion again only after I understood what had changed the conditions. The next meeting started with the part everyone had to decide together."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-meeting-cut-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-meeting-cut-day",
+    "version": 1,
+    "family": "life-working-together-meeting-cut-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Тънка графика",
+      "en": "A thin chart"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Разпечатаната линия стана толкова тънка, че личеше само срещу светлината.",
+          "en": "The printed line was so thin that it only showed against the light."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-differing-screens",
+    "version": 1,
+    "family": "life-working-together-differing-screens",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Два различни изгледа",
+      "en": "Two different views"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При същата стъпка на два екрана се появяват различни числа.",
+          "en": "The same step produces different numbers on two screens."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed",
+      "workTracks": [
+        "qa",
+        "software"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-differing-screens-again",
+    "version": 1,
+    "family": "life-working-together-differing-screens",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Два различни изгледа · Нов опит",
+      "en": "Two different views · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Единият екран не беше обновен след предишния опит.",
+          "en": "I went back for a closer look when I had more time. One screen hadn't been refreshed since the previous attempt."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-differing-screens",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-differing-screens-talk",
+    "version": 1,
+    "family": "life-working-together-differing-screens",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Два различни изгледа · Друг поглед",
+      "en": "Two different views · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. Разликата се появи след смяна на един параметър.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. The difference appeared after changing one parameter."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-differing-screens",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-differing-screens-wait",
+    "version": 1,
+    "family": "life-working-together-differing-screens",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Два различни изгледа · Отложеното решение",
+      "en": "Two different views · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. За да се повтори, трябваше да се започне в ново състояние.",
+          "en": "The memory came back when I passed that way again. The difference only repeated when starting in a fresh state."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-differing-screens",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-differing-screens-a-check",
+    "version": 1,
+    "family": "life-working-together-differing-screens",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Два различни изгледа · Проверка след време",
+      "en": "Two different views · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. За следващото сравнение записах и как е подготвен всеки екран.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. For the next comparison I wrote down how each screen was set up as well."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-differing-screens-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-differing-screens-a-change",
+    "version": 1,
+    "family": "life-working-together-differing-screens",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Два различни изгледа · След промяната",
+      "en": "Two different views · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. За следващото сравнение записах и как е подготвен всеки екран.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. For the next comparison I wrote down how each screen was set up as well."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-differing-screens-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-differing-screens-b-keep",
+    "version": 1,
+    "family": "life-working-together-differing-screens",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Два различни изгледа · Какво запазих",
+      "en": "Two different views · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. За следващото сравнение записах и как е подготвен всеки екран.",
+          "en": "I wrote down what I could confirm and left the rest as a question. For the next comparison I wrote down how each screen was set up as well."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-differing-screens-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-differing-screens-b-share",
+    "version": 1,
+    "family": "life-working-together-differing-screens",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Два различни изгледа · Следващият разговор",
+      "en": "Two different views · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. За следващото сравнение записах и как е подготвен всеки екран.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. For the next comparison I wrote down how each screen was set up as well."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-differing-screens-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-differing-screens-c-return",
+    "version": 1,
+    "family": "life-working-together-differing-screens",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Два различни изгледа · Развръзката",
+      "en": "Two different views · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. За следващото сравнение записах и как е подготвен всеки екран.",
+          "en": "By then I could show someone where to look without spoiling the surprise. For the next comparison I wrote down how each screen was set up as well."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-differing-screens-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-differing-screens-day",
+    "version": 1,
+    "family": "life-working-together-differing-screens-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Черта в таблица",
+      "en": "A line in a table"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Проверих една стойност два пъти, защото се беше преместила под чертата.",
+          "en": "I checked a value twice because it had moved below the line."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-counter-reading",
+    "version": 1,
+    "family": "life-working-together-counter-reading",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Потвърден час",
+      "en": "A confirmed appointment"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човек на гише показва бележка, в която няма потвърден час.",
+          "en": "Someone at the counter shows a note without a confirmed appointment time."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Попитай какво е важно",
+          "en": "Ask what matters"
+        },
+        "result": {
+          "bg": "Попитах каква част от случката е най-важна за другия човек.",
+          "en": "I asked which part of the situation mattered most to the other person."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи помощ за едно нещо",
+          "en": "Offer help with one thing"
+        },
+        "result": {
+          "bg": "Предложих да поема една конкретна част.",
+          "en": "I offered to take on one specific part."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай да те потърсят",
+          "en": "Wait to be asked"
+        },
+        "result": {
+          "bg": "Оставих възможност да ме потърсят след разговора.",
+          "en": "I made it clear they could come back to me later."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed",
+      "workTracks": [
+        "health",
+        "office"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-counter-reading-again",
+    "version": 1,
+    "family": "life-working-together-counter-reading",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Потвърден час · Нов опит",
+      "en": "A confirmed appointment · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия ни разговор се сетих за отговора, преди да давам съвет. В бележката имаше дата за обратна връзка.",
+          "en": "At our next conversation I remembered the answer before offering advice. The note gave a date to hear back."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Попитай отново",
+          "en": "Ask again"
+        },
+        "result": {
+          "bg": "Проверих дали отговорът е същият след изминалото време.",
+          "en": "I checked whether the answer had changed over time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сподели собствен опит",
+          "en": "Share your own experience"
+        },
+        "result": {
+          "bg": "Разказах накратко как аз се справих с близка ситуация.",
+          "en": "I briefly told them how I'd handled a similar situation."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-counter-reading",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-counter-reading-talk",
+    "version": 1,
+    "family": "life-working-together-counter-reading",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Потвърден час · Друг поглед",
+      "en": "A confirmed appointment · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От първата помощ се видя кое наистина трябваше да свършим заедно. Предварителният и потвърденият час се виждаха на различни редове.",
+          "en": "The first bit of help showed us what actually needed two people. The provisional and confirmed times appeared on different lines."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Бъди насреща за втори път",
+          "en": "Offer to help again"
+        },
+        "result": {
+          "bg": "Предложих помощ само за следващата ясна стъпка.",
+          "en": "I offered help only with the next clear step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Предай наученото",
+          "en": "Pass on what you learned"
+        },
+        "result": {
+          "bg": "Споделих какво вече знам и оставих прекия избор на другия човек.",
+          "en": "I shared what I knew and left the actual choice to the other person."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-counter-reading",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-counter-reading-wait",
+    "version": 1,
+    "family": "life-working-together-counter-reading",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Потвърден час · Отложеното решение",
+      "en": "A confirmed appointment · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Потърсиха ме по-късно и задачата вече беше друга. Човекът искаше да знае кога да очаква отговор.",
+          "en": "They came back to me later and the task had changed. They wanted to know when to expect a reply."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-counter-reading",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-counter-reading-a-check",
+    "version": 1,
+    "family": "life-working-together-counter-reading",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Потвърден час · Проверка след време",
+      "en": "A confirmed appointment · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът се беше променил. Довършихме разговора с нова уговорка. Този пример ми помогна да обясня разликата при следващото запитване.",
+          "en": "The answer had changed. We finished the conversation with a new understanding. This example helped me explain the distinction in the next enquiry."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-counter-reading-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-counter-reading-a-change",
+    "version": 1,
+    "family": "life-working-together-counter-reading",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Потвърден час · След промяната",
+      "en": "A confirmed appointment · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От разказа ми остана само един детайл. Точно той се оказа полезен. Този пример ми помогна да обясня разликата при следващото запитване.",
+          "en": "Only one detail of my story stuck. That was the one that turned out to help. This example helped me explain the distinction in the next enquiry."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-counter-reading-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-counter-reading-b-keep",
+    "version": 1,
+    "family": "life-working-together-counter-reading",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Потвърден час · Какво запазих",
+      "en": "A confirmed appointment · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Втората стъпка отне по-малко усилия, защото вече знаехме коя част вършим заедно. Този пример ми помогна да обясня разликата при следващото запитване.",
+          "en": "The second step took less effort because we knew what we were doing together. This example helped me explain the distinction in the next enquiry."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-counter-reading-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-counter-reading-b-share",
+    "version": 1,
+    "family": "life-working-together-counter-reading",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Потвърден час · Следващият разговор",
+      "en": "A confirmed appointment · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Научих какво е станало, когато другият човек сам ми разказа за избора си. Този пример ми помогна да обясня разликата при следващото запитване.",
+          "en": "I found out what happened when the other person chose to tell me about their decision. This example helped me explain the distinction in the next enquiry."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-counter-reading-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-counter-reading-c-return",
+    "version": 1,
+    "family": "life-working-together-counter-reading",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Потвърден час · Развръзката",
+      "en": "A confirmed appointment · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път успях да помогна навреме, защото първо чух каква е новата задача. Този пример ми помогна да обясня разликата при следващото запитване.",
+          "en": "This time I helped in time because I heard what the new task actually was first. This example helped me explain the distinction in the next enquiry."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-counter-reading-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-counter-reading-day",
+    "version": 1,
+    "family": "life-working-together-counter-reading-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Тихо гише",
+      "en": "A quiet counter"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Най-тихото гише имаше най-силно щракване на прозорчето.",
+          "en": "The quietest counter had the window that clicked the loudest."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-short-handover",
+    "version": 1,
+    "family": "life-working-together-short-handover",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Една минута за предаване",
+      "en": "One minute for handover"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Следващата смяна има една минута да разбере кое вече е поето.",
+          "en": "The next shift has one minute to learn what's already been taken on."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покажи как се започва",
+          "en": "Show how to start"
+        },
+        "result": {
+          "bg": "Показах първата стъпка, а после оставих другите да опитат.",
+          "en": "I showed the first step and then let the others try it."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Остави кратко упътване",
+          "en": "Leave short instructions"
+        },
+        "result": {
+          "bg": "Описах една стъпка и отбелязах къде може да възникне въпрос.",
+          "en": "I described one step and marked where a question might come up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави да опитат сами",
+          "en": "Let them try on their own"
+        },
+        "result": {
+          "bg": "Изчаках да видя как ще започнат по свой начин.",
+          "en": "I waited to see how they would begin in their own way."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed",
+      "workTracks": [
+        "logistics",
+        "industry",
+        "office"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-short-handover-again",
+    "version": 1,
+    "family": "life-working-together-short-handover",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Една минута за предаване · Нов опит",
+      "en": "One minute for handover · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия опит сравних моята първа стъпка с тяхната. Две задачи се оказаха с еднакво кратко название.",
+          "en": "On the next attempt I compared my first step with theirs. Two jobs had the same short name."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай по техния начин",
+          "en": "Try their way"
+        },
+        "result": {
+          "bg": "Повторих началото, използвайки чуждия начин.",
+          "en": "I repeated the start using their method."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Покажи кога грешката се вижда",
+          "en": "Show when the mistake appears"
+        },
+        "result": {
+          "bg": "Посочих момента, в който грешката вече личи.",
+          "en": "I pointed out the point at which the mistake becomes visible."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-short-handover",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-short-handover-talk",
+    "version": 1,
+    "family": "life-working-together-short-handover",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Една минута за предаване · Друг поглед",
+      "en": "One minute for handover · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към упътването, когато някой поиска уточнение. Нямаше ясно отбелязване коя задача чака външен отговор.",
+          "en": "I went back to the instructions when someone asked what I'd meant. There was no clear sign of which job depended on an outside reply."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави пример",
+          "en": "Add an example"
+        },
+        "result": {
+          "bg": "Допълних упътването с малък пример.",
+          "en": "I added a small example to the instructions."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Съкрати упътването",
+          "en": "Shorten the instructions"
+        },
+        "result": {
+          "bg": "Махнах онова, което вече ставаше ясно от самия опит.",
+          "en": "I removed what was already clear from trying it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-short-handover",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-short-handover-wait",
+    "version": 1,
+    "family": "life-working-together-short-handover",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Една минута за предаване · Отложеното решение",
+      "en": "One minute for handover · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Техният начин се оказа различен и ми даде работа, която не ми беше хрумвала. Един човек разбра „поето“ като „свършено“.",
+          "en": "Their way turned out to be different and gave me a job I hadn't considered. Someone took 'assigned' to mean 'finished'."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-short-handover",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-short-handover-a-check",
+    "version": 1,
+    "family": "life-working-together-short-handover",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Една минута за предаване · Проверка след време",
+      "en": "One minute for handover · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Все още използвах чуждия начин, когато трябваше да започна набързо. В следващата смяна разделихме тези две думи в списъка.",
+          "en": "I still used their way when I needed to get started quickly. In the next shift we separated those two words on the list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-short-handover-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-short-handover-a-change",
+    "version": 1,
+    "family": "life-working-together-short-handover",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Една минута за предаване · След промяната",
+      "en": "One minute for handover · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Един човек разпозна грешката навреме и сам показа момента на следващия. В следващата смяна разделихме тези две думи в списъка.",
+          "en": "Someone recognised the mistake in time and showed the next person where to see it. In the next shift we separated those two words on the list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-short-handover-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-short-handover-b-keep",
+    "version": 1,
+    "family": "life-working-together-short-handover",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Една минута за предаване · Какво запазих",
+      "en": "One minute for handover · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При нов въпрос се върнахме към примера, затова беше лесно да обясним къде се разминаваме. В следващата смяна разделихме тези две думи в списъка.",
+          "en": "When there was another question we went back to the example, and it was easy to explain where we disagreed. In the next shift we separated those two words on the list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-short-handover-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-short-handover-b-share",
+    "version": 1,
+    "family": "life-working-together-short-handover",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Една минута за предаване · Следващият разговор",
+      "en": "One minute for handover · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След съкращението хората стигаха до въпроса, преди да изгубят желание да пробват. В следващата смяна разделихме тези две думи в списъка.",
+          "en": "After the instructions were shortened, people got to the question before they lost interest in trying. In the next shift we separated those two words on the list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-short-handover-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-short-handover-c-return",
+    "version": 1,
+    "family": "life-working-together-short-handover",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Една минута за предаване · Развръзката",
+      "en": "One minute for handover · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Запомних различния начин и го предложих, когато първият не можеше да се използва. В следващата смяна разделихме тези две думи в списъка.",
+          "en": "I remembered the different approach and suggested it when the first one couldn't be used. In the next shift we separated those two words on the list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-short-handover-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-short-handover-day",
+    "version": 1,
+    "family": "life-working-together-short-handover-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Синя жилетка",
+      "en": "A blue vest"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По ръба на жилетката имаше редица съвсем равни прегъвки.",
+          "en": "A row of even creases ran down the edge of the vest."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-work-display",
+    "version": 1,
+    "family": "life-working-together-work-display",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Една видима стъпка",
+      "en": "One visible step"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Трябва да покажем завършена работа, но важната част е в средата на процеса.",
+          "en": "We have to show finished work, but the important bit is in the middle of the process."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с малка проба",
+          "en": "Start with a small trial"
+        },
+        "result": {
+          "bg": "Направих първо малка проба.",
+          "en": "I started with a small trial."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Покани някого да опита",
+          "en": "Invite someone to try"
+        },
+        "result": {
+          "bg": "Предложих да опитаме заедно и да разменим ролите си.",
+          "en": "I suggested trying it together and swapping roles."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Наблюдавай",
+          "en": "Watch instead"
+        },
+        "result": {
+          "bg": "Оставих другите да продължат и гледах как се справят.",
+          "en": "I let the others carry on and watched how they did it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-work-display-again",
+    "version": 1,
+    "family": "life-working-together-work-display",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Една видима стъпка · Нов опит",
+      "en": "One visible step · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато опитах втори път, първата проба ми показа къде да започна. Крайният резултат прикриваше колко различни започвания има.",
+          "en": "When I tried again, the first trial showed me where to start. The final result hid the different ways of starting."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Поправи слабата част",
+          "en": "Fix the weak part"
+        },
+        "result": {
+          "bg": "Запазих това, което работеше, и донаправих слабата част.",
+          "en": "I kept what worked and reworked the weak bit."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опитай по-кратко",
+          "en": "Try a simpler version"
+        },
+        "result": {
+          "bg": "Премахнах една стъпка и проверих дали резултатът държи.",
+          "en": "I dropped one step and checked whether the result held up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-work-display",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-work-display-talk",
+    "version": 1,
+    "family": "life-working-together-work-display",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Една видима стъпка · Друг поглед",
+      "en": "One visible step · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От общия опит най-ясно помня как си разменихме задачите. Една снимка от средата показваше промяната по-ясно.",
+          "en": "In the shared attempt, what I remember best is how we switched jobs. A picture from halfway through showed the change more clearly."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Разделете работата",
+          "en": "Divide the work"
+        },
+        "result": {
+          "bg": "Оставихме по две задачи, които всеки да може да довърши сам.",
+          "en": "We left each person with a couple of jobs they could finish on their own."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Научи чуждата роля",
+          "en": "Learn the other role"
+        },
+        "result": {
+          "bg": "Разменихме местата за целия опит, за да видя какво изпускам.",
+          "en": "We swapped places for the whole attempt so I could see what I was missing."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-work-display",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-work-display-wait",
+    "version": 1,
+    "family": "life-working-together-work-display",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Една видима стъпка · Отложеното решение",
+      "en": "One visible step · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "После попаднах на човек, който се опитваше за първи път. При първото показване всички започнаха да гледат от края.",
+          "en": "Later I met someone who was trying it for the first time. At the first showing everyone started looking from the end."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-work-display",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-work-display-a-check",
+    "version": 1,
+    "family": "life-working-together-work-display",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Една видима стъпка · Проверка след време",
+      "en": "One visible step · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Слабата част вече издържаше. За следващия опит показах точно къде се беше наложила промяната. В новото показване означихме средната стъпка като своеобразен поврат.",
+          "en": "The weak part now held up. On the next attempt I showed exactly where the change had been needed. In the next demonstration we marked the middle step as a turning point."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-work-display-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-work-display-a-change",
+    "version": 1,
+    "family": "life-working-together-work-display",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Една видима стъпка · След промяната",
+      "en": "One visible step · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Краткият вариант стигна за този път. За първи път можах да го повторя, без да поглеждам указанията. В новото показване означихме средната стъпка като своеобразен поврат.",
+          "en": "The shorter version was enough that time. For the first time I could repeat it without looking at the instructions. In the next demonstration we marked the middle step as a turning point."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-work-display-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-work-display-b-keep",
+    "version": 1,
+    "family": "life-working-together-work-display",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Една видима стъпка · Какво запазих",
+      "en": "One visible step · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Уговореното разделение помогна, когато времето за обща работа намаля. В новото показване означихме средната стъпка като своеобразен поврат.",
+          "en": "The split we agreed on helped when we had less time to work together. In the next demonstration we marked the middle step as a turning point."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-work-display-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-work-display-b-share",
+    "version": 1,
+    "family": "life-working-together-work-display",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Една видима стъпка · Следващият разговор",
+      "en": "One visible step · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След размяната ми беше по-лесно да позная кога другият човек има нужда от помощ. В новото показване означихме средната стъпка като своеобразен поврат.",
+          "en": "After swapping roles I was better at spotting when the other person needed help. In the next demonstration we marked the middle step as a turning point."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-work-display-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-work-display-c-return",
+    "version": 1,
+    "family": "life-working-together-work-display",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Една видима стъпка · Развръзката",
+      "en": "One visible step · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах само началото. Останалата част вече беше работа на човека, който опитваше. В новото показване означихме средната стъпка като своеобразен поврат.",
+          "en": "I showed just the start. The rest was up to the person trying it. In the next demonstration we marked the middle step as a turning point."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-work-display-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-work-display-day",
+    "version": 1,
+    "family": "life-working-together-work-display-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Празна поставка",
+      "en": "An empty stand"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На поставката остана блед правоъгълник от предмета, който махнахме.",
+          "en": "A pale rectangle remained where we'd removed something from the stand."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-late-person",
+    "version": 1,
+    "family": "life-working-together-late-person",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Да наваксаш от средата",
+      "en": "Catching up halfway through"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Колега може да се включи едва след като общата работа започне.",
+          "en": "A coworker can only join after the group work gets under way."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покани още един човек",
+          "en": "Invite one more person"
+        },
+        "result": {
+          "bg": "Направих място за още един човек и го поканих направо.",
+          "en": "I made room for one more person and asked directly."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Намери по-малка роля",
+          "en": "Find a smaller role"
+        },
+        "result": {
+          "bg": "Предложих роля, която не изисква участие през цялото време.",
+          "en": "I suggested a role that didn't require taking part the whole time."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Дай време за избор",
+          "en": "Allow time to choose"
+        },
+        "result": {
+          "bg": "Не поисках отговор веднага. Оставих поканата отворена.",
+          "en": "I didn't ask for an immediate answer. I left the invitation open."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-late-person-again",
+    "version": 1,
+    "family": "life-working-together-late-person",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Да наваксаш от средата · Нов опит",
+      "en": "Catching up halfway through · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При новата среща вече имаше място за още един човек. За най-малката задача не беше нужен целият предишен разговор.",
+          "en": "At the next gathering there was room for one more person. The shortest job didn't require the whole earlier conversation."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Сподели първия ход",
+          "en": "Share the first move"
+        },
+        "result": {
+          "bg": "Направих първата стъпка заедно с човека до мен.",
+          "en": "I took the first step alongside the person next to me."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Отстъпи своето място",
+          "en": "Give up your own spot"
+        },
+        "result": {
+          "bg": "Оставих своето място свободно за един кръг.",
+          "en": "I gave up my spot for one round."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-late-person",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-late-person-talk",
+    "version": 1,
+    "family": "life-working-together-late-person",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Да наваксаш от средата · Друг поглед",
+      "en": "Catching up halfway through · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката роля се оказа вход към нещо по-голямо. Човекът знаеше една подробност, която ние бяхме пропуснали.",
+          "en": "The small role turned out to be a way into something bigger. They knew a detail the rest of us had missed."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Дай възможност за смяна",
+          "en": "Allow a change of role"
+        },
+        "result": {
+          "bg": "Уговорихме се ролите да могат да се сменят по средата.",
+          "en": "We agreed that roles could change halfway through."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Пази малката роля",
+          "en": "Keep the small role"
+        },
+        "result": {
+          "bg": "Оставих я като истински избор и след първия опит.",
+          "en": "I kept it as a genuine choice after the first attempt."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-late-person",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-late-person-wait",
+    "version": 1,
+    "family": "life-working-together-late-person",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Да наваксаш от средата · Отложеното решение",
+      "en": "Catching up halfway through · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът дойде доста след първия разговор. Първата уговорка се промени още преди да се включи.",
+          "en": "The answer came well after the first conversation. The first arrangement changed before they joined."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-late-person",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-late-person-a-check",
+    "version": 1,
+    "family": "life-working-together-late-person",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Да наваксаш от средата · Проверка след време",
+      "en": "Catching up halfway through · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път някой предложи да направим първия ход заедно, без аз да питам. Беше по-лесно да предадем текущото решение, след като го записахме само веднъж.",
+          "en": "This time someone suggested we start together before I even asked. Handover was easier once we'd written the current decision down just once."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-late-person-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-late-person-a-change",
+    "version": 1,
+    "family": "life-working-together-late-person",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Да наваксаш от средата · След промяната",
+      "en": "Catching up halfway through · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човекът, на когото отстъпих, беше първият, който предложи ред за останалите. Беше по-лесно да предадем текущото решение, след като го записахме само веднъж.",
+          "en": "The person I'd made room for was the first to suggest taking turns. Handover was easier once we'd written the current decision down just once."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-late-person-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-late-person-b-keep",
+    "version": 1,
+    "family": "life-working-together-late-person",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Да наваксаш от средата · Какво запазих",
+      "en": "Catching up halfway through · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Ролите се размениха няколко пъти и се видя кой какво обича да върши. Беше по-лесно да предадем текущото решение, след като го записахме само веднъж.",
+          "en": "The roles changed several times, and we saw who actually liked doing what. Handover was easier once we'd written the current decision down just once."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-late-person-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-late-person-b-share",
+    "version": 1,
+    "family": "life-working-together-late-person",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Да наваксаш от средата · Следващият разговор",
+      "en": "Catching up halfway through · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой избра малката роля отново. Този път никой не предположи, че я избира само от притеснение. Беше по-лесно да предадем текущото решение, след като го записахме само веднъж.",
+          "en": "Someone chose the small role again. This time nobody assumed it was just shyness. Handover was easier once we'd written the current decision down just once."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-late-person-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-late-person-c-return",
+    "version": 1,
+    "family": "life-working-together-late-person",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Да наваксаш от средата · Развръзката",
+      "en": "Catching up halfway through · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След първия закъснял отговор се научих да оставям място за хора, които решават по-бавно. Беше по-лесно да предадем текущото решение, след като го записахме само веднъж.",
+          "en": "That first late answer taught me to allow room for people who decide more slowly. Handover was easier once we'd written the current decision down just once."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-late-person-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-late-person-day",
+    "version": 1,
+    "family": "life-working-together-late-person-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Втори ред звуци",
+      "en": "A second row of sounds"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато вентилаторът спря, разбрах, че се чува и ниско тракане.",
+          "en": "When the fan stopped I realised there was a faint rattling too."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-size-check",
+    "version": 1,
+    "family": "life-working-together-size-check",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Малък разход на всяка стъпка",
+      "en": "A small cost at each step"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Два начина за работа спестяват време на различни хора.",
+          "en": "Two work methods save time for different people."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-size-check-again",
+    "version": 1,
+    "family": "life-working-together-size-check",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Малък разход на всяка стъпка · Нов опит",
+      "en": "A small cost at each step · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. Първият метод добавя проверка накрая.",
+          "en": "At the next decision I checked whether the first difference still mattered. The first method adds a check at the end."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-size-check",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-size-check-talk",
+    "version": 1,
+    "family": "life-working-together-size-check",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Малък разход на всяка стъпка · Друг поглед",
+      "en": "A small cost at each step · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. При втория материалът трябваше да бъде подготвен предварително.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. The second required preparation beforehand."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-size-check",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-size-check-wait",
+    "version": 1,
+    "family": "life-working-together-size-check",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Малък разход на всяка стъпка · Отложеното решение",
+      "en": "A small cost at each step · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. При единична задача разликата почти не се виждаше.",
+          "en": "The current option lasted longer than I'd expected. With one job the difference barely showed."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-size-check",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-size-check-a-check",
+    "version": 1,
+    "family": "life-working-together-size-check",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Малък разход на всяка стъпка · Проверка след време",
+      "en": "A small cost at each step · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. При серия задачи отбелязахме за кого се натрупва малкият разход.",
+          "en": "When my day got busier, the time comparison mattered more. For a series of jobs we noted who was absorbing the small extra cost."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-size-check-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-size-check-a-change",
+    "version": 1,
+    "family": "life-working-together-size-check",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Малък разход на всяка стъпка · След промяната",
+      "en": "A small cost at each step · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. При серия задачи отбелязахме за кого се натрупва малкият разход.",
+          "en": "The first requirement was enough to rule out one of the options. For a series of jobs we noted who was absorbing the small extra cost."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-size-check-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-size-check-b-keep",
+    "version": 1,
+    "family": "life-working-together-size-check",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Малък разход на всяка стъпка · Какво запазих",
+      "en": "A small cost at each step · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. При серия задачи отбелязахме за кого се натрупва малкият разход.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. For a series of jobs we noted who was absorbing the small extra cost."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-size-check-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-size-check-b-share",
+    "version": 1,
+    "family": "life-working-together-size-check",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Малък разход на всяка стъпка · Следващият разговор",
+      "en": "A small cost at each step · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. При серия задачи отбелязахме за кого се натрупва малкият разход.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. For a series of jobs we noted who was absorbing the small extra cost."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-size-check-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-size-check-c-return",
+    "version": 1,
+    "family": "life-working-together-size-check",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Малък разход на всяка стъпка · Развръзката",
+      "en": "A small cost at each step · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. При серия задачи отбелязахме за кого се натрупва малкият разход.",
+          "en": "I changed options only when I could say what no longer worked for me. For a series of jobs we noted who was absorbing the small extra cost."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-size-check-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-size-check-day",
+    "version": 1,
+    "family": "life-working-together-size-check-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Ниска полица",
+      "en": "A low shelf"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Преместих картончето на ниската полица и стана видимо само когато седна.",
+          "en": "Moving the card to the low shelf made it visible only from a seat."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-overlap-once",
+    "version": 1,
+    "family": "life-working-together-overlap-once",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Два човека за една задача",
+      "en": "Two people on one job"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Двама вършим едно и също, защото сме видели различни бележки.",
+          "en": "Two of us are doing the same thing because we saw different notes."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Уговори точен момент",
+          "en": "Agree on a time"
+        },
+        "result": {
+          "bg": "Предложих конкретен момент и изчаках потвърждение.",
+          "en": "I suggested a specific time and waited for confirmation."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Опитай с малка уговорка",
+          "en": "Try a small arrangement"
+        },
+        "result": {
+          "bg": "Уговорих само първата стъпка и оставих останалото отворено.",
+          "en": "I arranged only the first step and left the rest open."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай промените",
+          "en": "Wait for things to change"
+        },
+        "result": {
+          "bg": "Оставих предложението за момент, в който условията са по-ясни.",
+          "en": "I saved my suggestion for when things were clearer."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-overlap-once-again",
+    "version": 1,
+    "family": "life-working-together-overlap-once",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Два човека за една задача · Нов опит",
+      "en": "Two people on one job · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващата уговорка проверих какво се случи в първия избран момент. Едната бележка е стара, но още стои най-отгоре.",
+          "en": "At the next arrangement I checked what had happened at the first appointed time. One note is old but still sits on top."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави резервен час",
+          "en": "Add a fallback time"
+        },
+        "result": {
+          "bg": "Уговорихме и резервен час, който устройваше всички.",
+          "en": "We agreed on a fallback time that worked for everyone."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Промени началото",
+          "en": "Move the start"
+        },
+        "result": {
+          "bg": "Преместихме началото, за да оставим място за закъснения.",
+          "en": "We moved the start to allow for delays."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-overlap-once",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-overlap-once-talk",
+    "version": 1,
+    "family": "life-working-together-overlap-once",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Два човека за една задача · Друг поглед",
+      "en": "Two people on one job · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След малката първа стъпка вече знаех кое си заслужава да уговорим докрай. Датата на втория лист се виждаше само в долния ъгъл.",
+          "en": "After the small first step I knew which part was worth settling properly. The date on the second sheet was only in the lower corner."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Довърши подробностите",
+          "en": "Settle the details"
+        },
+        "result": {
+          "bg": "Записахме кой какво поема за следващата стъпка.",
+          "en": "We noted who would take care of what for the next step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Остави гъвкав край",
+          "en": "Keep the ending flexible"
+        },
+        "result": {
+          "bg": "Запазихме общата цел и оставихме края да се реши на място.",
+          "en": "We kept the shared goal and decided to work out the ending on the spot."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-overlap-once",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-overlap-once-wait",
+    "version": 1,
+    "family": "life-working-together-overlap-once",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Два човека за една задача · Отложеното решение",
+      "en": "Two people on one job · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дойде нова възможност и пречката се оказа различна. Хубавото беше, че забелязахме дублирането преди края.",
+          "en": "Another opportunity came up and the obstacle had changed. We spotted the duplicated effort before finishing."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-overlap-once",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-overlap-once-a-check",
+    "version": 1,
+    "family": "life-working-together-overlap-once",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Два човека за една задача · Проверка след време",
+      "en": "Two people on one job · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Стигна се до резервния час. Този път никой не трябваше да гадае дали уговорката важи. След това актуалната уговорка стоеше на едно определено място.",
+          "en": "We fell back on the second time. This time nobody had to guess whether the arrangement was still on. Afterwards the up-to-date plan lived in one agreed place."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-overlap-once-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-overlap-once-a-change",
+    "version": 1,
+    "family": "life-working-together-overlap-once",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Два човека за една задача · След промяната",
+      "en": "Two people on one job · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новото начало свърши работа. Използвахме освободеното време за нещо, което преди все отпадаше. След това актуалната уговорка стоеше на едно определено място.",
+          "en": "The new start worked. We used the extra time for something we'd always had to drop before. Afterwards the up-to-date plan lived in one agreed place."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-overlap-once-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-overlap-once-b-keep",
+    "version": 1,
+    "family": "life-working-together-overlap-once",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Два човека за една задача · Какво запазих",
+      "en": "Two people on one job · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато задачите се разместиха, списъкът показа точно коя от тях още няма човек. След това актуалната уговорка стоеше на едно определено място.",
+          "en": "When the jobs shifted, the list showed exactly which one still had no one assigned. Afterwards the up-to-date plan lived in one agreed place."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-overlap-once-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-overlap-once-b-share",
+    "version": 1,
+    "family": "life-working-together-overlap-once",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Два човека за една задача · Следващият разговор",
+      "en": "Two people on one job · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Накрая сменихме решението на място. Това беше възможно, защото всички помнеха общата цел. След това актуалната уговорка стоеше на едно определено място.",
+          "en": "We changed the decision on the spot. It worked because everyone remembered the shared goal. Afterwards the up-to-date plan lived in one agreed place."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-overlap-once-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-overlap-once-c-return",
+    "version": 1,
+    "family": "life-working-together-overlap-once",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Два човека за една задача · Развръзката",
+      "en": "Two people on one job · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към предложението едва когато разбрах кое е променило условията. След това актуалната уговорка стоеше на едно определено място.",
+          "en": "I picked up the suggestion again only after I understood what had changed the conditions. Afterwards the up-to-date plan lived in one agreed place."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-overlap-once-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-overlap-once-day",
+    "version": 1,
+    "family": "life-working-together-overlap-once-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Краища на хартия",
+      "en": "Paper edges"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Двата листа изглеждаха еднакви, докато не ги погледнах отстрани.",
+          "en": "The two sheets looked identical until I looked at them side on."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-share-credit",
+    "version": 1,
+    "family": "life-working-together-share-credit",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Едно име по-малко",
+      "en": "One name short"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В общо представяне е пропуснат човек, който е свършил нещо решаващо.",
+          "en": "A group presentation leaves out someone whose contribution made the difference."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Попитай какво е важно",
+          "en": "Ask what matters"
+        },
+        "result": {
+          "bg": "Попитах каква част от случката е най-важна за другия човек.",
+          "en": "I asked which part of the situation mattered most to the other person."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи помощ за едно нещо",
+          "en": "Offer help with one thing"
+        },
+        "result": {
+          "bg": "Предложих да поема една конкретна част.",
+          "en": "I offered to take on one specific part."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай да те потърсят",
+          "en": "Wait to be asked"
+        },
+        "result": {
+          "bg": "Оставих възможност да ме потърсят след разговора.",
+          "en": "I made it clear they could come back to me later."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-share-credit-again",
+    "version": 1,
+    "family": "life-working-together-share-credit",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Едно име по-малко · Нов опит",
+      "en": "One name short · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия ни разговор се сетих за отговора, преди да давам съвет. Точно неговата поправка беше спестила втори опит.",
+          "en": "At our next conversation I remembered the answer before offering advice. It was their fix that had saved a second attempt."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Попитай отново",
+          "en": "Ask again"
+        },
+        "result": {
+          "bg": "Проверих дали отговорът е същият след изминалото време.",
+          "en": "I checked whether the answer had changed over time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сподели собствен опит",
+          "en": "Share your own experience"
+        },
+        "result": {
+          "bg": "Разказах накратко как аз се справих с близка ситуация.",
+          "en": "I briefly told them how I'd handled a similar situation."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-share-credit",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-share-credit-talk",
+    "version": 1,
+    "family": "life-working-together-share-credit",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Едно име по-малко · Друг поглед",
+      "en": "One name short · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От първата помощ се видя кое наистина трябваше да свършим заедно. Някой разказа за работата, без да знае кой я е направил.",
+          "en": "The first bit of help showed us what actually needed two people. Someone described the work without knowing who'd done it."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Бъди насреща за втори път",
+          "en": "Offer to help again"
+        },
+        "result": {
+          "bg": "Предложих помощ само за следващата ясна стъпка.",
+          "en": "I offered help only with the next clear step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Предай наученото",
+          "en": "Pass on what you learned"
+        },
+        "result": {
+          "bg": "Споделих какво вече знам и оставих прекия избор на другия човек.",
+          "en": "I shared what I knew and left the actual choice to the other person."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-share-credit",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-share-credit-wait",
+    "version": 1,
+    "family": "life-working-together-share-credit",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Едно име по-малко · Отложеното решение",
+      "en": "One name short · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Потърсиха ме по-късно и задачата вече беше друга. Поправката остана видима, но приносът трябваше да бъде назован.",
+          "en": "They came back to me later and the task had changed. The fix was visible, but the contribution needed a name."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-share-credit",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-share-credit-a-check",
+    "version": 1,
+    "family": "life-working-together-share-credit",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Едно име по-малко · Проверка след време",
+      "en": "One name short · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът се беше променил. Довършихме разговора с нова уговорка. В друго представяне посочихме хората до задачите, които реално са поели.",
+          "en": "The answer had changed. We finished the conversation with a new understanding. In a later presentation we named people by the tasks they'd actually done."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-share-credit-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-share-credit-a-change",
+    "version": 1,
+    "family": "life-working-together-share-credit",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Едно име по-малко · След промяната",
+      "en": "One name short · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От разказа ми остана само един детайл. Точно той се оказа полезен. В друго представяне посочихме хората до задачите, които реално са поели.",
+          "en": "Only one detail of my story stuck. That was the one that turned out to help. In a later presentation we named people by the tasks they'd actually done."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-share-credit-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-share-credit-b-keep",
+    "version": 1,
+    "family": "life-working-together-share-credit",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Едно име по-малко · Какво запазих",
+      "en": "One name short · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Втората стъпка отне по-малко усилия, защото вече знаехме коя част вършим заедно. В друго представяне посочихме хората до задачите, които реално са поели.",
+          "en": "The second step took less effort because we knew what we were doing together. In a later presentation we named people by the tasks they'd actually done."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-share-credit-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-share-credit-b-share",
+    "version": 1,
+    "family": "life-working-together-share-credit",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Едно име по-малко · Следващият разговор",
+      "en": "One name short · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Научих какво е станало, когато другият човек сам ми разказа за избора си. В друго представяне посочихме хората до задачите, които реално са поели.",
+          "en": "I found out what happened when the other person chose to tell me about their decision. In a later presentation we named people by the tasks they'd actually done."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-share-credit-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-share-credit-c-return",
+    "version": 1,
+    "family": "life-working-together-share-credit",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Едно име по-малко · Развръзката",
+      "en": "One name short · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път успях да помогна навреме, защото първо чух каква е новата задача. В друго представяне посочихме хората до задачите, които реално са поели.",
+          "en": "This time I helped in time because I heard what the new task actually was first. In a later presentation we named people by the tasks they'd actually done."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-share-credit-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-share-credit-day",
+    "version": 1,
+    "family": "life-working-together-share-credit-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Име на гърба",
+      "en": "A name on the back"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На гърба на листа открих ръчно написано име, което липсваше отпред.",
+          "en": "A handwritten name on the back was missing from the front."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-odd-shelf",
+    "version": 1,
+    "family": "life-working-together-odd-shelf",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Разклатената преграда",
+      "en": "A loose divider"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една подвижна преграда се измества, когато слагаме предмети до нея.",
+          "en": "A movable divider shifts when things are placed against it."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с дребната повреда",
+          "en": "Start with the small fault"
+        },
+        "result": {
+          "bg": "Проверих коя е най-малката повреда, която мога да оправя.",
+          "en": "I checked for the smallest fault I could fix."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Поискай друг поглед",
+          "en": "Ask for a second look"
+        },
+        "result": {
+          "bg": "Показах проблема, за да чуя друго обяснение.",
+          "en": "I showed the problem so I could hear another explanation."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го настрана",
+          "en": "Set it aside"
+        },
+        "result": {
+          "bg": "Извадих го от употреба за известно време.",
+          "en": "I stopped using it for a while."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed",
+      "workTracks": [
+        "logistics",
+        "industry",
+        "service"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-odd-shelf-again",
+    "version": 1,
+    "family": "life-working-together-odd-shelf",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Разклатената преграда · Нов опит",
+      "en": "A loose divider · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към поправката при първия признак, че нещо още не е наред. При празен рафт преградата изглеждаше съвсем здрава.",
+          "en": "I returned to the repair at the first sign that something was still wrong. The divider looked fine with an empty shelf."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Виж как издържа",
+          "en": "See how it holds up"
+        },
+        "result": {
+          "bg": "Проверих колко издържа поправката при обичайно ползване.",
+          "en": "I checked how the repair held up in ordinary use."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Обнови само вложката",
+          "en": "Replace only the insert"
+        },
+        "result": {
+          "bg": "Подмених износената част и запазих останалото.",
+          "en": "I replaced the worn part and kept the rest."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-odd-shelf",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-odd-shelf-talk",
+    "version": 1,
+    "family": "life-working-together-odd-shelf",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Разклатената преграда · Друг поглед",
+      "en": "A loose divider · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От чуждото обяснение запомних къде да погледна първо. Проблемът се появяваше, когато натоварването не е в средата.",
+          "en": "The explanation I'd been given told me where to look first. The problem appeared with a load away from the centre."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Покажи какво си научил",
+          "en": "Show what you learned"
+        },
+        "result": {
+          "bg": "Показах извода си с една видима подробност.",
+          "en": "I showed what I'd learnt using one visible detail."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши следващата проверка",
+          "en": "Describe the next check"
+        },
+        "result": {
+          "bg": "Отбелязах кое ще трябва да се провери при ново износване.",
+          "en": "I noted what should be checked when it wore again."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-odd-shelf",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-odd-shelf-wait",
+    "version": 1,
+    "family": "life-working-together-odd-shelf",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Разклатената преграда · Отложеното решение",
+      "en": "A loose divider · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Докато го нямаше, усетих точно за какво ми липсва. До поправката оставихме рафта свободен.",
+          "en": "With it gone, I noticed exactly what I'd missed about it. Until it was fixed we left the shelf clear."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-odd-shelf",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-odd-shelf-a-check",
+    "version": 1,
+    "family": "life-working-together-odd-shelf",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Разклатената преграда · Проверка след време",
+      "en": "A loose divider · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Вече знаех при какво натоварване се появява проблемът и можех да го обясня ясно. Проверихме преградата при обичайното натоварване, преди да я върнем към работа.",
+          "en": "I now knew when the fault showed up in use and could explain it clearly. We checked the divider with its normal load before using it again."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-odd-shelf-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-odd-shelf-a-change",
+    "version": 1,
+    "family": "life-working-together-odd-shelf",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Разклатената преграда · След промяната",
+      "en": "A loose divider · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Подменената част стана мярка за следващата. Запазих формата, която пасваше. Проверихме преградата при обичайното натоварване, преди да я върнем към работа.",
+          "en": "The replacement became a pattern for the next one. I kept the shape that fitted. We checked the divider with its normal load before using it again."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-odd-shelf-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-odd-shelf-b-keep",
+    "version": 1,
+    "family": "life-working-together-odd-shelf",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Разклатената преграда · Какво запазих",
+      "en": "A loose divider · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой разпозна същия признак и ме попита откъде да започне. Проверихме преградата при обичайното натоварване, преди да я върнем към работа.",
+          "en": "Someone recognised the same sign and asked me where to start. We checked the divider with its normal load before using it again."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-odd-shelf-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-odd-shelf-b-share",
+    "version": 1,
+    "family": "life-working-together-odd-shelf",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Разклатената преграда · Следващият разговор",
+      "en": "A loose divider · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Бележката показа какво се е променило след последното ползване. Проверихме преградата при обичайното натоварване, преди да я върнем към работа.",
+          "en": "The note showed what had changed since it was last used. We checked the divider with its normal load before using it again."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-odd-shelf-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-odd-shelf-c-return",
+    "version": 1,
+    "family": "life-working-together-odd-shelf",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Разклатената преграда · Развръзката",
+      "en": "A loose divider · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За следващо ползване си осигурих заместител за онова, което наистина ми трябваше. Проверихме преградата при обичайното натоварване, преди да я върнем към работа.",
+          "en": "The next time I needed it, I found a replacement for the part that mattered to me. We checked the divider with its normal load before using it again."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-odd-shelf-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-odd-shelf-day",
+    "version": 1,
+    "family": "life-working-together-odd-shelf-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Колелце без следа",
+      "en": "A wheel with no mark"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Едното колело мина през праха, без да остави линия.",
+          "en": "One wheel went through the dust without leaving a line."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-reply-delay",
+    "version": 1,
+    "family": "life-working-together-reply-delay",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Отговор до края на деня",
+      "en": "An answer by day's end"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Два въпроса имат срок днес, но единият чака отговор отвън.",
+          "en": "Two questions are due today, but one depends on a reply from outside."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Попитай какво е важно",
+          "en": "Ask what matters"
+        },
+        "result": {
+          "bg": "Попитах каква част от случката е най-важна за другия човек.",
+          "en": "I asked which part of the situation mattered most to the other person."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи помощ за едно нещо",
+          "en": "Offer help with one thing"
+        },
+        "result": {
+          "bg": "Предложих да поема една конкретна част.",
+          "en": "I offered to take on one specific part."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай да те потърсят",
+          "en": "Wait to be asked"
+        },
+        "result": {
+          "bg": "Оставих възможност да ме потърсят след разговора.",
+          "en": "I made it clear they could come back to me later."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed",
+      "workTracks": [
+        "office",
+        "software",
+        "service",
+        "qa"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-reply-delay-again",
+    "version": 1,
+    "family": "life-working-together-reply-delay",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Отговор до края на деня · Нов опит",
+      "en": "An answer by day's end · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия ни разговор се сетих за отговора, преди да давам съвет. Можехме да дадем поне междинно уточнение.",
+          "en": "At our next conversation I remembered the answer before offering advice. We could give at least a partial clarification."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Попитай отново",
+          "en": "Ask again"
+        },
+        "result": {
+          "bg": "Проверих дали отговорът е същият след изминалото време.",
+          "en": "I checked whether the answer had changed over time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сподели собствен опит",
+          "en": "Share your own experience"
+        },
+        "result": {
+          "bg": "Разказах накратко как аз се справих с близка ситуация.",
+          "en": "I briefly told them how I'd handled a similar situation."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-reply-delay",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-reply-delay-talk",
+    "version": 1,
+    "family": "life-working-together-reply-delay",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Отговор до края на деня · Друг поглед",
+      "en": "An answer by day's end · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От първата помощ се видя кое наистина трябваше да свършим заедно. Никой не беше казал какво точно чакаме.",
+          "en": "The first bit of help showed us what actually needed two people. Nobody had stated exactly what we were waiting for."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Бъди насреща за втори път",
+          "en": "Offer to help again"
+        },
+        "result": {
+          "bg": "Предложих помощ само за следващата ясна стъпка.",
+          "en": "I offered help only with the next clear step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Предай наученото",
+          "en": "Pass on what you learned"
+        },
+        "result": {
+          "bg": "Споделих какво вече знам и оставих прекия избор на другия човек.",
+          "en": "I shared what I knew and left the actual choice to the other person."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-reply-delay",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-reply-delay-wait",
+    "version": 1,
+    "family": "life-working-together-reply-delay",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Отговор до края на деня · Отложеното решение",
+      "en": "An answer by day's end · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Потърсиха ме по-късно и задачата вече беше друга. Отговорът отвън пристигна след първото предаване.",
+          "en": "They came back to me later and the task had changed. The outside reply arrived after the first handover."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-reply-delay",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-reply-delay-a-check",
+    "version": 1,
+    "family": "life-working-together-reply-delay",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Отговор до края на деня · Проверка след време",
+      "en": "An answer by day's end · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът се беше променил. Довършихме разговора с нова уговорка. След това въпросът и зависимостта му стояха в едно съобщение.",
+          "en": "The answer had changed. We finished the conversation with a new understanding. After that the question and its dependency were in the same message."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-reply-delay-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-reply-delay-a-change",
+    "version": 1,
+    "family": "life-working-together-reply-delay",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Отговор до края на деня · След промяната",
+      "en": "An answer by day's end · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От разказа ми остана само един детайл. Точно той се оказа полезен. След това въпросът и зависимостта му стояха в едно съобщение.",
+          "en": "Only one detail of my story stuck. That was the one that turned out to help. After that the question and its dependency were in the same message."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-reply-delay-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-reply-delay-b-keep",
+    "version": 1,
+    "family": "life-working-together-reply-delay",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Отговор до края на деня · Какво запазих",
+      "en": "An answer by day's end · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Втората стъпка отне по-малко усилия, защото вече знаехме коя част вършим заедно. След това въпросът и зависимостта му стояха в едно съобщение.",
+          "en": "The second step took less effort because we knew what we were doing together. After that the question and its dependency were in the same message."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-reply-delay-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-reply-delay-b-share",
+    "version": 1,
+    "family": "life-working-together-reply-delay",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Отговор до края на деня · Следващият разговор",
+      "en": "An answer by day's end · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Научих какво е станало, когато другият човек сам ми разказа за избора си. След това въпросът и зависимостта му стояха в едно съобщение.",
+          "en": "I found out what happened when the other person chose to tell me about their decision. After that the question and its dependency were in the same message."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-reply-delay-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-reply-delay-c-return",
+    "version": 1,
+    "family": "life-working-together-reply-delay",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Отговор до края на деня · Развръзката",
+      "en": "An answer by day's end · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път успях да помогна навреме, защото първо чух каква е новата задача. След това въпросът и зависимостта му стояха в едно съобщение.",
+          "en": "This time I helped in time because I heard what the new task actually was first. After that the question and its dependency were in the same message."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-reply-delay-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-reply-delay-day",
+    "version": 1,
+    "family": "life-working-together-reply-delay-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Плик от вчера",
+      "en": "Yesterday's envelope"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На плика имаше две дати, написани с различно мастило.",
+          "en": "Two dates were written on the envelope in different inks."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-clear-one-line",
+    "version": 1,
+    "family": "life-working-together-clear-one-line",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Ред вместо таблица",
+      "en": "A line instead of a table"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извън екипа искат едно изречение, а ние имаме започната таблица.",
+          "en": "People outside the team want one sentence while we've started a whole table."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с малка проба",
+          "en": "Start with a small trial"
+        },
+        "result": {
+          "bg": "Направих първо малка проба.",
+          "en": "I started with a small trial."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Покани някого да опита",
+          "en": "Invite someone to try"
+        },
+        "result": {
+          "bg": "Предложих да опитаме заедно и да разменим ролите си.",
+          "en": "I suggested trying it together and swapping roles."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Наблюдавай",
+          "en": "Watch instead"
+        },
+        "result": {
+          "bg": "Оставих другите да продължат и гледах как се справят.",
+          "en": "I let the others carry on and watched how they did it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed",
+      "workTracks": [
+        "office",
+        "culture",
+        "software",
+        "qa"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-clear-one-line-again",
+    "version": 1,
+    "family": "life-working-together-clear-one-line",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Ред вместо таблица · Нов опит",
+      "en": "A line instead of a table · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато опитах втори път, първата проба ми показа къде да започна. Първата таблица скри въпроса във втората колона.",
+          "en": "When I tried again, the first trial showed me where to start. The first table buried the question in the second column."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Поправи слабата част",
+          "en": "Fix the weak part"
+        },
+        "result": {
+          "bg": "Запазих това, което работеше, и донаправих слабата част.",
+          "en": "I kept what worked and reworked the weak bit."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опитай по-кратко",
+          "en": "Try a simpler version"
+        },
+        "result": {
+          "bg": "Премахнах една стъпка и проверих дали резултатът държи.",
+          "en": "I dropped one step and checked whether the result held up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-clear-one-line",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-clear-one-line-talk",
+    "version": 1,
+    "family": "life-working-together-clear-one-line",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Ред вместо таблица · Друг поглед",
+      "en": "A line instead of a table · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От общия опит най-ясно помня как си разменихме задачите. Думите за изключенията отнеха повече място от самия отговор.",
+          "en": "In the shared attempt, what I remember best is how we switched jobs. The wording for exceptions took more room than the answer."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Разделете работата",
+          "en": "Divide the work"
+        },
+        "result": {
+          "bg": "Оставихме по две задачи, които всеки да може да довърши сам.",
+          "en": "We left each person with a couple of jobs they could finish on their own."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Научи чуждата роля",
+          "en": "Learn the other role"
+        },
+        "result": {
+          "bg": "Разменихме местата за целия опит, за да видя какво изпускам.",
+          "en": "We swapped places for the whole attempt so I could see what I was missing."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-clear-one-line",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-clear-one-line-wait",
+    "version": 1,
+    "family": "life-working-together-clear-one-line",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Ред вместо таблица · Отложеното решение",
+      "en": "A line instead of a table · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "После попаднах на човек, който се опитваше за първи път. При първото изпращане получиха заглавието, но не и контекста.",
+          "en": "Later I met someone who was trying it for the first time. The first send delivered the heading without the context."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-clear-one-line",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-clear-one-line-a-check",
+    "version": 1,
+    "family": "life-working-together-clear-one-line",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Ред вместо таблица · Проверка след време",
+      "en": "A line instead of a table · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Слабата част вече издържаше. За следващия опит показах точно къде се беше наложила промяната. Следващият отговор започна с това, какво означава за човека отсреща.",
+          "en": "The weak part now held up. On the next attempt I showed exactly where the change had been needed. The next answer began with what it meant for the person receiving it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-clear-one-line-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-clear-one-line-a-change",
+    "version": 1,
+    "family": "life-working-together-clear-one-line",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Ред вместо таблица · След промяната",
+      "en": "A line instead of a table · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Краткият вариант стигна за този път. За първи път можах да го повторя, без да поглеждам указанията. Следващият отговор започна с това, какво означава за човека отсреща.",
+          "en": "The shorter version was enough that time. For the first time I could repeat it without looking at the instructions. The next answer began with what it meant for the person receiving it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-clear-one-line-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-clear-one-line-b-keep",
+    "version": 1,
+    "family": "life-working-together-clear-one-line",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Ред вместо таблица · Какво запазих",
+      "en": "A line instead of a table · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Уговореното разделение помогна, когато времето за обща работа намаля. Следващият отговор започна с това, какво означава за човека отсреща.",
+          "en": "The split we agreed on helped when we had less time to work together. The next answer began with what it meant for the person receiving it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-clear-one-line-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-clear-one-line-b-share",
+    "version": 1,
+    "family": "life-working-together-clear-one-line",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Ред вместо таблица · Следващият разговор",
+      "en": "A line instead of a table · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След размяната ми беше по-лесно да позная кога другият човек има нужда от помощ. Следващият отговор започна с това, какво означава за човека отсреща.",
+          "en": "After swapping roles I was better at spotting when the other person needed help. The next answer began with what it meant for the person receiving it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-clear-one-line-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-clear-one-line-c-return",
+    "version": 1,
+    "family": "life-working-together-clear-one-line",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Ред вместо таблица · Развръзката",
+      "en": "A line instead of a table · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах само началото. Останалата част вече беше работа на човека, който опитваше. Следващият отговор започна с това, какво означава за човека отсреща.",
+          "en": "I showed just the start. The rest was up to the person trying it. The next answer began with what it meant for the person receiving it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-clear-one-line-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-clear-one-line-day",
+    "version": 1,
+    "family": "life-working-together-clear-one-line-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Празна скоба",
+      "en": "An empty bracket"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Намерих празни скоби в тефтера си, оставени по средата на изречение.",
+          "en": "I found empty brackets in the middle of a sentence in my notebook."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-old-procedure",
+    "version": 1,
+    "family": "life-working-together-old-procedure",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Листът от преди промяната",
+      "en": "The sheet from before the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В папката има стар лист, който показва действителната причина за едно правило.",
+          "en": "A folder contains an old sheet showing the real reason for a rule."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Запази подробност",
+          "en": "Keep a detail"
+        },
+        "result": {
+          "bg": "Запазих една подробност, по която да позная случката.",
+          "en": "I kept one detail that would bring the moment back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи общ спомен",
+          "en": "Suggest a shared memory"
+        },
+        "result": {
+          "bg": "Поисках да чуя коя подробност другите биха запазили.",
+          "en": "I asked which detail the others would keep."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Преживей момента",
+          "en": "Enjoy the moment"
+        },
+        "result": {
+          "bg": "Минах през случката, без да прибирам нищо за спомен.",
+          "en": "I went through the moment without keeping a memento."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-old-procedure-again",
+    "version": 1,
+    "family": "life-working-together-old-procedure",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Листът от преди промяната · Нов опит",
+      "en": "The sheet from before the change · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извадих запазеното, когато споменът вече беше избледнял. Част от първоначалната ситуация вече не съществуваше.",
+          "en": "I took out what I'd kept once the memory had faded. Part of the original situation no longer existed."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави обяснение",
+          "en": "Add a note"
+        },
+        "result": {
+          "bg": "Прибавих обяснение откъде е запазеното.",
+          "en": "I added a note saying where it came from."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Направи друг спомен",
+          "en": "Make a new memento"
+        },
+        "result": {
+          "bg": "Използвах подробността като начало за нов спомен.",
+          "en": "I used the detail as the beginning of a new memory."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-old-procedure",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-old-procedure-talk",
+    "version": 1,
+    "family": "life-working-together-old-procedure",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Листът от преди промяната · Друг поглед",
+      "en": "The sheet from before the change · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попитах отново за общия спомен и историите ни се разминаха. Друг човек помнеше какво ставаше, когато правилото липсваше.",
+          "en": "I asked again about our shared memory, and our stories differed. Someone else remembered what happened before the rule existed."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Съхранете и двете версии",
+          "en": "Keep both versions"
+        },
+        "result": {
+          "bg": "Оставихме двата разказа един до друг.",
+          "en": "We kept the two accounts side by side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Уговори лична граница",
+          "en": "Agree on a private part"
+        },
+        "result": {
+          "bg": "Уточнихме кое от случката искаме да остане само между нас.",
+          "en": "We agreed which part of the moment should stay between us."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-old-procedure",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-old-procedure-wait",
+    "version": 1,
+    "family": "life-working-together-old-procedure",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Листът от преди промяната · Отложеното решение",
+      "en": "The sheet from before the change · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чух описание на нещо подобно и случката ми се върна. Старият лист остана полезен само за историята на решението.",
+          "en": "I heard a description of something similar and the moment came back to me. The old sheet stayed useful only as a record of the decision."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-old-procedure",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-old-procedure-a-check",
+    "version": 1,
+    "family": "life-working-together-old-procedure",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Листът от преди промяната · Проверка след време",
+      "en": "The sheet from before the change · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато споменът пак избледня, обяснението ме върна точно към тази случка. В новото описание оставихме кратка бележка за произхода на правилото.",
+          "en": "When the memory faded again, the note took me straight back to that moment. In the new description we kept a short note explaining where the rule came from."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-old-procedure-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-old-procedure-a-change",
+    "version": 1,
+    "family": "life-working-together-old-procedure",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Листът от преди промяната · След промяната",
+      "en": "The sheet from before the change · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новият спомен вече имаше собствен разказ и можех да го отлича от първия. В новото описание оставихме кратка бележка за произхода на правилото.",
+          "en": "The new memory now had a story of its own. I could tell it apart from the first one. In the new description we kept a short note explaining where the rule came from."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-old-procedure-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-old-procedure-b-keep",
+    "version": 1,
+    "family": "life-working-together-old-procedure",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Листът от преди промяната · Какво запазих",
+      "en": "The sheet from before the change · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След време и двата разказа още бяха там. Разликата се беше превърнала в любимата ми част. В новото описание оставихме кратка бележка за произхода на правилото.",
+          "en": "Both accounts were still there much later. The difference had become my favourite part. In the new description we kept a short note explaining where the rule came from."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-old-procedure-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-old-procedure-b-share",
+    "version": 1,
+    "family": "life-working-together-old-procedure",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Листът от преди промяната · Следващият разговор",
+      "en": "The sheet from before the change · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато някой поиска да чуе цялата история, разказах само уговореното. В новото описание оставихме кратка бележка за произхода на правилото.",
+          "en": "When someone asked for the whole story, I told only what we'd agreed on. In the new description we kept a short note explaining where the rule came from."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-old-procedure-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-old-procedure-c-return",
+    "version": 1,
+    "family": "life-working-together-old-procedure",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Листът от преди промяната · Развръзката",
+      "en": "The sheet from before the change · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът се появи отново, докато разказвах на човек, който тогава не беше там. В новото описание оставихме кратка бележка за произхода на правилото.",
+          "en": "The memory came back again as I told someone who hadn't been there. In the new description we kept a short note explaining where the rule came from."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-old-procedure-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-old-procedure-day",
+    "version": 1,
+    "family": "life-working-together-old-procedure-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Освободен рафт",
+      "en": "A cleared shelf"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След като прибрахме папките се показа светла черта на стената.",
+          "en": "After the folders were moved a light line showed on the wall."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-working-together-tiny-preview",
+    "version": 1,
+    "family": "life-working-together-tiny-preview",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Невидимата част в края",
+      "en": "The hidden bit at the end"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При преглед на работата малка част изчезва, ако се гледа под определен ъгъл.",
+          "en": "A small part of the work disappears from view under a particular angle."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-working-together-tiny-preview-again",
+    "version": 1,
+    "family": "life-working-together-tiny-preview",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Невидимата част в края · Нов опит",
+      "en": "The hidden bit at the end · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Светлината падаше различно върху последните два сантиметра.",
+          "en": "I went back for a closer look when I had more time. The last couple of centimetres caught the light differently."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-tiny-preview",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-tiny-preview-talk",
+    "version": 1,
+    "family": "life-working-together-tiny-preview",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Невидимата част в края · Друг поглед",
+      "en": "The hidden bit at the end · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. За човек на друго място липсващата част беше съвсем видима.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. From elsewhere the missing part was fully visible."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-tiny-preview",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-tiny-preview-wait",
+    "version": 1,
+    "family": "life-working-together-tiny-preview",
+    "topic": "work",
+    "minAge": 22,
+    "maxAge": 91,
+    "title": {
+      "bg": "Невидимата част в края · Отложеното решение",
+      "en": "The hidden bit at the end · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. Оказа се полезно предметът да бъде показан и откъм гърба.",
+          "en": "The memory came back when I passed that way again. It turned out to be useful to show the object from behind as well."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-tiny-preview",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-tiny-preview-a-check",
+    "version": 1,
+    "family": "life-working-together-tiny-preview",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Невидимата част в края · Проверка след време",
+      "en": "The hidden bit at the end · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. След този случай прегледах видимата част от две позиции.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. After that I checked how the information came across from two positions."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-tiny-preview-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-tiny-preview-a-change",
+    "version": 1,
+    "family": "life-working-together-tiny-preview",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Невидимата част в края · След промяната",
+      "en": "The hidden bit at the end · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. След този случай прегледах видимата част от две позиции.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. After that I checked how the information came across from two positions."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-tiny-preview-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-tiny-preview-b-keep",
+    "version": 1,
+    "family": "life-working-together-tiny-preview",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Невидимата част в края · Какво запазих",
+      "en": "The hidden bit at the end · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. След този случай прегледах видимата част от две позиции.",
+          "en": "I wrote down what I could confirm and left the rest as a question. After that I checked how the information came across from two positions."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-tiny-preview-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-tiny-preview-b-share",
+    "version": 1,
+    "family": "life-working-together-tiny-preview",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Невидимата част в края · Следващият разговор",
+      "en": "The hidden bit at the end · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. След този случай прегледах видимата част от две позиции.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. After that I checked how the information came across from two positions."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-tiny-preview-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-tiny-preview-c-return",
+    "version": 1,
+    "family": "life-working-together-tiny-preview",
+    "topic": "work",
+    "minAge": 25,
+    "maxAge": 94,
+    "title": {
+      "bg": "Невидимата част в края · Развръзката",
+      "en": "The hidden bit at the end · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. След този случай прегледах видимата част от две позиции.",
+          "en": "By then I could show someone where to look without spoiling the surprise. After that I checked how the information came across from two positions."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-working-together-tiny-preview-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-working-together-tiny-preview-day",
+    "version": 1,
+    "family": "life-working-together-tiny-preview-day",
+    "topic": "work",
+    "minAge": 20,
+    "maxAge": 66,
+    "title": {
+      "bg": "Неравна найлонова лента",
+      "en": "Uneven plastic tape"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Краят на лентата остана назъбен след отрязването.",
+          "en": "The edge of the tape stayed jagged after cutting."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  }
+]

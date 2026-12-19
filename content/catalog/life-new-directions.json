@@ -1,0 +1,6818 @@
+[
+  {
+    "id": "life-new-directions-learning-route",
+    "version": 1,
+    "family": "life-new-directions-learning-route",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Нов път на познат ден",
+      "en": "A new route on a familiar day"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Мога да стигна до заниманието си по два маршрута и вече не избирам само най-късия.",
+          "en": "I can reach my activity by two routes and no longer choose only the shortest."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-learning-route-again",
+    "version": 1,
+    "family": "life-new-directions-learning-route",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Нов път на познат ден · Нов опит",
+      "en": "A new route on a familiar day · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. Едната улица има място да спра, но навес няма никъде.",
+          "en": "At the next decision I checked whether the first difference still mattered. One street has somewhere to rest but no shelter."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-learning-route",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-learning-route-talk",
+    "version": 1,
+    "family": "life-new-directions-learning-route",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Нов път на познат ден · Друг поглед",
+      "en": "A new route on a familiar day · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. Другият път минава край магазин, където често срещам познати.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. The other passes a shop where I often see people I know."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-learning-route",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-learning-route-wait",
+    "version": 1,
+    "family": "life-new-directions-learning-route",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Нов път на познат ден · Отложеното решение",
+      "en": "A new route on a familiar day · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. При дъжд покритата част се оказа по-важна от времето.",
+          "en": "The current option lasted longer than I'd expected. In the rain the covered stretch mattered more than the time."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-learning-route",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-learning-route-a-check",
+    "version": 1,
+    "family": "life-new-directions-learning-route",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Нов път на познат ден · Проверка след време",
+      "en": "A new route on a familiar day · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. Сега избирам маршрут и според това как искам да започне денят.",
+          "en": "When my day got busier, the time comparison mattered more. Now I choose a route partly by how I want the day to begin."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-learning-route-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-learning-route-a-change",
+    "version": 1,
+    "family": "life-new-directions-learning-route",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Нов път на познат ден · След промяната",
+      "en": "A new route on a familiar day · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. Сега избирам маршрут и според това как искам да започне денят.",
+          "en": "The first requirement was enough to rule out one of the options. Now I choose a route partly by how I want the day to begin."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-learning-route-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-learning-route-b-keep",
+    "version": 1,
+    "family": "life-new-directions-learning-route",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Нов път на познат ден · Какво запазих",
+      "en": "A new route on a familiar day · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. Сега избирам маршрут и според това как искам да започне денят.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. Now I choose a route partly by how I want the day to begin."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-learning-route-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-learning-route-b-share",
+    "version": 1,
+    "family": "life-new-directions-learning-route",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Нов път на познат ден · Следващият разговор",
+      "en": "A new route on a familiar day · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. Сега избирам маршрут и според това как искам да започне денят.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. Now I choose a route partly by how I want the day to begin."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-learning-route-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-learning-route-c-return",
+    "version": 1,
+    "family": "life-new-directions-learning-route",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Нов път на познат ден · Развръзката",
+      "en": "A new route on a familiar day · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. Сега избирам маршрут и според това как искам да започне денят.",
+          "en": "I changed options only when I could say what no longer worked for me. Now I choose a route partly by how I want the day to begin."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-learning-route-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-learning-route-day",
+    "version": 1,
+    "family": "life-new-directions-learning-route-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Обърнат часовник",
+      "en": "A turned clock"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В стъклото на автобуса часовникът изглеждаше обърнат на друг час.",
+          "en": "The bus glass reflected the clock as a different hour."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-first-new-skill",
+    "version": 1,
+    "family": "life-new-directions-first-new-skill",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Да започна пак отначало",
+      "en": "Starting over as a beginner"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На отворено занимание не знам първата очевидна стъпка и ми се иска да попитам.",
+          "en": "In an open class I don't know the obvious first step and want to ask."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покажи как се започва",
+          "en": "Show how to start"
+        },
+        "result": {
+          "bg": "Показах първата стъпка, а после оставих другите да опитат.",
+          "en": "I showed the first step and then let the others try it."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Остави кратко упътване",
+          "en": "Leave short instructions"
+        },
+        "result": {
+          "bg": "Описах една стъпка и отбелязах къде може да възникне въпрос.",
+          "en": "I described one step and marked where a question might come up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави да опитат сами",
+          "en": "Let them try on their own"
+        },
+        "result": {
+          "bg": "Изчаках да видя как ще започнат по свой начин.",
+          "en": "I waited to see how they would begin in their own way."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-first-new-skill-again",
+    "version": 1,
+    "family": "life-new-directions-first-new-skill",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Да започна пак отначало · Нов опит",
+      "en": "Starting over as a beginner · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия опит сравних моята първа стъпка с тяхната. По-късият пример пропускаше точно онова, което не разбирам.",
+          "en": "On the next attempt I compared my first step with theirs. The shorter example skipped exactly what I didn't understand."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай по техния начин",
+          "en": "Try their way"
+        },
+        "result": {
+          "bg": "Повторих началото, използвайки чуждия начин.",
+          "en": "I repeated the start using their method."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Покажи кога грешката се вижда",
+          "en": "Show when the mistake appears"
+        },
+        "result": {
+          "bg": "Посочих момента, в който грешката вече личи.",
+          "en": "I pointed out the point at which the mistake becomes visible."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-new-skill",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-new-skill-talk",
+    "version": 1,
+    "family": "life-new-directions-first-new-skill",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Да започна пак отначало · Друг поглед",
+      "en": "Starting over as a beginner · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към упътването, когато някой поиска уточнение. Опитът на друг човек ми показа един по-бавен подход.",
+          "en": "I went back to the instructions when someone asked what I'd meant. Someone else's attempt showed me a slower approach."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави пример",
+          "en": "Add an example"
+        },
+        "result": {
+          "bg": "Допълних упътването с малък пример.",
+          "en": "I added a small example to the instructions."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Съкрати упътването",
+          "en": "Shorten the instructions"
+        },
+        "result": {
+          "bg": "Махнах онова, което вече ставаше ясно от самия опит.",
+          "en": "I removed what was already clear from trying it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-new-skill",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-new-skill-wait",
+    "version": 1,
+    "family": "life-new-directions-first-new-skill",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Да започна пак отначало · Отложеното решение",
+      "en": "Starting over as a beginner · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Техният начин се оказа различен и ми даде работа, която не ми беше хрумвала. Най-лесно беше да опитам преди да видя готовия резултат.",
+          "en": "Their way turned out to be different and gave me a job I hadn't considered. It was easiest to try before seeing the finished result."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-new-skill",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-new-skill-a-check",
+    "version": 1,
+    "family": "life-new-directions-first-new-skill",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Да започна пак отначало · Проверка след време",
+      "en": "Starting over as a beginner · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Все още използвах чуждия начин, когато трябваше да започна набързо. После показах началото на човек, който имаше същия въпрос.",
+          "en": "I still used their way when I needed to get started quickly. Later I showed the beginning to someone with the same question."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-new-skill-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-new-skill-a-change",
+    "version": 1,
+    "family": "life-new-directions-first-new-skill",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Да започна пак отначало · След промяната",
+      "en": "Starting over as a beginner · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Един човек разпозна грешката навреме и сам показа момента на следващия. После показах началото на човек, който имаше същия въпрос.",
+          "en": "Someone recognised the mistake in time and showed the next person where to see it. Later I showed the beginning to someone with the same question."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-new-skill-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-new-skill-b-keep",
+    "version": 1,
+    "family": "life-new-directions-first-new-skill",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Да започна пак отначало · Какво запазих",
+      "en": "Starting over as a beginner · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При нов въпрос се върнахме към примера, затова беше лесно да обясним къде се разминаваме. После показах началото на човек, който имаше същия въпрос.",
+          "en": "When there was another question we went back to the example, and it was easy to explain where we disagreed. Later I showed the beginning to someone with the same question."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-new-skill-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-new-skill-b-share",
+    "version": 1,
+    "family": "life-new-directions-first-new-skill",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Да започна пак отначало · Следващият разговор",
+      "en": "Starting over as a beginner · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След съкращението хората стигаха до въпроса, преди да изгубят желание да пробват. После показах началото на човек, който имаше същия въпрос.",
+          "en": "After the instructions were shortened, people got to the question before they lost interest in trying. Later I showed the beginning to someone with the same question."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-new-skill-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-new-skill-c-return",
+    "version": 1,
+    "family": "life-new-directions-first-new-skill",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Да започна пак отначало · Развръзката",
+      "en": "Starting over as a beginner · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Запомних различния начин и го предложих, когато първият не можеше да се използва. После показах началото на човек, който имаше същия въпрос.",
+          "en": "I remembered the different approach and suggested it when the first one couldn't be used. Later I showed the beginning to someone with the same question."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-new-skill-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-new-skill-day",
+    "version": 1,
+    "family": "life-new-directions-first-new-skill-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Нова гумичка",
+      "en": "A new eraser"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Купих гумичка с прави ъгли и дълго не ми се искаше да употребя първия.",
+          "en": "I got an eraser with square corners and didn't want to wear down the first one for ages."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-old-favour",
+    "version": 1,
+    "family": "life-new-directions-old-favour",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Сега аз да поема",
+      "en": "Now let me take it on"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По телефона с {{actor}} говорим за помощ, която някога получих и сега мога да върна по друг начин.",
+          "en": "On the phone {{actor}} and I discuss help I once received and can now return in a different way."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Попитай какво е важно",
+          "en": "Ask what matters"
+        },
+        "result": {
+          "bg": "Попитах каква част от случката е най-важна за другия човек.",
+          "en": "I asked which part of the situation mattered most to the other person."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи помощ за едно нещо",
+          "en": "Offer help with one thing"
+        },
+        "result": {
+          "bg": "Предложих да поема една конкретна част.",
+          "en": "I offered to take on one specific part."
+        },
+        "effect": {
+          "bond": 2
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай да те потърсят",
+          "en": "Wait to be asked"
+        },
+        "result": {
+          "bg": "Оставих възможност да ме потърсят след разговора.",
+          "en": "I made it clear they could come back to me later."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-old-favour-again",
+    "version": 1,
+    "family": "life-new-directions-old-favour",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Сега аз да поема · Нов опит",
+      "en": "Now let me take it on · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия ни разговор се сетих за отговора, преди да давам съвет. Сегашната нужда нямаше нищо общо със старата случка.",
+          "en": "At our next conversation I remembered the answer before offering advice. The present need had nothing to do with the old one."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Попитай отново",
+          "en": "Ask again"
+        },
+        "result": {
+          "bg": "Проверих дали отговорът е същият след изминалото време.",
+          "en": "I checked whether the answer had changed over time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сподели собствен опит",
+          "en": "Share your own experience"
+        },
+        "result": {
+          "bg": "Разказах накратко как аз се справих с близка ситуация.",
+          "en": "I briefly told them how I'd handled a similar situation."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-old-favour",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-old-favour-talk",
+    "version": 1,
+    "family": "life-new-directions-old-favour",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Сега аз да поема · Друг поглед",
+      "en": "Now let me take it on · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От първата помощ се видя кое наистина трябваше да свършим заедно. {{actor}} предпочете една ясна стъпка пред голямо обещание.",
+          "en": "The first bit of help showed us what actually needed two people. {{actor}} preferred one clear step to a big promise."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Бъди насреща за втори път",
+          "en": "Offer to help again"
+        },
+        "result": {
+          "bg": "Предложих помощ само за следващата ясна стъпка.",
+          "en": "I offered help only with the next clear step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Предай наученото",
+          "en": "Pass on what you learned"
+        },
+        "result": {
+          "bg": "Споделих какво вече знам и оставих прекия избор на другия човек.",
+          "en": "I shared what I knew and left the actual choice to the other person."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-old-favour",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-old-favour-wait",
+    "version": 1,
+    "family": "life-new-directions-old-favour",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Сега аз да поема · Отложеното решение",
+      "en": "Now let me take it on · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Потърсиха ме по-късно и задачата вече беше друга. Помощта стана възможна чак когато разбрах с какво точно мога да помогна.",
+          "en": "They came back to me later and the task had changed. I could only help once I understood exactly what I could do."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-old-favour",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-old-favour-a-check",
+    "version": 1,
+    "family": "life-new-directions-old-favour",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Сега аз да поема · Проверка след време",
+      "en": "Now let me take it on · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът се беше променил. Довършихме разговора с нова уговорка. Научих да помня услугата като връзка между хора, а не като сметка.",
+          "en": "The answer had changed. We finished the conversation with a new understanding. I learnt to remember a kindness as a connection, not a balance sheet."
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-old-favour-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-old-favour-a-change",
+    "version": 1,
+    "family": "life-new-directions-old-favour",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Сега аз да поема · След промяната",
+      "en": "Now let me take it on · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От разказа ми остана само един детайл. Точно той се оказа полезен. Научих да помня услугата като връзка между хора, а не като сметка.",
+          "en": "Only one detail of my story stuck. That was the one that turned out to help. I learnt to remember a kindness as a connection, not a balance sheet."
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-old-favour-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-old-favour-b-keep",
+    "version": 1,
+    "family": "life-new-directions-old-favour",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Сега аз да поема · Какво запазих",
+      "en": "Now let me take it on · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Втората стъпка отне по-малко усилия, защото вече знаехме коя част вършим заедно. Научих да помня услугата като връзка между хора, а не като сметка.",
+          "en": "The second step took less effort because we knew what we were doing together. I learnt to remember a kindness as a connection, not a balance sheet."
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-old-favour-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-old-favour-b-share",
+    "version": 1,
+    "family": "life-new-directions-old-favour",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Сега аз да поема · Следващият разговор",
+      "en": "Now let me take it on · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Научих какво е станало, когато другият човек сам ми разказа за избора си. Научих да помня услугата като връзка между хора, а не като сметка.",
+          "en": "I found out what happened when the other person chose to tell me about their decision. I learnt to remember a kindness as a connection, not a balance sheet."
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-old-favour-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-old-favour-c-return",
+    "version": 1,
+    "family": "life-new-directions-old-favour",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Сега аз да поема · Развръзката",
+      "en": "Now let me take it on · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път успях да помогна навреме, защото първо чух каква е новата задача. Научих да помня услугата като връзка между хора, а не като сметка.",
+          "en": "This time I helped in time because I heard what the new task actually was first. I learnt to remember a kindness as a connection, not a balance sheet."
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-old-favour-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-old-favour-day",
+    "version": 1,
+    "family": "life-new-directions-old-favour-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Чужд молив",
+      "en": "Someone else's pencil"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На заетия молив още личеше черта от мястото, където друг човек го държи.",
+          "en": "A borrowed pencil still showed where someone else held it."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-new-room",
+    "version": 1,
+    "family": "life-new-directions-new-room",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Светлина за четене",
+      "en": "Light for reading"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Искам да преместя мястото си за четене и сравнявам два ъгъла в една стая.",
+          "en": "I want to move where I read and compare two corners of a room."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-new-room-again",
+    "version": 1,
+    "family": "life-new-directions-new-room",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Светлина за четене · Нов опит",
+      "en": "Light for reading · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. В единия слънцето вечер падаше точно върху страницата.",
+          "en": "At the next decision I checked whether the first difference still mattered. Evening sunlight fell right on the page in one corner."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-new-room",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-new-room-talk",
+    "version": 1,
+    "family": "life-new-directions-new-room",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Светлина за четене · Друг поглед",
+      "en": "Light for reading · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. Другият беше по-тих, но по-тъмен при облачно време.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. The other was quieter but darker on cloudy days."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-new-room",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-new-room-wait",
+    "version": 1,
+    "family": "life-new-directions-new-room",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Светлина за четене · Отложеното решение",
+      "en": "Light for reading · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. За кратко четене и двете места стигаха.",
+          "en": "The current option lasted longer than I'd expected. For a short read either spot was enough."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-new-room",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-new-room-a-check",
+    "version": 1,
+    "family": "life-new-directions-new-room",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Светлина за четене · Проверка след време",
+      "en": "Light for reading · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. Вече държа по една лампа и по един стол за различните часове.",
+          "en": "When my day got busier, the time comparison mattered more. I now keep a lamp and a chair suited to different times."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-new-room-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-new-room-a-change",
+    "version": 1,
+    "family": "life-new-directions-new-room",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Светлина за четене · След промяната",
+      "en": "Light for reading · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. Вече държа по една лампа и по един стол за различните часове.",
+          "en": "The first requirement was enough to rule out one of the options. I now keep a lamp and a chair suited to different times."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-new-room-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-new-room-b-keep",
+    "version": 1,
+    "family": "life-new-directions-new-room",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Светлина за четене · Какво запазих",
+      "en": "Light for reading · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. Вече държа по една лампа и по един стол за различните часове.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. I now keep a lamp and a chair suited to different times."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-new-room-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-new-room-b-share",
+    "version": 1,
+    "family": "life-new-directions-new-room",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Светлина за четене · Следващият разговор",
+      "en": "Light for reading · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. Вече държа по една лампа и по един стол за различните часове.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. I now keep a lamp and a chair suited to different times."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-new-room-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-new-room-c-return",
+    "version": 1,
+    "family": "life-new-directions-new-room",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Светлина за четене · Развръзката",
+      "en": "Light for reading · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. Вече държа по една лампа и по един стол за различните часове.",
+          "en": "I changed options only when I could say what no longer worked for me. I now keep a lamp and a chair suited to different times."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-new-room-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-new-room-day",
+    "version": 1,
+    "family": "life-new-directions-new-room-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Сгъната страница",
+      "en": "A folded page"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една страница стоя сгъната седмица и се отвори сама, щом взех книгата.",
+          "en": "One page stayed folded for a week and opened by itself when I picked up the book."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-working-fewer",
+    "version": 1,
+    "family": "life-new-directions-working-fewer",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Часове само за едно нещо",
+      "en": "Hours for one thing"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За първи път разделям деня на време за задължения и време за мое занимание.",
+          "en": "For the first time I divide the day into time for obligations and time for an interest of my own."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Уговори точен момент",
+          "en": "Agree on a time"
+        },
+        "result": {
+          "bg": "Предложих конкретен момент и изчаках потвърждение.",
+          "en": "I suggested a specific time and waited for confirmation."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Опитай с малка уговорка",
+          "en": "Try a small arrangement"
+        },
+        "result": {
+          "bg": "Уговорих само първата стъпка и оставих останалото отворено.",
+          "en": "I arranged only the first step and left the rest open."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай промените",
+          "en": "Wait for things to change"
+        },
+        "result": {
+          "bg": "Оставих предложението за момент, в който условията са по-ясни.",
+          "en": "I saved my suggestion for when things were clearer."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-working-fewer-again",
+    "version": 1,
+    "family": "life-new-directions-working-fewer",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Часове само за едно нещо · Нов опит",
+      "en": "Hours for one thing · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващата уговорка проверих какво се случи в първия избран момент. Заетата сутрин оставяше следобеда разпокъсан на дребни паузи.",
+          "en": "At the next arrangement I checked what had happened at the first appointed time. The busy morning left the afternoon broken into short gaps."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави резервен час",
+          "en": "Add a fallback time"
+        },
+        "result": {
+          "bg": "Уговорихме и резервен час, който устройваше всички.",
+          "en": "We agreed on a fallback time that worked for everyone."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Промени началото",
+          "en": "Move the start"
+        },
+        "result": {
+          "bg": "Преместихме началото, за да оставим място за закъснения.",
+          "en": "We moved the start to allow for delays."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-working-fewer",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-working-fewer-talk",
+    "version": 1,
+    "family": "life-new-directions-working-fewer",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Часове само за едно нещо · Друг поглед",
+      "en": "Hours for one thing · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След малката първа стъпка вече знаех кое си заслужава да уговорим докрай. Преместването на една задача освободи цял час.",
+          "en": "After the small first step I knew which part was worth settling properly. Moving one task freed a full hour."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Довърши подробностите",
+          "en": "Settle the details"
+        },
+        "result": {
+          "bg": "Записахме кой какво поема за следващата стъпка.",
+          "en": "We noted who would take care of what for the next step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Остави гъвкав край",
+          "en": "Keep the ending flexible"
+        },
+        "result": {
+          "bg": "Запазихме общата цел и оставихме края да се реши на място.",
+          "en": "We kept the shared goal and decided to work out the ending on the spot."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-working-fewer",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-working-fewer-wait",
+    "version": 1,
+    "family": "life-new-directions-working-fewer",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Часове само за едно нещо · Отложеното решение",
+      "en": "Hours for one thing · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дойде нова възможност и пречката се оказа различна. Един край на седмицата остана без никаква уговорка.",
+          "en": "Another opportunity came up and the obstacle had changed. One end of the week was left completely open."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-working-fewer",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-working-fewer-a-check",
+    "version": 1,
+    "family": "life-new-directions-working-fewer",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Часове само за едно нещо · Проверка след време",
+      "en": "Hours for one thing · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Стигна се до резервния час. Този път никой не трябваше да гадае дали уговорката важи. После започнах да пазя целия час вместо да го разпилявам на две половини.",
+          "en": "We fell back on the second time. This time nobody had to guess whether the arrangement was still on. Then I began protecting the whole hour instead of splitting it into halves."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-working-fewer-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-working-fewer-a-change",
+    "version": 1,
+    "family": "life-new-directions-working-fewer",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Часове само за едно нещо · След промяната",
+      "en": "Hours for one thing · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новото начало свърши работа. Използвахме освободеното време за нещо, което преди все отпадаше. После започнах да пазя целия час вместо да го разпилявам на две половини.",
+          "en": "The new start worked. We used the extra time for something we'd always had to drop before. Then I began protecting the whole hour instead of splitting it into halves."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-working-fewer-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-working-fewer-b-keep",
+    "version": 1,
+    "family": "life-new-directions-working-fewer",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Часове само за едно нещо · Какво запазих",
+      "en": "Hours for one thing · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато задачите се разместиха, списъкът показа точно коя от тях още няма човек. После започнах да пазя целия час вместо да го разпилявам на две половини.",
+          "en": "When the jobs shifted, the list showed exactly which one still had no one assigned. Then I began protecting the whole hour instead of splitting it into halves."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-working-fewer-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-working-fewer-b-share",
+    "version": 1,
+    "family": "life-new-directions-working-fewer",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Часове само за едно нещо · Следващият разговор",
+      "en": "Hours for one thing · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Накрая сменихме решението на място. Това беше възможно, защото всички помнеха общата цел. После започнах да пазя целия час вместо да го разпилявам на две половини.",
+          "en": "We changed the decision on the spot. It worked because everyone remembered the shared goal. Then I began protecting the whole hour instead of splitting it into halves."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-working-fewer-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-working-fewer-c-return",
+    "version": 1,
+    "family": "life-new-directions-working-fewer",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Часове само за едно нещо · Развръзката",
+      "en": "Hours for one thing · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към предложението едва когато разбрах кое е променило условията. После започнах да пазя целия час вместо да го разпилявам на две половини.",
+          "en": "I picked up the suggestion again only after I understood what had changed the conditions. Then I began protecting the whole hour instead of splitting it into halves."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-working-fewer-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-working-fewer-day",
+    "version": 1,
+    "family": "life-new-directions-working-fewer-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Оставащият ден",
+      "en": "The day still blank"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В календара един правоъгълник остана празен между два плътно изписани.",
+          "en": "One calendar square stayed blank between two densely written ones."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-small-garden",
+    "version": 1,
+    "family": "life-new-directions-small-garden",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Къде се топи сланата",
+      "en": "Where the frost melts"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На познато място сланата се топи в различен ред на две съседни лехи.",
+          "en": "In a familiar spot the frost melts in a different order on neighbouring beds."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-small-garden-again",
+    "version": 1,
+    "family": "life-new-directions-small-garden",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Къде се топи сланата · Нов опит",
+      "en": "Where the frost melts · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Слънцето стигна първо до по-ниския край.",
+          "en": "I went back for a closer look when I had more time. The sun reached the lower end first."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-small-garden",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-small-garden-talk",
+    "version": 1,
+    "family": "life-new-directions-small-garden",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Къде се топи сланата · Друг поглед",
+      "en": "Where the frost melts · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. Топлият камък остави суха линия до лехата.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. A warm stone left a dry line alongside the bed."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-small-garden",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-small-garden-wait",
+    "version": 1,
+    "family": "life-new-directions-small-garden",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Къде се топи сланата · Отложеното решение",
+      "en": "Where the frost melts · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. Лехата на сянка остана почти бяла и следобед.",
+          "en": "The memory came back when I passed that way again. The shaded bed stayed nearly white in the afternoon."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-small-garden",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-small-garden-a-check",
+    "version": 1,
+    "family": "life-new-directions-small-garden",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Къде се топи сланата · Проверка след време",
+      "en": "Where the frost melts · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. После редът на топене ми подсказа къде да поставя нова саксия.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. Later the melting order helped me decide where to place a new pot."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-small-garden-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-small-garden-a-change",
+    "version": 1,
+    "family": "life-new-directions-small-garden",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Къде се топи сланата · След промяната",
+      "en": "Where the frost melts · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. После редът на топене ми подсказа къде да поставя нова саксия.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. Later the melting order helped me decide where to place a new pot."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-small-garden-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-small-garden-b-keep",
+    "version": 1,
+    "family": "life-new-directions-small-garden",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Къде се топи сланата · Какво запазих",
+      "en": "Where the frost melts · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. После редът на топене ми подсказа къде да поставя нова саксия.",
+          "en": "I wrote down what I could confirm and left the rest as a question. Later the melting order helped me decide where to place a new pot."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-small-garden-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-small-garden-b-share",
+    "version": 1,
+    "family": "life-new-directions-small-garden",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Къде се топи сланата · Следващият разговор",
+      "en": "Where the frost melts · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. После редът на топене ми подсказа къде да поставя нова саксия.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. Later the melting order helped me decide where to place a new pot."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-small-garden-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-small-garden-c-return",
+    "version": 1,
+    "family": "life-new-directions-small-garden",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Къде се топи сланата · Развръзката",
+      "en": "Where the frost melts · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. После редът на топене ми подсказа къде да поставя нова саксия.",
+          "en": "By then I could show someone where to look without spoiling the surprise. Later the melting order helped me decide where to place a new pot."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-small-garden-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-small-garden-day",
+    "version": 1,
+    "family": "life-new-directions-small-garden-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Мокра пръст",
+      "en": "Damp soil"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По пръстта остана малка вдлъбнатина от капката, стигнала първа.",
+          "en": "A tiny dent remained in the soil where the first drop landed."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-second-hobby",
+    "version": 1,
+    "family": "life-new-directions-second-hobby",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Навик с два инструмента",
+      "en": "A habit with two tools"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Започнах занимание, за което имам само два от препоръчваните инструменти.",
+          "en": "I started a hobby with only two of the recommended tools."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с малка проба",
+          "en": "Start with a small trial"
+        },
+        "result": {
+          "bg": "Направих първо малка проба.",
+          "en": "I started with a small trial."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Покани някого да опита",
+          "en": "Invite someone to try"
+        },
+        "result": {
+          "bg": "Предложих да опитаме заедно и да разменим ролите си.",
+          "en": "I suggested trying it together and swapping roles."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Наблюдавай",
+          "en": "Watch instead"
+        },
+        "result": {
+          "bg": "Оставих другите да продължат и гледах как се справят.",
+          "en": "I let the others carry on and watched how they did it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-second-hobby-again",
+    "version": 1,
+    "family": "life-new-directions-second-hobby",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Навик с два инструмента · Нов опит",
+      "en": "A habit with two tools · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато опитах втори път, първата проба ми показа къде да започна. Малкият инструмент свърши първата работа по-бавно, но по-прецизно.",
+          "en": "When I tried again, the first trial showed me where to start. The little tool did the first job more slowly but with more precision."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Поправи слабата част",
+          "en": "Fix the weak part"
+        },
+        "result": {
+          "bg": "Запазих това, което работеше, и донаправих слабата част.",
+          "en": "I kept what worked and reworked the weak bit."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опитай по-кратко",
+          "en": "Try a simpler version"
+        },
+        "result": {
+          "bg": "Премахнах една стъпка и проверих дали резултатът държи.",
+          "en": "I dropped one step and checked whether the result held up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-second-hobby",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-second-hobby-talk",
+    "version": 1,
+    "family": "life-new-directions-second-hobby",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Навик с два инструмента · Друг поглед",
+      "en": "A habit with two tools · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От общия опит най-ясно помня как си разменихме задачите. При друг материал и двата инструмента вършеха еднаква работа.",
+          "en": "In the shared attempt, what I remember best is how we switched jobs. With a different material either tool did the same job."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Разделете работата",
+          "en": "Divide the work"
+        },
+        "result": {
+          "bg": "Оставихме по две задачи, които всеки да може да довърши сам.",
+          "en": "We left each person with a couple of jobs they could finish on their own."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Научи чуждата роля",
+          "en": "Learn the other role"
+        },
+        "result": {
+          "bg": "Разменихме местата за целия опит, за да видя какво изпускам.",
+          "en": "We swapped places for the whole attempt so I could see what I was missing."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-second-hobby",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-second-hobby-wait",
+    "version": 1,
+    "family": "life-new-directions-second-hobby",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Навик с два инструмента · Отложеното решение",
+      "en": "A habit with two tools · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "После попаднах на човек, който се опитваше за първи път. Най-дълго чаках не инструмент, а свободна повърхност.",
+          "en": "Later I met someone who was trying it for the first time. What I waited longest for was a clear surface, not a tool."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-second-hobby",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-second-hobby-a-check",
+    "version": 1,
+    "family": "life-new-directions-second-hobby",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Навик с два инструмента · Проверка след време",
+      "en": "A habit with two tools · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Слабата част вече издържаше. За следващия опит показах точно къде се беше наложила промяната. После знаех кое си струва да взема назаем и кое няма да ползвам.",
+          "en": "The weak part now held up. On the next attempt I showed exactly where the change had been needed. Afterwards I knew what was worth borrowing and what I wouldn't use."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-second-hobby-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-second-hobby-a-change",
+    "version": 1,
+    "family": "life-new-directions-second-hobby",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Навик с два инструмента · След промяната",
+      "en": "A habit with two tools · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Краткият вариант стигна за този път. За първи път можах да го повторя, без да поглеждам указанията. После знаех кое си струва да взема назаем и кое няма да ползвам.",
+          "en": "The shorter version was enough that time. For the first time I could repeat it without looking at the instructions. Afterwards I knew what was worth borrowing and what I wouldn't use."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-second-hobby-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-second-hobby-b-keep",
+    "version": 1,
+    "family": "life-new-directions-second-hobby",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Навик с два инструмента · Какво запазих",
+      "en": "A habit with two tools · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Уговореното разделение помогна, когато времето за обща работа намаля. После знаех кое си струва да взема назаем и кое няма да ползвам.",
+          "en": "The split we agreed on helped when we had less time to work together. Afterwards I knew what was worth borrowing and what I wouldn't use."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-second-hobby-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-second-hobby-b-share",
+    "version": 1,
+    "family": "life-new-directions-second-hobby",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Навик с два инструмента · Следващият разговор",
+      "en": "A habit with two tools · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След размяната ми беше по-лесно да позная кога другият човек има нужда от помощ. После знаех кое си струва да взема назаем и кое няма да ползвам.",
+          "en": "After swapping roles I was better at spotting when the other person needed help. Afterwards I knew what was worth borrowing and what I wouldn't use."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-second-hobby-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-second-hobby-c-return",
+    "version": 1,
+    "family": "life-new-directions-second-hobby",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Навик с два инструмента · Развръзката",
+      "en": "A habit with two tools · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах само началото. Останалата част вече беше работа на човека, който опитваше. После знаех кое си струва да взема назаем и кое няма да ползвам.",
+          "en": "I showed just the start. The rest was up to the person trying it. Afterwards I knew what was worth borrowing and what I wouldn't use."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-second-hobby-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-second-hobby-day",
+    "version": 1,
+    "family": "life-new-directions-second-hobby-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Излъскана дръжка",
+      "en": "A polished handle"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отбелязах мястото, където дръжката се беше излъскала от ползване.",
+          "en": "I noticed the place where use had polished the handle."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-phone-tips",
+    "version": 1,
+    "family": "life-new-directions-phone-tips",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Упътване със снимка",
+      "en": "Instructions with a picture"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пиша указание за познат, който вижда различни бутони на своя екран.",
+          "en": "I'm writing instructions for someone whose screen has different buttons from mine."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покажи как се започва",
+          "en": "Show how to start"
+        },
+        "result": {
+          "bg": "Показах първата стъпка, а после оставих другите да опитат.",
+          "en": "I showed the first step and then let the others try it."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Остави кратко упътване",
+          "en": "Leave short instructions"
+        },
+        "result": {
+          "bg": "Описах една стъпка и отбелязах къде може да възникне въпрос.",
+          "en": "I described one step and marked where a question might come up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави да опитат сами",
+          "en": "Let them try on their own"
+        },
+        "result": {
+          "bg": "Изчаках да видя как ще започнат по свой начин.",
+          "en": "I waited to see how they would begin in their own way."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-phone-tips-again",
+    "version": 1,
+    "family": "life-new-directions-phone-tips",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Упътване със снимка · Нов опит",
+      "en": "Instructions with a picture · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия опит сравних моята първа стъпка с тяхната. Снимката се оказа важна повече за мястото, отколкото за цвета на бутона.",
+          "en": "On the next attempt I compared my first step with theirs. The image helped locate the button more than recognise its colour."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай по техния начин",
+          "en": "Try their way"
+        },
+        "result": {
+          "bg": "Повторих началото, използвайки чуждия начин.",
+          "en": "I repeated the start using their method."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Покажи кога грешката се вижда",
+          "en": "Show when the mistake appears"
+        },
+        "result": {
+          "bg": "Посочих момента, в който грешката вече личи.",
+          "en": "I pointed out the point at which the mistake becomes visible."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-phone-tips",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-phone-tips-talk",
+    "version": 1,
+    "family": "life-new-directions-phone-tips",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Упътване със снимка · Друг поглед",
+      "en": "Instructions with a picture · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към упътването, когато някой поиска уточнение. Вторият екран имаше допълнителен избор по средата.",
+          "en": "I went back to the instructions when someone asked what I'd meant. The other screen offered an extra option halfway through."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави пример",
+          "en": "Add an example"
+        },
+        "result": {
+          "bg": "Допълних упътването с малък пример.",
+          "en": "I added a small example to the instructions."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Съкрати упътването",
+          "en": "Shorten the instructions"
+        },
+        "result": {
+          "bg": "Махнах онова, което вече ставаше ясно от самия опит.",
+          "en": "I removed what was already clear from trying it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-phone-tips",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-phone-tips-wait",
+    "version": 1,
+    "family": "life-new-directions-phone-tips",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Упътване със снимка · Отложеното решение",
+      "en": "Instructions with a picture · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Техният начин се оказа различен и ми даде работа, която не ми беше хрумвала. Трети човек опита указанието и започна от друга страница.",
+          "en": "Their way turned out to be different and gave me a job I hadn't considered. Someone else tried the instructions and started on a different page."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-phone-tips",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-phone-tips-a-check",
+    "version": 1,
+    "family": "life-new-directions-phone-tips",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Упътване със снимка · Проверка след време",
+      "en": "Instructions with a picture · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Все още използвах чуждия начин, когато трябваше да започна набързо. В следващото указание описах как да се познае началният екран.",
+          "en": "I still used their way when I needed to get started quickly. In the next instructions I described how to recognise the starting screen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-phone-tips-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-phone-tips-a-change",
+    "version": 1,
+    "family": "life-new-directions-phone-tips",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Упътване със снимка · След промяната",
+      "en": "Instructions with a picture · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Един човек разпозна грешката навреме и сам показа момента на следващия. В следващото указание описах как да се познае началният екран.",
+          "en": "Someone recognised the mistake in time and showed the next person where to see it. In the next instructions I described how to recognise the starting screen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-phone-tips-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-phone-tips-b-keep",
+    "version": 1,
+    "family": "life-new-directions-phone-tips",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Упътване със снимка · Какво запазих",
+      "en": "Instructions with a picture · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При нов въпрос се върнахме към примера, затова беше лесно да обясним къде се разминаваме. В следващото указание описах как да се познае началният екран.",
+          "en": "When there was another question we went back to the example, and it was easy to explain where we disagreed. In the next instructions I described how to recognise the starting screen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-phone-tips-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-phone-tips-b-share",
+    "version": 1,
+    "family": "life-new-directions-phone-tips",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Упътване със снимка · Следващият разговор",
+      "en": "Instructions with a picture · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След съкращението хората стигаха до въпроса, преди да изгубят желание да пробват. В следващото указание описах как да се познае началният екран.",
+          "en": "After the instructions were shortened, people got to the question before they lost interest in trying. In the next instructions I described how to recognise the starting screen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-phone-tips-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-phone-tips-c-return",
+    "version": 1,
+    "family": "life-new-directions-phone-tips",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Упътване със снимка · Развръзката",
+      "en": "Instructions with a picture · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Запомних различния начин и го предложих, когато първият не можеше да се използва. В следващото указание описах как да се познае началният екран.",
+          "en": "I remembered the different approach and suggested it when the first one couldn't be used. In the next instructions I described how to recognise the starting screen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-phone-tips-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-phone-tips-day",
+    "version": 1,
+    "family": "life-new-directions-phone-tips-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Лист с отпечатък от телефон",
+      "en": "A sheet with a phone mark"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Мокрият ми телефон остави блед четириъгълник върху листа.",
+          "en": "My damp phone left a pale rectangle on the page."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-repaired-jacket",
+    "version": 1,
+    "family": "life-new-directions-repaired-jacket",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Джоб вместо ново яке",
+      "en": "A pocket instead of a new coat"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Старото яке е още здраво, но единият джоб вече не държи нищо.",
+          "en": "My old coat is still sound, but one pocket no longer holds anything."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с дребната повреда",
+          "en": "Start with the small fault"
+        },
+        "result": {
+          "bg": "Проверих коя е най-малката повреда, която мога да оправя.",
+          "en": "I checked for the smallest fault I could fix."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Поискай друг поглед",
+          "en": "Ask for a second look"
+        },
+        "result": {
+          "bg": "Показах проблема, за да чуя друго обяснение.",
+          "en": "I showed the problem so I could hear another explanation."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го настрана",
+          "en": "Set it aside"
+        },
+        "result": {
+          "bg": "Извадих го от употреба за известно време.",
+          "en": "I stopped using it for a while."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-repaired-jacket-again",
+    "version": 1,
+    "family": "life-new-directions-repaired-jacket",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Джоб вместо ново яке · Нов опит",
+      "en": "A pocket instead of a new coat · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към поправката при първия признак, че нещо още не е наред. Износването се виждаше по дъното на джоба.",
+          "en": "I returned to the repair at the first sign that something was still wrong. The wear was visible along the pocket bottom."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Виж как издържа",
+          "en": "See how it holds up"
+        },
+        "result": {
+          "bg": "Проверих колко издържа поправката при обичайно ползване.",
+          "en": "I checked how the repair held up in ordinary use."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Обнови само вложката",
+          "en": "Replace only the insert"
+        },
+        "result": {
+          "bg": "Подмених износената част и запазих останалото.",
+          "en": "I replaced the worn part and kept the rest."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-repaired-jacket",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-repaired-jacket-talk",
+    "version": 1,
+    "family": "life-new-directions-repaired-jacket",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Джоб вместо ново яке · Друг поглед",
+      "en": "A pocket instead of a new coat · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От чуждото обяснение запомних къде да погледна първо. До стария шев имаше здрава ивица плат.",
+          "en": "The explanation I'd been given told me where to look first. There was a sound strip of fabric next to the old seam."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Покажи какво си научил",
+          "en": "Show what you learned"
+        },
+        "result": {
+          "bg": "Показах извода си с една видима подробност.",
+          "en": "I showed what I'd learnt using one visible detail."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши следващата проверка",
+          "en": "Describe the next check"
+        },
+        "result": {
+          "bg": "Отбелязах кое ще трябва да се провери при ново износване.",
+          "en": "I noted what should be checked when it wore again."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-repaired-jacket",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-repaired-jacket-wait",
+    "version": 1,
+    "family": "life-new-directions-repaired-jacket",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Джоб вместо ново яке · Отложеното решение",
+      "en": "A pocket instead of a new coat · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Докато го нямаше, усетих точно за какво ми липсва. С временно преместени ключове изкарах още една седмица.",
+          "en": "With it gone, I noticed exactly what I'd missed about it. Moving my keys got me through another week."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-repaired-jacket",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-repaired-jacket-a-check",
+    "version": 1,
+    "family": "life-new-directions-repaired-jacket",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Джоб вместо ново яке · Проверка след време",
+      "en": "A pocket instead of a new coat · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Вече знаех при какво натоварване се появява проблемът и можех да го обясня ясно. След поправката първо изпитах джоба с лека вещ.",
+          "en": "I now knew when the fault showed up in use and could explain it clearly. After the repair I tried the pocket with something light first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-repaired-jacket-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-repaired-jacket-a-change",
+    "version": 1,
+    "family": "life-new-directions-repaired-jacket",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Джоб вместо ново яке · След промяната",
+      "en": "A pocket instead of a new coat · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Подменената част стана мярка за следващата. Запазих формата, която пасваше. След поправката първо изпитах джоба с лека вещ.",
+          "en": "The replacement became a pattern for the next one. I kept the shape that fitted. After the repair I tried the pocket with something light first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-repaired-jacket-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-repaired-jacket-b-keep",
+    "version": 1,
+    "family": "life-new-directions-repaired-jacket",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Джоб вместо ново яке · Какво запазих",
+      "en": "A pocket instead of a new coat · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой разпозна същия признак и ме попита откъде да започне. След поправката първо изпитах джоба с лека вещ.",
+          "en": "Someone recognised the same sign and asked me where to start. After the repair I tried the pocket with something light first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-repaired-jacket-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-repaired-jacket-b-share",
+    "version": 1,
+    "family": "life-new-directions-repaired-jacket",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Джоб вместо ново яке · Следващият разговор",
+      "en": "A pocket instead of a new coat · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Бележката показа какво се е променило след последното ползване. След поправката първо изпитах джоба с лека вещ.",
+          "en": "The note showed what had changed since it was last used. After the repair I tried the pocket with something light first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-repaired-jacket-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-repaired-jacket-c-return",
+    "version": 1,
+    "family": "life-new-directions-repaired-jacket",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Джоб вместо ново яке · Развръзката",
+      "en": "A pocket instead of a new coat · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За следващо ползване си осигурих заместител за онова, което наистина ми трябваше. След поправката първо изпитах джоба с лека вещ.",
+          "en": "The next time I needed it, I found a replacement for the part that mattered to me. After the repair I tried the pocket with something light first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-repaired-jacket-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-repaired-jacket-day",
+    "version": 1,
+    "family": "life-new-directions-repaired-jacket-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Твърдо копче",
+      "en": "A stiff button"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Копчето на ръкава остана твърдо дори след прането.",
+          "en": "The sleeve button stayed stiff even after washing."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-letters-list",
+    "version": 1,
+    "family": "life-new-directions-letters-list",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Писма с адрес",
+      "en": "Letters with addresses"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На стари пликове виждам адреси на хора, с които отдавна не поддържам връзка.",
+          "en": "Old envelopes show addresses of people I've not spoken with for ages."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Запази подробност",
+          "en": "Keep a detail"
+        },
+        "result": {
+          "bg": "Запазих една подробност, по която да позная случката.",
+          "en": "I kept one detail that would bring the moment back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи общ спомен",
+          "en": "Suggest a shared memory"
+        },
+        "result": {
+          "bg": "Поисках да чуя коя подробност другите биха запазили.",
+          "en": "I asked which detail the others would keep."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Преживей момента",
+          "en": "Enjoy the moment"
+        },
+        "result": {
+          "bg": "Минах през случката, без да прибирам нищо за спомен.",
+          "en": "I went through the moment without keeping a memento."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-letters-list-again",
+    "version": 1,
+    "family": "life-new-directions-letters-list",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Писма с адрес · Нов опит",
+      "en": "Letters with addresses · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извадих запазеното, когато споменът вече беше избледнял. Един адрес беше изписан с две различни имена на улицата.",
+          "en": "I took out what I'd kept once the memory had faded. One address used two different street names."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави обяснение",
+          "en": "Add a note"
+        },
+        "result": {
+          "bg": "Прибавих обяснение откъде е запазеното.",
+          "en": "I added a note saying where it came from."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Направи друг спомен",
+          "en": "Make a new memento"
+        },
+        "result": {
+          "bg": "Използвах подробността като начало за нов спомен.",
+          "en": "I used the detail as the beginning of a new memory."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-letters-list",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-letters-list-talk",
+    "version": 1,
+    "family": "life-new-directions-letters-list",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Писма с адрес · Друг поглед",
+      "en": "Letters with addresses · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попитах отново за общия спомен и историите ни се разминаха. Датата на плика се разминаваше с датата на писмото.",
+          "en": "I asked again about our shared memory, and our stories differed. The date on the envelope differed from the letter's date."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Съхранете и двете версии",
+          "en": "Keep both versions"
+        },
+        "result": {
+          "bg": "Оставихме двата разказа един до друг.",
+          "en": "We kept the two accounts side by side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Уговори лична граница",
+          "en": "Agree on a private part"
+        },
+        "result": {
+          "bg": "Уточнихме кое от случката искаме да остане само между нас.",
+          "en": "We agreed which part of the moment should stay between us."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-letters-list",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-letters-list-wait",
+    "version": 1,
+    "family": "life-new-directions-letters-list",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Писма с адрес · Отложеното решение",
+      "en": "Letters with addresses · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чух описание на нещо подобно и случката ми се върна. Между пликовете намерих празна картичка без марка.",
+          "en": "I heard a description of something similar and the moment came back to me. Between the envelopes I found a blank postcard with no stamp."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-letters-list",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-letters-list-a-check",
+    "version": 1,
+    "family": "life-new-directions-letters-list",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Писма с адрес · Проверка след време",
+      "en": "Letters with addresses · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато споменът пак избледня, обяснението ме върна точно към тази случка. Запазих адреса като следа за времето, вместо да приемам, че още е актуален.",
+          "en": "When the memory faded again, the note took me straight back to that moment. I kept the address as a clue to the time without assuming it was current."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-letters-list-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-letters-list-a-change",
+    "version": 1,
+    "family": "life-new-directions-letters-list",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Писма с адрес · След промяната",
+      "en": "Letters with addresses · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новият спомен вече имаше собствен разказ и можех да го отлича от първия. Запазих адреса като следа за времето, вместо да приемам, че още е актуален.",
+          "en": "The new memory now had a story of its own. I could tell it apart from the first one. I kept the address as a clue to the time without assuming it was current."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-letters-list-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-letters-list-b-keep",
+    "version": 1,
+    "family": "life-new-directions-letters-list",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Писма с адрес · Какво запазих",
+      "en": "Letters with addresses · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След време и двата разказа още бяха там. Разликата се беше превърнала в любимата ми част. Запазих адреса като следа за времето, вместо да приемам, че още е актуален.",
+          "en": "Both accounts were still there much later. The difference had become my favourite part. I kept the address as a clue to the time without assuming it was current."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-letters-list-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-letters-list-b-share",
+    "version": 1,
+    "family": "life-new-directions-letters-list",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Писма с адрес · Следващият разговор",
+      "en": "Letters with addresses · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато някой поиска да чуе цялата история, разказах само уговореното. Запазих адреса като следа за времето, вместо да приемам, че още е актуален.",
+          "en": "When someone asked for the whole story, I told only what we'd agreed on. I kept the address as a clue to the time without assuming it was current."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-letters-list-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-letters-list-c-return",
+    "version": 1,
+    "family": "life-new-directions-letters-list",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Писма с адрес · Развръзката",
+      "en": "Letters with addresses · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът се появи отново, докато разказвах на човек, който тогава не беше там. Запазих адреса като следа за времето, вместо да приемам, че още е актуален.",
+          "en": "The memory came back again as I told someone who hadn't been there. I kept the address as a clue to the time without assuming it was current."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-letters-list-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-letters-list-day",
+    "version": 1,
+    "family": "life-new-directions-letters-list-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Залепнала марка",
+      "en": "A stuck stamp"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Под сухата марка хартията запази съвсем различен цвят.",
+          "en": "Under the dry stamp the paper stayed a completely different colour."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-walking-group",
+    "version": 1,
+    "family": "life-new-directions-walking-group",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Другото темпо",
+      "en": "Another walking pace"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В група за разходки нов човек иска да идва, но върви с друго темпо.",
+          "en": "A new person is interested in our walking group but walks at a different pace."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покани още един човек",
+          "en": "Invite one more person"
+        },
+        "result": {
+          "bg": "Направих място за още един човек и го поканих направо.",
+          "en": "I made room for one more person and asked directly."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Намери по-малка роля",
+          "en": "Find a smaller role"
+        },
+        "result": {
+          "bg": "Предложих роля, която не изисква участие през цялото време.",
+          "en": "I suggested a role that didn't require taking part the whole time."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Дай време за избор",
+          "en": "Allow time to choose"
+        },
+        "result": {
+          "bg": "Не поисках отговор веднага. Оставих поканата отворена.",
+          "en": "I didn't ask for an immediate answer. I left the invitation open."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-walking-group-again",
+    "version": 1,
+    "family": "life-new-directions-walking-group",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Другото темпо · Нов опит",
+      "en": "Another walking pace · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При новата среща вече имаше място за още един човек. Имаше пътечка, по която изравнявахме стъпките, без да се спираме.",
+          "en": "At the next gathering there was room for one more person. One path naturally brought our pace together without anyone stopping."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Сподели първия ход",
+          "en": "Share the first move"
+        },
+        "result": {
+          "bg": "Направих първата стъпка заедно с човека до мен.",
+          "en": "I took the first step alongside the person next to me."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Отстъпи своето място",
+          "en": "Give up your own spot"
+        },
+        "result": {
+          "bg": "Оставих своето място свободно за един кръг.",
+          "en": "I gave up my spot for one round."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-walking-group",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-walking-group-talk",
+    "version": 1,
+    "family": "life-new-directions-walking-group",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Другото темпо · Друг поглед",
+      "en": "Another walking pace · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката роля се оказа вход към нещо по-голямо. Един познат предложи да се виждаме на следващия завой.",
+          "en": "The small role turned out to be a way into something bigger. Someone suggested meeting again at the next bend."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Дай възможност за смяна",
+          "en": "Allow a change of role"
+        },
+        "result": {
+          "bg": "Уговорихме се ролите да могат да се сменят по средата.",
+          "en": "We agreed that roles could change halfway through."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Пази малката роля",
+          "en": "Keep the small role"
+        },
+        "result": {
+          "bg": "Оставих я като истински избор и след първия опит.",
+          "en": "I kept it as a genuine choice after the first attempt."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-walking-group",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-walking-group-wait",
+    "version": 1,
+    "family": "life-new-directions-walking-group",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Другото темпо · Отложеното решение",
+      "en": "Another walking pace · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът дойде доста след първия разговор. На връщане всички се оказахме на едно и също място.",
+          "en": "The answer came well after the first conversation. On the way back everyone ended up in the same place."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-walking-group",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-walking-group-a-check",
+    "version": 1,
+    "family": "life-new-directions-walking-group",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Другото темпо · Проверка след време",
+      "en": "Another walking pace · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път някой предложи да направим първия ход заедно, без аз да питам. Сега казваме и къде ще се съберем пак, не само къде тръгваме.",
+          "en": "This time someone suggested we start together before I even asked. Now we say where we'll regroup as well as where we start."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-walking-group-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-walking-group-a-change",
+    "version": 1,
+    "family": "life-new-directions-walking-group",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Другото темпо · След промяната",
+      "en": "Another walking pace · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човекът, на когото отстъпих, беше първият, който предложи ред за останалите. Сега казваме и къде ще се съберем пак, не само къде тръгваме.",
+          "en": "The person I'd made room for was the first to suggest taking turns. Now we say where we'll regroup as well as where we start."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-walking-group-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-walking-group-b-keep",
+    "version": 1,
+    "family": "life-new-directions-walking-group",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Другото темпо · Какво запазих",
+      "en": "Another walking pace · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Ролите се размениха няколко пъти и се видя кой какво обича да върши. Сега казваме и къде ще се съберем пак, не само къде тръгваме.",
+          "en": "The roles changed several times, and we saw who actually liked doing what. Now we say where we'll regroup as well as where we start."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-walking-group-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-walking-group-b-share",
+    "version": 1,
+    "family": "life-new-directions-walking-group",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Другото темпо · Следващият разговор",
+      "en": "Another walking pace · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой избра малката роля отново. Този път никой не предположи, че я избира само от притеснение. Сега казваме и къде ще се съберем пак, не само къде тръгваме.",
+          "en": "Someone chose the small role again. This time nobody assumed it was just shyness. Now we say where we'll regroup as well as where we start."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-walking-group-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-walking-group-c-return",
+    "version": 1,
+    "family": "life-new-directions-walking-group",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Другото темпо · Развръзката",
+      "en": "Another walking pace · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След първия закъснял отговор се научих да оставям място за хора, които решават по-бавно. Сега казваме и къде ще се съберем пак, не само къде тръгваме.",
+          "en": "That first late answer taught me to allow room for people who decide more slowly. Now we say where we'll regroup as well as where we start."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-walking-group-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-walking-group-day",
+    "version": 1,
+    "family": "life-new-directions-walking-group-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Хълм в маранята",
+      "en": "A hill in the haze"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От равния терен хълмът се виждаше цял само когато вятърът раздвижи маранята.",
+          "en": "From the flats I could see the whole hill only when the wind moved the haze."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-work-memory",
+    "version": 1,
+    "family": "life-new-directions-work-memory",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Инструкция без причина",
+      "en": "Instructions without the reason"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От стара работа помня правило, но не и кога е било въведено.",
+          "en": "I remember a rule from an old job but not when it was introduced."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Запази подробност",
+          "en": "Keep a detail"
+        },
+        "result": {
+          "bg": "Запазих една подробност, по която да позная случката.",
+          "en": "I kept one detail that would bring the moment back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи общ спомен",
+          "en": "Suggest a shared memory"
+        },
+        "result": {
+          "bg": "Поисках да чуя коя подробност другите биха запазили.",
+          "en": "I asked which detail the others would keep."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Преживей момента",
+          "en": "Enjoy the moment"
+        },
+        "result": {
+          "bg": "Минах през случката, без да прибирам нищо за спомен.",
+          "en": "I went through the moment without keeping a memento."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-work-memory-again",
+    "version": 1,
+    "family": "life-new-directions-work-memory",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Инструкция без причина · Нов опит",
+      "en": "Instructions without the reason · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извадих запазеното, когато споменът вече беше избледнял. Стар документ показа, че е имало една конкретна повреда.",
+          "en": "I took out what I'd kept once the memory had faded. An old document revealed a specific fault behind it."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави обяснение",
+          "en": "Add a note"
+        },
+        "result": {
+          "bg": "Прибавих обяснение откъде е запазеното.",
+          "en": "I added a note saying where it came from."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Направи друг спомен",
+          "en": "Make a new memento"
+        },
+        "result": {
+          "bg": "Използвах подробността като начало за нов спомен.",
+          "en": "I used the detail as the beginning of a new memory."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-work-memory",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-work-memory-talk",
+    "version": 1,
+    "family": "life-new-directions-work-memory",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Инструкция без причина · Друг поглед",
+      "en": "Instructions without the reason · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попитах отново за общия спомен и историите ни се разминаха. Друг човек помнеше какво е ставало преди първото правило.",
+          "en": "I asked again about our shared memory, and our stories differed. Someone remembered what things were like before it existed."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Съхранете и двете версии",
+          "en": "Keep both versions"
+        },
+        "result": {
+          "bg": "Оставихме двата разказа един до друг.",
+          "en": "We kept the two accounts side by side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Уговори лична граница",
+          "en": "Agree on a private part"
+        },
+        "result": {
+          "bg": "Уточнихме кое от случката искаме да остане само между нас.",
+          "en": "We agreed which part of the moment should stay between us."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-work-memory",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-work-memory-wait",
+    "version": 1,
+    "family": "life-new-directions-work-memory",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Инструкция без причина · Отложеното решение",
+      "en": "Instructions without the reason · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чух описание на нещо подобно и случката ми се върна. При търсене излезе и второ правило с почти същия текст.",
+          "en": "I heard a description of something similar and the moment came back to me. The search turned up a second rule with almost the same wording."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-work-memory",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-work-memory-a-check",
+    "version": 1,
+    "family": "life-new-directions-work-memory",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Инструкция без причина · Проверка след време",
+      "en": "Instructions without the reason · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато споменът пак избледня, обяснението ме върна точно към тази случка. После разказах причината, а не само изречението, което помнех.",
+          "en": "When the memory faded again, the note took me straight back to that moment. Later I told the reason, not just the line I remembered."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-work-memory-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-work-memory-a-change",
+    "version": 1,
+    "family": "life-new-directions-work-memory",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Инструкция без причина · След промяната",
+      "en": "Instructions without the reason · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новият спомен вече имаше собствен разказ и можех да го отлича от първия. После разказах причината, а не само изречението, което помнех.",
+          "en": "The new memory now had a story of its own. I could tell it apart from the first one. Later I told the reason, not just the line I remembered."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-work-memory-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-work-memory-b-keep",
+    "version": 1,
+    "family": "life-new-directions-work-memory",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Инструкция без причина · Какво запазих",
+      "en": "Instructions without the reason · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След време и двата разказа още бяха там. Разликата се беше превърнала в любимата ми част. После разказах причината, а не само изречението, което помнех.",
+          "en": "Both accounts were still there much later. The difference had become my favourite part. Later I told the reason, not just the line I remembered."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-work-memory-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-work-memory-b-share",
+    "version": 1,
+    "family": "life-new-directions-work-memory",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Инструкция без причина · Следващият разговор",
+      "en": "Instructions without the reason · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато някой поиска да чуе цялата история, разказах само уговореното. После разказах причината, а не само изречението, което помнех.",
+          "en": "When someone asked for the whole story, I told only what we'd agreed on. Later I told the reason, not just the line I remembered."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-work-memory-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-work-memory-c-return",
+    "version": 1,
+    "family": "life-new-directions-work-memory",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Инструкция без причина · Развръзката",
+      "en": "Instructions without the reason · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът се появи отново, докато разказвах на човек, който тогава не беше там. После разказах причината, а не само изречението, което помнех.",
+          "en": "The memory came back again as I told someone who hadn't been there. Later I told the reason, not just the line I remembered."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-work-memory-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-work-memory-day",
+    "version": 1,
+    "family": "life-new-directions-work-memory-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Отпечатък в папка",
+      "en": "An imprint in a folder"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Под листовете в папката имаше очертание на стар кламер.",
+          "en": "An old paper clip had left its outline below the papers in the folder."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-kitchen-visit",
+    "version": 1,
+    "family": "life-new-directions-kitchen-visit",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Рецепта по телефона",
+      "en": "A recipe by phone"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "{{actor}} пита как се прави ястие, което помним от различни години.",
+          "en": "{{actor}} asks about a dish we remember from different years."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Попитай какво е важно",
+          "en": "Ask what matters"
+        },
+        "result": {
+          "bg": "Попитах каква част от случката е най-важна за другия човек.",
+          "en": "I asked which part of the situation mattered most to the other person."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи помощ за едно нещо",
+          "en": "Offer help with one thing"
+        },
+        "result": {
+          "bg": "Предложих да поема една конкретна част.",
+          "en": "I offered to take on one specific part."
+        },
+        "effect": {
+          "bond": 2
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай да те потърсят",
+          "en": "Wait to be asked"
+        },
+        "result": {
+          "bg": "Оставих възможност да ме потърсят след разговора.",
+          "en": "I made it clear they could come back to me later."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-kitchen-visit-again",
+    "version": 1,
+    "family": "life-new-directions-kitchen-visit",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Рецепта по телефона · Нов опит",
+      "en": "A recipe by phone · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия ни разговор се сетих за отговора, преди да давам съвет. По спомена ми последната подправка е добавена чак при сервиране.",
+          "en": "At our next conversation I remembered the answer before offering advice. In my memory the final seasoning went in at the table."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Попитай отново",
+          "en": "Ask again"
+        },
+        "result": {
+          "bg": "Проверих дали отговорът е същият след изминалото време.",
+          "en": "I checked whether the answer had changed over time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сподели собствен опит",
+          "en": "Share your own experience"
+        },
+        "result": {
+          "bg": "Разказах накратко как аз се справих с близка ситуация.",
+          "en": "I briefly told them how I'd handled a similar situation."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-kitchen-visit",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-kitchen-visit-talk",
+    "version": 1,
+    "family": "life-new-directions-kitchen-visit",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Рецепта по телефона · Друг поглед",
+      "en": "A recipe by phone · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От първата помощ се видя кое наистина трябваше да свършим заедно. {{actor}} помнеше, че ястието понякога е било приготвяно в друг съд.",
+          "en": "The first bit of help showed us what actually needed two people. {{actor}} remembered it was sometimes made in a different pot."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Бъди насреща за втори път",
+          "en": "Offer to help again"
+        },
+        "result": {
+          "bg": "Предложих помощ само за следващата ясна стъпка.",
+          "en": "I offered help only with the next clear step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Предай наученото",
+          "en": "Pass on what you learned"
+        },
+        "result": {
+          "bg": "Споделих какво вече знам и оставих прекия избор на другия човек.",
+          "en": "I shared what I knew and left the actual choice to the other person."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-kitchen-visit",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-kitchen-visit-wait",
+    "version": 1,
+    "family": "life-new-directions-kitchen-visit",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Рецепта по телефона · Отложеното решение",
+      "en": "A recipe by phone · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Потърсиха ме по-късно и задачата вече беше друга. Опитах друг вариант и разбрах откъде идва разликата в спомена.",
+          "en": "They came back to me later and the task had changed. I tried another version and saw where our memories began to differ."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-kitchen-visit",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-kitchen-visit-a-check",
+    "version": 1,
+    "family": "life-new-directions-kitchen-visit",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Рецепта по телефона · Проверка след време",
+      "en": "A recipe by phone · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът се беше променил. Довършихме разговора с нова уговорка. Оставихме две версии на рецептата с пояснение за всяка.",
+          "en": "The answer had changed. We finished the conversation with a new understanding. We kept two versions of the recipe with an explanation for each."
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-kitchen-visit-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-kitchen-visit-a-change",
+    "version": 1,
+    "family": "life-new-directions-kitchen-visit",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Рецепта по телефона · След промяната",
+      "en": "A recipe by phone · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От разказа ми остана само един детайл. Точно той се оказа полезен. Оставихме две версии на рецептата с пояснение за всяка.",
+          "en": "Only one detail of my story stuck. That was the one that turned out to help. We kept two versions of the recipe with an explanation for each."
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-kitchen-visit-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-kitchen-visit-b-keep",
+    "version": 1,
+    "family": "life-new-directions-kitchen-visit",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Рецепта по телефона · Какво запазих",
+      "en": "A recipe by phone · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Втората стъпка отне по-малко усилия, защото вече знаехме коя част вършим заедно. Оставихме две версии на рецептата с пояснение за всяка.",
+          "en": "The second step took less effort because we knew what we were doing together. We kept two versions of the recipe with an explanation for each."
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-kitchen-visit-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-kitchen-visit-b-share",
+    "version": 1,
+    "family": "life-new-directions-kitchen-visit",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Рецепта по телефона · Следващият разговор",
+      "en": "A recipe by phone · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Научих какво е станало, когато другият човек сам ми разказа за избора си. Оставихме две версии на рецептата с пояснение за всяка.",
+          "en": "I found out what happened when the other person chose to tell me about their decision. We kept two versions of the recipe with an explanation for each."
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-kitchen-visit-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-kitchen-visit-c-return",
+    "version": 1,
+    "family": "life-new-directions-kitchen-visit",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Рецепта по телефона · Развръзката",
+      "en": "A recipe by phone · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път успях да помогна навреме, защото първо чух каква е новата задача. Оставихме две версии на рецептата с пояснение за всяка.",
+          "en": "This time I helped in time because I heard what the new task actually was first. We kept two versions of the recipe with an explanation for each."
+        }
+      }
+    ],
+    "actor": {
+      "role": "friend"
+    },
+    "after": {
+      "eventId": "life-new-directions-kitchen-visit-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9,
+      "sameActor": true
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-kitchen-visit-day",
+    "version": 1,
+    "family": "life-new-directions-kitchen-visit-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Миризма на суха билка",
+      "en": "The smell of a dried herb"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Разтрих едно сухо листенце и миризмата остана на ръцете ми до вечерта.",
+          "en": "I rubbed a dried leaf and the scent stayed on my hands all evening."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-first-community",
+    "version": 1,
+    "family": "life-new-directions-first-community",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Стол за сам човек",
+      "en": "A seat for one person"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На среща за общо четене има хора, които идват поединично и не познават никого.",
+          "en": "At a shared reading people come alone and don't know anyone."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покани още един човек",
+          "en": "Invite one more person"
+        },
+        "result": {
+          "bg": "Направих място за още един човек и го поканих направо.",
+          "en": "I made room for one more person and asked directly."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Намери по-малка роля",
+          "en": "Find a smaller role"
+        },
+        "result": {
+          "bg": "Предложих роля, която не изисква участие през цялото време.",
+          "en": "I suggested a role that didn't require taking part the whole time."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Дай време за избор",
+          "en": "Allow time to choose"
+        },
+        "result": {
+          "bg": "Не поисках отговор веднага. Оставих поканата отворена.",
+          "en": "I didn't ask for an immediate answer. I left the invitation open."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-first-community-again",
+    "version": 1,
+    "family": "life-new-directions-first-community",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Стол за сам човек · Нов опит",
+      "en": "A seat for one person · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При новата среща вече имаше място за още един човек. Едно момиче първо се интересуваше какво четем, а после къде да седне.",
+          "en": "At the next gathering there was room for one more person. One girl first asked what we were reading and only then where to sit."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Сподели първия ход",
+          "en": "Share the first move"
+        },
+        "result": {
+          "bg": "Направих първата стъпка заедно с човека до мен.",
+          "en": "I took the first step alongside the person next to me."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Отстъпи своето място",
+          "en": "Give up your own spot"
+        },
+        "result": {
+          "bg": "Оставих своето място свободно за един кръг.",
+          "en": "I gave up my spot for one round."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-community",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-community-talk",
+    "version": 1,
+    "family": "life-new-directions-first-community",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Стол за сам човек · Друг поглед",
+      "en": "A seat for one person · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката роля се оказа вход към нещо по-голямо. Свободното място до края позволяваше на човек да си тръгне по-рано.",
+          "en": "The small role turned out to be a way into something bigger. A free seat at the end let someone leave early."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Дай възможност за смяна",
+          "en": "Allow a change of role"
+        },
+        "result": {
+          "bg": "Уговорихме се ролите да могат да се сменят по средата.",
+          "en": "We agreed that roles could change halfway through."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Пази малката роля",
+          "en": "Keep the small role"
+        },
+        "result": {
+          "bg": "Оставих я като истински избор и след първия опит.",
+          "en": "I kept it as a genuine choice after the first attempt."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-community",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-community-wait",
+    "version": 1,
+    "family": "life-new-directions-first-community",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Стол за сам човек · Отложеното решение",
+      "en": "A seat for one person · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът дойде доста след първия разговор. На последните пет минути дойде човек, който се върна и другия път.",
+          "en": "The answer came well after the first conversation. Someone arrived in the last five minutes and came again the next time."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-community",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-community-a-check",
+    "version": 1,
+    "family": "life-new-directions-first-community",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Стол за сам човек · Проверка след време",
+      "en": "A seat for one person · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път някой предложи да направим първия ход заедно, без аз да питам. На следващата среща отворихме кръга по-рано.",
+          "en": "This time someone suggested we start together before I even asked. At the following meeting we opened the circle earlier."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-community-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-community-a-change",
+    "version": 1,
+    "family": "life-new-directions-first-community",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Стол за сам човек · След промяната",
+      "en": "A seat for one person · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човекът, на когото отстъпих, беше първият, който предложи ред за останалите. На следващата среща отворихме кръга по-рано.",
+          "en": "The person I'd made room for was the first to suggest taking turns. At the following meeting we opened the circle earlier."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-community-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-community-b-keep",
+    "version": 1,
+    "family": "life-new-directions-first-community",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Стол за сам човек · Какво запазих",
+      "en": "A seat for one person · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Ролите се размениха няколко пъти и се видя кой какво обича да върши. На следващата среща отворихме кръга по-рано.",
+          "en": "The roles changed several times, and we saw who actually liked doing what. At the following meeting we opened the circle earlier."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-community-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-community-b-share",
+    "version": 1,
+    "family": "life-new-directions-first-community",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Стол за сам човек · Следващият разговор",
+      "en": "A seat for one person · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой избра малката роля отново. Този път никой не предположи, че я избира само от притеснение. На следващата среща отворихме кръга по-рано.",
+          "en": "Someone chose the small role again. This time nobody assumed it was just shyness. At the following meeting we opened the circle earlier."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-community-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-community-c-return",
+    "version": 1,
+    "family": "life-new-directions-first-community",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Стол за сам човек · Развръзката",
+      "en": "A seat for one person · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След първия закъснял отговор се научих да оставям място за хора, които решават по-бавно. На следващата среща отворихме кръга по-рано.",
+          "en": "That first late answer taught me to allow room for people who decide more slowly. At the following meeting we opened the circle earlier."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-first-community-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-first-community-day",
+    "version": 1,
+    "family": "life-new-directions-first-community-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Кръг от столове",
+      "en": "A circle of chairs"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Един стол се открои, понеже вместо към средата гледаше към прозореца.",
+          "en": "One chair stood out because it faced the window rather than the centre."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-new-directions-year-round-list",
+    "version": 1,
+    "family": "life-new-directions-year-round-list",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Кога остава място",
+      "en": "When there's room left"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Съставям списък на малки неща, които все премествам за следващия сезон.",
+          "en": "I'm listing small projects I keep pushing back until the next season."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Уговори точен момент",
+          "en": "Agree on a time"
+        },
+        "result": {
+          "bg": "Предложих конкретен момент и изчаках потвърждение.",
+          "en": "I suggested a specific time and waited for confirmation."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Опитай с малка уговорка",
+          "en": "Try a small arrangement"
+        },
+        "result": {
+          "bg": "Уговорих само първата стъпка и оставих останалото отворено.",
+          "en": "I arranged only the first step and left the rest open."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай промените",
+          "en": "Wait for things to change"
+        },
+        "result": {
+          "bg": "Оставих предложението за момент, в който условията са по-ясни.",
+          "en": "I saved my suggestion for when things were clearer."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-new-directions-year-round-list-again",
+    "version": 1,
+    "family": "life-new-directions-year-round-list",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Кога остава място · Нов опит",
+      "en": "When there's room left · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващата уговорка проверих какво се случи в първия избран момент. Първите две зависеха от един и същ свободен ден.",
+          "en": "At the next arrangement I checked what had happened at the first appointed time. The first two depended on the same free day."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави резервен час",
+          "en": "Add a fallback time"
+        },
+        "result": {
+          "bg": "Уговорихме и резервен час, който устройваше всички.",
+          "en": "We agreed on a fallback time that worked for everyone."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Промени началото",
+          "en": "Move the start"
+        },
+        "result": {
+          "bg": "Преместихме началото, за да оставим място за закъснения.",
+          "en": "We moved the start to allow for delays."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-year-round-list",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-year-round-list-talk",
+    "version": 1,
+    "family": "life-new-directions-year-round-list",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Кога остава място · Друг поглед",
+      "en": "When there's room left · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След малката първа стъпка вече знаех кое си заслужава да уговорим докрай. Едно занимание ставаше и без време навън.",
+          "en": "After the small first step I knew which part was worth settling properly. One activity could be done without time outside."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Довърши подробностите",
+          "en": "Settle the details"
+        },
+        "result": {
+          "bg": "Записахме кой какво поема за следващата стъпка.",
+          "en": "We noted who would take care of what for the next step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Остави гъвкав край",
+          "en": "Keep the ending flexible"
+        },
+        "result": {
+          "bg": "Запазихме общата цел и оставихме края да се реши на място.",
+          "en": "We kept the shared goal and decided to work out the ending on the spot."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-year-round-list",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-year-round-list-wait",
+    "version": 1,
+    "family": "life-new-directions-year-round-list",
+    "topic": "later-life",
+    "minAge": 47,
+    "maxAge": 107,
+    "title": {
+      "bg": "Кога остава място · Отложеното решение",
+      "en": "When there's room left · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дойде нова възможност и пречката се оказа различна. Промяна в разписанието отвори ден, доскоро зает.",
+          "en": "Another opportunity came up and the obstacle had changed. A change in schedule freed a day I'd never counted before."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-year-round-list",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-year-round-list-a-check",
+    "version": 1,
+    "family": "life-new-directions-year-round-list",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Кога остава място · Проверка след време",
+      "en": "When there's room left · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Стигна се до резервния час. Този път никой не трябваше да гадае дали уговорката важи. Избрах едно нещо за този ден и оставих другите в списъка.",
+          "en": "We fell back on the second time. This time nobody had to guess whether the arrangement was still on. I chose one job for that day and left the others on the list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-year-round-list-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-year-round-list-a-change",
+    "version": 1,
+    "family": "life-new-directions-year-round-list",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Кога остава място · След промяната",
+      "en": "When there's room left · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новото начало свърши работа. Използвахме освободеното време за нещо, което преди все отпадаше. Избрах едно нещо за този ден и оставих другите в списъка.",
+          "en": "The new start worked. We used the extra time for something we'd always had to drop before. I chose one job for that day and left the others on the list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-year-round-list-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-year-round-list-b-keep",
+    "version": 1,
+    "family": "life-new-directions-year-round-list",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Кога остава място · Какво запазих",
+      "en": "When there's room left · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато задачите се разместиха, списъкът показа точно коя от тях още няма човек. Избрах едно нещо за този ден и оставих другите в списъка.",
+          "en": "When the jobs shifted, the list showed exactly which one still had no one assigned. I chose one job for that day and left the others on the list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-year-round-list-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-year-round-list-b-share",
+    "version": 1,
+    "family": "life-new-directions-year-round-list",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Кога остава място · Следващият разговор",
+      "en": "When there's room left · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Накрая сменихме решението на място. Това беше възможно, защото всички помнеха общата цел. Избрах едно нещо за този ден и оставих другите в списъка.",
+          "en": "We changed the decision on the spot. It worked because everyone remembered the shared goal. I chose one job for that day and left the others on the list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-year-round-list-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-year-round-list-c-return",
+    "version": 1,
+    "family": "life-new-directions-year-round-list",
+    "topic": "later-life",
+    "minAge": 50,
+    "maxAge": 110,
+    "title": {
+      "bg": "Кога остава място · Развръзката",
+      "en": "When there's room left · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към предложението едва когато разбрах кое е променило условията. Избрах едно нещо за този ден и оставих другите в списъка.",
+          "en": "I picked up the suggestion again only after I understood what had changed the conditions. I chose one job for that day and left the others on the list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-new-directions-year-round-list-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-new-directions-year-round-list-day",
+    "version": 1,
+    "family": "life-new-directions-year-round-list-day",
+    "topic": "later-life",
+    "minAge": 45,
+    "maxAge": 80,
+    "title": {
+      "bg": "Празна страница за есента",
+      "en": "A blank page for autumn"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По есенната страница стоеше само едно име в края.",
+          "en": "I'd written nothing on the autumn page except a name at the end."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  }
+]

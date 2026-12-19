@@ -1,8 +1,8 @@
 # Bulgarity remote content: authoring, review and expansion
 
-The authored library now contains **309 bilingual event templates in 277 semantic families**, including the 120-template CE02 expansion and nine new four-part CE03 stories. It uses the game's existing economy, relationships, NPC identities, journal and saved-life replay. A million-record target remains a capacity/editorial-growth goal; it is not the current authored count.
+The December 19 catalogue candidate contains **3,215 bilingual scene records in 876 semantic families**. See [the expansion report](CONTENT_EXPANSION_2026-12-19.md) for the thematic series, scope and validation. This guide describes the existing economy, relationships, NPC identities, journal and saved-life replay that those scenes use.
 
-## What is actually in this release
+## December 11 baseline
 
 | Measure | Count |
 | --- | ---: |
@@ -154,7 +154,7 @@ The diagnostic uses eight deterministic gameplay cohorts: the original birthday-
 
 The professional cohorts obtain actual qualifications where required, apply, interview and accept real jobs. If needed, they save wages, leave an existing job and pay for a normal move. Software uses QA/software jobs requiring a tech qualification; healthcare deliberately targets secondary-qualified administrative work, not clinical practice; logistics uses existing coordination jobs. Reports include actual contract IDs, recognized tracks, qualification witnesses and annual track counts. Generic employment cannot satisfy a professional milestone. The original five cohorts remain independently selectable with `--policy baseline,employment,university,romance,parenthood`.
 
-Run all cohorts with `npm run content:simulate`, or select a diagnostic subset, for example `npm run content:simulate -- --lives 20 --policy university,parenthood`. A small cohort can establish a concrete witnessed route, but its coverage must not be presented as the full catalogue audit. The original baseline is available with `--policy baseline`.
+Run all cohorts with `npm run content:simulate -- --workers 4`, or select a diagnostic subset, for example `npm run content:simulate -- --lives 20 --policy university,parenthood`. Parallel workers have independent engine state and combine their reports in the requested policy order. Add `--choices rotate` to exercise more remote option branches while preserving the other cohort actions. A small cohort can establish a concrete witnessed route. The original baseline is available with `--policy baseline`.
 
 The simulator uses the real pack chooser, eight-pack limit, event engine and saved arc delivery hints. Per-event metrics distinguish context-eligible years, years when an eligible event's pack was actually loaded, and actual selections. Only actual selections establish event reachability. Context eligibility intentionally excludes cooldowns, tone, busy-year slots and random weighting. The report also records ordinary action counts, cohort-specific milestones, and witnesses for successful employment, university, relationship, parenthood and retirement states.
 

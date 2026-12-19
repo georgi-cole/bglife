@@ -1,0 +1,6752 @@
+[
+  {
+    "id": "life-first-outings-bakery-window",
+    "version": 1,
+    "family": "life-first-outings-bakery-window",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Брашно по стъклото",
+      "en": "Flour on the glass"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В пекарната витрината беше бяла само в единия край.",
+          "en": "At the bakery only one end of the window was white."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-bakery-window-again",
+    "version": 1,
+    "family": "life-first-outings-bakery-window",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Брашно по стъклото · Нов опит",
+      "en": "Flour on the glass · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Зад стъклото се виждаше как някой ръси брашно.",
+          "en": "I went back for a closer look when I had more time. Beyond the glass I could see someone scattering flour."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bakery-window",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bakery-window-talk",
+    "version": 1,
+    "family": "life-first-outings-bakery-window",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Брашно по стъклото · Друг поглед",
+      "en": "Flour on the glass · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. По чистата половина личаха отпечатъци от пръсти.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. Fingerprints showed up on the clean half."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bakery-window",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bakery-window-wait",
+    "version": 1,
+    "family": "life-first-outings-bakery-window",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Брашно по стъклото · Отложеното решение",
+      "en": "Flour on the glass · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. Една питка миришеше още през книжната кесия.",
+          "en": "The memory came back when I passed that way again. A roll still smelled good through the paper bag."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bakery-window",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bakery-window-a-check",
+    "version": 1,
+    "family": "life-first-outings-bakery-window",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Брашно по стъклото · Проверка след време",
+      "en": "Flour on the glass · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. Когато пак видях запотено стъкло, нарисувах хлебче с пръст.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. When I saw fogged glass again I traced a roll with my finger."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bakery-window-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bakery-window-a-change",
+    "version": 1,
+    "family": "life-first-outings-bakery-window",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Брашно по стъклото · След промяната",
+      "en": "Flour on the glass · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. Когато пак видях запотено стъкло, нарисувах хлебче с пръст.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. When I saw fogged glass again I traced a roll with my finger."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bakery-window-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bakery-window-b-keep",
+    "version": 1,
+    "family": "life-first-outings-bakery-window",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Брашно по стъклото · Какво запазих",
+      "en": "Flour on the glass · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. Когато пак видях запотено стъкло, нарисувах хлебче с пръст.",
+          "en": "I wrote down what I could confirm and left the rest as a question. When I saw fogged glass again I traced a roll with my finger."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bakery-window-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bakery-window-b-share",
+    "version": 1,
+    "family": "life-first-outings-bakery-window",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Брашно по стъклото · Следващият разговор",
+      "en": "Flour on the glass · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. Когато пак видях запотено стъкло, нарисувах хлебче с пръст.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. When I saw fogged glass again I traced a roll with my finger."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bakery-window-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bakery-window-c-return",
+    "version": 1,
+    "family": "life-first-outings-bakery-window",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Брашно по стъклото · Развръзката",
+      "en": "Flour on the glass · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. Когато пак видях запотено стъкло, нарисувах хлебче с пръст.",
+          "en": "By then I could show someone where to look without spoiling the surprise. When I saw fogged glass again I traced a roll with my finger."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bakery-window-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bakery-window-day",
+    "version": 1,
+    "family": "life-first-outings-bakery-window-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Ехо от входа",
+      "en": "Entrance echo"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Казах „здрасти“ във входа и ми се върна само „асти“.",
+          "en": "I said hello in the entrance and only the end came back."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-market-scale",
+    "version": 1,
+    "family": "life-first-outings-market-scale",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Кое натежава",
+      "en": "What weighs more?"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На пазара едно голямо доматче излезе по-леко от две малки.",
+          "en": "At the market one large tomato weighed less than two little ones."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-market-scale-again",
+    "version": 1,
+    "family": "life-first-outings-market-scale",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Кое натежава · Нов опит",
+      "en": "What weighs more? · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. Кантарът потрепваше, докато всички ръце се отдръпнат.",
+          "en": "At the next decision I checked whether the first difference still mattered. The scale trembled until all hands moved away."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-market-scale",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-market-scale-talk",
+    "version": 1,
+    "family": "life-first-outings-market-scale",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Кое натежава · Друг поглед",
+      "en": "What weighs more? · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. На земята имаше еднакви касетки с различна тежест.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. Identical crates on the ground had different weights."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-market-scale",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-market-scale-wait",
+    "version": 1,
+    "family": "life-first-outings-market-scale",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Кое натежава · Отложеното решение",
+      "en": "What weighs more? · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. Купувачът до нас избра плодовете по мирис.",
+          "en": "The current option lasted longer than I'd expected. The shopper next to us chose fruit by smell."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-market-scale",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-market-scale-a-check",
+    "version": 1,
+    "family": "life-first-outings-market-scale",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кое натежава · Проверка след време",
+      "en": "What weighs more? · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. След това не гадаех по големина от коя торба ще ми натежи ръката.",
+          "en": "When my day got busier, the time comparison mattered more. After that I didn't guess by size which bag would be heavy."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-market-scale-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-market-scale-a-change",
+    "version": 1,
+    "family": "life-first-outings-market-scale",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кое натежава · След промяната",
+      "en": "What weighs more? · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. След това не гадаех по големина от коя торба ще ми натежи ръката.",
+          "en": "The first requirement was enough to rule out one of the options. After that I didn't guess by size which bag would be heavy."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-market-scale-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-market-scale-b-keep",
+    "version": 1,
+    "family": "life-first-outings-market-scale",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кое натежава · Какво запазих",
+      "en": "What weighs more? · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. След това не гадаех по големина от коя торба ще ми натежи ръката.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. After that I didn't guess by size which bag would be heavy."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-market-scale-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-market-scale-b-share",
+    "version": 1,
+    "family": "life-first-outings-market-scale",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кое натежава · Следващият разговор",
+      "en": "What weighs more? · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. След това не гадаех по големина от коя торба ще ми натежи ръката.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. After that I didn't guess by size which bag would be heavy."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-market-scale-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-market-scale-c-return",
+    "version": 1,
+    "family": "life-first-outings-market-scale",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кое натежава · Развръзката",
+      "en": "What weighs more? · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. След това не гадаех по големина от коя торба ще ми натежи ръката.",
+          "en": "I changed options only when I could say what no longer worked for me. After that I didn't guess by size which bag would be heavy."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-market-scale-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-market-scale-day",
+    "version": 1,
+    "family": "life-first-outings-market-scale-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Празна касетка",
+      "en": "An empty crate"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Видях как една празна дървена касетка е станала седалка.",
+          "en": "I saw an empty wooden crate being used as a seat."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-bus-seat",
+    "version": 1,
+    "family": "life-first-outings-bus-seat",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Седалката до прозореца",
+      "en": "The window seat"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Едно дете не виждаше реката от вътрешната седалка.",
+          "en": "Another child couldn't see the river from the aisle seat."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покани още един човек",
+          "en": "Invite one more person"
+        },
+        "result": {
+          "bg": "Направих място за още един човек и го поканих направо.",
+          "en": "I made room for one more person and asked directly."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Намери по-малка роля",
+          "en": "Find a smaller role"
+        },
+        "result": {
+          "bg": "Предложих роля, която не изисква участие през цялото време.",
+          "en": "I suggested a role that didn't require taking part the whole time."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Дай време за избор",
+          "en": "Allow time to choose"
+        },
+        "result": {
+          "bg": "Не поисках отговор веднага. Оставих поканата отворена.",
+          "en": "I didn't ask for an immediate answer. I left the invitation open."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-bus-seat-again",
+    "version": 1,
+    "family": "life-first-outings-bus-seat",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Седалката до прозореца · Нов опит",
+      "en": "The window seat · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При новата среща вече имаше място за още един човек. Най-близо до моста стъклото отразяваше лампа.",
+          "en": "At the next gathering there was room for one more person. Near the bridge the glass reflected a lamp."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Сподели първия ход",
+          "en": "Share the first move"
+        },
+        "result": {
+          "bg": "Направих първата стъпка заедно с човека до мен.",
+          "en": "I took the first step alongside the person next to me."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Отстъпи своето място",
+          "en": "Give up your own spot"
+        },
+        "result": {
+          "bg": "Оставих своето място свободно за един кръг.",
+          "en": "I gave up my spot for one round."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bus-seat",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bus-seat-talk",
+    "version": 1,
+    "family": "life-first-outings-bus-seat",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Седалката до прозореца · Друг поглед",
+      "en": "The window seat · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката роля се оказа вход към нещо по-голямо. От прозореца се виждаше лодка само за миг.",
+          "en": "The small role turned out to be a way into something bigger. A boat was visible from the window for just a moment."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Дай възможност за смяна",
+          "en": "Allow a change of role"
+        },
+        "result": {
+          "bg": "Уговорихме се ролите да могат да се сменят по средата.",
+          "en": "We agreed that roles could change halfway through."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Пази малката роля",
+          "en": "Keep the small role"
+        },
+        "result": {
+          "bg": "Оставих я като истински избор и след първия опит.",
+          "en": "I kept it as a genuine choice after the first attempt."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bus-seat",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bus-seat-wait",
+    "version": 1,
+    "family": "life-first-outings-bus-seat",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Седалката до прозореца · Отложеното решение",
+      "en": "The window seat · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът дойде доста след първия разговор. След завоя реката се виждаше и от другата страна.",
+          "en": "The answer came well after the first conversation. Around the bend the river was visible from the other side too."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bus-seat",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bus-seat-a-check",
+    "version": 1,
+    "family": "life-first-outings-bus-seat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Седалката до прозореца · Проверка след време",
+      "en": "The window seat · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път някой предложи да направим първия ход заедно, без аз да питам. На следващото пътуване си разменихме местата преди завоя.",
+          "en": "This time someone suggested we start together before I even asked. On the next trip we changed places before the bend."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bus-seat-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bus-seat-a-change",
+    "version": 1,
+    "family": "life-first-outings-bus-seat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Седалката до прозореца · След промяната",
+      "en": "The window seat · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човекът, на когото отстъпих, беше първият, който предложи ред за останалите. На следващото пътуване си разменихме местата преди завоя.",
+          "en": "The person I'd made room for was the first to suggest taking turns. On the next trip we changed places before the bend."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bus-seat-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bus-seat-b-keep",
+    "version": 1,
+    "family": "life-first-outings-bus-seat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Седалката до прозореца · Какво запазих",
+      "en": "The window seat · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Ролите се размениха няколко пъти и се видя кой какво обича да върши. На следващото пътуване си разменихме местата преди завоя.",
+          "en": "The roles changed several times, and we saw who actually liked doing what. On the next trip we changed places before the bend."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bus-seat-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bus-seat-b-share",
+    "version": 1,
+    "family": "life-first-outings-bus-seat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Седалката до прозореца · Следващият разговор",
+      "en": "The window seat · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой избра малката роля отново. Този път никой не предположи, че я избира само от притеснение. На следващото пътуване си разменихме местата преди завоя.",
+          "en": "Someone chose the small role again. This time nobody assumed it was just shyness. On the next trip we changed places before the bend."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bus-seat-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bus-seat-c-return",
+    "version": 1,
+    "family": "life-first-outings-bus-seat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Седалката до прозореца · Развръзката",
+      "en": "The window seat · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След първия закъснял отговор се научих да оставям място за хора, които решават по-бавно. На следващото пътуване си разменихме местата преди завоя.",
+          "en": "That first late answer taught me to allow room for people who decide more slowly. On the next trip we changed places before the bend."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bus-seat-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bus-seat-day",
+    "version": 1,
+    "family": "life-first-outings-bus-seat-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Дупката за билет",
+      "en": "Ticket slot"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Билетчето влезе наопаки и апаратът изписка два пъти.",
+          "en": "The ticket went in backwards and the machine beeped twice."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-fountain",
+    "version": 1,
+    "family": "life-first-outings-fountain",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Каменната рибка",
+      "en": "The stone fish"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В парка видях каменна рибка, а вода излизаше до опашката ѝ.",
+          "en": "In the park I saw a stone fish with water coming out by its tail."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-fountain-again",
+    "version": 1,
+    "family": "life-first-outings-fountain",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Каменната рибка · Нов опит",
+      "en": "The stone fish · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. От задната страна се виждаше тънка тръбичка.",
+          "en": "I went back for a closer look when I had more time. A thin pipe was visible from the back."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-fountain",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-fountain-talk",
+    "version": 1,
+    "family": "life-first-outings-fountain",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Каменната рибка · Друг поглед",
+      "en": "The stone fish · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. На ръба се бяха събрали няколко леки листа.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. A few light leaves had collected on the edge."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-fountain",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-fountain-wait",
+    "version": 1,
+    "family": "life-first-outings-fountain",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Каменната рибка · Отложеното решение",
+      "en": "The stone fish · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. Когато чешмата спря, се чу водата в улея.",
+          "en": "The memory came back when I passed that way again. When the fountain stopped I heard water in the channel."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-fountain",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-fountain-a-check",
+    "version": 1,
+    "family": "life-first-outings-fountain",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Каменната рибка · Проверка след време",
+      "en": "The stone fish · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. Приближих се пак без да се навеждам над мокрия камък.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. I looked again without leaning over the wet stone."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-fountain-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-fountain-a-change",
+    "version": 1,
+    "family": "life-first-outings-fountain",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Каменната рибка · След промяната",
+      "en": "The stone fish · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. Приближих се пак без да се навеждам над мокрия камък.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. I looked again without leaning over the wet stone."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-fountain-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-fountain-b-keep",
+    "version": 1,
+    "family": "life-first-outings-fountain",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Каменната рибка · Какво запазих",
+      "en": "The stone fish · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. Приближих се пак без да се навеждам над мокрия камък.",
+          "en": "I wrote down what I could confirm and left the rest as a question. I looked again without leaning over the wet stone."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-fountain-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-fountain-b-share",
+    "version": 1,
+    "family": "life-first-outings-fountain",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Каменната рибка · Следващият разговор",
+      "en": "The stone fish · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. Приближих се пак без да се навеждам над мокрия камък.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. I looked again without leaning over the wet stone."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-fountain-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-fountain-c-return",
+    "version": 1,
+    "family": "life-first-outings-fountain",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Каменната рибка · Развръзката",
+      "en": "The stone fish · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. Приближих се пак без да се навеждам над мокрия камък.",
+          "en": "By then I could show someone where to look without spoiling the surprise. I looked again without leaning over the wet stone."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-fountain-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-fountain-day",
+    "version": 1,
+    "family": "life-first-outings-fountain-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Каменни пазители",
+      "en": "Stone guards"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Две равни камъчета пазеха мястото ми на бордюра.",
+          "en": "Two flat stones guarded my place on the curb."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-playground-lines",
+    "version": 1,
+    "family": "life-first-outings-playground-lines",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Игра между пукнатините",
+      "en": "A game between cracks"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Три пукнатини в асфалта очертаваха тесен коридор за игра.",
+          "en": "Three cracks in the paving made a narrow lane to play in."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с малка проба",
+          "en": "Start with a small trial"
+        },
+        "result": {
+          "bg": "Направих първо малка проба.",
+          "en": "I started with a small trial."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Покани някого да опита",
+          "en": "Invite someone to try"
+        },
+        "result": {
+          "bg": "Предложих да опитаме заедно и да разменим ролите си.",
+          "en": "I suggested trying it together and swapping roles."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Наблюдавай",
+          "en": "Watch instead"
+        },
+        "result": {
+          "bg": "Оставих другите да продължат и гледах как се справят.",
+          "en": "I let the others carry on and watched how they did it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-playground-lines-again",
+    "version": 1,
+    "family": "life-first-outings-playground-lines",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Игра между пукнатините · Нов опит",
+      "en": "A game between cracks · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато опитах втори път, първата проба ми показа къде да започна. Отстрани имаше място за по-къси крачки.",
+          "en": "When I tried again, the first trial showed me where to start. There was room for shorter steps at the side."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Поправи слабата част",
+          "en": "Fix the weak part"
+        },
+        "result": {
+          "bg": "Запазих това, което работеше, и донаправих слабата част.",
+          "en": "I kept what worked and reworked the weak bit."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опитай по-кратко",
+          "en": "Try a simpler version"
+        },
+        "result": {
+          "bg": "Премахнах една стъпка и проверих дали резултатът държи.",
+          "en": "I dropped one step and checked whether the result held up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-playground-lines",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-playground-lines-talk",
+    "version": 1,
+    "family": "life-first-outings-playground-lines",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Игра между пукнатините · Друг поглед",
+      "en": "A game between cracks · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От общия опит най-ясно помня как си разменихме задачите. От пукнатината в средата се подаваше тревичка.",
+          "en": "In the shared attempt, what I remember best is how we switched jobs. A blade of grass stuck out of the middle crack."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Разделете работата",
+          "en": "Divide the work"
+        },
+        "result": {
+          "bg": "Оставихме по две задачи, които всеки да може да довърши сам.",
+          "en": "We left each person with a couple of jobs they could finish on their own."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Научи чуждата роля",
+          "en": "Learn the other role"
+        },
+        "result": {
+          "bg": "Разменихме местата за целия опит, за да видя какво изпускам.",
+          "en": "We swapped places for the whole attempt so I could see what I was missing."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-playground-lines",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-playground-lines-wait",
+    "version": 1,
+    "family": "life-first-outings-playground-lines",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Игра между пукнатините · Отложеното решение",
+      "en": "A game between cracks · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "После попаднах на човек, който се опитваше за първи път. След дъжда едната линия изчезна под локва.",
+          "en": "Later I met someone who was trying it for the first time. After rain one line disappeared under a puddle."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-playground-lines",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-playground-lines-a-check",
+    "version": 1,
+    "family": "life-first-outings-playground-lines",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Игра между пукнатините · Проверка след време",
+      "en": "A game between cracks · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Слабата част вече издържаше. За следващия опит показах точно къде се беше наложила промяната. Когато асфалтът изсъхна, начертахме нова линия до бордюра.",
+          "en": "The weak part now held up. On the next attempt I showed exactly where the change had been needed. Once it dried we drew a new line by the curb."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-playground-lines-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-playground-lines-a-change",
+    "version": 1,
+    "family": "life-first-outings-playground-lines",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Игра между пукнатините · След промяната",
+      "en": "A game between cracks · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Краткият вариант стигна за този път. За първи път можах да го повторя, без да поглеждам указанията. Когато асфалтът изсъхна, начертахме нова линия до бордюра.",
+          "en": "The shorter version was enough that time. For the first time I could repeat it without looking at the instructions. Once it dried we drew a new line by the curb."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-playground-lines-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-playground-lines-b-keep",
+    "version": 1,
+    "family": "life-first-outings-playground-lines",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Игра между пукнатините · Какво запазих",
+      "en": "A game between cracks · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Уговореното разделение помогна, когато времето за обща работа намаля. Когато асфалтът изсъхна, начертахме нова линия до бордюра.",
+          "en": "The split we agreed on helped when we had less time to work together. Once it dried we drew a new line by the curb."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-playground-lines-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-playground-lines-b-share",
+    "version": 1,
+    "family": "life-first-outings-playground-lines",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Игра между пукнатините · Следващият разговор",
+      "en": "A game between cracks · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След размяната ми беше по-лесно да позная кога другият човек има нужда от помощ. Когато асфалтът изсъхна, начертахме нова линия до бордюра.",
+          "en": "After swapping roles I was better at spotting when the other person needed help. Once it dried we drew a new line by the curb."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-playground-lines-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-playground-lines-c-return",
+    "version": 1,
+    "family": "life-first-outings-playground-lines",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Игра между пукнатините · Развръзката",
+      "en": "A game between cracks · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах само началото. Останалата част вече беше работа на човека, който опитваше. Когато асфалтът изсъхна, начертахме нова линия до бордюра.",
+          "en": "I showed just the start. The rest was up to the person trying it. Once it dried we drew a new line by the curb."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-playground-lines-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-playground-lines-day",
+    "version": 1,
+    "family": "life-first-outings-playground-lines-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Пътека от гума",
+      "en": "A rubber path"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Подметката ми остави черна дъга на мокрия бордюр.",
+          "en": "My sole left a black arc on the wet curb."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-mailbox-tag",
+    "version": 1,
+    "family": "life-first-outings-mailbox-tag",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Пощенска кутийка с котка",
+      "en": "The mailbox with a cat"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На една пощенска кутийка имаше рисунка на котка вместо номер.",
+          "en": "One mailbox had a picture of a cat in place of its number."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Запази подробност",
+          "en": "Keep a detail"
+        },
+        "result": {
+          "bg": "Запазих една подробност, по която да позная случката.",
+          "en": "I kept one detail that would bring the moment back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи общ спомен",
+          "en": "Suggest a shared memory"
+        },
+        "result": {
+          "bg": "Поисках да чуя коя подробност другите биха запазили.",
+          "en": "I asked which detail the others would keep."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Преживей момента",
+          "en": "Enjoy the moment"
+        },
+        "result": {
+          "bg": "Минах през случката, без да прибирам нищо за спомен.",
+          "en": "I went through the moment without keeping a memento."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-mailbox-tag-again",
+    "version": 1,
+    "family": "life-first-outings-mailbox-tag",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Пощенска кутийка с котка · Нов опит",
+      "en": "The mailbox with a cat · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извадих запазеното, когато споменът вече беше избледнял. Очите на котката направих с две точици.",
+          "en": "I took out what I'd kept once the memory had faded. I drew the cat's eyes as two dots."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави обяснение",
+          "en": "Add a note"
+        },
+        "result": {
+          "bg": "Прибавих обяснение откъде е запазеното.",
+          "en": "I added a note saying where it came from."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Направи друг спомен",
+          "en": "Make a new memento"
+        },
+        "result": {
+          "bg": "Използвах подробността като начало за нов спомен.",
+          "en": "I used the detail as the beginning of a new memory."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-mailbox-tag",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-mailbox-tag-talk",
+    "version": 1,
+    "family": "life-first-outings-mailbox-tag",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Пощенска кутийка с котка · Друг поглед",
+      "en": "The mailbox with a cat · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попитах отново за общия спомен и историите ни се разминаха. Някой ми каза, че преди там имало нарисувана рибка.",
+          "en": "I asked again about our shared memory, and our stories differed. Someone told me there'd been a fish there before."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Съхранете и двете версии",
+          "en": "Keep both versions"
+        },
+        "result": {
+          "bg": "Оставихме двата разказа един до друг.",
+          "en": "We kept the two accounts side by side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Уговори лична граница",
+          "en": "Agree on a private part"
+        },
+        "result": {
+          "bg": "Уточнихме кое от случката искаме да остане само между нас.",
+          "en": "We agreed which part of the moment should stay between us."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-mailbox-tag",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-mailbox-tag-wait",
+    "version": 1,
+    "family": "life-first-outings-mailbox-tag",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Пощенска кутийка с котка · Отложеното решение",
+      "en": "The mailbox with a cat · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чух описание на нещо подобно и случката ми се върна. След ремонта кутийката беше боядисана в зелен цвят.",
+          "en": "I heard a description of something similar and the moment came back to me. After the repairs the mailbox was painted green."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-mailbox-tag",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-mailbox-tag-a-check",
+    "version": 1,
+    "family": "life-first-outings-mailbox-tag",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Пощенска кутийка с котка · Проверка след време",
+      "en": "The mailbox with a cat · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато споменът пак избледня, обяснението ме върна точно към тази случка. Откривах я и след боядисването по тесния процеп.",
+          "en": "When the memory faded again, the note took me straight back to that moment. I still found it after it was painted, by its narrow slot."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-mailbox-tag-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-mailbox-tag-a-change",
+    "version": 1,
+    "family": "life-first-outings-mailbox-tag",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Пощенска кутийка с котка · След промяната",
+      "en": "The mailbox with a cat · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новият спомен вече имаше собствен разказ и можех да го отлича от първия. Откривах я и след боядисването по тесния процеп.",
+          "en": "The new memory now had a story of its own. I could tell it apart from the first one. I still found it after it was painted, by its narrow slot."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-mailbox-tag-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-mailbox-tag-b-keep",
+    "version": 1,
+    "family": "life-first-outings-mailbox-tag",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Пощенска кутийка с котка · Какво запазих",
+      "en": "The mailbox with a cat · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След време и двата разказа още бяха там. Разликата се беше превърнала в любимата ми част. Откривах я и след боядисването по тесния процеп.",
+          "en": "Both accounts were still there much later. The difference had become my favourite part. I still found it after it was painted, by its narrow slot."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-mailbox-tag-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-mailbox-tag-b-share",
+    "version": 1,
+    "family": "life-first-outings-mailbox-tag",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Пощенска кутийка с котка · Следващият разговор",
+      "en": "The mailbox with a cat · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато някой поиска да чуе цялата история, разказах само уговореното. Откривах я и след боядисването по тесния процеп.",
+          "en": "When someone asked for the whole story, I told only what we'd agreed on. I still found it after it was painted, by its narrow slot."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-mailbox-tag-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-mailbox-tag-c-return",
+    "version": 1,
+    "family": "life-first-outings-mailbox-tag",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Пощенска кутийка с котка · Развръзката",
+      "en": "The mailbox with a cat · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът се появи отново, докато разказвах на човек, който тогава не беше там. Откривах я и след боядисването по тесния процеп.",
+          "en": "The memory came back again as I told someone who hadn't been there. I still found it after it was painted, by its narrow slot."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-mailbox-tag-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-mailbox-tag-day",
+    "version": 1,
+    "family": "life-first-outings-mailbox-tag-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Избеляла табела",
+      "en": "A faded sign"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една буква беше изчезнала от табелата, но разпознах магазина по прозореца.",
+          "en": "A letter had vanished from the sign, but I knew the shop by its window."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-ice-cream",
+    "version": 1,
+    "family": "life-first-outings-ice-cream",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Сладолед на сянка",
+      "en": "Ice cream in the shade"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Два сладоледа се топяха различно на пейката под дървото.",
+          "en": "Two ice creams melted at different speeds on a bench under a tree."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-ice-cream-again",
+    "version": 1,
+    "family": "life-first-outings-ice-cream",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Сладолед на сянка · Нов опит",
+      "en": "Ice cream in the shade · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. Слънцето се премести върху чашката ми.",
+          "en": "At the next decision I checked whether the first difference still mattered. The sun moved onto my cup."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-cream",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-cream-talk",
+    "version": 1,
+    "family": "life-first-outings-ice-cream",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Сладолед на сянка · Друг поглед",
+      "en": "Ice cream in the shade · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. Салфетката стана на студено мокро топче.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. The napkin became a cold wet ball."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-cream",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-cream-wait",
+    "version": 1,
+    "family": "life-first-outings-ice-cream",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Сладолед на сянка · Отложеното решение",
+      "en": "Ice cream in the shade · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. Рехавата сянка изчезна, когато вятърът размести листата.",
+          "en": "The current option lasted longer than I'd expected. The patchy shade disappeared as the wind moved the leaves."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-cream",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-cream-a-check",
+    "version": 1,
+    "family": "life-first-outings-ice-cream",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Сладолед на сянка · Проверка след време",
+      "en": "Ice cream in the shade · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. Следващия път избрах пейка в плътната сянка.",
+          "en": "When my day got busier, the time comparison mattered more. Next time I picked a bench in full shade."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-cream-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-cream-a-change",
+    "version": 1,
+    "family": "life-first-outings-ice-cream",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Сладолед на сянка · След промяната",
+      "en": "Ice cream in the shade · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. Следващия път избрах пейка в плътната сянка.",
+          "en": "The first requirement was enough to rule out one of the options. Next time I picked a bench in full shade."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-cream-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-cream-b-keep",
+    "version": 1,
+    "family": "life-first-outings-ice-cream",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Сладолед на сянка · Какво запазих",
+      "en": "Ice cream in the shade · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. Следващия път избрах пейка в плътната сянка.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. Next time I picked a bench in full shade."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-cream-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-cream-b-share",
+    "version": 1,
+    "family": "life-first-outings-ice-cream",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Сладолед на сянка · Следващият разговор",
+      "en": "Ice cream in the shade · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. Следващия път избрах пейка в плътната сянка.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. Next time I picked a bench in full shade."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-cream-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-cream-c-return",
+    "version": 1,
+    "family": "life-first-outings-ice-cream",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Сладолед на сянка · Развръзката",
+      "en": "Ice cream in the shade · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. Следващия път избрах пейка в плътната сянка.",
+          "en": "I changed options only when I could say what no longer worked for me. Next time I picked a bench in full shade."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-cream-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-cream-day",
+    "version": 1,
+    "family": "life-first-outings-ice-cream-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Дървена лъжичка",
+      "en": "A wooden spoon"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Гладката страна на лъжичката миришеше на дърво дори след малиновия сладолед.",
+          "en": "The smooth side of the spoon smelled of wood even after raspberry ice cream."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-bridge-steps",
+    "version": 1,
+    "family": "life-first-outings-bridge-steps",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Едно стъпало под вода",
+      "en": "A step underwater"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Край моста последното стъпало се виждаше под плитката вода.",
+          "en": "The bottom step by the bridge showed through shallow water."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-bridge-steps-again",
+    "version": 1,
+    "family": "life-first-outings-bridge-steps",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Едно стъпало под вода · Нов опит",
+      "en": "A step underwater · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. От сушата стъпалото изглеждаше наклонено.",
+          "en": "I went back for a closer look when I had more time. From dry land the step looked tilted."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bridge-steps",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bridge-steps-talk",
+    "version": 1,
+    "family": "life-first-outings-bridge-steps",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Едно стъпало под вода · Друг поглед",
+      "en": "A step underwater · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. В плиткото се беше заклещила клонка.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. A twig had got caught in the shallows."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bridge-steps",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bridge-steps-wait",
+    "version": 1,
+    "family": "life-first-outings-bridge-steps",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Едно стъпало под вода · Отложеното решение",
+      "en": "A step underwater · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. Пак дойдохме, когато водата се оттегли от ръба.",
+          "en": "The memory came back when I passed that way again. We came back after the water fell below the edge."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bridge-steps",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bridge-steps-a-check",
+    "version": 1,
+    "family": "life-first-outings-bridge-steps",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Едно стъпало под вода · Проверка след време",
+      "en": "A step underwater · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. По камъка остава тъмна ивица, когато е бил мокър.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. Stone keeps a dark stripe where it has been wet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bridge-steps-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bridge-steps-a-change",
+    "version": 1,
+    "family": "life-first-outings-bridge-steps",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Едно стъпало под вода · След промяната",
+      "en": "A step underwater · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. По камъка остава тъмна ивица, когато е бил мокър.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. Stone keeps a dark stripe where it has been wet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bridge-steps-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bridge-steps-b-keep",
+    "version": 1,
+    "family": "life-first-outings-bridge-steps",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Едно стъпало под вода · Какво запазих",
+      "en": "A step underwater · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. По камъка остава тъмна ивица, когато е бил мокър.",
+          "en": "I wrote down what I could confirm and left the rest as a question. Stone keeps a dark stripe where it has been wet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bridge-steps-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bridge-steps-b-share",
+    "version": 1,
+    "family": "life-first-outings-bridge-steps",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Едно стъпало под вода · Следващият разговор",
+      "en": "A step underwater · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. По камъка остава тъмна ивица, когато е бил мокър.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. Stone keeps a dark stripe where it has been wet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bridge-steps-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bridge-steps-c-return",
+    "version": 1,
+    "family": "life-first-outings-bridge-steps",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Едно стъпало под вода · Развръзката",
+      "en": "A step underwater · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. По камъка остава тъмна ивица, когато е бил мокър.",
+          "en": "By then I could show someone where to look without spoiling the surprise. Stone keeps a dark stripe where it has been wet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-bridge-steps-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-bridge-steps-day",
+    "version": 1,
+    "family": "life-first-outings-bridge-steps-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Различни перила",
+      "en": "Different railings"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дървеното перило се затопли, а металното още беше студено.",
+          "en": "The wooden rail warmed up while the metal one stayed cold."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-library-rug",
+    "version": 1,
+    "family": "life-first-outings-library-rug",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Край на килима",
+      "en": "The edge of the rug"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В библиотеката децата седнаха на килима, а за още едно дете остана само ръбът.",
+          "en": "Children sat on the library rug, leaving only an edge for one more."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покани още един човек",
+          "en": "Invite one more person"
+        },
+        "result": {
+          "bg": "Направих място за още един човек и го поканих направо.",
+          "en": "I made room for one more person and asked directly."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Намери по-малка роля",
+          "en": "Find a smaller role"
+        },
+        "result": {
+          "bg": "Предложих роля, която не изисква участие през цялото време.",
+          "en": "I suggested a role that didn't require taking part the whole time."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Дай време за избор",
+          "en": "Allow time to choose"
+        },
+        "result": {
+          "bg": "Не поисках отговор веднага. Оставих поканата отворена.",
+          "en": "I didn't ask for an immediate answer. I left the invitation open."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-library-rug-again",
+    "version": 1,
+    "family": "life-first-outings-library-rug",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Край на килима · Нов опит",
+      "en": "The edge of the rug · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При новата среща вече имаше място за още един човек. От ниското място се виждаха всички картинки.",
+          "en": "At the next gathering there was room for one more person. All the pictures were visible from the low seat."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Сподели първия ход",
+          "en": "Share the first move"
+        },
+        "result": {
+          "bg": "Направих първата стъпка заедно с човека до мен.",
+          "en": "I took the first step alongside the person next to me."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Отстъпи своето място",
+          "en": "Give up your own spot"
+        },
+        "result": {
+          "bg": "Оставих своето място свободно за един кръг.",
+          "en": "I gave up my spot for one round."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-library-rug",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-library-rug-talk",
+    "version": 1,
+    "family": "life-first-outings-library-rug",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Край на килима · Друг поглед",
+      "en": "The edge of the rug · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката роля се оказа вход към нещо по-голямо. Най-малкият слушател поиска да обръща страниците.",
+          "en": "The small role turned out to be a way into something bigger. The youngest listener wanted to turn the pages."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Дай възможност за смяна",
+          "en": "Allow a change of role"
+        },
+        "result": {
+          "bg": "Уговорихме се ролите да могат да се сменят по средата.",
+          "en": "We agreed that roles could change halfway through."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Пази малката роля",
+          "en": "Keep the small role"
+        },
+        "result": {
+          "bg": "Оставих я като истински избор и след първия опит.",
+          "en": "I kept it as a genuine choice after the first attempt."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-library-rug",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-library-rug-wait",
+    "version": 1,
+    "family": "life-first-outings-library-rug",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Край на килима · Отложеното решение",
+      "en": "The edge of the rug · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът дойде доста след първия разговор. Четенето продължи и когато пристигна последното дете.",
+          "en": "The answer came well after the first conversation. The reading carried on when the last child arrived."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-library-rug",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-library-rug-a-check",
+    "version": 1,
+    "family": "life-first-outings-library-rug",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Край на килима · Проверка след време",
+      "en": "The edge of the rug · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път някой предложи да направим първия ход заедно, без аз да питам. На другото четене вече знаехме къде да оставим празно място.",
+          "en": "This time someone suggested we start together before I even asked. At the next reading we knew where to leave a space."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-library-rug-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-library-rug-a-change",
+    "version": 1,
+    "family": "life-first-outings-library-rug",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Край на килима · След промяната",
+      "en": "The edge of the rug · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човекът, на когото отстъпих, беше първият, който предложи ред за останалите. На другото четене вече знаехме къде да оставим празно място.",
+          "en": "The person I'd made room for was the first to suggest taking turns. At the next reading we knew where to leave a space."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-library-rug-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-library-rug-b-keep",
+    "version": 1,
+    "family": "life-first-outings-library-rug",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Край на килима · Какво запазих",
+      "en": "The edge of the rug · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Ролите се размениха няколко пъти и се видя кой какво обича да върши. На другото четене вече знаехме къде да оставим празно място.",
+          "en": "The roles changed several times, and we saw who actually liked doing what. At the next reading we knew where to leave a space."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-library-rug-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-library-rug-b-share",
+    "version": 1,
+    "family": "life-first-outings-library-rug",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Край на килима · Следващият разговор",
+      "en": "The edge of the rug · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой избра малката роля отново. Този път никой не предположи, че я избира само от притеснение. На другото четене вече знаехме къде да оставим празно място.",
+          "en": "Someone chose the small role again. This time nobody assumed it was just shyness. At the next reading we knew where to leave a space."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-library-rug-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-library-rug-c-return",
+    "version": 1,
+    "family": "life-first-outings-library-rug",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Край на килима · Развръзката",
+      "en": "The edge of the rug · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След първия закъснял отговор се научих да оставям място за хора, които решават по-бавно. На другото четене вече знаехме къде да оставим празно място.",
+          "en": "That first late answer taught me to allow room for people who decide more slowly. At the next reading we knew where to leave a space."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-library-rug-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-library-rug-day",
+    "version": 1,
+    "family": "life-first-outings-library-rug-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Книжка без гръб",
+      "en": "A book without a spine"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една книга се отваряше на любимата страница, защото гръбчето ѝ беше скъсано.",
+          "en": "A book opened at a favourite page because its spine was torn."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-rain-mat",
+    "version": 1,
+    "family": "life-first-outings-rain-mat",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Мокри следи",
+      "en": "Wet tracks"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пред читалището стъпките се наредиха като стрелки.",
+          "en": "Outside the community centre the wet footprints lined up like arrows."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-rain-mat-again",
+    "version": 1,
+    "family": "life-first-outings-rain-mat",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Мокри следи · Нов опит",
+      "en": "Wet tracks · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Изтривалката направи последните следи по-светли.",
+          "en": "I went back for a closer look when I had more time. The mat made the last prints fainter."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-rain-mat",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-rain-mat-talk",
+    "version": 1,
+    "family": "life-first-outings-rain-mat",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Мокри следи · Друг поглед",
+      "en": "Wet tracks · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. От малките обувки останаха само две точки.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. The small shoes left just two dots each."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-rain-mat",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-rain-mat-wait",
+    "version": 1,
+    "family": "life-first-outings-rain-mat",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Мокри следи · Отложеното решение",
+      "en": "Wet tracks · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. Кой знае защо едни следи се връщаха обратно.",
+          "en": "The memory came back when I passed that way again. For some reason one set of footprints doubled back."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-rain-mat",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-rain-mat-a-check",
+    "version": 1,
+    "family": "life-first-outings-rain-mat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Мокри следи · Проверка след време",
+      "en": "Wet tracks · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. Като изсъхнаха, малките бяха първите, които изчезнаха.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. As the prints dried, the little ones disappeared first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-rain-mat-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-rain-mat-a-change",
+    "version": 1,
+    "family": "life-first-outings-rain-mat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Мокри следи · След промяната",
+      "en": "Wet tracks · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. Като изсъхнаха, малките бяха първите, които изчезнаха.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. As the prints dried, the little ones disappeared first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-rain-mat-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-rain-mat-b-keep",
+    "version": 1,
+    "family": "life-first-outings-rain-mat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Мокри следи · Какво запазих",
+      "en": "Wet tracks · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. Като изсъхнаха, малките бяха първите, които изчезнаха.",
+          "en": "I wrote down what I could confirm and left the rest as a question. As the prints dried, the little ones disappeared first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-rain-mat-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-rain-mat-b-share",
+    "version": 1,
+    "family": "life-first-outings-rain-mat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Мокри следи · Следващият разговор",
+      "en": "Wet tracks · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. Като изсъхнаха, малките бяха първите, които изчезнаха.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. As the prints dried, the little ones disappeared first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-rain-mat-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-rain-mat-c-return",
+    "version": 1,
+    "family": "life-first-outings-rain-mat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Мокри следи · Развръзката",
+      "en": "Wet tracks · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. Като изсъхнаха, малките бяха първите, които изчезнаха.",
+          "en": "By then I could show someone where to look without spoiling the surprise. As the prints dried, the little ones disappeared first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-rain-mat-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-rain-mat-day",
+    "version": 1,
+    "family": "life-first-outings-rain-mat-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Жълт дъждобран",
+      "en": "A yellow raincoat"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой окачи дъждобрана си и под него се събра жълта светлина.",
+          "en": "Someone hung up a raincoat and yellow light pooled beneath it."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-park-cups",
+    "version": 1,
+    "family": "life-first-outings-park-cups",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Кула без лепило",
+      "en": "A tower without glue"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С хартиени чашки на пикника започна кула, която трябваше да издържи на вятъра.",
+          "en": "At the picnic paper cups became a tower that had to stand up to the wind."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с малка проба",
+          "en": "Start with a small trial"
+        },
+        "result": {
+          "bg": "Направих първо малка проба.",
+          "en": "I started with a small trial."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Покани някого да опита",
+          "en": "Invite someone to try"
+        },
+        "result": {
+          "bg": "Предложих да опитаме заедно и да разменим ролите си.",
+          "en": "I suggested trying it together and swapping roles."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Наблюдавай",
+          "en": "Watch instead"
+        },
+        "result": {
+          "bg": "Оставих другите да продължат и гледах как се справят.",
+          "en": "I let the others carry on and watched how they did it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-park-cups-again",
+    "version": 1,
+    "family": "life-first-outings-park-cups",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Кула без лепило · Нов опит",
+      "en": "A tower without glue · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато опитах втори път, първата проба ми показа къде да започна. Обърнатата чашка се задържа най-долу.",
+          "en": "When I tried again, the first trial showed me where to start. The upside-down cup stayed put at the bottom."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Поправи слабата част",
+          "en": "Fix the weak part"
+        },
+        "result": {
+          "bg": "Запазих това, което работеше, и донаправих слабата част.",
+          "en": "I kept what worked and reworked the weak bit."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опитай по-кратко",
+          "en": "Try a simpler version"
+        },
+        "result": {
+          "bg": "Премахнах една стъпка и проверих дали резултатът държи.",
+          "en": "I dropped one step and checked whether the result held up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-park-cups",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-park-cups-talk",
+    "version": 1,
+    "family": "life-first-outings-park-cups",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Кула без лепило · Друг поглед",
+      "en": "A tower without glue · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От общия опит най-ясно помня как си разменихме задачите. Две чашки една в друга държаха по-стабилно.",
+          "en": "In the shared attempt, what I remember best is how we switched jobs. Two nested cups held steadier."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Разделете работата",
+          "en": "Divide the work"
+        },
+        "result": {
+          "bg": "Оставихме по две задачи, които всеки да може да довърши сам.",
+          "en": "We left each person with a couple of jobs they could finish on their own."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Научи чуждата роля",
+          "en": "Learn the other role"
+        },
+        "result": {
+          "bg": "Разменихме местата за целия опит, за да видя какво изпускам.",
+          "en": "We swapped places for the whole attempt so I could see what I was missing."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-park-cups",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-park-cups-wait",
+    "version": 1,
+    "family": "life-first-outings-park-cups",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Кула без лепило · Отложеното решение",
+      "en": "A tower without glue · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "После попаднах на човек, който се опитваше за първи път. Кулата се разглоби при първия силен порив.",
+          "en": "Later I met someone who was trying it for the first time. The tower came apart at the first strong gust."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-park-cups",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-park-cups-a-check",
+    "version": 1,
+    "family": "life-first-outings-park-cups",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кула без лепило · Проверка след време",
+      "en": "A tower without glue · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Слабата част вече издържаше. За следващия опит показах точно къде се беше наложила промяната. На другия пикник направихме по-широка основа.",
+          "en": "The weak part now held up. On the next attempt I showed exactly where the change had been needed. At the next picnic we built a wider base."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-park-cups-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-park-cups-a-change",
+    "version": 1,
+    "family": "life-first-outings-park-cups",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кула без лепило · След промяната",
+      "en": "A tower without glue · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Краткият вариант стигна за този път. За първи път можах да го повторя, без да поглеждам указанията. На другия пикник направихме по-широка основа.",
+          "en": "The shorter version was enough that time. For the first time I could repeat it without looking at the instructions. At the next picnic we built a wider base."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-park-cups-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-park-cups-b-keep",
+    "version": 1,
+    "family": "life-first-outings-park-cups",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кула без лепило · Какво запазих",
+      "en": "A tower without glue · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Уговореното разделение помогна, когато времето за обща работа намаля. На другия пикник направихме по-широка основа.",
+          "en": "The split we agreed on helped when we had less time to work together. At the next picnic we built a wider base."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-park-cups-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-park-cups-b-share",
+    "version": 1,
+    "family": "life-first-outings-park-cups",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кула без лепило · Следващият разговор",
+      "en": "A tower without glue · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След размяната ми беше по-лесно да позная кога другият човек има нужда от помощ. На другия пикник направихме по-широка основа.",
+          "en": "After swapping roles I was better at spotting when the other person needed help. At the next picnic we built a wider base."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-park-cups-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-park-cups-c-return",
+    "version": 1,
+    "family": "life-first-outings-park-cups",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кула без лепило · Развръзката",
+      "en": "A tower without glue · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах само началото. Останалата част вече беше работа на човека, който опитваше. На другия пикник направихме по-широка основа.",
+          "en": "I showed just the start. The rest was up to the person trying it. At the next picnic we built a wider base."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-park-cups-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-park-cups-day",
+    "version": 1,
+    "family": "life-first-outings-park-cups-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Мравешки обход",
+      "en": "An ant's detour"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една мравка зави, когато голяма троха затвори пътя ѝ.",
+          "en": "An ant turned aside when a big crumb blocked its way."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-window-seat",
+    "version": 1,
+    "family": "life-first-outings-window-seat",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Кадър през стъклото",
+      "en": "A view through the glass"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От колата видях червен навес, който за миг изглеждаше като хвърчило.",
+          "en": "From the car I saw a red canopy that looked like a kite for a moment."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Запази подробност",
+          "en": "Keep a detail"
+        },
+        "result": {
+          "bg": "Запазих една подробност, по която да позная случката.",
+          "en": "I kept one detail that would bring the moment back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи общ спомен",
+          "en": "Suggest a shared memory"
+        },
+        "result": {
+          "bg": "Поисках да чуя коя подробност другите биха запазили.",
+          "en": "I asked which detail the others would keep."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Преживей момента",
+          "en": "Enjoy the moment"
+        },
+        "result": {
+          "bg": "Минах през случката, без да прибирам нищо за спомен.",
+          "en": "I went through the moment without keeping a memento."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-window-seat-again",
+    "version": 1,
+    "family": "life-first-outings-window-seat",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Кадър през стъклото · Нов опит",
+      "en": "A view through the glass · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извадих запазеното, когато споменът вече беше избледнял. Оказа се, че едната опора е скрита зад дърво.",
+          "en": "I took out what I'd kept once the memory had faded. One support turned out to be hidden behind a tree."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави обяснение",
+          "en": "Add a note"
+        },
+        "result": {
+          "bg": "Прибавих обяснение откъде е запазеното.",
+          "en": "I added a note saying where it came from."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Направи друг спомен",
+          "en": "Make a new memento"
+        },
+        "result": {
+          "bg": "Използвах подробността като начало за нов спомен.",
+          "en": "I used the detail as the beginning of a new memory."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-window-seat",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-window-seat-talk",
+    "version": 1,
+    "family": "life-first-outings-window-seat",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Кадър през стъклото · Друг поглед",
+      "en": "A view through the glass · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попитах отново за общия спомен и историите ни се разминаха. И друг човек помнеше навеса, но заради сянката му.",
+          "en": "I asked again about our shared memory, and our stories differed. Someone else remembered the canopy for its shade."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Съхранете и двете версии",
+          "en": "Keep both versions"
+        },
+        "result": {
+          "bg": "Оставихме двата разказа един до друг.",
+          "en": "We kept the two accounts side by side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Уговори лична граница",
+          "en": "Agree on a private part"
+        },
+        "result": {
+          "bg": "Уточнихме кое от случката искаме да остане само между нас.",
+          "en": "We agreed which part of the moment should stay between us."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-window-seat",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-window-seat-wait",
+    "version": 1,
+    "family": "life-first-outings-window-seat",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Кадър през стъклото · Отложеното решение",
+      "en": "A view through the glass · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чух описание на нещо подобно и случката ми се върна. След като го свалиха, дървото се виждаше отдалеч.",
+          "en": "I heard a description of something similar and the moment came back to me. After it came down, the tree could be seen from far away."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-window-seat",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-window-seat-a-check",
+    "version": 1,
+    "family": "life-first-outings-window-seat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кадър през стъклото · Проверка след време",
+      "en": "A view through the glass · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато споменът пак избледня, обяснението ме върна точно към тази случка. Нарисувах и двете гледки върху един лист.",
+          "en": "When the memory faded again, the note took me straight back to that moment. I drew both views on the same sheet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-window-seat-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-window-seat-a-change",
+    "version": 1,
+    "family": "life-first-outings-window-seat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кадър през стъклото · След промяната",
+      "en": "A view through the glass · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новият спомен вече имаше собствен разказ и можех да го отлича от първия. Нарисувах и двете гледки върху един лист.",
+          "en": "The new memory now had a story of its own. I could tell it apart from the first one. I drew both views on the same sheet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-window-seat-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-window-seat-b-keep",
+    "version": 1,
+    "family": "life-first-outings-window-seat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кадър през стъклото · Какво запазих",
+      "en": "A view through the glass · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След време и двата разказа още бяха там. Разликата се беше превърнала в любимата ми част. Нарисувах и двете гледки върху един лист.",
+          "en": "Both accounts were still there much later. The difference had become my favourite part. I drew both views on the same sheet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-window-seat-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-window-seat-b-share",
+    "version": 1,
+    "family": "life-first-outings-window-seat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кадър през стъклото · Следващият разговор",
+      "en": "A view through the glass · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато някой поиска да чуе цялата история, разказах само уговореното. Нарисувах и двете гледки върху един лист.",
+          "en": "When someone asked for the whole story, I told only what we'd agreed on. I drew both views on the same sheet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-window-seat-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-window-seat-c-return",
+    "version": 1,
+    "family": "life-first-outings-window-seat",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Кадър през стъклото · Развръзката",
+      "en": "A view through the glass · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът се появи отново, докато разказвах на човек, който тогава не беше там. Нарисувах и двете гледки върху един лист.",
+          "en": "The memory came back again as I told someone who hadn't been there. I drew both views on the same sheet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-window-seat-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-window-seat-day",
+    "version": 1,
+    "family": "life-first-outings-window-seat-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Две релси",
+      "en": "Two rails"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От високото релсите почти се докосваха на завоя.",
+          "en": "From above the rails almost touched at the bend."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-pet-bell",
+    "version": 1,
+    "family": "life-first-outings-pet-bell",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Звънче на оградата",
+      "en": "A bell at the fence"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Към оградата беше вързано звънче, което звънеше само от едната посока.",
+          "en": "A bell hung on the fence and only rang from one direction."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-pet-bell-again",
+    "version": 1,
+    "family": "life-first-outings-pet-bell",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Звънче на оградата · Нов опит",
+      "en": "A bell at the fence · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Когато духнеше от улицата, езичето стигаше до стената.",
+          "en": "I went back for a closer look when I had more time. When the wind came from the street, the clapper hit the side."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-pet-bell",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-pet-bell-talk",
+    "version": 1,
+    "family": "life-first-outings-pet-bell",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Звънче на оградата · Друг поглед",
+      "en": "A bell at the fence · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. От двора се чуваше по-тихо.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. It sounded quieter from the yard."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-pet-bell",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-pet-bell-wait",
+    "version": 1,
+    "family": "life-first-outings-pet-bell",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Звънче на оградата · Отложеното решение",
+      "en": "A bell at the fence · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. При порив звънна едва след като листата вече се раздвижиха.",
+          "en": "The memory came back when I passed that way again. In a gust it rang after the leaves had already started moving."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-pet-bell",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-pet-bell-a-check",
+    "version": 1,
+    "family": "life-first-outings-pet-bell",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Звънче на оградата · Проверка след време",
+      "en": "A bell at the fence · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. Свързах звъна с посоката на вятъра и останах да слушам.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. I connected the sound to the direction of the wind and stayed to listen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-pet-bell-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-pet-bell-a-change",
+    "version": 1,
+    "family": "life-first-outings-pet-bell",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Звънче на оградата · След промяната",
+      "en": "A bell at the fence · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. Свързах звъна с посоката на вятъра и останах да слушам.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. I connected the sound to the direction of the wind and stayed to listen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-pet-bell-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-pet-bell-b-keep",
+    "version": 1,
+    "family": "life-first-outings-pet-bell",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Звънче на оградата · Какво запазих",
+      "en": "A bell at the fence · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. Свързах звъна с посоката на вятъра и останах да слушам.",
+          "en": "I wrote down what I could confirm and left the rest as a question. I connected the sound to the direction of the wind and stayed to listen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-pet-bell-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-pet-bell-b-share",
+    "version": 1,
+    "family": "life-first-outings-pet-bell",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Звънче на оградата · Следващият разговор",
+      "en": "A bell at the fence · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. Свързах звъна с посоката на вятъра и останах да слушам.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. I connected the sound to the direction of the wind and stayed to listen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-pet-bell-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-pet-bell-c-return",
+    "version": 1,
+    "family": "life-first-outings-pet-bell",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Звънче на оградата · Развръзката",
+      "en": "A bell at the fence · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. Свързах звъна с посоката на вятъра и останах да слушам.",
+          "en": "By then I could show someone where to look without spoiling the surprise. I connected the sound to the direction of the wind and stayed to listen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-pet-bell-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-pet-bell-day",
+    "version": 1,
+    "family": "life-first-outings-pet-bell-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Сенник от листа",
+      "en": "A canopy of leaves"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Под едно листо кучето изглеждаше сякаш носи шапка.",
+          "en": "Under a leaf the dog looked as if it was wearing a hat."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-sea-stones",
+    "version": 1,
+    "family": "life-first-outings-sea-stones",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Камъни с друга боя",
+      "en": "Stones of a different colour"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Едно безцветно камъче потъмня, щом го сложих във водата.",
+          "en": "A pale pebble darkened as soon as I put it in water."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-sea-stones-again",
+    "version": 1,
+    "family": "life-first-outings-sea-stones",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Камъни с друга боя · Нов опит",
+      "en": "Stones of a different colour · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. Когато изсъхна, тъмното петно остана само в цепнатината.",
+          "en": "At the next decision I checked whether the first difference still mattered. When it dried, the dark mark stayed only in the crack."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-sea-stones",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-sea-stones-talk",
+    "version": 1,
+    "family": "life-first-outings-sea-stones",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Камъни с друга боя · Друг поглед",
+      "en": "Stones of a different colour · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. Гладкото камъче почти не си смени цвета.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. The smooth pebble hardly changed colour."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-sea-stones",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-sea-stones-wait",
+    "version": 1,
+    "family": "life-first-outings-sea-stones",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Камъни с друга боя · Отложеното решение",
+      "en": "Stones of a different colour · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. Запазих мястото им на брега, вместо да ги прибирам.",
+          "en": "The current option lasted longer than I'd expected. I left them where they were on the bank instead of taking them."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-sea-stones",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-sea-stones-a-check",
+    "version": 1,
+    "family": "life-first-outings-sea-stones",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Камъни с друга боя · Проверка след време",
+      "en": "Stones of a different colour · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. Следващия път нарисувах сухото и мокрото от две страни.",
+          "en": "When my day got busier, the time comparison mattered more. Next time I drew the dry and wet sides separately."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-sea-stones-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-sea-stones-a-change",
+    "version": 1,
+    "family": "life-first-outings-sea-stones",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Камъни с друга боя · След промяната",
+      "en": "Stones of a different colour · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. Следващия път нарисувах сухото и мокрото от две страни.",
+          "en": "The first requirement was enough to rule out one of the options. Next time I drew the dry and wet sides separately."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-sea-stones-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-sea-stones-b-keep",
+    "version": 1,
+    "family": "life-first-outings-sea-stones",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Камъни с друга боя · Какво запазих",
+      "en": "Stones of a different colour · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. Следващия път нарисувах сухото и мокрото от две страни.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. Next time I drew the dry and wet sides separately."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-sea-stones-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-sea-stones-b-share",
+    "version": 1,
+    "family": "life-first-outings-sea-stones",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Камъни с друга боя · Следващият разговор",
+      "en": "Stones of a different colour · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. Следващия път нарисувах сухото и мокрото от две страни.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. Next time I drew the dry and wet sides separately."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-sea-stones-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-sea-stones-c-return",
+    "version": 1,
+    "family": "life-first-outings-sea-stones",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Камъни с друга боя · Развръзката",
+      "en": "Stones of a different colour · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. Следващия път нарисувах сухото и мокрото от две страни.",
+          "en": "I changed options only when I could say what no longer worked for me. Next time I drew the dry and wet sides separately."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-sea-stones-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-sea-stones-day",
+    "version": 1,
+    "family": "life-first-outings-sea-stones-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Черупка до бордюра",
+      "en": "A shell by the curb"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Намерих черупка далеч от водата, до следа от велосипед.",
+          "en": "I found a shell far from the water beside a bicycle track."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-outings-ice-lantern",
+    "version": 1,
+    "family": "life-first-outings-ice-lantern",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Въздух в леда",
+      "en": "Air in the ice"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В плитката замръзнала локва имаше бели мехурчета като пръски.",
+          "en": "A shallow frozen puddle had white bubbles like splashes inside."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-outings-ice-lantern-again",
+    "version": 1,
+    "family": "life-first-outings-ice-lantern",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Въздух в леда · Нов опит",
+      "en": "Air in the ice · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Ледът край тротоара беше по-прозрачен.",
+          "en": "I went back for a closer look when I had more time. The ice by the pavement was clearer."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-lantern",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-lantern-talk",
+    "version": 1,
+    "family": "life-first-outings-ice-lantern",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Въздух в леда · Друг поглед",
+      "en": "Air in the ice · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. Слънцето разтопи кръгче точно над един мехур.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. Sunlight melted a circle right over one bubble."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-lantern",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-lantern-wait",
+    "version": 1,
+    "family": "life-first-outings-ice-lantern",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 13,
+    "title": {
+      "bg": "Въздух в леда · Отложеното решение",
+      "en": "Air in the ice · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. На сянка мехурчетата останаха и следобед.",
+          "en": "The memory came back when I passed that way again. In the shade the bubbles were still there in the afternoon."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-lantern",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-lantern-a-check",
+    "version": 1,
+    "family": "life-first-outings-ice-lantern",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Въздух в леда · Проверка след време",
+      "en": "Air in the ice · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. Изчаках леда да се стопи и не стъпих върху него.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. I waited for the ice to melt without stepping onto it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-lantern-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-lantern-a-change",
+    "version": 1,
+    "family": "life-first-outings-ice-lantern",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Въздух в леда · След промяната",
+      "en": "Air in the ice · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. Изчаках леда да се стопи и не стъпих върху него.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. I waited for the ice to melt without stepping onto it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-lantern-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-lantern-b-keep",
+    "version": 1,
+    "family": "life-first-outings-ice-lantern",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Въздух в леда · Какво запазих",
+      "en": "Air in the ice · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. Изчаках леда да се стопи и не стъпих върху него.",
+          "en": "I wrote down what I could confirm and left the rest as a question. I waited for the ice to melt without stepping onto it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-lantern-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-lantern-b-share",
+    "version": 1,
+    "family": "life-first-outings-ice-lantern",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Въздух в леда · Следващият разговор",
+      "en": "Air in the ice · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. Изчаках леда да се стопи и не стъпих върху него.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. I waited for the ice to melt without stepping onto it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-lantern-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-lantern-c-return",
+    "version": 1,
+    "family": "life-first-outings-ice-lantern",
+    "topic": "early-years",
+    "minAge": 5,
+    "maxAge": 14,
+    "title": {
+      "bg": "Въздух в леда · Развръзката",
+      "en": "Air in the ice · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. Изчаках леда да се стопи и не стъпих върху него.",
+          "en": "By then I could show someone where to look without spoiling the surprise. I waited for the ice to melt without stepping onto it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-outings-ice-lantern-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 4
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-outings-ice-lantern-day",
+    "version": 1,
+    "family": "life-first-outings-ice-lantern-day",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 8,
+    "title": {
+      "bg": "Топли стъкла",
+      "en": "Warm windows"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дописах с пръст една буква на замъгления прозорец в колата.",
+          "en": "I finished a letter with my finger on a fogged car window."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  }
+]

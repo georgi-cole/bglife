@@ -1,0 +1,7002 @@
+[
+  {
+    "id": "life-more-places-bistritsa-current",
+    "version": 1,
+    "family": "life-more-places-bistritsa-current",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Два бързея на Бистрица",
+      "en": "Two currents on the Bistritsa"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Благоевград край Бистрица една клонка се върти без да отива надолу по течението.",
+          "en": "Beside the Bistritsa in Blagoevgrad a twig keeps rotating without moving downstream."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "blagoevgrad"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-bistritsa-current-again",
+    "version": 1,
+    "family": "life-more-places-bistritsa-current",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Два бързея на Бистрица · Нов опит",
+      "en": "Two currents on the Bistritsa · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. До отсрещния камък течението минаваше по-бързо.",
+          "en": "I went back for a closer look when I had more time. The flow was faster by the opposite stone."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "blagoevgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bistritsa-current",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bistritsa-current-talk",
+    "version": 1,
+    "family": "life-more-places-bistritsa-current",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Два бързея на Бистрица · Друг поглед",
+      "en": "Two currents on the Bistritsa · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. От другата страна на пътеката се чуваше само плитката вода.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. On the far side of the path only the shallows could be heard."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "blagoevgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bistritsa-current",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bistritsa-current-wait",
+    "version": 1,
+    "family": "life-more-places-bistritsa-current",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Два бързея на Бистрица · Отложеното решение",
+      "en": "Two currents on the Bistritsa · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. При още по-ниска вода клонката остана на сушата.",
+          "en": "The memory came back when I passed that way again. At lower water the twig was stranded on dry ground."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "blagoevgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bistritsa-current",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bistritsa-current-a-check",
+    "version": 1,
+    "family": "life-more-places-bistritsa-current",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Два бързея на Бистрица · Проверка след време",
+      "en": "Two currents on the Bistritsa · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. За сравнение после посочих същия участък в два различни дни.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. For comparison I later pointed out the same stretch on two different days."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "blagoevgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bistritsa-current-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bistritsa-current-a-change",
+    "version": 1,
+    "family": "life-more-places-bistritsa-current",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Два бързея на Бистрица · След промяната",
+      "en": "Two currents on the Bistritsa · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. За сравнение после посочих същия участък в два различни дни.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. For comparison I later pointed out the same stretch on two different days."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "blagoevgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bistritsa-current-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bistritsa-current-b-keep",
+    "version": 1,
+    "family": "life-more-places-bistritsa-current",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Два бързея на Бистрица · Какво запазих",
+      "en": "Two currents on the Bistritsa · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. За сравнение после посочих същия участък в два различни дни.",
+          "en": "I wrote down what I could confirm and left the rest as a question. For comparison I later pointed out the same stretch on two different days."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "blagoevgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bistritsa-current-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bistritsa-current-b-share",
+    "version": 1,
+    "family": "life-more-places-bistritsa-current",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Два бързея на Бистрица · Следващият разговор",
+      "en": "Two currents on the Bistritsa · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. За сравнение после посочих същия участък в два различни дни.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. For comparison I later pointed out the same stretch on two different days."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "blagoevgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bistritsa-current-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bistritsa-current-c-return",
+    "version": 1,
+    "family": "life-more-places-bistritsa-current",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Два бързея на Бистрица · Развръзката",
+      "en": "Two currents on the Bistritsa · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. За сравнение после посочих същия участък в два различни дни.",
+          "en": "By then I could show someone where to look without spoiling the surprise. For comparison I later pointed out the same stretch on two different days."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "blagoevgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bistritsa-current-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bistritsa-current-day",
+    "version": 1,
+    "family": "life-more-places-bistritsa-current-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Сухият Бачиново",
+      "en": "Dry Bachinovo"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Бачиново една пейка остана почти суха под клоните след дребен дъжд.",
+          "en": "In Bachinovo a bench stayed nearly dry beneath the branches after a light rain."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "blagoevgrad"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-vratsa-rock-shade",
+    "version": 1,
+    "family": "life-more-places-vratsa-rock-shade",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Час на сянката при Вратцата",
+      "en": "The hour of shade at Vratsata"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Край Вратцата се опитвам да видя коя скала хвърля сянка първа върху пътя.",
+          "en": "Near Vratsata I try to see which cliff casts a shadow on the road first."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "vratsa"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-vratsa-rock-shade-again",
+    "version": 1,
+    "family": "life-more-places-vratsa-rock-shade",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Час на сянката при Вратцата · Нов опит",
+      "en": "The hour of shade at Vratsata · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Ниският край потъмня, докато горе още имаше силна светлина.",
+          "en": "I went back for a closer look when I had more time. The low edge darkened while the top was still in bright light."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "vratsa"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-vratsa-rock-shade",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-vratsa-rock-shade-talk",
+    "version": 1,
+    "family": "life-more-places-vratsa-rock-shade",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Час на сянката при Вратцата · Друг поглед",
+      "en": "The hour of shade at Vratsata · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. При облак границата на сянката почти изчезна.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. A cloud almost erased the shadow's edge."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "vratsa"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-vratsa-rock-shade",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-vratsa-rock-shade-wait",
+    "version": 1,
+    "family": "life-more-places-vratsa-rock-shade",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Час на сянката при Вратцата · Отложеното решение",
+      "en": "The hour of shade at Vratsata · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. От друга точка на пътя сянката изглеждаше двойна.",
+          "en": "The memory came back when I passed that way again. From another spot the shadow looked doubled."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "vratsa"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-vratsa-rock-shade",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-vratsa-rock-shade-a-check",
+    "version": 1,
+    "family": "life-more-places-vratsa-rock-shade",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Час на сянката при Вратцата · Проверка след време",
+      "en": "The hour of shade at Vratsata · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. При следваща разходка записах и посоката, от която гледам.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. On another walk I noted the direction I was looking from."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "vratsa"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-vratsa-rock-shade-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-vratsa-rock-shade-a-change",
+    "version": 1,
+    "family": "life-more-places-vratsa-rock-shade",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Час на сянката при Вратцата · След промяната",
+      "en": "The hour of shade at Vratsata · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. При следваща разходка записах и посоката, от която гледам.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. On another walk I noted the direction I was looking from."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "vratsa"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-vratsa-rock-shade-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-vratsa-rock-shade-b-keep",
+    "version": 1,
+    "family": "life-more-places-vratsa-rock-shade",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Час на сянката при Вратцата · Какво запазих",
+      "en": "The hour of shade at Vratsata · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. При следваща разходка записах и посоката, от която гледам.",
+          "en": "I wrote down what I could confirm and left the rest as a question. On another walk I noted the direction I was looking from."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "vratsa"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-vratsa-rock-shade-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-vratsa-rock-shade-b-share",
+    "version": 1,
+    "family": "life-more-places-vratsa-rock-shade",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Час на сянката при Вратцата · Следващият разговор",
+      "en": "The hour of shade at Vratsata · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. При следваща разходка записах и посоката, от която гледам.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. On another walk I noted the direction I was looking from."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "vratsa"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-vratsa-rock-shade-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-vratsa-rock-shade-c-return",
+    "version": 1,
+    "family": "life-more-places-vratsa-rock-shade",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Час на сянката при Вратцата · Развръзката",
+      "en": "The hour of shade at Vratsata · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. При следваща разходка записах и посоката, от която гледам.",
+          "en": "By then I could show someone where to look without spoiling the surprise. On another walk I noted the direction I was looking from."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "vratsa"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-vratsa-rock-shade-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-vratsa-rock-shade-day",
+    "version": 1,
+    "family": "life-more-places-vratsa-rock-shade-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Скала над Враца",
+      "en": "Rock above Vratsa"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На площада във Враца погледът ми стигна над покривите чак до скалите.",
+          "en": "From the square in Vratsa I could see past the roofs all the way to the cliffs."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "vratsa"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-dobrich-stalls",
+    "version": 1,
+    "family": "life-more-places-dobrich-stalls",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Три касетки в Стария Добрич",
+      "en": "Three crates in Old Dobrich"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Стария Добрич забелязвам как различната височина на касетките променя онова, което виждам от улицата.",
+          "en": "In Old Dobrich I see how the height of crates changes what is visible from the street."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "dobrich"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-dobrich-stalls-again",
+    "version": 1,
+    "family": "life-more-places-dobrich-stalls",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Три касетки в Стария Добрич · Нов опит",
+      "en": "Three crates in Old Dobrich · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. На ниската касетка цветовете се виждаха ясно, но надписът се губеше.",
+          "en": "At the next decision I checked whether the first difference still mattered. The low crate showed the colours but hid the sign."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "dobrich"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-dobrich-stalls",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-dobrich-stalls-talk",
+    "version": 1,
+    "family": "life-more-places-dobrich-stalls",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Три касетки в Стария Добрич · Друг поглед",
+      "en": "Three crates in Old Dobrich · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. Най-горната касетка скри част от съседната витрина.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. The top crate hid part of the neighbouring window."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "dobrich"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-dobrich-stalls",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-dobrich-stalls-wait",
+    "version": 1,
+    "family": "life-more-places-dobrich-stalls",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Три касетки в Стария Добрич · Отложеното решение",
+      "en": "Three crates in Old Dobrich · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. При прибиране на стоката мястото изглеждаше двойно по-широко.",
+          "en": "The current option lasted longer than I'd expected. The place looked twice as wide after the goods came in."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "dobrich"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-dobrich-stalls",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-dobrich-stalls-a-check",
+    "version": 1,
+    "family": "life-more-places-dobrich-stalls",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Три касетки в Стария Добрич · Проверка след време",
+      "en": "Three crates in Old Dobrich · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. При следващо ходене сравних гледката от двата края на уличката.",
+          "en": "When my day got busier, the time comparison mattered more. On another visit I compared the view from both ends of the lane."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "dobrich"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-dobrich-stalls-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-dobrich-stalls-a-change",
+    "version": 1,
+    "family": "life-more-places-dobrich-stalls",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Три касетки в Стария Добрич · След промяната",
+      "en": "Three crates in Old Dobrich · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. При следващо ходене сравних гледката от двата края на уличката.",
+          "en": "The first requirement was enough to rule out one of the options. On another visit I compared the view from both ends of the lane."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "dobrich"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-dobrich-stalls-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-dobrich-stalls-b-keep",
+    "version": 1,
+    "family": "life-more-places-dobrich-stalls",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Три касетки в Стария Добрич · Какво запазих",
+      "en": "Three crates in Old Dobrich · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. При следващо ходене сравних гледката от двата края на уличката.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. On another visit I compared the view from both ends of the lane."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "dobrich"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-dobrich-stalls-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-dobrich-stalls-b-share",
+    "version": 1,
+    "family": "life-more-places-dobrich-stalls",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Три касетки в Стария Добрич · Следващият разговор",
+      "en": "Three crates in Old Dobrich · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. При следващо ходене сравних гледката от двата края на уличката.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. On another visit I compared the view from both ends of the lane."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "dobrich"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-dobrich-stalls-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-dobrich-stalls-c-return",
+    "version": 1,
+    "family": "life-more-places-dobrich-stalls",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Три касетки в Стария Добрич · Развръзката",
+      "en": "Three crates in Old Dobrich · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. При следващо ходене сравних гледката от двата края на уличката.",
+          "en": "I changed options only when I could say what no longer worked for me. On another visit I compared the view from both ends of the lane."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "dobrich"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-dobrich-stalls-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-dobrich-stalls-day",
+    "version": 1,
+    "family": "life-more-places-dobrich-stalls-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Алея в „Св. Георги“",
+      "en": "A path in St George Park"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В парк „Св. Георги“ едната алея беше суха под дърветата, а по средата останаха локви.",
+          "en": "In St George Park the path was dry under the trees with puddles in the centre."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "dobrich"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-hissar-walk",
+    "version": 1,
+    "family": "life-more-places-hissar-walk",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Среща за Хисарлъка",
+      "en": "Meeting for Hisarlaka"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Край Кюстендил уговаряме разходка за Хисарлъка, а всеки иска да тръгне от различно място.",
+          "en": "In Kyustendil we're organising a walk to Hisarlaka and everyone wants a different start."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Уговори точен момент",
+          "en": "Agree on a time"
+        },
+        "result": {
+          "bg": "Предложих конкретен момент и изчаках потвърждение.",
+          "en": "I suggested a specific time and waited for confirmation."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Опитай с малка уговорка",
+          "en": "Try a small arrangement"
+        },
+        "result": {
+          "bg": "Уговорих само първата стъпка и оставих останалото отворено.",
+          "en": "I arranged only the first step and left the rest open."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай промените",
+          "en": "Wait for things to change"
+        },
+        "result": {
+          "bg": "Оставих предложението за момент, в който условията са по-ясни.",
+          "en": "I saved my suggestion for when things were clearer."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "kyustendil"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-hissar-walk-again",
+    "version": 1,
+    "family": "life-more-places-hissar-walk",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Среща за Хисарлъка · Нов опит",
+      "en": "Meeting for Hisarlaka · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващата уговорка проверих какво се случи в първия избран момент. Началото от по-ниско място оставяше повече ходене нагоре.",
+          "en": "At the next arrangement I checked what had happened at the first appointed time. Starting lower meant more walking uphill."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави резервен час",
+          "en": "Add a fallback time"
+        },
+        "result": {
+          "bg": "Уговорихме и резервен час, който устройваше всички.",
+          "en": "We agreed on a fallback time that worked for everyone."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Промени началото",
+          "en": "Move the start"
+        },
+        "result": {
+          "bg": "Преместихме началото, за да оставим място за закъснения.",
+          "en": "We moved the start to allow for delays."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "kyustendil"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-hissar-walk",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-hissar-walk-talk",
+    "version": 1,
+    "family": "life-more-places-hissar-walk",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Среща за Хисарлъка · Друг поглед",
+      "en": "Meeting for Hisarlaka · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След малката първа стъпка вече знаех кое си заслужава да уговорим докрай. Едната група искаше да се върне преди топлия час.",
+          "en": "After the small first step I knew which part was worth settling properly. One group wanted to be back before the hottest part of the day."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Довърши подробностите",
+          "en": "Settle the details"
+        },
+        "result": {
+          "bg": "Записахме кой какво поема за следващата стъпка.",
+          "en": "We noted who would take care of what for the next step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Остави гъвкав край",
+          "en": "Keep the ending flexible"
+        },
+        "result": {
+          "bg": "Запазихме общата цел и оставихме края да се реши на място.",
+          "en": "We kept the shared goal and decided to work out the ending on the spot."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "kyustendil"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-hissar-walk",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-hissar-walk-wait",
+    "version": 1,
+    "family": "life-more-places-hissar-walk",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Среща за Хисарлъка · Отложеното решение",
+      "en": "Meeting for Hisarlaka · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дойде нова възможност и пречката се оказа различна. Мястото за среща излезе по-важно от крайния час.",
+          "en": "Another opportunity came up and the obstacle had changed. The meeting point turned out to matter more than the finishing time."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "kyustendil"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-hissar-walk",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-hissar-walk-a-check",
+    "version": 1,
+    "family": "life-more-places-hissar-walk",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Среща за Хисарлъка · Проверка след време",
+      "en": "Meeting for Hisarlaka · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Стигна се до резервния час. Този път никой не трябваше да гадае дали уговорката важи. При следващото излизане избрахме обща точка и два възможни прехода.",
+          "en": "We fell back on the second time. This time nobody had to guess whether the arrangement was still on. For our next walk we agreed on one meeting point and two possible routes."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "kyustendil"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-hissar-walk-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-hissar-walk-a-change",
+    "version": 1,
+    "family": "life-more-places-hissar-walk",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Среща за Хисарлъка · След промяната",
+      "en": "Meeting for Hisarlaka · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новото начало свърши работа. Използвахме освободеното време за нещо, което преди все отпадаше. При следващото излизане избрахме обща точка и два възможни прехода.",
+          "en": "The new start worked. We used the extra time for something we'd always had to drop before. For our next walk we agreed on one meeting point and two possible routes."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "kyustendil"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-hissar-walk-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-hissar-walk-b-keep",
+    "version": 1,
+    "family": "life-more-places-hissar-walk",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Среща за Хисарлъка · Какво запазих",
+      "en": "Meeting for Hisarlaka · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато задачите се разместиха, списъкът показа точно коя от тях още няма човек. При следващото излизане избрахме обща точка и два възможни прехода.",
+          "en": "When the jobs shifted, the list showed exactly which one still had no one assigned. For our next walk we agreed on one meeting point and two possible routes."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "kyustendil"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-hissar-walk-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-hissar-walk-b-share",
+    "version": 1,
+    "family": "life-more-places-hissar-walk",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Среща за Хисарлъка · Следващият разговор",
+      "en": "Meeting for Hisarlaka · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Накрая сменихме решението на място. Това беше възможно, защото всички помнеха общата цел. При следващото излизане избрахме обща точка и два възможни прехода.",
+          "en": "We changed the decision on the spot. It worked because everyone remembered the shared goal. For our next walk we agreed on one meeting point and two possible routes."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "kyustendil"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-hissar-walk-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-hissar-walk-c-return",
+    "version": 1,
+    "family": "life-more-places-hissar-walk",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Среща за Хисарлъка · Развръзката",
+      "en": "Meeting for Hisarlaka · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към предложението едва когато разбрах кое е променило условията. При следващото излизане избрахме обща точка и два възможни прехода.",
+          "en": "I picked up the suggestion again only after I understood what had changed the conditions. For our next walk we agreed on one meeting point and two possible routes."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "kyustendil"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-hissar-walk-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-hissar-walk-day",
+    "version": 1,
+    "family": "life-more-places-hissar-walk-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Костилки в кесия",
+      "en": "Stones in a bag"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Купих череши от пазара в Кюстендил и празната кесия още миришеше на плодове.",
+          "en": "I bought cherries at the Kyustendil market and the empty bag still smelled of fruit."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "kyustendil"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-montana-garden",
+    "version": 1,
+    "family": "life-more-places-montana-garden",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Място за обща скица",
+      "en": "Room for a shared sketch"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Слънчевата градина в Монтана няколко души искат да рисуват от едно и също място.",
+          "en": "In Montana's Sunny Garden several people want to draw from the same spot."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покани още един човек",
+          "en": "Invite one more person"
+        },
+        "result": {
+          "bg": "Направих място за още един човек и го поканих направо.",
+          "en": "I made room for one more person and asked directly."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Намери по-малка роля",
+          "en": "Find a smaller role"
+        },
+        "result": {
+          "bg": "Предложих роля, която не изисква участие през цялото време.",
+          "en": "I suggested a role that didn't require taking part the whole time."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Дай време за избор",
+          "en": "Allow time to choose"
+        },
+        "result": {
+          "bg": "Не поисках отговор веднага. Оставих поканата отворена.",
+          "en": "I didn't ask for an immediate answer. I left the invitation open."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "montana"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-montana-garden-again",
+    "version": 1,
+    "family": "life-more-places-montana-garden",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Място за обща скица · Нов опит",
+      "en": "Room for a shared sketch · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При новата среща вече имаше място за още един човек. Ниската позиция скри пътеката и показа дърветата.",
+          "en": "At the next gathering there was room for one more person. The lower position hid the path and showed the trees."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Сподели първия ход",
+          "en": "Share the first move"
+        },
+        "result": {
+          "bg": "Направих първата стъпка заедно с човека до мен.",
+          "en": "I took the first step alongside the person next to me."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Отстъпи своето място",
+          "en": "Give up your own spot"
+        },
+        "result": {
+          "bg": "Оставих своето място свободно за един кръг.",
+          "en": "I gave up my spot for one round."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "montana"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-montana-garden",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-montana-garden-talk",
+    "version": 1,
+    "family": "life-more-places-montana-garden",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Място за обща скица · Друг поглед",
+      "en": "Room for a shared sketch · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката роля се оказа вход към нещо по-голямо. Човек с малък лист предпочете отделен детайл.",
+          "en": "The small role turned out to be a way into something bigger. Someone with a small sheet preferred a single detail."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Дай възможност за смяна",
+          "en": "Allow a change of role"
+        },
+        "result": {
+          "bg": "Уговорихме се ролите да могат да се сменят по средата.",
+          "en": "We agreed that roles could change halfway through."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Пази малката роля",
+          "en": "Keep the small role"
+        },
+        "result": {
+          "bg": "Оставих я като истински избор и след първия опит.",
+          "en": "I kept it as a genuine choice after the first attempt."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "montana"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-montana-garden",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-montana-garden-wait",
+    "version": 1,
+    "family": "life-more-places-montana-garden",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Място за обща скица · Отложеното решение",
+      "en": "Room for a shared sketch · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът дойде доста след първия разговор. От другия край същата сцена вече беше в сянка.",
+          "en": "The answer came well after the first conversation. From the other end the same scene was already in shadow."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "montana"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-montana-garden",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-montana-garden-a-check",
+    "version": 1,
+    "family": "life-more-places-montana-garden",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Място за обща скица · Проверка след време",
+      "en": "Room for a shared sketch · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път някой предложи да направим първия ход заедно, без аз да питам. В следващата скица всеки запази своя гледка към общото място.",
+          "en": "This time someone suggested we start together before I even asked. In the next sketch everyone kept a different view of the shared spot."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "montana"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-montana-garden-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-montana-garden-a-change",
+    "version": 1,
+    "family": "life-more-places-montana-garden",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Място за обща скица · След промяната",
+      "en": "Room for a shared sketch · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човекът, на когото отстъпих, беше първият, който предложи ред за останалите. В следващата скица всеки запази своя гледка към общото място.",
+          "en": "The person I'd made room for was the first to suggest taking turns. In the next sketch everyone kept a different view of the shared spot."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "montana"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-montana-garden-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-montana-garden-b-keep",
+    "version": 1,
+    "family": "life-more-places-montana-garden",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Място за обща скица · Какво запазих",
+      "en": "Room for a shared sketch · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Ролите се размениха няколко пъти и се видя кой какво обича да върши. В следващата скица всеки запази своя гледка към общото място.",
+          "en": "The roles changed several times, and we saw who actually liked doing what. In the next sketch everyone kept a different view of the shared spot."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "montana"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-montana-garden-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-montana-garden-b-share",
+    "version": 1,
+    "family": "life-more-places-montana-garden",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Място за обща скица · Следващият разговор",
+      "en": "Room for a shared sketch · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой избра малката роля отново. Този път никой не предположи, че я избира само от притеснение. В следващата скица всеки запази своя гледка към общото място.",
+          "en": "Someone chose the small role again. This time nobody assumed it was just shyness. In the next sketch everyone kept a different view of the shared spot."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "montana"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-montana-garden-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-montana-garden-c-return",
+    "version": 1,
+    "family": "life-more-places-montana-garden",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Място за обща скица · Развръзката",
+      "en": "Room for a shared sketch · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След първия закъснял отговор се научих да оставям място за хора, които решават по-бавно. В следващата скица всеки запази своя гледка към общото място.",
+          "en": "That first late answer taught me to allow room for people who decide more slowly. In the next sketch everyone kept a different view of the shared spot."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "montana"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-montana-garden-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-montana-garden-day",
+    "version": 1,
+    "family": "life-more-places-montana-garden-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "В облак от листа",
+      "en": "A cloud of leaves"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Слънчевата градина в Монтана едно листо стигна до пейката преди останалите.",
+          "en": "In Montana's Sunny Garden a leaf reached the bench before the rest."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "montana"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-ostrova-bridging",
+    "version": 1,
+    "family": "life-more-places-ostrova-bridging",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Две алеи на Острова",
+      "en": "Two paths in Ostrova Park"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На Острова в Пазарджик избирам къде да карам колело, когато едната алея е натоварена.",
+          "en": "In Pazardzhik's Ostrova Park I pick a cycling route while one path is busy."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pazardzhik"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-ostrova-bridging-again",
+    "version": 1,
+    "family": "life-more-places-ostrova-bridging",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Две алеи на Острова · Нов опит",
+      "en": "Two paths in Ostrova Park · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. По-широката алея имаше повече пешеходци около завоя.",
+          "en": "At the next decision I checked whether the first difference still mattered. The wider path had more pedestrians around the bend."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pazardzhik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ostrova-bridging",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ostrova-bridging-talk",
+    "version": 1,
+    "family": "life-more-places-ostrova-bridging",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Две алеи на Острова · Друг поглед",
+      "en": "Two paths in Ostrova Park · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. В другата посока имаше място да спра, без да преча.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. In the other direction I had room to stop clear of people."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pazardzhik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ostrova-bridging",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ostrova-bridging-wait",
+    "version": 1,
+    "family": "life-more-places-ostrova-bridging",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Две алеи на Острова · Отложеното решение",
+      "en": "Two paths in Ostrova Park · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. След дъжда част от по-тихата алея беше мокра.",
+          "en": "The current option lasted longer than I'd expected. After rain part of the quieter path stayed wet."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pazardzhik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ostrova-bridging",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ostrova-bridging-a-check",
+    "version": 1,
+    "family": "life-more-places-ostrova-bridging",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Две алеи на Острова · Проверка след време",
+      "en": "Two paths in Ostrova Park · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. На следващото каране започнах бавно, докато видя колко е натоварена алеята.",
+          "en": "When my day got busier, the time comparison mattered more. On the next ride I started slowly until I could see how busy the path was."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pazardzhik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ostrova-bridging-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ostrova-bridging-a-change",
+    "version": 1,
+    "family": "life-more-places-ostrova-bridging",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Две алеи на Острова · След промяната",
+      "en": "Two paths in Ostrova Park · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. На следващото каране започнах бавно, докато видя колко е натоварена алеята.",
+          "en": "The first requirement was enough to rule out one of the options. On the next ride I started slowly until I could see how busy the path was."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pazardzhik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ostrova-bridging-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ostrova-bridging-b-keep",
+    "version": 1,
+    "family": "life-more-places-ostrova-bridging",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Две алеи на Острова · Какво запазих",
+      "en": "Two paths in Ostrova Park · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. На следващото каране започнах бавно, докато видя колко е натоварена алеята.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. On the next ride I started slowly until I could see how busy the path was."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pazardzhik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ostrova-bridging-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ostrova-bridging-b-share",
+    "version": 1,
+    "family": "life-more-places-ostrova-bridging",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Две алеи на Острова · Следващият разговор",
+      "en": "Two paths in Ostrova Park · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. На следващото каране започнах бавно, докато видя колко е натоварена алеята.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. On the next ride I started slowly until I could see how busy the path was."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pazardzhik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ostrova-bridging-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ostrova-bridging-c-return",
+    "version": 1,
+    "family": "life-more-places-ostrova-bridging",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Две алеи на Острова · Развръзката",
+      "en": "Two paths in Ostrova Park · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. На следващото каране започнах бавно, докато видя колко е натоварена алеята.",
+          "en": "I changed options only when I could say what no longer worked for me. On the next ride I started slowly until I could see how busy the path was."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pazardzhik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ostrova-bridging-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ostrova-bridging-day",
+    "version": 1,
+    "family": "life-more-places-ostrova-bridging-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Отражение на Острова",
+      "en": "A reflection in Ostrova"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В парка на Острова една локва събра отражението на два различни клона.",
+          "en": "A puddle in Ostrova Park reflected two different branches at once."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pazardzhik"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-surva-pause",
+    "version": 1,
+    "family": "life-more-places-surva-pause",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Тишина след звънците",
+      "en": "Quiet after the bells"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По време на „Сурва“ в Перник опитах да запомня тишината след една шумна група.",
+          "en": "During Surva in Pernik I tried to remember the silence after one loud group."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Запази подробност",
+          "en": "Keep a detail"
+        },
+        "result": {
+          "bg": "Запазих една подробност, по която да позная случката.",
+          "en": "I kept one detail that would bring the moment back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи общ спомен",
+          "en": "Suggest a shared memory"
+        },
+        "result": {
+          "bg": "Поисках да чуя коя подробност другите биха запазили.",
+          "en": "I asked which detail the others would keep."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Преживей момента",
+          "en": "Enjoy the moment"
+        },
+        "result": {
+          "bg": "Минах през случката, без да прибирам нищо за спомен.",
+          "en": "I went through the moment without keeping a memento."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pernik"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-surva-pause-again",
+    "version": 1,
+    "family": "life-more-places-surva-pause",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Тишина след звънците · Нов опит",
+      "en": "Quiet after the bells · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извадих запазеното, когато споменът вече беше избледнял. Първо се чу шепотът на хората до мен.",
+          "en": "I took out what I'd kept once the memory had faded. I heard the people next to me whisper first."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави обяснение",
+          "en": "Add a note"
+        },
+        "result": {
+          "bg": "Прибавих обяснение откъде е запазеното.",
+          "en": "I added a note saying where it came from."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Направи друг спомен",
+          "en": "Make a new memento"
+        },
+        "result": {
+          "bg": "Използвах подробността като начало за нов спомен.",
+          "en": "I used the detail as the beginning of a new memory."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pernik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-surva-pause",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-surva-pause-talk",
+    "version": 1,
+    "family": "life-more-places-surva-pause",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Тишина след звънците · Друг поглед",
+      "en": "Quiet after the bells · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попитах отново за общия спомен и историите ни се разминаха. От една пряка улица долиташе друг ритъм на звънците.",
+          "en": "I asked again about our shared memory, and our stories differed. A different bell rhythm reached us from a side street."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Съхранете и двете версии",
+          "en": "Keep both versions"
+        },
+        "result": {
+          "bg": "Оставихме двата разказа един до друг.",
+          "en": "We kept the two accounts side by side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Уговори лична граница",
+          "en": "Agree on a private part"
+        },
+        "result": {
+          "bg": "Уточнихме кое от случката искаме да остане само между нас.",
+          "en": "We agreed which part of the moment should stay between us."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pernik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-surva-pause",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-surva-pause-wait",
+    "version": 1,
+    "family": "life-more-places-surva-pause",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Тишина след звънците · Отложеното решение",
+      "en": "Quiet after the bells · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чух описание на нещо подобно и случката ми се върна. Последното ехо се губеше зад сградата срещу нас.",
+          "en": "I heard a description of something similar and the moment came back to me. The final echo disappeared behind the building across from us."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pernik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-surva-pause",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-surva-pause-a-check",
+    "version": 1,
+    "family": "life-more-places-surva-pause",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Тишина след звънците · Проверка след време",
+      "en": "Quiet after the bells · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато споменът пак избледня, обяснението ме върна точно към тази случка. Оставих малката пауза в записа вместо да я изрежа.",
+          "en": "When the memory faded again, the note took me straight back to that moment. I kept the little pause in the recording instead of cutting it."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pernik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-surva-pause-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-surva-pause-a-change",
+    "version": 1,
+    "family": "life-more-places-surva-pause",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Тишина след звънците · След промяната",
+      "en": "Quiet after the bells · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новият спомен вече имаше собствен разказ и можех да го отлича от първия. Оставих малката пауза в записа вместо да я изрежа.",
+          "en": "The new memory now had a story of its own. I could tell it apart from the first one. I kept the little pause in the recording instead of cutting it."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pernik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-surva-pause-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-surva-pause-b-keep",
+    "version": 1,
+    "family": "life-more-places-surva-pause",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Тишина след звънците · Какво запазих",
+      "en": "Quiet after the bells · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След време и двата разказа още бяха там. Разликата се беше превърнала в любимата ми част. Оставих малката пауза в записа вместо да я изрежа.",
+          "en": "Both accounts were still there much later. The difference had become my favourite part. I kept the little pause in the recording instead of cutting it."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pernik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-surva-pause-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-surva-pause-b-share",
+    "version": 1,
+    "family": "life-more-places-surva-pause",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Тишина след звънците · Следващият разговор",
+      "en": "Quiet after the bells · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато някой поиска да чуе цялата история, разказах само уговореното. Оставих малката пауза в записа вместо да я изрежа.",
+          "en": "When someone asked for the whole story, I told only what we'd agreed on. I kept the little pause in the recording instead of cutting it."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pernik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-surva-pause-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-surva-pause-c-return",
+    "version": 1,
+    "family": "life-more-places-surva-pause",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Тишина след звънците · Развръзката",
+      "en": "Quiet after the bells · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът се появи отново, докато разказвах на човек, който тогава не беше там. Оставих малката пауза в записа вместо да я изрежа.",
+          "en": "The memory came back again as I told someone who hadn't been there. I kept the little pause in the recording instead of cutting it."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pernik"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-surva-pause-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-surva-pause-day",
+    "version": 1,
+    "family": "life-more-places-surva-pause-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Маски на прозореца",
+      "en": "Masks in the window"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Перник отражението на маска във витрината се движеше срещу истинската маска.",
+          "en": "In Pernik the reflection of a mask moved opposite the real one in the shop window."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "pernik"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-abritus-note",
+    "version": 1,
+    "family": "life-more-places-abritus-note",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Бележка след Абритус",
+      "en": "A note after Abritus"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Разград се опитвам да опиша едно нещо от Абритус за човек, който не е ходил там.",
+          "en": "In Razgrad I try to describe one thing from Abritus to someone who's never been."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покажи как се започва",
+          "en": "Show how to start"
+        },
+        "result": {
+          "bg": "Показах първата стъпка, а после оставих другите да опитат.",
+          "en": "I showed the first step and then let the others try it."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Остави кратко упътване",
+          "en": "Leave short instructions"
+        },
+        "result": {
+          "bg": "Описах една стъпка и отбелязах къде може да възникне въпрос.",
+          "en": "I described one step and marked where a question might come up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави да опитат сами",
+          "en": "Let them try on their own"
+        },
+        "result": {
+          "bg": "Изчаках да видя как ще започнат по свой начин.",
+          "en": "I waited to see how they would begin in their own way."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "razgrad"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-abritus-note-again",
+    "version": 1,
+    "family": "life-more-places-abritus-note",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Бележка след Абритус · Нов опит",
+      "en": "A note after Abritus · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия опит сравних моята първа стъпка с тяхната. Най-лесно се оказа да започна с разстоянието между две стени.",
+          "en": "On the next attempt I compared my first step with theirs. The easiest place to start was the distance between two walls."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай по техния начин",
+          "en": "Try their way"
+        },
+        "result": {
+          "bg": "Повторих началото, използвайки чуждия начин.",
+          "en": "I repeated the start using their method."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Покажи кога грешката се вижда",
+          "en": "Show when the mistake appears"
+        },
+        "result": {
+          "bg": "Посочих момента, в който грешката вече личи.",
+          "en": "I pointed out the point at which the mistake becomes visible."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "razgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-abritus-note",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-abritus-note-talk",
+    "version": 1,
+    "family": "life-more-places-abritus-note",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Бележка след Абритус · Друг поглед",
+      "en": "A note after Abritus · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към упътването, когато някой поиска уточнение. Думата, която използвах, накара човека да си представи друго място.",
+          "en": "I went back to the instructions when someone asked what I'd meant. The word I used made them picture a different place."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави пример",
+          "en": "Add an example"
+        },
+        "result": {
+          "bg": "Допълних упътването с малък пример.",
+          "en": "I added a small example to the instructions."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Съкрати упътването",
+          "en": "Shorten the instructions"
+        },
+        "result": {
+          "bg": "Махнах онова, което вече ставаше ясно от самия опит.",
+          "en": "I removed what was already clear from trying it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "razgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-abritus-note",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-abritus-note-wait",
+    "version": 1,
+    "family": "life-more-places-abritus-note",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Бележка след Абритус · Отложеното решение",
+      "en": "A note after Abritus · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Техният начин се оказа различен и ми даде работа, която не ми беше хрумвала. От снимката липсваше нещо, което за мен даваше мащаба.",
+          "en": "Their way turned out to be different and gave me a job I hadn't considered. The photo was missing the thing that gave me a sense of scale."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "razgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-abritus-note",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-abritus-note-a-check",
+    "version": 1,
+    "family": "life-more-places-abritus-note",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Бележка след Абритус · Проверка след време",
+      "en": "A note after Abritus · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Все още използвах чуждия начин, когато трябваше да започна набързо. След това добавих ориентир и приблизително разстояние.",
+          "en": "I still used their way when I needed to get started quickly. Afterwards I added a landmark and an approximate distance."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "razgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-abritus-note-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-abritus-note-a-change",
+    "version": 1,
+    "family": "life-more-places-abritus-note",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Бележка след Абритус · След промяната",
+      "en": "A note after Abritus · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Един човек разпозна грешката навреме и сам показа момента на следващия. След това добавих ориентир и приблизително разстояние.",
+          "en": "Someone recognised the mistake in time and showed the next person where to see it. Afterwards I added a landmark and an approximate distance."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "razgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-abritus-note-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-abritus-note-b-keep",
+    "version": 1,
+    "family": "life-more-places-abritus-note",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Бележка след Абритус · Какво запазих",
+      "en": "A note after Abritus · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При нов въпрос се върнахме към примера, затова беше лесно да обясним къде се разминаваме. След това добавих ориентир и приблизително разстояние.",
+          "en": "When there was another question we went back to the example, and it was easy to explain where we disagreed. Afterwards I added a landmark and an approximate distance."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "razgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-abritus-note-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-abritus-note-b-share",
+    "version": 1,
+    "family": "life-more-places-abritus-note",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Бележка след Абритус · Следващият разговор",
+      "en": "A note after Abritus · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След съкращението хората стигаха до въпроса, преди да изгубят желание да пробват. След това добавих ориентир и приблизително разстояние.",
+          "en": "After the instructions were shortened, people got to the question before they lost interest in trying. Afterwards I added a landmark and an approximate distance."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "razgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-abritus-note-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-abritus-note-c-return",
+    "version": 1,
+    "family": "life-more-places-abritus-note",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Бележка след Абритус · Развръзката",
+      "en": "A note after Abritus · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Запомних различния начин и го предложих, когато първият не можеше да се използва. След това добавих ориентир и приблизително разстояние.",
+          "en": "I remembered the different approach and suggested it when the first one couldn't be used. Afterwards I added a landmark and an approximate distance."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "razgrad"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-abritus-note-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-abritus-note-day",
+    "version": 1,
+    "family": "life-more-places-abritus-note-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Лека кисела следа",
+      "en": "A faint tang"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След пазара в Разград по капачето на буркана остана едва доловима миризма на кисело мляко.",
+          "en": "After the market in Razgrad the jar lid held a faint smell of yogurt."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "razgrad"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-silistra-riverwalk",
+    "version": 1,
+    "family": "life-more-places-silistra-riverwalk",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Разговор на две места по Дунав",
+      "en": "A conversation in two spots by the Danube"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Дунавския парк в Силистра си спомнихме разговор, който всъщност водихме на две различни места.",
+          "en": "In Silistra's Danube Park we recalled a conversation that took place in two different spots."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Запази подробност",
+          "en": "Keep a detail"
+        },
+        "result": {
+          "bg": "Запазих една подробност, по която да позная случката.",
+          "en": "I kept one detail that would bring the moment back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи общ спомен",
+          "en": "Suggest a shared memory"
+        },
+        "result": {
+          "bg": "Поисках да чуя коя подробност другите биха запазили.",
+          "en": "I asked which detail the others would keep."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Преживей момента",
+          "en": "Enjoy the moment"
+        },
+        "result": {
+          "bg": "Минах през случката, без да прибирам нищо за спомен.",
+          "en": "I went through the moment without keeping a memento."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "silistra"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-silistra-riverwalk-again",
+    "version": 1,
+    "family": "life-more-places-silistra-riverwalk",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Разговор на две места по Дунав · Нов опит",
+      "en": "A conversation in two spots by the Danube · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извадих запазеното, когато споменът вече беше избледнял. Първата половина беше там, където вятърът носеше звука на реката.",
+          "en": "I took out what I'd kept once the memory had faded. The first half was where the wind brought the sound of the river."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави обяснение",
+          "en": "Add a note"
+        },
+        "result": {
+          "bg": "Прибавих обяснение откъде е запазеното.",
+          "en": "I added a note saying where it came from."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Направи друг спомен",
+          "en": "Make a new memento"
+        },
+        "result": {
+          "bg": "Използвах подробността като начало за нов спомен.",
+          "en": "I used the detail as the beginning of a new memory."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "silistra"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-silistra-riverwalk",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-silistra-riverwalk-talk",
+    "version": 1,
+    "family": "life-more-places-silistra-riverwalk",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Разговор на две места по Дунав · Друг поглед",
+      "en": "A conversation in two spots by the Danube · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попитах отново за общия спомен и историите ни се разминаха. Втората половина стана по-силна, защото се преместихме до пътеката.",
+          "en": "I asked again about our shared memory, and our stories differed. We spoke louder during the second part by the path."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Съхранете и двете версии",
+          "en": "Keep both versions"
+        },
+        "result": {
+          "bg": "Оставихме двата разказа един до друг.",
+          "en": "We kept the two accounts side by side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Уговори лична граница",
+          "en": "Agree on a private part"
+        },
+        "result": {
+          "bg": "Уточнихме кое от случката искаме да остане само между нас.",
+          "en": "We agreed which part of the moment should stay between us."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "silistra"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-silistra-riverwalk",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-silistra-riverwalk-wait",
+    "version": 1,
+    "family": "life-more-places-silistra-riverwalk",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Разговор на две места по Дунав · Отложеното решение",
+      "en": "A conversation in two spots by the Danube · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чух описание на нещо подобно и случката ми се върна. Слънцето вече залязваше, когато стигнахме второто място.",
+          "en": "I heard a description of something similar and the moment came back to me. The sun was already setting when we reached the second spot."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "silistra"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-silistra-riverwalk",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-silistra-riverwalk-a-check",
+    "version": 1,
+    "family": "life-more-places-silistra-riverwalk",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Разговор на две места по Дунав · Проверка след време",
+      "en": "A conversation in two spots by the Danube · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато споменът пак избледня, обяснението ме върна точно към тази случка. После запазихме двете точки, без да спорим кое от тях е „истинското“.",
+          "en": "When the memory faded again, the note took me straight back to that moment. Later we kept both spots rather than arguing over the 'real' one."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "silistra"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-silistra-riverwalk-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-silistra-riverwalk-a-change",
+    "version": 1,
+    "family": "life-more-places-silistra-riverwalk",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Разговор на две места по Дунав · След промяната",
+      "en": "A conversation in two spots by the Danube · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новият спомен вече имаше собствен разказ и можех да го отлича от първия. После запазихме двете точки, без да спорим кое от тях е „истинското“.",
+          "en": "The new memory now had a story of its own. I could tell it apart from the first one. Later we kept both spots rather than arguing over the 'real' one."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "silistra"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-silistra-riverwalk-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-silistra-riverwalk-b-keep",
+    "version": 1,
+    "family": "life-more-places-silistra-riverwalk",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Разговор на две места по Дунав · Какво запазих",
+      "en": "A conversation in two spots by the Danube · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След време и двата разказа още бяха там. Разликата се беше превърнала в любимата ми част. После запазихме двете точки, без да спорим кое от тях е „истинското“.",
+          "en": "Both accounts were still there much later. The difference had become my favourite part. Later we kept both spots rather than arguing over the 'real' one."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "silistra"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-silistra-riverwalk-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-silistra-riverwalk-b-share",
+    "version": 1,
+    "family": "life-more-places-silistra-riverwalk",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Разговор на две места по Дунав · Следващият разговор",
+      "en": "A conversation in two spots by the Danube · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато някой поиска да чуе цялата история, разказах само уговореното. После запазихме двете точки, без да спорим кое от тях е „истинското“.",
+          "en": "When someone asked for the whole story, I told only what we'd agreed on. Later we kept both spots rather than arguing over the 'real' one."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "silistra"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-silistra-riverwalk-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-silistra-riverwalk-c-return",
+    "version": 1,
+    "family": "life-more-places-silistra-riverwalk",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Разговор на две места по Дунав · Развръзката",
+      "en": "A conversation in two spots by the Danube · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът се появи отново, докато разказвах на човек, който тогава не беше там. После запазихме двете точки, без да спорим кое от тях е „истинското“.",
+          "en": "The memory came back again as I told someone who hadn't been there. Later we kept both spots rather than arguing over the 'real' one."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "silistra"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-silistra-riverwalk-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-silistra-riverwalk-day",
+    "version": 1,
+    "family": "life-more-places-silistra-riverwalk-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Плаващ отблясък",
+      "en": "A floating reflection"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Дунавския парк светлата линия от залеза остана на водата и след като пейката потъмня.",
+          "en": "In the Danube Park a sunset line stayed on the water after the bench went dark."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "silistra"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-smolyan-sky",
+    "version": 1,
+    "family": "life-more-places-smolyan-sky",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Небе след планетариума",
+      "en": "Sky after the planetarium"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След излизане от планетариума в Смолян поглеждам небето, но очите ми още свикват със светлината.",
+          "en": "Outside the planetarium in Smolyan I look up while my eyes are still adjusting to the light."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "smolyan"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-smolyan-sky-again",
+    "version": 1,
+    "family": "life-more-places-smolyan-sky",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Небе след планетариума · Нов опит",
+      "en": "Sky after the planetarium · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. По тъмния край над покривите изплува първата ясна точка.",
+          "en": "I went back for a closer look when I had more time. The first clear point emerged over the dark edge above the roofs."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "smolyan"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-smolyan-sky",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-smolyan-sky-talk",
+    "version": 1,
+    "family": "life-more-places-smolyan-sky",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Небе след планетариума · Друг поглед",
+      "en": "Sky after the planetarium · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. От друга улица светлината на витрината закриваше небето.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. From another street a shop window's light obscured the sky."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "smolyan"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-smolyan-sky",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-smolyan-sky-wait",
+    "version": 1,
+    "family": "life-more-places-smolyan-sky",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Небе след планетариума · Отложеното решение",
+      "en": "Sky after the planetarium · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. Когато лампата изгасна, гледката се промени още веднъж.",
+          "en": "The memory came back when I passed that way again. When the lamp went out, the view changed again."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "smolyan"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-smolyan-sky",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-smolyan-sky-a-check",
+    "version": 1,
+    "family": "life-more-places-smolyan-sky",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Небе след планетариума · Проверка след време",
+      "en": "Sky after the planetarium · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. После гледах небето от едно и също място в два различни часа.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. Later I looked at the sky from the same place at two different times."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "smolyan"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-smolyan-sky-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-smolyan-sky-a-change",
+    "version": 1,
+    "family": "life-more-places-smolyan-sky",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Небе след планетариума · След промяната",
+      "en": "Sky after the planetarium · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. После гледах небето от едно и също място в два различни часа.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. Later I looked at the sky from the same place at two different times."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "smolyan"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-smolyan-sky-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-smolyan-sky-b-keep",
+    "version": 1,
+    "family": "life-more-places-smolyan-sky",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Небе след планетариума · Какво запазих",
+      "en": "Sky after the planetarium · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. После гледах небето от едно и също място в два различни часа.",
+          "en": "I wrote down what I could confirm and left the rest as a question. Later I looked at the sky from the same place at two different times."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "smolyan"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-smolyan-sky-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-smolyan-sky-b-share",
+    "version": 1,
+    "family": "life-more-places-smolyan-sky",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Небе след планетариума · Следващият разговор",
+      "en": "Sky after the planetarium · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. После гледах небето от едно и също място в два различни часа.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. Later I looked at the sky from the same place at two different times."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "smolyan"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-smolyan-sky-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-smolyan-sky-c-return",
+    "version": 1,
+    "family": "life-more-places-smolyan-sky",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Небе след планетариума · Развръзката",
+      "en": "Sky after the planetarium · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. После гледах небето от едно и също място в два различни часа.",
+          "en": "By then I could show someone where to look without spoiling the surprise. Later I looked at the sky from the same place at two different times."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "smolyan"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-smolyan-sky-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-smolyan-sky-day",
+    "version": 1,
+    "family": "life-more-places-smolyan-sky-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Смолянска вечер",
+      "en": "A Smolyan evening"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пред една каменна къща в Смолян вечерта по-топлият въздух се усещаше до самата стена.",
+          "en": "Outside a stone house in Smolyan the evening air felt warmer right against the wall."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "smolyan"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-ayazmoto-slope",
+    "version": 1,
+    "family": "life-more-places-ayazmoto-slope",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Сутрешен час в Аязмото",
+      "en": "A morning hour in Ayazmoto"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Аязмото в Стара Загора планирам обиколка, която искам да свърши преди силното слънце.",
+          "en": "In Stara Zagora's Ayazmoto Park I'm arranging a walk to finish before the sun gets strong."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Уговори точен момент",
+          "en": "Agree on a time"
+        },
+        "result": {
+          "bg": "Предложих конкретен момент и изчаках потвърждение.",
+          "en": "I suggested a specific time and waited for confirmation."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Опитай с малка уговорка",
+          "en": "Try a small arrangement"
+        },
+        "result": {
+          "bg": "Уговорих само първата стъпка и оставих останалото отворено.",
+          "en": "I arranged only the first step and left the rest open."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай промените",
+          "en": "Wait for things to change"
+        },
+        "result": {
+          "bg": "Оставих предложението за момент, в който условията са по-ясни.",
+          "en": "I saved my suggestion for when things were clearer."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "stara-zagora"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-ayazmoto-slope-again",
+    "version": 1,
+    "family": "life-more-places-ayazmoto-slope",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Сутрешен час в Аязмото · Нов опит",
+      "en": "A morning hour in Ayazmoto · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващата уговорка проверих какво се случи в първия избран момент. Пътеката с най-много сянка удължи обиколката.",
+          "en": "At the next arrangement I checked what had happened at the first appointed time. The shadiest path made the walk longer."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави резервен час",
+          "en": "Add a fallback time"
+        },
+        "result": {
+          "bg": "Уговорихме и резервен час, който устройваше всички.",
+          "en": "We agreed on a fallback time that worked for everyone."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Промени началото",
+          "en": "Move the start"
+        },
+        "result": {
+          "bg": "Преместихме началото, за да оставим място за закъснения.",
+          "en": "We moved the start to allow for delays."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "stara-zagora"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ayazmoto-slope",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ayazmoto-slope-talk",
+    "version": 1,
+    "family": "life-more-places-ayazmoto-slope",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Сутрешен час в Аязмото · Друг поглед",
+      "en": "A morning hour in Ayazmoto · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След малката първа стъпка вече знаех кое си заслужава да уговорим докрай. Горният завой огряваше по-рано, отколкото долният.",
+          "en": "After the small first step I knew which part was worth settling properly. The top bend caught the sun before the bottom one."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Довърши подробностите",
+          "en": "Settle the details"
+        },
+        "result": {
+          "bg": "Записахме кой какво поема за следващата стъпка.",
+          "en": "We noted who would take care of what for the next step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Остави гъвкав край",
+          "en": "Keep the ending flexible"
+        },
+        "result": {
+          "bg": "Запазихме общата цел и оставихме края да се реши на място.",
+          "en": "We kept the shared goal and decided to work out the ending on the spot."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "stara-zagora"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ayazmoto-slope",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ayazmoto-slope-wait",
+    "version": 1,
+    "family": "life-more-places-ayazmoto-slope",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Сутрешен час в Аязмото · Отложеното решение",
+      "en": "A morning hour in Ayazmoto · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дойде нова възможност и пречката се оказа различна. При по-късно тръгване обърнах реда на пътеките.",
+          "en": "Another opportunity came up and the obstacle had changed. With a later start I walked the paths in reverse order."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "stara-zagora"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ayazmoto-slope",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ayazmoto-slope-a-check",
+    "version": 1,
+    "family": "life-more-places-ayazmoto-slope",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Сутрешен час в Аязмото · Проверка след време",
+      "en": "A morning hour in Ayazmoto · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Стигна се до резервния час. Този път никой не трябваше да гадае дали уговорката важи. После запомних по кой маршрут загряването върви по-бавно.",
+          "en": "We fell back on the second time. This time nobody had to guess whether the arrangement was still on. Later I remembered which route warms up more slowly."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "stara-zagora"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ayazmoto-slope-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ayazmoto-slope-a-change",
+    "version": 1,
+    "family": "life-more-places-ayazmoto-slope",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Сутрешен час в Аязмото · След промяната",
+      "en": "A morning hour in Ayazmoto · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новото начало свърши работа. Използвахме освободеното време за нещо, което преди все отпадаше. После запомних по кой маршрут загряването върви по-бавно.",
+          "en": "The new start worked. We used the extra time for something we'd always had to drop before. Later I remembered which route warms up more slowly."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "stara-zagora"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ayazmoto-slope-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ayazmoto-slope-b-keep",
+    "version": 1,
+    "family": "life-more-places-ayazmoto-slope",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Сутрешен час в Аязмото · Какво запазих",
+      "en": "A morning hour in Ayazmoto · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато задачите се разместиха, списъкът показа точно коя от тях още няма човек. После запомних по кой маршрут загряването върви по-бавно.",
+          "en": "When the jobs shifted, the list showed exactly which one still had no one assigned. Later I remembered which route warms up more slowly."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "stara-zagora"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ayazmoto-slope-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ayazmoto-slope-b-share",
+    "version": 1,
+    "family": "life-more-places-ayazmoto-slope",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Сутрешен час в Аязмото · Следващият разговор",
+      "en": "A morning hour in Ayazmoto · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Накрая сменихме решението на място. Това беше възможно, защото всички помнеха общата цел. После запомних по кой маршрут загряването върви по-бавно.",
+          "en": "We changed the decision on the spot. It worked because everyone remembered the shared goal. Later I remembered which route warms up more slowly."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "stara-zagora"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ayazmoto-slope-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ayazmoto-slope-c-return",
+    "version": 1,
+    "family": "life-more-places-ayazmoto-slope",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Сутрешен час в Аязмото · Развръзката",
+      "en": "A morning hour in Ayazmoto · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към предложението едва когато разбрах кое е променило условията. После запомних по кой маршрут загряването върви по-бавно.",
+          "en": "I picked up the suggestion again only after I understood what had changed the conditions. Later I remembered which route warms up more slowly."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "stara-zagora"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-ayazmoto-slope-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-ayazmoto-slope-day",
+    "version": 1,
+    "family": "life-more-places-ayazmoto-slope-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Липа над улица",
+      "en": "Linden over a street"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Стара Загора една права улица миришеше на липа още преди да видя първото дърво.",
+          "en": "A straight street in Stara Zagora smelled of linden before I could see the first tree."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "stara-zagora"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-lake-map",
+    "version": 1,
+    "family": "life-more-places-lake-map",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Следа при Борово око",
+      "en": "A mark at Borovo Oko"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Край „Борово око“ в Търговище по водата остава линия, докато вятърът стихва.",
+          "en": "At Borovo Oko in Targovishte a line stays on the water as the wind dies down."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "targovishte"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-lake-map-again",
+    "version": 1,
+    "family": "life-more-places-lake-map",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Следа при Борово око · Нов опит",
+      "en": "A mark at Borovo Oko · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. От другия край линията се губеше в отражение.",
+          "en": "I went back for a closer look when I had more time. From the other end the line disappeared into a reflection."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "targovishte"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-lake-map",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-lake-map-talk",
+    "version": 1,
+    "family": "life-more-places-lake-map",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Следа при Борово око · Друг поглед",
+      "en": "A mark at Borovo Oko · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. Един лист стигна границата и се завъртя.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. A leaf hit the boundary and turned around."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "targovishte"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-lake-map",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-lake-map-wait",
+    "version": 1,
+    "family": "life-more-places-lake-map",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Следа при Борово око · Отложеното решение",
+      "en": "A mark at Borovo Oko · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. На следващото минаване останаха само вълнички близо до брега.",
+          "en": "The memory came back when I passed that way again. On the next pass only ripples near the bank remained."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "targovishte"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-lake-map",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-lake-map-a-check",
+    "version": 1,
+    "family": "life-more-places-lake-map",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Следа при Борово око · Проверка след време",
+      "en": "A mark at Borovo Oko · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. Сравних гладката вода и набраздената част от една гледна точка.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. I compared the smooth and rippled surfaces from a single viewpoint."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "targovishte"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-lake-map-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-lake-map-a-change",
+    "version": 1,
+    "family": "life-more-places-lake-map",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Следа при Борово око · След промяната",
+      "en": "A mark at Borovo Oko · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. Сравних гладката вода и набраздената част от една гледна точка.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. I compared the smooth and rippled surfaces from a single viewpoint."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "targovishte"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-lake-map-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-lake-map-b-keep",
+    "version": 1,
+    "family": "life-more-places-lake-map",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Следа при Борово око · Какво запазих",
+      "en": "A mark at Borovo Oko · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. Сравних гладката вода и набраздената част от една гледна точка.",
+          "en": "I wrote down what I could confirm and left the rest as a question. I compared the smooth and rippled surfaces from a single viewpoint."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "targovishte"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-lake-map-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-lake-map-b-share",
+    "version": 1,
+    "family": "life-more-places-lake-map",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Следа при Борово око · Следващият разговор",
+      "en": "A mark at Borovo Oko · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. Сравних гладката вода и набраздената част от една гледна точка.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. I compared the smooth and rippled surfaces from a single viewpoint."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "targovishte"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-lake-map-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-lake-map-c-return",
+    "version": 1,
+    "family": "life-more-places-lake-map",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Следа при Борово око · Развръзката",
+      "en": "A mark at Borovo Oko · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. Сравних гладката вода и набраздената част от една гледна точка.",
+          "en": "By then I could show someone where to look without spoiling the surprise. I compared the smooth and rippled surfaces from a single viewpoint."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "targovishte"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-lake-map-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-lake-map-day",
+    "version": 1,
+    "family": "life-more-places-lake-map-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Алея в Търговище",
+      "en": "A Targovishte path"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Край „Борово око“ една пътека беше покрита с иглички само откъм езерото.",
+          "en": "A path by Borovo Oko was covered in needles only on the lake side."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "targovishte"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-kenana-rest",
+    "version": 1,
+    "family": "life-more-places-kenana-rest",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Обща спирка в Кенана",
+      "en": "A shared stop in Kenana"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За разходка в Кенана в Хасково искаме общо място за почивка и два различни начина да стигнем до него.",
+          "en": "For a walk through Kenana in Haskovo we want one meeting place and two different ways to reach it."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покани още един човек",
+          "en": "Invite one more person"
+        },
+        "result": {
+          "bg": "Направих място за още един човек и го поканих направо.",
+          "en": "I made room for one more person and asked directly."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Намери по-малка роля",
+          "en": "Find a smaller role"
+        },
+        "result": {
+          "bg": "Предложих роля, която не изисква участие през цялото време.",
+          "en": "I suggested a role that didn't require taking part the whole time."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Дай време за избор",
+          "en": "Allow time to choose"
+        },
+        "result": {
+          "bg": "Не поисках отговор веднага. Оставих поканата отворена.",
+          "en": "I didn't ask for an immediate answer. I left the invitation open."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "haskovo"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-kenana-rest-again",
+    "version": 1,
+    "family": "life-more-places-kenana-rest",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Обща спирка в Кенана · Нов опит",
+      "en": "A shared stop in Kenana · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При новата среща вече имаше място за още един човек. На едната алея можеше да се върви по-бавно без пречки.",
+          "en": "At the next gathering there was room for one more person. On one path there was room to go slowly without blocking anyone."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Сподели първия ход",
+          "en": "Share the first move"
+        },
+        "result": {
+          "bg": "Направих първата стъпка заедно с човека до мен.",
+          "en": "I took the first step alongside the person next to me."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Отстъпи своето място",
+          "en": "Give up your own spot"
+        },
+        "result": {
+          "bg": "Оставих своето място свободно за един кръг.",
+          "en": "I gave up my spot for one round."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "haskovo"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-kenana-rest",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-kenana-rest-talk",
+    "version": 1,
+    "family": "life-more-places-kenana-rest",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Обща спирка в Кенана · Друг поглед",
+      "en": "A shared stop in Kenana · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката роля се оказа вход към нещо по-голямо. Мястото по средата беше по-светло от мястото в края.",
+          "en": "The small role turned out to be a way into something bigger. The midpoint was lighter than the far end."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Дай възможност за смяна",
+          "en": "Allow a change of role"
+        },
+        "result": {
+          "bg": "Уговорихме се ролите да могат да се сменят по средата.",
+          "en": "We agreed that roles could change halfway through."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Пази малката роля",
+          "en": "Keep the small role"
+        },
+        "result": {
+          "bg": "Оставих я като истински избор и след първия опит.",
+          "en": "I kept it as a genuine choice after the first attempt."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "haskovo"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-kenana-rest",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-kenana-rest-wait",
+    "version": 1,
+    "family": "life-more-places-kenana-rest",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Обща спирка в Кенана · Отложеното решение",
+      "en": "A shared stop in Kenana · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът дойде доста след първия разговор. Следобед една от пейките се оказа неподходяща за завет.",
+          "en": "The answer came well after the first conversation. In the afternoon one bench turned out to offer no shelter."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "haskovo"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-kenana-rest",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-kenana-rest-a-check",
+    "version": 1,
+    "family": "life-more-places-kenana-rest",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Обща спирка в Кенана · Проверка след време",
+      "en": "A shared stop in Kenana · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път някой предложи да направим първия ход заедно, без аз да питам. Сложихме края и часа върху обща карта, без да се задължаваме към една пътека.",
+          "en": "This time someone suggested we start together before I even asked. We put the end point and time on a shared map without enforcing one path."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "haskovo"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-kenana-rest-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-kenana-rest-a-change",
+    "version": 1,
+    "family": "life-more-places-kenana-rest",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Обща спирка в Кенана · След промяната",
+      "en": "A shared stop in Kenana · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човекът, на когото отстъпих, беше първият, който предложи ред за останалите. Сложихме края и часа върху обща карта, без да се задължаваме към една пътека.",
+          "en": "The person I'd made room for was the first to suggest taking turns. We put the end point and time on a shared map without enforcing one path."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "haskovo"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-kenana-rest-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-kenana-rest-b-keep",
+    "version": 1,
+    "family": "life-more-places-kenana-rest",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Обща спирка в Кенана · Какво запазих",
+      "en": "A shared stop in Kenana · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Ролите се размениха няколко пъти и се видя кой какво обича да върши. Сложихме края и часа върху обща карта, без да се задължаваме към една пътека.",
+          "en": "The roles changed several times, and we saw who actually liked doing what. We put the end point and time on a shared map without enforcing one path."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "haskovo"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-kenana-rest-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-kenana-rest-b-share",
+    "version": 1,
+    "family": "life-more-places-kenana-rest",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Обща спирка в Кенана · Следващият разговор",
+      "en": "A shared stop in Kenana · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой избра малката роля отново. Този път никой не предположи, че я избира само от притеснение. Сложихме края и часа върху обща карта, без да се задължаваме към една пътека.",
+          "en": "Someone chose the small role again. This time nobody assumed it was just shyness. We put the end point and time on a shared map without enforcing one path."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "haskovo"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-kenana-rest-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-kenana-rest-c-return",
+    "version": 1,
+    "family": "life-more-places-kenana-rest",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Обща спирка в Кенана · Развръзката",
+      "en": "A shared stop in Kenana · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След първия закъснял отговор се научих да оставям място за хора, които решават по-бавно. Сложихме края и часа върху обща карта, без да се задължаваме към една пътека.",
+          "en": "That first late answer taught me to allow room for people who decide more slowly. We put the end point and time on a shared map without enforcing one path."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "haskovo"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-kenana-rest-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-kenana-rest-day",
+    "version": 1,
+    "family": "life-more-places-kenana-rest-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Сянка в Хасково",
+      "en": "A shadow in Haskovo"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В Кенана една светла следа между дърветата стигна само до половината от пейката.",
+          "en": "In Kenana a band of light between the trees reached halfway across a bench."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "haskovo"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-more-places-bezisten-echo",
+    "version": 1,
+    "family": "life-more-places-bezisten-echo",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Звук край Безистена",
+      "en": "A sound by the Bezisten"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Край Безистена в Ямбол чувам един шум от площада два пъти — веднъж пряко и после от стената.",
+          "en": "By Yambol's Bezisten a sound from the square reaches me twice, once directly and once off the wall."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "yambol"
+      ]
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-more-places-bezisten-echo-again",
+    "version": 1,
+    "family": "life-more-places-bezisten-echo",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Звук край Безистена · Нов опит",
+      "en": "A sound by the Bezisten · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Близо до стената вторият звук беше по-силен.",
+          "en": "I went back for a closer look when I had more time. Near the wall the second sound was louder."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "yambol"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bezisten-echo",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bezisten-echo-talk",
+    "version": 1,
+    "family": "life-more-places-bezisten-echo",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Звук край Безистена · Друг поглед",
+      "en": "A sound by the Bezisten · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. От края на площада почти не се чуваше ехото.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. The echo barely carried to the edge of the square."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "yambol"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bezisten-echo",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bezisten-echo-wait",
+    "version": 1,
+    "family": "life-more-places-bezisten-echo",
+    "topic": "regional-stories",
+    "minAge": 16,
+    "maxAge": 114,
+    "title": {
+      "bg": "Звук край Безистена · Отложеното решение",
+      "en": "A sound by the Bezisten · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. След оживлението чух само кратко стъпване по камък.",
+          "en": "The memory came back when I passed that way again. After the bustle I only heard a quick footstep on stone."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "yambol"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bezisten-echo",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bezisten-echo-a-check",
+    "version": 1,
+    "family": "life-more-places-bezisten-echo",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Звук край Безистена · Проверка след време",
+      "en": "A sound by the Bezisten · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. На следваща разходка опитах да различа откъде идва първият звук.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. On another walk I tried to identify the original sound's direction."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "yambol"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bezisten-echo-again",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bezisten-echo-a-change",
+    "version": 1,
+    "family": "life-more-places-bezisten-echo",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Звук край Безистена · След промяната",
+      "en": "A sound by the Bezisten · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. На следваща разходка опитах да различа откъде идва първият звук.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. On another walk I tried to identify the original sound's direction."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "yambol"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bezisten-echo-again",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bezisten-echo-b-keep",
+    "version": 1,
+    "family": "life-more-places-bezisten-echo",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Звук край Безистена · Какво запазих",
+      "en": "A sound by the Bezisten · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. На следваща разходка опитах да различа откъде идва първият звук.",
+          "en": "I wrote down what I could confirm and left the rest as a question. On another walk I tried to identify the original sound's direction."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "yambol"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bezisten-echo-talk",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bezisten-echo-b-share",
+    "version": 1,
+    "family": "life-more-places-bezisten-echo",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Звук край Безистена · Следващият разговор",
+      "en": "A sound by the Bezisten · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. На следваща разходка опитах да различа откъде идва първият звук.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. On another walk I tried to identify the original sound's direction."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "yambol"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bezisten-echo-talk",
+      "choiceId": "leave",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bezisten-echo-c-return",
+    "version": 1,
+    "family": "life-more-places-bezisten-echo",
+    "topic": "regional-stories",
+    "minAge": 18,
+    "maxAge": 116,
+    "title": {
+      "bg": "Звук край Безистена · Развръзката",
+      "en": "A sound by the Bezisten · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. На следваща разходка опитах да различа откъде идва първият звук.",
+          "en": "By then I could show someone where to look without spoiling the surprise. On another walk I tried to identify the original sound's direction."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "yambol"
+      ]
+    },
+    "after": {
+      "eventId": "life-more-places-bezisten-echo-wait",
+      "choiceId": "try",
+      "minYears": 2,
+      "maxYears": 8
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-more-places-bezisten-echo-day",
+    "version": 1,
+    "family": "life-more-places-bezisten-echo-day",
+    "topic": "regional-stories",
+    "minAge": 14,
+    "maxAge": 86,
+    "title": {
+      "bg": "Есен край Тунджа",
+      "en": "Autumn by the Tundzha"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В парка край Тунджа на една тиха алея се чуваха сухите листа чак до реката.",
+          "en": "On a quiet path by the Tundzha dry leaves could be heard all the way to the river."
+        }
+      }
+    ],
+    "conditions": {
+      "cities": [
+        "yambol"
+      ]
+    },
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  }
+]

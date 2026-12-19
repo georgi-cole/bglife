@@ -78,7 +78,7 @@ export function observePolicyState(life, progress, action = null) {
 }
 
 /** All state transitions go through exported game commands and are replayable. */
-export function applyContentPlayPolicy(initial, policyId, index, progress) {
+export function applyContentPlayPolicy(initial, policyId, index, progress, { rotateRemoteChoices = false } = {}) {
   if (!CONTENT_PLAY_POLICIES.some(policy => policy.id === policyId)) throw new Error('Unknown content play policy: ' + policyId);
   let life = initial, accepted = 0;
   const apply = (kind, id, action) => {
@@ -104,7 +104,8 @@ export function applyContentPlayPolicy(initial, policyId, index, progress) {
   const chooseOpportunity = () => {
     const options = getCityOpportunity(life)?.options.filter(row => !row.blocked) ?? [];
     if (!options.length) return;
-    const selected = options[policyId === 'baseline' ? (index + life.age) % options.length : 0].option;
+    const rotate = policyId === 'baseline' || (rotateRemoteChoices && options[0].option.id.startsWith('remote-content.'));
+    const selected = options[rotate ? (index + life.age) % options.length : 0].option;
     apply('decision', selected.id, state => doAction(state, selected.id));
   };
   const finish = () => {

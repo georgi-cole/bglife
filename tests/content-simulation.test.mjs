@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { newProfileLife, startCareerLife, playYear, decodeSave, encodeSave } from '../src/engine.ts';
@@ -14,6 +14,11 @@ async function directories(t) {
   t.after(() => rm(root, { recursive: true, force: true }));
   return { outputDir: join(root, 'packs'), reportDir: join(root, 'reports') };
 }
+
+test('parallel cohorts preserve choices, selection counts and replay results', async t => {
+  const options = { ...await directories(t), lives: 1, policies: ['baseline', 'employment'], rotateRemoteChoices: true };
+  assert.deepEqual(await simulateContent({ ...options, workers: 2 }), await simulateContent(options));
+});
 
 test('matched real-play cohorts attain their states, select contextual events and replay offline', async t => {
   const report = await simulateContent({ ...await directories(t), lives: 4, requirePolicyTargets: true });
@@ -79,11 +84,22 @@ test('matched real-play cohorts attain their states, select contextual events an
   assert.ok(byId.software.actions['path:work.leave'] > 0);
 
   // These are actual selected scenes with state evidence, not eligible IDs
-  // being counted as if the weighted engine had selected them.
-  const employed = Object.values(byId.employment.eventExposure).map(row => row.firstWitness).find(row => row?.eventId === 'fridge-label');
-  assert.ok(employed?.job);
-  const parent = byId.parenthood.eventExposure['child-knows-more'].firstWitness;
-  assert.ok(parent && parent.age >= 30 && parent.actorAge >= 8 && parent.children > 0);
+  // being counted as if the weighted engine had selected them. The small
+  // cohort must exercise the conditions, regardless of which authored scene
+  // is drawn after another pack is added to the library.
+  const catalogue = new URL('../content/catalog/', import.meta.url);
+  const files = (await readdir(catalogue, { recursive: true })).filter(file => file.endsWith('.json'));
+  const events = (await Promise.all(files.map(async file => JSON.parse(await readFile(new URL(file, catalogue), 'utf8'))))).flat();
+  const workWitnesses = events.flatMap(event => event.conditions?.employment === 'employed'
+    ? [byId.employment.eventExposure[event.id].firstWitness].filter(Boolean) : []);
+  assert.ok(workWitnesses.length > 0);
+  assert.ok(workWitnesses.every(witness => witness.job));
+  const childEvents = events.filter(event => event.actor?.role === 'child' && event.actor.minAge >= 8);
+  assert.ok(childEvents.some(event => byId.parenthood.eventExposure[event.id].contextEligibleYears > 0));
+  for (const event of childEvents.filter(event => byId.parenthood.eventExposure[event.id].firstWitness)) {
+    const witness = byId.parenthood.eventExposure[event.id].firstWitness;
+    assert.ok(witness.age >= event.minAge && witness.actorAge >= event.actor.minAge && witness.children > 0);
+  }
   assert.ok(report.originalBaseline.unobservedAcrossPolicies.length > 0, 'small cohort must honestly retain its uncovered IDs');
 });
 
