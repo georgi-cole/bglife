@@ -26,7 +26,8 @@ import "./style.css";
 import { lifeCue, type AudioPreferences, type GameCue } from "./gameAudio.ts";
 import { readAudioPreferences, saveAudioPreferences, useWebGameAudio } from "./webGameAudio.ts";
 import { beginWebAnalyticsSession, readAnalyticsConsent, trackWebGameEvent, writeAnalyticsConsent } from "./gameAnalytics.ts";
-import {HomeHub,StartGuide} from "./HomeHub.tsx";
+import {HomeHub} from "./HomeHub.tsx";
+import {HowToPlay} from "./HowToPlay.tsx";
 import { PremiumStore } from "./PremiumStore.tsx";
 import { PremiumGameplayScreen } from "./PremiumGameplayScreen.tsx";
 import { createLifeInSlot, type VipSlot } from "./premiumLives.ts";
@@ -116,7 +117,7 @@ function App(){
     && !hasCourtDecision(s) && !inCustody(s);
   const {workDecision, decision:pendingDecision, explicit:optional}=showDecision
     ? journalPrompt(s,cityPrompt) : {workDecision:null,decision:null,explicit:false};
-  const dialogTitle=dialog==="profile"?t("Профил","Profile"):dialog==="settings"?t("Настройки","Settings"):dialog==="guide"?t("Как се играе","How to play"):dialog==="give-up"?t("Приключване на живота","End this life"):dialog==="pregnancy-end"?t("Прекъсване на бременността","End the pregnancy"):t("Нов живот","New life");
+  const dialogTitle=dialog==="profile"?t("Профил","Profile"):dialog==="settings"?t("Настройки","Settings"):dialog==="give-up"?t("Приключване на живота","End this life"):dialog==="pregnancy-end"?t("Прекъсване на бременността","End the pregnancy"):t("Нов живот","New life");
   function commit(next:Session,sound?:GameCue|false){
     const previous=live.current.life;
     if(next.life!==previous){
@@ -538,12 +539,17 @@ function App(){
       onChoose={id=>act(v=>pendingDecision.kind==="story"?choose(v,id,s.age):doAction(v,id,s.age))}/>}
     {personAction&&<PersonActionDialog flow={personAction} life={s} l={l} onClose={()=>setPersonAction(null)}
       onChoose={id=>takePersonAction(personAction,id)}/>}
-    {dialog&&<dialog key={dialog} ref={dialogRef} className={menuDialog?"modal-card game-menu-dialog":dialog==="profile"?"modal-card player-profile-dialog":"modal-card"} onCancel={close} aria-labelledby="dialog-heading" onClick={e=>{if(e.target===e.currentTarget){const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}}}>
+    {dialog&&<dialog key={dialog} ref={dialogRef} className={dialog==="guide"?"modal-card game-menu-dialog how-to-play-dialog":menuDialog?"modal-card game-menu-dialog":dialog==="profile"?"modal-card player-profile-dialog":"modal-card"} onCancel={close} aria-labelledby="dialog-heading" onClick={e=>{if(e.target===e.currentTarget){const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}}}>
+      {dialog==="guide"?<HowToPlay l={l} hasLife={hasStartedLife(s)} onBack={close} onPlay={()=>{
+        close();
+        if(hasStartedLife(live.current.life))openJournal(live.current.life);
+        else startLife();
+      }}/>:<>
       {menuDialog&&screen!=="home"&&<div className="game-menu-profile"><CharacterHeader life={s} l={l}/></div>}
       <div className={menuDialog?(slideMenu&&showJournal?"game-menu-content menu-enter":"game-menu-content"):undefined}>
       {menuDialog?<MenuTitle onClose={close} back={screen==="home"} closeLabel={screen==="home"?t("Назад към менюто","Back to main menu"):t("Затвори","Close")}><h2 id="dialog-heading">{dialogTitle}</h2></MenuTitle>:<div className="dialog-head"><h2 id="dialog-heading">{dialogTitle}</h2><NavigationButton label={t("Затвори","Close")} onClick={close}/></div>}
       {dialog==="profile"?<PlayerProfile life={s} l={l} onAesthetics={()=>{close();openMore("aesthetics");}} onWardrobe={()=>premiumPlaytest ? (close(), openPremium(wardrobeProductFor(s.avatar?.presentation))) : openStore("profile")}/>:
-      dialog==="guide"?<StartGuide l={l}/>:dialog==="pregnancy-end"?<>
+      dialog==="pregnancy-end"?<>
         <p>{t("Потвърди, че избираш да прекъснеш бременността. След това Play се връща към годишния цикъл.",
           "Confirm your decision to end the pregnancy. Play returns to the yearly cycle afterwards.")}</p>
         <div className="dialog-actions">
@@ -575,7 +581,7 @@ function App(){
       {importMessage==="ready"&&<><p>{t("Текущият живот ще остане в албума.","Your current life will stay in the album.")}</p><button className="secondary-button" onClick={importBackup}>{t("Възстанови избрания запис","Restore selected save")}</button></>}
       {importMessage==="invalid"&&<p role="alert">{t("Този файл не е съвместим запис на Булгарити.","This file is not a compatible Bulgarity save.")}</p>}
       {screen==="game"&&<button data-testid="replay" onClick={()=>{setDialog("replay");setImportMessage(null);importRef.current=null}}>{t("Започни друг живот","Start another life")}<Icon name="right"/></button>}</div>}
-    </div></dialog>}
+    </div></>}</dialog>}
   </div>;
 }
 const root=document.getElementById("root");
