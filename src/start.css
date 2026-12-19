@@ -199,7 +199,6 @@
 .start-option svg { color: #e8c78b; flex-shrink: 0; }
 .start-option-wide svg:last-child { margin-left: auto; }
 .start-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .46rem; }
-.start-guide { display: grid; gap: .8rem; padding-inline-start: 1.3em; color: var(--secondary); line-height: 1.55; }
 
 @media (min-width: 37rem) {
   .start-screen { border-inline: 1px solid #eed9a048; }
