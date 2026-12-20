@@ -1,0 +1,6794 @@
+[
+  {
+    "id": "life-first-jobs-wrong-stack",
+    "version": 1,
+    "family": "life-first-jobs-wrong-stack",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Сбърканата купчина",
+      "en": "The wrong pile"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В първата ми седмица на работа оставих готова задача при тези за проверка. Някой чака моя отговор.",
+          "en": "In my first week at work I put a finished job in the pile for checking. Someone is waiting for my answer."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Попитай какво е важно",
+          "en": "Ask what matters"
+        },
+        "result": {
+          "bg": "Попитах каква част от случката е най-важна за другия човек.",
+          "en": "I asked which part of the situation mattered most to the other person."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи помощ за едно нещо",
+          "en": "Offer help with one thing"
+        },
+        "result": {
+          "bg": "Предложих да поема една конкретна част.",
+          "en": "I offered to take on one specific part."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай да те потърсят",
+          "en": "Wait to be asked"
+        },
+        "result": {
+          "bg": "Оставих възможност да ме потърсят след разговора.",
+          "en": "I made it clear they could come back to me later."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-wrong-stack-again",
+    "version": 1,
+    "family": "life-first-jobs-wrong-stack",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Сбърканата купчина · Нов опит",
+      "en": "The wrong pile · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия ни разговор се сетих за отговора, преди да давам съвет. Оказа се, че съседната купчина се използва само сутрин.",
+          "en": "At our next conversation I remembered the answer before offering advice. The pile next to it was only used in the morning."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Попитай отново",
+          "en": "Ask again"
+        },
+        "result": {
+          "bg": "Проверих дали отговорът е същият след изминалото време.",
+          "en": "I checked whether the answer had changed over time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сподели собствен опит",
+          "en": "Share your own experience"
+        },
+        "result": {
+          "bg": "Разказах накратко как аз се справих с близка ситуация.",
+          "en": "I briefly told them how I'd handled a similar situation."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-wrong-stack",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-wrong-stack-talk",
+    "version": 1,
+    "family": "life-first-jobs-wrong-stack",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Сбърканата купчина · Друг поглед",
+      "en": "The wrong pile · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От първата помощ се видя кое наистина трябваше да свършим заедно. Колега също не беше получил ясен знак, че задачата е готова.",
+          "en": "The first bit of help showed us what actually needed two people. A coworker hadn't been given a clear sign the job was done either."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Бъди насреща за втори път",
+          "en": "Offer to help again"
+        },
+        "result": {
+          "bg": "Предложих помощ само за следващата ясна стъпка.",
+          "en": "I offered help only with the next clear step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Предай наученото",
+          "en": "Pass on what you learned"
+        },
+        "result": {
+          "bg": "Споделих какво вече знам и оставих прекия избор на другия човек.",
+          "en": "I shared what I knew and left the actual choice to the other person."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-wrong-stack",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-wrong-stack-wait",
+    "version": 1,
+    "family": "life-first-jobs-wrong-stack",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Сбърканата купчина · Отложеното решение",
+      "en": "The wrong pile · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Потърсиха ме по-късно и задачата вече беше друга. По-късно срещнах същото объркване при съвсем друга задача.",
+          "en": "They came back to me later and the task had changed. Later I saw the same mix-up on an entirely different task."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-wrong-stack",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-wrong-stack-a-check",
+    "version": 1,
+    "family": "life-first-jobs-wrong-stack",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Сбърканата купчина · Проверка след време",
+      "en": "The wrong pile · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът се беше променил. Довършихме разговора с нова уговорка. Запомних да кажа къде е свършената работа, вместо само че е готова.",
+          "en": "The answer had changed. We finished the conversation with a new understanding. I learnt to say where the finished work was, as well as that it was ready."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-wrong-stack-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-wrong-stack-a-change",
+    "version": 1,
+    "family": "life-first-jobs-wrong-stack",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Сбърканата купчина · След промяната",
+      "en": "The wrong pile · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От разказа ми остана само един детайл. Точно той се оказа полезен. Запомних да кажа къде е свършената работа, вместо само че е готова.",
+          "en": "Only one detail of my story stuck. That was the one that turned out to help. I learnt to say where the finished work was, as well as that it was ready."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-wrong-stack-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-wrong-stack-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-wrong-stack",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Сбърканата купчина · Какво запазих",
+      "en": "The wrong pile · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Втората стъпка отне по-малко усилия, защото вече знаехме коя част вършим заедно. Запомних да кажа къде е свършената работа, вместо само че е готова.",
+          "en": "The second step took less effort because we knew what we were doing together. I learnt to say where the finished work was, as well as that it was ready."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-wrong-stack-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-wrong-stack-b-share",
+    "version": 1,
+    "family": "life-first-jobs-wrong-stack",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Сбърканата купчина · Следващият разговор",
+      "en": "The wrong pile · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Научих какво е станало, когато другият човек сам ми разказа за избора си. Запомних да кажа къде е свършената работа, вместо само че е готова.",
+          "en": "I found out what happened when the other person chose to tell me about their decision. I learnt to say where the finished work was, as well as that it was ready."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-wrong-stack-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-wrong-stack-c-return",
+    "version": 1,
+    "family": "life-first-jobs-wrong-stack",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Сбърканата купчина · Развръзката",
+      "en": "The wrong pile · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път успях да помогна навреме, защото първо чух каква е новата задача. Запомних да кажа къде е свършената работа, вместо само че е готова.",
+          "en": "This time I helped in time because I heard what the new task actually was first. I learnt to say where the finished work was, as well as that it was ready."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-wrong-stack-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-wrong-stack-day",
+    "version": 1,
+    "family": "life-first-jobs-wrong-stack-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Значка наопаки",
+      "en": "A badge upside down"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В огледалото забелязах, че цял ден значката ми е обърната.",
+          "en": "In a mirror I noticed my badge had been upside down all day."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-shift-start",
+    "version": 1,
+    "family": "life-first-jobs-shift-start",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Час на смяната",
+      "en": "Shift start"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Две места ми казват различен час за началото на смяната.",
+          "en": "Two places give me different times for my shift to begin."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Уговори точен момент",
+          "en": "Agree on a time"
+        },
+        "result": {
+          "bg": "Предложих конкретен момент и изчаках потвърждение.",
+          "en": "I suggested a specific time and waited for confirmation."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Опитай с малка уговорка",
+          "en": "Try a small arrangement"
+        },
+        "result": {
+          "bg": "Уговорих само първата стъпка и оставих останалото отворено.",
+          "en": "I arranged only the first step and left the rest open."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай промените",
+          "en": "Wait for things to change"
+        },
+        "result": {
+          "bg": "Оставих предложението за момент, в който условията са по-ясни.",
+          "en": "I saved my suggestion for when things were clearer."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-shift-start-again",
+    "version": 1,
+    "family": "life-first-jobs-shift-start",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Час на смяната · Нов опит",
+      "en": "Shift start · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващата уговорка проверих какво се случи в първия избран момент. Старото разписание все още стоеше на видно място.",
+          "en": "At the next arrangement I checked what had happened at the first appointed time. The old shifts were still posted in a prominent spot."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави резервен час",
+          "en": "Add a fallback time"
+        },
+        "result": {
+          "bg": "Уговорихме и резервен час, който устройваше всички.",
+          "en": "We agreed on a fallback time that worked for everyone."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Промени началото",
+          "en": "Move the start"
+        },
+        "result": {
+          "bg": "Преместихме началото, за да оставим място за закъснения.",
+          "en": "We moved the start to allow for delays."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shift-start",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shift-start-talk",
+    "version": 1,
+    "family": "life-first-jobs-shift-start",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Час на смяната · Друг поглед",
+      "en": "Shift start · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След малката първа стъпка вече знаех кое си заслужава да уговорим докрай. Ранният час важеше за човека, който отключва.",
+          "en": "After the small first step I knew which part was worth settling properly. The earlier time applied to whoever unlocked."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Довърши подробностите",
+          "en": "Settle the details"
+        },
+        "result": {
+          "bg": "Записахме кой какво поема за следващата стъпка.",
+          "en": "We noted who would take care of what for the next step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Остави гъвкав край",
+          "en": "Keep the ending flexible"
+        },
+        "result": {
+          "bg": "Запазихме общата цел и оставихме края да се реши на място.",
+          "en": "We kept the shared goal and decided to work out the ending on the spot."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shift-start",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shift-start-wait",
+    "version": 1,
+    "family": "life-first-jobs-shift-start",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Час на смяната · Отложеното решение",
+      "en": "Shift start · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дойде нова възможност и пречката се оказа различна. При първото ми подраняване дори автобусът не беше пълен.",
+          "en": "Another opportunity came up and the obstacle had changed. The bus wasn't even full the first time I arrived too early."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shift-start",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shift-start-a-check",
+    "version": 1,
+    "family": "life-first-jobs-shift-start",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Час на смяната · Проверка след време",
+      "en": "Shift start · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Стигна се до резервния час. Този път никой не трябваше да гадае дали уговорката важи. Вече проверявам кое разписание е за тази седмица.",
+          "en": "We fell back on the second time. This time nobody had to guess whether the arrangement was still on. I now check which timetable actually applies this week."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shift-start-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shift-start-a-change",
+    "version": 1,
+    "family": "life-first-jobs-shift-start",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Час на смяната · След промяната",
+      "en": "Shift start · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новото начало свърши работа. Използвахме освободеното време за нещо, което преди все отпадаше. Вече проверявам кое разписание е за тази седмица.",
+          "en": "The new start worked. We used the extra time for something we'd always had to drop before. I now check which timetable actually applies this week."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shift-start-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shift-start-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-shift-start",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Час на смяната · Какво запазих",
+      "en": "Shift start · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато задачите се разместиха, списъкът показа точно коя от тях още няма човек. Вече проверявам кое разписание е за тази седмица.",
+          "en": "When the jobs shifted, the list showed exactly which one still had no one assigned. I now check which timetable actually applies this week."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shift-start-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shift-start-b-share",
+    "version": 1,
+    "family": "life-first-jobs-shift-start",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Час на смяната · Следващият разговор",
+      "en": "Shift start · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Накрая сменихме решението на място. Това беше възможно, защото всички помнеха общата цел. Вече проверявам кое разписание е за тази седмица.",
+          "en": "We changed the decision on the spot. It worked because everyone remembered the shared goal. I now check which timetable actually applies this week."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shift-start-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shift-start-c-return",
+    "version": 1,
+    "family": "life-first-jobs-shift-start",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Час на смяната · Развръзката",
+      "en": "Shift start · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към предложението едва когато разбрах кое е променило условията. Вече проверявам кое разписание е за тази седмица.",
+          "en": "I picked up the suggestion again only after I understood what had changed the conditions. I now check which timetable actually applies this week."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shift-start-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shift-start-day",
+    "version": 1,
+    "family": "life-first-jobs-shift-start-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Топли работни ключове",
+      "en": "Warm work keys"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Работните ключове потънаха в единствения топъл джоб.",
+          "en": "My work keys sank into the only warm pocket."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-first-question",
+    "version": 1,
+    "family": "life-first-jobs-first-question",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Краткият въпрос",
+      "en": "A short question"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пиша дълъг въпрос за нещо, което явно има едно кратко име.",
+          "en": "I'm writing a long question about something that clearly has a short name."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покажи как се започва",
+          "en": "Show how to start"
+        },
+        "result": {
+          "bg": "Показах първата стъпка, а после оставих другите да опитат.",
+          "en": "I showed the first step and then let the others try it."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Остави кратко упътване",
+          "en": "Leave short instructions"
+        },
+        "result": {
+          "bg": "Описах една стъпка и отбелязах къде може да възникне въпрос.",
+          "en": "I described one step and marked where a question might come up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави да опитат сами",
+          "en": "Let them try on their own"
+        },
+        "result": {
+          "bg": "Изчаках да видя как ще започнат по свой начин.",
+          "en": "I waited to see how they would begin in their own way."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-first-question-again",
+    "version": 1,
+    "family": "life-first-jobs-first-question",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Краткият въпрос · Нов опит",
+      "en": "A short question · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия опит сравних моята първа стъпка с тяхната. Името се виждаше на етикета зад ръба.",
+          "en": "On the next attempt I compared my first step with theirs. The name was on a label behind the edge."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай по техния начин",
+          "en": "Try their way"
+        },
+        "result": {
+          "bg": "Повторих началото, използвайки чуждия начин.",
+          "en": "I repeated the start using their method."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Покажи кога грешката се вижда",
+          "en": "Show when the mistake appears"
+        },
+        "result": {
+          "bg": "Посочих момента, в който грешката вече личи.",
+          "en": "I pointed out the point at which the mistake becomes visible."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-first-question",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-first-question-talk",
+    "version": 1,
+    "family": "life-first-jobs-first-question",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Краткият въпрос · Друг поглед",
+      "en": "A short question · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към упътването, когато някой поиска уточнение. В друг екип казваха същата дума за друго нещо.",
+          "en": "I went back to the instructions when someone asked what I'd meant. In another team the same word meant something different."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави пример",
+          "en": "Add an example"
+        },
+        "result": {
+          "bg": "Допълних упътването с малък пример.",
+          "en": "I added a small example to the instructions."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Съкрати упътването",
+          "en": "Shorten the instructions"
+        },
+        "result": {
+          "bg": "Махнах онова, което вече ставаше ясно от самия опит.",
+          "en": "I removed what was already clear from trying it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-first-question",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-first-question-wait",
+    "version": 1,
+    "family": "life-first-jobs-first-question",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Краткият въпрос · Отложеното решение",
+      "en": "A short question · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Техният начин се оказа различен и ми даде работа, която не ми беше хрумвала. Първият въпрос пристигна чак когато колегата беше приключил.",
+          "en": "Their way turned out to be different and gave me a job I hadn't considered. The first question arrived after my coworker had already finished."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-first-question",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-first-question-a-check",
+    "version": 1,
+    "family": "life-first-jobs-first-question",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Краткият въпрос · Проверка след време",
+      "en": "A short question · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Все още използвах чуждия начин, когато трябваше да започна набързо. В следващия си въпрос описах и ситуацията, и краткото име.",
+          "en": "I still used their way when I needed to get started quickly. In my next question I gave both the context and the short name."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-first-question-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-first-question-a-change",
+    "version": 1,
+    "family": "life-first-jobs-first-question",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Краткият въпрос · След промяната",
+      "en": "A short question · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Един човек разпозна грешката навреме и сам показа момента на следващия. В следващия си въпрос описах и ситуацията, и краткото име.",
+          "en": "Someone recognised the mistake in time and showed the next person where to see it. In my next question I gave both the context and the short name."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-first-question-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-first-question-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-first-question",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Краткият въпрос · Какво запазих",
+      "en": "A short question · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При нов въпрос се върнахме към примера, затова беше лесно да обясним къде се разминаваме. В следващия си въпрос описах и ситуацията, и краткото име.",
+          "en": "When there was another question we went back to the example, and it was easy to explain where we disagreed. In my next question I gave both the context and the short name."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-first-question-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-first-question-b-share",
+    "version": 1,
+    "family": "life-first-jobs-first-question",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Краткият въпрос · Следващият разговор",
+      "en": "A short question · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След съкращението хората стигаха до въпроса, преди да изгубят желание да пробват. В следващия си въпрос описах и ситуацията, и краткото име.",
+          "en": "After the instructions were shortened, people got to the question before they lost interest in trying. In my next question I gave both the context and the short name."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-first-question-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-first-question-c-return",
+    "version": 1,
+    "family": "life-first-jobs-first-question",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Краткият въпрос · Развръзката",
+      "en": "A short question · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Запомних различния начин и го предложих, когато първият не можеше да се използва. В следващия си въпрос описах и ситуацията, и краткото име.",
+          "en": "I remembered the different approach and suggested it when the first one couldn't be used. In my next question I gave both the context and the short name."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-first-question-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-first-question-day",
+    "version": 1,
+    "family": "life-first-jobs-first-question-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Списък от три точки",
+      "en": "A three-part list"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Последната точка от списъка се оказа и първата, с която започнахме.",
+          "en": "The last item on the list turned out to be the one we started with."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-borrow-break",
+    "version": 1,
+    "family": "life-first-jobs-borrow-break",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Кой остава на линия",
+      "en": "Who stays available?"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Излизаме по различно време за почивка и все един човек остава сам да поема въпроси.",
+          "en": "We take breaks at different times and one person always ends up answering questions alone."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покани още един човек",
+          "en": "Invite one more person"
+        },
+        "result": {
+          "bg": "Направих място за още един човек и го поканих направо.",
+          "en": "I made room for one more person and asked directly."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Намери по-малка роля",
+          "en": "Find a smaller role"
+        },
+        "result": {
+          "bg": "Предложих роля, която не изисква участие през цялото време.",
+          "en": "I suggested a role that didn't require taking part the whole time."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Дай време за избор",
+          "en": "Allow time to choose"
+        },
+        "result": {
+          "bg": "Не поисках отговор веднага. Оставих поканата отворена.",
+          "en": "I didn't ask for an immediate answer. I left the invitation open."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-borrow-break-again",
+    "version": 1,
+    "family": "life-first-jobs-borrow-break",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Кой остава на линия · Нов опит",
+      "en": "Who stays available? · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При новата среща вече имаше място за още един човек. Оказа се, че най-много въпроси идват в първите пет минути.",
+          "en": "At the next gathering there was room for one more person. It turned out most questions came in during the first five minutes."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Сподели първия ход",
+          "en": "Share the first move"
+        },
+        "result": {
+          "bg": "Направих първата стъпка заедно с човека до мен.",
+          "en": "I took the first step alongside the person next to me."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Отстъпи своето място",
+          "en": "Give up your own spot"
+        },
+        "result": {
+          "bg": "Оставих своето място свободно за един кръг.",
+          "en": "I gave up my spot for one round."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-borrow-break",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-borrow-break-talk",
+    "version": 1,
+    "family": "life-first-jobs-borrow-break",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Кой остава на линия · Друг поглед",
+      "en": "Who stays available? · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката роля се оказа вход към нещо по-голямо. Тихата почивка беше важна за друг човек повече от часа.",
+          "en": "The small role turned out to be a way into something bigger. A quiet break mattered more to someone else than the time of day."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Дай възможност за смяна",
+          "en": "Allow a change of role"
+        },
+        "result": {
+          "bg": "Уговорихме се ролите да могат да се сменят по средата.",
+          "en": "We agreed that roles could change halfway through."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Пази малката роля",
+          "en": "Keep the small role"
+        },
+        "result": {
+          "bg": "Оставих я като истински избор и след първия опит.",
+          "en": "I kept it as a genuine choice after the first attempt."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-borrow-break",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-borrow-break-wait",
+    "version": 1,
+    "family": "life-first-jobs-borrow-break",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Кой остава на линия · Отложеното решение",
+      "en": "Who stays available? · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът дойде доста след първия разговор. Дойдоха два въпроса и двамата отговорихме едновременно.",
+          "en": "The answer came well after the first conversation. Two questions came in and both of us answered at once."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-borrow-break",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-borrow-break-a-check",
+    "version": 1,
+    "family": "life-first-jobs-borrow-break",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Кой остава на линия · Проверка след време",
+      "en": "Who stays available? · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път някой предложи да направим първия ход заедно, без аз да питам. В нова смяна първо уточнихме кой остава и за колко време.",
+          "en": "This time someone suggested we start together before I even asked. On another shift we first agreed who would stay and for how long."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-borrow-break-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-borrow-break-a-change",
+    "version": 1,
+    "family": "life-first-jobs-borrow-break",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Кой остава на линия · След промяната",
+      "en": "Who stays available? · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човекът, на когото отстъпих, беше първият, който предложи ред за останалите. В нова смяна първо уточнихме кой остава и за колко време.",
+          "en": "The person I'd made room for was the first to suggest taking turns. On another shift we first agreed who would stay and for how long."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-borrow-break-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-borrow-break-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-borrow-break",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Кой остава на линия · Какво запазих",
+      "en": "Who stays available? · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Ролите се размениха няколко пъти и се видя кой какво обича да върши. В нова смяна първо уточнихме кой остава и за колко време.",
+          "en": "The roles changed several times, and we saw who actually liked doing what. On another shift we first agreed who would stay and for how long."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-borrow-break-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-borrow-break-b-share",
+    "version": 1,
+    "family": "life-first-jobs-borrow-break",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Кой остава на линия · Следващият разговор",
+      "en": "Who stays available? · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой избра малката роля отново. Този път никой не предположи, че я избира само от притеснение. В нова смяна първо уточнихме кой остава и за колко време.",
+          "en": "Someone chose the small role again. This time nobody assumed it was just shyness. On another shift we first agreed who would stay and for how long."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-borrow-break-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-borrow-break-c-return",
+    "version": 1,
+    "family": "life-first-jobs-borrow-break",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Кой остава на линия · Развръзката",
+      "en": "Who stays available? · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След първия закъснял отговор се научих да оставям място за хора, които решават по-бавно. В нова смяна първо уточнихме кой остава и за колко време.",
+          "en": "That first late answer taught me to allow room for people who decide more slowly. On another shift we first agreed who would stay and for how long."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-borrow-break-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-borrow-break-day",
+    "version": 1,
+    "family": "life-first-jobs-borrow-break-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Чаша с облаче",
+      "en": "A cup with a cloud"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Кафето изстина, преди да изтегля хартиеното пликче от чинийката.",
+          "en": "My coffee cooled before I pulled the paper sachet off the saucer."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-job-crossing",
+    "version": 1,
+    "family": "life-first-jobs-job-crossing",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Две предложения, два пътя",
+      "en": "Two offers, two journeys"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Гледам две обяви за работа и разликата в пътя ми е почти час.",
+          "en": "I'm looking at two job ads and the commute differs by nearly an hour."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-job-crossing-again",
+    "version": 1,
+    "family": "life-first-jobs-job-crossing",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Две предложения, два пътя · Нов опит",
+      "en": "Two offers, two journeys · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. В едната посока чакането ставаше по-дълго в неделя.",
+          "en": "At the next decision I checked whether the first difference still mattered. The wait got longer in one direction on Sundays."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-job-crossing",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-job-crossing-talk",
+    "version": 1,
+    "family": "life-first-jobs-job-crossing",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Две предложения, два пътя · Друг поглед",
+      "en": "Two offers, two journeys · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. Другият път изискваше ходене по неосветен участък.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. The other way meant walking along an unlit stretch."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-job-crossing",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-job-crossing-wait",
+    "version": 1,
+    "family": "life-first-jobs-job-crossing",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Две предложения, два пътя · Отложеното решение",
+      "en": "Two offers, two journeys · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. Условията за смяната промениха първоначалната сметка.",
+          "en": "The current option lasted longer than I'd expected. The shift conditions changed my first estimate."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-job-crossing",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-job-crossing-a-check",
+    "version": 1,
+    "family": "life-first-jobs-job-crossing",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Две предложения, два пътя · Проверка след време",
+      "en": "Two offers, two journeys · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. При следваща обява сравних пътя в часа на идване и прибиране.",
+          "en": "When my day got busier, the time comparison mattered more. With another job ad I checked the journey at both arrival and return times."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-job-crossing-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-job-crossing-a-change",
+    "version": 1,
+    "family": "life-first-jobs-job-crossing",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Две предложения, два пътя · След промяната",
+      "en": "Two offers, two journeys · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. При следваща обява сравних пътя в часа на идване и прибиране.",
+          "en": "The first requirement was enough to rule out one of the options. With another job ad I checked the journey at both arrival and return times."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-job-crossing-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-job-crossing-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-job-crossing",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Две предложения, два пътя · Какво запазих",
+      "en": "Two offers, two journeys · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. При следваща обява сравних пътя в часа на идване и прибиране.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. With another job ad I checked the journey at both arrival and return times."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-job-crossing-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-job-crossing-b-share",
+    "version": 1,
+    "family": "life-first-jobs-job-crossing",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Две предложения, два пътя · Следващият разговор",
+      "en": "Two offers, two journeys · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. При следваща обява сравних пътя в часа на идване и прибиране.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. With another job ad I checked the journey at both arrival and return times."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-job-crossing-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-job-crossing-c-return",
+    "version": 1,
+    "family": "life-first-jobs-job-crossing",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Две предложения, два пътя · Развръзката",
+      "en": "Two offers, two journeys · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. При следваща обява сравних пътя в часа на идване и прибиране.",
+          "en": "I changed options only when I could say what no longer worked for me. With another job ad I checked the journey at both arrival and return times."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-job-crossing-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-job-crossing-day",
+    "version": 1,
+    "family": "life-first-jobs-job-crossing-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Автобиография в плик",
+      "en": "A CV in an envelope"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В плика за автобиографията стоеше касова бележка от копирната машина.",
+          "en": "A photocopy shop receipt was tucked inside the envelope for my CV."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-sign-in",
+    "version": 1,
+    "family": "life-first-jobs-sign-in",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Колона без заглавие",
+      "en": "An unnamed column"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На списъка за начало на смяната има празна колона, която всички попълват различно.",
+          "en": "The shift check-in sheet has a blank column everybody fills in differently."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-sign-in-again",
+    "version": 1,
+    "family": "life-first-jobs-sign-in",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Колона без заглавие · Нов опит",
+      "en": "An unnamed column · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. В стария лист колоната имаше заглавие.",
+          "en": "I went back for a closer look when I had more time. The older sheet had a heading for it."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-sign-in",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-sign-in-talk",
+    "version": 1,
+    "family": "life-first-jobs-sign-in",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Колона без заглавие · Друг поглед",
+      "en": "An unnamed column · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. В този ред по-важен беше часът от подписа.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. In this row the time mattered more than the signature."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-sign-in",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-sign-in-wait",
+    "version": 1,
+    "family": "life-first-jobs-sign-in",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Колона без заглавие · Отложеното решение",
+      "en": "An unnamed column · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. Някой начерта стрелка между колоните вместо да пише обяснение.",
+          "en": "The memory came back when I passed that way again. Someone drew an arrow between the columns instead of writing an explanation."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-sign-in",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-sign-in-a-check",
+    "version": 1,
+    "family": "life-first-jobs-sign-in",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Колона без заглавие · Проверка след време",
+      "en": "An unnamed column · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. Когато пак видях подобен списък, потърсих примерен попълнен ред.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. When I saw a similar sheet again I looked for an example row."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-sign-in-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-sign-in-a-change",
+    "version": 1,
+    "family": "life-first-jobs-sign-in",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Колона без заглавие · След промяната",
+      "en": "An unnamed column · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. Когато пак видях подобен списък, потърсих примерен попълнен ред.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. When I saw a similar sheet again I looked for an example row."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-sign-in-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-sign-in-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-sign-in",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Колона без заглавие · Какво запазих",
+      "en": "An unnamed column · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. Когато пак видях подобен списък, потърсих примерен попълнен ред.",
+          "en": "I wrote down what I could confirm and left the rest as a question. When I saw a similar sheet again I looked for an example row."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-sign-in-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-sign-in-b-share",
+    "version": 1,
+    "family": "life-first-jobs-sign-in",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Колона без заглавие · Следващият разговор",
+      "en": "An unnamed column · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. Когато пак видях подобен списък, потърсих примерен попълнен ред.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. When I saw a similar sheet again I looked for an example row."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-sign-in-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-sign-in-c-return",
+    "version": 1,
+    "family": "life-first-jobs-sign-in",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Колона без заглавие · Развръзката",
+      "en": "An unnamed column · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. Когато пак видях подобен списък, потърсих примерен попълнен ред.",
+          "en": "By then I could show someone where to look without spoiling the surprise. When I saw a similar sheet again I looked for an example row."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-sign-in-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-sign-in-day",
+    "version": 1,
+    "family": "life-first-jobs-sign-in-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Напоена подложка",
+      "en": "A soaked coaster"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дъното на чашата остави тънък пръстен върху подложката.",
+          "en": "The bottom of the cup left a thin ring on its coaster."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-free-afternoon",
+    "version": 1,
+    "family": "life-first-jobs-free-afternoon",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Следобед след смяна",
+      "en": "An afternoon off shift"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За първи път в седмицата имам цял свободен следобед, но вече обещах две неща.",
+          "en": "For the first time all week I have a free afternoon and I've already promised two things."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Уговори точен момент",
+          "en": "Agree on a time"
+        },
+        "result": {
+          "bg": "Предложих конкретен момент и изчаках потвърждение.",
+          "en": "I suggested a specific time and waited for confirmation."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Опитай с малка уговорка",
+          "en": "Try a small arrangement"
+        },
+        "result": {
+          "bg": "Уговорих само първата стъпка и оставих останалото отворено.",
+          "en": "I arranged only the first step and left the rest open."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай промените",
+          "en": "Wait for things to change"
+        },
+        "result": {
+          "bg": "Оставих предложението за момент, в който условията са по-ясни.",
+          "en": "I saved my suggestion for when things were clearer."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-free-afternoon-again",
+    "version": 1,
+    "family": "life-first-jobs-free-afternoon",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Следобед след смяна · Нов опит",
+      "en": "An afternoon off shift · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващата уговорка проверих какво се случи в първия избран момент. Продължителността на едното не беше ясна.",
+          "en": "At the next arrangement I checked what had happened at the first appointed time. One of the promises had no clear end time."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави резервен час",
+          "en": "Add a fallback time"
+        },
+        "result": {
+          "bg": "Уговорихме и резервен час, който устройваше всички.",
+          "en": "We agreed on a fallback time that worked for everyone."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Промени началото",
+          "en": "Move the start"
+        },
+        "result": {
+          "bg": "Преместихме началото, за да оставим място за закъснения.",
+          "en": "We moved the start to allow for delays."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-free-afternoon",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-free-afternoon-talk",
+    "version": 1,
+    "family": "life-first-jobs-free-afternoon",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Следобед след смяна · Друг поглед",
+      "en": "An afternoon off shift · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След малката първа стъпка вече знаех кое си заслужава да уговорим докрай. По-малката уговорка изискваше повече път.",
+          "en": "After the small first step I knew which part was worth settling properly. The smaller arrangement involved more travelling."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Довърши подробностите",
+          "en": "Settle the details"
+        },
+        "result": {
+          "bg": "Записахме кой какво поема за следващата стъпка.",
+          "en": "We noted who would take care of what for the next step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Остави гъвкав край",
+          "en": "Keep the ending flexible"
+        },
+        "result": {
+          "bg": "Запазихме общата цел и оставихме края да се реши на място.",
+          "en": "We kept the shared goal and decided to work out the ending on the spot."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-free-afternoon",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-free-afternoon-wait",
+    "version": 1,
+    "family": "life-first-jobs-free-afternoon",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Следобед след смяна · Отложеното решение",
+      "en": "An afternoon off shift · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дойде нова възможност и пречката се оказа различна. Следобедът започна по-късно, защото се забавих на работа.",
+          "en": "Another opportunity came up and the obstacle had changed. The afternoon started late because I got held up at work."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-free-afternoon",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-free-afternoon-a-check",
+    "version": 1,
+    "family": "life-first-jobs-free-afternoon",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Следобед след смяна · Проверка след време",
+      "en": "An afternoon off shift · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Стигна се до резервния час. Този път никой не трябваше да гадае дали уговорката важи. На друг свободен ден запазих време и да се прибера.",
+          "en": "We fell back on the second time. This time nobody had to guess whether the arrangement was still on. On another day off I left time for getting home too."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-free-afternoon-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-free-afternoon-a-change",
+    "version": 1,
+    "family": "life-first-jobs-free-afternoon",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Следобед след смяна · След промяната",
+      "en": "An afternoon off shift · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новото начало свърши работа. Използвахме освободеното време за нещо, което преди все отпадаше. На друг свободен ден запазих време и да се прибера.",
+          "en": "The new start worked. We used the extra time for something we'd always had to drop before. On another day off I left time for getting home too."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-free-afternoon-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-free-afternoon-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-free-afternoon",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Следобед след смяна · Какво запазих",
+      "en": "An afternoon off shift · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато задачите се разместиха, списъкът показа точно коя от тях още няма човек. На друг свободен ден запазих време и да се прибера.",
+          "en": "When the jobs shifted, the list showed exactly which one still had no one assigned. On another day off I left time for getting home too."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-free-afternoon-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-free-afternoon-b-share",
+    "version": 1,
+    "family": "life-first-jobs-free-afternoon",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Следобед след смяна · Следващият разговор",
+      "en": "An afternoon off shift · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Накрая сменихме решението на място. Това беше възможно, защото всички помнеха общата цел. На друг свободен ден запазих време и да се прибера.",
+          "en": "We changed the decision on the spot. It worked because everyone remembered the shared goal. On another day off I left time for getting home too."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-free-afternoon-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-free-afternoon-c-return",
+    "version": 1,
+    "family": "life-first-jobs-free-afternoon",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Следобед след смяна · Развръзката",
+      "en": "An afternoon off shift · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към предложението едва когато разбрах кое е променило условията. На друг свободен ден запазих време и да се прибера.",
+          "en": "I picked up the suggestion again only after I understood what had changed the conditions. On another day off I left time for getting home too."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-free-afternoon-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-free-afternoon-day",
+    "version": 1,
+    "family": "life-first-jobs-free-afternoon-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Риза на касата",
+      "en": "A shirt at checkout"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Етикет от риза се беше закачил за касовата бележка.",
+          "en": "A shirt tag had caught on the receipt."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-workspace-light",
+    "version": 1,
+    "family": "life-first-jobs-workspace-light",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Лампата над ъгъла",
+      "en": "The lamp over the corner"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката лампа на работното ми място свети точно в очите.",
+          "en": "The small lamp at my work spot shines right into my eyes."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с дребната повреда",
+          "en": "Start with the small fault"
+        },
+        "result": {
+          "bg": "Проверих коя е най-малката повреда, която мога да оправя.",
+          "en": "I checked for the smallest fault I could fix."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Поискай друг поглед",
+          "en": "Ask for a second look"
+        },
+        "result": {
+          "bg": "Показах проблема, за да чуя друго обяснение.",
+          "en": "I showed the problem so I could hear another explanation."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го настрана",
+          "en": "Set it aside"
+        },
+        "result": {
+          "bg": "Извадих го от употреба за известно време.",
+          "en": "I stopped using it for a while."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-workspace-light-again",
+    "version": 1,
+    "family": "life-first-jobs-workspace-light",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Лампата над ъгъла · Нов опит",
+      "en": "The lamp over the corner · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към поправката при първия признак, че нещо още не е наред. Само при едно положение се виждаше цялата повърхност.",
+          "en": "I returned to the repair at the first sign that something was still wrong. Only one angle lit the whole work surface."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Виж как издържа",
+          "en": "See how it holds up"
+        },
+        "result": {
+          "bg": "Проверих колко издържа поправката при обичайно ползване.",
+          "en": "I checked how the repair held up in ordinary use."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Обнови само вложката",
+          "en": "Replace only the insert"
+        },
+        "result": {
+          "bg": "Подмених износената част и запазих останалото.",
+          "en": "I replaced the worn part and kept the rest."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-workspace-light",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-workspace-light-talk",
+    "version": 1,
+    "family": "life-first-jobs-workspace-light",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Лампата над ъгъла · Друг поглед",
+      "en": "The lamp over the corner · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От чуждото обяснение запомних къде да погледна първо. Светлината се удвояваше в лъскавата преграда.",
+          "en": "The explanation I'd been given told me where to look first. The light doubled in a shiny partition."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Покажи какво си научил",
+          "en": "Show what you learned"
+        },
+        "result": {
+          "bg": "Показах извода си с една видима подробност.",
+          "en": "I showed what I'd learnt using one visible detail."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши следващата проверка",
+          "en": "Describe the next check"
+        },
+        "result": {
+          "bg": "Отбелязах кое ще трябва да се провери при ново износване.",
+          "en": "I noted what should be checked when it wore again."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-workspace-light",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-workspace-light-wait",
+    "version": 1,
+    "family": "life-first-jobs-workspace-light",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Лампата над ъгъла · Отложеното решение",
+      "en": "The lamp over the corner · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Докато го нямаше, усетих точно за какво ми липсва. През деня естествената светлина покриваше половината нужда.",
+          "en": "With it gone, I noticed exactly what I'd missed about it. Daylight did half the work during the day."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-workspace-light",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-workspace-light-a-check",
+    "version": 1,
+    "family": "life-first-jobs-workspace-light",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Лампата над ъгъла · Проверка след време",
+      "en": "The lamp over the corner · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Вече знаех при какво натоварване се появява проблемът и можех да го обясня ясно. Отбелязах на повърхността положението, при което отблясъкът изчезва.",
+          "en": "I now knew when the fault showed up in use and could explain it clearly. I marked the position where the glare went away."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-workspace-light-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-workspace-light-a-change",
+    "version": 1,
+    "family": "life-first-jobs-workspace-light",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Лампата над ъгъла · След промяната",
+      "en": "The lamp over the corner · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Подменената част стана мярка за следващата. Запазих формата, която пасваше. Отбелязах на повърхността положението, при което отблясъкът изчезва.",
+          "en": "The replacement became a pattern for the next one. I kept the shape that fitted. I marked the position where the glare went away."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-workspace-light-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-workspace-light-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-workspace-light",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Лампата над ъгъла · Какво запазих",
+      "en": "The lamp over the corner · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой разпозна същия признак и ме попита откъде да започне. Отбелязах на повърхността положението, при което отблясъкът изчезва.",
+          "en": "Someone recognised the same sign and asked me where to start. I marked the position where the glare went away."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-workspace-light-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-workspace-light-b-share",
+    "version": 1,
+    "family": "life-first-jobs-workspace-light",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Лампата над ъгъла · Следващият разговор",
+      "en": "The lamp over the corner · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Бележката показа какво се е променило след последното ползване. Отбелязах на повърхността положението, при което отблясъкът изчезва.",
+          "en": "The note showed what had changed since it was last used. I marked the position where the glare went away."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-workspace-light-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-workspace-light-c-return",
+    "version": 1,
+    "family": "life-first-jobs-workspace-light",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Лампата над ъгъла · Развръзката",
+      "en": "The lamp over the corner · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За следващо ползване си осигурих заместител за онова, което наистина ми трябваше. Отбелязах на повърхността положението, при което отблясъкът изчезва.",
+          "en": "The next time I needed it, I found a replacement for the part that mattered to me. I marked the position where the glare went away."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-workspace-light-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-workspace-light-day",
+    "version": 1,
+    "family": "life-first-jobs-workspace-light-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Равен ръб",
+      "en": "A straight edge"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Под ниската светлина различих право парченце лепило по ръба.",
+          "en": "In the low light I saw a straight strip of glue along the edge."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-shadow-trial",
+    "version": 1,
+    "family": "life-first-jobs-shadow-trial",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Втори чифт ръце",
+      "en": "A second pair of hands"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Уча една задача, като гледам как някой я върши, но не виждам дребния ход в средата.",
+          "en": "I'm learning by watching, but I miss the small move in the middle."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покажи как се започва",
+          "en": "Show how to start"
+        },
+        "result": {
+          "bg": "Показах първата стъпка, а после оставих другите да опитат.",
+          "en": "I showed the first step and then let the others try it."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Остави кратко упътване",
+          "en": "Leave short instructions"
+        },
+        "result": {
+          "bg": "Описах една стъпка и отбелязах къде може да възникне въпрос.",
+          "en": "I described one step and marked where a question might come up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави да опитат сами",
+          "en": "Let them try on their own"
+        },
+        "result": {
+          "bg": "Изчаках да видя как ще започнат по свой начин.",
+          "en": "I waited to see how they would begin in their own way."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-shadow-trial-again",
+    "version": 1,
+    "family": "life-first-jobs-shadow-trial",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Втори чифт ръце · Нов опит",
+      "en": "A second pair of hands · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия опит сравних моята първа стъпка с тяхната. Видях хода, едва когато разменихме местата за един опит.",
+          "en": "On the next attempt I compared my first step with theirs. I caught the move only after we swapped seats for one attempt."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай по техния начин",
+          "en": "Try their way"
+        },
+        "result": {
+          "bg": "Повторих началото, използвайки чуждия начин.",
+          "en": "I repeated the start using their method."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Покажи кога грешката се вижда",
+          "en": "Show when the mistake appears"
+        },
+        "result": {
+          "bg": "Посочих момента, в който грешката вече личи.",
+          "en": "I pointed out the point at which the mistake becomes visible."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shadow-trial",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shadow-trial-talk",
+    "version": 1,
+    "family": "life-first-jobs-shadow-trial",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Втори чифт ръце · Друг поглед",
+      "en": "A second pair of hands · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към упътването, когато някой поиска уточнение. Оказа се, че редът на двете дребни движения е решаващ.",
+          "en": "I went back to the instructions when someone asked what I'd meant. It turned out the order of the two little movements mattered."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави пример",
+          "en": "Add an example"
+        },
+        "result": {
+          "bg": "Допълних упътването с малък пример.",
+          "en": "I added a small example to the instructions."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Съкрати упътването",
+          "en": "Shorten the instructions"
+        },
+        "result": {
+          "bg": "Махнах онова, което вече ставаше ясно от самия опит.",
+          "en": "I removed what was already clear from trying it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shadow-trial",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shadow-trial-wait",
+    "version": 1,
+    "family": "life-first-jobs-shadow-trial",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Втори чифт ръце · Отложеното решение",
+      "en": "A second pair of hands · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Техният начин се оказа различен и ми даде работа, която не ми беше хрумвала. Жестът беше много по-кратък от обяснението му.",
+          "en": "Their way turned out to be different and gave me a job I hadn't considered. The gesture took far less time than explaining it."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shadow-trial",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shadow-trial-a-check",
+    "version": 1,
+    "family": "life-first-jobs-shadow-trial",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Втори чифт ръце · Проверка след време",
+      "en": "A second pair of hands · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Все още използвах чуждия начин, когато трябваше да започна набързо. При следващото показване първо станах от удобната страна.",
+          "en": "I still used their way when I needed to get started quickly. When I next demonstrated it I stood on the side where it could be seen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shadow-trial-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shadow-trial-a-change",
+    "version": 1,
+    "family": "life-first-jobs-shadow-trial",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Втори чифт ръце · След промяната",
+      "en": "A second pair of hands · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Един човек разпозна грешката навреме и сам показа момента на следващия. При следващото показване първо станах от удобната страна.",
+          "en": "Someone recognised the mistake in time and showed the next person where to see it. When I next demonstrated it I stood on the side where it could be seen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shadow-trial-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shadow-trial-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-shadow-trial",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Втори чифт ръце · Какво запазих",
+      "en": "A second pair of hands · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При нов въпрос се върнахме към примера, затова беше лесно да обясним къде се разминаваме. При следващото показване първо станах от удобната страна.",
+          "en": "When there was another question we went back to the example, and it was easy to explain where we disagreed. When I next demonstrated it I stood on the side where it could be seen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shadow-trial-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shadow-trial-b-share",
+    "version": 1,
+    "family": "life-first-jobs-shadow-trial",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Втори чифт ръце · Следващият разговор",
+      "en": "A second pair of hands · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След съкращението хората стигаха до въпроса, преди да изгубят желание да пробват. При следващото показване първо станах от удобната страна.",
+          "en": "After the instructions were shortened, people got to the question before they lost interest in trying. When I next demonstrated it I stood on the side where it could be seen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shadow-trial-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shadow-trial-c-return",
+    "version": 1,
+    "family": "life-first-jobs-shadow-trial",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Втори чифт ръце · Развръзката",
+      "en": "A second pair of hands · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Запомних различния начин и го предложих, когато първият не можеше да се използва. При следващото показване първо станах от удобната страна.",
+          "en": "I remembered the different approach and suggested it when the first one couldn't be used. When I next demonstrated it I stood on the side where it could be seen."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-shadow-trial-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-shadow-trial-day",
+    "version": 1,
+    "family": "life-first-jobs-shadow-trial-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Първа бележка",
+      "en": "A first note"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Листчето с въпроса ми е смачкано, а отговорът остана на ръба.",
+          "en": "The note with my question got crumpled but the answer survived at the edge."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-begin-close",
+    "version": 1,
+    "family": "life-first-jobs-begin-close",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Първата довършена задача",
+      "en": "My first finished job"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В края на деня за първи път цяла задача остана зад гърба ми.",
+          "en": "At the day's end, a whole job was behind me for the first time."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Запази подробност",
+          "en": "Keep a detail"
+        },
+        "result": {
+          "bg": "Запазих една подробност, по която да позная случката.",
+          "en": "I kept one detail that would bring the moment back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи общ спомен",
+          "en": "Suggest a shared memory"
+        },
+        "result": {
+          "bg": "Поисках да чуя коя подробност другите биха запазили.",
+          "en": "I asked which detail the others would keep."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Преживей момента",
+          "en": "Enjoy the moment"
+        },
+        "result": {
+          "bg": "Минах през случката, без да прибирам нищо за спомен.",
+          "en": "I went through the moment without keeping a memento."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-begin-close-again",
+    "version": 1,
+    "family": "life-first-jobs-begin-close",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Първата довършена задача · Нов опит",
+      "en": "My first finished job · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извадих запазеното, когато споменът вече беше избледнял. Запомних момента по липсата на още бележки на масата.",
+          "en": "I took out what I'd kept once the memory had faded. I remembered the moment by how free of notes the table was."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави обяснение",
+          "en": "Add a note"
+        },
+        "result": {
+          "bg": "Прибавих обяснение откъде е запазеното.",
+          "en": "I added a note saying where it came from."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Направи друг спомен",
+          "en": "Make a new memento"
+        },
+        "result": {
+          "bg": "Използвах подробността като начало за нов спомен.",
+          "en": "I used the detail as the beginning of a new memory."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-begin-close",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-begin-close-talk",
+    "version": 1,
+    "family": "life-first-jobs-begin-close",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Първата довършена задача · Друг поглед",
+      "en": "My first finished job · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попитах отново за общия спомен и историите ни се разминаха. Друг човек помнеше въпроса ми, а не свършената задача.",
+          "en": "I asked again about our shared memory, and our stories differed. Someone else remembered what I'd asked rather than what I'd done."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Съхранете и двете версии",
+          "en": "Keep both versions"
+        },
+        "result": {
+          "bg": "Оставихме двата разказа един до друг.",
+          "en": "We kept the two accounts side by side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Уговори лична граница",
+          "en": "Agree on a private part"
+        },
+        "result": {
+          "bg": "Уточнихме кое от случката искаме да остане само между нас.",
+          "en": "We agreed which part of the moment should stay between us."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-begin-close",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-begin-close-wait",
+    "version": 1,
+    "family": "life-first-jobs-begin-close",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Първата довършена задача · Отложеното решение",
+      "en": "My first finished job · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чух описание на нещо подобно и случката ми се върна. След работата забравих часа, но помнех последната стъпка.",
+          "en": "I heard a description of something similar and the moment came back to me. After work I forgot the time but remembered the last step."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-begin-close",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-begin-close-a-check",
+    "version": 1,
+    "family": "life-first-jobs-begin-close",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Първата довършена задача · Проверка след време",
+      "en": "My first finished job · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато споменът пак избледня, обяснението ме върна точно към тази случка. После научих, че при друга задача краят се познава по друг белег.",
+          "en": "When the memory faded again, the note took me straight back to that moment. Later I learnt that a different sign marks the end of another kind of job."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-begin-close-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-begin-close-a-change",
+    "version": 1,
+    "family": "life-first-jobs-begin-close",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Първата довършена задача · След промяната",
+      "en": "My first finished job · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новият спомен вече имаше собствен разказ и можех да го отлича от първия. После научих, че при друга задача краят се познава по друг белег.",
+          "en": "The new memory now had a story of its own. I could tell it apart from the first one. Later I learnt that a different sign marks the end of another kind of job."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-begin-close-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-begin-close-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-begin-close",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Първата довършена задача · Какво запазих",
+      "en": "My first finished job · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След време и двата разказа още бяха там. Разликата се беше превърнала в любимата ми част. После научих, че при друга задача краят се познава по друг белег.",
+          "en": "Both accounts were still there much later. The difference had become my favourite part. Later I learnt that a different sign marks the end of another kind of job."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-begin-close-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-begin-close-b-share",
+    "version": 1,
+    "family": "life-first-jobs-begin-close",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Първата довършена задача · Следващият разговор",
+      "en": "My first finished job · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато някой поиска да чуе цялата история, разказах само уговореното. После научих, че при друга задача краят се познава по друг белег.",
+          "en": "When someone asked for the whole story, I told only what we'd agreed on. Later I learnt that a different sign marks the end of another kind of job."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-begin-close-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-begin-close-c-return",
+    "version": 1,
+    "family": "life-first-jobs-begin-close",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Първата довършена задача · Развръзката",
+      "en": "My first finished job · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът се появи отново, докато разказвах на човек, който тогава не беше там. После научих, че при друга задача краят се познава по друг белег.",
+          "en": "The memory came back again as I told someone who hadn't been there. Later I learnt that a different sign marks the end of another kind of job."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-begin-close-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-begin-close-day",
+    "version": 1,
+    "family": "life-first-jobs-begin-close-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Права закачалка",
+      "en": "A straight hanger"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Закачалката се изправи едва след като окачих якето.",
+          "en": "The hanger straightened only when I hung my coat on it."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-feedback-door",
+    "version": 1,
+    "family": "life-first-jobs-feedback-door",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Обратна връзка между вратите",
+      "en": "Feedback in the doorway"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Получих обща забележка, а не разбрах към коя част от работата се отнася.",
+          "en": "I got general feedback and couldn't tell which part of the work it concerned."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Попитай какво е важно",
+          "en": "Ask what matters"
+        },
+        "result": {
+          "bg": "Попитах каква част от случката е най-важна за другия човек.",
+          "en": "I asked which part of the situation mattered most to the other person."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи помощ за едно нещо",
+          "en": "Offer help with one thing"
+        },
+        "result": {
+          "bg": "Предложих да поема една конкретна част.",
+          "en": "I offered to take on one specific part."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай да те потърсят",
+          "en": "Wait to be asked"
+        },
+        "result": {
+          "bg": "Оставих възможност да ме потърсят след разговора.",
+          "en": "I made it clear they could come back to me later."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-feedback-door-again",
+    "version": 1,
+    "family": "life-first-jobs-feedback-door",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Обратна връзка между вратите · Нов опит",
+      "en": "Feedback in the doorway · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия ни разговор се сетих за отговора, преди да давам съвет. Примерът се оказа от първия ми опит, не от последния.",
+          "en": "At our next conversation I remembered the answer before offering advice. The example turned out to be from my first attempt, not the last one."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Попитай отново",
+          "en": "Ask again"
+        },
+        "result": {
+          "bg": "Проверих дали отговорът е същият след изминалото време.",
+          "en": "I checked whether the answer had changed over time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сподели собствен опит",
+          "en": "Share your own experience"
+        },
+        "result": {
+          "bg": "Разказах накратко как аз се справих с близка ситуация.",
+          "en": "I briefly told them how I'd handled a similar situation."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-feedback-door",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-feedback-door-talk",
+    "version": 1,
+    "family": "life-first-jobs-feedback-door",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Обратна връзка между вратите · Друг поглед",
+      "en": "Feedback in the doorway · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От първата помощ се видя кое наистина трябваше да свършим заедно. Другият човек искаше да чуе какво ми е било най-трудно.",
+          "en": "The first bit of help showed us what actually needed two people. The other person wanted to know what I'd found hardest."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Бъди насреща за втори път",
+          "en": "Offer to help again"
+        },
+        "result": {
+          "bg": "Предложих помощ само за следващата ясна стъпка.",
+          "en": "I offered help only with the next clear step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Предай наученото",
+          "en": "Pass on what you learned"
+        },
+        "result": {
+          "bg": "Споделих какво вече знам и оставих прекия избор на другия човек.",
+          "en": "I shared what I knew and left the actual choice to the other person."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-feedback-door",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-feedback-door-wait",
+    "version": 1,
+    "family": "life-first-jobs-feedback-door",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Обратна връзка между вратите · Отложеното решение",
+      "en": "Feedback in the doorway · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Потърсиха ме по-късно и задачата вече беше друга. След няколко дни сама се появи ситуация за сравнение.",
+          "en": "They came back to me later and the task had changed. A situation came up for comparison a few days later."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-feedback-door",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-feedback-door-a-check",
+    "version": 1,
+    "family": "life-first-jobs-feedback-door",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Обратна връзка между вратите · Проверка след време",
+      "en": "Feedback in the doorway · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът се беше променил. Довършихме разговора с нова уговорка. При следващия разговор донесох един конкретен въпрос.",
+          "en": "The answer had changed. We finished the conversation with a new understanding. At the next conversation I brought a single concrete question."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-feedback-door-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-feedback-door-a-change",
+    "version": 1,
+    "family": "life-first-jobs-feedback-door",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Обратна връзка между вратите · След промяната",
+      "en": "Feedback in the doorway · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От разказа ми остана само един детайл. Точно той се оказа полезен. При следващия разговор донесох един конкретен въпрос.",
+          "en": "Only one detail of my story stuck. That was the one that turned out to help. At the next conversation I brought a single concrete question."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-feedback-door-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-feedback-door-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-feedback-door",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Обратна връзка между вратите · Какво запазих",
+      "en": "Feedback in the doorway · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Втората стъпка отне по-малко усилия, защото вече знаехме коя част вършим заедно. При следващия разговор донесох един конкретен въпрос.",
+          "en": "The second step took less effort because we knew what we were doing together. At the next conversation I brought a single concrete question."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-feedback-door-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-feedback-door-b-share",
+    "version": 1,
+    "family": "life-first-jobs-feedback-door",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Обратна връзка между вратите · Следващият разговор",
+      "en": "Feedback in the doorway · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Научих какво е станало, когато другият човек сам ми разказа за избора си. При следващия разговор донесох един конкретен въпрос.",
+          "en": "I found out what happened when the other person chose to tell me about their decision. At the next conversation I brought a single concrete question."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-feedback-door-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-feedback-door-c-return",
+    "version": 1,
+    "family": "life-first-jobs-feedback-door",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Обратна връзка между вратите · Развръзката",
+      "en": "Feedback in the doorway · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път успях да помогна навреме, защото първо чух каква е новата задача. При следващия разговор донесох един конкретен въпрос.",
+          "en": "This time I helped in time because I heard what the new task actually was first. At the next conversation I brought a single concrete question."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-feedback-door-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-feedback-door-day",
+    "version": 1,
+    "family": "life-first-jobs-feedback-door-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Залепнала монета",
+      "en": "A stuck coin"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Монетата остана залепена за мокрия ръб на дребното ми тефтерче.",
+          "en": "A coin stuck to the wet edge of my little notebook."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-different-shift",
+    "version": 1,
+    "family": "life-first-jobs-different-shift",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Две смени",
+      "en": "Two shifts"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пробвах два часа за начало и денят ми се подреди коренно различно.",
+          "en": "I tried two start times and they changed the shape of my day entirely."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-different-shift-again",
+    "version": 1,
+    "family": "life-first-jobs-different-shift",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Две смени · Нов опит",
+      "en": "Two shifts · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. Ранният край остави дневна светлина за пътуването.",
+          "en": "At the next decision I checked whether the first difference still mattered. An early finish left me daylight to get home."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-different-shift",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-different-shift-talk",
+    "version": 1,
+    "family": "life-first-jobs-different-shift",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Две смени · Друг поглед",
+      "en": "Two shifts · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. Късното начало даде спокойна сутрин, но отряза общата вечеря.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. A late start meant a quiet morning but cost a shared dinner."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-different-shift",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-different-shift-wait",
+    "version": 1,
+    "family": "life-first-jobs-different-shift",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Две смени · Отложеното решение",
+      "en": "Two shifts · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. Автобусът за ранния час не се движеше всеки ден.",
+          "en": "The current option lasted longer than I'd expected. The bus for the early shift didn't run every day."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-different-shift",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-different-shift-a-check",
+    "version": 1,
+    "family": "life-first-jobs-different-shift",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Две смени · Проверка след време",
+      "en": "Two shifts · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. Следващия път сметнах времето и на човека, с когото споделям вечерите си.",
+          "en": "When my day got busier, the time comparison mattered more. Next time I factored in the time of the person I spend evenings with."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-different-shift-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-different-shift-a-change",
+    "version": 1,
+    "family": "life-first-jobs-different-shift",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Две смени · След промяната",
+      "en": "Two shifts · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. Следващия път сметнах времето и на човека, с когото споделям вечерите си.",
+          "en": "The first requirement was enough to rule out one of the options. Next time I factored in the time of the person I spend evenings with."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-different-shift-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-different-shift-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-different-shift",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Две смени · Какво запазих",
+      "en": "Two shifts · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. Следващия път сметнах времето и на човека, с когото споделям вечерите си.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. Next time I factored in the time of the person I spend evenings with."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-different-shift-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-different-shift-b-share",
+    "version": 1,
+    "family": "life-first-jobs-different-shift",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Две смени · Следващият разговор",
+      "en": "Two shifts · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. Следващия път сметнах времето и на човека, с когото споделям вечерите си.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. Next time I factored in the time of the person I spend evenings with."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-different-shift-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-different-shift-c-return",
+    "version": 1,
+    "family": "life-first-jobs-different-shift",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Две смени · Развръзката",
+      "en": "Two shifts · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. Следващия път сметнах времето и на човека, с когото споделям вечерите си.",
+          "en": "I changed options only when I could say what no longer worked for me. Next time I factored in the time of the person I spend evenings with."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-different-shift-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-different-shift-day",
+    "version": 1,
+    "family": "life-first-jobs-different-shift-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Вътрешен джоб",
+      "en": "An inside pocket"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сложих билета във вътрешния джоб и после търсих шест минути.",
+          "en": "I put the ticket in an inside pocket and spent six minutes looking for it later."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-clocked-list",
+    "version": 1,
+    "family": "life-first-jobs-clocked-list",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Листът за първия час",
+      "en": "A sheet for the first hour"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За сутринта имаме списък, който се пълни по-бързо, отколкото свършва работата.",
+          "en": "The morning list fills up faster than the work gets done."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с малка проба",
+          "en": "Start with a small trial"
+        },
+        "result": {
+          "bg": "Направих първо малка проба.",
+          "en": "I started with a small trial."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Покани някого да опита",
+          "en": "Invite someone to try"
+        },
+        "result": {
+          "bg": "Предложих да опитаме заедно и да разменим ролите си.",
+          "en": "I suggested trying it together and swapping roles."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Наблюдавай",
+          "en": "Watch instead"
+        },
+        "result": {
+          "bg": "Оставих другите да продължат и гледах как се справят.",
+          "en": "I let the others carry on and watched how they did it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-clocked-list-again",
+    "version": 1,
+    "family": "life-first-jobs-clocked-list",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Листът за първия час · Нов опит",
+      "en": "A sheet for the first hour · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато опитах втори път, първата проба ми показа къде да започна. Първите две задачи започваха да чакат една друга.",
+          "en": "When I tried again, the first trial showed me where to start. The first two jobs kept waiting on each other."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Поправи слабата част",
+          "en": "Fix the weak part"
+        },
+        "result": {
+          "bg": "Запазих това, което работеше, и донаправих слабата част.",
+          "en": "I kept what worked and reworked the weak bit."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опитай по-кратко",
+          "en": "Try a simpler version"
+        },
+        "result": {
+          "bg": "Премахнах една стъпка и проверих дали резултатът държи.",
+          "en": "I dropped one step and checked whether the result held up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-clocked-list",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-clocked-list-talk",
+    "version": 1,
+    "family": "life-first-jobs-clocked-list",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Листът за първия час · Друг поглед",
+      "en": "A sheet for the first hour · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От общия опит най-ясно помня как си разменихме задачите. Кратките проверки изчезваха, ако ги записваме чак накрая.",
+          "en": "In the shared attempt, what I remember best is how we switched jobs. Small checks got lost if we only wrote them down at the end."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Разделете работата",
+          "en": "Divide the work"
+        },
+        "result": {
+          "bg": "Оставихме по две задачи, които всеки да може да довърши сам.",
+          "en": "We left each person with a couple of jobs they could finish on their own."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Научи чуждата роля",
+          "en": "Learn the other role"
+        },
+        "result": {
+          "bg": "Разменихме местата за целия опит, за да видя какво изпускам.",
+          "en": "We swapped places for the whole attempt so I could see what I was missing."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-clocked-list",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-clocked-list-wait",
+    "version": 1,
+    "family": "life-first-jobs-clocked-list",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Листът за първия час · Отложеното решение",
+      "en": "A sheet for the first hour · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "После попаднах на човек, който се опитваше за първи път. В един ден започнахме директно от средата на списъка.",
+          "en": "Later I met someone who was trying it for the first time. One day we started halfway down the list."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-clocked-list",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-clocked-list-a-check",
+    "version": 1,
+    "family": "life-first-jobs-clocked-list",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Листът за първия час · Проверка след време",
+      "en": "A sheet for the first hour · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Слабата част вече издържаше. За следващия опит показах точно къде се беше наложила промяната. На новия лист оставих отделно място за задачите, които блокират други.",
+          "en": "The weak part now held up. On the next attempt I showed exactly where the change had been needed. On the new sheet I made a separate spot for jobs holding up other work."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-clocked-list-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-clocked-list-a-change",
+    "version": 1,
+    "family": "life-first-jobs-clocked-list",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Листът за първия час · След промяната",
+      "en": "A sheet for the first hour · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Краткият вариант стигна за този път. За първи път можах да го повторя, без да поглеждам указанията. На новия лист оставих отделно място за задачите, които блокират други.",
+          "en": "The shorter version was enough that time. For the first time I could repeat it without looking at the instructions. On the new sheet I made a separate spot for jobs holding up other work."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-clocked-list-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-clocked-list-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-clocked-list",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Листът за първия час · Какво запазих",
+      "en": "A sheet for the first hour · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Уговореното разделение помогна, когато времето за обща работа намаля. На новия лист оставих отделно място за задачите, които блокират други.",
+          "en": "The split we agreed on helped when we had less time to work together. On the new sheet I made a separate spot for jobs holding up other work."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-clocked-list-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-clocked-list-b-share",
+    "version": 1,
+    "family": "life-first-jobs-clocked-list",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Листът за първия час · Следващият разговор",
+      "en": "A sheet for the first hour · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След размяната ми беше по-лесно да позная кога другият човек има нужда от помощ. На новия лист оставих отделно място за задачите, които блокират други.",
+          "en": "After swapping roles I was better at spotting when the other person needed help. On the new sheet I made a separate spot for jobs holding up other work."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-clocked-list-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-clocked-list-c-return",
+    "version": 1,
+    "family": "life-first-jobs-clocked-list",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Листът за първия час · Развръзката",
+      "en": "A sheet for the first hour · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах само началото. Останалата част вече беше работа на човека, който опитваше. На новия лист оставих отделно място за задачите, които блокират други.",
+          "en": "I showed just the start. The rest was up to the person trying it. On the new sheet I made a separate spot for jobs holding up other work."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-clocked-list-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-clocked-list-day",
+    "version": 1,
+    "family": "life-first-jobs-clocked-list-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Следа с маркер",
+      "en": "A marker trace"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Последната черта на маркера беше бледа, но още се виждаше.",
+          "en": "The marker's last line was faint but still visible."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-currency-count",
+    "version": 1,
+    "family": "life-first-jobs-currency-count",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Сметката за час",
+      "en": "The hourly calculation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сравнявам два начина да разпределя получените пари след работна седмица.",
+          "en": "I'm comparing two ways to divide my pay after a week of work."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-currency-count-again",
+    "version": 1,
+    "family": "life-first-jobs-currency-count",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Сметката за час · Нов опит",
+      "en": "The hourly calculation · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. Първата сметка забравяше пътуването до работа.",
+          "en": "At the next decision I checked whether the first difference still mattered. The first calculation left out the commute."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-currency-count",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-currency-count-talk",
+    "version": 1,
+    "family": "life-first-jobs-currency-count",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Сметката за час · Друг поглед",
+      "en": "The hourly calculation · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. Другата държеше отделно непредвидените малки покупки.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. The other kept little unexpected purchases separate."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-currency-count",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-currency-count-wait",
+    "version": 1,
+    "family": "life-first-jobs-currency-count",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Сметката за час · Отложеното решение",
+      "en": "The hourly calculation · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. За различен брой смени същите разходи изглеждаха различно.",
+          "en": "The current option lasted longer than I'd expected. For a different number of shifts, the same costs looked different."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-currency-count",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-currency-count-a-check",
+    "version": 1,
+    "family": "life-first-jobs-currency-count",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Сметката за час · Проверка след време",
+      "en": "The hourly calculation · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. Започнах да различавам какво е спечелено и какво остава свободно.",
+          "en": "When my day got busier, the time comparison mattered more. I began to distinguish earnings from money that was available to spend."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-currency-count-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-currency-count-a-change",
+    "version": 1,
+    "family": "life-first-jobs-currency-count",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Сметката за час · След промяната",
+      "en": "The hourly calculation · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. Започнах да различавам какво е спечелено и какво остава свободно.",
+          "en": "The first requirement was enough to rule out one of the options. I began to distinguish earnings from money that was available to spend."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-currency-count-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-currency-count-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-currency-count",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Сметката за час · Какво запазих",
+      "en": "The hourly calculation · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. Започнах да различавам какво е спечелено и какво остава свободно.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. I began to distinguish earnings from money that was available to spend."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-currency-count-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-currency-count-b-share",
+    "version": 1,
+    "family": "life-first-jobs-currency-count",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Сметката за час · Следващият разговор",
+      "en": "The hourly calculation · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. Започнах да различавам какво е спечелено и какво остава свободно.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. I began to distinguish earnings from money that was available to spend."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-currency-count-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-currency-count-c-return",
+    "version": 1,
+    "family": "life-first-jobs-currency-count",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Сметката за час · Развръзката",
+      "en": "The hourly calculation · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. Започнах да различавам какво е спечелено и какво остава свободно.",
+          "en": "I changed options only when I could say what no longer worked for me. I began to distinguish earnings from money that was available to spend."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-currency-count-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-currency-count-day",
+    "version": 1,
+    "family": "life-first-jobs-currency-count-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Една дребна покупка",
+      "en": "One little purchase"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Намерих бележката за сутрешната покупка чак на излизане.",
+          "en": "I only found the morning purchase receipt on my way out."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-first-jobs-unknown-owner",
+    "version": 1,
+    "family": "life-first-jobs-unknown-owner",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Задача без име",
+      "en": "A job with no name"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В края на смяната една дребна задача стои между два списъка без отговорник.",
+          "en": "At the end of the shift a small job sits between two lists without an owner."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Уговори точен момент",
+          "en": "Agree on a time"
+        },
+        "result": {
+          "bg": "Предложих конкретен момент и изчаках потвърждение.",
+          "en": "I suggested a specific time and waited for confirmation."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Опитай с малка уговорка",
+          "en": "Try a small arrangement"
+        },
+        "result": {
+          "bg": "Уговорих само първата стъпка и оставих останалото отворено.",
+          "en": "I arranged only the first step and left the rest open."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Изчакай промените",
+          "en": "Wait for things to change"
+        },
+        "result": {
+          "bg": "Оставих предложението за момент, в който условията са по-ясни.",
+          "en": "I saved my suggestion for when things were clearer."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-first-jobs-unknown-owner-again",
+    "version": 1,
+    "family": "life-first-jobs-unknown-owner",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Задача без име · Нов опит",
+      "en": "A job with no name · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващата уговорка проверих какво се случи в първия избран момент. Следващата смяна започваше с различна задача.",
+          "en": "At the next arrangement I checked what had happened at the first appointed time. The next shift was due to start with a different job."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави резервен час",
+          "en": "Add a fallback time"
+        },
+        "result": {
+          "bg": "Уговорихме и резервен час, който устройваше всички.",
+          "en": "We agreed on a fallback time that worked for everyone."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Промени началото",
+          "en": "Move the start"
+        },
+        "result": {
+          "bg": "Преместихме началото, за да оставим място за закъснения.",
+          "en": "We moved the start to allow for delays."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-unknown-owner",
+      "choiceId": "a",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-unknown-owner-talk",
+    "version": 1,
+    "family": "life-first-jobs-unknown-owner",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Задача без име · Друг поглед",
+      "en": "A job with no name · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След малката първа стъпка вече знаех кое си заслужава да уговорим докрай. Никой не беше сигурен коя отметка означава край.",
+          "en": "After the small first step I knew which part was worth settling properly. Nobody knew which tick meant it was done."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Довърши подробностите",
+          "en": "Settle the details"
+        },
+        "result": {
+          "bg": "Записахме кой какво поема за следващата стъпка.",
+          "en": "We noted who would take care of what for the next step."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Остави гъвкав край",
+          "en": "Keep the ending flexible"
+        },
+        "result": {
+          "bg": "Запазихме общата цел и оставихме края да се реши на място.",
+          "en": "We kept the shared goal and decided to work out the ending on the spot."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-unknown-owner",
+      "choiceId": "b",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-unknown-owner-wait",
+    "version": 1,
+    "family": "life-first-jobs-unknown-owner",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 62,
+    "title": {
+      "bg": "Задача без име · Отложеното решение",
+      "en": "A job with no name · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дойде нова възможност и пречката се оказа различна. На сутринта се появиха две отметки за една работа.",
+          "en": "Another opportunity came up and the obstacle had changed. By morning there were two ticks for the same work."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-unknown-owner",
+      "choiceId": "c",
+      "minYears": 2,
+      "maxYears": 6
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-unknown-owner-a-check",
+    "version": 1,
+    "family": "life-first-jobs-unknown-owner",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Задача без име · Проверка след време",
+      "en": "A job with no name · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Стигна се до резервния час. Този път никой не трябваше да гадае дали уговорката важи. В друга уговорка оставих името до самата задача, вместо в отделен списък.",
+          "en": "We fell back on the second time. This time nobody had to guess whether the arrangement was still on. In a later handover I put the name alongside the job rather than on a separate list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-unknown-owner-again",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-unknown-owner-a-change",
+    "version": 1,
+    "family": "life-first-jobs-unknown-owner",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Задача без име · След промяната",
+      "en": "A job with no name · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новото начало свърши работа. Използвахме освободеното време за нещо, което преди все отпадаше. В друга уговорка оставих името до самата задача, вместо в отделен списък.",
+          "en": "The new start worked. We used the extra time for something we'd always had to drop before. In a later handover I put the name alongside the job rather than on a separate list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-unknown-owner-again",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-unknown-owner-b-keep",
+    "version": 1,
+    "family": "life-first-jobs-unknown-owner",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Задача без име · Какво запазих",
+      "en": "A job with no name · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато задачите се разместиха, списъкът показа точно коя от тях още няма човек. В друга уговорка оставих името до самата задача, вместо в отделен списък.",
+          "en": "When the jobs shifted, the list showed exactly which one still had no one assigned. In a later handover I put the name alongside the job rather than on a separate list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-unknown-owner-talk",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-unknown-owner-b-share",
+    "version": 1,
+    "family": "life-first-jobs-unknown-owner",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Задача без име · Следващият разговор",
+      "en": "A job with no name · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Накрая сменихме решението на място. Това беше възможно, защото всички помнеха общата цел. В друга уговорка оставих името до самата задача, вместо в отделен списък.",
+          "en": "We changed the decision on the spot. It worked because everyone remembered the shared goal. In a later handover I put the name alongside the job rather than on a separate list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-unknown-owner-talk",
+      "choiceId": "leave",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-unknown-owner-c-return",
+    "version": 1,
+    "family": "life-first-jobs-unknown-owner",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 65,
+    "title": {
+      "bg": "Задача без име · Развръзката",
+      "en": "A job with no name · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се към предложението едва когато разбрах кое е променило условията. В друга уговорка оставих името до самата задача, вместо в отделен списък.",
+          "en": "I picked up the suggestion again only after I understood what had changed the conditions. In a later handover I put the name alongside the job rather than on a separate list."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-first-jobs-unknown-owner-wait",
+      "choiceId": "try",
+      "minYears": 3,
+      "maxYears": 9
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-first-jobs-unknown-owner-day",
+    "version": 1,
+    "family": "life-first-jobs-unknown-owner-day",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 37,
+    "title": {
+      "bg": "Ластик около бележки",
+      "en": "An elastic around notes"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Ластикът събра листчетата, но обърна най-важното наопаки.",
+          "en": "The elastic gathered the notes but turned the most important one upside down."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  }
+]

@@ -1,0 +1,6752 @@
+[
+  {
+    "id": "life-small-world-bean",
+    "version": 1,
+    "family": "life-small-world-bean",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Бобче на прозореца",
+      "en": "A bean at the window"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Бобчето в памука се разпука в средата.",
+          "en": "The bean in the cotton split down the middle."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-bean-again",
+    "version": 1,
+    "family": "life-small-world-bean",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Бобче на прозореца · Нов опит",
+      "en": "A bean at the window · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Едната половина остана върху новото листенце.",
+          "en": "I went back for a closer look when I had more time. One half stayed on the new leaf."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-bean",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-bean-talk",
+    "version": 1,
+    "family": "life-small-world-bean",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Бобче на прозореца · Друг поглед",
+      "en": "A bean at the window · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. Коренът тръгна надолу, без да вижда пръст.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. The root grew down without seeing any soil."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-bean",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-bean-wait",
+    "version": 1,
+    "family": "life-small-world-bean",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Бобче на прозореца · Отложеното решение",
+      "en": "A bean at the window · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. По стъклото имаше капчици, а памукът беше сух.",
+          "en": "The memory came back when I passed that way again. The glass was covered in droplets but the cotton was dry."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-bean",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-bean-a-check",
+    "version": 1,
+    "family": "life-small-world-bean",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Бобче на прозореца · Проверка след време",
+      "en": "A bean at the window · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. Първата ми рисунка не показваше какво става под памука.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. My first drawing didn't show what happened under the cotton."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-bean-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-bean-a-change",
+    "version": 1,
+    "family": "life-small-world-bean",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Бобче на прозореца · След промяната",
+      "en": "A bean at the window · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. Първата ми рисунка не показваше какво става под памука.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. My first drawing didn't show what happened under the cotton."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-bean-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-bean-b-keep",
+    "version": 1,
+    "family": "life-small-world-bean",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Бобче на прозореца · Какво запазих",
+      "en": "A bean at the window · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. Първата ми рисунка не показваше какво става под памука.",
+          "en": "I wrote down what I could confirm and left the rest as a question. My first drawing didn't show what happened under the cotton."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-bean-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-bean-b-share",
+    "version": 1,
+    "family": "life-small-world-bean",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Бобче на прозореца · Следващият разговор",
+      "en": "A bean at the window · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. Първата ми рисунка не показваше какво става под памука.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. My first drawing didn't show what happened under the cotton."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-bean-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-bean-c-return",
+    "version": 1,
+    "family": "life-small-world-bean",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Бобче на прозореца · Развръзката",
+      "en": "A bean at the window · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. Първата ми рисунка не показваше какво става под памука.",
+          "en": "By then I could show someone where to look without spoiling the surprise. My first drawing didn't show what happened under the cotton."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-bean-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-bean-day",
+    "version": 1,
+    "family": "life-small-world-bean-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Зърно царевица",
+      "en": "A kernel of corn"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Едно зърно отскочи от чинията право в отворения ми джоб.",
+          "en": "A kernel jumped off the plate and straight into my open pocket."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-sleeve",
+    "version": 1,
+    "family": "life-small-world-sleeve",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Пръст в дупката",
+      "en": "A finger through the hole"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В ръкава на старата блуза имаше отвор точно за палец.",
+          "en": "An old sleeve had a hole just big enough for a thumb."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с малка проба",
+          "en": "Start with a small trial"
+        },
+        "result": {
+          "bg": "Направих първо малка проба.",
+          "en": "I started with a small trial."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Покани някого да опита",
+          "en": "Invite someone to try"
+        },
+        "result": {
+          "bg": "Предложих да опитаме заедно и да разменим ролите си.",
+          "en": "I suggested trying it together and swapping roles."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Наблюдавай",
+          "en": "Watch instead"
+        },
+        "result": {
+          "bg": "Оставих другите да продължат и гледах как се справят.",
+          "en": "I let the others carry on and watched how they did it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-sleeve-again",
+    "version": 1,
+    "family": "life-small-world-sleeve",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Пръст в дупката · Нов опит",
+      "en": "A finger through the hole · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато опитах втори път, първата проба ми показа къде да започна. С топче хартия на палеца ръкавът заприлича на кукла.",
+          "en": "When I tried again, the first trial showed me where to start. A paper ball on my thumb turned the sleeve into a puppet."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Поправи слабата част",
+          "en": "Fix the weak part"
+        },
+        "result": {
+          "bg": "Запазих това, което работеше, и донаправих слабата част.",
+          "en": "I kept what worked and reworked the weak bit."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опитай по-кратко",
+          "en": "Try a simpler version"
+        },
+        "result": {
+          "bg": "Премахнах една стъпка и проверих дали резултатът държи.",
+          "en": "I dropped one step and checked whether the result held up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-sleeve",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-sleeve-talk",
+    "version": 1,
+    "family": "life-small-world-sleeve",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Пръст в дупката · Друг поглед",
+      "en": "A finger through the hole · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От общия опит най-ясно помня как си разменихме задачите. Едната ръка движеше палеца, другата държеше завесата.",
+          "en": "In the shared attempt, what I remember best is how we switched jobs. One hand moved the thumb while another held the curtain."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Разделете работата",
+          "en": "Divide the work"
+        },
+        "result": {
+          "bg": "Оставихме по две задачи, които всеки да може да довърши сам.",
+          "en": "We left each person with a couple of jobs they could finish on their own."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Научи чуждата роля",
+          "en": "Learn the other role"
+        },
+        "result": {
+          "bg": "Разменихме местата за целия опит, за да видя какво изпускам.",
+          "en": "We swapped places for the whole attempt so I could see what I was missing."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-sleeve",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-sleeve-wait",
+    "version": 1,
+    "family": "life-small-world-sleeve",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Пръст в дупката · Отложеното решение",
+      "en": "A finger through the hole · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "После попаднах на човек, който се опитваше за първи път. Публиката поиска да види и лявата ръка.",
+          "en": "Later I met someone who was trying it for the first time. The audience asked to see the left hand as well."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-sleeve",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-sleeve-a-check",
+    "version": 1,
+    "family": "life-small-world-sleeve",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Пръст в дупката · Проверка след време",
+      "en": "A finger through the hole · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Слабата част вече издържаше. За следващия опит показах точно къде се беше наложила промяната. Куклата си имаше име, преди да получи второ око.",
+          "en": "The weak part now held up. On the next attempt I showed exactly where the change had been needed. The puppet had a name before it had a second eye."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-sleeve-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-sleeve-a-change",
+    "version": 1,
+    "family": "life-small-world-sleeve",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Пръст в дупката · След промяната",
+      "en": "A finger through the hole · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Краткият вариант стигна за този път. За първи път можах да го повторя, без да поглеждам указанията. Куклата си имаше име, преди да получи второ око.",
+          "en": "The shorter version was enough that time. For the first time I could repeat it without looking at the instructions. The puppet had a name before it had a second eye."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-sleeve-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-sleeve-b-keep",
+    "version": 1,
+    "family": "life-small-world-sleeve",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Пръст в дупката · Какво запазих",
+      "en": "A finger through the hole · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Уговореното разделение помогна, когато времето за обща работа намаля. Куклата си имаше име, преди да получи второ око.",
+          "en": "The split we agreed on helped when we had less time to work together. The puppet had a name before it had a second eye."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-sleeve-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-sleeve-b-share",
+    "version": 1,
+    "family": "life-small-world-sleeve",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Пръст в дупката · Следващият разговор",
+      "en": "A finger through the hole · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След размяната ми беше по-лесно да позная кога другият човек има нужда от помощ. Куклата си имаше име, преди да получи второ око.",
+          "en": "After swapping roles I was better at spotting when the other person needed help. The puppet had a name before it had a second eye."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-sleeve-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-sleeve-c-return",
+    "version": 1,
+    "family": "life-small-world-sleeve",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Пръст в дупката · Развръзката",
+      "en": "A finger through the hole · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах само началото. Останалата част вече беше работа на човека, който опитваше. Куклата си имаше име, преди да получи второ око.",
+          "en": "I showed just the start. The rest was up to the person trying it. The puppet had a name before it had a second eye."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-sleeve-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-sleeve-day",
+    "version": 1,
+    "family": "life-small-world-sleeve-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Висок рафт",
+      "en": "A high shelf"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сложих книжката колкото можах по-навътре. После никой не я видя отдолу.",
+          "en": "I pushed the book as far back as I could. Afterwards nobody could see it from below."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-seeds",
+    "version": 1,
+    "family": "life-small-world-seeds",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Семки на масата",
+      "en": "Seeds on the table"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Разрязахме ябълката напряко и сърцевината излезе на звезда.",
+          "en": "We cut the apple crosswise and the core turned out to be a star."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-seeds-again",
+    "version": 1,
+    "family": "life-small-world-seeds",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Семки на масата · Нов опит",
+      "en": "Seeds on the table · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. В едно от лъччетата нямаше семка.",
+          "en": "I went back for a closer look when I had more time. One point had no seed."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-seeds",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-seeds-talk",
+    "version": 1,
+    "family": "life-small-world-seeds",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Семки на масата · Друг поглед",
+      "en": "Seeds on the table · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. Друга ябълка имаше същата звезда в средата.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. Another apple had the same star in the middle."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-seeds",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-seeds-wait",
+    "version": 1,
+    "family": "life-small-world-seeds",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Семки на масата · Отложеното решение",
+      "en": "Seeds on the table · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. Запомних точно коя резенка ми заприлича на копче.",
+          "en": "The memory came back when I passed that way again. I remembered which slice had looked like a button."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-seeds",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-seeds-a-check",
+    "version": 1,
+    "family": "life-small-world-seeds",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Семки на масата · Проверка след време",
+      "en": "Seeds on the table · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. При следващото рязане се сетих първо да обърна ябълката настрани.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. The next time I remembered to turn the apple on its side first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-seeds-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-seeds-a-change",
+    "version": 1,
+    "family": "life-small-world-seeds",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Семки на масата · След промяната",
+      "en": "Seeds on the table · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. При следващото рязане се сетих първо да обърна ябълката настрани.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. The next time I remembered to turn the apple on its side first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-seeds-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-seeds-b-keep",
+    "version": 1,
+    "family": "life-small-world-seeds",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Семки на масата · Какво запазих",
+      "en": "Seeds on the table · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. При следващото рязане се сетих първо да обърна ябълката настрани.",
+          "en": "I wrote down what I could confirm and left the rest as a question. The next time I remembered to turn the apple on its side first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-seeds-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-seeds-b-share",
+    "version": 1,
+    "family": "life-small-world-seeds",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Семки на масата · Следващият разговор",
+      "en": "Seeds on the table · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. При следващото рязане се сетих първо да обърна ябълката настрани.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. The next time I remembered to turn the apple on its side first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-seeds-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-seeds-c-return",
+    "version": 1,
+    "family": "life-small-world-seeds",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Семки на масата · Развръзката",
+      "en": "Seeds on the table · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. При следващото рязане се сетих първо да обърна ябълката настрани.",
+          "en": "By then I could show someone where to look without spoiling the surprise. The next time I remembered to turn the apple on its side first."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-seeds-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-seeds-day",
+    "version": 1,
+    "family": "life-small-world-seeds-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Студена лъжица",
+      "en": "A cold spoon"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сложих си лъжицата на челото. Докато я държа, бавно се стопли.",
+          "en": "I held my spoon to my forehead. It warmed up slowly while I held it there."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-pegs",
+    "version": 1,
+    "family": "life-small-world-pegs",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Щипка за таралеж",
+      "en": "A peg for a hedgehog"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Картоненият таралеж от рисунката стоеше прав, но нямаше бодли.",
+          "en": "The cardboard hedgehog stood up but had no spines."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с малка проба",
+          "en": "Start with a small trial"
+        },
+        "result": {
+          "bg": "Направих първо малка проба.",
+          "en": "I started with a small trial."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Покани някого да опита",
+          "en": "Invite someone to try"
+        },
+        "result": {
+          "bg": "Предложих да опитаме заедно и да разменим ролите си.",
+          "en": "I suggested trying it together and swapping roles."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Наблюдавай",
+          "en": "Watch instead"
+        },
+        "result": {
+          "bg": "Оставих другите да продължат и гледах как се справят.",
+          "en": "I let the others carry on and watched how they did it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-pegs-again",
+    "version": 1,
+    "family": "life-small-world-pegs",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Щипка за таралеж · Нов опит",
+      "en": "A peg for a hedgehog · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато опитах втори път, първата проба ми показа къде да започна. Тежките щипки го бутнаха на една страна.",
+          "en": "When I tried again, the first trial showed me where to start. The heavy pegs tipped him to one side."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Поправи слабата част",
+          "en": "Fix the weak part"
+        },
+        "result": {
+          "bg": "Запазих това, което работеше, и донаправих слабата част.",
+          "en": "I kept what worked and reworked the weak bit."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опитай по-кратко",
+          "en": "Try a simpler version"
+        },
+        "result": {
+          "bg": "Премахнах една стъпка и проверих дали резултатът държи.",
+          "en": "I dropped one step and checked whether the result held up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-pegs",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-pegs-talk",
+    "version": 1,
+    "family": "life-small-world-pegs",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Щипка за таралеж · Друг поглед",
+      "en": "A peg for a hedgehog · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От общия опит най-ясно помня как си разменихме задачите. Хартиените бодли можеха да стърчат в различни посоки.",
+          "en": "In the shared attempt, what I remember best is how we switched jobs. Paper spines could point in different directions."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Разделете работата",
+          "en": "Divide the work"
+        },
+        "result": {
+          "bg": "Оставихме по две задачи, които всеки да може да довърши сам.",
+          "en": "We left each person with a couple of jobs they could finish on their own."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Научи чуждата роля",
+          "en": "Learn the other role"
+        },
+        "result": {
+          "bg": "Разменихме местата за целия опит, за да видя какво изпускам.",
+          "en": "We swapped places for the whole attempt so I could see what I was missing."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-pegs",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-pegs-wait",
+    "version": 1,
+    "family": "life-small-world-pegs",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Щипка за таралеж · Отложеното решение",
+      "en": "A peg for a hedgehog · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "После попаднах на човек, който се опитваше за първи път. От падналото парче стана малко таралежче.",
+          "en": "Later I met someone who was trying it for the first time. The offcut became a baby hedgehog."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-pegs",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-pegs-a-check",
+    "version": 1,
+    "family": "life-small-world-pegs",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Щипка за таралеж · Проверка след време",
+      "en": "A peg for a hedgehog · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Слабата част вече издържаше. За следващия опит показах точно къде се беше наложила промяната. Намерих място за таралежите върху един и същ лист.",
+          "en": "The weak part now held up. On the next attempt I showed exactly where the change had been needed. I found room for both hedgehogs on one sheet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-pegs-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-pegs-a-change",
+    "version": 1,
+    "family": "life-small-world-pegs",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Щипка за таралеж · След промяната",
+      "en": "A peg for a hedgehog · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Краткият вариант стигна за този път. За първи път можах да го повторя, без да поглеждам указанията. Намерих място за таралежите върху един и същ лист.",
+          "en": "The shorter version was enough that time. For the first time I could repeat it without looking at the instructions. I found room for both hedgehogs on one sheet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-pegs-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-pegs-b-keep",
+    "version": 1,
+    "family": "life-small-world-pegs",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Щипка за таралеж · Какво запазих",
+      "en": "A peg for a hedgehog · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Уговореното разделение помогна, когато времето за обща работа намаля. Намерих място за таралежите върху един и същ лист.",
+          "en": "The split we agreed on helped when we had less time to work together. I found room for both hedgehogs on one sheet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-pegs-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-pegs-b-share",
+    "version": 1,
+    "family": "life-small-world-pegs",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Щипка за таралеж · Следващият разговор",
+      "en": "A peg for a hedgehog · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След размяната ми беше по-лесно да позная кога другият човек има нужда от помощ. Намерих място за таралежите върху един и същ лист.",
+          "en": "After swapping roles I was better at spotting when the other person needed help. I found room for both hedgehogs on one sheet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-pegs-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-pegs-c-return",
+    "version": 1,
+    "family": "life-small-world-pegs",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Щипка за таралеж · Развръзката",
+      "en": "A peg for a hedgehog · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах само началото. Останалата част вече беше работа на човека, който опитваше. Намерих място за таралежите върху един и същ лист.",
+          "en": "I showed just the start. The rest was up to the person trying it. I found room for both hedgehogs on one sheet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-pegs-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-pegs-day",
+    "version": 1,
+    "family": "life-small-world-pegs-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Плик от магазина",
+      "en": "A shop bag"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Въздушната струя изду плика и го затъркаля нагоре по стъпалата.",
+          "en": "The draught puffed up the bag and rolled it up the steps."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-first-peel",
+    "version": 1,
+    "family": "life-small-world-first-peel",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Кората на яйцето",
+      "en": "The eggshell"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Получих варено яйце с пукнатина и едно гладко яйце.",
+          "en": "I was given a boiled egg with a crack and a smooth one."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-first-peel-again",
+    "version": 1,
+    "family": "life-small-world-first-peel",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Кората на яйцето · Нов опит",
+      "en": "The eggshell · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. Пукнатината се отвори под нокътя ми, без да се натиска.",
+          "en": "At the next decision I checked whether the first difference still mattered. The crack opened under my nail without pressing."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-first-peel",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-first-peel-talk",
+    "version": 1,
+    "family": "life-small-world-first-peel",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Кората на яйцето · Друг поглед",
+      "en": "The eggshell · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. Гладката черупка излезе на по-големи парчета.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. The smooth shell came away in bigger pieces."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-first-peel",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-first-peel-wait",
+    "version": 1,
+    "family": "life-small-world-first-peel",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Кората на яйцето · Отложеното решение",
+      "en": "The eggshell · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. По единия ми пръст остана тънко бяло парче.",
+          "en": "The current option lasted longer than I'd expected. A thin white piece stuck to one of my fingers."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-first-peel",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-first-peel-a-check",
+    "version": 1,
+    "family": "life-small-world-first-peel",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Кората на яйцето · Проверка след време",
+      "en": "The eggshell · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. Следващия път гледах как изглежда черупката отдолу.",
+          "en": "When my day got busier, the time comparison mattered more. Next time I looked at what the shell was like underneath."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-first-peel-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-first-peel-a-change",
+    "version": 1,
+    "family": "life-small-world-first-peel",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Кората на яйцето · След промяната",
+      "en": "The eggshell · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. Следващия път гледах как изглежда черупката отдолу.",
+          "en": "The first requirement was enough to rule out one of the options. Next time I looked at what the shell was like underneath."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-first-peel-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-first-peel-b-keep",
+    "version": 1,
+    "family": "life-small-world-first-peel",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Кората на яйцето · Какво запазих",
+      "en": "The eggshell · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. Следващия път гледах как изглежда черупката отдолу.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. Next time I looked at what the shell was like underneath."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-first-peel-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-first-peel-b-share",
+    "version": 1,
+    "family": "life-small-world-first-peel",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Кората на яйцето · Следващият разговор",
+      "en": "The eggshell · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. Следващия път гледах как изглежда черупката отдолу.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. Next time I looked at what the shell was like underneath."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-first-peel-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-first-peel-c-return",
+    "version": 1,
+    "family": "life-small-world-first-peel",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Кората на яйцето · Развръзката",
+      "en": "The eggshell · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. Следващия път гледах как изглежда черупката отдолу.",
+          "en": "I changed options only when I could say what no longer worked for me. Next time I looked at what the shell was like underneath."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-first-peel-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-first-peel-day",
+    "version": 1,
+    "family": "life-small-world-first-peel-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Сгънат чорап",
+      "en": "A folded sock"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Развих топче от пране и отвътре се показа детски чорап с лимони.",
+          "en": "I unrolled a laundry ball and found a little sock with lemons on it."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-blanket-song",
+    "version": 1,
+    "family": "life-small-world-blanket-song",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Песен през одеялото",
+      "en": "A song through the blanket"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Под одеялото чувах песента от другата стая само като мелодия.",
+          "en": "Under the blanket I could hear the tune from the other room without the words."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Запази подробност",
+          "en": "Keep a detail"
+        },
+        "result": {
+          "bg": "Запазих една подробност, по която да позная случката.",
+          "en": "I kept one detail that would bring the moment back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи общ спомен",
+          "en": "Suggest a shared memory"
+        },
+        "result": {
+          "bg": "Поисках да чуя коя подробност другите биха запазили.",
+          "en": "I asked which detail the others would keep."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Преживей момента",
+          "en": "Enjoy the moment"
+        },
+        "result": {
+          "bg": "Минах през случката, без да прибирам нищо за спомен.",
+          "en": "I went through the moment without keeping a memento."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-blanket-song-again",
+    "version": 1,
+    "family": "life-small-world-blanket-song",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Песен през одеялото · Нов опит",
+      "en": "A song through the blanket · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извадих запазеното, когато споменът вече беше избледнял. Запях същата мелодия, когато се загаси лампата.",
+          "en": "I took out what I'd kept once the memory had faded. I sang the same tune when the light went out."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави обяснение",
+          "en": "Add a note"
+        },
+        "result": {
+          "bg": "Прибавих обяснение откъде е запазеното.",
+          "en": "I added a note saying where it came from."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Направи друг спомен",
+          "en": "Make a new memento"
+        },
+        "result": {
+          "bg": "Използвах подробността като начало за нов спомен.",
+          "en": "I used the detail as the beginning of a new memory."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-blanket-song",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-blanket-song-talk",
+    "version": 1,
+    "family": "life-small-world-blanket-song",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Песен през одеялото · Друг поглед",
+      "en": "A song through the blanket · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попитах отново за общия спомен и историите ни се разминаха. В другата стая знаеха само половината от думите.",
+          "en": "I asked again about our shared memory, and our stories differed. In the other room they only knew half the words."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Съхранете и двете версии",
+          "en": "Keep both versions"
+        },
+        "result": {
+          "bg": "Оставихме двата разказа един до друг.",
+          "en": "We kept the two accounts side by side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Уговори лична граница",
+          "en": "Agree on a private part"
+        },
+        "result": {
+          "bg": "Уточнихме кое от случката искаме да остане само между нас.",
+          "en": "We agreed which part of the moment should stay between us."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-blanket-song",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-blanket-song-wait",
+    "version": 1,
+    "family": "life-small-world-blanket-song",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Песен през одеялото · Отложеното решение",
+      "en": "A song through the blanket · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чух описание на нещо подобно и случката ми се върна. На следващия ден чух началото на същата песен по радиото.",
+          "en": "I heard a description of something similar and the moment came back to me. The next day I heard the start of the same song on the radio."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-blanket-song",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-blanket-song-a-check",
+    "version": 1,
+    "family": "life-small-world-blanket-song",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Песен през одеялото · Проверка след време",
+      "en": "A song through the blanket · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато споменът пак избледня, обяснението ме върна точно към тази случка. Оставих края на мелодията да затихне, вместо да я спра изведнъж.",
+          "en": "When the memory faded again, the note took me straight back to that moment. I let the end of the tune fade instead of stopping it all at once."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-blanket-song-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-blanket-song-a-change",
+    "version": 1,
+    "family": "life-small-world-blanket-song",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Песен през одеялото · След промяната",
+      "en": "A song through the blanket · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новият спомен вече имаше собствен разказ и можех да го отлича от първия. Оставих края на мелодията да затихне, вместо да я спра изведнъж.",
+          "en": "The new memory now had a story of its own. I could tell it apart from the first one. I let the end of the tune fade instead of stopping it all at once."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-blanket-song-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-blanket-song-b-keep",
+    "version": 1,
+    "family": "life-small-world-blanket-song",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Песен през одеялото · Какво запазих",
+      "en": "A song through the blanket · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След време и двата разказа още бяха там. Разликата се беше превърнала в любимата ми част. Оставих края на мелодията да затихне, вместо да я спра изведнъж.",
+          "en": "Both accounts were still there much later. The difference had become my favourite part. I let the end of the tune fade instead of stopping it all at once."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-blanket-song-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-blanket-song-b-share",
+    "version": 1,
+    "family": "life-small-world-blanket-song",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Песен през одеялото · Следващият разговор",
+      "en": "A song through the blanket · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато някой поиска да чуе цялата история, разказах само уговореното. Оставих края на мелодията да затихне, вместо да я спра изведнъж.",
+          "en": "When someone asked for the whole story, I told only what we'd agreed on. I let the end of the tune fade instead of stopping it all at once."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-blanket-song-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-blanket-song-c-return",
+    "version": 1,
+    "family": "life-small-world-blanket-song",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Песен през одеялото · Развръзката",
+      "en": "A song through the blanket · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът се появи отново, докато разказвах на човек, който тогава не беше там. Оставих края на мелодията да затихне, вместо да я спра изведнъж.",
+          "en": "The memory came back again as I told someone who hadn't been there. I let the end of the tune fade instead of stopping it all at once."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-blanket-song-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-blanket-song-day",
+    "version": 1,
+    "family": "life-small-world-blanket-song-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Прозрачен капак",
+      "en": "A clear lid"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След топлия чай капакът се замъгли и не виждах лимона.",
+          "en": "After the hot tea, the lid fogged up and I couldn't see the lemon."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-cracked-cup",
+    "version": 1,
+    "family": "life-small-world-cracked-cup",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Змия на чашата",
+      "en": "A snake on the cup"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една пукнатина на чинийката приличаше на навита змия.",
+          "en": "A hairline crack in the saucer looked like a curled snake."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-cracked-cup-again",
+    "version": 1,
+    "family": "life-small-world-cracked-cup",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Змия на чашата · Нов опит",
+      "en": "A snake on the cup · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Змията се виждаше най-добре от ниско.",
+          "en": "I went back for a closer look when I had more time. The snake was easiest to see from below."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-cracked-cup",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-cracked-cup-talk",
+    "version": 1,
+    "family": "life-small-world-cracked-cup",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Змия на чашата · Друг поглед",
+      "en": "A snake on the cup · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. Когато завъртях чинийката, се появи нос на обувка.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. When I turned the saucer I saw the toe of a shoe."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-cracked-cup",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-cracked-cup-wait",
+    "version": 1,
+    "family": "life-small-world-cracked-cup",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Змия на чашата · Отложеното решение",
+      "en": "A snake on the cup · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. На студеното стъкло открих същата крива линия в скрежа.",
+          "en": "The memory came back when I passed that way again. In the frost on cold glass I found the same curved line."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-cracked-cup",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-cracked-cup-a-check",
+    "version": 1,
+    "family": "life-small-world-cracked-cup",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Змия на чашата · Проверка след време",
+      "en": "A snake on the cup · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. Още търся фигурки в коси чертички.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. I still look for shapes in crooked little lines."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-cracked-cup-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-cracked-cup-a-change",
+    "version": 1,
+    "family": "life-small-world-cracked-cup",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Змия на чашата · След промяната",
+      "en": "A snake on the cup · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. Още търся фигурки в коси чертички.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. I still look for shapes in crooked little lines."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-cracked-cup-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-cracked-cup-b-keep",
+    "version": 1,
+    "family": "life-small-world-cracked-cup",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Змия на чашата · Какво запазих",
+      "en": "A snake on the cup · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. Още търся фигурки в коси чертички.",
+          "en": "I wrote down what I could confirm and left the rest as a question. I still look for shapes in crooked little lines."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-cracked-cup-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-cracked-cup-b-share",
+    "version": 1,
+    "family": "life-small-world-cracked-cup",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Змия на чашата · Следващият разговор",
+      "en": "A snake on the cup · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. Още търся фигурки в коси чертички.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. I still look for shapes in crooked little lines."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-cracked-cup-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-cracked-cup-c-return",
+    "version": 1,
+    "family": "life-small-world-cracked-cup",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Змия на чашата · Развръзката",
+      "en": "A snake on the cup · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. Още търся фигурки в коси чертички.",
+          "en": "By then I could show someone where to look without spoiling the surprise. I still look for shapes in crooked little lines."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-cracked-cup-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-cracked-cup-day",
+    "version": 1,
+    "family": "life-small-world-cracked-cup-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Маслина",
+      "en": "An olive"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Зелената маслина остави солено петънце на ръката ми.",
+          "en": "The green olive left a salty spot on my hand."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-little-stool",
+    "version": 1,
+    "family": "life-small-world-little-stool",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Пейка за играчки",
+      "en": "A bench for toys"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Две кутии и дъска стигаха да наредя играчките като за снимка.",
+          "en": "Two boxes and a plank were enough to line up my toys for a picture."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Започни с малка проба",
+          "en": "Start with a small trial"
+        },
+        "result": {
+          "bg": "Направих първо малка проба.",
+          "en": "I started with a small trial."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Покани някого да опита",
+          "en": "Invite someone to try"
+        },
+        "result": {
+          "bg": "Предложих да опитаме заедно и да разменим ролите си.",
+          "en": "I suggested trying it together and swapping roles."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Наблюдавай",
+          "en": "Watch instead"
+        },
+        "result": {
+          "bg": "Оставих другите да продължат и гледах как се справят.",
+          "en": "I let the others carry on and watched how they did it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-little-stool-again",
+    "version": 1,
+    "family": "life-small-world-little-stool",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Пейка за играчки · Нов опит",
+      "en": "A bench for toys · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато опитах втори път, първата проба ми показа къде да започна. Дъската се плъзна, когато сложих най-тежкото мече по средата.",
+          "en": "When I tried again, the first trial showed me where to start. The plank slid when I put the heaviest bear in the middle."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Поправи слабата част",
+          "en": "Fix the weak part"
+        },
+        "result": {
+          "bg": "Запазих това, което работеше, и донаправих слабата част.",
+          "en": "I kept what worked and reworked the weak bit."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опитай по-кратко",
+          "en": "Try a simpler version"
+        },
+        "result": {
+          "bg": "Премахнах една стъпка и проверих дали резултатът държи.",
+          "en": "I dropped one step and checked whether the result held up."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-little-stool",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-little-stool-talk",
+    "version": 1,
+    "family": "life-small-world-little-stool",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Пейка за играчки · Друг поглед",
+      "en": "A bench for toys · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От общия опит най-ясно помня как си разменихме задачите. С по-ниската кутия отпред всички се виждаха.",
+          "en": "In the shared attempt, what I remember best is how we switched jobs. With the lower box in front, everyone could be seen."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Разделете работата",
+          "en": "Divide the work"
+        },
+        "result": {
+          "bg": "Оставихме по две задачи, които всеки да може да довърши сам.",
+          "en": "We left each person with a couple of jobs they could finish on their own."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Научи чуждата роля",
+          "en": "Learn the other role"
+        },
+        "result": {
+          "bg": "Разменихме местата за целия опит, за да видя какво изпускам.",
+          "en": "We swapped places for the whole attempt so I could see what I was missing."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-little-stool",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-little-stool-wait",
+    "version": 1,
+    "family": "life-small-world-little-stool",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Пейка за играчки · Отложеното решение",
+      "en": "A bench for toys · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "После попаднах на човек, който се опитваше за първи път. Остана едно място до края на дъската.",
+          "en": "Later I met someone who was trying it for the first time. There was one spot left at the end of the plank."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-little-stool",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-little-stool-a-check",
+    "version": 1,
+    "family": "life-small-world-little-stool",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Пейка за играчки · Проверка след време",
+      "en": "A bench for toys · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Слабата част вече издържаше. За следващия опит показах точно къде се беше наложила промяната. Прибавих картонче за крачета на най-малката играчка.",
+          "en": "The weak part now held up. On the next attempt I showed exactly where the change had been needed. I added a bit of card as legs for the smallest toy."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-little-stool-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-little-stool-a-change",
+    "version": 1,
+    "family": "life-small-world-little-stool",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Пейка за играчки · След промяната",
+      "en": "A bench for toys · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Краткият вариант стигна за този път. За първи път можах да го повторя, без да поглеждам указанията. Прибавих картонче за крачета на най-малката играчка.",
+          "en": "The shorter version was enough that time. For the first time I could repeat it without looking at the instructions. I added a bit of card as legs for the smallest toy."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-little-stool-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-little-stool-b-keep",
+    "version": 1,
+    "family": "life-small-world-little-stool",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Пейка за играчки · Какво запазих",
+      "en": "A bench for toys · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Уговореното разделение помогна, когато времето за обща работа намаля. Прибавих картонче за крачета на най-малката играчка.",
+          "en": "The split we agreed on helped when we had less time to work together. I added a bit of card as legs for the smallest toy."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-little-stool-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-little-stool-b-share",
+    "version": 1,
+    "family": "life-small-world-little-stool",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Пейка за играчки · Следващият разговор",
+      "en": "A bench for toys · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След размяната ми беше по-лесно да позная кога другият човек има нужда от помощ. Прибавих картонче за крачета на най-малката играчка.",
+          "en": "After swapping roles I was better at spotting when the other person needed help. I added a bit of card as legs for the smallest toy."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-little-stool-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-little-stool-c-return",
+    "version": 1,
+    "family": "life-small-world-little-stool",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Пейка за играчки · Развръзката",
+      "en": "A bench for toys · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах само началото. Останалата част вече беше работа на човека, който опитваше. Прибавих картонче за крачета на най-малката играчка.",
+          "en": "I showed just the start. The rest was up to the person trying it. I added a bit of card as legs for the smallest toy."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-little-stool-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-little-stool-day",
+    "version": 1,
+    "family": "life-small-world-little-stool-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Дупка в пердето",
+      "en": "A hole in the curtain"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една дупчица пропускаше светлина точно върху играчката ми.",
+          "en": "A pinhole let light land right on my toy."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-squeak-toy",
+    "version": 1,
+    "family": "life-small-world-squeak-toy",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Две писукания",
+      "en": "Two squeaks"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една играчка писукаше при стискане, а друга при пускане.",
+          "en": "One toy squeaked when squeezed and the other when released."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-squeak-toy-again",
+    "version": 1,
+    "family": "life-small-world-squeak-toy",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Две писукания · Нов опит",
+      "en": "Two squeaks · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. Успях да ги накарам да писукат едновременно.",
+          "en": "At the next decision I checked whether the first difference still mattered. I got them to squeak at the same time."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-squeak-toy",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-squeak-toy-talk",
+    "version": 1,
+    "family": "life-small-world-squeak-toy",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Две писукания · Друг поглед",
+      "en": "Two squeaks · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. Ако ги сменях, се получаваше ритъм като от стъпки.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. Alternating them sounded like footsteps."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-squeak-toy",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-squeak-toy-wait",
+    "version": 1,
+    "family": "life-small-world-squeak-toy",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Две писукания · Отложеното решение",
+      "en": "Two squeaks · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. Едната престана да писука, когато се намокри.",
+          "en": "The current option lasted longer than I'd expected. One stopped squeaking when it got wet."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-squeak-toy",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-squeak-toy-a-check",
+    "version": 1,
+    "family": "life-small-world-squeak-toy",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Две писукания · Проверка след време",
+      "en": "Two squeaks · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. Двете оставиха различни звуци в спомена ми.",
+          "en": "When my day got busier, the time comparison mattered more. The two left different sounds in my memory."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-squeak-toy-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-squeak-toy-a-change",
+    "version": 1,
+    "family": "life-small-world-squeak-toy",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Две писукания · След промяната",
+      "en": "Two squeaks · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. Двете оставиха различни звуци в спомена ми.",
+          "en": "The first requirement was enough to rule out one of the options. The two left different sounds in my memory."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-squeak-toy-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-squeak-toy-b-keep",
+    "version": 1,
+    "family": "life-small-world-squeak-toy",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Две писукания · Какво запазих",
+      "en": "Two squeaks · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. Двете оставиха различни звуци в спомена ми.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. The two left different sounds in my memory."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-squeak-toy-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-squeak-toy-b-share",
+    "version": 1,
+    "family": "life-small-world-squeak-toy",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Две писукания · Следващият разговор",
+      "en": "Two squeaks · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. Двете оставиха различни звуци в спомена ми.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. The two left different sounds in my memory."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-squeak-toy-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-squeak-toy-c-return",
+    "version": 1,
+    "family": "life-small-world-squeak-toy",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Две писукания · Развръзката",
+      "en": "Two squeaks · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. Двете оставиха различни звуци в спомена ми.",
+          "en": "I changed options only when I could say what no longer worked for me. The two left different sounds in my memory."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-squeak-toy-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-squeak-toy-day",
+    "version": 1,
+    "family": "life-small-world-squeak-toy-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Динка в леген",
+      "en": "Watermelon in a basin"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една динена кора се завъртя, когато поля в нея вода.",
+          "en": "A watermelon rind spun when I poured water into it."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-porch-chalk",
+    "version": 1,
+    "family": "life-small-world-porch-chalk",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Рисунка с място",
+      "en": "Room in the picture"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Едно дете гледаше отстрани, докато рисувахме голямо дърво на плочите.",
+          "en": "Another child watched from the side as we drew a tree on the paving slabs."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Покани още един човек",
+          "en": "Invite one more person"
+        },
+        "result": {
+          "bg": "Направих място за още един човек и го поканих направо.",
+          "en": "I made room for one more person and asked directly."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Намери по-малка роля",
+          "en": "Find a smaller role"
+        },
+        "result": {
+          "bg": "Предложих роля, която не изисква участие през цялото време.",
+          "en": "I suggested a role that didn't require taking part the whole time."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Дай време за избор",
+          "en": "Allow time to choose"
+        },
+        "result": {
+          "bg": "Не поисках отговор веднага. Оставих поканата отворена.",
+          "en": "I didn't ask for an immediate answer. I left the invitation open."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-porch-chalk-again",
+    "version": 1,
+    "family": "life-small-world-porch-chalk",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Рисунка с място · Нов опит",
+      "en": "Room in the picture · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При новата среща вече имаше място за още един човек. Оставихме корените без цвят за още една ръка.",
+          "en": "At the next gathering there was room for one more person. We left the roots blank for one more pair of hands."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Сподели първия ход",
+          "en": "Share the first move"
+        },
+        "result": {
+          "bg": "Направих първата стъпка заедно с човека до мен.",
+          "en": "I took the first step alongside the person next to me."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Отстъпи своето място",
+          "en": "Give up your own spot"
+        },
+        "result": {
+          "bg": "Оставих своето място свободно за един кръг.",
+          "en": "I gave up my spot for one round."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-porch-chalk",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-porch-chalk-talk",
+    "version": 1,
+    "family": "life-small-world-porch-chalk",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Рисунка с място · Друг поглед",
+      "en": "Room in the picture · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката роля се оказа вход към нещо по-голямо. На детето му беше по-интересно да рисува по едно листо.",
+          "en": "The small role turned out to be a way into something bigger. The child preferred drawing one leaf at a time."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Дай възможност за смяна",
+          "en": "Allow a change of role"
+        },
+        "result": {
+          "bg": "Уговорихме се ролите да могат да се сменят по средата.",
+          "en": "We agreed that roles could change halfway through."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Пази малката роля",
+          "en": "Keep the small role"
+        },
+        "result": {
+          "bg": "Оставих я като истински избор и след първия опит.",
+          "en": "I kept it as a genuine choice after the first attempt."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-porch-chalk",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-porch-chalk-wait",
+    "version": 1,
+    "family": "life-small-world-porch-chalk",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Рисунка с място · Отложеното решение",
+      "en": "Room in the picture · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отговорът дойде доста след първия разговор. По изсъхналия тебешир остана една бяла черта до стъблото.",
+          "en": "The answer came well after the first conversation. A white line remained beside the trunk in the dry chalk."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-porch-chalk",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-porch-chalk-a-check",
+    "version": 1,
+    "family": "life-small-world-porch-chalk",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Рисунка с място · Проверка след време",
+      "en": "Room in the picture · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Този път някой предложи да направим първия ход заедно, без аз да питам. В следващото дърво листата стигаха чак до бордюра.",
+          "en": "This time someone suggested we start together before I even asked. Our next drawing had leaves all the way to the curb."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-porch-chalk-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-porch-chalk-a-change",
+    "version": 1,
+    "family": "life-small-world-porch-chalk",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Рисунка с място · След промяната",
+      "en": "Room in the picture · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Човекът, на когото отстъпих, беше първият, който предложи ред за останалите. В следващото дърво листата стигаха чак до бордюра.",
+          "en": "The person I'd made room for was the first to suggest taking turns. Our next drawing had leaves all the way to the curb."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-porch-chalk-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-porch-chalk-b-keep",
+    "version": 1,
+    "family": "life-small-world-porch-chalk",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Рисунка с място · Какво запазих",
+      "en": "Room in the picture · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Ролите се размениха няколко пъти и се видя кой какво обича да върши. В следващото дърво листата стигаха чак до бордюра.",
+          "en": "The roles changed several times, and we saw who actually liked doing what. Our next drawing had leaves all the way to the curb."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-porch-chalk-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-porch-chalk-b-share",
+    "version": 1,
+    "family": "life-small-world-porch-chalk",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Рисунка с място · Следващият разговор",
+      "en": "Room in the picture · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Някой избра малката роля отново. Този път никой не предположи, че я избира само от притеснение. В следващото дърво листата стигаха чак до бордюра.",
+          "en": "Someone chose the small role again. This time nobody assumed it was just shyness. Our next drawing had leaves all the way to the curb."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-porch-chalk-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-porch-chalk-c-return",
+    "version": 1,
+    "family": "life-small-world-porch-chalk",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Рисунка с място · Развръзката",
+      "en": "Room in the picture · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След първия закъснял отговор се научих да оставям място за хора, които решават по-бавно. В следващото дърво листата стигаха чак до бордюра.",
+          "en": "That first late answer taught me to allow room for people who decide more slowly. Our next drawing had leaves all the way to the curb."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-porch-chalk-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-porch-chalk-day",
+    "version": 1,
+    "family": "life-small-world-porch-chalk-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Синя кашонена кутия",
+      "en": "A blue cardboard box"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Влязох в кутията с краката напред и се наложи да изляза по същия начин.",
+          "en": "I got into the box feet first and had to get out the same way."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-poppy-lid",
+    "version": 1,
+    "family": "life-small-world-poppy-lid",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Колко кръгчета",
+      "en": "How many circles?"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На капака на една тенджера имаше следи като малки кръгове.",
+          "en": "A saucepan lid was marked with little circles."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-poppy-lid-again",
+    "version": 1,
+    "family": "life-small-world-poppy-lid",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Колко кръгчета · Нов опит",
+      "en": "How many circles? · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. Кръгчетата бяха по-нагъсто около дръжката.",
+          "en": "I went back for a closer look when I had more time. The circles were closer together around the handle."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-poppy-lid",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-poppy-lid-talk",
+    "version": 1,
+    "family": "life-small-world-poppy-lid",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Колко кръгчета · Друг поглед",
+      "en": "How many circles? · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. С мокра кърпа следите станаха по-видими.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. A wet cloth made the marks more visible."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-poppy-lid",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-poppy-lid-wait",
+    "version": 1,
+    "family": "life-small-world-poppy-lid",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Колко кръгчета · Отложеното решение",
+      "en": "How many circles? · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. Капакът остави съвсем друг кръг върху мократа маса.",
+          "en": "The memory came back when I passed that way again. The lid left a very different circle on the wet table."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-poppy-lid",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-poppy-lid-a-check",
+    "version": 1,
+    "family": "life-small-world-poppy-lid",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Колко кръгчета · Проверка след време",
+      "en": "How many circles? · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. Разпознавам този капак и сред останалите в шкафа.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. I can recognise that lid among the others in the cabinet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-poppy-lid-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-poppy-lid-a-change",
+    "version": 1,
+    "family": "life-small-world-poppy-lid",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Колко кръгчета · След промяната",
+      "en": "How many circles? · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. Разпознавам този капак и сред останалите в шкафа.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. I can recognise that lid among the others in the cabinet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-poppy-lid-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-poppy-lid-b-keep",
+    "version": 1,
+    "family": "life-small-world-poppy-lid",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Колко кръгчета · Какво запазих",
+      "en": "How many circles? · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. Разпознавам този капак и сред останалите в шкафа.",
+          "en": "I wrote down what I could confirm and left the rest as a question. I can recognise that lid among the others in the cabinet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-poppy-lid-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-poppy-lid-b-share",
+    "version": 1,
+    "family": "life-small-world-poppy-lid",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Колко кръгчета · Следващият разговор",
+      "en": "How many circles? · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. Разпознавам този капак и сред останалите в шкафа.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. I can recognise that lid among the others in the cabinet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-poppy-lid-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-poppy-lid-c-return",
+    "version": 1,
+    "family": "life-small-world-poppy-lid",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Колко кръгчета · Развръзката",
+      "en": "How many circles? · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. Разпознавам този капак и сред останалите в шкафа.",
+          "en": "By then I could show someone where to look without spoiling the surprise. I can recognise that lid among the others in the cabinet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-poppy-lid-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-poppy-lid-day",
+    "version": 1,
+    "family": "life-small-world-poppy-lid-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Ниско чекмедже",
+      "en": "A low drawer"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чекмеджето хлопна, когато го натиснах с корем. Първо погледнах пръстите си.",
+          "en": "The drawer banged shut when I pushed it with my tummy. I looked at my fingers first."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-dirty-rabbit",
+    "version": 1,
+    "family": "life-small-world-dirty-rabbit",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Заекът от пране",
+      "en": "The rabbit in the wash"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Плюшеният заек излезе от прането по-светъл, а панделката му се скри.",
+          "en": "My stuffed rabbit came out of the wash lighter, with its ribbon missing."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Запази подробност",
+          "en": "Keep a detail"
+        },
+        "result": {
+          "bg": "Запазих една подробност, по която да позная случката.",
+          "en": "I kept one detail that would bring the moment back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи общ спомен",
+          "en": "Suggest a shared memory"
+        },
+        "result": {
+          "bg": "Поисках да чуя коя подробност другите биха запазили.",
+          "en": "I asked which detail the others would keep."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Преживей момента",
+          "en": "Enjoy the moment"
+        },
+        "result": {
+          "bg": "Минах през случката, без да прибирам нищо за спомен.",
+          "en": "I went through the moment without keeping a memento."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-dirty-rabbit-again",
+    "version": 1,
+    "family": "life-small-world-dirty-rabbit",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Заекът от пране · Нов опит",
+      "en": "The rabbit in the wash · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извадих запазеното, когато споменът вече беше избледнял. На старата снимка панделката беше вързана на крива фльонга.",
+          "en": "I took out what I'd kept once the memory had faded. In the old picture its ribbon was tied in a crooked bow."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави обяснение",
+          "en": "Add a note"
+        },
+        "result": {
+          "bg": "Прибавих обяснение откъде е запазеното.",
+          "en": "I added a note saying where it came from."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Направи друг спомен",
+          "en": "Make a new memento"
+        },
+        "result": {
+          "bg": "Използвах подробността като начало за нов спомен.",
+          "en": "I used the detail as the beginning of a new memory."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-dirty-rabbit",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-dirty-rabbit-talk",
+    "version": 1,
+    "family": "life-small-world-dirty-rabbit",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Заекът от пране · Друг поглед",
+      "en": "The rabbit in the wash · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попитах отново за общия спомен и историите ни се разминаха. От джоба на калъфката изпадна парченце жълт плат.",
+          "en": "I asked again about our shared memory, and our stories differed. A strip of yellow fabric fell out of the pillowcase pocket."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Съхранете и двете версии",
+          "en": "Keep both versions"
+        },
+        "result": {
+          "bg": "Оставихме двата разказа един до друг.",
+          "en": "We kept the two accounts side by side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Уговори лична граница",
+          "en": "Agree on a private part"
+        },
+        "result": {
+          "bg": "Уточнихме кое от случката искаме да остане само между нас.",
+          "en": "We agreed which part of the moment should stay between us."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-dirty-rabbit",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-dirty-rabbit-wait",
+    "version": 1,
+    "family": "life-small-world-dirty-rabbit",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Заекът от пране · Отложеното решение",
+      "en": "The rabbit in the wash · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чух описание на нещо подобно и случката ми се върна. Прибрах заека без украса. Ушите му ми стигаха, за да го позная.",
+          "en": "I heard a description of something similar and the moment came back to me. I put the rabbit away without decoration. The ears were enough to recognise it."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-dirty-rabbit",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-dirty-rabbit-a-check",
+    "version": 1,
+    "family": "life-small-world-dirty-rabbit",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Заекът от пране · Проверка след време",
+      "en": "The rabbit in the wash · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато споменът пак избледня, обяснението ме върна точно към тази случка. Жълтото парче остана до снимката, а заекът си остана мек.",
+          "en": "When the memory faded again, the note took me straight back to that moment. The yellow piece stayed with the photo and the rabbit stayed soft."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-dirty-rabbit-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-dirty-rabbit-a-change",
+    "version": 1,
+    "family": "life-small-world-dirty-rabbit",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Заекът от пране · След промяната",
+      "en": "The rabbit in the wash · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новият спомен вече имаше собствен разказ и можех да го отлича от първия. Жълтото парче остана до снимката, а заекът си остана мек.",
+          "en": "The new memory now had a story of its own. I could tell it apart from the first one. The yellow piece stayed with the photo and the rabbit stayed soft."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-dirty-rabbit-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-dirty-rabbit-b-keep",
+    "version": 1,
+    "family": "life-small-world-dirty-rabbit",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Заекът от пране · Какво запазих",
+      "en": "The rabbit in the wash · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След време и двата разказа още бяха там. Разликата се беше превърнала в любимата ми част. Жълтото парче остана до снимката, а заекът си остана мек.",
+          "en": "Both accounts were still there much later. The difference had become my favourite part. The yellow piece stayed with the photo and the rabbit stayed soft."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-dirty-rabbit-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-dirty-rabbit-b-share",
+    "version": 1,
+    "family": "life-small-world-dirty-rabbit",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Заекът от пране · Следващият разговор",
+      "en": "The rabbit in the wash · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато някой поиска да чуе цялата история, разказах само уговореното. Жълтото парче остана до снимката, а заекът си остана мек.",
+          "en": "When someone asked for the whole story, I told only what we'd agreed on. The yellow piece stayed with the photo and the rabbit stayed soft."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-dirty-rabbit-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-dirty-rabbit-c-return",
+    "version": 1,
+    "family": "life-small-world-dirty-rabbit",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Заекът от пране · Развръзката",
+      "en": "The rabbit in the wash · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът се появи отново, докато разказвах на човек, който тогава не беше там. Жълтото парче остана до снимката, а заекът си остана мек.",
+          "en": "The memory came back again as I told someone who hadn't been there. The yellow piece stayed with the photo and the rabbit stayed soft."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-dirty-rabbit-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-dirty-rabbit-day",
+    "version": 1,
+    "family": "life-small-world-dirty-rabbit-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Равен сапунен балон",
+      "en": "A flat soap bubble"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Един балон кацна на мокрото стъкло и се сплеска, преди да се пукне.",
+          "en": "A bubble landed on wet glass and flattened before it popped."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-upstairs-noise",
+    "version": 1,
+    "family": "life-small-world-upstairs-noise",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Кой тропа отгоре",
+      "en": "What is that tapping above?"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отгоре прозвучаха три къси удара и един дълъг.",
+          "en": "There were three short taps from above followed by a long one."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Погледни отблизо",
+          "en": "Look closely"
+        },
+        "result": {
+          "bg": "Приближих се, за да видя подробностите.",
+          "en": "I went closer to see the details."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай друг човек",
+          "en": "Ask someone"
+        },
+        "result": {
+          "bg": "Попитах какво се вижда от другата страна.",
+          "en": "I asked what it looked like from the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Остави го за после",
+          "en": "Leave it for later"
+        },
+        "result": {
+          "bg": "Запомних мястото и продължих.",
+          "en": "I remembered the spot and carried on."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-upstairs-noise-again",
+    "version": 1,
+    "family": "life-small-world-upstairs-noise",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Кой тропа отгоре · Нов опит",
+      "en": "What is that tapping above? · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Загледах се пак, когато имах повече време. От друга стая се чуваше само последният удар.",
+          "en": "I went back for a closer look when I had more time. In the other room I could only hear the last tap."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Очертай го",
+          "en": "Sketch it"
+        },
+        "result": {
+          "bg": "Направих малка скица, за да мога да сравня формата друг път.",
+          "en": "I made a small sketch so I could compare the shape another time."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Сравни две места",
+          "en": "Compare two places"
+        },
+        "result": {
+          "bg": "Погледнах как изглежда на две различни места.",
+          "en": "I looked at how it appeared in two different places."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-upstairs-noise",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-upstairs-noise-talk",
+    "version": 1,
+    "family": "life-small-world-upstairs-noise",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Кой тропа отгоре · Друг поглед",
+      "en": "What is that tapping above? · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В разговора излезе подробност, която преди ми убягваше. Във входа чух два удара от придвижена стълба.",
+          "en": "The conversation brought up something I would have struggled to notice on my own. In the hallway I heard the same two taps from a ladder being moved."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Провери разказа",
+          "en": "Check what you heard"
+        },
+        "result": {
+          "bg": "Потърсих откъде идва онова, което ми казаха.",
+          "en": "I looked for the source of what I had been told."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Виж заедно с другия",
+          "en": "Go and look together"
+        },
+        "result": {
+          "bg": "Отидохме да го видим заедно и забелязахме различни неща.",
+          "en": "We went to see it together and noticed different things."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-upstairs-noise",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-upstairs-noise-wait",
+    "version": 1,
+    "family": "life-small-world-upstairs-noise",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Кой тропа отгоре · Отложеното решение",
+      "en": "What is that tapping above? · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът изникна, когато минах отново оттам. Звукът пак спря, когато се заслушах.",
+          "en": "The memory came back when I passed that way again. The sound stopped again the moment I listened."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-upstairs-noise",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-upstairs-noise-a-check",
+    "version": 1,
+    "family": "life-small-world-upstairs-noise",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Кой тропа отгоре · Проверка след време",
+      "en": "What is that tapping above? · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Открих малката скица. По нея разпознах кое е останало на същото място. Най-лесно разпознавах ритъма, когато замлъкнеше телевизорът.",
+          "en": "I found the little sketch and used it to see which part was still in the same place. The rhythm was easiest to recognise when the TV went quiet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-upstairs-noise-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-upstairs-noise-a-change",
+    "version": 1,
+    "family": "life-small-world-upstairs-noise",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Кой тропа отгоре · След промяната",
+      "en": "What is that tapping above? · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С едното място се свиква лесно. Второто ми показа детайл, който преди приемах за даденост. Най-лесно разпознавах ритъма, когато замлъкнеше телевизорът.",
+          "en": "It was easy to get used to the first place. The second showed me a detail I'd taken for granted. The rhythm was easiest to recognise when the TV went quiet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-upstairs-noise-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-upstairs-noise-b-keep",
+    "version": 1,
+    "family": "life-small-world-upstairs-noise",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Кой тропа отгоре · Какво запазих",
+      "en": "What is that tapping above? · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Записах какво успях да потвърдя. Оставих останалото като въпрос. Най-лесно разпознавах ритъма, когато замлъкнеше телевизорът.",
+          "en": "I wrote down what I could confirm and left the rest as a question. The rhythm was easiest to recognise when the TV went quiet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-upstairs-noise-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-upstairs-noise-b-share",
+    "version": 1,
+    "family": "life-small-world-upstairs-noise",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Кой тропа отгоре · Следващият разговор",
+      "en": "What is that tapping above? · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След друг разговор разбрах, че всеки помни различната половина от онова, което видяхме заедно. Най-лесно разпознавах ритъма, когато замлъкнеше телевизорът.",
+          "en": "A later conversation made me realise we each remembered a different half of what we'd seen together. The rhythm was easiest to recognise when the TV went quiet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-upstairs-noise-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-upstairs-noise-c-return",
+    "version": 1,
+    "family": "life-small-world-upstairs-noise",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Кой тропа отгоре · Развръзката",
+      "en": "What is that tapping above? · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах откъде да започне търсенето и оставих изненадата за накрая. Най-лесно разпознавах ритъма, когато замлъкнеше телевизорът.",
+          "en": "By then I could show someone where to look without spoiling the surprise. The rhythm was easiest to recognise when the TV went quiet."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-upstairs-noise-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-upstairs-noise-day",
+    "version": 1,
+    "family": "life-small-world-upstairs-noise-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Сънен кран",
+      "en": "A sleepy tap"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една капка се задържа на крана толкова дълго, че престанах да я чакам.",
+          "en": "A drop hung on the tap so long I stopped waiting for it."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-drawers-map",
+    "version": 1,
+    "family": "life-small-world-drawers-map",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Какво има в шкафа",
+      "en": "What lives in the cupboard"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Направих си рисунка на три шкафа, за да помня кой се отваря трудно.",
+          "en": "I drew three cupboards so I'd remember which was hard to open."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Запази подробност",
+          "en": "Keep a detail"
+        },
+        "result": {
+          "bg": "Запазих една подробност, по която да позная случката.",
+          "en": "I kept one detail that would bring the moment back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Предложи общ спомен",
+          "en": "Suggest a shared memory"
+        },
+        "result": {
+          "bg": "Поисках да чуя коя подробност другите биха запазили.",
+          "en": "I asked which detail the others would keep."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Преживей момента",
+          "en": "Enjoy the moment"
+        },
+        "result": {
+          "bg": "Минах през случката, без да прибирам нищо за спомен.",
+          "en": "I went through the moment without keeping a memento."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-drawers-map-again",
+    "version": 1,
+    "family": "life-small-world-drawers-map",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Какво има в шкафа · Нов опит",
+      "en": "What lives in the cupboard · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Извадих запазеното, когато споменът вече беше избледнял. На схемата пропуснах шкафа под мивката.",
+          "en": "I took out what I'd kept once the memory had faded. The cupboard under the sink wasn't on my drawing."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Добави обяснение",
+          "en": "Add a note"
+        },
+        "result": {
+          "bg": "Прибавих обяснение откъде е запазеното.",
+          "en": "I added a note saying where it came from."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Направи друг спомен",
+          "en": "Make a new memento"
+        },
+        "result": {
+          "bg": "Използвах подробността като начало за нов спомен.",
+          "en": "I used the detail as the beginning of a new memory."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-drawers-map",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-drawers-map-talk",
+    "version": 1,
+    "family": "life-small-world-drawers-map",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Какво има в шкафа · Друг поглед",
+      "en": "What lives in the cupboard · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попитах отново за общия спомен и историите ни се разминаха. Всеки вкъщи нарича най-горното шкафче по различен начин.",
+          "en": "I asked again about our shared memory, and our stories differed. Everyone at home calls the top cupboard something different."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Съхранете и двете версии",
+          "en": "Keep both versions"
+        },
+        "result": {
+          "bg": "Оставихме двата разказа един до друг.",
+          "en": "We kept the two accounts side by side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Уговори лична граница",
+          "en": "Agree on a private part"
+        },
+        "result": {
+          "bg": "Уточнихме кое от случката искаме да остане само между нас.",
+          "en": "We agreed which part of the moment should stay between us."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-drawers-map",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-drawers-map-wait",
+    "version": 1,
+    "family": "life-small-world-drawers-map",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Какво има в шкафа · Отложеното решение",
+      "en": "What lives in the cupboard · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чух описание на нещо подобно и случката ми се върна. Докато търсех купа, познах шкафа по дръжката.",
+          "en": "I heard a description of something similar and the moment came back to me. While looking for a bowl I recognised the cupboard by its handle."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-drawers-map",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-drawers-map-a-check",
+    "version": 1,
+    "family": "life-small-world-drawers-map",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Какво има в шкафа · Проверка след време",
+      "en": "What lives in the cupboard · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато споменът пак избледня, обяснението ме върна точно към тази случка. Чертежът вече включваше и стъпалцето, с което стигам най-горе.",
+          "en": "When the memory faded again, the note took me straight back to that moment. The drawing now included the step I use to reach the top shelf."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-drawers-map-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-drawers-map-a-change",
+    "version": 1,
+    "family": "life-small-world-drawers-map",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Какво има в шкафа · След промяната",
+      "en": "What lives in the cupboard · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Новият спомен вече имаше собствен разказ и можех да го отлича от първия. Чертежът вече включваше и стъпалцето, с което стигам най-горе.",
+          "en": "The new memory now had a story of its own. I could tell it apart from the first one. The drawing now included the step I use to reach the top shelf."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-drawers-map-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-drawers-map-b-keep",
+    "version": 1,
+    "family": "life-small-world-drawers-map",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Какво има в шкафа · Какво запазих",
+      "en": "What lives in the cupboard · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След време и двата разказа още бяха там. Разликата се беше превърнала в любимата ми част. Чертежът вече включваше и стъпалцето, с което стигам най-горе.",
+          "en": "Both accounts were still there much later. The difference had become my favourite part. The drawing now included the step I use to reach the top shelf."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-drawers-map-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-drawers-map-b-share",
+    "version": 1,
+    "family": "life-small-world-drawers-map",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Какво има в шкафа · Следващият разговор",
+      "en": "What lives in the cupboard · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато някой поиска да чуе цялата история, разказах само уговореното. Чертежът вече включваше и стъпалцето, с което стигам най-горе.",
+          "en": "When someone asked for the whole story, I told only what we'd agreed on. The drawing now included the step I use to reach the top shelf."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-drawers-map-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-drawers-map-c-return",
+    "version": 1,
+    "family": "life-small-world-drawers-map",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Какво има в шкафа · Развръзката",
+      "en": "What lives in the cupboard · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Споменът се появи отново, докато разказвах на човек, който тогава не беше там. Чертежът вече включваше и стъпалцето, с което стигам най-горе.",
+          "en": "The memory came back again as I told someone who hadn't been there. The drawing now included the step I use to reach the top shelf."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-drawers-map-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-drawers-map-day",
+    "version": 1,
+    "family": "life-small-world-drawers-map-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Картинка в шепа",
+      "en": "A picture in my hand"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сгънах картинката така, че да се вижда само окото на кучето.",
+          "en": "I folded the picture so only the dog's eye showed."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  },
+  {
+    "id": "life-small-world-spoon-size",
+    "version": 1,
+    "family": "life-small-world-spoon-size",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Неравни лъжици",
+      "en": "Uneven spoons"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Същата купа с топчета изглеждаше пълна с малка лъжица и празна с голяма.",
+          "en": "The same bowl of beads looked full with a small spoon and empty with a big one."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери разликата",
+          "en": "Check the difference"
+        },
+        "result": {
+          "bg": "Сравних двете възможности, преди да реша.",
+          "en": "I compared the two options before choosing."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Попитай за чужд опит",
+          "en": "Ask what someone else tried"
+        },
+        "result": {
+          "bg": "Попитах как изглежда решението, след като вече е изпробвано.",
+          "en": "I asked what that choice looked like after being tried."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "bg": "Запази сегашния вариант",
+          "en": "Keep the current option"
+        },
+        "result": {
+          "bg": "Продължих със сегашния вариант, докато ми върши работа.",
+          "en": "I kept using the current option for as long as it worked."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.04
+  },
+  {
+    "id": "life-small-world-spoon-size-again",
+    "version": 1,
+    "family": "life-small-world-spoon-size",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Неравни лъжици · Нов опит",
+      "en": "Uneven spoons · A second attempt"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия избор проверих дали първата разлика още има значение. Малката лъжица се пълнеше до ръба без топчетата да падат.",
+          "en": "At the next decision I checked whether the first difference still mattered. The small spoon filled to the brim without beads falling out."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Вземи предвид времето",
+          "en": "Factor in your time"
+        },
+        "result": {
+          "bg": "Включих времето си в сравняването.",
+          "en": "I counted my time as part of the comparison."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Провери едно изискване",
+          "en": "Check one requirement"
+        },
+        "result": {
+          "bg": "Отделих най-важното изискване и проверих само него.",
+          "en": "I singled out what mattered most and checked just that."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-spoon-size",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-spoon-size-talk",
+    "version": 1,
+    "family": "life-small-world-spoon-size",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Неравни лъжици · Друг поглед",
+      "en": "Uneven spoons · Another view"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Чуждият опит се оказа полезен точно в момента, в който моят свърши. Голямата лъжица изгребваше и от дъното.",
+          "en": "Someone else's experience helped at exactly the point where mine ran out. The big spoon could scoop from the bottom as well."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Опитай евтината проба",
+          "en": "Run the inexpensive trial"
+        },
+        "result": {
+          "bg": "Първо изпробвах най-малката възможна промяна.",
+          "en": "I tried the smallest possible change first."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Опиши кога не върши работа",
+          "en": "Note when it doesn't work"
+        },
+        "result": {
+          "bg": "Записах в кой случай чуждият опит не съвпада с моя.",
+          "en": "I wrote down where my own experience differed from what I'd been told."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-spoon-size",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-spoon-size-wait",
+    "version": 1,
+    "family": "life-small-world-spoon-size",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Неравни лъжици · Отложеното решение",
+      "en": "Uneven spoons · The deferred decision"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сегашният вариант издържа по-дълго, отколкото очаквах. Отделих една лъжица, която не се клатеше, когато я оставя.",
+          "en": "The current option lasted longer than I'd expected. I put aside a spoon that didn't wobble when I set it down."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "try",
+        "label": {
+          "bg": "Върни се към въпроса",
+          "en": "Return to the question"
+        },
+        "result": {
+          "bg": "Проверих отново какво мога да направя в новата ситуация.",
+          "en": "I looked again at what I could do in the new situation."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "leave",
+        "label": {
+          "bg": "Продължи нататък",
+          "en": "Move on"
+        },
+        "result": {
+          "bg": "Оставих случката като спомен и се заех с друго.",
+          "en": "I left it as a memory and turned to something else."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-spoon-size",
+      "choiceId": "c",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-spoon-size-a-check",
+    "version": 1,
+    "family": "life-small-world-spoon-size",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Неравни лъжици · Проверка след време",
+      "en": "Uneven spoons · A later check"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато денят ми стана по-натоварен, сравнението по време натежа. И двете лъжици намериха работа при следващата игра.",
+          "en": "When my day got busier, the time comparison mattered more. Both spoons found a use in the next game."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-spoon-size-again",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-spoon-size-a-change",
+    "version": 1,
+    "family": "life-small-world-spoon-size",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Неравни лъжици · След промяната",
+      "en": "Uneven spoons · After the change"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Първото изискване се оказа достатъчно, за да изключа една от възможностите. И двете лъжици намериха работа при следващата игра.",
+          "en": "The first requirement was enough to rule out one of the options. Both spoons found a use in the next game."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-spoon-size-again",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-spoon-size-b-keep",
+    "version": 1,
+    "family": "life-small-world-spoon-size",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Неравни лъжици · Какво запазих",
+      "en": "Uneven spoons · What I kept"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малката промяна ми показа скрит разход, преди да се обвържа с голямата. И двете лъжици намериха работа при следващата игра.",
+          "en": "The small change exposed a hidden cost before I committed to the larger one. Both spoons found a use in the next game."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-spoon-size-talk",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-spoon-size-b-share",
+    "version": 1,
+    "family": "life-small-world-spoon-size",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Неравни лъжици · Следващият разговор",
+      "en": "Uneven spoons · The next conversation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "По-късно предадох нататък и уточнението кога този съвет не помага. И двете лъжици намериха работа при следващата игра.",
+          "en": "Later I passed the advice on together with the circumstances when it wouldn't help. Both spoons found a use in the next game."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-spoon-size-talk",
+      "choiceId": "leave",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-spoon-size-c-return",
+    "version": 1,
+    "family": "life-small-world-spoon-size",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Неравни лъжици · Развръзката",
+      "en": "Uneven spoons · The outcome"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Смених варианта едва когато установих кое вече не ми върши работа. И двете лъжици намериха работа при следващата игра.",
+          "en": "I changed options only when I could say what no longer worked for me. Both spoons found a use in the next game."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "life-small-world-spoon-size-wait",
+      "choiceId": "try",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "tone": "warm",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.15
+  },
+  {
+    "id": "life-small-world-spoon-size-day",
+    "version": 1,
+    "family": "life-small-world-spoon-size-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Дълбоки джобове",
+      "en": "Deep pockets"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "За първи път влезе цялата ми длан в джоба на якето.",
+          "en": "My whole hand fitted in my coat pocket for the first time."
+        }
+      }
+    ],
+    "tone": "neutral",
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95
+  }
+]

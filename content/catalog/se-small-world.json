@@ -1,0 +1,2012 @@
+[
+  {
+    "id": "se-small-world-chalk-door",
+    "version": 1,
+    "family": "se-small-world-chalk-door",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Врата на земята",
+      "en": "A door on the ground"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Начертах врата с тебешир. От другата страна имаше локва.",
+          "en": "I drew a chalk door. There was a puddle on the other side."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Нарисувай праг",
+          "en": "Draw a step"
+        },
+        "result": {
+          "bg": "Добавих праг от сухата страна.",
+          "en": "I added a step on the dry side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Направи прозорец",
+          "en": "Make a window"
+        },
+        "result": {
+          "bg": "Сложих прозорец така, че да се вижда локвата.",
+          "en": "I put in a window overlooking the puddle."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.05,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-chalk-door-return",
+    "version": 1,
+    "family": "se-small-world-chalk-door",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Нова къща",
+      "en": "A new house"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дъждът изтри вратата. Начертах къща около мястото, където беше прагът.",
+          "en": "The rain erased the door. I drew a house around the place where the step had been."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-chalk-door",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-chalk-door-other",
+    "version": 1,
+    "family": "se-small-world-chalk-door",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 12,
+    "title": {
+      "bg": "Облаче в прозореца",
+      "en": "A cloud in the window"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При следващия дъжд истинско облаче се отрази точно в нарисувания прозорец.",
+          "en": "When it rained again, a real cloud appeared in my drawn window."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-chalk-door",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-chalk-door-later",
+    "version": 1,
+    "family": "se-small-world-chalk-door",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Тебеширена карта",
+      "en": "A chalk map"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Показах на едно дете къде е била първата врата. Направихме карта към нея.",
+          "en": "I showed another child where the first door had been. We made a map to it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-chalk-door-return",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-chalk-door-day",
+    "version": 1,
+    "family": "se-small-world-chalk-door-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Слънчево петно",
+      "en": "A patch of sun"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Местех стола след слънчевото петно, докато стигна до стената.",
+          "en": "I moved the chair after a patch of sun until it reached the wall."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "neutral"
+  },
+  {
+    "id": "se-small-world-chalk-door-moment",
+    "version": 1,
+    "family": "se-small-world-chalk-door-moment",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Обувки наобратно",
+      "en": "Shoes the wrong way"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Обърках обувките и вървях така до входната врата. Там пръстите ми ме издадоха.",
+          "en": "I wore my shoes the wrong way round as far as the front door. My toes gave me away."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-quiet-drum",
+    "version": 1,
+    "family": "se-small-world-quiet-drum",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Тих барабан",
+      "en": "A quiet drum"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Намерих празна кутия, която дрънчеше като барабан. Навън още беше рано.",
+          "en": "I found an empty box that rattled like a drum. It was still early outside."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Сложи кърпа",
+          "en": "Put a cloth over it"
+        },
+        "result": {
+          "bg": "Под кърпата барабанът зазвуча като туптене.",
+          "en": "Under the cloth, the drum sounded like a heartbeat."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Изнеси го навън",
+          "en": "Take it outside"
+        },
+        "result": {
+          "bg": "Почуках навън, където звукът се върна от стената.",
+          "en": "I tapped outside and the sound bounced off the wall."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.05,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-quiet-drum-return",
+    "version": 1,
+    "family": "se-small-world-quiet-drum",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Ритъм за приспиване",
+      "en": "A bedtime rhythm"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Опитах отново тихия звук с кърпата. Този път го направих, за да приспя плюшеното мече.",
+          "en": "I tried the quiet cloth sound again. This time I used it to put my teddy to sleep."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-quiet-drum",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-quiet-drum-other",
+    "version": 1,
+    "family": "se-small-world-quiet-drum",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 12,
+    "title": {
+      "bg": "Ехо и отговор",
+      "en": "Echo and answer"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Върнах се при стената с кутията. От отсрещния прозорец някой ми отвърна с два удара по перваза.",
+          "en": "I took the box back to the wall. Someone at the opposite window answered with two taps on the sill."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-quiet-drum",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-quiet-drum-later",
+    "version": 1,
+    "family": "se-small-world-quiet-drum",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Чува се и тихо",
+      "en": "Quiet can carry"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Едно дете ми подаде молив да свирим заедно тихия ритъм. Сложихме два различни предмета под кърпата.",
+          "en": "Another child handed me a pencil to play the quiet rhythm together. We put two different objects under the cloth."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-quiet-drum-return",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-quiet-drum-day",
+    "version": 1,
+    "family": "se-small-world-quiet-drum-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Под масата",
+      "en": "Under the table"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пуснах капачка под масата. Когато я намерих, видях как под столовете се крият трохите.",
+          "en": "I dropped a lid under the table. Looking for it showed me where crumbs hide under chairs."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "neutral"
+  },
+  {
+    "id": "se-small-world-quiet-drum-moment",
+    "version": 1,
+    "family": "se-small-world-quiet-drum-moment",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Катарама",
+      "en": "A buckle"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Успях да закопчея катарамата. Половин час ходих с раничката вкъщи.",
+          "en": "I managed to fasten the buckle. I wore my little backpack indoors for half an hour."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-pear-bite",
+    "version": 1,
+    "family": "se-small-world-pear-bite",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Петънце по крушата",
+      "en": "A mark on the pear"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В купата една круша имаше тъмно петънце, което приличаше на око.",
+          "en": "One pear in the bowl had a dark mark that looked like an eye."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Завърти крушата",
+          "en": "Turn the pear"
+        },
+        "result": {
+          "bg": "Обърнах я и от другата страна видях още едно око.",
+          "en": "I turned it over and saw a second eye on the other side."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Покажи петънцето",
+          "en": "Show the mark"
+        },
+        "result": {
+          "bg": "Посочих го, а възрастният до мен изряза малко натъртено парче.",
+          "en": "I pointed it out, and the grown-up beside me cut away a small bruised piece."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.05,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-pear-bite-return",
+    "version": 1,
+    "family": "se-small-world-pear-bite",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Лица по чашите",
+      "en": "Faces on cups"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Двете петънца ме подсетиха да нарисувам очи на хартиените чаши. Сложих дръжките за носове.",
+          "en": "The two marks gave me the idea to draw eyes on paper cups. I used the handles as noses."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-pear-bite",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-pear-bite-other",
+    "version": 1,
+    "family": "se-small-world-pear-bite",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 12,
+    "title": {
+      "bg": "Коя част става",
+      "en": "The edible part"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При друга натъртена круша поисках пак да видя кое парче остава. Опитах здравата половина.",
+          "en": "With another bruised pear I asked again which part could be kept. I tasted the good half."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-pear-bite",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-pear-bite-later",
+    "version": 1,
+    "family": "se-small-world-pear-bite",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Чашата без лице",
+      "en": "The cup with no face"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една от чашите се смачка. Прерисувах лицето ѝ върху празното място на рисунката си.",
+          "en": "One of the cups got crushed. I drew its face again in a blank spot on my picture."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-pear-bite-return",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-pear-bite-day",
+    "version": 1,
+    "family": "se-small-world-pear-bite-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Шумното фиде",
+      "en": "Noisy noodles"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Изсмуках едно фиде и то ми пръсна супа по брадичката.",
+          "en": "I slurped a noodle and it splashed soup onto my chin."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "neutral"
+  },
+  {
+    "id": "se-small-world-pear-bite-moment",
+    "version": 1,
+    "family": "se-small-world-pear-bite-moment",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Дъно на купата",
+      "en": "The bottom of the bowl"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На дъното на купата имаше нарисувана рибка. Появи се чак след последната лъжица.",
+          "en": "A little fish was painted on the bowl. It only appeared after the last spoonful."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-buttons-road",
+    "version": 1,
+    "family": "se-small-world-buttons-road",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Път от копчета",
+      "en": "A road of buttons"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една кутия с копчета се разсипа. Голямото зелено копче се спря само.",
+          "en": "A tin of buttons spilled. The big green button stopped all by itself."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Направи път",
+          "en": "Build a road"
+        },
+        "result": {
+          "bg": "Наредих малките копчета до зеленото като път за количка.",
+          "en": "I lined up the small buttons against the green one to make a road for a toy car."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Прибери ги по големина",
+          "en": "Sort them by size"
+        },
+        "result": {
+          "bg": "Малките прибрах отпред, големите отзад.",
+          "en": "I put small ones in front and big ones at the back."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.05,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-buttons-road-return",
+    "version": 1,
+    "family": "se-small-world-buttons-road",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Мост от капачка",
+      "en": "A bottle-cap bridge"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Количката пак заседна там, където пътят свършваше. Сложих капачка като мост.",
+          "en": "The toy car got stuck again at the end of the road. I added a bottle cap as a bridge."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-buttons-road",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-buttons-road-other",
+    "version": 1,
+    "family": "se-small-world-buttons-road",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 12,
+    "title": {
+      "bg": "Липсва копче",
+      "en": "A missing button"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На палтото ми липсваше копче. От сортираната кутия намерихме едно със същия размер.",
+          "en": "A button was missing from my coat. We found one the right size in the sorted tin."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-buttons-road",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-buttons-road-later",
+    "version": 1,
+    "family": "se-small-world-buttons-road",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Обходен път",
+      "en": "A detour"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Капачката се оказа много висока за новата ми количка. Пътят вече минаваше покрай моста.",
+          "en": "The cap was too tall for my new toy car. The road went around the bridge this time."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-buttons-road-return",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-buttons-road-day",
+    "version": 1,
+    "family": "se-small-world-buttons-road-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Семка в ръкава",
+      "en": "A seed in my sleeve"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В маншета си открих слънчогледова семка. Не можах да си спомня как е стигнала дотам.",
+          "en": "I found a sunflower seed in my cuff. I couldn't remember how it got there."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "neutral"
+  },
+  {
+    "id": "se-small-world-buttons-road-moment",
+    "version": 1,
+    "family": "se-small-world-buttons-road-moment",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Една ръкавица",
+      "en": "One glove"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С една ръкавица носех купичката по-уверено. После открих и другата в качулката.",
+          "en": "With one glove on I carried my bowl more confidently. I found the other glove in my hood."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-pillow-hill",
+    "version": 1,
+    "family": "se-small-world-pillow-hill",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Хълм в леглото",
+      "en": "A hill on the bed"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Под одеялото имаше хълм. Можех да го заобиколя с пръст.",
+          "en": "There was a hill under the blanket. I could trace a circle around it with my finger."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Провери какво е",
+          "en": "See what it is"
+        },
+        "result": {
+          "bg": "Под одеялото се беше пъхнала сгъната възглавница.",
+          "en": "A folded pillow had ended up under the blanket."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Измисли име",
+          "en": "Give it a name"
+        },
+        "result": {
+          "bg": "Нарекох хълма Голямата гънка.",
+          "en": "I called the hill Big Fold."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.05,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-pillow-hill-return",
+    "version": 1,
+    "family": "se-small-world-pillow-hill",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Пещера от калъфка",
+      "en": "A pillowcase cave"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "От сгънатата възглавница направих пещера. Калъфката стана входът.",
+          "en": "I turned the folded pillow into a cave. The pillowcase became the entrance."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-pillow-hill",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-pillow-hill-other",
+    "version": 1,
+    "family": "se-small-world-pillow-hill",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 12,
+    "title": {
+      "bg": "Карта на гънките",
+      "en": "A map of folds"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Голямата гънка получи съседно било, когато преместих другото одеяло. Нарисувах и двете.",
+          "en": "Big Fold got a neighbouring ridge when I moved another blanket. I drew both."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-pillow-hill",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-pillow-hill-later",
+    "version": 1,
+    "family": "se-small-world-pillow-hill",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Пещера за книжка",
+      "en": "A cave for a book"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пренаредих пещерата, за да има място да чета книжка с картинки вътре.",
+          "en": "I rearranged the cave so I could look through a picture book inside."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-pillow-hill-return",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-pillow-hill-day",
+    "version": 1,
+    "family": "se-small-world-pillow-hill-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Ревът на сифона",
+      "en": "The drain's roar"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Отпуших ваната. Когато водата изчезна, сифонът изръмжа за последно.",
+          "en": "I pulled the plug. After the water drained away, it gave a final growl."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "neutral"
+  },
+  {
+    "id": "se-small-world-pillow-hill-moment",
+    "version": 1,
+    "family": "se-small-world-pillow-hill-moment",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Райета",
+      "en": "Stripes"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Дръпнах пердето и райетата от щорите се преместиха от носа ми върху дървения под.",
+          "en": "I pulled the curtain and the stripes from the blinds moved from my nose to the wooden floor."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-paper-pond",
+    "version": 1,
+    "family": "se-small-world-paper-pond",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Лодка на сухо",
+      "en": "A boat on dry land"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Хартиената ми лодка се наклони още на масата. Едното ръбче беше по-високо.",
+          "en": "My paper boat tilted while it was still on the table. One edge was higher."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Прегъни ръба",
+          "en": "Refold the edge"
+        },
+        "result": {
+          "bg": "Натиснах високия ръб с пръст, докато се изравни.",
+          "en": "I pressed the high edge with my finger until it levelled out."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Остави я наклонена",
+          "en": "Leave it tilted"
+        },
+        "result": {
+          "bg": "От наклонената страна нарисувах прозорче.",
+          "en": "I drew a little window on the tilted side."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.05,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-paper-pond-return",
+    "version": 1,
+    "family": "se-small-world-paper-pond",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Плуваща проба",
+      "en": "First float"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В леген пуснах лодка със същия изравнен ръб. Тя издържа, докато хартията не омекна.",
+          "en": "I floated a boat with the same level edge in a basin. It lasted until the paper got soft."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-paper-pond",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-paper-pond-other",
+    "version": 1,
+    "family": "se-small-world-paper-pond",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 12,
+    "title": {
+      "bg": "Лодка за витрина",
+      "en": "A boat for a window"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "До лодката с прозорчето сложих син лист. От улицата се виждаше само платното.",
+          "en": "I set a blue sheet behind the boat with the window. Only the sail was visible from the street."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-paper-pond",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-paper-pond-later",
+    "version": 1,
+    "family": "se-small-world-paper-pond",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Корпус от корк",
+      "en": "A cork hull"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Сетих се за мократа хартия и поставих следващото платно върху коркова тапа.",
+          "en": "I remembered the wet paper and set the next sail on a cork."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-paper-pond-return",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-paper-pond-day",
+    "version": 1,
+    "family": "se-small-world-paper-pond-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Писмо в сгъвка",
+      "en": "A folded letter"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пъхнах листче в сгъвката на салфетка. После забравих на кое място на масата беше.",
+          "en": "I tucked a note into a folded napkin. Then I forgot which place at the table it was at."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "neutral"
+  },
+  {
+    "id": "se-small-world-paper-pond-moment",
+    "version": 1,
+    "family": "se-small-world-paper-pond-moment",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Оранжеви пръсти",
+      "en": "Orange fingers"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След като обелих мандарина, по пръстите ми остана миризма чак до вечеря.",
+          "en": "My fingers still smelled of tangerine at dinner after I peeled one."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-missing-red",
+    "version": 1,
+    "family": "se-small-world-missing-red",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Къде е червеният",
+      "en": "Where is the red one?"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Червеният пастел липсваше, а покривът на рисунка ми беше готов само наполовина.",
+          "en": "The red crayon was missing, and only half the roof in my picture was done."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Смени цвета",
+          "en": "Change the colour"
+        },
+        "result": {
+          "bg": "Довърших покрива с жълто и стана като половин слънце.",
+          "en": "I finished the roof in yellow. It looked like half a sun."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Потърси под шкафа",
+          "en": "Look under the cabinet"
+        },
+        "result": {
+          "bg": "Пастелът беше до топче прах, където стигах само с линийка.",
+          "en": "The crayon lay by a dust bunny I could only reach with a ruler."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.05,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-missing-red-return",
+    "version": 1,
+    "family": "se-small-world-missing-red",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Къща за залеза",
+      "en": "A house for sunset"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Запазих жълто-червения покрив и нарисувах вечерно небе около него.",
+          "en": "I kept the yellow-and-red roof and drew an evening sky around it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-missing-red",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-missing-red-other",
+    "version": 1,
+    "family": "se-small-world-missing-red",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 12,
+    "title": {
+      "bg": "Държач за пастели",
+      "en": "A crayon holder"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След като още един пастел избяга под шкафа, прибрах останалите в плитка кутия.",
+          "en": "When another crayon rolled under the cabinet, I put the others in a shallow box."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-missing-red",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-missing-red-later",
+    "version": 1,
+    "family": "se-small-world-missing-red",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Първата рисунка на таблото",
+      "en": "The first picture on the board"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Закачих къщата със залеза на табло и до нея поставих първата си нощна рисунка.",
+          "en": "I pinned the sunset house to a board and put my first night picture next to it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-missing-red-return",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-missing-red-day",
+    "version": 1,
+    "family": "se-small-world-missing-red-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Стъпки в снега",
+      "en": "Footprints in snow"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Поставих обувката си в нечия голяма следа. Остана място и за още един крак.",
+          "en": "I set my shoe in somebody's big footprint. There was room for another foot in it."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "neutral"
+  },
+  {
+    "id": "se-small-world-missing-red-moment",
+    "version": 1,
+    "family": "se-small-world-missing-red-moment",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Молив и тиксо",
+      "en": "A pencil and tape"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Тиксото се залепи за молива. Докато го развия, си направих дръжка с лъскави пръстени.",
+          "en": "Tape stuck to my pencil. By the time I unwound it, I'd made a grip with shiny rings."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-towel-tail",
+    "version": 1,
+    "family": "se-small-world-towel-tail",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Опашка от кърпа",
+      "en": "A towel tail"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Единият край на кърпата се измъкна и се влачеше след мен като опашка.",
+          "en": "One end of the towel came loose and trailed after me like a tail."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Преметни я по друг начин",
+          "en": "Wrap it differently"
+        },
+        "result": {
+          "bg": "Опашката изчезна, но единият ми лакът остана навън.",
+          "en": "The tail disappeared, but one elbow stuck out."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Изиграй животно",
+          "en": "Pretend to be an animal"
+        },
+        "result": {
+          "bg": "С кърпата стигнах до вратата на четири крака.",
+          "en": "I crawled to the door on all fours with the towel on."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.05,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-towel-tail-return",
+    "version": 1,
+    "family": "se-small-world-towel-tail",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Кърпа с два края",
+      "en": "A towel with two ends"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Вече знаех как да прибирам края. Този път оставих краката си свободни, за да слизам по стъпалото.",
+          "en": "I knew how to tuck in the end. This time I left my feet free to step down."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-towel-tail",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-towel-tail-other",
+    "version": 1,
+    "family": "se-small-world-towel-tail",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 12,
+    "title": {
+      "bg": "Изчезналото животно",
+      "en": "The missing animal"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Опашката се измокри. Докато кърпата съхнеше, нарисувах животното, от играта.",
+          "en": "The tail got wet. While the towel dried, I drew the animal I'd been pretending to be."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-towel-tail",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-towel-tail-later",
+    "version": 1,
+    "family": "se-small-world-towel-tail",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Чанта без възел",
+      "en": "A bag without a knot"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Пренесох мокрите играчки в самата кърпа. Двата прибрани края направиха джоб.",
+          "en": "I carried the wet toys in the towel itself. The two tucked ends made a pocket."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-towel-tail-return",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-towel-tail-day",
+    "version": 1,
+    "family": "se-small-world-towel-tail-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Плескане",
+      "en": "A splash"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Малко вода се плъзна по плочките, преди да видя, че държа чашката наклонена.",
+          "en": "A little water slid across the tiles before I realised I was holding the cup at an angle."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "neutral"
+  },
+  {
+    "id": "se-small-world-towel-tail-moment",
+    "version": 1,
+    "family": "se-small-world-towel-tail-moment",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Сапунена ръка",
+      "en": "A soapy hand"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Изпуснах сапуна два пъти. Третия път го сложих направо върху гъбата.",
+          "en": "I dropped the soap twice. The third time I put it straight onto the sponge."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-clock-night",
+    "version": 1,
+    "family": "se-small-world-clock-night",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Светещите числа",
+      "en": "The glowing numbers"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Числата на часовника светеха през нощта. Две от тях се смениха, докато ги гледах.",
+          "en": "The clock numbers glowed at night. Two of them changed while I watched."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Познай следващото число",
+          "en": "Guess the next number"
+        },
+        "result": {
+          "bg": "Уцелих последната цифра, но останалите ме изненадаха.",
+          "en": "I guessed the last digit, but the others surprised me."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Обърни часовника",
+          "en": "Turn the clock around"
+        },
+        "result": {
+          "bg": "По стената остана само бледа светлина.",
+          "en": "Only a faint glow remained on the wall."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.05,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-clock-night-return",
+    "version": 1,
+    "family": "se-small-world-clock-night",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Капка по капка",
+      "en": "One drop at a time"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Броенето на цифрите ми помогна да изчакам, докато капещата чешма спре. Някои числа прескочих.",
+          "en": "Counting the digits helped me wait for the dripping tap to stop. I skipped some numbers."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-clock-night",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-clock-night-other",
+    "version": 1,
+    "family": "se-small-world-clock-night",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 12,
+    "title": {
+      "bg": "Светло на пода",
+      "en": "Light on the floor"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Обърнах часовника към пода. По светлинката открих къде бяха пантофите ми.",
+          "en": "I turned the clock towards the floor. The light showed me where my slippers were."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-clock-night",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-clock-night-later",
+    "version": 1,
+    "family": "se-small-world-clock-night",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Моята половин минута",
+      "en": "My half-minute"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Опитах да преброя половин минута наум и проверих колко близо съм по часовника.",
+          "en": "I tried to count half a minute in my head and checked the clock to see how close I was."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-clock-night-return",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-clock-night-day",
+    "version": 1,
+    "family": "se-small-world-clock-night-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Скърцаща дъска",
+      "en": "The creaky board"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Намерих дъската, която скърца. Заобиколих я и стъпих на още по-шумна.",
+          "en": "I found the floorboard that creaks. I stepped around it onto an even louder one."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "neutral"
+  },
+  {
+    "id": "se-small-world-clock-night-moment",
+    "version": 1,
+    "family": "se-small-world-clock-night-moment",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Шепа тишина",
+      "en": "A handful of quiet"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "След като спря вентилаторът, чух хартията на съседната страница да се плъзга.",
+          "en": "After the fan stopped, I heard someone turn the page beside me."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-moth-lamp",
+    "version": 1,
+    "family": "se-small-world-moth-lamp",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Сянка с криле",
+      "en": "A winged shadow"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Една вечер край лампата прелетя нощна пеперуда. Сянката ѝ стигна почти до тавана.",
+          "en": "A moth flew past the lamp one evening. Its shadow reached almost to the ceiling."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "label": {
+          "bg": "Проследи сянката",
+          "en": "Follow the shadow"
+        },
+        "result": {
+          "bg": "Сянката се смали, когато пеперудата се отдалечи от лампата.",
+          "en": "The shadow shrank when the moth moved away from the lamp."
+        },
+        "effect": {
+          "stats": {
+            "joy": 1
+          }
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "bg": "Отдръпни се",
+          "en": "Move away"
+        },
+        "result": {
+          "bg": "Направих място край отворения прозорец и пеперудата излетя.",
+          "en": "I left room by the open window and the moth flew out."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.05,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-moth-lamp-return",
+    "version": 1,
+    "family": "se-small-world-moth-lamp",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 11,
+    "title": {
+      "bg": "Фенер и пръсти",
+      "en": "Torch and fingers"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "С фенерче проверих дали моите пръсти също стават огромни по стената.",
+          "en": "I used a torch to see whether my fingers could grow enormous on the wall too."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-moth-lamp",
+      "choiceId": "a",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-moth-lamp-other",
+    "version": 1,
+    "family": "se-small-world-moth-lamp",
+    "topic": "early-years",
+    "minAge": 3,
+    "maxAge": 12,
+    "title": {
+      "bg": "Гост отвън",
+      "en": "A visitor from outside"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Когато пак видях пеперуда до прозореца, оставих пътя свободен от самото начало.",
+          "en": "When I saw another moth by the window, I kept the way clear from the start."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-moth-lamp",
+      "choiceId": "b",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-moth-lamp-later",
+    "version": 1,
+    "family": "se-small-world-moth-lamp",
+    "topic": "early-years",
+    "minAge": 4,
+    "maxAge": 12,
+    "title": {
+      "bg": "Дългите уши",
+      "en": "Long ears"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Съединих пръстите си така, че на стената се появи заек. Време беше някой да го хване.",
+          "en": "I arranged my fingers so a rabbit appeared on the wall. It was time for someone to catch it."
+        }
+      }
+    ],
+    "after": {
+      "eventId": "se-small-world-moth-lamp-return",
+      "minYears": 1,
+      "maxYears": 3
+    },
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 1.4,
+    "tone": "warm"
+  },
+  {
+    "id": "se-small-world-moth-lamp-day",
+    "version": 1,
+    "family": "se-small-world-moth-lamp-day",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Лепенка с ъгъл",
+      "en": "A sticker with a corner"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Опитах да отлепя стикер. Едно ъгълче остана на ръката ми, като рисунка.",
+          "en": "I tried to peel off a sticker. A corner stayed on my hand as if I'd drawn it there."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "neutral"
+  },
+  {
+    "id": "se-small-world-moth-lamp-moment",
+    "version": 1,
+    "family": "se-small-world-moth-lamp-moment",
+    "topic": "early-years",
+    "minAge": 2,
+    "maxAge": 6,
+    "title": {
+      "bg": "Цифра на стената",
+      "en": "A number on the wall"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Видях цифра в пукнатината на мазилката. Когато си наклоних главата, стана клюн.",
+          "en": "I spotted a number in a crack in the plaster. When I tilted my head, it looked like a beak."
+        }
+      }
+    ],
+    "cooldownYears": 8,
+    "maxPerLife": 1,
+    "weight": 0.95,
+    "tone": "warm"
+  }
+]

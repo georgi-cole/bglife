@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { newProfileLife, startCareerLife, playYear, decodeSave, encodeSave } from '../src/engine.ts';
+import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
+import { MAX_AGE, newProfileLife, startCareerLife, playYear, decodeSave, encodeSave } from '../src/engine.ts';
 import { automaticAppearance } from '../src/lifeProfile.ts';
 import { cityIds } from '../src/cities.ts';
 import { relativesOf } from '../src/birthFamily.ts';
@@ -87,19 +89,24 @@ export function simulationGateFailures(report) {
   return failures;
 }
 
-/** Deterministic reachability cohorts; these are not population probabilities. */
-export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POLICIES.map(policy => policy.id), maxTurns = 300,
-  requirePolicyTargets = lives >= 25, requireOriginal28 = lives >= 250 && ORIGINAL_CONTENT_PLAY_POLICY_IDS.every(id => policies.includes(id)),
-  outputDir = join(REPO_ROOT, 'content-dist'), reportDir = join(REPO_ROOT, 'content-reports') } = {}) {
-  if (!Number.isInteger(lives) || lives < 1 || lives > 10000) throw new Error('lives must be an integer from 1 through 10000');
-  if (!Number.isInteger(maxTurns) || maxTurns < 1 || maxTurns > 1000) throw new Error('maxTurns must be an integer from 1 through 1000');
-  if (!Array.isArray(policies) || !policies.length || new Set(policies).size !== policies.length
-    || policies.some(id => !CONTENT_PLAY_POLICIES.some(policy => policy.id === id))) throw new Error('Unknown or duplicate simulation policy');
-  const { manifest, report: build } = await buildContentCatalog({ outputDir });
+async function simulatePolicies({ manifest, authoredEvents, lives, policies, maxTurns, rotateRemoteChoices, outputDir }) {
   const loaded = new Map(), metadata = new Map(), catalogue = [];
+  const openingsByAge = Array.from({ length: MAX_AGE + 1 }, () => []);
+  const continuationsByParent = new Map();
   for (const descriptor of manifest.packs) {
     const pack = JSON.parse(await readFile(join(outputDir, descriptor.path), 'utf8'));
-    for (const event of pack.events) { metadata.set(event.id, event); catalogue.push(event); }
+    for (const event of pack.events) {
+      metadata.set(event.id, event);
+      catalogue.push(event);
+      if (event.after) {
+        const key = event.after.eventId;
+        const continuations = continuationsByParent.get(key) ?? [];
+        continuations.push(event);
+        continuationsByParent.set(key, continuations);
+      } else {
+        for (let age = event.minAge; age <= event.maxAge; age++) openingsByAge[age].push(event);
+      }
+    }
   }
   const policyReports = [];
   let installedSignature = null;
@@ -130,7 +137,7 @@ export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POL
         for (let turn = 0; turn < maxTurns && !life.finished; turn++) {
           result.turns++;
           const opening = life;
-          life = applyContentPlayPolicy(life, id, index, progress);
+          life = applyContentPlayPolicy(life, id, index, progress, { rotateRemoteChoices });
           // Policy actions may move a student or change job/family context. Use
           // the real selector again after those actions, before each birthday.
           const descriptors = chooseContentPacks(manifest, contentContextForLife(life));
@@ -166,11 +173,19 @@ export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POL
           const currentTrack = recognizedPolicyWorkTrack(life);
           if (currentTrack) increment(workTrackYears, currentTrack);
           const priorSeen = before.content?.seen ?? [];
-          for (const event of catalogue) {
-            if (contentContextFailure(event, life, priorSeen)) continue;
+          // A branch cannot contribute an eligible year until its parent has
+          // actually been seen. The context check still verifies its latest
+          // qualifying choice, time window, actor and all other conditions.
+          const seenIds = new Set(priorSeen.map(entry => entry.eventId));
+          const countContextYear = event => {
+            if (contentContextFailure(event, life, priorSeen)) return;
             const metrics = eventMetrics.get(event.id);
             metrics.contextEligibleYears++;
             if (installed.has(event.id)) metrics.loadedContextEligibleYears++;
+          };
+          for (const event of openingsByAge[life.age]) countContextYear(event);
+          for (const id of seenIds) {
+            for (const event of continuationsByParent.get(id) ?? []) countContextYear(event);
           }
           const snapshot = command.contentEvent;
           if (!snapshot) continue;
@@ -222,8 +237,8 @@ export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POL
         archive.push(life);
       }
       Object.assign(result, {
-        distinctEventsObserved: exposure.size, authoredEvents: build.counts.events,
-        distinctEventCoverage: Number((exposure.size / build.counts.events).toFixed(4)),
+        distinctEventsObserved: exposure.size, authoredEvents,
+        distinctEventCoverage: Number((exposure.size / authoredEvents).toFixed(4)),
         meanEventsPerLife: average(result.selectedEvents, lives), meanUniqueFamiliesPerLife: average(totalFamilies, lives), meanFinalAge: average(totalAge, lives),
         milestones: milestoneMetrics, actions: sortedObject(actionCounts), workTrackYears: sortedObject(workTrackYears), topics: sortedObject(topicCounts), eventExposure: sortedObject(eventMetrics),
         unobservedInThisPolicy: [...metadata.keys()].filter(eventId => !exposure.has(eventId)).sort(),
@@ -232,6 +247,38 @@ export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POL
       policyReports.push(result);
     }
   } finally { clearContentPacks(); }
+  return { policyReports, eventIds: [...metadata.keys()] };
+}
+
+async function runBatches(config, workers) {
+  if (workers === 1) return simulatePolicies(config);
+  const batches = Array.from({ length: Math.min(workers, config.policies.length) }, () => []);
+  config.policies.forEach((policy, index) => batches[index % batches.length].push(policy));
+  const threads = batches.map(policies => new Worker(new URL(import.meta.url), {
+    workerData: { contentSimulation: { ...config, policies } },
+    execArgv: [],
+  }));
+  try {
+    const results = await Promise.all(threads.map(async thread => (await once(thread, 'message'))[0]));
+    const byId = new Map(results.flatMap(result => result.policyReports.map(policy => [policy.id, policy])));
+    return { policyReports: config.policies.map(policy => byId.get(policy)), eventIds: results[0].eventIds };
+  } finally {
+    await Promise.all(threads.map(thread => thread.terminate()));
+  }
+}
+
+/** Deterministic reachability cohorts; these are not population probabilities. */
+export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POLICIES.map(policy => policy.id), maxTurns = 300,
+  requirePolicyTargets = lives >= 25, requireOriginal28 = lives >= 250 && ORIGINAL_CONTENT_PLAY_POLICY_IDS.every(id => policies.includes(id)),
+  rotateRemoteChoices = false, workers = 1, outputDir = join(REPO_ROOT, 'content-dist'), reportDir = join(REPO_ROOT, 'content-reports') } = {}) {
+  if (!Number.isInteger(lives) || lives < 1 || lives > 10000) throw new Error('lives must be an integer from 1 through 10000');
+  if (!Number.isInteger(maxTurns) || maxTurns < 1 || maxTurns > 1000) throw new Error('maxTurns must be an integer from 1 through 1000');
+  if (!Number.isInteger(workers) || workers < 1 || workers > CONTENT_PLAY_POLICIES.length) throw new Error('workers must be between 1 and the number of available policies');
+  if (!Array.isArray(policies) || !policies.length || new Set(policies).size !== policies.length
+    || policies.some(id => !CONTENT_PLAY_POLICIES.some(policy => policy.id === id))) throw new Error('Unknown or duplicate simulation policy');
+  const { manifest, report: build } = await buildContentCatalog({ outputDir });
+  const { policyReports, eventIds } = await runBatches({ manifest, authoredEvents: build.counts.events, lives, policies, maxTurns,
+    rotateRemoteChoices, outputDir }, Math.min(workers, policies.length));
   const sum = key => policyReports.reduce((value, policy) => value + policy[key], 0);
   const observed = new Set(policyReports.flatMap(policy => Object.entries(policy.eventExposure).filter(([, metrics]) => metrics.selected).map(([id]) => id)));
   const baseline = policyReports.find(policy => policy.id === 'baseline');
@@ -251,7 +298,8 @@ export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POL
       unobservedAcrossPolicies: ORIGINAL_UNOBSERVED_EVENTS.filter(id => !observed.has(id)),
       exposureByPolicy: Object.fromEntries(ORIGINAL_UNOBSERVED_EVENTS.map(id => [id, Object.fromEntries(policyReports.map(policy => [policy.id, policy.eventExposure[id]?.selected ?? 0]))])),
     },
-    unobservedAcrossPolicies: [...metadata.keys()].filter(id => !observed.has(id)).sort(),
+    unobservedAcrossPolicies: eventIds.filter(id => !observed.has(id)).sort(),
+    ...(rotateRemoteChoices && { remoteChoices: 'Rotate through affordable remote options by life index and age in every cohort.' }),
     gates: { requirePolicyTargets, requireOriginal28, maxTurnsPerLife: maxTurns, failures: [] }, policies: policyReports,
     observations: 'A selected event is reachability evidence for these deterministic strategies, not a population frequency or exhaustive coverage of every branch, fragment, gender, city or seed. Professional milestones and workTrackYears require an actual recognized current job; generic employment is not proof of a profession. Healthcare deliberately uses secondary-qualified administrative roles and does not establish a clinical qualification. The original five cohorts remain separately selectable, including the original birthday strategy and changes exposed by runtime fixes.',
   };
@@ -263,13 +311,17 @@ export async function simulateContent({ lives = 250, policies = CONTENT_PLAY_POL
   return report;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (!isMainThread && workerData?.contentSimulation) {
+  parentPort.postMessage(await simulatePolicies(workerData.contentSimulation));
+} else if (isMainThread && process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2), options = {};
   for (let index = 0; index < args.length; index += 2) {
     const [key, value] = args.slice(index, index + 2);
     if (key === '--lives' && value) options.lives = Number(value);
     else if (key === '--policy' && value) options.policies = value.split(',');
-    else throw new Error('Usage: node scripts/content-simulate.mjs [--lives 250] [--policy ' + CONTENT_PLAY_POLICIES.map(policy => policy.id).join(',') + ']');
+    else if (key === '--choices' && value === 'rotate') options.rotateRemoteChoices = true;
+    else if (key === '--workers' && value) options.workers = Number(value);
+    else throw new Error('Usage: node scripts/content-simulate.mjs [--lives 250] [--policy ' + CONTENT_PLAY_POLICIES.map(policy => policy.id).join(',') + '] [--choices rotate] [--workers 4]');
   }
   const result = await simulateContent(options);
   console.log(JSON.stringify({ ...result, policies: result.policies.map(({ eventExposure, actions, samples, ...policy }) => policy) }, null, 2));

@@ -1,0 +1,318 @@
+[
+  {
+    "id": "work-unconfirmed-time",
+    "version": 1,
+    "family": "work-unconfirmed-time",
+    "topic": "career-transitions",
+    "minAge": 18,
+    "maxAge": 35,
+    "title": {
+      "bg": "Час без потвърждение",
+      "en": "An unconfirmed time"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В началото на новата работа обещах на човек точен час, преди да проверя графика. Колегата от следващата смяна току-що ми показа, че този час е зает. Още можем да се свържем с човека.",
+          "en": "Early in my new job I promised someone a specific time before checking the schedule. The coworker on the next shift has just shown me that time is taken. We can still reach the person."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "own",
+        "label": {
+          "bg": "Признай грешката и поправи уговорката",
+          "en": "Own the mistake and correct the booking"
+        },
+        "result": {
+          "bg": "Поех отговорност за грешния час и се извиних. Проверихме следващия свободен час, преди да го предложа.",
+          "en": "I took responsibility for giving the wrong time and apologised. We checked the next available slot before I offered it."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "review",
+        "label": {
+          "bg": "Провери как е станало с колегата",
+          "en": "Check what went wrong with your coworker"
+        },
+        "result": {
+          "bg": "Прегледахме записите. Смесих заявен и потвърден час. Свързахме се с човека с два проверени варианта.",
+          "en": "We checked the entries. I had confused a requested time with a confirmed one. We got back to the person with two checked options."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      },
+      {
+        "id": "handover",
+        "label": {
+          "bg": "Предай случая ясно на смяната",
+          "en": "Give the next shift a clear handover"
+        },
+        "result": {
+          "bg": "Оставих на колегата номера и отбелязах, че погрешният час вече е съобщен. Уговорихме се колегата да звънне, а аз да проверя, че поправката е отбелязана.",
+          "en": "I left my coworker the number and marked that the person had already been given the wrong time. They would call while I checked that the correction was recorded."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "tone": "neutral",
+    "weight": 1.75,
+    "maxPerLife": 1,
+    "cooldownYears": 8
+  },
+  {
+    "id": "work-unconfirmed-time-correction",
+    "version": 1,
+    "family": "work-unconfirmed-time",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 60,
+    "title": {
+      "bg": "Часът, който можеше да се поправи",
+      "en": "A booking we could still fix"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "На работа нов колега се притеснява да съобщи, че е объркан час. Разказах как в началото предложих проверен вариант едва след като поправих първата си уговорка. Сега мога да помогна и с обаждането.",
+          "en": "At work a new coworker is nervous about reporting a wrong time. I told them how, early on, I had to fix my first booking before offering a checked alternative. This time I can help with the call."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "coach",
+        "label": {
+          "bg": "Репетирайте обаждането",
+          "en": "Practise making the call"
+        },
+        "result": {
+          "bg": "Два пъти изговорихме какво е обещано и какво действително е свободно. Колегата направи обаждането със свои думи.",
+          "en": "We rehearsed the difference between what had been promised and what was available. My coworker made the call in their own words."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      },
+      {
+        "id": "note",
+        "label": {
+          "bg": "Запишете трите важни точки",
+          "en": "Write down the three essentials"
+        },
+        "result": {
+          "bg": "Записахме стария час и потвърдения вариант. Оставаше да попитаме дали новият час устройва човека.",
+          "en": "We left three notes for the call: the former time, the confirmed option, and a question about whether it works for the person."
+        },
+        "effect": {
+          "stats": {
+            "brains": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "after": {
+      "eventId": "work-unconfirmed-time",
+      "choiceId": "own",
+      "minYears": 2,
+      "maxYears": 9
+    },
+    "tone": "neutral",
+    "weight": 2,
+    "maxPerLife": 1,
+    "cooldownYears": 8
+  },
+  {
+    "id": "work-unconfirmed-time-checklist",
+    "version": 1,
+    "family": "work-unconfirmed-time",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 60,
+    "title": {
+      "bg": "Искане и потвърждение",
+      "en": "A request and a confirmation"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В сегашната ми работа проверихме какво вижда човекът, когато иска час. Спомних си как някога смесих два реда в графика. Сега намерихме същата неяснота в самото съобщение.",
+          "en": "At my current job we checked what a person sees when requesting a slot. I remembered confusing two lines in a schedule years ago. This time we found the same ambiguity in the message itself."
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "edit",
+        "label": {
+          "bg": "Разделете двата статуса",
+          "en": "Separate the two statuses"
+        },
+        "result": {
+          "bg": "Написахме различно изречение за получено искане и за потвърден час. Пробвахме ги върху един реален пример.",
+          "en": "We wrote a different sentence for receiving a request and for confirming a booking. We tried both on a real example."
+        },
+        "effect": {
+          "stats": {
+            "brains": 2
+          }
+        }
+      },
+      {
+        "id": "example",
+        "label": {
+          "bg": "Покажете пример при предаване",
+          "en": "Show an example during handover"
+        },
+        "result": {
+          "bg": "Предадох един пример с искан час и друг с потвърден. Човекът от следващата смяна ги разпозна без да отваря графика.",
+          "en": "I handed over an example of a request and another of a confirmation. The next shift could distinguish them without opening the schedule."
+        },
+        "effect": {
+          "stats": {
+            "influence": 1
+          }
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "after": {
+      "eventId": "work-unconfirmed-time",
+      "choiceId": "review",
+      "minYears": 2,
+      "maxYears": 9
+    },
+    "tone": "neutral",
+    "weight": 2,
+    "maxPerLife": 1,
+    "cooldownYears": 8
+  },
+  {
+    "id": "work-unconfirmed-time-relay",
+    "version": 1,
+    "family": "work-unconfirmed-time",
+    "topic": "career-transitions",
+    "minAge": 20,
+    "maxAge": 60,
+    "title": {
+      "bg": "Кой връща обаждането",
+      "en": "Who makes the return call"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "При ново предаване на работа попаднах на въпрос, на който двама души се готвеха да отговорят. Спомних си стария случай с обещания час и предложих да запишем до въпроса името на човека, който действително ще се обади. Сутринта имаше един отговор, а не два.",
+          "en": "In a later handover I found two people preparing to answer the same question. I remembered the old wrong booking and suggested putting the name of the person actually calling back beside the question. By morning there was one reply rather than two."
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "after": {
+      "eventId": "work-unconfirmed-time",
+      "choiceId": "handover",
+      "minYears": 2,
+      "maxYears": 9
+    },
+    "tone": "neutral",
+    "weight": 2,
+    "maxPerLife": 1,
+    "cooldownYears": 8
+  },
+  {
+    "id": "work-unconfirmed-time-own-end",
+    "version": 1,
+    "family": "work-unconfirmed-time",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 72,
+    "title": {
+      "bg": "Чуждите думи свършиха работа",
+      "en": "Their own words worked"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "В сегашната смяна един човек поправи погрешен час по телефона без подсказване. След разговора ми повтори най-полезната част от нашата стара репетиция: първо кое е вярно, после какво можем да предложим. Спомних си колко трудно ми беше първия път.",
+          "en": "On my current shift someone corrected a wrong booking over the phone without being prompted. Afterwards they repeated the most useful bit of our old rehearsal: what is true now, then what we can offer. I remembered how difficult that first call had been for me."
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "after": {
+      "eventId": "work-unconfirmed-time-correction",
+      "choiceId": "coach",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "neutral",
+    "weight": 2,
+    "maxPerLife": 1,
+    "cooldownYears": 8
+  },
+  {
+    "id": "work-unconfirmed-time-edit-end",
+    "version": 1,
+    "family": "work-unconfirmed-time",
+    "topic": "career-transitions",
+    "minAge": 23,
+    "maxAge": 72,
+    "title": {
+      "bg": "Съобщението вече казва кога",
+      "en": "The message now says when"
+    },
+    "variants": [
+      {
+        "id": "main",
+        "text": {
+          "bg": "Попаднах на кратък отговор, в който имаше дата за обратна връзка и отделно потвърден час. Оказа се, че това са двете изречения, които написахме след стария ми пропуск. Нов човек ги беше използвал в свой пример, със съвсем различни думи.",
+          "en": "I came across a short reply giving a date to hear back and a separate confirmed time. It was based on the two sentences we wrote after my old mistake. Someone new had used them for their own example, in entirely different words."
+        }
+      }
+    ],
+    "conditions": {
+      "employment": "employed"
+    },
+    "after": {
+      "eventId": "work-unconfirmed-time-checklist",
+      "choiceId": "edit",
+      "minYears": 3,
+      "maxYears": 10
+    },
+    "tone": "neutral",
+    "weight": 2,
+    "maxPerLife": 1,
+    "cooldownYears": 8
+  }
+]
