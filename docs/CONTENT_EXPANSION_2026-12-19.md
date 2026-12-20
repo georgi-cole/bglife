@@ -24,7 +24,7 @@ The new families include 295 story openings and 304 separate diary scenes. Most 
 | Local life | 290 | `life-places-and-people`, `life-more-places` | City-specific scenes in all 29 playable cities, using locations from the existing city catalogue |
 | Changing pace | 300 | `life-new-directions`, `life-later-chapters` | Later-life routines, friendship, practical knowledge, rest and retirement |
 
-Each series can ship in a content-only update through the existing review and publication workflow. For a staggered release, include the complete files for a series and advance the catalogue version with each merge. Keeping a story's opening and continuations in one source file lets the client keep the pack available until the branch expires. The six cumulative builds in the listed order compiled at 969, 1,575, 2,025, 2,625, 2,915 and 3,215 events. All 22 baseline packs kept their original hashes in every build. The combined candidate can be refreshed from Stories and events in compatible game builds after publication.
+Each series can ship in a content-only update through the existing review and publication workflow. For a staggered release, include the complete files for a series and advance the catalogue version with each merge. Keeping a story's opening and continuations in one source file lets the client keep the pack available until the branch expires. The six cumulative builds in the listed order compiled at 969, 1,575, 2,025, 2,625, 2,915 and 3,215 events. All 22 baseline packs kept their original hashes in every build. Compatible game builds check for the published catalogue automatically.
 
 ## Review and verification
 

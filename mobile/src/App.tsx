@@ -26,7 +26,7 @@ import { AlbumScreen, HomeScreen, SettingsScreen } from "./Screens";
 import { StoreProductScreen, StoreScreen } from "./StoreScreen";
 import { openSaveStore, type SaveStore } from "./saveStore";
 import { base, Button, color, labels, translation } from "./ui";
-import { createContentClient } from "../../src/content/remoteClient.ts";
+import { CONTENT_REFRESH_INTERVAL, createContentClient } from "../../src/content/remoteClient.ts";
 import { installContentPacks, setContentHistory } from "../../src/content/runtime.ts";
 import { nativeContentStore } from "./contentStore";
 import { contentContextForLife } from "../../src/content/context.ts";
@@ -53,7 +53,6 @@ function GameApp({ storage }: { storage: SaveStore }) {
   const [session, setSession] = useState(storage.session);
   const [contentLibrary] = useState(() => createContentClient({ store: nativeContentStore(), activate: installContentPacks,
     sourceUrl: process.env.EXPO_PUBLIC_CONTENT_URL || undefined }));
-  const [contentStatus, setContentStatus] = useState(contentLibrary.getStatus);
   const [language, setLanguage] = useState(storage.language);
   const [notice, setNotice] = useState(storage.notice);
   const [saving, setSaving] = useState(false);
@@ -68,17 +67,21 @@ function GameApp({ storage }: { storage: SaveStore }) {
   const writing = useRef(false);
   const wording = labels(language);
 
-  useEffect(() => contentLibrary.subscribe(setContentStatus), [contentLibrary]);
   useEffect(() => { setContentHistory(session); }, [session]);
   useEffect(() => { void contentLibrary.refresh(contentContextForLife(session.life)); }, [contentLibrary, session.life.age, session.life.city, session.life.seed]);
   useEffect(() => {
+    function refresh() { void contentLibrary.refresh(contentContextForLife(current.current.life)); }
     const subscription = AppState.addEventListener("change", state => {
-      if (state === "active") void contentLibrary.refresh(contentContextForLife(current.current.life));
+      if (state === "active") refresh();
     });
-    return () => subscription.remove();
+    const timer = setInterval(() => {
+      if (AppState.currentState === "active") refresh();
+    }, CONTENT_REFRESH_INTERVAL);
+    return () => {
+      clearInterval(timer);
+      subscription.remove();
+    };
   }, [contentLibrary]);
-
-  function refreshContent() { return contentLibrary.refresh(contentContextForLife(current.current.life), true); }
 
   useEffect(() => {
     if (!analyticsConsent || analyticsSessionStarted.current) return;
@@ -157,7 +160,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   }
 
   return (
-    <Game.Provider value={{ session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision, contentStatus, refreshContent }}>
+    <Game.Provider value={{ session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision }}>
       <NavigationContainer theme={theme} onStateChange={state => setOnHome(state?.routes[state.index]?.name === "Home")}>
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",
