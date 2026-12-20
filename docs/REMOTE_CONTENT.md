@@ -26,7 +26,7 @@ The initial source repository is public, so the downloadable text is public too.
 2. Update `content/control.json` with the catalogue version. Increment an event's version when editing that event.
 3. Run `npm run content:validate`, `npm run content:build` and `npm run content:simulate`. Inspect the report and the BG/EN text; structural validation does not establish editorial quality.
 4. Open and review the content change. A merge to `main` runs **Publish story content**, validates the data and replay tests, and publishes to `content-live`.
-5. In the game, open **Settings → Stories and events → Refresh stories** to check the update immediately. Otherwise the app checks on startup, new ages/context and resume, subject to a 15-minute refresh interval.
+5. Compatible builds check for updates automatically on startup, changes to the current life, and resume. The app also checks every 15 minutes while active. Web clients check again on reconnection. These checks use the client’s normal refresh interval and retry backoff.
 
 For a controlled first publication from an already reviewed checkout, `npm run content:publish` publishes the previously built `content-dist/`. It uses ordinary non-forced Git pushes and preserves previous immutable packs. The normal workflow is a reviewed merge to `main`.
 

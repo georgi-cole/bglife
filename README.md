@@ -2,7 +2,7 @@
 
 ## Downloadable stories
 
-The expanding BG/EN story catalogue lives in this repository under `content/`, separately from the application bundle. Validated, versioned JSON packs are published to the `content-live` branch and downloaded selectively for the current life. Browser IndexedDB and native SQLite keep bounded offline copies. Settings includes **Stories and events → Refresh stories**; the built-in game stays playable without a connection.
+The expanding BG/EN story catalogue lives in this repository under `content/`, separately from the application bundle. Validated, versioned JSON packs are published to the `content-live` branch and downloaded selectively for the current life. Browser IndexedDB and native SQLite keep bounded offline copies. The app checks for updates automatically. The built-in game stays playable without a connection.
 
 Events support context conditions, compatible text components, choices, consequences and multi-year continuations using existing NPCs. Stable semantic families and saved-life history reduce repeats. The exact selected event is saved with each annual command, so later content edits cannot rewrite an old journal or remove an unresolved choice.
 

@@ -5,6 +5,7 @@ import { builtGameServer, sitePath } from "./serve-built-game.mjs";
 import { decodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
 import { serialize } from "../src/sessionCodec.ts";
 import { DEFAULT_CONTENT_URL } from "../src/content/manifest.ts";
+import { CONTENT_REFRESH_INTERVAL } from "../src/content/remoteClient.ts";
 import { clearContentPacks, installContentPacks } from "../src/content/runtime.ts";
 
 const t = (bg, en) => ({ bg, en });
@@ -71,27 +72,36 @@ async function savedLife(page) {
 async function storyServer(page, mode = { enabled: true, connected: true }) {
   const requests = { manifest: 0, pack: 0 };
   await page.route("https://raw.githubusercontent.com/georgi-cole/bglife/content-live/**", async route => {
-    if (!mode.connected) return route.abort("internetdisconnected");
     const url = route.request().url();
     const headers = { "access-control-allow-origin": "*", "cache-control": "no-store" };
     if (url === DEFAULT_CONTENT_URL) {
       requests.manifest++;
+      if (!mode.connected) return route.abort("internetdisconnected");
       return route.fulfill({ contentType: "application/json", headers, body: JSON.stringify(manifest(mode.enabled)) });
     }
     if (url === packUrl) {
       requests.pack++;
+      if (!mode.connected) return route.abort("internetdisconnected");
       return route.fulfill({ contentType: "application/json", headers, body: packText });
     }
     throw new Error("Unexpected story request " + url);
   });
   return { mode, requests };
 }
-async function settings(page) {
-  await page.getByTestId("settings").tap();
-  return page.getByTestId("content-status");
-}
-async function closeSettings(page) {
-  await page.locator("dialog[open]").getByRole("button", { name: "Close", exact: true }).tap();
+async function cachedManifestVersion(page) {
+  return page.evaluate(() => new Promise((resolve, reject) => {
+    const open = indexedDB.open("bulgarity-content-v1", 1);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const request = db.transaction("catalogue", "readonly").objectStore("catalogue").get("active");
+      request.onerror = () => { db.close(); reject(request.error); };
+      request.onsuccess = () => {
+        db.close();
+        resolve(request.result ? JSON.parse(request.result).manifest.catalogVersion : null);
+      };
+    };
+  }));
 }
 async function resume(page) {
   await page.getByRole("button", { name: /^Continue/ }).tap();
@@ -114,15 +124,14 @@ test("downloaded stories appear as real choices and persist exactly through an o
   await installSavedLife(page);
   await page.goto("./");
   await resume(page);
-  const status = await settings(page);
-  await expect(status).toHaveText("Your stories are up to date and matched to your life.");
-  expect(service.requests.pack).toBe(1);
-  const before = service.requests.manifest;
-  await page.getByTestId("refresh-content").tap();
-  await expect.poll(() => service.requests.manifest).toBe(before + 1);
-  await expect(status).toHaveText("Your stories are up to date and matched to your life.");
-  expect(service.requests.pack).toBe(1);
-  await closeSettings(page);
+  await expect.poll(() => service.requests.pack).toBe(1);
+  await expect.poll(() => cachedManifestVersion(page)).toBe("browser-v1");
+  await page.getByTestId("settings").tap();
+  const settings = page.getByRole("dialog", { name: "Settings" });
+  await expect(settings).toBeVisible();
+  await expect(settings.getByText("Stories and events")).toHaveCount(0);
+  await expect(settings.getByRole("button", { name: "Refresh stories" })).toHaveCount(0);
+  await settings.getByRole("button", { name: "Close", exact: true }).tap();
   const entry = await advanceRemoteScene(page);
   const beforeReload = await savedLife(page);
   const last = beforeReload.commands.at(-1);
@@ -136,34 +145,32 @@ test("downloaded stories appear as real choices and persist exactly through an o
   await resume(page);
   await expect(entry).toHaveText(visibleText, { useInnerText: true });
   expect(await savedLife(page)).toEqual(beforeReload);
-  const offlineStatus = await settings(page);
-  await page.getByTestId("refresh-content").tap();
-  await expect(offlineStatus).toHaveText("Your downloaded stories are ready to play offline.");
-  await closeSettings(page);
   await expect(page.locator(`[data-event-id="remote-content.${fixture.selected.eventId}.keep"]`)).toHaveCount(1);
 });
 
-test("a refreshed remote disable switch stops new draws and survives a disconnected restart", async ({ page }) => {
+test("the background check applies a published disable switch and caches it for offline play", async ({ page }) => {
   const service = await storyServer(page);
   await installSavedLife(page);
+  await page.clock.install();
   await page.goto("./");
   await resume(page);
-  const status = await settings(page);
-  await expect(status).toHaveText("Your stories are up to date and matched to your life.");
+  await expect.poll(() => service.requests.pack).toBe(1);
+  await expect.poll(() => cachedManifestVersion(page)).toBe("browser-v1");
+
   service.mode.enabled = false;
-  await page.getByTestId("refresh-content").tap();
-  await expect(status).toHaveText("You are currently using the core story library.");
-  await closeSettings(page);
+  await page.clock.fastForward(CONTENT_REFRESH_INTERVAL + 1_000);
+  await expect.poll(() => cachedManifestVersion(page)).toBe("browser-v2");
   await page.getByTestId("advance").tap();
   expect((await savedLife(page)).commands.at(-1)).toMatchObject({ kind: "year", contentEvent: null });
   await expect(page.locator('[data-event-id^="remote-content."]')).toHaveCount(0);
 
   service.mode.connected = false;
+  await page.evaluate(saved => localStorage.setItem("bglife.journal.v1", saved), fixture.session);
   await page.reload();
   await resume(page);
-  await expect(await settings(page)).toHaveText("You are currently using the core story library.");
-  await page.getByTestId("refresh-content").tap();
-  await expect(page.getByTestId("content-status")).toHaveText("You are currently using the core story library.");
+  await page.getByTestId("advance").tap();
+  expect((await savedLife(page)).commands.at(-1)).toMatchObject({ kind: "year", contentEvent: null });
+  await expect(page.locator('[data-event-id^="remote-content."]')).toHaveCount(0);
 });
 
 test("first launch without a downloaded library keeps the original game playable", async ({ page }) => {
@@ -171,8 +178,6 @@ test("first launch without a downloaded library keeps the original game playable
   await installSavedLife(page);
   await page.goto("./");
   await resume(page);
-  await expect(await settings(page)).toHaveText("The core stories are available. More will download when connected.");
-  await closeSettings(page);
   await page.getByTestId("advance").tap();
   await expect(page.getByTestId("chapter-age")).toHaveText(new RegExp("^" + (fixture.age + 1) + "(?!\\d)"));
   await expect(page.locator(`[data-life-year="${fixture.age + 1}"] > ul.life-entries`)).toContainText(/\S/);

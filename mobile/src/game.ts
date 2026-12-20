@@ -10,7 +10,6 @@ import type { PeopleId } from "../../src/peopleIdentity.ts";
 import type { ActivityCategory } from "./LifeDirectoryScreen";
 import type { PremiumBilling } from "./premiumBilling";
 import type { SaveNotice } from "./saveStore";
-import type { ContentStatus } from "../../src/content/remoteClient.ts";
 
 export type Screens = {
   Home: undefined;
@@ -46,8 +45,6 @@ export const Game = createContext<{
   updateLanguage: (language: Language) => Promise<boolean>;
   analyticsConsent: boolean;
   updateAnalyticsConsent: (enabled: boolean) => Promise<boolean>;
-  contentStatus: ContentStatus;
-  refreshContent: () => Promise<void>;
 } | null>(null);
 
 export function useGame() {

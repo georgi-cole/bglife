@@ -3,7 +3,7 @@ import { chooseContentPacks, DEFAULT_CONTENT_URL, MAX_CACHE_BYTES, MAX_CACHE_PAC
   parseContentManifest, type ContentContext, type ContentManifest, type PackDescriptor } from "./manifest.ts";
 import { sha256, utf8Bytes } from "./sha256.ts";
 
-const REFRESH_INTERVAL = 15 * 60 * 1000;
+export const CONTENT_REFRESH_INTERVAL = 15 * 60 * 1000;
 const REQUEST_TIMEOUT = 8000;
 type CachedPack = { descriptor: PackDescriptor; text: string; lastUsed: number };
 type CacheSnapshot = {
@@ -180,18 +180,18 @@ export function createContentClient(options: {
   async function update(context: ContentContext, force: boolean) {
     await initialize();
     let manifest = snapshot.manifest;
-    const due = force || !snapshot.checkedAt || now() - snapshot.checkedAt >= REFRESH_INTERVAL;
+    const due = force || !snapshot.checkedAt || now() - snapshot.checkedAt >= CONTENT_REFRESH_INTERVAL;
     // Reuse only this client's fully verified, installed and persisted selection.
     // Full ordered descriptors and controls matter even when pack IDs stay the same.
     if (!due && manifest && reusableSelection !== null && status.state === "ready" && status.persistent
       && selectionSignature(chooseContentPacks(manifest, context)) === reusableSelection) return;
     reusableSelection = null;
-    for (const [hash, failedAt] of failedPacks) if (now() - failedAt >= REFRESH_INTERVAL) failedPacks.delete(hash);
+    for (const [hash, failedAt] of failedPacks) if (now() - failedAt >= CONTENT_REFRESH_INTERVAL) failedPacks.delete(hash);
     if (snapshot.manifest) activate(cachedSelection(snapshot.manifest, context));
     else activate([]);
     report(snapshot.control.enabled === false ? "disabled" : active.length ? "ready" : "offline");
     // Back off failed background requests too; an explicit refresh can retry immediately.
-    const attempt = force || lastAttempt === null || now() - lastAttempt >= REFRESH_INTERVAL;
+    const attempt = force || lastAttempt === null || now() - lastAttempt >= CONTENT_REFRESH_INTERVAL;
     let networkFailed = false;
     if (due && attempt) {
       lastAttempt = now();
@@ -222,7 +222,7 @@ export function createContentClient(options: {
           const cached = snapshot.entries.find(entry => entry.descriptor.sha256 === descriptor.sha256);
           if (cached && verifiedPack({ ...cached, descriptor })) return { ...cached, descriptor, lastUsed: now() };
           const failure = failedPacks.get(descriptor.sha256);
-          if (!force && failure !== undefined && now() - failure < REFRESH_INTERVAL) throw new Error("Content pack retry is cooling down");
+          if (!force && failure !== undefined && now() - failure < CONTENT_REFRESH_INTERVAL) throw new Error("Content pack retry is cooling down");
           try {
             const text = await fetchText(fetcher, new URL(descriptor.path, sourceUrl).href, descriptor.bytes);
             const entry = { descriptor, text, lastUsed: now() };
