@@ -2,6 +2,6 @@
 
 Catalogue: 2026-12-19.1
 
-Source: 06be9c06e3b6e54a408afd6cea874e9483dd029c
+Source: 4aa566136b70838767dc71759e6e2f04fd15c4e1
 
 Generated from reviewed content/ sources. Edit those on main and run Publish story content. The manifest controls future draws; immutable pack files and saved event snapshots preserve existing lives. These files are never bundled in the mobile app.
