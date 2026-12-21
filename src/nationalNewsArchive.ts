@@ -85,6 +85,9 @@ export const nationalNewsArchive = {
     ["archive-barbenheimer", "При спора „Барби“ или „Опенхаймер“ българският интернет избра общ билет: половината розов, другата половина с три часа предупредителен текст.", "In the Barbie versus Oppenheimer debate, Bulgarian social media settles on a combined ticket: half pink, half three hours of warning text."],
     ["archive-age-wallet", "При спора за дигиталния портфейл за възраст един профил се представи за възрастен. Платформата го позна по това, че знае паролата си само на лист.", "During the age-verification wallet debate, one account poses as an adult. The platform recognises it by the password kept on a piece of paper."],
     ["archive-rose-livestream", "След спора за спонсорите на „Ергенът“ продуцент пусна лайв само с една роза. Дори тя поиска да сложат „платено партньорство“ до бодлите.", "After the Bachelor sponsorship debate, a producer livestreams one rose. Even it asks for 'paid partnership' next to the thorns."],
+    // https://mad.tv/bulgaria/novini/albena-vuleva-stava-influens-r-i-v-vezhda-platen-abonament/
+    ["archive-vuleva-paywall", "Албена Вулева пусна платен абонамент. Безплатно виждаш кой се е обидил, а срещу доплащане разбираш защо.", "Albena Vuleva launches a paid subscription. You can see who's offended for free, then pay to find out why."],
+    ["archive-vuleva-preview", "В сатиричния ни клип Албена Вулева пусна безплатен откъс от светски скандал. Обектът на скандала се абонира, за да разбере дали е за него.", "In our satire clip, Albena Vuleva posts a free preview of a celebrity scandal. Its subject subscribes to find out whether it's about him."],
   ],
   music: [
     // https://btvnovinite.bg/bulgaria/panajot-panajotov-predstavja-nova-pesen-mizhav-interes.html
@@ -143,6 +146,8 @@ export const nationalNewsArchive = {
     ["archive-avatar-screenings", "Щом „Аватар 3“ оглави боксофиса, българско студио поиска да снима третата част преди първата. Комисията прие, че така поне се спестява предисторията.", "When Avatar 3 tops the box office, a Bulgarian studio asks to shoot part three before part one. The committee says that at least saves the backstory."],
     ["archive-big-brother-house-log", "След спор за поведението в „Големия съквартирант“ камерите сами написаха правилник. Най-трудно го спазваше камерата, обърната към правилника.", "After a row over behaviour in The Big Housemate, the cameras write their own rules. The camera facing the rulebook struggles most to follow them."],
     ["archive-theatre-protest-funding", "След нов спор за финансирането на театрите билетът поиска самостоятелна роля. С години влизал в залата, а все го късали, преди да види първо действие.", "After a new theatre funding row, a ticket asks for a part of its own. For years it has entered the theatre only to be torn up before act one."],
+    ["archive-vuleva-yellow", "В нашето „Сигнално жълто“ Албена Вулева интервюира светофар. Той побърза да мине на червено, преди да го попита с кого е бил на зелено.", "On our version of Signal Yellow, Albena Vuleva interviews a traffic light. It turns red before she can ask who it was with when it went green."],
+    ["archive-vuleva-raykova", "Албена Вулева и Венета Райкова си размениха микрофоните в телевизионен скеч. Първо двата микрофона поискаха да им покажат въпросите предварително.", "Albena Vuleva and Veneta Raykova swap microphones in a TV sketch. The two microphones immediately ask to see the questions in advance."],
   ],
   sport: [
     // https://www.mediapool.bg/sport/sled-2-3-godini-shte-ima-li-novi-noemvriyski-futbolni-strasti/

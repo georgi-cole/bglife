@@ -18,7 +18,7 @@ test("national satire is bilingual and the rotation covers a full life without r
   assert.notDeepEqual(run(93), run(91));
   const seen = new Set();
   const archiveIds = new Set(archive.map(([id]) => id));
-  for (const id of ["archive-mizhav-remix", "archive-seveneighths-last", "archive-lili-film-cut", "archive-lili-crowdfund"]) {
+  for (const id of ["archive-mizhav-remix", "archive-seveneighths-last", "archive-lili-film-cut", "archive-lili-crowdfund", "archive-vuleva-paywall", "archive-vuleva-yellow"]) {
     assert.ok(archiveIds.has(id));
   }
   for (const seed of [...Array.from({ length: 256 }, (_, i) => i), 0xffffffff]) {
