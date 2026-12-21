@@ -64,12 +64,19 @@ function memberDetails(life: GameState, member: FamilyMember, l: Language) {
     age !== null && ageLabel(age, l)].filter(Boolean).join(" · ");
 }
 
-function MemberCard({ life, member, l }: { life: GameState; member: FamilyMember; l: Language }) {
+function MemberCard({ life, member, l, compact = false }: { life: GameState; member: FamilyMember; l: Language; compact?: boolean }) {
   const age = personAge(life, member.id) ?? life.age;
   const look = getAvatarLook(personAvatarTraits(life, member.id), age);
-  return <div className="tree-member" data-family-member={member.id} data-deceased={Boolean(life.deceased[member.id])}>
+  const name = personName(life, member.id)[l];
+  const details = memberDetails(life, member, l);
+  const [first, ...rest] = name.split(" ");
+  return <div className="tree-member" data-family-member={member.id} data-deceased={Boolean(life.deceased[member.id])}
+    title={compact ? name + " · " + details : undefined}>
     <AvatarPortrait region="badge" className="tree-portrait" look={look}/>
-    <div className="tree-member-copy"><strong>{personName(life, member.id)[l]}</strong><small>{memberDetails(life, member, l)}</small></div>
+    <div className="tree-member-copy">
+      {compact ? <strong><span>{first}</span>{rest.length > 0 && <span>{rest.join(" ")}</span>}</strong> : <strong>{name}</strong>}
+      <small>{compact ? member.label[l] + " · " + ageLabel(age, l) + (life.deceased[member.id] ? " †" : "") : details}</small>
+    </div>
   </div>;
 }
 
@@ -83,8 +90,13 @@ function FamilyTree({ life, l, tree }: { life: GameState; l: Language; tree: Ret
         {branches.map(({ side, parent, elders }) => <section className="tree-branch" data-side={side} key={side}>
           <h3 className="tree-lineage"><span aria-hidden="true"/>{side === "maternal"
             ? copy(l, "Майчина линия", "Maternal side") : copy(l, "Бащина линия", "Paternal side")}</h3>
-          <div className="tree-grandparents">{elders.map(card)}</div>
-          {parent && <div className="tree-parent">{card(parent)}</div>}
+          <div className="tree-grandparents" data-paired={elders.length === 2}>
+            {elders.map(member => <MemberCard key={member.id} {...{ life, member, l }} compact/>)}
+          </div>
+          <div className="tree-parent">{parent ? card(parent) : <div className="tree-parent-unknown">
+            <strong>{side === "maternal" ? copy(l, "Майка", "Mother") : copy(l, "Баща", "Father")}</strong>
+            <small>{copy(l, "Няма запис", "No record")}</small>
+          </div>}</div>
         </section>)}
       </div>}
       <div className="tree-centre">

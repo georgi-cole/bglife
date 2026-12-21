@@ -657,6 +657,24 @@ test("a brother's family activities take one tap and use first names and kinship
   await expect(page.locator('[data-event-id="' + timeId + '"]')).toHaveCount(1);
 });
 
+test("grandparents appear on the same row above their child in the family tree", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const life = newProfileLife({
+    seed: 0, city: "burgas", presentation: "female", avatar: defaultAvatar,
+    profile: { name: "Яна Костова", talent: "none", vip: true, wealthy: false, disposition: null },
+  });
+  await resumeFixture(page, life);
+  await page.getByRole("button", { name: "Профил на Яна Костова" }).tap();
+  await page.getByRole("button", { name: "Родословно дърво" }).tap();
+  const branch = page.locator('.tree-branch[data-side="maternal"]');
+  const grandmother = await branch.locator('[data-family-member="kin-maternal-grandmother"]').boundingBox();
+  const grandfather = await branch.locator('[data-family-member="kin-maternal-grandfather"]').boundingBox();
+  const mother = await branch.locator('[data-family-member="kin-mother"]').boundingBox();
+  expect(grandmother.y).toBe(grandfather.y);
+  expect(grandmother.x + grandmother.width).toBeLessThan(grandfather.x);
+  expect(mother.y).toBeGreaterThan(grandfather.y + grandfather.height);
+});
+
 test("an out-of-town family profile offers contact by phone and a visit in the right city", async ({ page }) => {
   let life = startCareerLife(newProfileLife({
     seed: 108, city: "tryavna", presentation: "female", avatar: defaultAvatar,

@@ -6,7 +6,7 @@ import { nationalNewsCatalogue } from "../src/nationalNewsCatalogue.ts";
 
 test("national satire is bilingual and the rotation covers a full life without repetition", () => {
   const headlines = Object.values(nationalNewsCatalogue).flat();
-  assert.equal(headlines.length, 144);
+  assert.equal(headlines.length, 168);
   assert.equal(new Set(headlines.map(([id]) => id)).size, headlines.length);
   assert.ok(headlines.every(([, bg, en]) => bg.trim() && en.trim()));
   assert.equal(nationalNews(91, 0), null);
