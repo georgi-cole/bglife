@@ -92,6 +92,15 @@ appId: ${APP_ID}
     id: assets
 - assertVisible:
     id: open-more
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible:
+          id: journal-stats
+          below:
+            id: advance-year
+      - takeScreenshot: smoke-results/journal-design
 - tapOn:
     id: open-people
 - assertVisible:

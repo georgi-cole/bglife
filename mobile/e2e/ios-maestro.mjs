@@ -30,5 +30,3 @@ console.log(secondLaunch);
 await testFlow("e2e/resume.yaml", [
   "-e", "SAVED_NAME=Mila Vasileva", "-e", "SAVED_AGE=1", "-e", "SCREENSHOT=journal",
 ]);
-await testFlow("e2e/ios-journal.yaml");
-await testFlow("e2e/ios-home.yaml");

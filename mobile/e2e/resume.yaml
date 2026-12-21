@@ -4,7 +4,6 @@ appId: ${APP_ID}
     element:
       id: continue-life
     direction: DOWN
-    centerElement: true
 - assertVisible:
     id: saved-life-summary
     text: '${SAVED_AGE} г\. · .*'
@@ -20,3 +19,7 @@ appId: ${APP_ID}
     id: current-name
     text: ${SAVED_NAME}
 - takeScreenshot: smoke-results/${SCREENSHOT}
+- runFlow:
+    when:
+      platform: iOS
+    file: ios-home.yaml
