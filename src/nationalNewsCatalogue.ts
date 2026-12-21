@@ -1,4 +1,4 @@
-type SatireHeadline = readonly [id: string, bg: string, en: string];
+export type SatireHeadline = readonly [id: string, bg: string, en: string];
 
 // The national desk reports from the game's fictional version of Bulgaria.
 export const nationalNewsCatalogue = {
