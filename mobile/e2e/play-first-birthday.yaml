@@ -1,0 +1,53 @@
+appId: ${APP_ID}
+---
+- tapOn:
+    id: player-name
+- inputText: Mila Vasileva
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: choose-city
+    direction: DOWN
+- tapOn:
+    id: choose-city
+- tapOn:
+    id: city-search
+- inputText: Sofia
+- tapOn:
+    id: city-sofia
+- assertNotVisible:
+    id: city-search
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: choose-appearance
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: choose-appearance
+- tapOn:
+    id: vip-preview
+- tapOn:
+    id: avatar-preview-teen
+- scrollUntilVisible:
+    element:
+      id: avatar-hair-crop
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: avatar-hair-crop
+- tapOn:
+    id: apply-newborn-appearance
+- tapOn:
+    id: start-life
+- assertVisible:
+    id: current-name
+    text: Mila Vasileva
+- assertVisible:
+    id: journal-year-0
+- tapOn:
+    id: advance-year
+- extendedWaitUntil:
+    visible:
+      text: '^(1 г\.|Епилог · 0 г\. · .+)$'
+    timeout: 20000

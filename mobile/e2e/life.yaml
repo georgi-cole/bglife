@@ -36,53 +36,17 @@ appId: ${APP_ID}
     id: home-screen
 - tapOn:
     id: new-life
-- tapOn:
-    id: player-name
-- inputText: Mila Vasileva
-- hideKeyboard
-- scrollUntilVisible:
-    element:
-      id: choose-city
-    direction: DOWN
-- tapOn:
-    id: choose-city
-- tapOn:
-    id: city-search
-- inputText: Sofia
-- tapOn:
-    id: city-sofia
-- assertNotVisible:
-    id: city-search
-- waitForAnimationToEnd
-- scrollUntilVisible:
-    element:
-      id: choose-appearance
-    direction: DOWN
-    centerElement: true
-- tapOn:
-    id: choose-appearance
-- tapOn:
-    id: vip-preview
-- tapOn:
-    id: avatar-preview-teen
-- scrollUntilVisible:
-    element:
-      id: avatar-hair-crop
-    direction: DOWN
-    centerElement: true
-- tapOn:
-    id: avatar-hair-crop
-- tapOn:
-    id: apply-newborn-appearance
-- tapOn:
-    id: start-life
-- assertVisible:
-    id: current-name
-    text: Mila Vasileva
-- assertVisible:
-    id: journal-year-0
-- tapOn:
-    id: advance-year
+- runFlow: play-first-birthday.yaml
+# A life can end at birth. Keep trying only when the game shows the epilogue.
+- repeat:
+    times: 2
+    while:
+      visible:
+        id: life-ended
+    commands:
+      - tapOn:
+          text: '^(Нов живот|New life)$'
+      - runFlow: play-first-birthday.yaml
 - assertVisible:
     id: current-age
     text: '1 г\.'
