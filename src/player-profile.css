@@ -301,6 +301,16 @@ button.character-summary:hover, button.character-money:hover { background: #ffff
 }
 .tree-children { grid-template-columns: repeat(auto-fit, minmax(min(6.6rem, 100%), 1fr)); }
 .tree-children .tree-member { --branch-bg: #47372e; }
+.tree-descendant-group { display: grid; align-content: start; gap: .28rem; min-width: 0; }
+.tree-grandchildren { display: grid; gap: .26rem; border-inline-start: 1px solid var(--tree-left); margin-inline-start: .65rem; padding-inline-start: .42rem; }
+.tree-grandchildren .tree-member { --branch-bg: #47333f; }
+.tree-chronicle { list-style: none; margin: .15rem 0 .45rem .45rem; padding: 0 0 0 .65rem;
+  border-inline-start: 1px solid var(--tree-line); display: grid; gap: .55rem; }
+.tree-chronicle li { position: relative; display: grid; gap: .12rem; font-size: .79rem; }
+.tree-chronicle li::before { content: ""; position: absolute; inset-inline-start: -.83rem; top: .22rem;
+  width: .32rem; height: .32rem; border-radius: 50%; background: var(--gold); }
+.tree-chronicle small { color: var(--gold); font-size: .67rem; }
+.tree-chronicle p { margin: 0; line-height: 1.4; color: var(--secondary); }
 .tree-extended { margin-top: .43rem; border-top: 1px solid var(--rule); }
 .tree-extended > summary {
   display: flex; align-items: center; gap: .37rem; min-height: 2.65rem;

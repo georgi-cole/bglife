@@ -2,7 +2,7 @@ import type { AvatarPresentation } from "./avatar.ts";
 import { cities, type City } from "./cities.ts";
 import type { GameState, Text } from "./engine.ts";
 import type { PeopleId } from "./peopleIdentity.ts";
-import { bilingualName, genderedSurname, localNames } from "./lifeProfile.ts";
+import { bilingualName, distinctFamilyGivenName, familySurnames, genderedSurname, localNames, modernSurname } from "./lifeProfile.ts";
 import { districtHazardFactor, lifeDraw, nationalMortality } from "./mortality.ts";
 import type { District } from "./mortalityData.ts";
 
@@ -76,7 +76,7 @@ function survivesTo(age: number, gender: AvatarPresentation, city: City): number
   return Math.pow(base[age], districtHazardFactor(cities[city].district, gender));
 }
 
-export function generateBirthFamily(seed: number, city: City, name: string): BirthFamily {
+export function generateBirthFamily(seed: number, city: City, name: string, expandedNames = false): BirthFamily {
   const draw = (index: number) => lifeDraw(seed, index, 0x5f427b81);
   const familyRoll = draw(0);
   const arrangement = groupProbability.findIndex(threshold => familyRoll < threshold);
@@ -84,19 +84,24 @@ export function generateBirthFamily(seed: number, city: City, name: string): Bir
   const extendedCare = upbringing === "grandparents" || upbringing === "relatives";
   const orphan = upbringing === "foster" || (extendedCare && draw(1) < 0.78);
   const surname = name.split(" ").length > 1 ? name.split(" ").at(-1)! : "Иванов";
-  const maternalSurname = ["Георгиев", "Тодоров", "Попов", "Маринов", "Стоянов", "Димитров"][Math.floor(draw(4) * 6)];
+  const maternalSurnames = expandedNames ? familySurnames.filter(value =>
+    value.toLowerCase() !== modernSurname(surname, "male").toLowerCase())
+    : ["Георгиев", "Тодоров", "Попов", "Маринов", "Стоянов", "Димитров"];
+  const maternalSurname = maternalSurnames[Math.floor(draw(4) * maternalSurnames.length)];
   const relatives: Relative[] = [];
+  const usedNames = new Set([name.split(" ")[0].toLocaleLowerCase("bg")]);
 
   function add(id: KinId, role: KinRole, gender: AvatarPresentation, ageAtBirth: number, household: boolean,
     surname: string, index: number) {
     const choices = localNames[gender];
-    let first = choices[Math.floor(draw(index) * choices.length)];
-    if (name.startsWith(first + " ") || name === first || relatives.some(person => person.name.bg.startsWith(first + " "))) {
+    let first = expandedNames ? distinctFamilyGivenName(gender, draw(index), usedNames) : choices[Math.floor(draw(index) * choices.length)];
+    if (!expandedNames && (name.startsWith(first + " ") || name === first || relatives.some(person => person.name.bg.startsWith(first + " ")))) {
       first = choices.find(choice => !name.startsWith(choice + " ") && name !== choice
         && relatives.every(person => !person.name.bg.startsWith(choice + " "))) ?? first;
     }
+    usedNames.add(first.toLocaleLowerCase("bg"));
     relatives.push({ id, role, gender, ageAtBirth, household, bond: household ? 76 : 53,
-      name: bilingualName(first + " " + genderedSurname(surname, gender)) });
+      name: bilingualName(first + " " + (expandedNames ? modernSurname : genderedSurname)(surname, gender)) });
   }
 
   // NSI counts of live births by mother's birth order, excluding the 36 unknowns.

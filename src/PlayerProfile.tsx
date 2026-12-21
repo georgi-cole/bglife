@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { getAvatarLook } from "./avatar.ts";
 import { AvatarPortrait, LifePortrait } from "./AvatarPortrait.tsx";
-import { familyTree, type FamilyMember } from "./familyTree.ts";
+import { familyChronicle, familyTree, type FamilyMember } from "./familyTree.ts";
 import { cities, type City } from "./cities.ts";
 import type { GameState } from "./engine.ts";
 import { personAge, personAvatarTraits, personGender, personName } from "./peopleIdentity.ts";
@@ -74,7 +74,8 @@ function MemberCard({ life, member, l }: { life: GameState; member: FamilyMember
 }
 
 function FamilyTree({ life, l, tree }: { life: GameState; l: Language; tree: ReturnType<typeof familyTree> }) {
-  const { branches, partner, children, grandchildren, extended } = tree;
+  const { branches, partner, descendantGroups, unlinkedGrandchildren, extended } = tree;
+  const chronicle = familyChronicle(life);
   const card = (member: FamilyMember) => <MemberCard key={member.id} life={life} l={l} member={member}/>;
   return <section className="family-tree" aria-label={copy(l, "Родословно дърво", "Family tree")}>
     <div className="tree-chart" data-partner={Boolean(partner)}>
@@ -93,15 +94,26 @@ function FamilyTree({ life, l, tree }: { life: GameState; l: Language; tree: Ret
         </div>
         {partner && <div className="tree-partner"><MemberCard life={life} l={l} member={partner}/></div>}
       </div>
-      {children.length > 0 && <section className="tree-descendants" aria-labelledby="tree-children-heading">
+      {descendantGroups.length > 0 && <section className="tree-descendants" aria-labelledby="tree-children-heading">
         <h3 id="tree-children-heading">{copy(l, "Деца", "Children")}</h3>
-        <div className="tree-children">{children.map(member => <MemberCard key={member.id} life={life} l={l} member={member}/>)}</div>
+        <div className="tree-children">{descendantGroups.map(({ child, grandchildren }) => <div key={child.id} className="tree-descendant-group">
+          {card(child)}
+          {grandchildren.length > 0 && <div className="tree-grandchildren">{grandchildren.map(card)}</div>}
+        </div>)}</div>
       </section>}
-      {grandchildren.length > 0 && <section className="tree-descendants" aria-labelledby="tree-grandchildren-heading">
+      {unlinkedGrandchildren.length > 0 && <section className="tree-descendants" aria-labelledby="tree-grandchildren-heading">
         <h3 id="tree-grandchildren-heading">{copy(l, "Внуци", "Grandchildren")}</h3>
-        <div className="tree-children">{grandchildren.map(card)}</div>
+        <div className="tree-children">{unlinkedGrandchildren.map(card)}</div>
       </section>}
     </div>
+    {chronicle.length > 0 && <details className="tree-extended">
+      <summary><Icon name="journal" size={16}/><strong>{copy(l, "Семейна хроника", "Family chronicle")}</strong><Icon name="down" size={15}/></summary>
+      <ol className="tree-chronicle">{chronicle.map(entry => <li key={entry.id}>
+        <small>{entry.age === null ? copy(l, "Преди раждането", "Before birth") : ageLabel(entry.age, l)}</small>
+        <strong>{entry.title[l]}</strong>
+        <p>{entry.text[l]}</p>
+      </li>)}</ol>
+    </details>}
     {extended.length > 0 && <details className="tree-extended">
       <summary><Icon name="people" size={16}/><strong>{copy(l, "Други роднини", "Other relatives")}</strong><span>{extended.length}</span><Icon name="down" size={15}/></summary>
       <div className="tree-other">{extended.map(member => <MemberCard key={member.id} life={life} l={l} member={member}/>)}</div>

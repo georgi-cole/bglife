@@ -1,7 +1,10 @@
-import { isKin, relativeLabel, relativesOf, type Relative } from "./birthFamily.ts";
-import { familyConnection } from "./contactLives.ts";
+import { careAtBirth, isKin, relativeLabel, relativesOf, type Relative } from "./birthFamily.ts";
+import { familyConnection, type FamilyHistoryEvent } from "./contactLives.ts";
 import type { GameState, Text } from "./engine.ts";
-import { isChild, isKnownPerson, type PeopleId } from "./peopleIdentity.ts";
+import { birthHouseholdStory } from "./familyStories.ts";
+import { isChild, isKnownPerson, personName, type PeopleId } from "./peopleIdentity.ts";
+
+export type FamilyChronicleEntry = Omit<FamilyHistoryEvent, "age"> & { age: number | null };
 
 export type FamilyMember = { id: PeopleId; label: Text; adopted?: boolean; connection?: Text };
 
@@ -34,10 +37,50 @@ export function familyTree(life: GameState) {
   const partner: FamilyMember | null = family.partner
     ? { id: family.partner, label: { bg: "Партньор", en: "Partner" } }
     : null;
-  const children: FamilyMember[] = family.childProfiles.map((child, index) => ({
-    id: `child-${index}`, label: child.gender === "male" ? { bg: "Син", en: "Son" } : { bg: "Дъщеря", en: "Daughter" },
-    adopted: child.origin === "adoption" || child.ageAtJoin > 0,
-  }));
+  const children: FamilyMember[] = family.childProfiles.map((child, index) => {
+    const otherParent = child.otherParent && personName(life, child.otherParent);
+    return {
+      id: `child-${index}`, label: child.gender === "male" ? { bg: "Син", en: "Son" } : { bg: "Дъщеря", en: "Daughter" },
+      adopted: child.origin === "adoption" || child.ageAtJoin > 0,
+      connection: otherParent ? { bg: "Друг родител: " + otherParent.bg, en: "Other parent: " + otherParent.en } : undefined,
+    };
+  });
   const grandchildren = relatives.filter(relative => relative.role === "grandchild").map(member);
-  return { branches, partner, children, grandchildren, extended };
+  const siblings = relatives.filter(relative => relative.role === "sibling").map(member);
+  const descendantGroups = children.map(child => ({
+    child, grandchildren: relatives.filter(relative => relative.role === "grandchild" && relative.parentIds?.includes(child.id)).map(member),
+  }));
+  const unlinkedGrandchildren = grandchildren.filter(grandchild =>
+    !descendantGroups.some(group => group.grandchildren.some(person => person.id === grandchild.id)));
+  return { branches, partner, siblings, children, grandchildren, descendantGroups, unlinkedGrandchildren, extended };
+}
+
+export function familyChronicle(life: GameState): FamilyChronicleEntry[] {
+  const recorded = life.lifeSystems.contacts?.familyHistory ?? [];
+  const entries: FamilyChronicleEntry[] = [...recorded];
+  const closeFamily = new Set<PeopleId>(relativesOf(life)
+    .filter(relative => ["mother", "father", "sibling"].includes(relative.role)).map(person => person.id));
+  for (const [index] of life.lifeSystems.family.childProfiles.entries()) closeFamily.add(`child-${index}` as const);
+  const keys = new Set(recorded.map(event => event.id));
+  for (const memory of life.history) {
+    const match = /^contact-(relationship|wedding|split|birth)-(.+)$/u.exec(memory.id);
+    if (!match) continue;
+    const owner = match[2] as PeopleId;
+    if (!closeFamily.has(owner)) continue;
+    const id = match[1] + "-" + owner + "-" + memory.age;
+    if (!keys.has(id)) entries.push({ id, age: memory.age, title: memory.title, text: memory.text, people: [owner] });
+  }
+  const foundingFamily = life.birthFamily;
+  if (foundingFamily) {
+    const background = birthHouseholdStory(foundingFamily, life.seed);
+    if (background) entries.push({
+      id: "family-before-birth", age: null, title: { bg: "Как започна семейството", en: "How the family began" },
+      text: background, people: foundingFamily.relatives.filter(person => person.role === "mother" || person.role === "father").map(person => person.id),
+    });
+    entries.push({
+      id: "family-birth", age: 0, title: { bg: "Семейството при раждането", en: "Family at birth" },
+      text: careAtBirth(foundingFamily), people: foundingFamily.relatives.filter(person => person.household).map(person => person.id),
+    });
+  }
+  return entries.sort((a, b) => (a.age ?? -1) - (b.age ?? -1));
 }

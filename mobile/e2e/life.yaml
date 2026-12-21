@@ -97,6 +97,8 @@ appId: ${APP_ID}
       - tapOn:
           id: 'journal-entry-1-(first-birthday|city-life\.sofia\.life-birthday-.+)'
       - assertNotVisible: 'Първи рожден ден'
+      - assertVisible:
+          id: national-news-1
 - tapOn:
     id: open-people
 - assertVisible:
@@ -110,3 +112,9 @@ appId: ${APP_ID}
       - assertVisible:
           id: family-tree-screen
       - takeScreenshot: smoke-results/family-tree-design
+      - tapOn:
+          id: family-member-self
+      - assertVisible:
+          id: family-person-details
+      - tapOn:
+          id: close-family-details

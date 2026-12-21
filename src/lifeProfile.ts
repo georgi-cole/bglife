@@ -74,14 +74,51 @@ export const localNames = {
 const surnames = ["Иванов","Петров","Димитров","Николов","Тодоров","Маринов","Колев","Стоянов","Стефанов","Драганов",
   "Василев","Лазаров","Славов","Атанасов","Радев","Костов","Илиев","Борисов"];
 
+export const familyGivenNames = {
+  female: [...localNames.female, "Аделина", "Александра", "Белослава", "Биляна", "Боряна", "Валентина", "Ваня", "Венета",
+    "Весела", "Виолета", "Габриела", "Гергана", "Даниела", "Десислава", "Елица", "Емилия", "Жана", "Жени", "Зара", "Зорница",
+    "Илина", "Йоана", "Йорданка", "Калина", "Катерина", "Кристина", "Лилия", "Лора", "Любомира", "Магдалена", "Малина",
+    "Мая", "Милена", "Надежда", "Невена", "Никол", "Огняна", "Радина", "Ралица", "Раяна", "Росица", "Румяна", "Силвия",
+    "Сияна", "Станислава", "Теодора", "Цвета", "Цветелина", "Юлия", "Явора", "Нур", "Мелис", "Лейла"],
+  male: [...localNames.male, "Андрей", "Ангел", "Антон", "Атанас", "Божидар", "Борил", "Валентин", "Васил", "Венелин", "Венко",
+    "Владимир", "Григор", "Деян", "Димитър", "Добромир", "Евгени", "Живко", "Захари", "Здравко", "Илия", "Ивайло", "Илиян",
+    "Йоан", "Йордан", "Кирил", "Климент", "Константин", "Лъчезар", "Любомир", "Мирослав", "Момчил", "Наум", "Николай",
+    "Огнян", "Орлин", "Павел", "Пламен", "Радослав", "Румен", "Самуил", "Светослав", "Симеон", "Станимир", "Стоян",
+    "Теодор", "Тодор", "Филип", "Христо", "Цветан", "Явор", "Мерт", "Керем", "Емир"],
+};
+export const familySurnames = [...surnames, "Ангелов", "Антонов", "Бакалов", "Белев", "Богданов", "Божилов", "Бонев",
+  "Бояджиев", "Велев", "Великов", "Венков", "Веселинов", "Ганчев", "Георгиев", "Гецов", "Горанов", "Григоров",
+  "Даскалов", "Донев", "Дочев", "Енчев", "Желев", "Здравков", "Златев", "Йорданов", "Калчев", "Караджов",
+  "Караиванов", "Карагьозов", "Кирилов", "Крумов", "Кънев", "Лечев", "Лилов", "Милев", "Минчев", "Младенов",
+  "Момчилов", "Найденов", "Недев", "Ненов", "Огнянов", "Панайотов", "Пенев", "Попов", "Проданов", "Райчев", "Рашев",
+  "Русев", "Самарджиев", "Сарафов", "Симеонов", "Спасов", "Терзиев", "Трифонов", "Хаджиев", "Цанев", "Цветков",
+  "Чавдаров", "Шопов", "Якимов", "Янков", "Ахмедов", "Демиров", "Алиев", "Юсеинов", "Османов"];
+
+export function distinctFamilyGivenName(gender: AvatarPresentation, draw: number, used: ReadonlySet<string>) {
+  const choices = familyGivenNames[gender];
+  const start = Math.floor(draw * choices.length);
+  for (let offset = 0; offset < choices.length; offset++) {
+    const name = choices[(start + offset) % choices.length];
+    if (!used.has(name.toLocaleLowerCase("bg"))) return name;
+  }
+  return choices[start];
+}
+
+export function modernSurname(surname: string, presentation: AvatarPresentation): string {
+  const stem = surname.replace(/(ov|ev|in)a$/iu, "$1");
+  if (/(ov|ev|in)$/iu.test(stem)) return presentation === "female" ? stem + "a" : stem;
+  return genderedSurname(surname, presentation);
+}
+
 export function genderedSurname(surname: string, presentation: AvatarPresentation): string {
   const stem = surname.replace(/([ое]в|ин)а$/iu, "$1");
   return /([ое]в|ин)$/iu.test(stem) && presentation === "female" ? stem + "а" : stem;
 }
 
 export function generatedName(seed: number, presentation: AvatarPresentation): string {
-  const first = localNames[presentation][Math.floor(lifeDraw(seed, 0, 0x73b127aa) * localNames[presentation].length)];
-  const last = surnames[Math.floor(lifeDraw(seed, 0, 0x7ccdaf11) * surnames.length)];
+  const names = familyGivenNames[presentation];
+  const first = names[Math.floor(lifeDraw(seed, 0, 0x73b127aa) * names.length)];
+  const last = familySurnames[Math.floor(lifeDraw(seed, 0, 0x7ccdaf11) * familySurnames.length)];
   return first + " " + genderedSurname(last, presentation);
 }
 

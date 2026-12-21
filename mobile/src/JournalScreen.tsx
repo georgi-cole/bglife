@@ -21,6 +21,7 @@ import { hasCourtDecision, inCustody } from "../../src/justiceState.ts";
 import { careerJournalDecision, childhoodDecision, cityDecision, familyDecision, journalPrompt, weddingDecision } from "../../src/journalDecisions.ts";
 import { familyActivityLine, isJournalMilestone, journalLine } from "../../src/journalCopy.ts";
 import { presentJournalYear } from "../../src/journalPresentation.ts";
+import { nationalNews } from "../../src/nationalNews.ts";
 import { quietYear } from "../../src/everydayEvents.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import type { CareerDecision } from "../../src/specialCareers.ts";
@@ -66,6 +67,7 @@ function YearCard({ life, year, language, current, opportunities, onDecision, on
   const [budgetOpen, setBudgetOpen] = useState(false);
   const { featured, entries, routine } = presentJournalYear(year.entries);
   const budget = year.entries.find(entry => entry.kind === "year");
+  const bulletin = nationalNews(life.seed, year.age);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const yearHeading = darkJournal
     ? t(year.age + (year.age === 1 ? " година" : " години"), "Age " + year.age)
@@ -113,6 +115,14 @@ function YearCard({ life, year, language, current, opportunities, onDecision, on
     {featured && renderEntry(featured, -1)}
     {entries.map((entry, index) => entry === featured ? null : renderEntry(entry, index))}
     {darkJournal && entries.length === 0 && <Text style={[styles.timelineText, styles.timelineDetail]}>{quietYear(life.seed, year.age)[language]}</Text>}
+    {bulletin && <View style={styles.bulletin} testID={"national-news-" + year.age}>
+      <View style={styles.bulletinTop}>
+        <LifeIcon name="journal" size={16} tint={darkJournal ? "#E3B18D" : "#81512E"} />
+        <Text style={styles.bulletinLabel}>{t("Национални новини · Сатира", "National news · Satire")}</Text>
+      </View>
+      <Text style={styles.bulletinHeadline}>{bulletin.headline[language]}</Text>
+      <Text style={styles.bulletinCategory}>{bulletin.category[language]}</Text>
+    </View>}
     {routine.length > 0 && <>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: updatesOpen }}
         style={[styles.disclosure, darkJournal && styles.timelineDisclosure]} testID={"journal-updates-" + year.age}
@@ -507,6 +517,12 @@ const styles = StyleSheet.create({
   timelineRule: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: journalColor.rule },
   timelineCurrentRule: { backgroundColor: "#A26F59" },
   timelineEntry: { gap: 5 },
+  bulletin: { backgroundColor: darkJournal ? "#3B2E30" : "#F2E9DA", borderLeftWidth: 2,
+    borderColor: darkJournal ? "#AD7F65" : "#A36B43", borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, gap: 3 },
+  bulletinTop: { flexDirection: "row", alignItems: "center", gap: 5 },
+  bulletinLabel: { color: darkJournal ? "#E3B18D" : "#75482E", fontSize: 11, fontWeight: "800", flexShrink: 1 },
+  bulletinHeadline: { color: journalColor.ink, fontSize: 13, lineHeight: 18 },
+  bulletinCategory: { color: journalColor.muted, fontSize: 11 },
   timelineEntryButton: { flexDirection: "row", alignItems: "flex-start", gap: 8, minHeight: 24, paddingVertical: 2 },
   timelineText: { flexShrink: 1, flexGrow: 1, color: "#DDD0C8", fontSize: 14, lineHeight: 19 },
   timelineMilestone: { color: journalColor.ink, fontWeight: "700" },
