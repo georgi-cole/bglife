@@ -5,6 +5,7 @@ import { guestSceneLabel } from "./guestEvents.ts";
 import { familyActivityLine, isJournalMilestone, journalLine } from "./journalCopy.ts";
 import { childhoodDecision, familyDecision, weddingDecision } from "./journalDecisions.ts";
 import { presentJournalYear } from "./journalPresentation.ts";
+import { nationalNews } from "./nationalNews.ts";
 import { quietYear } from "./everydayEvents.ts";
 import { activityMoment } from "./activityMoments.ts";
 import type { Language } from "./session.ts";
@@ -144,6 +145,7 @@ export function LifeTimeline({ s, l, children, currentNotice, onCityDecision, on
     {groupLifeYears(s).map(({ age, events: memories }) => {
       const latest = age === s.age;
       const { entries: events, featured, routine } = presentJournalYear(memories);
+      const bulletin = nationalNews(s.seed, age);
       const lastById = new Map(events.map(event => [event.id, event]));
       const ordered = featured ? [featured, ...events.filter(event => event !== featured)] : events;
       return <section className={"life-year" + (latest ? " life-year-latest" : "")} key={age} data-life-year={age} aria-labelledby={"life-year-" + age}>
@@ -167,6 +169,11 @@ export function LifeTimeline({ s, l, children, currentNotice, onCityDecision, on
             </button>}
           </LifeEvent>)}
         </ul> : <p className="life-quiet">{quietYear(s.seed, age)[l]}</p>}
+        {bulletin && <div className="life-national-news" data-national-news={bulletin.id}>
+          <strong><Icon name="journal" size={15}/>{copy(l, "Национални новини · Сатира", "National news · Satire")}</strong>
+          <p>{bulletin.headline[l]}</p>
+          <small>{bulletin.category[l]}</small>
+        </div>}
         {routine.length > 0 && <details className="life-routine">
           <summary><Icon name="people" size={15}/><span>{copy(l, "Новини за познати", "Updates from people")}</span>
             <span className="life-routine-count">{routine.length}</span><Icon name="down" size={13}/>

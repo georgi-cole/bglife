@@ -9,6 +9,7 @@ import {
   newProfileLife, playYear, skipDecision, startCareerLife,
 } from "../src/engine.ts";
 import { weddingDecision } from "../src/journalDecisions.ts";
+import { familyChronicle, familyTree } from "../src/familyTree.ts";
 import { personAge, personCity, personName } from "../src/peopleIdentity.ts";
 
 const profile = { name: "Яна Костова", talent: "none", vip: true, wealthy: true, disposition: null };
@@ -90,7 +91,7 @@ test("a legacy journal begins contact simulation only when the next real year ad
   const next = playYear(ready(legacy));
   assert.equal(next.age, 13);
   assert.ok(next.lifeSystems.contacts);
-  assert.equal(next.commands.at(-1).contactLives, 1);
+  assert.equal(next.commands.at(-1).contactLives, 2);
   assert.deepEqual(next.history.slice(0, legacy.history.length), legacy.history);
   assert.deepEqual(decodeSave(encodeSave(next)), next);
 });
@@ -124,5 +125,40 @@ test("a new sibling and a grandchild are linked to both of their parents", () =>
   assert.equal(grandchild.parentIds[0], "child-0");
   assert.equal(personAge(grandparent, grandchild.id), 0);
   assert.ok(contactDetails(grandparent, "child-0").children.includes(grandchild));
+  assert.deepEqual(familyTree(grandparent).descendantGroups[0].grandchildren.map(person => person.id), [grandchild.id]);
   assert.deepEqual(decodeSave(encodeSave(grandparent)), grandparent);
+});
+
+test("an unmarried mother's newborn takes the acknowledging father's surname", () => {
+  const life = newProfileLife({ seed: 52, city: "burgas", presentation: "female", avatar: defaultAvatar, profile });
+  const year = throughYears(startCareerLife(life), 12, () => false);
+  const birth = familyChronicle(year).find(event => event.id === "birth-kin-mother-12");
+  assert.match(birth.text.bg, /Станимир припозна детето/);
+  const [mother, father, child] = birth.people;
+  assert.equal(year.lifeSystems.contacts.lives[mother].relationship.married, undefined);
+  assert.deepEqual(getRelative(year, child).parentIds, [mother, father]);
+  assert.match(personName(year, mother).bg, /Костова$/);
+  assert.match(personName(year, father).bg, /Цанев$/);
+  assert.match(personName(year, child).bg, /Цанева$/);
+  assert.deepEqual(decodeSave(encodeSave(year)), year);
+
+  const oldDraft = newProfileLife({ seed: 52, city: "burgas", presentation: "female", avatar: defaultAvatar, profile }, false);
+  const old = JSON.parse(encodeSave(startCareerLife(oldDraft)));
+  old.commands = Array.from({ length: 12 }, (_, age) => ({ age, kind: "year", cityEvent: null, contactLives: 1 }));
+  const legacy = decodeSave(JSON.stringify(old));
+  assert.match(personName(legacy, child).bg, /Костова$/);
+  assert.deepEqual(decodeSave(encodeSave(legacy)), legacy);
+});
+
+test("single-parent birth, wedding, birth and divorce form one chronological family story", () => {
+  const life = newProfileLife({ seed: 3, city: "burgas", presentation: "female", avatar: defaultAvatar, profile });
+  const background = familyChronicle(life)[0];
+  assert.equal(background.age, null);
+  assert.ok(life.history[0].text.bg.includes(background.text.bg));
+  const year = throughYears(startCareerLife(life), 33, () => false);
+  const divorce = familyChronicle(year).find(event => event.title.bg === "Развод");
+  const related = familyChronicle(year).filter(event => event.people.includes(divorce.people[1]));
+  assert.deepEqual(related.map(event => event.age), [10, 11, 12, 16, 33]);
+  assert.match(divorce.text.bg, /Бяха заедно 23 години\. Докато/);
+  assert.deepEqual(decodeSave(encodeSave(year)), year);
 });

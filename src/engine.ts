@@ -1,5 +1,5 @@
 import { applyContentYear, chooseRemoteContent, drawContentEvent, getRemoteOpportunity, parseResolvedContentEvent, skipRemoteContent, type ContentState, type ResolvedContentEvent } from "./content/runtime.ts";
-import { advanceContactLives, weddingInvitation } from "./contactLives.ts";
+import { advanceContactLives, weddingInvitation, type ContactRules } from "./contactLives.ts";
 import { cleanFirstName } from "./babyNames.ts";
 import { getPeopleActivityDefinitions, personVisitDefinition, remoteBranchLabels } from "./peopleActivities.ts";
 import { applyNewbornNames, familyPlayEnabled, settleReproductionYear, updateReproduction, type SurnameSource } from "./reproduction.ts";
@@ -102,7 +102,7 @@ export type Command =
   | { age: number; kind: "choice" | "skip-decision"; id: string }
   | { age: number; kind: "action"; id: string; care?: 1 }
   | { age: number; kind: "path"; id: string; criminalReview?: 1 }
-  | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; contactLives?: 1; childhood?: 1; contentEvent?: ResolvedContentEvent | null; care?: 1 }
+  | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; contactLives?: ContactRules; childhood?: 1; contentEvent?: ResolvedContentEvent | null; care?: 1 }
   | { age: number; kind: "end" | "maternity-return" | PregnancyAction }
   | { age: number; kind: "premium"; rules: PremiumRules; pack: PremiumProduct; id: string; input?: string }
   | { age: number; kind: "name-children"; names: string[]; surname: SurnameSource }
@@ -131,6 +131,7 @@ export type GameState = {
   avatar: AvatarTraits | null;
   profile: LifeProfile | null;
   birthFamily: BirthFamily | null;
+  birthFamilyVersion?: 1;
   enrollment: Enrollment | null;
   localJob: JobId | null;
   age: number;
@@ -206,11 +207,12 @@ function randomSeed(): number {
   return globalThis.crypto?.getRandomValues(new Uint32Array(1))[0] ?? (Date.now() >>> 0);
 }
 
-function createLife(seed: number, avatar: AvatarTraits | null, birthCity: City, chapter: boolean, profile: LifeProfile | null = null): GameState {
+function createLife(seed: number, avatar: AvatarTraits | null, birthCity: City, chapter: boolean, profile: LifeProfile | null = null, expandedFamily = false): GameState {
   const stats = startingStats();
   const s: GameState = {
     seed: seed >>> 0, avatar, profile, age: chapter ? CHAPTER_START : FIRST_AGE, city: birthCity,
-    birthFamily: profile ? generateBirthFamily(seed >>> 0, birthCity, profile.name) : null,
+    birthFamily: profile ? generateBirthFamily(seed >>> 0, birthCity, profile.name, expandedFamily) : null,
+    ...(expandedFamily && { birthFamilyVersion: 1 }),
     enrollment: null, localJob: null,
     birthCity, origin: chapter ? "chapter" : "birth",
     storyRoute: birthCity === "tryavna", lifespanStart: chapter ? null : 0, careerFrom: null, path: null,
@@ -230,11 +232,11 @@ export function newLife(seed = randomSeed(), avatar: AvatarTraits | null = null,
   return createLife(seed, avatar, city, false);
 }
 
-export function newProfileLife(draft: NewLifeDraft): GameState {
+export function newProfileLife(draft: NewLifeDraft, expandedFamily = true): GameState {
   const profile = parseLifeProfile(draft.profile);
   if (!profile) throw new Error("Invalid new life profile");
   const avatar = profile.vip && (draft.avatar.presentation ?? "female") === draft.presentation ? parseAvatar(draft.avatar) : null;
-  return createLife(draft.seed, avatar ?? automaticAppearance(draft.presentation, draft.seed), draft.city ?? randomBirthCity(draft.seed), false, profile);
+  return createLife(draft.seed, avatar ?? automaticAppearance(draft.presentation, draft.seed), draft.city ?? randomBirthCity(draft.seed), false, profile, expandedFamily);
 }
 
 export function newChapterLife(seed = randomSeed(), avatar: AvatarTraits | null = null): GameState {
@@ -784,12 +786,12 @@ function currency(amount: number, locale: keyof typeof formatters): string {
 
 export function advance(s: GameState, expectedAge = s.age): GameState {
   return advanceYear(s, expectedAge, s.path ? "draw" : undefined, s.path ? "draw" : undefined,
-    s.lifespanStart !== null ? 1 : undefined, { childhood: true, care: s.lifespanStart !== null ? 1 : undefined,
+    s.lifespanStart !== null ? 2 : undefined, { childhood: true, care: s.lifespanStart !== null ? 1 : undefined,
       contentEvent: s.lifespanStart !== null ? "draw" : undefined });
 }
 
 function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRoll | null | "draw" | undefined,
-  workResult?: string, contactLives?: 1,
+  workResult?: string, contactLives?: ContactRules,
   features: { childhood?: boolean; contentEvent?: ResolvedContentEvent | null | "draw"; care?: 1 } = {}): GameState {
   const { childhood = false, contentEvent: contentResult, care } = features;
   const next = advanceYearCore(s, expectedAge, cityResult, workResult, contactLives, childhood, care);
@@ -814,7 +816,7 @@ function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRol
 }
 
 function advanceYearCore(s: GameState, expectedAge: number, cityResult: CityEventRoll | null | "draw" | undefined,
-  workResult?: string, contactLives?: 1, withChildhood = false, care?: 1): GameState {
+  workResult?: string, contactLives?: ContactRules, withChildhood = false, care?: 1): GameState {
   const { pregnancy, naming, notice } = s.lifeSystems.reproduction;
   if (s.finished || s.age !== expectedAge || hasCourtDecision(s) || hasPendingStoryDecision(s)
     || naming || notice || pregnancy?.gestation || politicalOfficeDecision(s)) return s;
@@ -952,8 +954,8 @@ function advanceYearCore(s: GameState, expectedAge: number, cityResult: CityEven
   const marked = familyPlayEnabled(s) ? markAnniversaries(markMaternityYear(yearWithMemories, true)) : yearWithMemories;
   const familyYear = familyPlayEnabled(s) && !confined && !justiceRestriction(marked) ? backgroundPregnancy(marked) : marked;
   // Follow the version on the recorded annual command. Old journals did not simulate contact milestones.
-  if (contactLives === 1) yearCommand.contactLives = contactLives;
-  const contactYear = contactLives === 1 ? advanceContactLives(familyYear) : familyYear;
+  if (contactLives) yearCommand.contactLives = contactLives;
+  const contactYear = contactLives ? advanceContactLives(familyYear, contactLives) : familyYear;
   if (confined || justiceRestriction(contactYear)) return workResult && workResult !== "draw" ? s : contactYear;
   const oversight = advancePoliticalOversight(s, advancePoliticalCircle(advanceFamilyDrama(contactYear)));
   const year = oversight.report ? reportOfficeCorruption(oversight.life, oversight.report) : oversight.life;
@@ -984,6 +986,7 @@ export function encodeSave(s: GameState): string {
     : s.profile ? { version: 3, content: FAMILY_CONTENT } : { version: 2, content: LIFESPAN_CONTENT };
   return JSON.stringify({
     ...base, ...edition,
+    ...(s.birthFamilyVersion && { birthFamilyVersion: s.birthFamilyVersion }),
     ...(s.origin === "birth" ? { birthCity: s.birthCity, ...(s.profile && { profile: s.profile }) } : { upgradeAt: s.lifespanStart }),
   });
 }
@@ -1003,6 +1006,7 @@ export function decodeSave(raw: string): GameState | null {
     const career = saved.content === CAREER_CONTENT && saved.version === 4;
     if (!legacy && !full && !family && !career) return null;
     const profiled = family || (career && "profile" in saved);
+    if ("birthFamilyVersion" in saved && (!profiled || saved.birthFamilyVersion !== 1)) return null;
     if (typeof saved.seed !== "number" || !Number.isSafeInteger(saved.seed) || saved.seed < 0 || saved.seed > 0xffffffff) return null;
     const careerFrom = saved.careerFrom ?? null;
     if (!Array.isArray(saved.commands)) return null;
@@ -1030,7 +1034,7 @@ export function decodeSave(raw: string): GameState | null {
     const profile = profiled ? parseLifeProfile(saved.profile) : null;
     if (profiled && (!profile || !avatar || "upgradeAt" in saved)) return null;
     let s = legacy || upgradeAt !== null ? newChapterLife(saved.seed, avatar) : profile && avatar
-      ? newProfileLife({ seed: saved.seed, city: saved.birthCity as City, presentation: avatar.presentation ?? "female", avatar, profile })
+      ? newProfileLife({ seed: saved.seed, city: saved.birthCity as City, presentation: avatar.presentation ?? "female", avatar, profile }, saved.birthFamilyVersion === 1)
       : newLife(saved.seed, avatar, saved.birthCity as City);
     s = { ...s, lifeSystems: updateReproduction(s, { familyEventsFrom, familyPlayFrom: null }) };
     delete s.lifeSystems.familyDrama;
@@ -1073,7 +1077,8 @@ export function decodeSave(raw: string): GameState | null {
           if (cityResult === null && c.cityEvent !== null) return null;
         }
         if ("workEvent" in c && (!s.path || typeof c.workEvent !== "string" || !/^[a-z-]{3,40}$/.test(c.workEvent) || c.workEvent === "draw")) return null;
-        if ("contactLives" in c && (c.contactLives !== 1 || s.lifespanStart === null)) return null;
+        const contactRules = c.contactLives === 1 || c.contactLives === 2 ? c.contactLives : undefined;
+        if ("contactLives" in c && (!contactRules || s.lifespanStart === null)) return null;
         if ("childhood" in c && c.childhood !== 1) return null;
         let contentResult: ResolvedContentEvent | null | undefined;
         if ("contentEvent" in c) {
@@ -1083,9 +1088,9 @@ export function decodeSave(raw: string): GameState | null {
         }
         // Replay each feature only when recorded; old years must never draw either new kind of scene.
         next = advanceYear(s, s.age, cityResult, typeof c.workEvent === "string" ? c.workEvent : undefined,
-          c.contactLives === 1 ? 1 : undefined, { childhood: c.childhood === 1, contentEvent: contentResult, care });
+          contactRules, { childhood: c.childhood === 1, contentEvent: contentResult, care });
         const recorded = next.commands.at(-1);
-        if (recorded?.kind !== "year" || (c.contactLives === 1 && recorded.contactLives !== 1)
+        if (recorded?.kind !== "year" || (contactRules && recorded.contactLives !== contactRules)
           || (c.childhood === 1 && recorded.childhood !== 1)) return null;
       } else if (c.kind === "justice") {
         if (c.rules !== 1 || typeof c.id !== "string") return null;

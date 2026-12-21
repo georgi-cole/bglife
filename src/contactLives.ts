@@ -2,8 +2,9 @@ import { currentCaregiver, isKin, getRelative, relativeLabel, relativesOf, type 
 import { cities, cityIds, inCityBg, type City } from "./cities.ts";
 import { cityPaths, jobTypes, type JobId } from "./cityPaths.ts";
 import type { GameState, Memory, Text } from "./engine.ts";
+import { breakupStory } from "./familyStories.ts";
 import { justiceRestriction } from "./justiceState.ts";
-import { bilingualName, genderedSurname, localNames } from "./lifeProfile.ts";
+import { bilingualName, distinctFamilyGivenName, familySurnames, genderedSurname, localNames, modernSurname } from "./lifeProfile.ts";
 import { lifeDraw } from "./mortality.ts";
 import {
   isChild, isKnownPerson, personAge, personCity, personGender, personName, personRelationship, personSeed, storyPeople, type PeopleId,
@@ -20,7 +21,11 @@ export type ContactWorld = {
   lives: Partial<Record<PeopleId, ContactLife>>;
   relatives: Relative[];
   wedding?: { contact: PeopleId; age: number; city: City };
+  familyHistory?: FamilyHistoryEvent[];
 };
+
+export type ContactRules = 1 | 2;
+export type FamilyHistoryEvent = { id: string; age: number; title: Text; text: Text; people: PeopleId[] };
 
 type NewsKind = "split" | "birth" | "wedding" | "move" | "work" | "retire" | "graduate" | "relationship" | "study";
 type ContactNews = { entry: Memory; priority: number; wedding?: ContactWorld["wedding"] };
@@ -65,15 +70,21 @@ function contactName(s: GameState, id: PeopleId): Text {
   return duplicate ? name : t(first, name.en.split(" ")[0]);
 }
 
-function namedRelative(s: GameState, owner: PeopleId, id: KinId, role: KinRole, age: number): Relative {
+function namedRelative(s: GameState, owner: PeopleId, id: KinId, role: KinRole, age: number,
+  rules: ContactRules, surnameParent = owner): Relative {
   const gender = role === "contact-partner" ? personGender(s, owner) === "female" ? "male" : "female"
     : draw(s, id, 0xb20ce138) < .5 ? "female" : "male";
   const firstNames = localNames[gender];
-  const first = firstNames[Math.floor(draw(s, id, 0x12083c54) * firstNames.length)];
-  const last = role === "contact-partner" ? ["Иванов", "Маринов", "Колев", "Стоянов"][Math.floor(draw(s, id, 0xa6cbe369) * 4)]
-    : personName(s, owner).bg.split(" ").at(-1) ?? "Петров";
+  const firstDraw = draw(s, id, 0x12083c54);
+  const first = rules === 2 ? distinctFamilyGivenName(gender, firstDraw, new Set([
+    ...relativesOf(s).map(person => person.name.bg), s.profile?.name ?? "",
+    ...s.lifeSystems.family.childProfiles.map((_, index) => personName(s, `child-${index}`).bg),
+  ].map(name => name.split(" ")[0].toLocaleLowerCase("bg")))) : firstNames[Math.floor(firstDraw * firstNames.length)];
+  const surnames = rules === 2 ? familySurnames : ["Иванов", "Маринов", "Колев", "Стоянов"];
+  const last = role === "contact-partner" ? surnames[Math.floor(draw(s, id, 0xa6cbe369) * surnames.length)]
+    : personName(s, surnameParent).bg.split(" ").at(-1) ?? "Петров";
   return {
-    id, role, gender, name: bilingualName(first + " " + genderedSurname(last, gender)),
+    id, role, gender, name: bilingualName(first + " " + (rules === 2 ? modernSurname : genderedSurname)(last, gender)),
     ageAtBirth: age - s.age, household: false, bond: role === "sibling" ? 67 : role === "grandchild" ? 62 : 49,
     homeWith: owner,
   };
@@ -111,24 +122,34 @@ function initialLife(s: GameState, id: PeopleId, age: number): ContactLife {
   return { education, work: {job, since: s.age - 4} };
 }
 
-export function advanceContactLives(s: GameState): GameState {
+export function advanceContactLives(s: GameState, rules: ContactRules = 1): GameState {
   const previous = s.lifeSystems.contacts;
   const world: ContactWorld = { lives: {...previous?.lives}, relatives: [...(previous?.relatives ?? [])] };
+  const familyHistory = [...(previous?.familyHistory ?? [])];
   // Use last year's contacts as the simulation input so a newborn does not take an adult turn in its birth year.
   const updated = { ...s, lifeSystems: { ...s.lifeSystems, contacts: world } };
   const parents = siblingParents(s);
   const caregiver = s.age < 18 ? currentCaregiver(s)?.id : undefined;
   const news: ContactNews[] = [];
+  const withName = (name: string) => (rules === 2 && /^[сз]/iu.test(name) ? " със " : " с ") + name;
 
-  function note(kind: NewsKind, id: PeopleId, city: City, text: Text) {
+  function isCloseFamily(id: PeopleId) {
+    const relative = isKin(id) && getRelative(s, id);
+    return isChild(id) || Boolean(relative && ["mother", "father", "sibling"].includes(relative.role));
+  }
+
+  function note(kind: NewsKind, id: PeopleId, city: City, text: Text, people?: PeopleId[], title = names[kind]) {
     const relative = isKin(id) && getRelative(s, id);
     const close = isChild(id) || id === "friend" || (relative && ["mother","father","sibling"].includes(relative.role));
     const wedding = kind === "wedding" && (close || (personRelationship(s, id) ?? 0) >= 60)
       && (s.age >= 16 || s.city === city) ? { contact: id, age: s.age, city } : undefined;
     news.push({
-      entry: { id: "contact-" + kind + "-" + id, age: s.age, city, kind: "event", title: names[kind], text, witnesses: [], cashDelta: 0 },
+      entry: { id: "contact-" + kind + "-" + id, age: s.age, city, kind: "event", title, text, witnesses: [], cashDelta: 0 },
       priority: importance[kind] + (close ? 12 : 0), wedding,
     });
+    if (rules === 2 && people?.some(isCloseFamily)) {
+      familyHistory.push({ id: kind + "-" + id + "-" + s.age, age: s.age, title, text, people });
+    }
   }
 
   function addBaby(owner: PeopleId, partner: PeopleId, foundingParents: boolean) {
@@ -138,19 +159,27 @@ export function advanceContactLives(s: GameState): GameState {
     if (children.length >= (foundingParents ? 1 : 2) || children.some(child => child.ageAtBirth + s.age < 3)) return false;
     if (draw(s, owner, 0x7c228923) >= chanceOfBirth(updated, owner, partner) * (foundingParents ? .34 : 1)) return false;
     const id = ("kin-born-" + owner + "-" + s.age) as KinId;
-    const child = namedRelative(updated, owner, id, babyRole(updated, owner), 0);
+    const father = personGender(updated, owner) === "male" ? owner : partner;
+    const child = namedRelative(updated, owner, id, babyRole(updated, owner), 0, rules, rules === 2 ? father : owner);
     const sibling = child.role === "sibling";
     if (sibling && !foundingParents) child.halfSibling = true;
     world.relatives.push({ ...child, parentIds: [owner, partner] });
     const name = contactName(s, owner);
-    const given = child.name.bg.split(" ")[0];
-    const english = child.name.en.split(" ")[0];
+    const acknowledged = rules === 2 && !foundingParents && !world.lives[owner]?.relationship?.married;
+    const given = acknowledged ? child.name.bg : child.name.bg.split(" ")[0];
+    const english = acknowledged ? child.name.en : child.name.en.split(" ")[0];
     const role = relativeLabel(child);
-    note("birth", owner, city, sibling
+    const text = sibling
       ? t("Роди ми се " + role.bg.toLocaleLowerCase("bg") + ". Казва се " + given + ".",
         "My little " + role.en.toLowerCase() + " " + english + " was born.")
       : t(name.bg + " вече има " + (child.gender === "female" ? "дъщеря" : "син") + ". Бебето се казва " + given + ".",
-        name.en + " welcomed a " + (child.gender === "female" ? "daughter" : "son") + " named " + english + "."));
+        name.en + " welcomed a " + (child.gender === "female" ? "daughter" : "son") + " named " + english + ".");
+    if (acknowledged && [owner, partner].some(isCloseFamily)) {
+      const fatherName = contactName(updated, father);
+      text.bg += " " + fatherName.bg + " припозна детето.";
+      text.en += " " + fatherName.en + " acknowledged paternity.";
+    }
+    note("birth", owner, city, text, [owner, partner, child.id]);
     return true;
   }
 
@@ -204,15 +233,24 @@ export function advanceContactLives(s: GameState): GameState {
         && draw(s, id, 0x645c2165) < (relationship.married ? .018 : .055)) {
         world.lives[id] = { ...life, relationship: undefined };
         const other = contactName(updated, relationship.partner);
-        note("split", id, city, relationship.married
+        const text = relationship.married
           ? t(name.bg + " и " + other.bg + " се разведоха.", name.en + " and " + other.en + " got divorced.")
-          : t(name.bg + " и " + other.bg + " се разделиха.", name.en + " and " + other.en + " broke up."));
+          : t(name.bg + " и " + other.bg + " се разделиха.", name.en + " and " + other.en + " broke up.");
+        if (rules === 2 && isCloseFamily(id)) {
+          const reason = breakupStory(personSeed(s.seed, id), s.age, Boolean(relationship.married));
+          const years = s.age - relationship.since;
+          text.bg += " Бяха заедно " + years + " години. " + reason.bg;
+          text.en += " They had been together for " + years + " years. " + reason.en;
+        }
+        note("split", id, city, text, [id, relationship.partner],
+          rules === 2 && relationship.married ? t("Развод", "Divorce") : names.split);
         continue;
       }
       if (together && !relationship.married && s.age > relationship.since && draw(s, id, 0xcbe84130) < .25) {
         world.lives[id] = {...life, relationship: {...relationship, married: true}};
-        note("wedding", id, city, t(name.bg + " сключи брак с " + contactName(updated, relationship.partner).bg + ".",
-          name.en + " married " + contactName(updated, relationship.partner).en + "."));
+        const other = contactName(updated, relationship.partner);
+        note("wedding", id, city, t(name.bg + " сключи брак" + withName(other.bg) + ".",
+          name.en + " married " + other.en + "."), [id, relationship.partner]);
         continue;
       }
       if (together && s.age > relationship.since && !["grandchild","niece-nephew","contact-child"].includes(relative?.role ?? "")
@@ -222,11 +260,11 @@ export function advanceContactLives(s: GameState): GameState {
         && draw(s, id, 0x0b94c8db) < (age <= 42 ? .17 : .07)) {
         const partnerId = ("kin-partner-" + id + "-" + s.age) as KinId;
         const partnerAge = Math.max(18, age + Math.floor(draw(s, id, 0x101597dd) * 9) - 4);
-        const other = namedRelative(updated, id, partnerId, "contact-partner", partnerAge);
+        const other = namedRelative(updated, id, partnerId, "contact-partner", partnerAge, rules);
         world.relatives.push(other);
         world.lives[id] = {...life, relationship: { partner: other.id, since: s.age }};
-        note("relationship", id, city, t(name.bg + " започна връзка с " + other.name.bg.split(" ")[0] + ".",
-          name.en + " started seeing " + other.name.en.split(" ")[0] + "."));
+        note("relationship", id, city, t(name.bg + " започна връзка" + withName(other.name.bg.split(" ")[0]) + ".",
+          name.en + " started seeing " + other.name.en.split(" ")[0] + "."), [id, other.id]);
         continue;
       }
     }
@@ -250,6 +288,7 @@ export function advanceContactLives(s: GameState): GameState {
 
   const headlines = news.sort((a, b) => b.priority - a.priority || a.entry.id.localeCompare(b.entry.id, "en")).slice(0, 2);
   world.wedding = headlines.find(item => item.wedding)?.wedding;
+  if (familyHistory.length) world.familyHistory = familyHistory;
   return { ...updated, history: [...s.history, ...headlines.map(item => item.entry)] };
 }
 

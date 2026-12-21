@@ -91,6 +91,11 @@ img { display: block; max-width: 100%; }
 }
 .life-year-title:focus-visible, .life-event:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .life-quiet { margin: 0; padding-block: .16rem; color: var(--secondary); font-size: .84rem; line-height: 1.38; }
+.life-national-news { margin-block: .5rem; display: grid; gap: .22rem; padding: .5rem .7rem;
+  background: color-mix(in srgb, var(--gold) 9%, transparent); border-inline-start: 2px solid var(--gold); border-radius: .45rem; }
+.life-national-news strong { display: flex; align-items: center; gap: .32rem; color: var(--gold); font-size: .72rem; }
+.life-national-news p { margin: 0; font-size: .85rem; line-height: 1.4; }
+.life-national-news small { color: var(--secondary); font-size: .7rem; }
 .life-event-line { margin: 0; padding-block: .12rem; min-height: 1.4rem; }
 .life-event-line strong { color: var(--ink); font-weight: 750; }
 .life-event-disclosure > summary {

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { getAvatarLook } from "./avatar.ts";
 import { AvatarPortrait, LifePortrait } from "./AvatarPortrait.tsx";
-import { familyTree, type FamilyMember } from "./familyTree.ts";
+import { familyChronicle, familyTree, type FamilyMember } from "./familyTree.ts";
 import { cities, type City } from "./cities.ts";
 import type { GameState } from "./engine.ts";
 import { personAge, personAvatarTraits, personGender, personName } from "./peopleIdentity.ts";
@@ -64,17 +64,25 @@ function memberDetails(life: GameState, member: FamilyMember, l: Language) {
     age !== null && ageLabel(age, l)].filter(Boolean).join(" · ");
 }
 
-function MemberCard({ life, member, l }: { life: GameState; member: FamilyMember; l: Language }) {
+function MemberCard({ life, member, l, compact = false }: { life: GameState; member: FamilyMember; l: Language; compact?: boolean }) {
   const age = personAge(life, member.id) ?? life.age;
   const look = getAvatarLook(personAvatarTraits(life, member.id), age);
-  return <div className="tree-member" data-family-member={member.id} data-deceased={Boolean(life.deceased[member.id])}>
+  const name = personName(life, member.id)[l];
+  const details = memberDetails(life, member, l);
+  const [first, ...rest] = name.split(" ");
+  return <div className="tree-member" data-family-member={member.id} data-deceased={Boolean(life.deceased[member.id])}
+    title={compact ? name + " · " + details : undefined}>
     <AvatarPortrait region="badge" className="tree-portrait" look={look}/>
-    <div className="tree-member-copy"><strong>{personName(life, member.id)[l]}</strong><small>{memberDetails(life, member, l)}</small></div>
+    <div className="tree-member-copy">
+      {compact ? <strong><span>{first}</span>{rest.length > 0 && <span>{rest.join(" ")}</span>}</strong> : <strong>{name}</strong>}
+      <small>{compact ? member.label[l] + " · " + ageLabel(age, l) + (life.deceased[member.id] ? " †" : "") : details}</small>
+    </div>
   </div>;
 }
 
 function FamilyTree({ life, l, tree }: { life: GameState; l: Language; tree: ReturnType<typeof familyTree> }) {
-  const { branches, partner, children, grandchildren, extended } = tree;
+  const { branches, partner, descendantGroups, unlinkedGrandchildren, extended } = tree;
+  const chronicle = familyChronicle(life);
   const card = (member: FamilyMember) => <MemberCard key={member.id} life={life} l={l} member={member}/>;
   return <section className="family-tree" aria-label={copy(l, "Родословно дърво", "Family tree")}>
     <div className="tree-chart" data-partner={Boolean(partner)}>
@@ -82,8 +90,13 @@ function FamilyTree({ life, l, tree }: { life: GameState; l: Language; tree: Ret
         {branches.map(({ side, parent, elders }) => <section className="tree-branch" data-side={side} key={side}>
           <h3 className="tree-lineage"><span aria-hidden="true"/>{side === "maternal"
             ? copy(l, "Майчина линия", "Maternal side") : copy(l, "Бащина линия", "Paternal side")}</h3>
-          <div className="tree-grandparents">{elders.map(card)}</div>
-          {parent && <div className="tree-parent">{card(parent)}</div>}
+          <div className="tree-grandparents" data-paired={elders.length === 2}>
+            {elders.map(member => <MemberCard key={member.id} {...{ life, member, l }} compact/>)}
+          </div>
+          <div className="tree-parent">{parent ? card(parent) : <div className="tree-parent-unknown">
+            <strong>{side === "maternal" ? copy(l, "Майка", "Mother") : copy(l, "Баща", "Father")}</strong>
+            <small>{copy(l, "Няма запис", "No record")}</small>
+          </div>}</div>
         </section>)}
       </div>}
       <div className="tree-centre">
@@ -93,15 +106,27 @@ function FamilyTree({ life, l, tree }: { life: GameState; l: Language; tree: Ret
         </div>
         {partner && <div className="tree-partner"><MemberCard life={life} l={l} member={partner}/></div>}
       </div>
-      {children.length > 0 && <section className="tree-descendants" aria-labelledby="tree-children-heading">
+      {descendantGroups.length > 0 && <section className="tree-descendants" aria-labelledby="tree-children-heading">
         <h3 id="tree-children-heading">{copy(l, "Деца", "Children")}</h3>
-        <div className="tree-children">{children.map(member => <MemberCard key={member.id} life={life} l={l} member={member}/>)}</div>
+        <div className="tree-children">{descendantGroups.map(({ child, grandchildren }) => <div key={child.id} className="tree-descendant-group">
+          {card(child)}
+          {grandchildren.length > 0 && <div className="tree-grandchildren">{grandchildren.map(card)}</div>}
+        </div>)}</div>
       </section>}
-      {grandchildren.length > 0 && <section className="tree-descendants" aria-labelledby="tree-grandchildren-heading">
+      {unlinkedGrandchildren.length > 0 && <section className="tree-descendants" aria-labelledby="tree-grandchildren-heading">
         <h3 id="tree-grandchildren-heading">{copy(l, "Внуци", "Grandchildren")}</h3>
-        <div className="tree-children">{grandchildren.map(card)}</div>
+        <div className="tree-children">{unlinkedGrandchildren.map(card)}</div>
       </section>}
     </div>
+    {chronicle.length > 0 && <details className="tree-extended">
+      <summary><Icon name="journal" size={16}/><strong>{copy(l, "Семейна хроника", "Family chronicle")}</strong><Icon name="down" size={15}/></summary>
+      <ol className="tree-chronicle">{chronicle.map(entry => <li key={entry.id}>
+        <small>{entry.age === null ? copy(l, "Преди раждането", "Before birth")
+          : entry.age === 0 ? copy(l, "При раждането", "At birth") : ageLabel(entry.age, l)}</small>
+        <strong>{entry.title[l]}</strong>
+        <p>{entry.text[l]}</p>
+      </li>)}</ol>
+    </details>}
     {extended.length > 0 && <details className="tree-extended">
       <summary><Icon name="people" size={16}/><strong>{copy(l, "Други роднини", "Other relatives")}</strong><span>{extended.length}</span><Icon name="down" size={15}/></summary>
       <div className="tree-other">{extended.map(member => <MemberCard key={member.id} life={life} l={l} member={member}/>)}</div>

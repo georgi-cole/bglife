@@ -150,6 +150,8 @@ button.character-summary:hover, button.character-money:hover { background: #ffff
   position: relative;
   margin-bottom: var(--tree-space);
   align-items: stretch;
+  grid-template-rows: auto auto auto;
+  row-gap: .26rem;
 }
 .tree-ancestors::after {
   content: "";
@@ -171,7 +173,8 @@ button.character-summary:hover, button.character-money:hover { background: #ffff
 .tree-branch {
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
   align-content: stretch;
   gap: .26rem;
   min-width: 0;
@@ -199,27 +202,52 @@ button.character-summary:hover, button.character-money:hover { background: #ffff
   overflow-wrap: anywhere;
 }
 .tree-lineage > span { width: .34rem; aspect-ratio: 1; flex: none; border-radius: .08rem; background: currentColor; rotate: 45deg; }
-.tree-grandparents { display: grid; align-content: end; gap: .23rem; min-width: 0; }
-.tree-grandparents .tree-member + .tree-member { position: relative; }
-.tree-grandparents .tree-member + .tree-member::before {
+.tree-grandparents { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: .23rem; }
+.tree-grandparents[data-paired="true"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tree-grandparents .tree-member {
+  position: relative;
+  align-content: start;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: center;
+}
+.tree-grandparents[data-paired="false"] .tree-member { width: min(100%, 5.2rem); justify-self: center; }
+.tree-grandparents .tree-portrait { width: 1.65rem; max-width: 100%; }
+.tree-grandparents .tree-member-copy { width: 100%; }
+.tree-grandparents .tree-member-copy strong { font-size: .65rem; }
+.tree-grandparents .tree-member-copy small { font-size: .56rem; }
+.tree-grandparents .tree-member-copy :is(strong span, small) {
+  display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.tree-grandparents[data-paired="true"] .tree-member::after {
   content: "";
   position: absolute;
-  top: -.23rem;
+  top: 100%;
   left: 50%;
-  height: .23rem;
+  height: .3rem;
   border-inline-start: 1px solid var(--branch-accent);
 }
+.tree-grandparents[data-paired="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc((100% - .23rem) / 4);
+  top: calc(100% + .3rem);
+  border-block-start: 1px solid var(--branch-accent);
+}
 .tree-parent { position: relative; min-width: 0; }
-.tree-grandparents:not(:empty) + .tree-parent { margin-top: .22rem; }
+.tree-ancestors:has(.tree-grandparents:not(:empty)) .tree-parent { margin-top: .34rem; }
 .tree-grandparents:not(:empty) + .tree-parent::before {
   content: "";
   position: absolute;
   left: 50%;
-  top: -.49rem;
-  height: .49rem;
+  top: -.6rem;
+  height: .6rem;
   border-inline-start: 1px solid var(--branch-accent);
-  opacity: .6;
 }
+.tree-grandparents[data-paired="true"] + .tree-parent::before { top: -.3rem; height: .3rem; }
+.tree-parent-unknown { display: grid; gap: .12rem; justify-items: center; padding: .3rem;
+  height: 100%; min-height: 2.6rem; border: 1px dashed var(--branch-accent); border-radius: .4rem; font-size: .73rem; }
+.tree-parent-unknown small { color: var(--secondary); font-size: .63rem; }
 .tree-member {
   min-width: 0;
   display: grid;
@@ -301,6 +329,16 @@ button.character-summary:hover, button.character-money:hover { background: #ffff
 }
 .tree-children { grid-template-columns: repeat(auto-fit, minmax(min(6.6rem, 100%), 1fr)); }
 .tree-children .tree-member { --branch-bg: #47372e; }
+.tree-descendant-group { display: grid; align-content: start; gap: .28rem; min-width: 0; }
+.tree-grandchildren { display: grid; gap: .26rem; border-inline-start: 1px solid var(--tree-left); margin-inline-start: .65rem; padding-inline-start: .42rem; }
+.tree-grandchildren .tree-member { --branch-bg: #47333f; }
+.tree-chronicle { list-style: none; margin: .15rem 0 .45rem .45rem; padding: 0 0 0 .65rem;
+  border-inline-start: 1px solid var(--tree-line); display: grid; gap: .55rem; }
+.tree-chronicle li { position: relative; display: grid; gap: .12rem; font-size: .79rem; }
+.tree-chronicle li::before { content: ""; position: absolute; inset-inline-start: -.83rem; top: .22rem;
+  width: .32rem; height: .32rem; border-radius: 50%; background: var(--gold); }
+.tree-chronicle small { color: var(--gold); font-size: .67rem; }
+.tree-chronicle p { margin: 0; line-height: 1.4; color: var(--secondary); }
 .tree-extended { margin-top: .43rem; border-top: 1px solid var(--rule); }
 .tree-extended > summary {
   display: flex; align-items: center; gap: .37rem; min-height: 2.65rem;

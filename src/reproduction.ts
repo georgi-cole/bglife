@@ -9,7 +9,7 @@ import { birthMoment, childFreeMoment, lossSupport, pregnancyMoment } from "./fa
 import { recordMaternityBirth, type Maternity } from "./maternity.ts";
 import type { ChildProfile, LifeSystems, PartnerId } from "./lifeActivities.ts";
 import { applyStats, statsChange, type StatDelta } from "./lifeStats.ts";
-import { bilingualName } from "./lifeProfile.ts";
+import { bilingualName, distinctFamilyGivenName } from "./lifeProfile.ts";
 import { personAge, personGender, personName } from "./peopleIdentity.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
@@ -199,15 +199,23 @@ export function deliverPregnancy(s: GameState, pregnancy: Pregnancy, babies: Ava
   const family = s.lifeSystems.family;
   const childProfiles = [...family.childProfiles];
   const newborns: BirthNaming["newborns"] = [];
+  const expandedFamily = s.birthFamilyVersion === 1;
   const naming: BirthNaming = { mother, father: pregnancy.father, newborns,
-    surnames: marriedParents(s, pregnancy) ? ["father"] : pregnancy.father ? ["mother", "father"] : ["mother"] };
+    surnames: marriedParents(s, pregnancy) ? ["father"] : pregnancy.father
+      ? expandedFamily ? ["father", "mother"] : ["mother", "father"] : ["mother"] };
   const other = (mother.id === "player" ? pregnancy.father?.id : mother.id);
   const otherParent = other && other !== "player" && other !== "casual" ? other : undefined;
   const parenting = s.lifeSystems.familyDrama && otherParent && family.partner !== otherParent
     && family.formerPartners.some(entry => entry.id === otherParent) && !s.deceased[otherParent]
     ? { other: otherParent, home: "player" as const } : undefined;
+  const usedNames = new Set([mother.name.bg, pregnancy.father?.name.bg ?? "",
+    ...childProfiles.map((_, index) => personName(s, `child-${index}`).bg)]
+    .map(name => name.split(" ")[0].toLocaleLowerCase("bg")));
   for (const [i, gender] of babies.entries()) {
-    const firstName = suggestedFirstName(gender, familyRoll(s.seed, s.age, rollKey + ".baby-name." + i), newborns.map(child => child.firstName));
+    const roll = familyRoll(s.seed, s.age, rollKey + ".baby-name." + i);
+    const firstName = expandedFamily ? distinctFamilyGivenName(gender, roll, usedNames)
+      : suggestedFirstName(gender, roll, newborns.map(child => child.firstName));
+    usedNames.add(firstName.toLocaleLowerCase("bg"));
     const name = newbornName(naming, firstName, naming.surnames[0], gender);
     newborns.push({ index: childProfiles.length, firstName });
     childProfiles.push({ joinedAt: s.age, ageAtJoin: 0, bond: 60, gender, name, origin: "birth",

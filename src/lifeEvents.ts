@@ -3,6 +3,7 @@ import { careAtBirth } from "./birthFamily.ts";
 import { cityCulture, voices } from "./cityCulture.ts";
 import { cityPaths } from "./cityPaths.ts";
 import type { GameState, Memory, Text } from "./engine.ts";
+import { birthHouseholdStory } from "./familyStories.ts";
 import { lifeDraw } from "./mortality.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
@@ -69,6 +70,11 @@ export function birthEntry(s: GameState): Memory {
   if (s.birthFamily) {
     const care = careAtBirth(s.birthFamily);
     text = t(text.bg + " " + care.bg, text.en + " " + care.en);
+    const background = s.birthFamilyVersion === 1 && birthHouseholdStory(s.birthFamily, s.seed);
+    if (background) {
+      text.bg += " " + background.bg;
+      text.en += " " + background.en;
+    }
     const siblings = s.birthFamily.relatives.filter(relative => relative.role === "sibling");
     if (siblings.length === 1) {
       const brother = siblings[0].gender === "male";
