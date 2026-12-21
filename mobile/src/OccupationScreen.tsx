@@ -24,7 +24,8 @@ import type { SpecialCard, SpecialCareerId } from "../../src/specialCareerTypes.
 import { type Screens, useGame } from "./game";
 import { CityPicker } from "./NewLifeScreen";
 import { LifeIcon } from "./LifeIcon";
-import { base, Button, Chip, color, money, town, translation } from "./ui";
+import { LifeBanner, LifeMenuRow } from "./LifeMenuRow";
+import { ageLabel, base, Button, Chip, darkGame, gameColor as color, lifeName, money, town, translation } from "./ui";
 
 type ActionsProps = { actions: Pick<PathAction<unknown>, "id" | "label" | "blocked">[]; onAct: (id: string) => void };
 type Track = { life: GameState; language: Language; onAct: ActionsProps["onAct"] };
@@ -91,10 +92,13 @@ function SpecialCareers({ life, language, onAct, onEducation }: Track & { onEduc
     {!!life.path?.special?.careerReceipts && <Text style={base.muted}>{t("Хонорари и премии общо", "Fees and prizes to date")} · {money(life.path.special.careerReceipts, language)}</Text>}
     {specialCareerIds.map(id => {
       const item = specialCareers[id], locked = life.age < item.minAge;
+      const description = locked ? t("От " + item.minAge + " г.", "From age " + item.minAge) : item.summary[language];
+      if (darkGame) return <LifeMenuRow key={id} title={item.title[language]} detail={description} icon="career" tone="blue"
+        testID={"special-career-" + id} disabled={locked} onPress={() => { setSelected(id); setShowAway(false); }} />;
       return <View style={styles.group} key={id}>
         <Button label={item.title[language]} testID={"special-career-" + id} disabled={locked} secondary
           onPress={() => { setSelected(id); setShowAway(false); }}/>
-        <Text style={base.muted}>{locked ? t("От " + item.minAge + " г.", "From age " + item.minAge) : item.summary[language]}</Text>
+        <Text style={base.muted}>{description}</Text>
       </View>;
     })}
   </View>;
@@ -203,10 +207,20 @@ function Vacancies({ life, language, onAct, onEducation }: Track & { onEducation
     </View>
     {vacancies.map(job => {
       const status = work.applications[job.id];
+      const pay = money(netMonthly(jobGross(life, job)), language) + " " + t("нетно/мес.", "net/mo");
       return <View key={job.id} style={base.card}>
-        <Text style={base.section}>{job.title[language]}</Text>
-        <Text style={base.muted}>{job.employer[language]} · {job.hours} {t("ч./ден", "h/day")}</Text>
-        <Text style={base.body}>{money(netMonthly(jobGross(life, job)), language)} {t("нетно/мес.", "net/mo")}</Text>
+        {darkGame ? <View style={styles.jobHeader}>
+          <View style={styles.jobIcon}><LifeIcon name="career" tint="#BCD0FB" size={19} /></View>
+          <View style={styles.contactName}>
+            <Text style={base.section}>{job.title[language]}</Text>
+            <Text style={base.muted}>{job.employer[language]} · {job.hours} {t("ч./ден", "h/day")}</Text>
+            <Text style={styles.jobPay}>{pay}</Text>
+          </View>
+        </View> : <>
+          <Text style={base.section}>{job.title[language]}</Text>
+          <Text style={base.muted}>{job.employer[language]} · {job.hours} {t("ч./ден", "h/day")}</Text>
+          <Text style={base.body}>{pay}</Text>
+        </>}
         {job.requirement !== "none" && <Text style={base.muted}>{requirementName(job)[language]}</Text>}
         {hasWorkSample(work, job) && <Text style={base.muted}>{t("Имаш подходящ пример в CV-то си.", "Your CV includes a relevant work sample.")}</Text>}
         {status && <Text style={base.muted}>{applicationLabel[status][language]}</Text>}
@@ -312,6 +326,8 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
   const feedback = last?.age === life.age && last.kind === "path" && (!last.decision || last.id.includes(".growth."))
     && Boolean(workplaceAction) === currentWork ? last.text[language] : null;
   return <ScrollView style={base.page} contentContainerStyle={base.scroll} testID={currentWork ? "workplace-screen" : "career-screen"}>
+    <LifeBanner title={lifeName(life, language)} detail={ageLabel(life.age, language) + " · " + town(life.city, language)}
+      icon="career" tone={currentWork ? "jade" : "blue"} scene={life.city === "sofia" ? "city" : undefined} />
     <View style={base.row}>
       <Chip label={life.age < 18 ? t("Даскало", "Education") : t("Кариера", "Career")} selected={!currentWork}
         onPress={() => navigation.setParams({ section: "career" })}/>
@@ -350,13 +366,16 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
 }
 
 const styles = StyleSheet.create({
-  highlight: { backgroundColor: "#EEF1E5", borderColor: "#BBC9AA" },
+  highlight: { backgroundColor: darkGame ? "#2B3C38" : "#EEF1E5", borderColor: darkGame ? "#4C6C60" : "#BBC9AA" },
   action: { gap: 4 },
+  jobHeader: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
+  jobIcon: { width: 35, height: 35, alignItems: "center", justifyContent: "center", borderRadius: 9, backgroundColor: "#384661" },
+  jobPay: { color: color.green, fontWeight: "700", fontSize: 13 },
   contact: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10 },
   contactName: { flex: 1, gap: 2 },
-  contactIcon: { width: 38, height: 38, borderRadius: 11, backgroundColor: "#DAE9DE", alignItems: "center", justifyContent: "center" },
+  contactIcon: { width: 38, height: 38, borderRadius: 11, backgroundColor: color.lightGreen, alignItems: "center", justifyContent: "center" },
   contactArrow: { color: color.green, fontWeight: "700", fontSize: 20, paddingRight: 4 },
-  group: { padding: 9, backgroundColor: "#EFF2EB", borderRadius: 9, gap: 7 },
+  group: { padding: 9, backgroundColor: darkGame ? "#392E34" : "#EFF2EB", borderRadius: 9, gap: 7 },
   meter: { gap: 5 },
   fact: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 6 },
   meterTrack: { height: 5, borderRadius: 5, backgroundColor: color.line, overflow: "hidden" },

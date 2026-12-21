@@ -19,13 +19,14 @@ import { Game, type Screens } from "./game";
 import { JournalScreen } from "./JournalScreen";
 import { ActivitiesScreen, LifeDirectoryScreen, activityScreenTitle } from "./LifeDirectoryScreen";
 import { PeopleScreen, PersonScreen } from "./PeopleScreen";
+import { FamilyTreeScreen } from "./FamilyTreeScreen";
 import { JusticeScreen } from "./JusticeScreen";
 import { NewLifeScreen } from "./NewLifeScreen";
 import { OccupationScreen } from "./OccupationScreen";
 import { AlbumScreen, HomeScreen, SettingsScreen } from "./Screens";
 import { StoreProductScreen, StoreScreen } from "./StoreScreen";
 import { openSaveStore, type SaveStore } from "./saveStore";
-import { base, Button, color, labels, translation } from "./ui";
+import { base, Button, darkGame, gameColor as color, labels, translation } from "./ui";
 import { CONTENT_REFRESH_INTERVAL, createContentClient } from "../../src/content/remoteClient.ts";
 import { installContentPacks, setContentHistory } from "../../src/content/runtime.ts";
 import { nativeContentStore } from "./contentStore";
@@ -39,6 +40,7 @@ import { darkJournal, journalColor } from "./journalTheme";
 const Stack = createNativeStackNavigator<Screens>();
 const theme = {
   ...DefaultTheme,
+  dark: darkGame,
   colors: {
     ...DefaultTheme.colors, background: color.paper, card: color.paper, text: color.ink,
     border: color.line, primary: color.green,
@@ -173,6 +175,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",
           headerTitleStyle: { color: color.ink, fontSize: 19, fontWeight: "800" },
+          ...(darkGame ? { ...darkHeader, contentStyle: { backgroundColor: color.paper } } : {}),
         }}>
           <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
           {Platform.OS === "ios" && <>
@@ -192,6 +195,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
           })} />
           <Stack.Screen name="People" component={PeopleScreen} options={{ title: translation(language, "Хора", "People") }} />
           <Stack.Screen name="Person" component={PersonScreen} options={{ title: translation(language, "Профил", "Profile") }} />
+          <Stack.Screen name="FamilyTree" component={FamilyTreeScreen} options={{ title: translation(language, "Родословно дърво", "Family tree") }} />
           <Stack.Screen name="More" component={LifeDirectoryScreen} options={{ title: translation(language, "Още", "More") }} />
           <Stack.Screen name="Activities" component={ActivitiesScreen} options={({ route }) => ({
             title: activityScreenTitle(route.params.category, language),
@@ -238,7 +242,7 @@ export function App() {
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle={darkGame ? "light-content" : "dark-content"} />
       {storage ? <GameApp storage={storage} /> : (
         <SafeAreaView style={[base.page, styles.launch]}>
           <Text style={base.heading}>{gameName.en}</Text>

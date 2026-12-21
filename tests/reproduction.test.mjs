@@ -9,6 +9,8 @@ import { birthCount, clinicChance, familyRoll, menopauseAge, miscarriageChance, 
 import { personAge, personGender, personName, personSeed } from "../src/peopleIdentity.ts";
 import { rollDeath } from "../src/mortality.ts";
 import { deserialize, serialize } from "../src/session.ts";
+import { familyTree } from "../src/familyTree.ts";
+import { adoptionOfferFor } from "../mobile/src/adoptionOffer.ts";
 
 function story(s) {
   const choices = getChoices(s);
@@ -220,9 +222,13 @@ test("adoption advances through assessment, matching and a player decision", () 
   assert.equal(s.lifeSystems.reproduction.adoption.stage, "waiting");
   s = birthday(s);
   assert.equal(s.lifeSystems.reproduction.adoption.stage, "offer");
+  assert.match(s.history.find(entry => entry.id === "adoption-offer").text.bg, /в „Осиновяване“/);
+  const restored = decodeSave(encodeSave(s));
+  assert.deepEqual(adoptionOfferFor(restored).options.map(option => option.id), ["adoption.accept", "adoption.decline"]);
   replay(s);
   const passed = activity(s, "adoption.decline");
   assert.equal(passed.lifeSystems.reproduction.adoption.stage, "waiting");
+  assert.equal(adoptionOfferFor(passed), null);
   assert.strictEqual(doLifeActivity(passed, "adoption.accept"), passed);
   const nextOffer = birthday(passed);
   const child = nextOffer.lifeSystems.reproduction.adoption;
@@ -231,6 +237,7 @@ test("adoption advances through assessment, matching and a player decision", () 
   assert.equal(joined.lifeSystems.reproduction.adoption, null);
   assert.equal(joined.lifeSystems.family.children, 1);
   assert.equal(joined.lifeSystems.family.childProfiles[0].origin, "adoption");
+  assert.equal(familyTree(decodeSave(encodeSave(joined))).children[0].adopted, true);
   assert.equal(personAge(joined, "child-0"), child.age);
   assert.match(personName(joined, "child-0").bg, new RegExp("^" + child.firstName + " "));
   assert.ok(joined.age - child.age >= 15 && joined.age - child.age <= 50);

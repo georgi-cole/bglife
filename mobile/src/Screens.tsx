@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getDocumentAsync } from "expo-document-picker";
@@ -9,7 +9,9 @@ import { backupFilename } from "../../src/brand.ts";
 import { hasStartedLife } from "../../src/engine.ts";
 import { deserialize, restoreSession, serialize, type Session } from "../../src/sessionCodec.ts";
 import { type Screens, useGame } from "./game";
-import { ageLabel, base, Button, Chip, color, lifeName, town, translation } from "./ui";
+import { LifeMenuRow } from "./LifeMenuRow";
+import { LifeIcon } from "./LifeIcon";
+import { ageLabel, base, Button, Chip, darkGame, gameColor as color, lifeName, town, translation } from "./ui";
 
 export { HomeScreen } from "./HomeScreen";
 
@@ -88,13 +90,11 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
   }
 
   return (
-    <SafeAreaView style={base.page} edges={["bottom"]}>
+    <SafeAreaView style={base.page} edges={["bottom"]} testID="settings-screen">
       <ScrollView contentContainerStyle={base.scroll} keyboardShouldPersistTaps="handled">
-        {Platform.OS === "ios" && <View style={base.card}>
-          <Text style={base.section} accessibilityRole="header">{t("Акаунт", "Account")}</Text>
-          <Button secondary testID="settings-account" label={accountUser ? t("Управление на акаунта", "Manage account") : t("Вход", "Sign in")}
-            onPress={() => navigation.navigate("Account")} />
-        </View>}
+        {darkGame && <LifeMenuRow testID="settings-account" title={t("Акаунт", "Account")}
+          detail={accountUser?.email ?? t("Вход", "Sign in")} icon="account" tone="gold"
+          onPress={() => navigation.navigate("Account")} />}
         <View style={base.card}>
           <Text style={base.section} accessibilityRole="header">{t("Език", "Language")}</Text>
           <View style={base.row}>
@@ -103,13 +103,16 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
           </View>
         </View>
         <View style={base.card}>
+          {darkGame && <Text style={base.section} accessibilityRole="header">{t("Звук", "Audio")}</Text>}
           <View style={styles.analyticsRow}>
+            {darkGame && <LifeIcon name="music" size={19} tint={color.gold} />}
             <Text style={[base.body, styles.analyticsCopy]}>{t("Музика", "Music")}</Text>
             <Switch testID="audio-music" accessibilityLabel={t("Музика", "Music")} disabled={saving}
               value={audioPreferences.music} onValueChange={value => { void updateAudioPreference("music", value); }}
               trackColor={{ false: color.line, true: color.green }} />
           </View>
           <View style={styles.analyticsRow}>
+            {darkGame && <LifeIcon name="activity" size={19} tint={color.gold} />}
             <Text style={[base.body, styles.analyticsCopy]}>{t("Звукови ефекти", "Sound effects")}</Text>
             <Switch testID="audio-effects" accessibilityLabel={t("Звукови ефекти", "Sound effects")} disabled={saving}
               value={audioPreferences.effects} onValueChange={value => { void updateAudioPreference("effects", value); }}

@@ -277,8 +277,8 @@ function settleAdoption(s: GameState, adoption: Adoption): GameState {
   const firstName = suggestedFirstName(gender, familyRoll(s.seed, s.age, "adoption-match-name"));
   const lifeSystems = updateReproduction(s, { adoption: { stage: "offer", spouse: adoption.spouse, age, gender, firstName } });
   return familyEvent({ ...s, lifeSystems }, "adoption-offer", t("Предложение за осиновяване", "Adoption match"),
-    t("Социалният работник ти предлага среща. Можеш да отговориш в „Любов и семейство“.",
-      "Your social worker has arranged an introduction. You can respond in Love and Family."));
+    t("Социалният работник ти предлага среща. Можеш да отговориш в „Осиновяване“.",
+      "Your social worker has arranged an introduction. You can respond in Adoption."));
 }
 
 export function acceptAdoption(s: GameState, adoption: Extract<Adoption, { stage: "offer" }>) {

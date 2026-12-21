@@ -17,6 +17,13 @@ Players can register and sign in with email and password from Home or Settings. 
 
 The app stores the session in the iOS Keychain. Account deletion calls `delete_own_account`, which requires the caller's active Supabase session and deletes only that account. Game saves and backups stay on the device. Accounts are optional for play.
 
+### Apple and Google on iOS
+
+- **Apple.** Enable Sign in with Apple on the App ID used for the build and regenerate the distribution provisioning profile after enabling the capability. The internal TestFlight bundle ID is `com.georgicole.bglife`. In [the Supabase Apple provider](https://supabase.com/dashboard/project/mavxfpzxfypawmeepqcz/auth/providers), allow that bundle ID as an Apple client ID. The native Apple sheet returns an ID token to the app for exchange with Supabase.
+- **Google.** Configure the Google web OAuth client on the same Supabase project. Google must allow `https://mavxfpzxfypawmeepqcz.supabase.co/auth/v1/callback` as a redirect URI. In [Supabase Redirect URLs](https://supabase.com/dashboard/project/mavxfpzxfypawmeepqcz/auth/url-configuration), allow the exact callback `bulgarity://auth/callback`. The app opens the system authentication sheet and exchanges the returned authorization code with Supabase using PKCE. The Google client secret stays in Supabase.
+
+The Google sign-in mark is provided by [GoogleSignIn-iOS](https://github.com/google/GoogleSignIn-iOS/blob/e4e0bb27a7622c07f03da2ae714653b39246483b/GoogleSignIn/Sources/Resources/google%403x.png).
+
 ## Analytics and consent
 
 Analytics are off by default. The game sends events only after a player enables **Anonymous game analytics** in Settings. Turning it off stops future events and clears the local analytics identifiers.

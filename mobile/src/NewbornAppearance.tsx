@@ -6,7 +6,7 @@ import { avatarPalettes, avatarPartColors, avatarParts, avatarPresets, avatarSta
 import type { Language } from "../../src/sessionCodec.ts";
 import { AppearanceFrame } from "./AppearanceFrame";
 import { Avatar } from "./Avatar";
-import { base, Button, Chip, color, labels, translation } from "./ui";
+import { base, Button, Chip, color as originalColor, gameColor as color, labels, translation } from "./ui";
 
 const newbornParts = avatarParts.filter(part => part.tier === 0);
 const previewAges = avatarStages.filter(stage => stage.id === "baby" || stage.id === "child" || stage.id === "teen" || stage.id === "adult");
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
   portrait: { overflow: "hidden", borderRadius: 12, flexShrink: 0 },
   previewCopy: { flex: 1, gap: 3 },
   stage: { color: color.gold, fontSize: 14, fontWeight: "800" },
-  name: { color: color.surface, fontSize: 21, fontWeight: "900" },
+  name: { color: originalColor.surface, fontSize: 21, fontWeight: "900" },
   age: { color: "#D5E1D9", fontSize: 13, fontWeight: "600" },
   agePicker: { gap: 5 },
   chips: { flexDirection: "row", gap: 6 },

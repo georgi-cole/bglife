@@ -7,7 +7,7 @@ import { justiceView } from "../../src/justice.ts";
 import { hasCourtDecision, inCustody } from "../../src/justiceState.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { useGame, type Screens } from "./game";
-import { Button, Chip, ageLabel, base, color, money, translation } from "./ui";
+import { Button, Chip, ageLabel, base, color as originalColor, gameColor as color, money, translation } from "./ui";
 
 type Option = ReturnType<typeof justiceView>["sections"][number]["actions"][number];
 
@@ -122,7 +122,7 @@ export function JusticeScreen({ navigation }: NativeStackScreenProps<Screens, "J
 
 const styles = StyleSheet.create({
   hero: { borderRadius: 16, padding: 16, backgroundColor: "#3D2B2C", gap: 7 },
-  heroTitle: { fontSize: 24, fontWeight: "800", color: color.paper },
+  heroTitle: { fontSize: 24, fontWeight: "800", color: originalColor.paper },
   heroCash: { fontWeight: "700", color: "#F1CE9D" },
   heroSub: { fontSize: 15, color: "#F6E3D8" },
   progress: { backgroundColor: "#61484A", height: 7, borderRadius: 7, overflow: "hidden", marginVertical: 6 },

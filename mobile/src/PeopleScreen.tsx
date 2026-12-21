@@ -17,7 +17,7 @@ import { groupActivityOptions, useLifeActivity } from "./LifeActivitySheet";
 import { LifeIcon } from "./LifeIcon";
 import { LifeMenuRow } from "./LifeMenuRow";
 import { type Screens, useGame } from "./game";
-import { ageLabel, base, color, town, translation } from "./ui";
+import { ageLabel, base, color as originalColor, darkGame, gameColor as color, town, translation } from "./ui";
 
 function Portrait({ life, person, size }: { life: GameState; person: Person; size: number }) {
   const look = useMemo(() => getAvatarLook(personAvatarTraits(life, person.id), person.portraitAge),
@@ -58,8 +58,12 @@ export function PeopleScreen({ navigation }: NativeStackScreenProps<Screens, "Pe
   return <SafeAreaView style={base.page} edges={["bottom"]} testID="people-screen">
     <SectionList sections={groups} keyExtractor={person => person.id} stickySectionHeadersEnabled={false}
       contentContainerStyle={[base.scroll, styles.directory]}
-      ListHeaderComponent={life.birthFamily && life.age < 18 && !currentCaregiver(life)
-        ? <Text style={styles.notice}>{t("За теб се грижи приемно семейство.", "A foster family is looking after you.")}</Text> : undefined}
+      ListHeaderComponent={<View style={styles.group}>
+        {darkGame && <LifeMenuRow title={t("Родословно дърво", "Family tree")} icon="people" tone="plum"
+          testID="open-family-tree" onPress={() => navigation.navigate("FamilyTree")} />}
+        {life.birthFamily && life.age < 18 && !currentCaregiver(life)
+          && <Text style={styles.notice}>{t("За теб се грижи приемно семейство.", "A foster family is looking after you.")}</Text>}
+      </View>}
       renderSectionHeader={({ section }) => <Text style={styles.section} accessibilityRole="header">{section.title}</Text>}
       renderItem={({ item }) => <PersonRow life={life} person={item} language={language}
         onPress={() => navigation.push("Person", { id: item.id })} />}
@@ -148,7 +152,7 @@ const styles = StyleSheet.create({
   detail: { color: color.muted, fontSize: 13, lineHeight: 17 },
   bond: { height: 5, maxWidth: 128, overflow: "hidden", borderRadius: 4, backgroundColor: color.line, marginTop: 3 },
   notice: { ...base.body, backgroundColor: color.lightGreen, padding: 12, borderRadius: 12 },
-  profile: { padding: 14, gap: 14, backgroundColor: color.deep, borderRadius: 18, flexDirection: "row", alignItems: "center" },
-  profileName: { color: color.surface, fontSize: 23 },
+  profile: { padding: 14, gap: 14, backgroundColor: darkGame ? "#45303F" : color.deep, borderRadius: 18, flexDirection: "row", alignItems: "center" },
+  profileName: { color: originalColor.surface, fontSize: 23 },
   profileDetail: { color: "#DFE7D7", fontSize: 14, lineHeight: 19 },
 });

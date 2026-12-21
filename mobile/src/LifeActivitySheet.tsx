@@ -5,7 +5,7 @@ import { activityMoment } from "../../src/activityMoments.ts";
 import { doLifeActivity, type LifeActivityOption } from "../../src/engine.ts";
 import { familyActivityLine } from "../../src/journalCopy.ts";
 import { useGame } from "./game";
-import { base, Button, color, money, translation } from "./ui";
+import { base, Button, gameColor as color, money, translation } from "./ui";
 
 export function useLifeActivity() {
   const { session, language, saving, updateSession } = useGame();
