@@ -2,7 +2,7 @@ import { useRef, useState, type ComponentRef } from "react";
 import { Alert, KeyboardAvoidingView, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { isAuthRetryableFetchError, type AuthError } from "@supabase/supabase-js";
-import { accountClient } from "./account";
+import { accountClient, registerAccount } from "./account";
 import { useGame } from "./game";
 import { base, Button, color, translation } from "./ui";
 
@@ -49,9 +49,8 @@ export function AccountScreen() {
         }
         setNotice(t("Акаунтът е изтрит.", "Your account was deleted."));
       }
-      const credentials = { email: address, password };
       if (action === "sign-up") {
-        const { data, error: result } = await client.auth.signUp(credentials);
+        const { data, error: result } = await registerAccount(address, password);
         if (result) setError(failure(result));
         else {
           setCreating(false);
@@ -61,7 +60,7 @@ export function AccountScreen() {
         }
       } else {
         const { error: result } = action === "sign-in"
-          ? await client.auth.signInWithPassword(credentials)
+          ? await client.auth.signInWithPassword({ email: address, password })
           : await client.auth.signOut({ scope: "local" });
         if (result && (action === "sign-in" || !isAuthRetryableFetchError(result))) setError(failure(result));
         else setPassword("");
