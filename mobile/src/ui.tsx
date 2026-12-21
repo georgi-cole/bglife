@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
 import { getAvatarName } from "../../src/avatar.ts";
 import { cities } from "../../src/cities.ts";
 import type { GameState } from "../../src/engine.ts";
@@ -55,19 +55,20 @@ export function money(cents: number, language: Language) {
   }).format(cents / 100);
 }
 
-export function Button({ label, onPress, secondary, disabled, testID, style }: {
+export function Button({ label, onPress, secondary, disabled, testID, style, labelStyle }: {
   label: string;
   onPress: () => void;
   secondary?: boolean;
   disabled?: boolean;
   testID?: string;
   style?: StyleProp<ViewStyle>;
+  labelStyle?: StyleProp<TextStyle>;
 }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} testID={testID}
       onPress={onPress} disabled={disabled} android_ripple={{ color: "#68847830" }}
       style={({ pressed }) => [styles.button, secondary && styles.secondary, style, pressed && styles.pressed, disabled && styles.disabled]}>
-      <Text style={[styles.buttonText, secondary && styles.secondaryText]}>{label}</Text>
+      <Text style={[styles.buttonText, secondary && styles.secondaryText, labelStyle]}>{label}</Text>
     </Pressable>
   );
 }

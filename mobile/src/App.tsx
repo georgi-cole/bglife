@@ -30,6 +30,11 @@ import { CONTENT_REFRESH_INTERVAL, createContentClient } from "../../src/content
 import { installContentPacks, setContentHistory } from "../../src/content/runtime.ts";
 import { nativeContentStore } from "./contentStore";
 import { contentContextForLife } from "../../src/content/context.ts";
+import { guideCopy } from "../../src/howToPlayCopy.ts";
+import { HowToPlayScreen } from "./HowToPlayScreen";
+import { AccountScreen } from "./AccountScreen";
+import { useAccount } from "./account";
+import { darkJournal, journalColor } from "./journalTheme";
 
 const Stack = createNativeStackNavigator<Screens>();
 const theme = {
@@ -40,16 +45,19 @@ const theme = {
   },
 };
 
-function StoreBackButton({ language, onPress }: { language: Language; onPress: () => void }) {
-  return <Pressable testID="store-go-back" accessibilityRole="button"
+function BackButton({ language, onPress, testID, tint = color.green }: {
+  language: Language; onPress: () => void; testID: string; tint?: string;
+}) {
+  return <Pressable testID={testID} accessibilityRole="button"
     accessibilityLabel={translation(language, "Назад", "Back")} onPress={onPress}
-    style={styles.storeBack}>
-    <Text accessible={false} style={styles.storeArrow}>‹</Text>
+    style={styles.backButton}>
+    <Text accessible={false} style={[styles.backArrow, { color: tint }]}>‹</Text>
   </Pressable>;
 }
 
 function GameApp({ storage }: { storage: SaveStore }) {
   const billing = usePremiumBilling();
+  const accountUser = useAccount();
   const [session, setSession] = useState(storage.session);
   const [contentLibrary] = useState(() => createContentClient({ store: nativeContentStore(), activate: installContentPacks,
     sourceUrl: process.env.EXPO_PUBLIC_CONTENT_URL || undefined }));
@@ -160,16 +168,27 @@ function GameApp({ storage }: { storage: SaveStore }) {
   }
 
   return (
-    <Game.Provider value={{ session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision }}>
+    <Game.Provider value={{ accountUser, session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision }}>
       <NavigationContainer theme={theme} onStateChange={state => setOnHome(state?.routes[state.index]?.name === "Home")}>
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",
           headerTitleStyle: { color: color.ink, fontSize: 19, fontWeight: "800" },
         }}>
           <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
+          {Platform.OS === "ios" && <>
+            <Stack.Screen name="Guide" component={HowToPlayScreen} options={({ navigation }) => ({
+              title: guideCopy.title[language], ...darkHeader,
+              headerLeft: () => <BackButton language={language} testID="guide-go-back" tint={journalColor.ink} onPress={() => navigation.goBack()} />,
+            })} />
+            <Stack.Screen name="Account" component={AccountScreen} options={({ navigation }) => ({
+              title: translation(language, "Акаунт", "Account"),
+              headerLeft: () => <BackButton language={language} testID="account-go-back" onPress={() => navigation.goBack()} />,
+            })} />
+          </>}
           <Stack.Screen name="NewLife" component={NewLifeScreen} options={{ title: wording.newLife }} />
           <Stack.Screen name="Journal" component={JournalScreen} options={({ route }) => ({
             headerShown: route.params?.archive !== undefined, title: wording.journal,
+            ...(darkJournal ? darkHeader : {}),
           })} />
           <Stack.Screen name="People" component={PeopleScreen} options={{ title: translation(language, "Хора", "People") }} />
           <Stack.Screen name="Person" component={PersonScreen} options={{ title: translation(language, "Профил", "Profile") }} />
@@ -187,7 +206,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: wording.settings }} />
           <Stack.Screen name="Store" component={StoreScreen} options={({ navigation }) => ({
             title: storeCopy.title[language],
-            headerLeft: () => <StoreBackButton language={language} onPress={() => navigation.goBack()} />,
+            headerLeft: () => <BackButton language={language} testID="store-go-back" onPress={() => navigation.goBack()} />,
           })} />
           <Stack.Screen name="Agenda" component={AgendaScreen}
             options={{ title: translation(language, "Предстоящи", "Upcoming") }} />
@@ -196,7 +215,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
           })} />
           <Stack.Screen name="StoreProduct" component={StoreProductScreen} options={({ route, navigation }) => ({
             title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
-            headerLeft: () => <StoreBackButton language={language} onPress={() => navigation.goBack()} />,
+            headerLeft: () => <BackButton language={language} testID="store-go-back" onPress={() => navigation.goBack()} />,
           })} />
         </Stack.Navigator>
       </NavigationContainer>
@@ -236,9 +255,15 @@ export function App() {
   );
 }
 
+const darkHeader = {
+  headerStyle: { backgroundColor: journalColor.banner },
+  headerTintColor: journalColor.ink,
+  headerTitleStyle: { color: journalColor.ink, fontSize: 19, fontWeight: "800" as const },
+};
+
 const styles = StyleSheet.create({
-  storeBack: { minWidth: 44, minHeight: 44, alignItems: "flex-start", justifyContent: "center", paddingLeft: 7 },
-  storeArrow: { color: color.green, fontSize: 34, lineHeight: 36 },
+  backButton: { minWidth: 44, minHeight: 44, alignItems: "flex-start", justifyContent: "center", paddingLeft: 7 },
+  backArrow: { fontSize: 34, lineHeight: 36 },
 
   launch: { alignItems: "center", justifyContent: "center", gap: 18 },
   error: { gap: 10, paddingHorizontal: 24, alignItems: "center" },

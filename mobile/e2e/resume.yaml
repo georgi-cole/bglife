@@ -19,3 +19,7 @@ appId: ${APP_ID}
     id: current-name
     text: ${SAVED_NAME}
 - takeScreenshot: smoke-results/${SCREENSHOT}
+- runFlow:
+    when:
+      platform: iOS
+    file: ios-home.yaml

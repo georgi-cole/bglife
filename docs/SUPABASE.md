@@ -1,6 +1,6 @@
 # BgLife Supabase setup
 
-BgLife uses the Supabase project `mavxfpzxfypawmeepqcz` in EU West. The public project URL and publishable key are embedded in `src/gameAnalytics.ts`; the publishable key is intended for client apps. No service-role key is present in the repository.
+BgLife uses the Supabase project `mavxfpzxfypawmeepqcz` in EU West. `src/supabaseConfig.ts` holds the public project URL and publishable key used by the app.
 
 ## Database
 
@@ -10,6 +10,12 @@ The first migration adds two tables:
 - `game_analytics_events`: append-only events from opted-in clients. The public client roles can insert only the constrained event names and platform values. They cannot select, update, or delete analytics rows.
 
 The migration is applied to the BgLife project. Cloud save code is not yet writing to `player_cloud_saves`; the project’s Anonymous sign-ins setting must be enabled before the app can create anonymous users and use this table.
+
+## iOS accounts
+
+Players can register and sign in with email and password from Home or Settings. Keep the Supabase Email provider and email confirmation enabled. The confirmation link verifies the address, then the player returns to the app to sign in. Set the Auth Site URL to the game's public site. Configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) to send confirmation emails to addresses outside the Supabase organization.
+
+The app stores the session in the iOS Keychain. Account deletion calls `delete_own_account`, which requires the caller's active Supabase session and deletes only that account. Game saves and backups stay on the device. Accounts are optional for play.
 
 ## Analytics and consent
 
