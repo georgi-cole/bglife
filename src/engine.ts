@@ -681,18 +681,18 @@ export function doPathAction(s: GameState, id: string, expectedAge = s.age): Gam
   return applyPathAction(s, id, expectedAge, true);
 }
 
-function applyPathAction(s: GameState, id: string, expectedAge: number, criminalReview: boolean): GameState {
+function applyPathAction(s: GameState, id: string, expectedAge: number, criminalReview: boolean, replay = false): GameState {
   if (s.finished || s.age !== expectedAge || justiceRestriction(s) || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
   if (id.startsWith("public-office.")) return choosePoliticalOfficeDecision(s, id, criminalReview);
   if (!s.path) return s;
-  let result = resolvePathAction(s, id);
+  let result = resolvePathAction(s, id, replay);
   if (!result) return s;
   let base = s;
   if (result.moveTo) {
     // Enrolling away from home uses the same move, cost and time as Places.
     base = moveTo(s, result.moveTo);
     if (base === s) return s;
-    result = resolvePathAction(base, id);
+    result = resolvePathAction(base, id, replay);
     if (!result) return s;
   }
   const path = { ...result.state, used: [...result.state.used, id] };
@@ -1119,7 +1119,7 @@ export function decodeSave(raw: string): GameState | null {
         else if (c.kind === "action") next = applyAction(s, c.id, s.age, true, care);
         else if (c.kind === "path") {
           if ("criminalReview" in c && (c.criminalReview !== 1 || !/^public-office\.(bribe|procurement)\.accept$/.test(c.id))) return null;
-          next = applyPathAction(s, c.id, s.age, c.criminalReview === 1);
+          next = applyPathAction(s, c.id, s.age, c.criminalReview === 1, true);
         }
         else return null;
       }

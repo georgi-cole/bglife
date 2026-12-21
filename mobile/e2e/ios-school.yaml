@@ -1,0 +1,62 @@
+appId: ${APP_ID}
+---
+- scrollUntilVisible:
+    element:
+      id: continue-life
+    direction: DOWN
+- tapOn:
+    id: continue-life
+    retryTapIfNoChange: true
+- extendedWaitUntil:
+    visible:
+      id: current-age
+      text: '7 г\.'
+    timeout: 20000
+- tapOn:
+    id: open-career
+- assertVisible:
+    id: school-admission
+- assertNotVisible:
+    id: school-subjects
+- takeScreenshot: smoke-results/school-admission
+- scrollUntilVisible:
+    element:
+      id: school-candidate-${SCHOOL_ID}
+    direction: DOWN
+- tapOn:
+    id: school-candidate-${SCHOOL_ID}
+- assertVisible:
+    id: school-application-sheet
+- tapOn:
+    id: school.apply.${SCHOOL_ID}
+- assertVisible:
+    id: school.enroll.${SCHOOL_ID}
+- assertNotVisible:
+    id: school.test.math
+- takeScreenshot: smoke-results/school-offer
+- tapOn:
+    id: school.enroll.${SCHOOL_ID}
+- extendedWaitUntil:
+    visible:
+      id: school-subjects
+    timeout: 10000
+- takeScreenshot: smoke-results/school-enrolled
+- scrollUntilVisible:
+    element:
+      id: school-subject-math
+    direction: DOWN
+- tapOn:
+    id: school-subject-math
+- assertVisible:
+    id: school-subject-sheet
+- assertVisible:
+    id: school.test.math
+- takeScreenshot: smoke-results/school-decision
+- tapOn:
+    id: school.test.math
+- assertVisible:
+    text: 'Математика · .*'
+- tapOn:
+    id: school-subject-close
+- assertVisible:
+    id: school-subject-math

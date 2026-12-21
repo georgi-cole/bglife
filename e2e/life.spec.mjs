@@ -151,7 +151,7 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
   await expect(age).toHaveText(/^1(?!\d)/);
   const firstYear = page.locator('[data-life-year="1"]');
   await expect(firstYear).toBeVisible();
-  await expect(firstYear.locator("[data-national-news]")).toContainText("National news · Satire");
+  await expect(firstYear.locator("[data-national-news] > strong")).toHaveText("National news");
   const firstYearEvents = firstYear.locator(":scope > ul.life-entries");
   const peopleUpdates = firstYear.getByText("Updates from people", { exact: true });
   await expect(peopleUpdates).toBeVisible();
@@ -202,7 +202,15 @@ test("Upcoming stops at first-grade enrollment and opens the right panel", async
   await expect(page.getByTestId("agenda-advance")).toBeDisabled();
   await page.getByRole("button", { name: "Open education", exact: true }).tap();
   await expect(page.getByTestId("chapter-age")).toHaveText(/^7(?!\d)/);
-  await expect(page.locator('.career-view[data-panel="education"]')).toBeVisible();
+  const school = page.locator('.career-view[data-panel="education"]');
+  await expect(school.getByRole("heading", { name: "First-grade enrollment" })).toBeVisible();
+  await expect(school.getByRole("heading", { name: "Subjects" })).toHaveCount(0);
+  const schoolId = playYear(life).path.school.schoolId;
+  await school.locator(`[data-career-action="school.apply.${schoolId}"]`).tap();
+  await expect(school.getByRole("heading", { name: "Subjects" })).toHaveCount(0);
+  await school.locator(`[data-career-action="school.enroll.${schoolId}"]`).tap();
+  await school.locator('[data-subject="math"]').tap();
+  await expect(page.locator('[data-career-action="school.test.math"]')).toBeEnabled();
 });
 
 test("the hospital takes the same case from symptoms through treatment to a saved recovery", async ({ page }) => {

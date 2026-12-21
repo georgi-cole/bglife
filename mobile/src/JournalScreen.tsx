@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ComponentProps, type ReactElement } from "react";
-import { Alert, FlatList, Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
 import { wardrobeProductFor } from "../../src/premiumStore.ts";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -21,11 +21,13 @@ import { hasCourtDecision, inCustody } from "../../src/justiceState.ts";
 import { careerJournalDecision, childhoodDecision, cityDecision, familyDecision, journalPrompt, weddingDecision } from "../../src/journalDecisions.ts";
 import { familyActivityLine, isJournalMilestone, journalLine } from "../../src/journalCopy.ts";
 import { presentJournalYear } from "../../src/journalPresentation.ts";
+import { contactNewsCopy } from "../../src/contactNewsCopy.ts";
 import { nationalNews } from "../../src/nationalNews.ts";
 import { quietYear } from "../../src/everydayEvents.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import type { CareerDecision } from "../../src/specialCareers.ts";
 import { DecisionModal } from "./DecisionModal";
+import { GameSheet, SheetOption, SheetText } from "./GameSheet";
 import { JournalDock, JournalProfile, JournalStats } from "./JournalFrame";
 import { LifeIcon } from "./LifeIcon";
 import { darkJournal, journalColor } from "./journalTheme";
@@ -93,7 +95,8 @@ function YearCard({ life, year, language, current, opportunities, onDecision, on
     return <View key={key} style={[styles.entry, result && styles.outcome, highlighted && styles.featured]}>
       {!result && <Text style={styles.entryTitle}>{entry.title[language]}</Text>}
       {entry.cityEvent && <Text style={journal.muted}>{cityWeatherDate(entry.cityEvent, language)}</Text>}
-      <Text style={[journal.body, (result || highlighted) && styles.outcomeText]}>{familyActivityLine(entry, language, life)
+      <Text style={[journal.body, (result || highlighted) && styles.outcomeText]}>{contactNewsCopy(life, entry)?.[language]
+        ?? familyActivityLine(entry, language, life)
         ?? activityMoment(entry, life.seed)?.[language]
         ?? (result ? journalLine(entry, language, life.birthFamily) : entry.text[language])}</Text>
       {action}
@@ -118,7 +121,7 @@ function YearCard({ life, year, language, current, opportunities, onDecision, on
     {bulletin && <View style={styles.bulletin} testID={"national-news-" + year.age}>
       <View style={styles.bulletinTop}>
         <LifeIcon name="journal" size={16} tint={darkJournal ? "#E3B18D" : "#81512E"} />
-        <Text style={styles.bulletinLabel}>{t("Национални новини · Сатира", "National news · Satire")}</Text>
+        <Text style={styles.bulletinLabel}>{t("Национални новини", "National news")}</Text>
       </View>
       <Text style={styles.bulletinHeadline}>{bulletin.headline[language]}</Text>
       <Text style={styles.bulletinCategory}>{bulletin.category[language]}</Text>
@@ -161,8 +164,9 @@ function TimelineEntry({ entry, language, life, highlighted, action }: {
   action?: ReactElement;
 }) {
   const [open, setOpen] = useState(false);
-  const original = entry.text[language];
-  const line = familyActivityLine(entry, language, life)
+  const qualified = contactNewsCopy(life, entry)?.[language];
+  const original = qualified ?? entry.text[language];
+  const line = qualified ?? familyActivityLine(entry, language, life)
     ?? activityMoment(entry, life.seed)?.[language]
     ?? journalLine(entry, language, life.birthFamily);
   const date = entry.cityEvent && cityWeatherDate(entry.cityEvent, language);
@@ -298,6 +302,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const list = useRef<FlatList<Year>>(null);
   const [explicitPrompt, setExplicitPrompt] = useState<string | null>(null);
   const [readingFinishedJournal, setReadingFinishedJournal] = useState(false);
+  const [confirmPregnancyEnd, setConfirmPregnancyEnd] = useState(false);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const text = labels(language);
 
@@ -364,16 +369,6 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
     void changeLife(current => doPregnancyAction(current, notice?.kind === "test" ? "pregnancy-test" : "pregnancy-read", age));
   }
 
-  function askToEndPregnancy() {
-    Alert.alert(t("Прекъсване на бременността", "End the pregnancy"),
-      t("Потвърди решението си. След това Play се връща към годишния цикъл.",
-        "Confirm your decision. Play then returns to the yearly cycle."), [
-        { text: text.cancel, style: "cancel" },
-        { text: t("Потвърди", "Confirm"), style: "destructive",
-          onPress: () => { void changeLife(current => doPregnancyAction(current, "pregnancy-end", age)); } },
-      ]);
-  }
-
   return (
     <SafeAreaView style={journal.page} edges={darkJournal ? [] : ["bottom"]} testID="journal-screen">
       {focused && (darkJournal || !archived) && <StatusBar barStyle="light-content" />}
@@ -422,7 +417,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
             {!archived && pregnancy && <View style={journal.card}>
               <Text style={journal.section}>{pregnancy[language]}</Text>
               {canEndPregnancy(life) && <JournalButton label={t("Прекъсване по желание", "End the pregnancy")} secondary
-                disabled={saving} onPress={askToEndPregnancy} />}
+                disabled={saving} onPress={() => setConfirmPregnancyEnd(true)} />}
             </View>}
             {!archived && maternity && <View style={journal.card}>
               <Text style={journal.section}>{maternity[language]}</Text>
@@ -451,18 +446,21 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
           ]} />)}
         {darkJournal && <JournalStats stats={life.stats} language={language} />}
       </SafeAreaView>
-      {pregnancyPrompt && <Modal transparent animationType="fade" onRequestClose={() => {
-        if (!saving && notice?.kind !== "test") proceedWithPregnancyNotice();
-      }}>
-        <View style={styles.modalShade}>
-          <View style={[base.card, styles.modalCard]} accessibilityViewIsModal>
-            <Text accessibilityRole="header" style={base.section}>{pregnancyPrompt.title[language]}</Text>
-            <Text style={base.body}>{pregnancyPrompt.text[language]}</Text>
-            <Button label={pregnancyPrompt.action[language]} style={styles.pregnancyPlay}
-              disabled={saving} onPress={proceedWithPregnancyNotice} />
-          </View>
-        </View>
-      </Modal>}
+      {pregnancyPrompt && <GameSheet title={pregnancyPrompt.title[language]} icon="heart" tone="plum"
+        saving={saving} closeLabel={t("Затвори", "Close")} onClose={notice?.kind === "test" ? undefined : proceedWithPregnancyNotice}>
+        <SheetText>{pregnancyPrompt.text[language]}</SheetText>
+        <SheetOption tone="plum" primary label={pregnancyPrompt.action[language]} disabled={saving} onPress={proceedWithPregnancyNotice} />
+      </GameSheet>}
+      {confirmPregnancyEnd && focused && !archived && canEndPregnancy(life) && <GameSheet
+        title={t("Прекъсване на бременността", "End the pregnancy")} tone="coral" icon="heart"
+        saving={saving} closeLabel={text.cancel} onClose={() => setConfirmPregnancyEnd(false)}>
+        <SheetText>{t("След потвърждение „+1 година“ отново ще придвижва Дневника с цяла година.",
+          "Once you confirm, +1 year will advance the journal by a full year again.")}</SheetText>
+        <SheetOption tone="coral" primary label={t("Потвърди", "Confirm")} disabled={saving} onPress={() => {
+          setConfirmPregnancyEnd(false);
+          void changeLife(current => doPregnancyAction(current, "pregnancy-end", age));
+        }} />
+      </GameSheet>}
       {decision && <DecisionModal key={decision.key} decision={decision} age={age} language={language} saving={saving}
         onClose={() => { void changeLife(current => skipDecision(current, decision.id, age)); }}
         onChoose={id => { void changeLife(current => decision.kind === "story" ? choose(current, id, age) : doAction(current, id, age)); }}/>}
@@ -502,9 +500,6 @@ const styles = StyleSheet.create({
   timelineHeadingText: { color: journalColor.muted, fontSize: 13, fontWeight: "700" },
   agendaLink: { flexDirection: "row", alignItems: "center", gap: 5, minHeight: 34, paddingHorizontal: 3 },
   pressed: { opacity: 0.72 },
-  pregnancyPlay: { backgroundColor: "#7B3656" },
-  modalShade: { flex: 1, justifyContent: "center", alignItems: "center", padding: 20, backgroundColor: "#231924B3" },
-  modalCard: { width: "100%", maxWidth: 450 },
   yearCard: { padding: 12, gap: 12 },
   currentYear: { borderColor: darkJournal ? "#745649" : "#C9B384" },
   yearTitle: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", flexWrap: "wrap", gap: 5 },

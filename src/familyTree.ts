@@ -1,5 +1,6 @@
 import { careAtBirth, isKin, relativeLabel, relativesOf, type Relative } from "./birthFamily.ts";
 import { familyConnection, type FamilyHistoryEvent } from "./contactLives.ts";
+import { contactNewsCopy } from "./contactNewsCopy.ts";
 import type { GameState, Text } from "./engine.ts";
 import { birthHouseholdStory } from "./familyStories.ts";
 import { isChild, isKnownPerson, personName, type PeopleId } from "./peopleIdentity.ts";
@@ -57,7 +58,10 @@ export function familyTree(life: GameState) {
 
 export function familyChronicle(life: GameState): FamilyChronicleEntry[] {
   const recorded = life.lifeSystems.contacts?.familyHistory ?? [];
-  const entries: FamilyChronicleEntry[] = [...recorded];
+  const entries: FamilyChronicleEntry[] = recorded.map(event => {
+    const id = "contact-" + event.id.slice(0, -("-" + event.age).length);
+    return { ...event, text: contactNewsCopy(life, { ...event, id }) ?? event.text };
+  });
   const closeFamily = new Set<PeopleId>(relativesOf(life)
     .filter(relative => ["mother", "father", "sibling"].includes(relative.role)).map(person => person.id));
   for (const [index] of life.lifeSystems.family.childProfiles.entries()) closeFamily.add(`child-${index}` as const);
@@ -68,7 +72,9 @@ export function familyChronicle(life: GameState): FamilyChronicleEntry[] {
     const owner = match[2] as PeopleId;
     if (!closeFamily.has(owner)) continue;
     const id = match[1] + "-" + owner + "-" + memory.age;
-    if (!keys.has(id)) entries.push({ id, age: memory.age, title: memory.title, text: memory.text, people: [owner] });
+    if (!keys.has(id)) entries.push({
+      id, age: memory.age, title: memory.title, text: contactNewsCopy(life, memory) ?? memory.text, people: [owner],
+    });
   }
   const foundingFamily = life.birthFamily;
   if (foundingFamily) {

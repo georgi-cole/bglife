@@ -76,7 +76,7 @@ export function pathActionBlock(s: GameState, action: Pick<PathAction<unknown>, 
   return action.blocked;
 }
 
-export function resolvePathAction(s: GameState, id: string) {
+export function resolvePathAction(s: GameState, id: string, replay = false) {
   const path = s.path;
   if (!path) return;
   function resolve<K extends keyof Pick<LifePath, "school" | "university" | "work">>(key: K, actions: PathAction<LifePath[K]>[]) {
@@ -89,7 +89,7 @@ export function resolvePathAction(s: GameState, id: string) {
     const action = resolveSpecialAction(s, id);
     return action && !pathActionBlock(s, action) ? { ...action.run(), label: action.label } : undefined;
   }
-  if (id.startsWith("school.")) return resolve("school", schoolView(s, path.school).actions);
+  if (id.startsWith("school.")) return resolve("school", schoolView(s, path.school, replay).actions);
   if (id.startsWith("university.")) return resolve("university", universityView(s, path.university, path.school.diploma).actions);
   if (id.startsWith("workplace.")) {
     const action = resolveWorkplaceAction(s, id);
