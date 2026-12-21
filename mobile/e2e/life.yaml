@@ -97,10 +97,33 @@ appId: ${APP_ID}
       platform: iOS
     commands:
       - assertVisible:
-          id: journal-stats
+          id: journal-stat-health
           below:
             id: advance-year
+      - assertVisible:
+          id: journal-stat-looks
+          below:
+            id: journal-stat-health
+      - assertVisible:
+          id: journal-stat-joy
+          below:
+            id: journal-stat-looks
+      - assertVisible:
+          id: journal-stat-brains
+          below:
+            id: journal-stat-joy
+      - assertVisible:
+          id: journal-stat-influence
+          below:
+            id: journal-stat-brains
       - takeScreenshot: smoke-results/journal-design
+      - assertNotVisible: 'Първи рожден ден'
+      - tapOn:
+          id: 'journal-entry-1-(first-birthday|city-life\.sofia\.life-birthday-.+)'
+      - assertVisible: 'Първи рожден ден'
+      - tapOn:
+          id: 'journal-entry-1-(first-birthday|city-life\.sofia\.life-birthday-.+)'
+      - assertNotVisible: 'Първи рожден ден'
 - tapOn:
     id: open-people
 - assertVisible:

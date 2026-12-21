@@ -8,11 +8,11 @@ import { ageLabel, color, lifeName, money, town, translation } from "./ui";
 import { darkJournal, journalColor } from "./journalTheme";
 
 const meters = [
-  ["health", "Здраве", "Health", "#94D1A8"],
-  ["looks", "Визия", "Looks", "#EDA7A9"],
-  ["joy", "Радост", "Joy", "#EDC175"],
-  ["brains", "Ум", "Brains", "#A9BDDF"],
-  ["influence", "Влияние", "Influence", "#C6AEED"],
+  ["health", "Здраве", "Health", "#94D1A8", "#83D9AD"],
+  ["looks", "Визия", "Looks", "#EDA7A9", "#F6A8BF"],
+  ["joy", "Радост", "Joy", "#EDC175", "#F1C976"],
+  ["brains", "Ум", "Brains", "#A9BDDF", "#A8BAEF"],
+  ["influence", "Влияние", "Influence", "#C6AEED", "#CBAAFB"],
 ] as const;
 
 export function JournalProfile({ life, language, look, archived, onAppearance }: {
@@ -25,7 +25,9 @@ export function JournalProfile({ life, language, look, archived, onAppearance }:
   const name = lifeName(life, language);
   const city = town(life.city, language);
   const stage = getAvatarStage(life.age).label[language];
-  const portrait = <View style={[styles.portrait, life.premium?.vip?.frame && styles.vipFrame]}><Avatar look={look} size={48} /></View>;
+  const portrait = <View style={[styles.portrait, life.premium?.vip?.frame && styles.vipFrame]}>
+    <Avatar look={look} size={darkJournal ? 37 : 48} />
+  </View>;
   return <View style={[styles.banner, life.premium?.vip?.theme && styles.vipTheme]}>
     <View style={styles.bannerInner}>
       <View style={styles.identity}>
@@ -52,10 +54,18 @@ export function JournalProfile({ life, language, look, archived, onAppearance }:
 }
 
 export function JournalStats({ stats, language }: { stats: GameState["stats"]; language: Language }) {
-  return <View style={[styles.meters, darkJournal && styles.footerMeters]} testID="journal-stats">
-    {meters.map(([stat, bg, en, tint]) => {
+  return <View style={darkJournal ? styles.footerMeters : styles.meters} testID="journal-stats">
+    {meters.map(([stat, bg, en, tint, footerTint]) => {
       const label = translation(language, bg, en);
       const value = stats[stat];
+      if (darkJournal) return <View key={stat} testID={"journal-stat-" + stat} accessible accessibilityRole="progressbar"
+        accessibilityLabel={label} accessibilityValue={{ min: 0, max: 100, now: value }} style={styles.footerMeter}>
+        <Text style={styles.footerMeterLabel}>{label}</Text>
+        <View style={styles.footerTrack}>
+          <View style={[styles.fill, { backgroundColor: footerTint, width: value + "%" }]} />
+        </View>
+        <Text style={[styles.meterValue, styles.footerMeterValue]}>{value}%</Text>
+      </View>;
       return <View key={stat} accessible accessibilityRole="progressbar" accessibilityLabel={label}
         accessibilityValue={{ min: 0, max: 100, now: value }} style={styles.meter}>
         <Text style={styles.meterText}>{label} <Text style={styles.meterValue}>{value}</Text></Text>
@@ -86,24 +96,30 @@ export function JournalDock({ items }: { items: DockItem[] }) {
 
 const styles = StyleSheet.create({
   banner: { backgroundColor: journalColor.banner, borderBottomWidth: 1, borderColor: darkJournal ? journalColor.rule : "#4D695B" },
-  bannerInner: { width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 15, paddingVertical: 11, gap: 10 },
+  bannerInner: { width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: darkJournal ? 13 : 15,
+    paddingVertical: darkJournal ? 4 : 11, gap: 10 },
   vipTheme: { backgroundColor: "#352E49" },
-  identity: { flexDirection: "row", alignItems: "center", gap: 10 },
-  portraitButton: { minWidth: 48, minHeight: 48 },
+  identity: { flexDirection: "row", alignItems: "center", gap: darkJournal ? 8 : 10 },
+  portraitButton: { minWidth: darkJournal ? 44 : 48, minHeight: darkJournal ? 44 : 48, justifyContent: "center" },
   portrait: { borderRadius: 11, overflow: "hidden", backgroundColor: "#29483F" },
   vipFrame: { borderColor: color.gold, borderWidth: 2 },
   nameplate: { flex: 1, gap: 2 },
-  name: { color: color.surface, fontSize: 18, fontWeight: "800", letterSpacing: -0.25 },
+  name: { color: color.surface, fontSize: darkJournal ? 16 : 18, fontWeight: darkJournal ? "700" : "800", letterSpacing: -0.25 },
   profileLine: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 4 },
-  profileDetail: { color: "#D7E4D9", fontSize: 13, lineHeight: 16 },
-  wallet: { color: color.gold, maxWidth: "32%", fontSize: 15, fontWeight: "800", textAlign: "right", fontVariant: ["tabular-nums"] },
+  profileDetail: { color: darkJournal ? journalColor.muted : "#D7E4D9", fontSize: darkJournal ? 12 : 13, lineHeight: 16 },
+  wallet: { color: darkJournal ? journalColor.gain : color.gold, maxWidth: "32%", fontSize: 15, fontWeight: "800",
+    textAlign: "right", fontVariant: ["tabular-nums"] },
   meters: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  footerMeters: { width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 12, paddingVertical: 6,
+  footerMeters: { width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 11, paddingVertical: 8, gap: 2,
     borderTopWidth: StyleSheet.hairlineWidth, borderColor: journalColor.rule },
-  meter: { flexGrow: 1, flexBasis: "17%", minWidth: 47, gap: 3, flexDirection: darkJournal ? "column" : "column-reverse" },
-  meterText: { color: darkJournal ? journalColor.muted : "#DBE7DF", fontSize: 11, lineHeight: 15 },
+  footerMeter: { flexDirection: "row", alignItems: "center", gap: 7, minHeight: 15 },
+  footerMeterLabel: { width: "23%", color: "#D9C9BE", fontSize: 12, fontWeight: "700" },
+  footerMeterValue: { width: "12%", fontSize: 12, textAlign: "right" },
+  footerTrack: { flex: 1, height: 4, backgroundColor: "#3E3237", borderRadius: 4, overflow: "hidden" },
+  meter: { flexGrow: 1, flexBasis: "17%", minWidth: 47, gap: 3, flexDirection: "column-reverse" },
+  meterText: { color: "#DBE7DF", fontSize: 11, lineHeight: 15 },
   meterValue: { color: color.surface, fontWeight: "800", fontVariant: ["tabular-nums"] },
-  track: { height: 4, backgroundColor: darkJournal ? journalColor.rule : "#49675C", borderRadius: 4, overflow: "hidden" },
+  track: { height: 4, backgroundColor: "#49675C", borderRadius: 4, overflow: "hidden" },
   fill: { height: "100%", borderRadius: 4 },
   dockSurface: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: journalColor.rule, backgroundColor: journalColor.dock },
   dock: { width: "100%", maxWidth: 580, alignSelf: "center", flexDirection: "row", alignItems: "stretch", paddingHorizontal: 4, paddingVertical: 5 },
