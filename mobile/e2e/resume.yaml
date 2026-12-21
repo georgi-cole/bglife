@@ -4,7 +4,6 @@ appId: ${APP_ID}
     element:
       id: continue-life
     direction: DOWN
-    centerElement: true
 - assertVisible:
     id: saved-life-summary
     text: '${SAVED_AGE} г\. · .*'
