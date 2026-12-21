@@ -14,7 +14,7 @@ import type { Language } from "../../src/sessionCodec.ts";
 import { AppearanceFrame } from "./AppearanceFrame";
 import { Avatar } from "./Avatar";
 import { WardrobeFilters } from "./WardrobeFilters";
-import { base, Button, Chip, color, money, translation } from "./ui";
+import { base, Button, Chip, gameColor as color, money, translation } from "./ui";
 
 type Comparison = ReturnType<typeof looksComparison> & { equipped?: boolean };
 type Choice = {

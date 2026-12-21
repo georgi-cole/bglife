@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
 import { getAvatarName } from "../../src/avatar.ts";
 import { cities } from "../../src/cities.ts";
 import type { GameState } from "../../src/engine.ts";
@@ -18,21 +18,36 @@ export const color = {
   red: "#8B3F33",
 } as const;
 
+export const darkGame = Platform.OS === "ios";
+export const gameColor = darkGame ? {
+  paper: "#211A1E",
+  surface: "#2E2529",
+  ink: "#F6EDE2",
+  muted: "#C9B8AE",
+  line: "#56434A",
+  green: "#A9D6B0",
+  deep: "#17312A",
+  gold: "#F4CE93",
+  lightGreen: "#293B33",
+  red: "#FFB3A0",
+} : color;
+
 export const base = StyleSheet.create({
-  page: { flex: 1, backgroundColor: color.paper },
-  scroll: { width: "100%", maxWidth: 580, alignSelf: "center", padding: 20, paddingBottom: 28, gap: 16 },
+  page: { flex: 1, backgroundColor: gameColor.paper },
+  scroll: { width: "100%", maxWidth: 580, alignSelf: "center", padding: darkGame ? 15 : 20, paddingBottom: 28, gap: darkGame ? 12 : 16 },
   row: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 },
   field: { gap: 9 },
-  heading: { fontSize: 28, fontWeight: "800", color: color.ink, letterSpacing: -0.7 },
-  section: { fontSize: 17, fontWeight: "800", color: color.ink },
-  body: { fontSize: 16, lineHeight: 23, color: color.ink },
-  muted: { fontSize: 14, lineHeight: 20, color: color.muted },
+  heading: { fontSize: 28, fontWeight: "800", color: gameColor.ink, letterSpacing: -0.7 },
+  section: { fontSize: 17, fontWeight: "800", color: gameColor.ink },
+  body: { fontSize: 16, lineHeight: 23, color: gameColor.ink },
+  muted: { fontSize: 14, lineHeight: 20, color: gameColor.muted },
   input: {
-    minHeight: 50, borderWidth: 1, borderColor: color.line, borderRadius: 12,
-    paddingHorizontal: 14, paddingVertical: 10, backgroundColor: color.surface,
-    color: color.ink, fontSize: 17,
+    minHeight: 50, borderWidth: 1, borderColor: gameColor.line, borderRadius: 12,
+    paddingHorizontal: 14, paddingVertical: 10, backgroundColor: gameColor.surface,
+    color: gameColor.ink, fontSize: 17,
   },
-  card: { backgroundColor: color.surface, borderColor: color.line, borderWidth: 1, borderRadius: 16, padding: 16, gap: 10 },
+  card: { backgroundColor: gameColor.surface, borderColor: gameColor.line, borderWidth: darkGame ? StyleSheet.hairlineWidth : 1,
+    borderRadius: 16, padding: 16, gap: 10 },
 });
 
 const copy = {
@@ -101,20 +116,21 @@ export function Flag() {
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 52, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", gap: 10,
-    alignItems: "center", justifyContent: "center", backgroundColor: color.green, overflow: "hidden",
+    minHeight: darkGame ? 46 : 52, borderRadius: 12, paddingVertical: darkGame ? 9 : 12, paddingHorizontal: 16,
+    flexDirection: "row", gap: 10, alignItems: "center", justifyContent: "center",
+    backgroundColor: darkGame ? "#FFBE94" : color.green, overflow: "hidden",
   },
-  buttonText: { color: color.surface, fontSize: 16, fontWeight: "800", textAlign: "center", flexShrink: 1 },
-  secondary: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.line },
-  secondaryText: { color: color.ink },
+  buttonText: { color: darkGame ? "#352024" : color.surface, fontSize: darkGame ? 15 : 16, fontWeight: "800", textAlign: "center", flexShrink: 1 },
+  secondary: { backgroundColor: darkGame ? "#3B2E32" : color.surface, borderWidth: 1, borderColor: gameColor.line },
+  secondaryText: { color: gameColor.ink },
   pressed: { opacity: 0.72 },
   disabled: { opacity: 0.5 },
   chip: {
-    minHeight: 44, borderWidth: 1, borderColor: color.line, backgroundColor: color.surface,
+    minHeight: 44, borderWidth: 1, borderColor: gameColor.line, backgroundColor: gameColor.surface,
     borderRadius: 10, paddingVertical: 8, paddingHorizontal: 13, flexDirection: "row", gap: 7, alignItems: "center",
   },
-  selected: { backgroundColor: color.lightGreen, borderColor: color.green },
-  chipText: { color: color.ink, fontSize: 14, fontWeight: "700", flexShrink: 1 },
+  selected: { backgroundColor: gameColor.lightGreen, borderColor: gameColor.green },
+  chipText: { color: gameColor.ink, fontSize: 14, fontWeight: "700", flexShrink: 1 },
   swatch: { width: 16, height: 16, borderRadius: 8, borderWidth: 1, borderColor: "#172D2540" },
   flag: { width: 34, height: 23, overflow: "hidden", borderWidth: 1, borderColor: "#FFF2DB80", borderRadius: 4 },
   stripe: { flex: 1 },

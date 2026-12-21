@@ -6,7 +6,8 @@ import { assetPageData, paidDeposit, type AssetIcon, type AssetPage, type AssetR
 import { doLifeActivity, type Memory } from "../../src/engine.ts";
 import { type Screens, useGame } from "./game";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
-import { ageLabel, base, Button, color, money, town, translation } from "./ui";
+import { LifeBanner } from "./LifeMenuRow";
+import { ageLabel, base, Button, darkGame, gameColor as color, money, town, translation } from "./ui";
 
 const assetIcons: Record<AssetIcon, LifeIconName> = {
   assets: "assets", wallet: "assets", bank: "bank", trend: "activity", journal: "journal", home: "home",
@@ -66,6 +67,7 @@ export function AssetsScreen({ navigation, route }: NativeStackScreenProps<Scree
 
   return <SafeAreaView style={base.page} edges={["bottom"]} testID="assets-screen">
     <ScrollView contentContainerStyle={[base.scroll, styles.scroll]}>
+      {page.kind === "overview" && <LifeBanner title={t("Налични пари", "Cash balance")} detail={wallet} icon="assets" tone="gold" />}
       {page.kind === "property" && <Button secondary label={t("Имоти и наеми", "Property & Rentals")}
         onPress={() => navigation.navigate("Premium", { id: "rentals" })} />}
       {receipt && <View style={[base.card, styles.receipt]} accessibilityLiveRegion="polite">
@@ -136,7 +138,7 @@ const styles = StyleSheet.create({
   wallet: { color: color.green, fontWeight: "800", fontSize: 14, maxWidth: 110, fontVariant: ["tabular-nums"] },
   condition: { height: 5, borderRadius: 6, overflow: "hidden", backgroundColor: color.line },
   conditionFill: { height: 5, backgroundColor: color.green },
-  status: { color: "#77562C", fontSize: 14, fontWeight: "700" },
+  status: { color: darkGame ? color.gold : "#77562C", fontSize: 14, fontWeight: "700" },
   row: {
     minHeight: 54, borderWidth: 1, borderColor: color.line, borderRadius: 12, backgroundColor: color.surface,
     paddingHorizontal: 13, paddingVertical: 9, flexDirection: "row", alignItems: "center", gap: 10,
@@ -144,13 +146,13 @@ const styles = StyleSheet.create({
   rowText: { flex: 1, gap: 2 },
   rowIcon: { width: 40, height: 40, borderRadius: 10, backgroundColor: color.lightGreen,
     alignItems: "center", justifyContent: "center" },
-  bannerIcon: { backgroundColor: "#EBD0A2" },
+  bannerIcon: { backgroundColor: darkGame ? "#35403A" : "#EBD0A2" },
   label: { color: color.ink, fontSize: 16, fontWeight: "700" },
   value: { color: color.green, fontSize: 15, fontWeight: "700", maxWidth: "43%", textAlign: "right",
     fontVariant: ["tabular-nums"] },
   arrow: { color: color.muted, fontSize: 23, lineHeight: 24 },
   field: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: 12 },
-  banner: { borderColor: "#B69761", backgroundColor: "#F5E6C9", marginTop: 4 },
+  banner: { borderColor: darkGame ? "#7F6B46" : "#B69761", backgroundColor: darkGame ? "#403728" : "#F5E6C9", marginTop: 4 },
   action: { gap: 7 },
   receipt: { backgroundColor: color.lightGreen },
   loss: { color: color.red, fontSize: 14, lineHeight: 20 },

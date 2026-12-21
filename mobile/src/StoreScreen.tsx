@@ -10,7 +10,7 @@ import { WardrobeFilters } from "./WardrobeFilters";
 import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
 import { useGame, type Screens } from "./game";
-import { base, Button, Chip, color, translation } from "./ui";
+import { base, Button, Chip, darkGame, gameColor as color, translation } from "./ui";
 
 type Pack = Extract<StoreProduct, { category: "packs" }>;
 type Collection = Extract<StoreProduct, { category: "wardrobe" }>;
@@ -224,16 +224,16 @@ export function StoreProductScreen({ route, navigation }: NativeStackScreenProps
   );
 }
 
-const paper = "#F6F0E5";
-const surface = "#FFFAF1";
+const paper = darkGame ? color.paper : "#F6F0E5";
+const surface = darkGame ? color.surface : "#FFFAF1";
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: paper },
   scroll: { width: "100%", maxWidth: 630, alignSelf: "center", padding: 16, paddingBottom: 25, gap: 12 },
-  filters: { padding: 3, gap: 4, flexDirection: "row", backgroundColor: "#EAE3D5", borderRadius: 13 },
+  filters: { padding: 3, gap: 4, flexDirection: "row", backgroundColor: darkGame ? color.surface : "#EAE3D5", borderRadius: 13 },
   filter: { flex: 1, minHeight: 45, borderRadius: 10, alignItems: "center", justifyContent: "center" },
   filterLabel: { color: color.muted, fontSize: 12, fontWeight: "800", textAlign: "center" },
-  activeFilter: { backgroundColor: "#1F493D" },
-  activeLabel: { color: "#FFF8E6" },
+  activeFilter: { backgroundColor: darkGame ? "#F4CE93" : "#1F493D" },
+  activeLabel: { color: darkGame ? "#39271D" : "#FFF8E6" },
   shelf: { gap: 9 },
   shelfTitle: { color: color.ink, fontFamily: "serif", fontSize: 24, fontWeight: "700", marginTop: 5 },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 10 },
@@ -261,8 +261,8 @@ const styles = StyleSheet.create({
   availability: { alignSelf: "flex-start", color: "#FFF2DA", borderColor: "#DFC7A5", borderWidth: 1, borderRadius: 5, backgroundColor: "#211E20A0",
     paddingHorizontal: 8, paddingVertical: 4, fontSize: 12, fontWeight: "700" },
   panel: { gap: 12, padding: 14, borderWidth: 1, borderColor: color.line, backgroundColor: surface, borderRadius: 16 },
-  scene: { backgroundColor: "#E9EEE4", borderColor: "#D4DECF" },
-  outcome: { backgroundColor: "#FFFCF3", padding: 10, borderLeftWidth: 3, borderColor: "#477A60", borderRadius: 8 },
+  scene: { backgroundColor: darkGame ? "#2B3933" : "#E9EEE4", borderColor: darkGame ? "#45594E" : "#D4DECF" },
+  outcome: { backgroundColor: surface, padding: 10, borderLeftWidth: 3, borderColor: "#477A60", borderRadius: 8 },
   feature: { flexDirection: "row", alignItems: "flex-start", gap: 7 },
   featureText: { flex: 1, color: color.ink, fontSize: 15, lineHeight: 21 },
   tick: { color: color.green, fontWeight: "800" },

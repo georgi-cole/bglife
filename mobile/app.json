@@ -2,12 +2,14 @@
   "expo": {
     "name": "Bulgarity",
     "slug": "bglife-native",
+    "scheme": "bulgarity",
     "version": "0.1.0",
     "plugins": [
       "./plugins/with-billing-activity.cjs",
       "expo-iap",
       ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
-      ["expo-secure-store", { "faceIDPermission": false, "configureAndroidBackup": false }]
+      ["expo-secure-store", { "faceIDPermission": false, "configureAndroidBackup": false }],
+      "expo-web-browser"
     ],
     "platforms": [
       "ios",
@@ -29,7 +31,9 @@
     "ios": {
       "bundleIdentifier": "com.georgicole.bglife.playtest",
       "buildNumber": "1",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "usesAppleSignIn": true,
+      "userInterfaceStyle": "dark"
     }
   }
 }

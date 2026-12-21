@@ -1,10 +1,14 @@
-import { useRef, useState, type ComponentRef } from "react";
-import { Alert, KeyboardAvoidingView, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { useEffect, useRef, useState, type ComponentRef } from "react";
+import { Alert, Image, Keyboard, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { isAuthRetryableFetchError, type AuthError } from "@supabase/supabase-js";
-import { accountClient, registerAccount } from "./account";
+import { AppleAuthenticationButton, AppleAuthenticationButtonStyle, AppleAuthenticationButtonType, isAvailableAsync } from "expo-apple-authentication";
+import { accountClient, registerAccount, signInWithProvider } from "./account";
 import { useGame } from "./game";
-import { base, Button, color, translation } from "./ui";
+import { base, Button, gameColor as color, translation } from "./ui";
+import { LifeBanner } from "./LifeMenuRow";
+
+const googleMark = require("../assets/google-sign-in-mark.png");
 
 export function AccountScreen() {
   const { accountUser: user, language } = useGame();
@@ -14,9 +18,16 @@ export function AccountScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [hasApple, setHasApple] = useState(false);
   const pending = useRef(false);
   const passwordInput = useRef<ComponentRef<typeof TextInput>>(null);
   const t = (bg: string, en: string) => translation(language, bg, en);
+
+  useEffect(() => {
+    let active = true;
+    void isAvailableAsync().then(available => { if (active) setHasApple(available); }, () => {});
+    return () => { active = false; };
+  }, []);
 
   function failure(result: AuthError) {
     if (result.code === "invalid_credentials") return t("Имейлът или паролата са грешни.", "The email or password is incorrect.");
@@ -29,16 +40,30 @@ export function AccountScreen() {
     return t("Услугата за акаунти в момента е недостъпна. Опитай отново.", "The account service is unavailable right now. Try again.");
   }
 
-  async function submit(action: "sign-in" | "sign-up" | "sign-out" | "delete") {
+  async function submit(action: "sign-in" | "sign-up" | "sign-out" | "delete" | "apple" | "google") {
     const address = email.trim();
     const needsCredentials = action === "sign-in" || action === "sign-up";
-    const canSubmit = needsCredentials ? !user && address && password : user;
+    const social = action === "apple" || action === "google";
+    const canSubmit = social ? !user : needsCredentials ? !user && address && password : user;
     if (pending.current || !canSubmit) return;
     pending.current = true;
     setBusy(true);
     setError("");
     setNotice("");
     try {
+      if (social) {
+        Keyboard.dismiss();
+        const result = await signInWithProvider(action);
+        const provider = action === "apple" ? "Apple" : "Google";
+        if (result === "unavailable") setError(t("Входът с " + provider + " още не е достъпен.",
+          "Sign in with " + provider + " is not available yet."));
+        else if (result === "failed") setError(t("Входът с " + provider + " не завърши. Опитай отново.",
+          "Sign in with " + provider + " did not complete. Try again."));
+        else if (result && result !== "cancelled") setError(failure(result));
+        else if (!result) setPassword("");
+        return;
+      }
+
       const client = accountClient();
       if (action === "delete") {
         const { error: deletionError } = await client.rpc("delete_own_account");
@@ -84,12 +109,27 @@ export function AccountScreen() {
   return <SafeAreaView style={base.page} edges={["bottom"]} testID="account-screen">
     <KeyboardAvoidingView style={styles.keyboard} behavior="padding">
       <ScrollView contentContainerStyle={base.scroll} keyboardShouldPersistTaps="handled">
+        {user ? <LifeBanner title={t("Влязъл си в акаунта си", "You’re signed in")} detail={user.email}
+          icon="account" tone="jade" /> : <View style={styles.providers}>
+          {hasApple && <View pointerEvents={busy ? "none" : "auto"} style={busy && styles.disabled}
+            accessibilityElementsHidden={busy} testID="account-apple">
+            <AppleAuthenticationButton buttonType={AppleAuthenticationButtonType.SIGN_IN}
+              buttonStyle={AppleAuthenticationButtonStyle.BLACK} cornerRadius={12} style={styles.apple}
+              onPress={() => { void submit("apple"); }} />
+          </View>}
+          <Pressable testID="account-google" accessibilityRole="button"
+            accessibilityLabel={t("Вход с Google", "Sign in with Google")} accessibilityState={{ disabled: busy }}
+            disabled={busy} style={({ pressed }) => [styles.google, (pressed || busy) && styles.disabled]}
+            onPress={() => { void submit("google"); }}>
+            <View style={styles.googleMarkBackground}><Image source={googleMark} style={styles.googleMark} accessible={false} /></View>
+            <Text style={styles.googleLabel}>{t("Вход с Google", "Sign in with Google")}</Text>
+          </Pressable>
+        </View>}
+        {error !== "" && <Text style={styles.error} accessibilityRole="alert">{error}</Text>}
         <View style={base.card}>
           {user ? <>
-              <Text style={base.section} accessibilityRole="header">{t("Влязъл си в акаунта си", "You’re signed in")}</Text>
-              <Text style={base.body}>{user.email}</Text>
               <Button secondary label={t("Изход", "Sign out")} testID="account-sign-out" disabled={busy} onPress={() => { void submit("sign-out"); }} />
-              <Button secondary label={t("Изтрий акаунта", "Delete account")} disabled={busy} onPress={confirmDeletion} />
+              <Button secondary label={t("Изтрий акаунта", "Delete account")} labelStyle={styles.error} disabled={busy} onPress={confirmDeletion} />
             </> : <>
               <Text style={base.section} accessibilityRole="header">
                 {creating ? t("Нов акаунт", "Create an account") : t("Вход с имейл", "Sign in with email")}
@@ -118,7 +158,6 @@ export function AccountScreen() {
                 }} />
             </>}
           {notice !== "" && <Text style={base.body} accessibilityLiveRegion="polite">{notice}</Text>}
-          {error !== "" && <Text style={styles.error} accessibilityRole="alert">{error}</Text>}
         </View>
         <Text style={base.muted}>{t("Записите на играта се пазят на този телефон. Можеш да играеш и без акаунт.",
           "Game saves stay on this phone. You can play without signing in.")}</Text>
@@ -130,4 +169,12 @@ export function AccountScreen() {
 const styles = StyleSheet.create({
   keyboard: { flex: 1 },
   error: { ...base.body, color: color.red },
+  providers: { gap: 8 },
+  apple: { height: 48, width: "100%" },
+  google: { minHeight: 48, paddingVertical: 8, paddingHorizontal: 16, flexDirection: "row", alignItems: "center",
+    justifyContent: "center", gap: 12, borderWidth: 1, borderColor: "#8E918F", borderRadius: 12, backgroundColor: "#131314" },
+  googleMarkBackground: { width: 23, height: 23, borderRadius: 5, justifyContent: "center", alignItems: "center", backgroundColor: "#FFFFFF" },
+  googleMark: { width: 18, height: 18 },
+  googleLabel: { color: "#E3E3E3", fontSize: 14, lineHeight: 20, fontWeight: "600", flexShrink: 1 },
+  disabled: { opacity: 0.6 },
 });

@@ -6,7 +6,8 @@ import { calendarGuidance, guidanceAction, type GuidanceDestination } from "../.
 import { isAgendaUrgent } from "../../src/premiumAgenda.ts";
 import { premiumAgenda } from "../../src/premiumGameplay.ts";
 import { useGame, type Screens } from "./game";
-import { base, Button, translation } from "./ui";
+import { LifeBanner } from "./LifeMenuRow";
+import { ageLabel, base, Button, lifeName, translation } from "./ui";
 
 export function openGuidance(navigation: Pick<NativeStackNavigationProp<Screens>, "navigate" | "popTo">, destination: GuidanceDestination) {
   switch (destination) {
@@ -27,6 +28,7 @@ export function AgendaScreen({ navigation }: NativeStackScreenProps<Screens, "Ag
   const t = (bg: string, en: string) => translation(language, bg, en);
   return <SafeAreaView style={base.page} edges={["bottom"]}>
     <ScrollView contentContainerStyle={base.scroll}>
+      <LifeBanner title={lifeName(life, language)} detail={ageLabel(life.age, language)} icon="agenda" tone="blue" />
       {!entries.length && !guidance.length && <Text style={base.muted}>{t("Нямаш предстоящи решения.", "No upcoming decisions.")}</Text>}
       {guidance.map(entry => <View key={entry.id} style={base.card}>
         <Text style={base.section}>{entry.title[language]}</Text>

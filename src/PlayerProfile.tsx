@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import { getAvatarLook } from "./avatar.ts";
 import { AvatarPortrait, LifePortrait } from "./AvatarPortrait.tsx";
-import { isKin, relativeLabel, relativesOf, type Relative } from "./birthFamily.ts";
-import { familyConnection } from "./contactLives.ts";
+import { familyTree, type FamilyMember } from "./familyTree.ts";
 import { cities, type City } from "./cities.ts";
-import type { GameState, Text } from "./engine.ts";
-import { isChild, isKnownPerson, personAge, personAvatarTraits, personGender, personName, type PeopleId } from "./peopleIdentity.ts";
+import type { GameState } from "./engine.ts";
+import { personAge, personAvatarTraits, personGender, personName } from "./peopleIdentity.ts";
 import { maritalStatus, playerBirthday, playerEducation, playerJob, playerStatus, zodiacFor } from "./playerProfile.ts";
 import type { Language } from "./session.ts";
 import { ageLabel, copy, Icon, lifeName, money, town } from "./ui.tsx";
@@ -57,8 +56,6 @@ export function CharacterHeader({ life, l, onProfile, onWallet }: {
   </div>;
 }
 
-type FamilyMember = { id: PeopleId; label: Text; adopted?: boolean; connection?: Text };
-
 function memberDetails(life: GameState, member: FamilyMember, l: Language) {
   const age = personAge(life, member.id);
   const death = life.deceased[member.id];
@@ -76,31 +73,9 @@ function MemberCard({ life, member, l }: { life: GameState; member: FamilyMember
   </div>;
 }
 
-function FamilyTree({ life, l, children, partner }: { life: GameState; l: Language; children: FamilyMember[]; partner: FamilyMember | null }) {
-  const relatives = relativesOf(life);
-  const member = (relative: Relative): FamilyMember => ({
-    id: relative.id, label: relativeLabel(relative), connection: familyConnection(life, relative),
-  });
-  const card = (relative: Relative) => <MemberCard key={relative.id} life={life} l={l} member={member(relative)}/>;
-  const grandchildren = relatives.filter(relative => relative.role === "grandchild");
-  const branches = (["maternal", "paternal"] as const).map(side => ({
-    side,
-    parent: relatives.find(relative => relative.role === (side === "maternal" ? "mother" : "father")),
-    elders: relatives.filter(relative => relative.id.startsWith("kin-" + side + "-grand")),
-  })).filter(branch => branch.parent || branch.elders.length);
-  const extended: FamilyMember[] = relatives.filter(relative => {
-    if (["aunt", "uncle", "maternal-uncle", "sibling", "cousin", "niece-nephew"].includes(relative.role)) return true;
-    const owner = relative.homeWith;
-    return relative.role === "contact-partner" && owner !== undefined
-      && (isKin(owner) || isChild(owner) || owner === "rumi" || owner === "niki");
-  }).map(member);
-  if (!life.birthFamily) {
-    const storyKin: FamilyMember[] = [
-      { id: "rumi", label: { bg: "Леля", en: "Aunt" } },
-      { id: "niki", label: { bg: "Братовчед", en: "Cousin" } },
-    ];
-    extended.push(...storyKin.filter(member => isKnownPerson(life, member.id)));
-  }
+function FamilyTree({ life, l, tree }: { life: GameState; l: Language; tree: ReturnType<typeof familyTree> }) {
+  const { branches, partner, children, grandchildren, extended } = tree;
+  const card = (member: FamilyMember) => <MemberCard key={member.id} life={life} l={l} member={member}/>;
   return <section className="family-tree" aria-label={copy(l, "Родословно дърво", "Family tree")}>
     <div className="tree-chart" data-partner={Boolean(partner)}>
       {branches.length > 0 && <div className="tree-ancestors" data-two={branches.length === 2}>
@@ -143,14 +118,11 @@ export function PlayerProfile({ life, l, onAesthetics, onWardrobe }: {
   life: GameState; l: Language; onAesthetics: () => void; onWardrobe: () => void;
 }) {
   const [tree, setTree] = useState(false);
-  const { family, pets } = life.lifeSystems;
+  const { pets } = life.lifeSystems;
+  const pedigree = familyTree(life);
   const birthday = playerBirthday(life);
   const male = life.avatar?.presentation === "male";
-  const partner = family.partner ? { id: family.partner, label: { bg: "Партньор", en: "Partner" } } satisfies FamilyMember : null;
-  const children = family.childProfiles.map((child, index): FamilyMember => ({
-    id: "child-" + index as PeopleId, label: child.gender === "male" ? { bg: "Син", en: "Son" } : { bg: "Дъщеря", en: "Daughter" },
-    adopted: child.origin === "adoption" || child.ageAtJoin > 0,
-  }));
+  const { partner, children } = pedigree;
   const job = playerJob(life);
   const petsList = [pets.adopted && copy(l, "куче", "dog"), pets.rescued && copy(l, "котка", "cat")].filter(Boolean).join(", ");
   const none = copy(l, "Няма", "None");
@@ -180,7 +152,7 @@ export function PlayerProfile({ life, l, onAesthetics, onWardrobe }: {
       </button>
       {tree && <h3>{copy(l, "Родословие", "Family tree")}</h3>}
     </div>
-    <div id="profile-tree" hidden={!tree}>{tree && <FamilyTree life={life} l={l} children={children} partner={partner}/>}</div>
+    <div id="profile-tree" hidden={!tree}>{tree && <FamilyTree life={life} l={l} tree={pedigree}/>}</div>
     {!tree && <>
       <dl className="profile-facts">
         {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}

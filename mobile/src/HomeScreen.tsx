@@ -9,6 +9,7 @@ import { hasStartedLife } from "../../src/engine.ts";
 import { getLifeAvatarLook } from "../../src/premiumLooks.ts";
 import { guideCopy } from "../../src/howToPlayCopy.ts";
 import { Avatar } from "./Avatar";
+import { LifeIcon, type LifeIconName } from "./LifeIcon";
 import { type Screens, useGame } from "./game";
 import { ageLabel, color, Flag, labels, lifeName, town, translation } from "./ui";
 
@@ -32,6 +33,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
   const text = labels(language);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const scene = scenes[sceneIndex];
+  const compact = Platform.OS === "ios";
 
   useFocusEffect(useCallback(() => {
     if (hasVisited.current) setSceneIndex(index => (index + 1) % scenes.length);
@@ -92,27 +94,31 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
             <Text style={hasLife ? styles.secondaryLabel : styles.primaryLabel}>{text.newLife}</Text>
             <Text accessible={false} style={[styles.arrow, hasLife && styles.secondaryArrow]}>›</Text>
           </Pressable>
-          <View style={styles.shortcuts}>
-            <HomeShortcut testID="open-store" label={t("Магазин", "Store")} onPress={() => navigation.navigate("Store")} />
-            {premiumOwned.includes("vip") && <HomeShortcut label={t("Животи", "Lives")} onPress={() => navigation.navigate("Premium", { id: "vip" })} />}
-            <HomeShortcut testID="open-settings" label={text.settings} onPress={() => navigation.navigate("Settings")} />
+          <View testID="home-shortcuts" style={[styles.shortcuts, compact && styles.compactShortcuts]}>
+            <HomeShortcut testID="open-store" icon={compact ? "store" : undefined}
+              label={t("Магазин", "Store")} onPress={() => navigation.navigate("Store")} />
+            <HomeShortcut testID="open-settings" icon={compact ? "settings" : undefined}
+              label={text.settings} onPress={() => navigation.navigate("Settings")} />
+            {compact && <>
+              <HomeShortcut testID="open-guide" icon="help" label={guideCopy.title[language]} onPress={() => navigation.navigate("Guide")} />
+              <HomeShortcut testID="open-account" icon="account" label={accountUser ? t("Акаунт", "Account") : t("Вход", "Sign in")}
+                onPress={() => navigation.navigate("Account")} />
+            </>}
+            {premiumOwned.includes("vip") && <HomeShortcut icon={compact ? "journal" : undefined}
+              label={t("Животи", "Lives")} onPress={() => navigation.navigate("Premium", { id: "vip" })} />}
           </View>
-          {Platform.OS === "ios" && <View style={styles.shortcuts}>
-            <HomeShortcut testID="open-guide" label={guideCopy.title[language]} onPress={() => navigation.navigate("Guide")} />
-            <HomeShortcut testID="open-account" label={accountUser ? t("Акаунт", "Account") : t("Вход", "Sign in")}
-              onPress={() => navigation.navigate("Account")} />
-          </View>}
         </ScrollView>
       </SafeAreaView>
     </View>
   );
 }
 
-function HomeShortcut({ label, onPress, testID }: { label: string; onPress: () => void; testID?: string }) {
+function HomeShortcut({ label, onPress, testID, icon }: { label: string; onPress: () => void; testID?: string; icon?: LifeIconName }) {
   return (
-    <Pressable testID={testID} accessibilityRole="button" onPress={onPress}
-      style={({ pressed }) => [styles.shortcut, pressed && styles.pressed]}>
-      <Text style={styles.shortcutLabel}>{label}</Text>
+    <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
+      style={({ pressed }) => [icon ? styles.compactShortcut : styles.shortcut, pressed && styles.pressed]}>
+      {icon && <View style={styles.shortcutIcon}><LifeIcon name={icon} tint="#F3DBAA" size={19} /></View>}
+      <Text style={[styles.shortcutLabel, icon && styles.compactShortcutLabel]}>{label}</Text>
     </Pressable>
   );
 }
@@ -149,11 +155,20 @@ const styles = StyleSheet.create({
   secondaryLabel: { color: "#FFF2D6", fontSize: 16, fontWeight: "800", flexShrink: 1 },
   secondaryArrow: { color: "#E7D7B3" },
   shortcuts: { flexDirection: "row", flexWrap: "wrap", alignItems: "stretch", gap: 8 },
+  compactShortcuts: { gap: 4 },
+  compactShortcut: {
+    flex: 1, flexBasis: "17%", minWidth: 49, minHeight: 55, alignItems: "center", gap: 5, paddingVertical: 3, paddingHorizontal: 2,
+  },
+  shortcutIcon: {
+    width: 35, height: 35, alignItems: "center", justifyContent: "center", borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth, borderColor: "#E9DAB16B", backgroundColor: "#273A2DAA",
+  },
   shortcut: {
     minWidth: 72, minHeight: 48, flexGrow: 1, alignItems: "center", justifyContent: "center",
     borderWidth: 1, borderColor: "#E9DAB13E", borderRadius: 14, paddingVertical: 8, paddingHorizontal: 10, backgroundColor: "#182C22D9",
   },
   shortcutLabel: { color: "#F1E7CD", textAlign: "center", fontSize: 14, fontWeight: "700" },
+  compactShortcutLabel: { fontSize: 11, fontWeight: "600" },
   notice: { backgroundColor: "#FFF2D6", padding: 12, borderRadius: 13 },
   noticeText: { color: color.ink, fontSize: 14, lineHeight: 19 },
   pressed: { opacity: 0.8 },

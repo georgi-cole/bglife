@@ -8,6 +8,11 @@ appId: ${APP_ID}
     id: open-store
 - assertVisible:
     id: premium-store
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - takeScreenshot: smoke-results/store-design
 - tapOn:
     id: store-product-vampire
 - assertVisible:
@@ -61,6 +66,10 @@ appId: ${APP_ID}
       platform: iOS
     commands:
       - assertVisible:
+          id: journal-year-1
+          below:
+            id: journal-year-0
+      - assertVisible:
           id: journal-stat-health
           below:
             id: advance-year
@@ -92,3 +101,12 @@ appId: ${APP_ID}
     id: open-people
 - assertVisible:
     id: people-screen
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          id: open-family-tree
+      - assertVisible:
+          id: family-tree-screen
+      - takeScreenshot: smoke-results/family-tree-design

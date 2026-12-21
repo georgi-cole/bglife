@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
-import { color } from "./ui";
+import { gameColor as color } from "./ui";
 
 export function AppearanceFrame({ preview, footer, children, testID, scrollTestID }: {
   preview: ReactNode;

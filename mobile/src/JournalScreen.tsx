@@ -1,6 +1,5 @@
-import { getEstate, lifeHeirLabel } from "../../src/engine.ts";
 import { useEffect, useMemo, useRef, useState, type ComponentProps, type ReactElement } from "react";
-import { Alert, FlatList, Modal, Pressable, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, FlatList, Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
 import { wardrobeProductFor } from "../../src/premiumStore.ts";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -30,11 +29,12 @@ import { JournalDock, JournalProfile, JournalStats } from "./JournalFrame";
 import { LifeIcon } from "./LifeIcon";
 import { darkJournal, journalColor } from "./journalTheme";
 import { type Screens, useGame } from "./game";
-import { ageLabel, base, Button, Chip, color, labels, money, town, translation } from "./ui";
+import { ageLabel, base, Button, Chip, color, labels, money, translation } from "./ui";
 import { guidanceAction, yearGuidance } from "../../src/lifeGuidance.ts";
-import { lifeRecap, nextLifeAmbition } from "../../src/lifeRecap.ts";
 import { healthCareStatus } from "../../src/lifeHealth.ts";
 import { openGuidance } from "./AgendaScreen";
+import { adoptionOfferFor } from "./adoptionOffer";
+import { LifeEpilogue } from "./LifeEpilogue";
 
 type Year = { age: number; entries: Memory[]; balance: number };
 
@@ -47,19 +47,20 @@ function journalYears(life: GameState): Year[] {
     else entriesByAge.set(entry.age, [entry]);
   }
   if (!entriesByAge.has(life.age)) entriesByAge.set(life.age, []);
-  return [...entriesByAge].map(([age, entries]) => {
+  return [...entriesByAge].sort(([first], [second]) => first - second).map(([age, entries]) => {
     balance += entries.reduce((sum, entry) => sum + entry.cashDelta, 0);
     return { age, entries, balance };
   }).reverse();
 }
 
-function YearCard({ life, year, language, current, opportunities, onDecision }: {
+function YearCard({ life, year, language, current, opportunities, onDecision, onAdoption }: {
   life: GameState;
   year: Year;
   language: Language;
   current: boolean;
   opportunities: ReadonlyMap<string, { key: string; label: string; testID: string }>;
   onDecision: (key: string) => void;
+  onAdoption?: () => void;
 }) {
   const [updatesOpen, setUpdatesOpen] = useState(false);
   const [budgetOpen, setBudgetOpen] = useState(false);
@@ -79,8 +80,11 @@ function YearCard({ life, year, language, current, opportunities, onDecision }: 
 
     const result = entry.kind === "choice" || (entry.kind === "action" && entry.id.startsWith("city-life."));
     const opportunity = current ? opportunities.get(entry.id) : undefined;
-    const action = opportunity && <JournalButton label={opportunity.label} secondary testID={opportunity.testID}
-      onPress={() => onDecision(opportunity.key)} />;
+    const action = entry.id === "adoption-offer" && current && onAdoption
+      ? <JournalButton label={t("Виж предложението за осиновяване", "Review the adoption match")}
+          secondary testID="journal-adoption-offer" onPress={onAdoption} />
+      : opportunity && <JournalButton label={opportunity.label} secondary testID={opportunity.testID}
+          onPress={() => onDecision(opportunity.key)} />;
     if (darkJournal) return <TimelineEntry key={key} entry={entry} language={language} life={life}
       highlighted={highlighted && (isJournalMilestone(entry) || result) && year.age > 0} action={action} />;
 
@@ -283,15 +287,15 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const look = useMemo(() => life ? getLifeAvatarLook(life) : null, [life]);
   const list = useRef<FlatList<Year>>(null);
   const [explicitPrompt, setExplicitPrompt] = useState<string | null>(null);
+  const [readingFinishedJournal, setReadingFinishedJournal] = useState(false);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const text = labels(language);
 
   if (!life || !look) return <View style={journal.page} />;
 
   const age = life.age;
-  const recap = life.finished ? lifeRecap(life) : null;
-  const ambition = life.finished && !archived ? nextLifeAmbition(life) : null;
-  const health = !archived ? healthCareStatus(life) : null;
+  const showEpilogue = darkJournal && life.finished && !readingFinishedJournal;
+  const health = !archived && !life.finished ? healthCareStatus(life) : null;
   const { naming: birth, notice } = life.lifeSystems.reproduction;
   const turn = pregnancyTurnLabel(life);
   const pregnancy = pregnancyStatus(life);
@@ -316,6 +320,12 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
     for (const { prompt, label, testID } of options) if (prompt) opportunities.set(prompt.id, { key: prompt.key, label, testID });
   }
   const blocked = Boolean(birth || notice || (!turn && hasPendingStoryDecision(life)));
+  const adoptionOffer = !archived && !life.finished && adoptionOfferFor(life);
+  const openAdoption = () => openGuidance(navigation, "adoption");
+  const epilogue = life.finished ? <LifeEpilogue life={life} language={language}
+    onJournal={darkJournal ? () => setReadingFinishedJournal(true) : undefined}
+    onTree={() => navigation.navigate("FamilyTree", { archive })}
+    onAlbum={archived ? undefined : () => navigation.navigate("Album")} /> : null;
 
   function changeLife(change: (state: GameState) => GameState) {
     return updateSession(current => {
@@ -358,29 +368,35 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
     <SafeAreaView style={journal.page} edges={darkJournal ? [] : ["bottom"]} testID="journal-screen">
       {focused && (darkJournal || !archived) && <StatusBar barStyle="light-content" />}
       <SafeAreaView edges={archived ? [] : ["top"]} style={life.premium?.vip?.theme ? styles.vipBanner : styles.banner}>
-        <JournalProfile life={life} language={language} look={look} archived={archived}
+        {!showEpilogue && <JournalProfile life={life} language={language} look={look} archived={archived}
           onAppearance={archived || life.finished ? undefined
-            : () => navigation.navigate("Premium", { id: wardrobeProductFor(life.avatar?.presentation) })} />
+            : () => navigation.navigate("Premium", { id: wardrobeProductFor(life.avatar?.presentation) })} />}
       </SafeAreaView>
-      <FlatList ref={list} data={years} keyExtractor={year => String(year.age)} contentContainerStyle={[base.scroll, styles.feed]}
+      {showEpilogue ? <ScrollView contentContainerStyle={base.scroll}>{epilogue}</ScrollView> : <>
+      {darkJournal && (!archived || life.finished) && <View style={styles.timelineHeader}>
+        <View style={styles.timelineHeading}>
+          <LifeIcon name="journal" size={15} tint={journalColor.accent} />
+          <Text style={styles.timelineHeadingText} accessibilityRole="header">{text.journal}</Text>
+        </View>
+        <Pressable style={({ pressed }) => [styles.agendaLink, pressed && styles.pressed]}
+          testID={life.finished ? "journal-epilogue" : "journal-agenda"} accessibilityRole="button"
+          accessibilityLabel={life.finished ? t("Епилог", "Epilogue") : t("Предстоящи", "Upcoming")}
+          onPress={() => life.finished ? setReadingFinishedJournal(false) : navigation.navigate("Agenda")}>
+          <LifeIcon name={life.finished ? "journal" : "agenda"} size={14} tint={journalColor.accent} />
+          <Text style={styles.timelineHeadingText}>{life.finished ? t("Епилог", "Epilogue") : t("Предстоящи", "Upcoming")}</Text>
+        </Pressable>
+      </View>}
+      <FlatList ref={list} data={years} inverted={darkJournal} keyExtractor={year => String(year.age)}
+        contentContainerStyle={[base.scroll, styles.feed, darkJournal && styles.chronological]}
         keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets
         renderItem={({ item }) => <YearCard life={life} year={item} language={language} current={item.age === age && !life.finished && !archived}
-          opportunities={opportunities} onDecision={setExplicitPrompt} />}
+          opportunities={opportunities} onDecision={setExplicitPrompt} onAdoption={adoptionOffer ? openAdoption : undefined} />}
         ListHeaderComponent={(
           <View style={styles.journalHeader}>
-            {!archived && <View style={darkJournal ? styles.timelineHeader : styles.yearTitle}>
-              {darkJournal ? <View style={styles.timelineHeading}>
-                <LifeIcon name="journal" size={15} tint={journalColor.accent} />
-                <Text style={styles.timelineHeadingText} accessibilityRole="header">{text.journal}</Text>
-              </View> : <Text style={styles.journalTitle} accessibilityRole="header">{text.journal}</Text>}
-              {!life.finished && (darkJournal
-                ? <Pressable style={({ pressed }) => [styles.agendaLink, pressed && styles.pressed]}
-                  testID="journal-agenda" accessibilityRole="button"
-                  accessibilityLabel={t("Предстоящи", "Upcoming")} onPress={() => navigation.navigate("Agenda")}>
-                  <LifeIcon name="agenda" size={14} tint={journalColor.accent} />
-                  <Text style={styles.timelineHeadingText}>{t("Предстоящи", "Upcoming")}</Text>
-                </Pressable>
-                : <JournalButton secondary label={t("Предстоящи", "Upcoming")} testID="journal-agenda" onPress={() => navigation.navigate("Agenda")} />)}
+            {!darkJournal && !archived && <View style={styles.yearTitle}>
+              <Text style={styles.journalTitle} accessibilityRole="header">{text.journal}</Text>
+              {!life.finished && <JournalButton secondary label={t("Предстоящи", "Upcoming")} testID="journal-agenda"
+                onPress={() => navigation.navigate("Agenda")} />}
             </View>}
             {!archived && yearGuidance(life).map(entry => <View key={entry.id} style={journal.card} testID={"guidance-" + entry.id}>
               <Text style={journal.section}>{entry.title[language]}</Text>
@@ -392,25 +408,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
               <Text style={journal.body}>{health.detail[language]}</Text>
               <JournalButton secondary label={t("Болница", "Hospital")} onPress={() => openGuidance(navigation, "hospital")} />
             </View>}
-            {recap && <View style={journal.card} testID="life-ended">
-              <Text style={journal.muted}>{t("Епилог", "Epilogue")} · {recap.summary[language]}</Text>
-              <Text style={journal.section}>{recap.name[language]}</Text>
-              {life.death && recap.end && <Text style={journal.body}>{recap.end.text[language]}</Text>}
-              {recap.moments.map(moment => <View style={styles.entry} key={moment.age + "." + moment.id}>
-                <Text style={journal.muted}>{ageLabel(moment.age, language)} · {town(moment.city, language)}</Text>
-                <Text style={styles.entryTitle}>{moment.title[language]}</Text>
-                <Text style={journal.body}>{moment.text[language]}</Text>
-              </View>)}
-            </View>}
-            {ambition && <View style={journal.card}>
-              <Text style={journal.section}>{ambition.title[language]}</Text>
-              <Text style={journal.body}>{ambition.detail[language]}</Text>
-            </View>}
-            {life.finished && getEstate(life).literaryRights?.map(work => <View key={work.workId} style={journal.card}>
-              <Text style={journal.section}>{t("Наследени авторски права", "Inherited literary rights")} · {work.title}</Text>
-              <Text style={journal.body}>{work.shares.map(share => (share.heir === "estate" ? t("Наследство", "Estate")
-                : lifeHeirLabel(life, share.heir)[language]) + " " + Math.round(share.fraction * 100) + "%").join(" · ")}</Text>
-            </View>)}
+            {!darkJournal && epilogue}
             {!archived && pregnancy && <View style={journal.card}>
               <Text style={journal.section}>{pregnancy[language]}</Text>
               {canEndPregnancy(life) && <JournalButton label={t("Прекъсване по желание", "End the pregnancy")} secondary
@@ -426,6 +424,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
             {!archived && birth && <BirthNames key={life.seed + "-" + life.age} life={life} birth={birth} />}
           </View>
         )} />
+      </>}
       {decisionSoundKey && <DecisionSound decisionKey={decisionSoundKey} life={life} explicit={explicit} />}
       {workDecision && <WorkPrompt life={life} decision={workDecision}/>}
       <SafeAreaView style={darkJournal && styles.footerBackground} edges={darkJournal ? ["bottom"] : []}>
@@ -483,10 +482,12 @@ const styles = StyleSheet.create({
   secondaryButton: { backgroundColor: journalColor.raised, borderColor: journalColor.rule },
   secondaryLabel: { color: journalColor.ink },
   vipBanner: { backgroundColor: "#352E49" },
-  feed: { paddingHorizontal: 13, paddingTop: darkJournal ? 7 : 13, gap: 12 },
+  feed: { paddingHorizontal: 13, paddingTop: 13, paddingBottom: darkJournal ? 10 : 28, gap: 12 },
+  chronological: { flexGrow: 1, justifyContent: "flex-end" },
   journalHeader: { gap: 12 },
   journalTitle: { ...base.heading, color: journalColor.ink, fontSize: 24 },
-  timelineHeader: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", justifyContent: "space-between", gap: 8 },
+  timelineHeader: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", justifyContent: "space-between", gap: 8,
+    width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 13, paddingVertical: 5 },
   timelineHeading: { flexDirection: "row", alignItems: "center", gap: 7 },
   timelineHeadingText: { color: journalColor.muted, fontSize: 13, fontWeight: "700" },
   agendaLink: { flexDirection: "row", alignItems: "center", gap: 5, minHeight: 34, paddingHorizontal: 3 },

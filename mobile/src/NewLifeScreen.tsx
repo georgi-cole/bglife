@@ -13,7 +13,7 @@ import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
 import { type Screens, useGame } from "./game";
 import { NewbornAppearance } from "./NewbornAppearance";
-import { base, Button, Chip, color, labels, town, translation } from "./ui";
+import { base, Button, Chip, color as originalColor, gameColor as color, labels, town, translation } from "./ui";
 
 const presentations = ["female", "male"] as const;
 const talentIds = Object.keys(talents) as Talent[];
@@ -268,7 +268,7 @@ const styles = StyleSheet.create({
   portraitImage: { overflow: "hidden", borderRadius: 13 },
   portraitTitle: { flex: 1, gap: 3 },
   birthLabel: { fontSize: 14, fontWeight: "800", color: color.gold },
-  name: { fontSize: 24, fontWeight: "900", lineHeight: 28, color: color.surface },
+  name: { fontSize: 24, fontWeight: "900", lineHeight: 28, color: originalColor.surface },
   location: { fontSize: 14, fontWeight: "600", color: "#D4E1D8" },
   identity: { flexDirection: "row", alignItems: "flex-start", flexWrap: "wrap", gap: 12 },
   field: { flexGrow: 1, flexBasis: 135, gap: 5 },

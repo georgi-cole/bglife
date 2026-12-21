@@ -21,6 +21,7 @@ export type Screens = {
   Assets: { page: AssetPage } | undefined;
   People: undefined;
   Person: { id: PeopleId };
+  FamilyTree: { archive?: number } | undefined;
   More: undefined;
   Activities: { category: ActivityCategory };
   Occupation: { section: "career" | "work"; panel?: "education" | "vacancies" };

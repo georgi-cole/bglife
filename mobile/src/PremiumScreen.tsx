@@ -11,7 +11,7 @@ import { findStoreProduct, wardrobeProductFor, type StoreProduct } from "../../s
 import type { Language, Session } from "../../src/sessionCodec.ts";
 import { AppearanceStudio } from "./AppearanceStudio";
 import { useGame, type Screens } from "./game";
-import { ageLabel, base, Button, Chip, color, lifeName, money, translation } from "./ui";
+import { ageLabel, base, Button, Chip, gameColor as color, lifeName, money, translation } from "./ui";
 
 type Props = NativeStackScreenProps<Screens, "Premium">;
 

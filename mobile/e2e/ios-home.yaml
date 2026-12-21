@@ -2,6 +2,9 @@ appId: ${APP_ID}
 ---
 - tapOn:
     id: open-more
+- assertVisible:
+    id: life-directory
+- takeScreenshot: smoke-results/more-design
 - scrollUntilVisible:
     element:
       id: life-go-home
@@ -10,6 +13,15 @@ appId: ${APP_ID}
     id: life-go-home
 - assertVisible:
     id: home-screen
+- assertVisible:
+    id: open-settings
+    rightOf:
+      id: open-store
+- assertVisible:
+    id: open-account
+    below:
+      id: new-life
+- takeScreenshot: smoke-results/home-design
 - scrollUntilVisible:
     element:
       id: open-guide
@@ -34,6 +46,9 @@ appId: ${APP_ID}
     direction: DOWN
 - tapOn:
     id: open-account
+- assertVisible:
+    id: account-google
+- takeScreenshot: smoke-results/account-design
 - assertVisible:
     id: account-email
 - assertVisible:
