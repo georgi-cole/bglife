@@ -32,7 +32,11 @@ export function accountClient() {
   client = createClient(supabaseUrl, supabasePublishableKey, {
     auth: {
       storage: {
-        getItem: SecureStore.getItemAsync,
+        async getItem(key) {
+          // A Keychain read failure should leave the player signed out, with sign-in still available.
+          try { return await SecureStore.getItemAsync(key); }
+          catch { return null; }
+        },
         setItem: (key, value) => SecureStore.setItemAsync(key, value, { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY }),
         removeItem: SecureStore.deleteItemAsync,
       },
@@ -50,16 +54,14 @@ export function registerAccount(email: string, password: string) {
   return accountClient().auth.signUp({ email, password });
 }
 
-export type Account = { ready: boolean; user: User | null };
-
-export function useAccount(): Account {
-  const [account, setAccount] = useState<Account>({ ready: false, user: null });
+export function useAccount() {
+  const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
     if (Platform.OS !== "ios") return;
     const { auth } = accountClient();
     const { data: { subscription } } = auth.onAuthStateChange((_event, session) => {
-      setAccount({ ready: true, user: session?.user ?? null });
+      setUser(session?.user ?? null);
     });
 
     function updateRefresh(state: typeof AppState.currentState) {
@@ -75,5 +77,5 @@ export function useAccount(): Account {
     };
   }, []);
 
-  return account;
+  return user;
 }

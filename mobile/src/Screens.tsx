@@ -34,7 +34,7 @@ export function AlbumScreen({ navigation }: NativeStackScreenProps<Screens, "Alb
 }
 
 export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "Settings">) {
-  const { account, language, session, saving, updateLanguage, updateSession, analyticsConsent, updateAnalyticsConsent,
+  const { accountUser, language, session, saving, updateLanguage, updateSession, analyticsConsent, updateAnalyticsConsent,
     audioPreferences, updateAudioPreference } = useGame();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const [working, setWorking] = useState(false);
@@ -92,7 +92,7 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
       <ScrollView contentContainerStyle={base.scroll} keyboardShouldPersistTaps="handled">
         {Platform.OS === "ios" && <View style={base.card}>
           <Text style={base.section} accessibilityRole="header">{t("Акаунт", "Account")}</Text>
-          <Button secondary testID="settings-account" label={account.user ? t("Управление на акаунта", "Manage account") : t("Вход", "Sign in")}
+          <Button secondary testID="settings-account" label={accountUser ? t("Управление на акаунта", "Manage account") : t("Вход", "Sign in")}
             onPress={() => navigation.navigate("Account")} />
         </View>}
         <View style={base.card}>

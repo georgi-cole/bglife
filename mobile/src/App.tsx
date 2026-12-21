@@ -57,7 +57,7 @@ function BackButton({ language, onPress, testID, tint = color.green }: {
 
 function GameApp({ storage }: { storage: SaveStore }) {
   const billing = usePremiumBilling();
-  const account = useAccount();
+  const accountUser = useAccount();
   const [session, setSession] = useState(storage.session);
   const [contentLibrary] = useState(() => createContentClient({ store: nativeContentStore(), activate: installContentPacks,
     sourceUrl: process.env.EXPO_PUBLIC_CONTENT_URL || undefined }));
@@ -168,7 +168,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   }
 
   return (
-    <Game.Provider value={{ account, session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision }}>
+    <Game.Provider value={{ accountUser, session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision }}>
       <NavigationContainer theme={theme} onStateChange={state => setOnHome(state?.routes[state.index]?.name === "Home")}>
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",

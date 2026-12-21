@@ -7,8 +7,7 @@ import { useGame } from "./game";
 import { base, Button, color, translation } from "./ui";
 
 export function AccountScreen() {
-  const { account, language } = useGame();
-  const { ready, user } = account;
+  const { accountUser: user, language } = useGame();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [creating, setCreating] = useState(false);
@@ -34,7 +33,7 @@ export function AccountScreen() {
     const address = email.trim();
     const needsCredentials = action === "sign-in" || action === "sign-up";
     const canSubmit = needsCredentials ? !user && address && password : user;
-    if (!ready || pending.current || !canSubmit) return;
+    if (pending.current || !canSubmit) return;
     pending.current = true;
     setBusy(true);
     setError("");
@@ -86,8 +85,7 @@ export function AccountScreen() {
     <KeyboardAvoidingView style={styles.keyboard} behavior="padding">
       <ScrollView contentContainerStyle={base.scroll} keyboardShouldPersistTaps="handled">
         <View style={base.card}>
-          {!ready ? <Text style={base.muted} accessibilityLiveRegion="polite">{t("Проверяваме сесията…", "Checking your session…")}</Text>
-            : user ? <>
+          {user ? <>
               <Text style={base.section} accessibilityRole="header">{t("Влязъл си в акаунта си", "You’re signed in")}</Text>
               <Text style={base.body}>{user.email}</Text>
               <Button secondary label={t("Изход", "Sign out")} testID="account-sign-out" disabled={busy} onPress={() => { void submit("sign-out"); }} />

@@ -14,7 +14,6 @@ async function testFlow(flow, variables = []) {
   if (code !== 0) throw new Error(`${flow} exited with ${signal ?? code}`);
 }
 
-await testFlow("e2e/ios-home.yaml");
 await testFlow("e2e/life.yaml");
 
 // A fresh XCTest session avoids querying a process that was just terminated.
@@ -32,3 +31,4 @@ await testFlow("e2e/resume.yaml", [
   "-e", "SAVED_NAME=Mila Vasileva", "-e", "SAVED_AGE=1", "-e", "SCREENSHOT=journal",
 ]);
 await testFlow("e2e/ios-journal.yaml");
+await testFlow("e2e/ios-home.yaml");

@@ -4,3 +4,13 @@ appId: ${APP_ID}
     id: journal-stats
     below:
       id: advance-year
+- tapOn:
+    id: open-more
+- scrollUntilVisible:
+    element:
+      id: life-go-home
+    direction: DOWN
+- tapOn:
+    id: life-go-home
+- assertVisible:
+    id: home-screen

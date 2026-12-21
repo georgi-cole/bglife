@@ -59,7 +59,7 @@ export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Scree
       <Text style={styles.section} accessibilityRole="header">{t("Игра", "Game")}</Text>
       <LifeMenuRow title={t("Магазин", "Store")} icon="store" onPress={() => navigation.navigate("Store")} />
       <LifeMenuRow title={labels(language).settings} icon="settings" onPress={() => navigation.navigate("Settings")} />
-      <LifeMenuRow title={t("Начало", "Home")} icon="home" onPress={() => navigation.popTo("Home")} />
+      <LifeMenuRow title={t("Начало", "Home")} icon="home" testID="life-go-home" onPress={() => navigation.popTo("Home")} />
     </ScrollView>
   </SafeAreaView>;
 }

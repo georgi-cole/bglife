@@ -21,7 +21,7 @@ const scenes = [
 ];
 
 export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home">) {
-  const { account, session, language, notice, dismissNotice, premiumOwned } = useGame();
+  const { accountUser, session, language, notice, dismissNotice, premiumOwned } = useGame();
   const life = session.life;
   const hasLife = hasStartedLife(life);
   const look = useMemo(() => getLifeAvatarLook(life), [life]);
@@ -99,7 +99,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
           </View>
           {Platform.OS === "ios" && <View style={styles.shortcuts}>
             <HomeShortcut testID="open-guide" label={guideCopy.title[language]} onPress={() => navigation.navigate("Guide")} />
-            <HomeShortcut testID="open-account" label={account.user ? t("Акаунт", "Account") : t("Вход", "Sign in")}
+            <HomeShortcut testID="open-account" label={accountUser ? t("Акаунт", "Account") : t("Вход", "Sign in")}
               onPress={() => navigation.navigate("Account")} />
           </View>}
         </ScrollView>

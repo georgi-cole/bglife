@@ -10,7 +10,7 @@ import type { PeopleId } from "../../src/peopleIdentity.ts";
 import type { ActivityCategory } from "./LifeDirectoryScreen";
 import type { PremiumBilling } from "./premiumBilling";
 import type { SaveNotice } from "./saveStore";
-import type { Account } from "./account";
+import type { User } from "@supabase/supabase-js";
 
 export type Screens = {
   Home: undefined;
@@ -34,7 +34,7 @@ export type Screens = {
 };
 
 export const Game = createContext<{
-  account: Account;
+  accountUser: User | null;
   session: Session;
   billing: PremiumBilling;
   premiumOwned: readonly PremiumProduct[];
