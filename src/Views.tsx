@@ -8,15 +8,16 @@ import {cityCulture,voices} from "./cityCulture.ts";
 import {cityEvents, cityPlaces, occasionDate} from "./cityLife.ts";
 import {cityLifeData} from "./cityLifeData/index.ts";
 import {cityLifeSources, climates} from "./cityLifeModel.ts";
+import {requirementName} from "./employment.ts";
 import {pathCities} from "./pathCatalog.ts";
 import type {Language} from "./session.ts";
 import {LifePortrait} from "./AvatarPortrait.tsx";
-import {Icon,MenuTitle,ageLabel,copy,money,town} from "./ui.tsx";
+import {Icon,MenuTitle,ageLabel,copy,lifeName,money,town} from "./ui.tsx";
 
 type MenuControls = {onClose:()=>void;closeLabel:string;back?:boolean};
 
-export function Places({s,l,onHolidays,onMove,onVampire,...menu}: MenuControls & {
-  s: GameState; l: Language; onHolidays: () => void; onMove: (city: City) => void; onVampire?: () => void;
+export function Places({s,l,onHolidays,onMove,onVampire,focusJobs,...menu}: MenuControls & {
+  s: GameState; l: Language; onHolidays: () => void; onMove: (city: City) => void; onVampire?: () => void; focusJobs?: boolean;
 }) {
   const [selected, setSelected] = useState(s.city);
   const profile = cities[selected];
@@ -91,10 +92,12 @@ export function Places({s,l,onHolidays,onMove,onVampire,...menu}: MenuControls &
         </ul></div>}
       </div>
     </details>
-    <details className="detail-card city-details">
+    <details className="detail-card city-details" open={focusJobs || undefined}>
       <summary><Icon name="bag" size={17}/>{t("Работа в града","Local jobs")}</summary>
       <div className="city-details-body">
-        <ul>{path.jobs.map(job => <li key={job.id}>{job.title[l]}</li>)}</ul>
+        <div className="city-school-list"><ul>{path.jobs.map(job => <li key={job.id}>
+          <strong>{job.title[l]}</strong><small>{job.employer[l]} · {requirementName(job)[l]}</small>
+        </li>)}</ul></div>
       </div>
     </details>
   </>;
@@ -110,6 +113,6 @@ export function Album({s,archive,l,...menu}:MenuControls & {s:GameState;archive:
   const [selected,setSelected]=useState<number|null>(null);
   const active=selected===null?s:archive[selected]||s;
   return <><header className="page-head"><p className="section-kicker"><Icon name="album"/>{copy(l,"Лични спомени","Personal memories")}</p><MenuTitle {...menu}><h1>{copy(l,"Албум","Album")}</h1></MenuTitle><p>{copy(l,"Решенията, срещите и сметките, които останаха в дневника.","The choices, encounters and bills that made it into the journal.")}</p></header>
-    {archive.length>0&&<div className="runs"><button className={selected===null?"selected":""} onClick={()=>setSelected(null)}><LifePortrait life={s} region="badge" className="run-portrait"/>{copy(l,"Текущ живот","Current life")}</button>{archive.map((run,i)=><button className={i===selected?"selected":""} key={i} onClick={()=>setSelected(i)}><LifePortrait life={run} region="badge" className="run-portrait"/>{copy(l,"Живот ","Life ")}{i+1} · {town(run.city,l)}</button>)}</div>}
+    {archive.length>0&&<div className="runs"><button className={selected===null?"selected":""} onClick={()=>setSelected(null)}><LifePortrait life={s} region="badge" className="run-portrait"/>{copy(l,"Текущ живот","Current life")}</button>{archive.map((run,i)=><button className={i===selected?"selected":""} key={i} onClick={()=>setSelected(i)}><LifePortrait life={run} region="badge" className="run-portrait"/>{lifeName(l,run)} · {ageLabel(run.age,l)} · {town(run.city,l)}</button>)}</div>}
     <Pages key={selected??"current"} s={active} l={l}/></>;
 }

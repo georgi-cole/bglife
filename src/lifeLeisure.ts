@@ -1,18 +1,29 @@
 import type { LifeActivityDefinition } from "./lifeActivities.ts";
 import type { GameState } from "./engine.ts";
+import { relativesOf } from "./birthFamily.ts";
 
 const text = (bg: string, en: string) => ({ bg, en });
 
+function supportRelative(s: GameState) {
+  const available = relativesOf(s).filter(person => !s.deceased[person.id] && s.age + person.ageAtBirth >= 16);
+  return available.find(person => person.role === "grandmother")
+    ?? available.find(person => person.household) ?? available[0];
+}
+
 function moderateFitness(s: GameState) {
+  const condition = s.lifeSystems.healthCondition;
+  if (condition?.care && (condition.severity === "urgent" || (condition.care.stage === "recovery" && ["fall", "collision", "pneumonia"].includes(condition.id)))) {
+    return text("В историята ти предстои грижа или възстановяване. Виж „Болница“.", "Your in-game case needs care or recovery time. See Hospital.");
+  }
   return s.stats.health < 40
     ? text("Трябва да се възстановиш преди натоварваща тренировка.", "Recover before taking on a strenuous workout.")
     : null;
 }
 
 function intenseFitness(s: GameState) {
-  return s.stats.health < 58
+  return moderateFitness(s) ?? (s.stats.health < 58
     ? text("За тази тренировка са нужни поне 58% здраве.", "This workout requires at least 58% Health.")
-    : null;
+    : null);
 }
 
 function electiveProcedure(s: GameState) {
@@ -74,11 +85,31 @@ export const lifeLeisure: LifeActivityDefinition[] = [
     stats: { brains: 2, joy: 2 },
   },
   {
-    id: "hospital.grandma", category: "hospital",
+    id: "hospital.grandma", category: "hospital", replayOnly: true,
     label: text("Обади се на баба", "Call your grandma"),
     description: text("Потърси подкрепа от човек, който те познава от дете.", "Get some support from someone who has known you since childhood."),
     result: text("Баба ти те изслуша. Преди да затвори, попита кога ще ѝ гостуваш.", "Grandma heard you out. Before hanging up, she asked when you would come to see her."),
     stats: { joy: 7 },
+  },
+  {
+    id: "hospital.family-support", category: "hospital",
+    label: text("Обади се на близък", "Call someone close"),
+    description: s => {
+      const person = supportRelative(s);
+      return person ? text(`Обади се на ${person.name.bg}.`, `Call ${person.name.en} for support.`)
+        : text("Можеш да потърсиш подкрепа от близък.", "Ask a relative for support.");
+    },
+    visible: s => Boolean(supportRelative(s)),
+    result: text("Потърси подкрепа от близък.", "You asked a relative for support."),
+    stats: { joy: 7 },
+    resolve: s => {
+      const person = supportRelative(s)!;
+      const bond = s.lifeSystems.kinBonds?.[person.id] ?? person.bond;
+      return {
+        result: text(`${person.name.bg} те изслуша. Уговорихте се да се чуете пак.`, `${person.name.en} heard you out. You agreed to talk again.`),
+        lifeSystems: { ...s.lifeSystems, kinBonds: { ...s.lifeSystems.kinBonds, [person.id]: Math.min(100, bond + 4) } },
+      };
+    },
   },
   {
     id: "hospital.clinic", category: "hospital",

@@ -20,7 +20,7 @@ export type Screens = {
   Person: { id: PeopleId };
   More: undefined;
   Activities: { category: ActivityCategory };
-  Occupation: { section: "career" | "work" };
+  Occupation: { section: "career" | "work"; panel?: "education" | "vacancies" };
   Album: undefined;
   Settings: undefined;
   Store: undefined;

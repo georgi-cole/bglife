@@ -1,5 +1,6 @@
 import type { GameState, Text } from "./engine.ts";
 import type { StatDelta } from "./lifeStats.ts";
+import type { TrackId } from "./workplaceContent.ts";
 
 export const t = (bg: string, en: string): Text => ({ bg, en });
 export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
@@ -45,6 +46,7 @@ export type CityChoice = {
   stats: StatDelta;
   cash?: number;
   withFriend?: boolean;
+  workSample?: TrackId;
 };
 
 export type CityEvent = {
@@ -60,6 +62,8 @@ export type CityEvent = {
   retired?: boolean;
   nationwide?: boolean;
   milestone?: boolean;
+  guest?: true;
+  guestInterest?: (state: GameState) => boolean;
   when?: (state: GameState) => boolean;
   choices: readonly CityChoice[];
 };

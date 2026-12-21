@@ -2,6 +2,7 @@ import { choose, defaultPlayChoice, doAction, doLifeActivity, doPathAction, doPr
   getChoices, getCityOpportunity, getLifeActivities, getPersonActivities, nameNewborns } from '../src/engine.ts';
 import { findJob, insuranceView, workView } from '../src/employment.ts';
 import { childhoodDecision } from '../src/journalDecisions.ts';
+import { healthCareActivities } from '../src/lifeCare.ts';
 import { pathActionBlock } from '../src/lifePath.ts';
 import { isCity } from '../src/cities.ts';
 import { onMaternityLeave } from '../src/maternity.ts';
@@ -146,7 +147,11 @@ export function applyContentPlayPolicy(initial, policyId, index, progress, { rot
   if (progress.actedAt.has(life.age)) return finish();
   progress.actedAt.add(life.age);
 
-  if (life.lifeSystems.medicalIssue) activity(life.lifeSystems.medicalIssue === 'urgent' ? 'hospital.emergency' : 'hospital.clinic');
+  for (let step = 0; step < 2 && life.lifeSystems.medicalIssue; step++) {
+    const visit = healthCareActivities(life)[0];
+    if (!visit || life.usedActions.includes(visit.id)) break;
+    activity(visit.id);
+  }
   activity('gym.walk');
   if (life.path?.school.grade !== null && !life.path?.school.left) {
     // Four available study tasks, bounded by the same effort budget as the UI.

@@ -141,7 +141,7 @@ test("Kravolak appearance ages slowly while appointments expire on the chronolog
 });
 
 test("normal game commands check each entitlement and reconstruct the visible look after save and aging", () => {
-  let life = startCareerLife(newLife(783128, defaultAvatar, "sofia"));
+  let life = startCareerLife(newLife(108, defaultAvatar, "sofia"));
   for (let year = 0; year < 18; year++) life = playYear(life);
   assert.equal(life.age, 18);
   const owned = ["after-eight-female", "aesthetics"];

@@ -1,9 +1,9 @@
 import React, { type ReactNode } from "react";
-import { weddingInvitation } from "./contactLives.ts";
 import { getCityOpportunity, type GameState, type Memory } from "./engine.ts";
 import { cityWeatherDate } from "./cityLife.ts";
+import { guestSceneLabel } from "./guestEvents.ts";
 import { familyActivityLine, isJournalMilestone, journalLine } from "./journalCopy.ts";
-import { childhoodDecision, familyDecision } from "./journalDecisions.ts";
+import { childhoodDecision, familyDecision, weddingDecision } from "./journalDecisions.ts";
 import { presentJournalYear } from "./journalPresentation.ts";
 import { quietYear } from "./everydayEvents.ts";
 import { activityMoment } from "./activityMoments.ts";
@@ -34,6 +34,7 @@ function LifeEvent({ event, l, life, latestWithId, featured, children }: {
 }) {
   const personEvent = event.kind === "action" && event.id.startsWith("people.");
   const cityResult = event.kind === "action" && event.id.startsWith("city-life.");
+  const guest = event.cityEvent?.id.startsWith("guest-") || (cityResult && event.id.includes(".guest-"));
   const decisionResult = event.kind === "choice" || cityResult;
   const pregnancyEvent = event.kind === "event" && (event.id.startsWith("pregnancy-") || (event.id === "birth" && event.age > 0));
   const familyEvent = pregnancyEvent || event.id === "relationship-anniversary" || event.id === "wedding-anniversary" || event.id.startsWith("maternity-");
@@ -53,14 +54,15 @@ function LifeEvent({ event, l, life, latestWithId, featured, children }: {
   return <li className={"life-event" + (featured ? " life-event-featured" : "")} data-decision-result={decisionResult || undefined}
     id={focusable ? "life-event-" + event.age + "-" + event.id : undefined}
     tabIndex={focusable ? -1 : undefined} data-person-event={personEvent || undefined} data-event-id={event.id}>
-    {familyEvent && <span className="family-event-title">{event.title[l]}</span>}
+    {(familyEvent || (guest && event.cityEvent)) && <span className="family-event-title">{event.title[l]}</span>}
     {showTitle || showOriginal || eventDate || hasChanges ? <details className="life-event-disclosure">
       <summary className={"life-event-line" + (event.decision ? " work-decision-line" : "")}>
-        {event.decision && <Icon name="bag" size={14}/>}
+        {event.decision && <Icon name={guest ? "sparkle" : "bag"} size={14}/>}
         {content}<Icon name="down" size={12}/>
       </summary>
       <div className="life-event-detail">
         {eventDate && <small className="city-event-date">{eventDate}</small>}
+        {guest && <small className="city-event-date">{guestSceneLabel[l]}</small>}
         {showTitle && <p className="life-event-title">{event.title[l]}</p>}
         {event.decision && <>
           <p>{event.decision.situation[l]}</p>
@@ -128,12 +130,13 @@ export function JournalFinances({ s, l }: { s: GameState; l: Language }) {
   </details>;
 }
 
-export function LifeTimeline({ s, l, children, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision }: {
+export function LifeTimeline({ s, l, children, currentNotice, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision }: {
   s: GameState; l: Language; children: ReactNode; onCityDecision: () => void; onWeddingDecision: () => void;
   onChildhoodDecision: () => void; onFamilyDecision: () => void;
+  currentNotice?: ReactNode;
 }) {
   const opportunity = getCityOpportunity(s);
-  const wedding = weddingInvitation(s);
+  const wedding = weddingDecision(s);
   const childhood = childhoodDecision(s);
   const family = familyDecision(s);
   return <section className="life-timeline" aria-labelledby="timeline-heading">
@@ -141,13 +144,15 @@ export function LifeTimeline({ s, l, children, onCityDecision, onWeddingDecision
     {groupLifeYears(s).map(({ age, events: memories }) => {
       const latest = age === s.age;
       const { entries: events, featured, routine } = presentJournalYear(memories);
-      const lastIndex = new Map(events.map((event, index) => [event.id, index]));
+      const lastById = new Map(events.map(event => [event.id, event]));
+      const ordered = featured ? [featured, ...events.filter(event => event !== featured)] : events;
       return <section className={"life-year" + (latest ? " life-year-latest" : "")} key={age} data-life-year={age} aria-labelledby={"life-year-" + age}>
         <h2 className="life-year-title" id={"life-year-" + age} tabIndex={-1} aria-current={latest && !s.finished ? "step" : undefined}>
           {ageTitle(age, l)}
         </h2>
-        {events.length > 0 ? <ul className="life-entries" role="list">
-          {events.map((event, index) => <LifeEvent key={event.kind + event.id + index} event={event} l={l} life={s} featured={latest && event === featured} latestWithId={lastIndex.get(event.id)===index}>
+        {latest && currentNotice}
+        {ordered.length > 0 ? <ul className="life-entries" role="list">
+          {ordered.map((event, index) => <LifeEvent key={event.kind + event.id + index} event={event} l={l} life={s} featured={latest && event === featured} latestWithId={lastById.get(event.id)===event}>
             {latest && opportunity?.id === event.id && <button type="button" className="decision-trigger city-decision-trigger"
               data-city-opportunity aria-haspopup="dialog" onClick={onCityDecision}>
               <Icon name="pin" size={15}/><span>{copy(l, "Виж вариантите", "See options")}</span><Icon name="next" size={14}/>

@@ -6,7 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { getAvatarLook, type AvatarPresentation, type AvatarTraits } from "../../src/avatar.ts";
 import { cities, cityIds, type City } from "../../src/cities.ts";
 import { doPremiumAction } from "../../src/engine.ts";
-import { automaticAppearance, bilingualName, generatedName, talents, validName, type Talent } from "../../src/lifeProfile.ts";
+import { automaticAppearance, bilingualName, generatedName, randomBirthplaceLabel, talents, validName, type Talent } from "../../src/lifeProfile.ts";
 import { lifeDraw } from "../../src/mortality.ts";
 import { createLifeInSlot, type VipSlot } from "../../src/premiumLives.ts";
 import type { Language } from "../../src/sessionCodec.ts";
@@ -23,7 +23,7 @@ const talentIcons: Record<Talent, string> = {
 
 type Draft = {
   seed: number;
-  city: City;
+  city: City | null;
   name: string;
   presentation: AvatarPresentation;
   talent: Talent;
@@ -39,16 +39,17 @@ function newDraft(random = false): Draft {
   return {
     seed, name: "", vip: false, nightInheritance: false, edited: {},
     presentation: random && lifeDraw(seed, 0, 0x531ba287) >= .5 ? "male" : "female",
-    city: random ? cityIds[Math.floor(lifeDraw(seed, 0, 0x9ae82571) * cityIds.length)] : "tryavna",
+    city: null,
     talent: random ? talentIds[Math.floor(lifeDraw(seed, 0, 0x641e8d01) * talentIds.length)] : "none",
   };
 }
 
-export function CityPicker({ language, selected, title, onSelect, onClose }: {
+export function CityPicker({ language, selected, title, onSelect, onRandom, onClose }: {
   language: Language;
-  selected: City;
+  selected: City | null;
   title?: string;
   onSelect: (city: City) => void;
+  onRandom?: () => void;
   onClose: () => void;
 }) {
   const [query, setQuery] = useState("");
@@ -64,6 +65,11 @@ export function CityPicker({ language, selected, title, onSelect, onClose }: {
             accessibilityLabel={translation(language, "Потърси град", "Search cities")} placeholderTextColor={color.muted} />
         </View>
         <FlatList data={items} keyExtractor={id => id} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.sheet, styles.cityList]}
+          ListHeaderComponent={onRandom ? <Pressable accessibilityRole="radio" accessibilityState={{ checked: selected === null }}
+            onPress={onRandom} style={[styles.cityItem, selected === null && styles.currentCity]}>
+            <Text style={styles.choiceValue}>{randomBirthplaceLabel[language]}</Text>
+            {selected === null && <Text accessible={false} style={styles.cityArrow}>✓</Text>}
+          </Pressable> : undefined}
           ListEmptyComponent={<Text style={base.muted}>{translation(language, "Няма намерени градове.", "No cities found.")}</Text>}
           renderItem={({ item }) => (
             <Pressable accessibilityRole="radio" accessibilityState={{ checked: selected === item }} testID={"city-" + item}
@@ -144,6 +150,7 @@ export function NewLifeScreen({ navigation, route }: NativeStackScreenProps<Scre
   const t = (bg: string, en: string) => translation(language, bg, en);
   const defaultName = generatedName(draft.seed, draft.presentation);
   const displayName = bilingualName(draft.name.trim() || defaultName)[language];
+  const birthCityLabel = draft.city ? town(draft.city, language) : randomBirthplaceLabel[language];
   const normalizedName = validName(draft.name.trim() || defaultName);
   const automatic = useMemo(() => automaticAppearance(draft.presentation, draft.seed), [draft.presentation, draft.seed]);
   const edited = draft.edited[draft.presentation] ?? automatic;
@@ -194,11 +201,11 @@ export function NewLifeScreen({ navigation, route }: NativeStackScreenProps<Scre
             <View style={styles.portraitTitle}>
               <Text style={styles.birthLabel}>{t("Новородено", "Newborn")}</Text>
               <Text accessibilityRole="header" style={styles.name}>{displayName}</Text>
-              <Text style={styles.location}>{town(draft.city, language)}</Text>
+              <Text style={styles.location}>{birthCityLabel}</Text>
             </View>
           </View>
           <Button label={t("Започни случаен живот", "Start a random life")} secondary testID="random-life"
-            onPress={() => { void startLife(newDraft(true)); }} disabled={saving} />
+            onPress={() => { void startLife({ ...newDraft(true), city: draft.city }); }} disabled={saving} />
           <View style={styles.identity}>
             <View style={styles.field}>
               <Text style={styles.choiceLabel}>{t("Име", "Name")}</Text>
@@ -221,7 +228,7 @@ export function NewLifeScreen({ navigation, route }: NativeStackScreenProps<Scre
             </View>
           </View>
           <View style={styles.tileRow}>
-            <SetupTile testID="choose-city" label={t("Роден град", "Birth city")} value={town(draft.city, language)}
+            <SetupTile testID="choose-city" label={t("Роден град", "Birth city")} value={birthCityLabel}
               icon="⌖" onPress={() => showPicker("city")} />
             <SetupTile testID="choose-talent" label={t("Талант", "Talent")} value={talents[draft.talent][language]}
               icon={talentIcons[draft.talent]} onPress={() => showPicker("talent")} />
@@ -238,7 +245,8 @@ export function NewLifeScreen({ navigation, route }: NativeStackScreenProps<Scre
         </View>
       </KeyboardAvoidingView>
       {picker === "city" && <CityPicker language={language} selected={draft.city}
-        onSelect={city => { changeDraft({ city }); setPicker(null); }} onClose={() => setPicker(null)} />}
+        onSelect={city => { changeDraft({ city }); setPicker(null); }}
+        onRandom={() => { changeDraft({ city: null }); setPicker(null); }} onClose={() => setPicker(null)} />}
       {picker === "talent" && <TalentPicker language={language} selected={draft.talent}
         onSelect={talent => { changeDraft({ talent }); setPicker(null); }} onClose={() => setPicker(null)} />}
       {picker === "appearance" && <NewbornAppearance language={language} initial={edited} automatic={automatic}

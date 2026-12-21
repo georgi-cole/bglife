@@ -5,12 +5,13 @@ import { defaultAvatar } from "../src/avatar.ts";
 import { cityIds } from "../src/cities.ts";
 import { cityPaths } from "../src/cityPaths.ts";
 import {
-  annualBudget, choose, continueLife, decodeSave, doAction, doLifeActivity, doPathAction, encodeSave, getActions, getChoices,
+  advanceToNextEvent, annualBudget, choose, continueLife, decodeSave, doAction, doLifeActivity, doPathAction, encodeSave, getActions, getChoices,
   getLifeActivities, movingCost, nameNewborns, newChapterLife, newLife, newProfileLife, playYear, startCareerLife,
 } from "../src/engine.ts";
 import { healthCoverage, pensionRequirements, recentInsuredMonths, serviceMonths, workView } from "../src/employment.ts";
 import { birthCount, familyRoll } from "../src/fertilityModel.ts";
 import { pathBudget } from "../src/lifePath.ts";
+import { yearGuidance } from "../src/lifeGuidance.ts";
 import { pathCities } from "../src/pathCatalog.ts";
 import { policy } from "../src/pathPolicy.ts";
 import { deserialize, serialize } from "../src/session.ts";
@@ -145,7 +146,11 @@ test("a fixed-term job can cover tuition and qualify for unemployment when the c
   life = act(life, "university.apply.unwe-econ", "university.enroll.unwe-econ");
   assert.equal(life.path.university.student.funding, "paid");
   assert.equal(pathBudget(life, life.path).tuitionPaid, false);
-  assert.equal(playYear(life).path.university.student.yearsPassed, 0);
+  assert.ok(yearGuidance(life).some(entry => entry.id === "tuition-shortfall"));
+  assert.strictEqual(advanceToNextEvent(life), life);
+  const unableToPay = playYear(life);
+  assert.equal(unableToPay.path.university.student.yearsPassed, 0);
+  assert.ok(yearGuidance(unableToPay).some(entry => entry.id === "unpaid-tuition"));
   life = hire(life, "sofia-warehouse");
   assert.equal(life.path.work.job.monthsLeft, 12);
   assert.equal(doAction(life, "move.tryavna"), life);

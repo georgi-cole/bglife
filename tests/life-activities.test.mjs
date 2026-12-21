@@ -75,7 +75,7 @@ test("an urgent in-game issue permits 112 before the story choice and after othe
   assert.strictEqual(doLifeActivity(emergency, "hospital.emergency"), emergency);
   roundTrip(emergency);
 
-  const full = doActivity(doActivity(pick(s), "hospital.grandma"), "holidays.picnic");
+  const full = doActivity(doActivity(pick(s), "hospital.gp"), "holidays.picnic");
   const after = doActivity(full, "hospital.emergency");
   roundTrip(after);
 });

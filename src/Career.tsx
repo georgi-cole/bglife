@@ -4,8 +4,9 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { movingCost, type GameState } from "./engine.ts";
 import { CityPicker } from "./CityPicker.tsx";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
-import { applicationLabel, employmentIncome, findJob, healthCoverage, insuranceView, jobGross, recentInsuredMonths, requirementName, workView } from "./employment.ts";
-import { isSchoolAge, pathActionBlock } from "./lifePath.ts";
+import { applicationLabel, employmentIncome, findJob, healthCoverage, insuranceView, jobGross, recentInsuredMonths, requirementName, techCareerRoute, workView } from "./employment.ts";
+import { isSchoolAge, pathActionBlock, pathBudget } from "./lifePath.ts";
+import { hasWorkSample } from "./workplaceGrowth.ts";
 import { maternityPay, maternityStatus, maternityYear, onMaternityLeave } from "./maternity.ts";
 import { mark, type PathAction } from "./pathActions.ts";
 import { fields, pathCities, pathMoney, subjects, type Subject } from "./pathCatalog.ts";
@@ -25,6 +26,8 @@ type Props = {
   onClose: () => void;
   onMaternityReturn: () => void;
   onWorkplace: () => void;
+  onPlaces: () => void;
+  initialPanel?: CareerPanel;
   onPremium?: (pack: PremiumProduct) => void;
 };
 type TrackProps = Pick<Props, "s" | "l" | "onAction">;
@@ -161,6 +164,7 @@ function SchoolCatalog({ track, actions }: { track: TrackProps; actions: Control
         const current = school.enrolled && item.id === school.schoolId;
         const district = zones.length > 1 ? city.zones[item.zone][l] : null;
         return { id: item.id, title: item.name[l], subtitle: [district, item.profile?.[l]].filter(Boolean).join(" · "),
+          details: item.id === "tues" ? <p>{techCareerRoute[l]}</p> : item.vocational ? <p>{fields[item.vocational][l]}</p> : undefined,
           badge: current ? <span className="career-badge">{t("Твоето училище", "Your school")}</span>
             : admissionOpen && result ? <span className={"career-badge " + (result === "refused" ? "career-badge--closed" : "")}>
               {result === "offer" ? t("Прием с място", "Place offered") : t("Няма място", "No place")}</span> : undefined,
@@ -280,6 +284,7 @@ function University({ s, l, onAction }: TrackProps) {
   const track = { s, l, onAction };
   const [city, setCity] = useState(s.city);
   const fundingFees = universityCosts(university);
+  const tuitionShortfall = student && !student.paused ? pathBudget(s, s.path!).tuitionShortfall : 0;
   return <>
     {university.degrees.length > 0 && <section className="career-card">
       <h2>{t("Висше образование", "University degrees")}</h2>
@@ -294,6 +299,7 @@ function University({ s, l, onAction }: TrackProps) {
       <Row label={t("Курс", "Year of study")}>{student.yearsPassed + 1} / {view.active.years}</Row>
       {student.paused ? <p>{t("Временно прекъсване", "Studies paused")}</p> : <>
         <Row label={t("Годишна такса", "Annual tuition")}>{money(fundingFees.due, l)}</Row>
+        {tuitionShortfall > 0 && <p className="career-action-reason">{t("Не достигат ", "You’re short by ")}{money(tuitionShortfall, l)}{t(". Без платена такса курсът се повтаря.", ". You’ll repeat the year if tuition goes unpaid.")}</p>}
         <Row label={t("Предмети в програмата", "Coursework")}>{universityCoursework(view.active).map(subject => subject[l]).join(" · ")}</Row>
         {student.session !== null && <Row label={t("Успех от сесията", "Finals result")}>{mark(student.session, l)}</Row>}
         {student.scholarship && <Row label={t("Стипендия", "Scholarship")}>
@@ -369,7 +375,7 @@ function MaternityCard({ s, l, onMaternityReturn }: Pick<Props, "s" | "l" | "onM
   </section>;
 }
 
-function Vacancies({ s, l, onAction }: TrackProps) {
+function Vacancies({ s, l, onAction, onEducation, onPlaces }: TrackProps & { onEducation: () => void; onPlaces: () => void }) {
   const work = s.path!.work;
   const view = workView(s, work);
   const city = pathCities[s.city];
@@ -385,6 +391,11 @@ function Vacancies({ s, l, onAction }: TrackProps) {
       {work.prepared ? <span className="career-badge">{t("CV и интервю · подготвени", "CV and interview · ready")}</span>
         : <Actions {...track} items={view.actions.filter(action => action.id === "work.prepare")}/>}
       <Actions {...track} items={view.actions.filter(action => action.id.startsWith("work.register."))}/>
+      {s.city === "sofia" && s.age >= 18 && <div className="career-inset career-route-information">
+        <p>{techCareerRoute[l]} {t("За стажа стига средно образование. Примерът от стажа помага при кандидатстване.",
+          "A secondary diploma is enough for the traineeship. A work sample from it helps with applications.")}</p>
+        <button type="button" className="secondary-button" onClick={onEducation}>{t("Разгледай образованието", "Explore education")}</button>
+      </div>}
       {view.vacancies.length === 0 && <p>{t("Летни позиции се появяват от 16 г.", "Summer roles unlock at 16.")}</p>}
       {([false, true] as const).map(qualified => {
         const vacancies = view.vacancies.filter(item => (item.requirement !== "none") === qualified);
@@ -399,6 +410,7 @@ function Vacancies({ s, l, onAction }: TrackProps) {
               badge: status && <span className={"career-badge " + (status.includes("failed") || status === "no-callback" ? "career-badge--closed" : "")}>{applicationLabel[status][l]}</span>,
               details: <>
                 {qualified && <p>{requirementName(vacancy)[l]}</p>}
+                {hasWorkSample(work, vacancy) && <p>{t("Имаш подходящ пример за тази работа в CV-то си.", "You have a relevant work sample on your CV.")}</p>}
                 {vacancy.termMonths && <Row label={t("Срок на договора", "Contract term")}>{duration(vacancy.termMonths, l)}</Row>}
                 <Row label={t("Брутно / месец", "Gross / month")}>{money(gross, l)}</Row>
               </>,
@@ -407,6 +419,7 @@ function Vacancies({ s, l, onAction }: TrackProps) {
           })}/>
         </div>;
       })}
+      <button type="button" className="secondary-button" onClick={onPlaces}>{t("Виж професии в други градове", "Explore jobs in other towns")}</button>
       <p className="career-source">{t("Игрови заплати по средната брутна заплата на НСИ", "Game salaries based on the NSI gross wage average")} · {city.district[l]} · {t("III трим. 2026", "Q3 2026")}</p>
     </section>
   );
@@ -462,14 +475,14 @@ function Insurance({ s, l, onAction }: TrackProps) {
   </>;
 }
 
-type Panel = "education" | "vacancies" | "insurance" | "special";
+export type CareerPanel = "education" | "vacancies" | "insurance" | "special";
 
-export function Career({ s, l, onAction, onClose, onWorkplace, onMaternityReturn, onPremium }: Props) {
+export function Career({ s, l, onAction, onClose, onWorkplace, onPlaces, onMaternityReturn, onPremium, initialPanel }: Props) {
   const t = (bg: string, en: string) => copy(l, bg, en);
   const path = s.path;
   const child = isSchoolAge(s.age);
-  const [selected, setSelected] = useState<Panel>(!onMaternityLeave(s) && (child || (path?.school.grade != null && !path.school.left) || path?.university.student) ? "education" : "vacancies");
-  const panels: { id: Panel; label: string; icon: IconName }[] = [
+  const [selected, setSelected] = useState<CareerPanel>(initialPanel ?? (!onMaternityLeave(s) && (child || (path?.school.grade != null && !path.school.left) || path?.university.student) ? "education" : "vacancies"));
+  const panels: { id: CareerPanel; label: string; icon: IconName }[] = [
     { id: "education", label: child ? t("Училище", "School") : t("Образование", "Education"), icon: "school" },
   ];
   if (s.age >= 16) panels.push({ id: "vacancies", label: child ? t("Летни обяви", "Summer jobs") : t("Обяви", "Vacancies"), icon: "bag" });
@@ -517,7 +530,7 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onMaternityReturn
         <School {...track} onSubject={id => { returnTo.current = id; setSubject({ id, age: s.age, city: s.city }); }}/>
         {!child && <University {...track}/>}
       </> : panel === "vacancies" ? (
-        onMaternityLeave(s) ? <MaternityCard s={s} l={l} onMaternityReturn={onMaternityReturn}/> : <Vacancies {...track}/>
+        onMaternityLeave(s) ? <MaternityCard s={s} l={l} onMaternityReturn={onMaternityReturn}/> : <Vacancies {...track} onEducation={() => setSelected("education")} onPlaces={onPlaces}/>
       ) : panel === "special" ? <>
         {onPremium && <div className="store-options career-premium">
           {(["creator", "actor", "politics", "writer"] as const).map(id => <button type="button" className="secondary-button" key={id} onClick={() => onPremium(id)}>

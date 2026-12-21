@@ -19,6 +19,7 @@ const paths = {
   car:"M5 16v3m14-3v3M3 12l3-6h12l3 6v5H3zm0 0h18M6 15h1m10 0h1",
   laptop:"M5 5h14v11H5zM5 16l-2 3h18l-2-3m-8 3h2",
   album:"M5 3h14v18H5zM8 6h8v7H8zM8 17h7",
+  calendar:"M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2",
   pin:"M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Zm-5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
   right:"M4 12h15m-6-6 6 6-6 6", next:"m9 5 7 7-7 7", back:"m15 5-7 7 7 7", close:"m6 6 12 12M18 6 6 18",
   home:"m3 11 9-8 9 8M6 9v11h12V9m-8 11v-7h4v7",

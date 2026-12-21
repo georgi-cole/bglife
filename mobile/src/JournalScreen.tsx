@@ -27,7 +27,11 @@ import type { CareerDecision } from "../../src/specialCareers.ts";
 import { DecisionModal } from "./DecisionModal";
 import { JournalDock, JournalProfile } from "./JournalFrame";
 import { type Screens, useGame } from "./game";
-import { ageLabel, base, Button, Chip, color, labels, money, translation } from "./ui";
+import { ageLabel, base, Button, Chip, color, labels, money, town, translation } from "./ui";
+import { guidanceAction, yearGuidance } from "../../src/lifeGuidance.ts";
+import { lifeRecap, nextLifeAmbition } from "../../src/lifeRecap.ts";
+import { healthCareStatus } from "../../src/lifeHealth.ts";
+import { openGuidance } from "./AgendaScreen";
 
 type Year = { age: number; entries: Memory[]; balance: number };
 
@@ -88,8 +92,8 @@ function YearCard({ life, year, language, current, opportunities, onDecision }: 
       <Text accessibilityRole="header" style={styles.yearLabel}>{ageLabel(year.age, language)}</Text>
       {current && <Text style={styles.current}>{t("Тази година", "This year")}</Text>}
     </View>
-    {current && featured && renderEntry(featured, -1)}
-    {entries.map((entry, index) => current && entry === featured ? null : renderEntry(entry, index))}
+    {featured && renderEntry(featured, -1)}
+    {entries.map((entry, index) => entry === featured ? null : renderEntry(entry, index))}
     {routine.length > 0 && <>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: updatesOpen }}
         style={styles.disclosure} testID={"journal-updates-" + year.age} onPress={() => setUpdatesOpen(open => !open)}>
@@ -221,6 +225,9 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   if (!life || !look) return <View style={base.page} />;
 
   const age = life.age;
+  const recap = life.finished ? lifeRecap(life) : null;
+  const ambition = life.finished && !archived ? nextLifeAmbition(life) : null;
+  const health = !archived ? healthCareStatus(life) : null;
   const { naming: birth, notice } = life.lifeSystems.reproduction;
   const turn = pregnancyTurnLabel(life);
   const pregnancy = pregnancyStatus(life);
@@ -297,8 +304,34 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
           opportunities={opportunities} onDecision={setExplicitPrompt} />}
         ListHeaderComponent={(
           <View style={styles.journalHeader}>
-            {!archived && <Text style={styles.journalTitle} accessibilityRole="header">{text.journal}</Text>}
-            {life.finished && <Text style={base.section} testID="life-ended">{t("Животът приключи", "Life ended")}</Text>}
+            {!archived && <View style={styles.yearTitle}>
+              <Text style={styles.journalTitle} accessibilityRole="header">{text.journal}</Text>
+              {!life.finished && <Button secondary label={t("Предстоящи", "Upcoming")} testID="journal-agenda" onPress={() => navigation.navigate("Agenda")} />}
+            </View>}
+            {!archived && yearGuidance(life).map(entry => <View key={entry.id} style={base.card} testID={"guidance-" + entry.id}>
+              <Text style={base.section}>{entry.title[language]}</Text>
+              <Text style={base.body}>{entry.detail[language]}</Text>
+              <Button secondary label={guidanceAction(entry.destination)[language]} onPress={() => openGuidance(navigation, entry.destination)} />
+            </View>)}
+            {health?.attention && <View style={base.card} testID="health-care-alert">
+              <Text style={base.section}>{health.title[language]}</Text>
+              <Text style={base.body}>{health.detail[language]}</Text>
+              <Button secondary label={t("Болница", "Hospital")} onPress={() => openGuidance(navigation, "hospital")} />
+            </View>}
+            {recap && <View style={base.card} testID="life-ended">
+              <Text style={base.muted}>{t("Епилог", "Epilogue")} · {recap.summary[language]}</Text>
+              <Text style={base.section}>{recap.name[language]}</Text>
+              {life.death && recap.end && <Text style={base.body}>{recap.end.text[language]}</Text>}
+              {recap.moments.map(moment => <View style={styles.entry} key={moment.age + "." + moment.id}>
+                <Text style={base.muted}>{ageLabel(moment.age, language)} · {town(moment.city, language)}</Text>
+                <Text style={styles.entryTitle}>{moment.title[language]}</Text>
+                <Text style={base.body}>{moment.text[language]}</Text>
+              </View>)}
+            </View>}
+            {ambition && <View style={base.card}>
+              <Text style={base.section}>{ambition.title[language]}</Text>
+              <Text style={base.body}>{ambition.detail[language]}</Text>
+            </View>}
             {life.finished && getEstate(life).literaryRights?.map(work => <View key={work.workId} style={base.card}>
               <Text style={base.section}>{t("Наследени авторски права", "Inherited literary rights")} · {work.title}</Text>
               <Text style={base.body}>{work.shares.map(share => (share.heir === "estate" ? t("Наследство", "Estate")

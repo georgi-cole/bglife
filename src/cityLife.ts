@@ -3,6 +3,7 @@ import { cityCulture } from "./cityCulture.ts";
 import { cityLifeData } from "./cityLifeData/index.ts";
 import { cityWeatherLabels, climates, t, type CityChoice, type CityEvent, type CityEventRoll, type CityOccasion, type CityWeather, type Month } from "./cityLifeModel.ts";
 import type { GameState, Memory, Text } from "./engine.ts";
+import { guestEvents } from "./guestEvents.ts";
 import { lifeVignettes } from "./lifeVignettes.ts";
 import { lifeDraw } from "./mortality.ts";
 import { hasPendingStoryDecision } from "./story.ts";
@@ -64,7 +65,7 @@ function buildCityEvents(city: City): readonly CityEvent[] {
       ],
     },
     {
-      id: "occasion", ages: [8, 131], months: occasion.months, day: occasion.day, repeatAfter: 8,
+      id: "occasion", ages: [8, 24], months: occasion.months, day: occasion.day,
       title: occasion.title,
       body: occasion.body, source: occasion.source,
       choices: [
@@ -74,6 +75,34 @@ function buildCityEvents(city: City): readonly CityEvent[] {
         { id: "attend", label: t("Идете заедно", "Go together"),
           outcome: t("Намерихте къде да седнете. Покрай празника си разказахте и какво се е променило в живота ви.",
             "You found somewhere to sit. The celebration gave you time to catch up on what had changed in your lives."), stats: { joy: 4 }, withFriend: true },
+      ],
+    },
+    {
+      id: "occasion-organiser", ages: [25, 59], months: occasion.months, day: occasion.day,
+      title: t(`${occasion.title.bg} · зад програмата`, `${occasion.title.en} · behind the programme`),
+      body: t("Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+        "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."),
+      choices: [
+        { id: "host", label: t("Дай думата на публиката", "Give the audience a slot"),
+          outcome: t("Първо никой не вдигна ръка. Накрая събираше имена за догодина по гърба на програмата.",
+            "At first nobody raised a hand. By the end you were taking names for next year on the back of the programme."), stats: { influence: 4, joy: 1 } },
+        { id: "welcome", label: t("Покани местен дебютант", "Invite a local first-timer"),
+          outcome: t("Показа на новия участник къде да чака и кога да излезе. Това беше първата му публика извън семейството.",
+            "You showed the newcomer where to wait and when to go on. It was their first audience outside the family."), stats: { joy: 4 }, withFriend: true },
+      ],
+    },
+    {
+      id: "occasion-handover", ages: [60, 131], months: occasion.months, day: occasion.day,
+      title: t(`${occasion.title.bg} · следващото поколение`, `${occasion.title.en} · the next generation`),
+      body: t("Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+        "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."),
+      choices: [
+        { id: "mentor", label: t("Предай папката и остани наблизо", "Hand over the binder and stay nearby"),
+          outcome: t("Остави ги сами да подредят програмата. Намесиха те само за един телефонен номер.",
+            "You let them put the programme together. They called you in for just one phone number."), stats: { joy: 4, influence: 3 } },
+        { id: "record", label: t("Събери спомените на присъстващите", "Collect memories from the audience"),
+          outcome: t("Записа кои хора са подготвяли празника преди. Имената им влязоха в архива на читалището.",
+            "You collected the names of people who used to prepare the celebration. They went into the chitalishte archive."), stats: { brains: 3, influence: 2 } },
       ],
     },
     {
@@ -130,7 +159,8 @@ export function cityEvents(city: City): readonly CityEvent[] {
 const catalog = Object.fromEntries((Object.keys(cityLifeData) as City[]).map(city => [city, buildCityEvents(city)])) as Record<City, readonly CityEvent[]>;
 
 export function getCityEvent(city: City, id: string) {
-  return cityEvents(city).find(event => event.id === id) ?? lifeVignettes.find(event => event.id === id);
+  return cityEvents(city).find(event => event.id === id) ?? lifeVignettes.find(event => event.id === id)
+    ?? guestEvents.find(event => event.id === id);
 }
 
 function eligibleEvent(s: GameState, event: CityEvent) {
@@ -146,7 +176,8 @@ function eligibleEvent(s: GameState, event: CityEvent) {
   if (s.history.some(row => s.age - row.age < repeatAfter
     && (event.nationwide ? row.cityEvent?.id === event.id : row.id === id))) return false;
   const after = event.after;
-  return !after || s.history.some(row => row.id === cityEventKey(s.city, after.action) && s.age - row.age >= after.years);
+  return !after || s.history.some(row => row.id === cityEventKey(event.nationwide ? row.city : s.city, after.action)
+    && s.age - row.age >= after.years);
 }
 
 function weatherIn(s: GameState, month: Month): CityWeather {
@@ -167,7 +198,18 @@ export function rollCityEvent(s: GameState): CityEventRoll | null {
   const draw = lifeDraw(s.seed, s.age, 0x1ee7c284);
   const candidates = milestones.length ? milestones : pool;
   const pick = candidates[Math.floor(lifeDraw(s.seed, s.age, 0xdc6c7715) * candidates.length)];
-  const event = milestones.length ? pick : followup ?? story ?? (draw < chance ? pick : undefined);
+  const recentLoss = s.history.some(row => row.age >= s.age - 1 && row.id.startsWith("loss-"));
+  const eligibleGuests = s.lifeSystems.medicalIssue === "urgent" || recentLoss
+    ? [] : guestEvents.filter(event => eligibleEvent(s, event));
+  const guestFollowup = eligibleGuests.find(event => event.after);
+  const guestCandidates = eligibleGuests.filter(event => !event.after);
+  const relevantGuests = guestCandidates.filter(event => event.guestInterest?.(s));
+  const guestPool = relevantGuests.length && lifeDraw(s.seed, s.age, 0x1b59d2b7) < .7 ? relevantGuests : guestCandidates;
+  const lastGuest = s.history.some(row => row.age >= s.age - 1 && row.cityEvent?.id.startsWith("guest-"));
+  const guestChance = relevantGuests.length ? (recent ? .11 : .21) : (recent ? .07 : .15);
+  const guest = !lastGuest && lifeDraw(s.seed, s.age, 0x7d916e30) < guestChance
+    ? guestPool[Math.floor(lifeDraw(s.seed, s.age, 0xe9a64821) * guestPool.length)] : undefined;
+  const event = milestones.length ? pick : followup ?? story ?? guestFollowup ?? guest ?? (draw < chance ? pick : undefined);
   if (!event) return null;
 
   const possible = event.months ?? months;

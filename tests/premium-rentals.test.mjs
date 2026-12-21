@@ -6,7 +6,7 @@ import { premiumView } from "../src/premiumGameplay.ts";
 import { applyRentals, closeRentals, onRentalContactDeath, rentalsAgenda, rentalsEstateValues, rentalsView, settleRentalsOffice } from "../src/premiumRentals.ts";
 
 function adult(seed = 894, age = 30, cash = 18_000_000) {
-  const base = startCareerLife(newLife(seed));
+  const base = startCareerLife(newLife(seed, null, "tryavna"));
   return {
     ...base, age, cash,
     lifeSystems: { ...base.lifeSystems, bank: { ...base.lifeSystems.bank, accountOpen: true } },

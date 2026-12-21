@@ -6,6 +6,7 @@ import { justiceShortcut } from "../../src/justice.ts";
 import { marriageSummary } from "../../src/maritalFinances.ts";
 import { wardrobeProductFor } from "../../src/premiumStore.ts";
 import { type Screens, useGame } from "./game";
+import { healthCareStatus } from "../../src/lifeHealth.ts";
 import { groupActivityOptions, useLifeActivity } from "./LifeActivitySheet";
 import type { LifeIconName } from "./LifeIcon";
 import { LifeMenuRow } from "./LifeMenuRow";
@@ -30,7 +31,7 @@ export function activityScreenTitle(category: ActivityCategory, language: "bg" |
 }
 
 export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Screens, "More">) {
-  const { session: { life }, language, premiumOwned } = useGame();
+  const { session: { life }, language } = useGame();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const options = life.finished ? [] : getLifeActivities(life);
   const openCategories = (Object.keys(categories) as ActivityCategory[]).filter(category => options.some(option =>
@@ -51,7 +52,7 @@ export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Scree
         icon={categories[category].icon} onPress={() => navigation.navigate("Activities", { category })} />)}
       {!life.finished && life.age >= 10 && <LifeMenuRow title={court?.[language] ?? t("Правосъдие", "Justice")}
         icon="justice" testID="open-justice" onPress={() => navigation.navigate("Justice")} />}
-      {!life.finished && (life.premium || premiumOwned.length > 0) && <LifeMenuRow title={t("Предстоящи", "Upcoming")}
+      {!life.finished && <LifeMenuRow title={t("Предстоящи", "Upcoming")}
         icon="agenda" testID="open-agenda" onPress={() => navigation.navigate("Agenda")} />}
       {!life.finished && <LifeMenuRow title={t("След полунощ", "After Midnight")} icon="night"
         onPress={() => navigation.navigate("Premium", { id: "vampire" })} />}
@@ -71,9 +72,14 @@ export function ActivitiesScreen({ route }: NativeStackScreenProps<Screens, "Act
   const rows = groupActivityOptions(getLifeActivities(life).filter(option =>
     option.category === category && (option.minAge ?? 0) <= life.age));
   const summary = category === "family" ? marriageSummary(life) : null;
+  const health = category === "hospital" ? healthCareStatus(life) : null;
   return <SafeAreaView style={base.page} edges={["bottom"]} testID={"activities-" + category}>
     <ScrollView contentContainerStyle={[base.scroll, styles.directory]}>
       {summary && <Text style={styles.receipt}>{summary[language]}</Text>}
+      {health && <View style={base.card}>
+        <Text style={base.section}>{health.title[language]}</Text>
+        <Text style={base.body}>{health.detail[language]}</Text>
+      </View>}
       {activity.result && <Text style={styles.receipt} accessibilityLiveRegion="polite">{activity.result}</Text>}
       {rows.map(row => {
         const first = row[0];

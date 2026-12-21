@@ -3,8 +3,8 @@ import { avatarPalettes, avatarPartColors, avatarParts, avatarPresets, avatarSta
 import { AvatarPortrait } from "./AvatarPortrait.tsx";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import { CityPicker } from "./CityPicker.tsx";
-import { cities, cityIds, type City } from "./cities.ts";
-import { automaticAppearance, dispositions, generatedName, HEIR_CASH, talents, validName,
+import { cities, type City } from "./cities.ts";
+import { automaticAppearance, dispositions, generatedName, HEIR_CASH, randomBirthplaceLabel, talents, validName,
   type Disposition, type NewLifeDraft, type Talent } from "./lifeProfile.ts";
 import { lifeDraw } from "./mortality.ts";
 import type { Language } from "./session.ts";
@@ -21,7 +21,7 @@ function randomDraft() {
   const fields = Object.keys(talents) as Talent[];
   const presentation: AvatarPresentation = lifeDraw(seed,0,0x531ba287) < .5 ? "female" : "male";
   return {
-    seed, presentation, city: cityIds[Math.floor(lifeDraw(seed,0,0x9ae82571) * cityIds.length)],
+    seed, presentation,
     talent: fields[Math.floor(lifeDraw(seed,0,0x641e8d01) * fields.length)],
   };
 }
@@ -30,7 +30,7 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
   const [seed, setSeed] = useState(sampleSeed);
   const [presentation, setPresentation] = useState<AvatarPresentation>("female");
   const [customName, setCustomName] = useState<string | null>(null);
-  const [birthCity, setBirthCity] = useState<City>("tryavna");
+  const [birthCity, setBirthCity] = useState<City | null>(null);
   const [talent, setTalent] = useState<Talent>("none");
   const [nightInheritance, setNightInheritance] = useState(false);
   const [wealthy, setWealthy] = useState(false);
@@ -77,7 +77,6 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
     const next = randomDraft();
     setSeed(next.seed);
     setPresentation(next.presentation);
-    setBirthCity(next.city);
     setTalent(next.talent);
     setCustomName(null);
     setEdited({});
@@ -88,7 +87,7 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
   }
   function startRandom() {
     const next = randomDraft();
-    onStart({ seed: next.seed, city: next.city, presentation: next.presentation,
+    onStart({ seed: next.seed, city: birthCity, presentation: next.presentation,
       avatar: automaticAppearance(next.presentation, next.seed),
       profile: { name: generatedName(next.seed, next.presentation), talent: next.talent, vip, wealthy: false, disposition: null } });
   }
@@ -122,7 +121,7 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
       <div>
         <span>{t("Новородено", "Newborn")}</span>
         <h2>{name.trim() || suggestedName}</h2>
-        <p><Icon name="pin" size={15}/>{cities[birthCity].name[l]}</p>
+        <p><Icon name="pin" size={15}/>{birthCity ? cities[birthCity].name[l] : randomBirthplaceLabel[l]}</p>
       </div>
     </section>
 
@@ -143,7 +142,7 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
       </fieldset>
       <div className="setup-field">
         <label htmlFor="birth-city">{t("Град на раждане", "Birth city")}</label>
-        <CityPicker id="birth-city" city={birthCity} language={l} onChange={setBirthCity} allowRandom/>
+        <CityPicker id="birth-city" city={birthCity} language={l} onChange={setBirthCity} onRandom={() => setBirthCity(null)}/>
       </div>
       <div className="setup-field">
         <label htmlFor="life-talent">{t("Талант","Talent")}</label>

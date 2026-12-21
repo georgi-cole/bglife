@@ -64,7 +64,8 @@ function VipLives({ session, l, onSession, onNewSlot }: Pick<Props, "session" | 
     {open && pending.map(item => <button key={item.index + "-" + item.kind} type="button" className="store-chip"
       onClick={() => onSession(s => forkLifeAtCheckpoint(s, item.index, open.id))}>
       {item.age} {t("г.", "yr")} · {item.kind === "ritual" ? t("Предстоящ обет", "Pending oath")
-        : item.kind === "runoff" ? t("Предстоящ балотаж", "Pending runoff") : t("Предстоящ договор", "Pending contract")}
+        : item.kind === "runoff" ? t("Предстоящ балотаж", "Pending runoff")
+          : item.kind === "spare-key" ? t("Резервният ключ", "The spare key") : t("Предстоящ договор", "Pending contract")}
     </button>)}
   </section>;
 }

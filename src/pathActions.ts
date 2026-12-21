@@ -25,6 +25,9 @@ export type PathEvent = { id: string; title: Text; note: Text };
 export const limit = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n));
 export const roundMark = (n: number) => Math.round(limit(n, 2, 6) * 100) / 100;
 export const mark = (n: number, l: keyof Text) => n.toFixed(2).replace(".", l === "bg" ? "," : ".");
+export const pathAmount = (cents: number, l: keyof Text) => new Intl.NumberFormat(l === "bg" ? "bg-BG" : "en-IE", {
+  style: "currency", currency: "EUR", minimumFractionDigits: cents % 100 ? 2 : 0,
+}).format(cents / 100);
 export const average = (numbers: readonly number[]) => numbers.reduce((sum, n) => sum + n, 0) / Math.max(1, numbers.length);
 
 export function pathRoll(s: Pick<GameState, "seed" | "age">, key: string): number {

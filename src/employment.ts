@@ -9,6 +9,8 @@ import { netMonthly, policy } from "./pathPolicy.ts";
 import { politicalEmploymentBlock } from "./politicalOffice.ts";
 import type { SpecialJob } from "./specialCareerTypes.ts";
 import type { WorkplaceProgress } from "./workplace.ts";
+import type { TrackId } from "./workplaceContent.ts";
+import { hasWorkSample } from "./workplaceGrowth.ts";
 
 export type Contract = {
   job: string;
@@ -41,6 +43,7 @@ export type EmploymentState = {
   pension: Pension | null;
   healthDebt: number;
   registrations: { field: RegulatedField; city: City }[];
+  samples?: Partial<Record<TrackId, true>>;
 };
 export type HealthCoverage = "public" | "employee" | "benefit" | "pension" | "own";
 export const applicationLabel: Record<Application, Text> = {
@@ -113,8 +116,15 @@ export function startEmployment(s: GameState): EmploymentState {
 
 export function requirementName(job: Job): Text {
   return job.requirement === "none" ? t("Без изисквана квалификация", "No formal qualifications")
-    : job.requirement === "secondary" ? t("Средно образование", "Secondary school diploma") : fields[job.requirement];
+    : job.requirement === "secondary" ? t("Средно образование", "Secondary school diploma")
+      : job.requirement === "tech" || job.requirement === "art"
+        ? t(`Диплома или професионална квалификация · ${fields[job.requirement].bg}`,
+          `Matching degree or vocational diploma · ${fields[job.requirement].en}`)
+        : t(`Висше образование · ${fields[job.requirement].bg}`, `University degree · ${fields[job.requirement].en}`);
 }
+
+export const techCareerRoute = t("За младша позиция в софтуерното тестване се признава диплома от ТУЕС или висше образование в подходяща специалност.",
+  "Junior software testing accepts a vocational diploma from the Technology School Electronic Systems or a relevant university degree.");
 
 function qualification(s: GameState, requirement: Job["requirement"]) {
   const diploma = s.path?.school.diploma;
@@ -137,7 +147,8 @@ function callbackChance(s: GameState, work: EmploymentState, job: Job, credentia
     || job.id === "sofia-qa-trainee" && s.flags.includes("qaTrial"));
   const screening = job.requirement !== "none" && recentConviction(s) ? .18 : 0;
   return limit(.56 + (credential - 4) * .1 + (s.stats.influence - 28) * .005 + Number(work.prepared) * .18
-    + Math.min(work.insuredMonths, 30) * .004 + referral * .16 + Number(job.requirement === "none") * .14 - screening, .18, .97);
+    + Math.min(work.insuredMonths, 30) * .004 + referral * .16 + Number(hasWorkSample(work, job)) * .08
+    + Number(job.requirement === "none") * .14 - screening, .18, .97);
 }
 
 const interviewAnswers = {
@@ -149,7 +160,7 @@ const interviewAnswers = {
 function interviewChance(s: GameState, work: EmploymentState, job: Job, answer: keyof typeof interviewAnswers, credential: number) {
   const approach = {
     learn: (s.stats.influence - 24) * .006 + (job.requirement === "none" ? .12 : -.04),
-    example: Math.min(work.insuredMonths, 36) * .004 + (credential - 4) * .1,
+    example: Math.min(work.insuredMonths, 36) * .004 + (credential - 4) * .1 + Number(hasWorkSample(work, job)) * .07,
     task: (s.stats.brains - 52) * .006 + (job.requirement === "tech" ? .08 : 0),
   }[answer];
   return limit(.67 + approach + Number(work.prepared) * .11 + (s.stats.health - 65) * .002, .2, .97);
@@ -178,7 +189,8 @@ export function currentJobActions(s: GameState, work: EmploymentState): PathActi
         stats: { influence: 2, joy: -2 },
         note: t("Колегите забелязаха, че могат да разчитат на теб.", "Your coworkers noticed they can count on you.") }),
     });
-    const salaryLimit = Math.max(policy.minimumWage, pathCities[current.city].benchmark * job.wageRatio) * current.hours / 8 * 1.6;
+    const salaryLimit = Math.max(policy.minimumWage, pathCities[current.city].benchmark * job.wageRatio) * current.hours / 8
+      * (1.6 + (current.workplace?.growth?.level ?? 0) * .15);
     if (s.age >= 18 && current.monthsLeft === null) actions.push({
       id: "work.raise", label: t("Поискай увеличение", "Ask for a raise"),
       blocked: current.tenure < 12 ? t("Нужни са поне 12 месеца на тази позиция.", "You need at least 12 months in this role.")
@@ -258,14 +270,18 @@ export function workView(s: GameState, work: EmploymentState) {
       });
     }
     if (status !== "offer") continue;
+    const canSwitch = current && !current.special && current.job !== job.id;
     actions.push({
-      id: "work.accept." + job.id, label: t("Подпиши договора", "Sign the contract"),
-      blocked: current ? t("Първо приключи настоящия си договор.", "End your current contract first.") : undefined,
+      id: (canSwitch ? "work.switch." : "work.accept.") + job.id,
+      label: canSwitch ? t("Смени работата", "Switch jobs") : t("Подпиши договора", "Sign the contract"),
+      blocked: current && !canSwitch ? t("Първо приключи настоящия си договор.", "End your current contract first.") : undefined,
       run: () => ({
         state: { ...work, job: { job: job.id, city: s.city, gross: jobGross(s, job), hours: job.hours,
           monthsLeft: job.termMonths ?? null, tenure: 0, performance: 56, startedAt: s.age },
           applications: { ...work.applications, [job.id]: "accepted" }, worked: false, benefit: null, separation: null },
-        note: s.age < 18
+        note: canSwitch ? t(`Приключи предишния договор и започна работа като „${job.title.bg}“. Заплатата и стажът се отчитат по новия договор.`,
+          `You ended the previous contract and signed as ${job.title.en}. This year’s pay and service use the new contract.`)
+          : s.age < 18
           ? t(job.title.bg + " · 4 часа. Работодателят уреди разрешението от Инспекцията по труда и прегледа.",
             job.title.en + " · four-hour shifts. The employer arranged the Labour Inspectorate permit and medical check.")
           : t("Подписа трудов договор за „" + job.title.bg + "“. Заплатата и стажът се отчитат в края на годината.",

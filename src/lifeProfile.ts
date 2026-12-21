@@ -1,5 +1,5 @@
 import { defaultAvatar, defaultMaleAvatar, parseAvatar, type AvatarPresentation, type AvatarTraits } from "./avatar.ts";
-import type { City } from "./cities.ts";
+import { cityIds, type City } from "./cities.ts";
 import type { Text } from "./engine.ts";
 import type { StatDelta } from "./lifeActivities.ts";
 import { lifeDraw } from "./mortality.ts";
@@ -28,11 +28,17 @@ export const HEIR_CASH = 100_000_000;
 export type LifeProfile = { name: string; talent: Talent; vip: boolean; wealthy: boolean; disposition: Disposition | null };
 export type NewLifeDraft = {
   seed: number;
-  city: City;
+  city?: City | null;
   presentation: AvatarPresentation;
   avatar: AvatarTraits;
   profile: LifeProfile;
 };
+
+export const randomBirthplaceLabel = t("Случаен град", "Random city");
+
+export function randomBirthCity(seed: number): City {
+  return cityIds[Math.floor(lifeDraw(seed, 0, 0x9ae82571) * cityIds.length)];
+}
 
 export function validName(raw: string): string | null {
   const normalized = raw.normalize("NFC").trim().replace(/ +/g, " ");

@@ -21,12 +21,13 @@ test('a later scene from the parenting series retains the child from the earlier
   t.after(clearContentPacks);
   const file = new URL('../content/catalog/life-raising-children.json', import.meta.url);
   const events = JSON.parse(await readFile(file, 'utf8'));
-  installContentPacks([{ schema: 1, id: 'life-raising-children-001', version: '1', events }]);
+  const opening = 'life-raising-children-parent-drawing';
+  const continuation = opening + '-again';
+  installContentPacks([{ schema: 1, id: 'life-raising-children-001', version: '1',
+    events: events.filter(event => event.id === opening || event.id.startsWith(opening + '-')) }]);
   let life = startCareerLife(newProfileLife({ seed: 11, city: 'plovdiv', presentation: 'female', avatar: defaultAvatar,
     profile: { name: 'Мира Петрова', talent: 'none', vip: false, wealthy: false, disposition: null } }));
   const progress = createPolicyProgress();
-  const opening = 'life-raising-children-parent-drawing';
-  const continuation = opening + '-again';
   for (let turn = 0; turn < 125 && !life.finished && !life.content?.seen.some(entry => entry.eventId === continuation); turn++) {
     life = playYear(applyContentPlayPolicy(life, 'parenthood', 0, progress));
   }

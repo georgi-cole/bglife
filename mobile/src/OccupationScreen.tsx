@@ -1,11 +1,12 @@
 import { findStoreProduct } from "../../src/premiumStore.ts";
 
-import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { doPathAction, type GameState } from "../../src/engine.ts";
-import { applicationLabel, insuranceView, jobGross, requirementName, workView } from "../../src/employment.ts";
-import { pathActionBlock } from "../../src/lifePath.ts";
+import { applicationLabel, insuranceView, jobGross, requirementName, techCareerRoute, workView } from "../../src/employment.ts";
+import { pathActionBlock, pathBudget } from "../../src/lifePath.ts";
+import { pathReview } from "../../src/pathReview.ts";
 import { maternityPay, maternityStatus } from "../../src/maternity.ts";
 import { mark, type PathAction } from "../../src/pathActions.ts";
 import { pathCities, pathMoney, subjects, type Subject } from "../../src/pathCatalog.ts";
@@ -14,6 +15,7 @@ import { gradeName, schoolView } from "../../src/school.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { findProgram, fundingName, universityCosts, universityView } from "../../src/university.ts";
 import { workplaceView } from "../../src/workplace.ts";
+import { hasWorkSample } from "../../src/workplaceGrowth.ts";
 import { specialCareerIds, specialCareers } from "../../src/specialCareerCatalog.ts";
 import { specialCareerView } from "../../src/specialCareers.ts";
 import { politicalEmploymentBlock, politicalMediaSummary } from "../../src/politicalOffice.ts";
@@ -133,7 +135,7 @@ function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { 
   </View>;
   return <>
     <View style={[base.card, styles.highlight]}>
-      <Text accessibilityRole="header" style={base.heading}>{work.job.title[language]}</Text>
+      <Text accessibilityRole="header" style={base.heading}>{work.title[language]}</Text>
       <Text style={base.body}>{work.job.employer[language]}</Text>
       <Text style={base.muted}>{money(netMonthly(work.contract.gross), language)} {t("нетно/мес.", "net/mo")} · {work.contract.hours} {t("ч./ден", "h/day")}</Text>
       <Meter title={t("Представяне", "Performance")} value={work.contract.performance}/>
@@ -165,6 +167,11 @@ function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { 
       <ActionList actions={work.tasks} onAct={onAct}/>
       {work.tasks.every(action => life.path?.used.includes(action.id)) && <Text style={base.muted}>{t("Задачите за тази година са изпълнени.", "This year’s tasks are complete.")}</Text>}
     </View>
+    <View style={base.card} testID="work-growth">
+      <Text accessibilityRole="header" style={base.section}>{t("Следваща стъпка", "Career development")}</Text>
+      <Text style={base.body}>{work.growth.detail[language]}</Text>
+      <ActionList actions={work.growth.actions} onAct={onAct}/>
+    </View>
     <View style={base.card}>
       <Button label={t("Трудов договор", "Employment contract")} secondary onPress={() => setContract(!contract)}/>
       {contract && <>
@@ -177,7 +184,7 @@ function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { 
   </>;
 }
 
-function Vacancies({ life, language, onAct }: Track) {
+function Vacancies({ life, language, onAct, onEducation }: Track & { onEducation: () => void }) {
   const work = life.path!.work;
   const { actions, vacancies } = workView(life, work);
   const t = (bg: string, en: string) => translation(language, bg, en);
@@ -189,6 +196,10 @@ function Vacancies({ life, language, onAct }: Track) {
       {work.prepared ? <Text style={base.muted}>{t("CV и интервю · подготвени", "CV and interview · ready")}</Text>
         : <ActionList actions={actions.filter(action => action.id === "work.prepare")} onAct={onAct}/>}
       <ActionList actions={actions.filter(action => action.id.startsWith("work.register."))} onAct={onAct}/>
+      {life.city === "sofia" && life.age >= 18 && <>
+        <Text style={base.body}>{techCareerRoute[language]} {t("За стажа стига средно образование.", "The traineeship requires a secondary diploma.")}</Text>
+        <Button label={t("Разгледай образованието", "Explore education")} secondary onPress={onEducation}/>
+      </>}
     </View>
     {vacancies.map(job => {
       const status = work.applications[job.id];
@@ -197,6 +208,7 @@ function Vacancies({ life, language, onAct }: Track) {
         <Text style={base.muted}>{job.employer[language]} · {job.hours} {t("ч./ден", "h/day")}</Text>
         <Text style={base.body}>{money(netMonthly(jobGross(life, job)), language)} {t("нетно/мес.", "net/mo")}</Text>
         {job.requirement !== "none" && <Text style={base.muted}>{requirementName(job)[language]}</Text>}
+        {hasWorkSample(work, job) && <Text style={base.muted}>{t("Имаш подходящ пример в CV-то си.", "Your CV includes a relevant work sample.")}</Text>}
         {status && <Text style={base.muted}>{applicationLabel[status][language]}</Text>}
         <ActionList actions={actions.filter(action => action.id.endsWith("." + job.id) || action.id.startsWith("work.interview." + job.id + "."))} onAct={onAct}/>
       </View>;
@@ -213,6 +225,7 @@ function Education({ life, language, onAct }: Track) {
   const [cityPicker, setCityPicker] = useState(false);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const current = university.student;
+  const tuitionShortfall = current && !current.paused ? pathBudget(life, life.path!).tuitionShortfall : 0;
   return <>
     {!school.diploma && <View style={base.card}>
       <Text style={base.section}>{school.grade === null ? t("Преди училище", "Before school") : gradeName(school.grade)[language]}</Text>
@@ -221,6 +234,7 @@ function Education({ life, language, onAct }: Track) {
         <ActionList actions={view.actions.filter(action => /^(school\.zone\.|school\.nvo$|school\.final[.-]|school\.(leave|return)$)/.test(action.id))} onAct={onAct}/>
         {view.admissions.map(candidate => <View style={styles.group} key={candidate.id}>
           <Text style={base.body}>{candidate.name[language]}</Text>
+          {candidate.id === "tues" && <Text style={base.muted}>{techCareerRoute[language]}</Text>}
           <ActionList actions={view.actions.filter(action => action.id === "school.apply." + candidate.id || action.id === "school.enroll." + candidate.id)} onAct={onAct}/>
         </View>)}
         <View style={base.row}>
@@ -240,6 +254,7 @@ function Education({ life, language, onAct }: Track) {
       <Text style={base.section}>{study.active.title[language]}</Text>
       <Text style={base.muted}>{study.active.institution[language]} · {fundingName[current.funding][language]}</Text>
       <Text style={base.body}>{t("Курс", "Year of study")} {current.yearsPassed + 1} / {study.active.years} · {money(universityCosts(university).due, language)} {t("/ год.", "/ yr")}</Text>
+      {tuitionShortfall > 0 && <Text style={base.muted}>{t("Не достигат ", "You’re short by ")}{money(tuitionShortfall, language)}{t(". Без платена такса курсът се повтаря.", ". You’ll repeat the year if tuition goes unpaid.")}</Text>}
       <ActionList actions={study.actions} onAct={onAct}/>
     </View> : school.diploma && life.age >= 18 && <>
       <View style={base.card}>
@@ -272,22 +287,30 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
   const { session, language, updateSession } = useGame();
   const life = session.life;
   const t = (bg: string, en: string) => translation(language, bg, en);
-  const [panel, setPanel] = useState<"education" | "vacancies" | "insurance" | "special">(life.age < 18 || life.path?.university.student ? "education" : "vacancies");
+  const [panel, setPanel] = useState<"education" | "vacancies" | "insurance" | "special">(route.params.panel ?? (life.age < 18 || life.path?.university.student ? "education" : "vacancies"));
+  useEffect(() => { if (route.params.panel) setPanel(route.params.panel); }, [route.params.panel]);
   const maternity = maternityStatus(life);
   const currentWork = route.params.section === "work" && !maternity;
   function onAct(id: string) {
-    void updateSession(current => {
+    const apply = () => { void updateSession(current => {
       if (current.life !== life) return current;
       const next = doPathAction(life, id, life.age);
       return next === life ? current : { ...current, life: next };
-    });
+    }); };
+    const review = pathReview(life, id);
+    if (review) Alert.alert(review.title[language], review.detail[language], [
+      { text: t("Отказ", "Cancel"), style: "cancel" },
+      { text: review.confirm[language], onPress: apply },
+    ]);
+    else apply();
   }
 
   const props: Track = { life, language, onAct };
   const work = life.path?.work;
   const last = life.history.at(-1);
   const workplaceAction = last?.id.startsWith("workplace.") || (last && /^special\.[^.]+\.work\./.test(last.id)) || last?.id === "work.raise" || last?.id === "work.leave";
-  const feedback = last?.age === life.age && last.kind === "path" && !last.decision && Boolean(workplaceAction) === currentWork ? last.text[language] : null;
+  const feedback = last?.age === life.age && last.kind === "path" && (!last.decision || last.id.includes(".growth."))
+    && Boolean(workplaceAction) === currentWork ? last.text[language] : null;
   return <ScrollView style={base.page} contentContainerStyle={base.scroll} testID={currentWork ? "workplace-screen" : "career-screen"}>
     <View style={base.row}>
       <Chip label={life.age < 18 ? t("Даскало", "Education") : t("Кариера", "Career")} selected={!currentWork}
@@ -308,7 +331,7 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
         maternity ? <View style={base.card}>
           <Text accessibilityRole="header" style={base.section}>{maternity[language]}</Text>
           <Text style={base.body}>{t("Обезщетение за годината", "Benefit this year")} · {money(maternityPay(life), language)}</Text>
-        </View> : <Vacancies {...props}/>
+        </View> : <Vacancies {...props} onEducation={() => setPanel("education")}/>
       ) : panel === "special" ? <>
         <View style={base.row}>
           {(["creator", "actor", "politics", "writer"] as const).map(id => <Button key={id} secondary

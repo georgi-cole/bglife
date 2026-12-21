@@ -1,7 +1,9 @@
 import React from "react";
-import {conditionLabel} from "./lifeHealth.ts";
+import {healthCareStatus} from "./lifeHealth.ts";
 import {getActions, getEstate, lifeHeirLabel, type GameState, type LifeActivityCategory} from "./engine.ts";
 import {LifeTimeline} from "./LifeTimeline.tsx";
+import {guidanceAction, yearGuidance, type GuidanceDestination} from "./lifeGuidance.ts";
+import {lifeRecap} from "./lifeRecap.ts";
 import {justiceShortcut} from "./justice.ts";
 import {justiceTitle} from "./justiceState.ts";
 import {maternityStatus} from "./maternity.ts";
@@ -9,7 +11,7 @@ import {endingCopy} from "./story.ts";
 import {adoptionStatus, pregnancyStatus} from "./reproduction.ts";
 import {canEndPregnancy} from "./pregnancyTimeline.ts";
 import type {Language} from "./session.ts";
-import {Icon,copy,lifeName,money} from "./ui.tsx";
+import {Icon,ageLabel,copy,money,town} from "./ui.tsx";
 
 type Props = {
   s: GameState;
@@ -25,12 +27,14 @@ type Props = {
   onEndPregnancy: () => void;
   onCareer: () => void;
   onJustice: () => void;
+  onGuidance: (destination: GuidanceDestination) => void;
 };
-export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision, onAction, onReplay, onAlbum, onMore, onEndPregnancy, onCareer, onJustice}: Props) {
+export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision, onAction, onReplay, onAlbum, onMore, onEndPregnancy, onCareer, onJustice, onGuidance}: Props) {
   const actions = getActions(s);
   const ending = s.endReason === "chapter" ? endingCopy(s) : null;
-  const { healthCondition } = s.lifeSystems;
+  const health = healthCareStatus(s);
   const estate = s.finished ? getEstate(s) : null;
+  const recap = s.finished ? lifeRecap(s) : null;
   const pregnancy = s.finished ? null : pregnancyStatus(s);
   const maternity = maternityStatus(s);
   const adoptionOffer = !s.finished && s.lifeSystems.reproduction.adoption?.stage === "offer" ? adoptionStatus(s) : null;
@@ -43,10 +47,8 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDec
         {justice[l]}<Icon name="next" size={15}/>
       </button>
     </div>}
-    {!s.finished && s.lifeSystems.medicalIssue && <div className={"journal-health-alert " + (s.lifeSystems.medicalIssue==="urgent"?"urgent":"")}>
-      <span><strong>{healthCondition ? conditionLabel(healthCondition)[l] : s.lifeSystems.medicalIssue==="urgent"
-        ? copy(l,"Спешен случай в историята","In-game emergency") : copy(l,"Здравословен проблем","Health concern")}</strong>
-      <small>{s.lifeSystems.medicalIssue==="urgent" ? copy(l,"В „Болница“ можеш да се обадиш на 112.","You can call 112 from Hospital.") : copy(l,"В „Болница“ можеш да избереш преглед.","You can arrange a checkup in Hospital.")}</small></span>
+    {health?.attention && <div className={"journal-health-alert " + (health.urgent?"urgent":"")} data-testid="health-care-alert">
+      <span><strong>{health.title[l]}</strong><small>{health.detail[l]}</small></span>
       <button className="secondary-button" onClick={()=>onMore("hospital")}>{copy(l,"Болница","Hospital")}<Icon name="next" size={15}/></button>
     </div>}
     {pregnancy && <div className="journal-health-alert journal-family-alert pregnancy-status">
@@ -64,14 +66,25 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDec
       <span><strong>{copy(l,"Предложение за осиновяване","Adoption match")}</strong><small>{adoptionOffer[l]}</small></span>
       <button className="secondary-button" onClick={()=>onMore("adoption")}>{copy(l,"Виж","View")}<Icon name="next" size={15}/></button>
     </div>}
-    <LifeTimeline s={s} l={l} onCityDecision={onCityDecision} onWeddingDecision={onWeddingDecision} onChildhoodDecision={onChildhoodDecision} onFamilyDecision={onFamilyDecision}>
-      {s.finished ? (
-        <section className="story-card ending-card">
+    <LifeTimeline s={s} l={l} onCityDecision={onCityDecision} onWeddingDecision={onWeddingDecision} onChildhoodDecision={onChildhoodDecision} onFamilyDecision={onFamilyDecision}
+      currentNotice={yearGuidance(s).map(entry => <div className="journal-health-alert journal-family-alert" key={entry.id} data-guidance={entry.id}>
+        <span><strong>{entry.title[l]}</strong><small>{entry.detail[l]}</small></span>
+        <button className="secondary-button" onClick={() => onGuidance(entry.destination)}>{guidanceAction(entry.destination)[l]}<Icon name="next" size={15}/></button>
+      </div>)}>
+      {recap ? (
+        <section className="story-card ending-card" data-testid="life-recap">
           <p className="section-kicker"><Icon name="album"/>{copy(l, "Епилог", "Epilogue")}</p>
-          <h4>{s.death ? lifeName(l,s) : ending?.title[l] ?? copy(l, "Историята приключи", "The story has ended")}</h4>
-          <p className="story-body">{s.death
-            ? copy(l, "Можеш да прегледаш всички години в албума.", "You can revisit every year in your album.")
-            : ending?.body[l] ?? copy(l, "Дневникът пази твоята история до тази година.", "The journal keeps your story up to this year.")}</p>
+          <h4>{recap.name[l]}</h4>
+          <p className="story-body">{recap.summary[l]}</p>
+          {ending && <p className="story-body">{ending.body[l]}</p>}
+          {s.death && recap.end && <p className="story-body">{recap.end.text[l]}</p>}
+          {recap.moments.length > 0 && <ul className="ending-moments" role="list">
+            {recap.moments.map(moment => <li key={moment.age + "." + moment.id}>
+              <small>{ageLabel(moment.age, l)} · {town(moment.city, l)}</small>
+              <strong>{moment.title[l]}</strong>
+              <span>{moment.text[l]}</span>
+            </li>)}
+          </ul>}
           {estate && estate.shares.length > 0 && <div className="estate-summary">
             <h5>{copy(l, "Наследство", "Estate")}</h5>
             {estate.shares.map(({heir, amount}) => <div className="stat-row" key={heir}><span>{lifeHeirLabel(s,heir)[l]}</span><b>{money(amount,l)}</b></div>)}
