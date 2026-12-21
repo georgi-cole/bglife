@@ -11,6 +11,7 @@ import { familyRoll } from "../src/fertilityModel.ts";
 import { startPregnancyPlay } from "../src/pregnancyTimeline.ts";
 import { getWorkDecision } from "../src/workplace.ts";
 import { nextElectionAge } from "../src/politicalCareer.ts";
+import { getRelative } from "../src/birthFamily.ts";
 import { personRelationship } from "../src/peopleIdentity.ts";
 import { serialize } from "../src/sessionCodec.ts";
 
@@ -150,6 +151,7 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
   await expect(age).toHaveText(/^1(?!\d)/);
   const firstYear = page.locator('[data-life-year="1"]');
   await expect(firstYear).toBeVisible();
+  await expect(firstYear.locator("[data-national-news]")).toContainText("National news · Satire");
   const firstYearEvents = firstYear.locator(":scope > ul.life-entries");
   const peopleUpdates = firstYear.getByText("Updates from people", { exact: true });
   await expect(peopleUpdates).toBeVisible();
@@ -627,6 +629,8 @@ test("a brother's family activities take one tap and use first names and kinship
     life = next;
   }
   const id = "kin-sibling-0";
+  const brotherName = getRelative(life, id).name.bg;
+  const [brotherFirst, brotherSurname] = brotherName.split(" ");
   await resumeFixture(page, life);
   await page.locator('[data-tab="people"]').tap();
   await page.locator('[data-person="' + id + '"]').tap();
@@ -636,15 +640,15 @@ test("a brother's family activities take one tap and use first names and kinship
   life = doLifeActivity(life, timeId);
   const outcome = page.getByRole("dialog");
   await expect(outcome).toHaveAttribute("data-action-phase", "outcome");
-  await expect(outcome.locator(".person-dialog-result")).toContainText("брат ми Александър");
+  await expect(outcome.locator(".person-dialog-result")).toContainText("брат ми " + brotherFirst);
   await expect(outcome.getByRole("meter")).toHaveAttribute("value", String(personRelationship(life, id)));
-  await expect(outcome.locator(".person-dialog-result")).not.toContainText("Иванов");
+  await expect(outcome.locator(".person-dialog-result")).not.toContainText(brotherSurname);
   await outcome.getByRole("button", { name: "Продължи" }).tap();
-  await expect(page.locator(".people-profile")).toContainText("Александър Иванов");
+  await expect(page.locator(".people-profile")).toContainText(brotherName);
 
   const storyId = "people." + id + ".family-story";
   await page.getByRole("button", { name: "Попитай за семейна история", exact: true }).tap();
-  const text = "Поговорих с брат ми Александър за живота в Трявна преди години. Остана ми в главата едно „Туй тука ли е?“";
+  const text = "Поговорих с брат ми " + brotherFirst + " за живота в Трявна преди години. Остана ми в главата едно „Туй тука ли е?“";
   await expect(outcome.locator(".person-dialog-result")).toHaveText(text);
   await outcome.getByRole("button", { name: "Затвори" }).tap();
   await page.getByRole("button", { name: "Назад към Хора" }).tap();
@@ -665,6 +669,8 @@ test("an out-of-town family profile offers contact by phone and a visit in the r
   }
   life = doAction(life, "move.sofia");
   expect(life.city).toBe("sofia");
+  const motherFirst = getRelative(life, "kin-mother").name.bg.split(" ")[0];
+  const visitText = "майка ми " + motherFirst + " в Трявна";
   await resumeFixture(page, life);
   await page.locator('[data-tab="people"]').tap();
   await page.locator('[data-person="kin-mother"]').tap();
@@ -683,12 +689,12 @@ test("an out-of-town family profile offers contact by phone and a visit in the r
   await visit.tap();
   const result = page.getByRole("dialog", { name: "Посети в Трявна" });
   await expect(result).toHaveAttribute("data-action-phase", "outcome");
-  await expect(result.locator(".person-dialog-result")).toContainText("майка ми Рая в Трявна");
+  await expect(result.locator(".person-dialog-result")).toContainText(visitText);
   await result.getByRole("button", { name: "Продължи", exact: true }).tap();
   await expect(page.locator(".people-profile")).toContainText("Трявна");
   await page.getByRole("button", { name: "Назад към Хора" }).tap();
   await page.getByRole("button", { name: "Към дневника", exact: true }).tap();
-  await expect(page.locator('[data-event-id="people.kin-mother.visit.tryavna"]')).toContainText("майка ми Рая в Трявна");
+  await expect(page.locator('[data-event-id="people.kin-mother.visit.tryavna"]')).toContainText(visitText);
 });
 
 test("an independent wedding appears in the journal and its optional decision can be skipped", async ({page}) => {
