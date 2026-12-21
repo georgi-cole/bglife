@@ -45,7 +45,7 @@ jobs:
       - run: npm run content:validate
       - run: node --test tests/content-*.test.mjs
       - run: npm run content:build
-      - run: npm run content:simulate -- --workers 4
+      - run: npm run content:simulate -- --lives 400 --workers 4
       - uses: actions/upload-artifact@v4
         with:
           name: bulgarity-story-catalogue
