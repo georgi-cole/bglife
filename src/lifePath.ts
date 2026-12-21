@@ -9,6 +9,7 @@ import { activePoliticalOffice } from "./premiumPolitics.ts";
 import { closeSchoolYear, moveSchool, schoolView, startSchool, type SchoolState } from "./school.ts";
 import { closeUniversityYear, startUniversity, universityCosts, universityView, type UniversityState } from "./university.ts";
 import { resolveWorkplaceAction } from "./workplace.ts";
+import { workplaceTitle } from "./workplaceGrowth.ts";
 import { resolveSpecialAction, settleSpecialYear, specialOccupation } from "./specialCareers.ts";
 import type { SpecialProgress } from "./specialCareerTypes.ts";
 
@@ -46,7 +47,11 @@ export function pathOccupation(s: GameState): Text | null {
   const masculine = s.avatar?.presentation === "male";
   const mandate = politicalEmploymentBlock(s) && activePoliticalOffice(s);
   if (mandate) return mandate;
-  if (path.work.job) return specialOccupation(s, path.work.job) ?? findJob(path.work.job.city, path.work.job.job)?.title ?? t("На работа", "Employed");
+  if (path.work.job) {
+    const contract = path.work.job;
+    const job = findJob(contract.city, contract.job);
+    return specialOccupation(s, contract) ?? (job ? workplaceTitle(job, contract) : t("На работа", "Employed"));
+  }
   if (path.work.pension) return t(masculine ? "Пенсионер" : "Пенсионерка", "Pensioner");
   if (path.university.student && !path.university.student.paused) return t(masculine ? "Студент" : "Студентка", "University student");
   if (path.school.grade !== null && !path.school.left) return t(masculine ? "Ученик" : "Ученичка", "School student");
@@ -112,6 +117,7 @@ export function pathBudget(s: GameState, path: LifePath) {
     : Math.round({ home: student ? 0 : pathMoney(1500), rumi: pathMoney(1800), shared: pathMoney(3600) }[s.housing] * (retired ? .80 : 1));
   const available = Math.max(0, s.cash + pay);
   const tuitionPaid = study.due <= available;
+  const tuitionShortfall = Math.max(0, study.due - available);
   const tuition = tuitionPaid ? study.due : 0;
   const healthDue = employment.health + path.work.healthDebt;
   const health = Math.min(healthDue, available - tuition);
@@ -120,7 +126,7 @@ export function pathBudget(s: GameState, path: LifePath) {
   const net = pay - essentials - housing - tuition - health;
   return {
     ...employment, health, healthDue, special,
-    pocket, scholarship: study.scholarship, pay, tuition, tuitionPaid, housing, essentials, net,
+    pocket, scholarship: study.scholarship, pay, tuition, tuitionPaid, tuitionShortfall, housing, essentials, net,
     shortfall: limit(essentialsDue + housingDue - essentials - housing, 0, essentialsDue + housingDue),
   };
 }

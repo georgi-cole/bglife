@@ -5,6 +5,7 @@ import { separationOutcome } from "./separation.ts";
 import { familyDramaPrompt } from "./familyDrama.ts";
 import { weddingActivities } from "./peopleActivities.ts";
 import { cityWeatherDate } from "./cityLife.ts";
+import { guestSceneLabel } from "./guestEvents.ts";
 import { openChildhoodMoment } from "./childhoodEvents.ts";
 import { hasCourtDecision, inCustody } from "./justiceState.ts";
 import { politicalOfficeDecision } from "./politicalOffice.ts";
@@ -47,6 +48,7 @@ export function cityDecision(life: GameState): JournalDecision | null {
       bg: "Нямаш достатъчно средства.", en: "You don’t have enough money.",
     } }) })),
     date: roll ? { bg: cityWeatherDate(roll, "bg"), en: cityWeatherDate(roll, "en") } : undefined,
+    context: roll?.id.startsWith("guest-") ? guestSceneLabel : undefined,
   };
 }
 
@@ -69,17 +71,19 @@ export function familyDecision(life: GameState): JournalDecision | null {
 export function weddingDecision(life: GameState): JournalDecision | null {
   const wedding = weddingInvitation(life);
   if (!wedding) return null;
+  const options = weddingActivities(wedding.contact).map(definition => {
+    const action = lifeActivityOption(life, definition);
+    return { option: { id: action.id, label: action.label, effect: {cash: action.cashDelta} },
+      blocked: Boolean(action.blocked), blockedReason: action.blocked ?? undefined };
+  });
+  if (options.every(option => option.blocked)) return null;
   return {
     id: wedding.id, key: [life.seed, life.age, wedding.id].join("-"), kind: "wedding",
     context: cities[wedding.city].name,
     title: { bg: "Покана за сватба", en: "Wedding invitation" },
     body: { bg: "Поканен си на сватбата " + inCityBg(wedding.city) + ".",
       en: "You were invited to the wedding in " + cities[wedding.city].name.en + "." },
-    options: weddingActivities(wedding.contact).map(definition => {
-      const action = lifeActivityOption(life, definition);
-      return { option: { id: action.id, label: action.label, effect: {cash: action.cashDelta} },
-        blocked: Boolean(action.blocked), blockedReason: action.blocked ?? undefined };
-    }),
+    options,
   };
 }
 

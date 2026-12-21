@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { advanceToNextEvent, decodeSave, doPremiumAction, encodeSave, newLife, playYear } from "../src/engine.ts";
+import { advanceToNextEvent, decodeSave, doLifeActivity, doPremiumAction, encodeSave, newLife, playYear } from "../src/engine.ts";
+import { healthCareActivities } from "../src/lifeCare.ts";
 import {
   applyVampire, closeVampire, isTurned, turnedVampireDeath, vampireAgeRisk, vampireAppearanceAge, vampireDeath,
   vampirePersonActions, vampireRisk, vampireView,
@@ -162,6 +163,10 @@ test("a protected vampire life survives past 250 and its entire command history 
     take("lore");
     if (life.premium.vampire.reserve < 2) take("trade");
     if (life.age === 249) {
+      for (let step = 0; step < 2 && life.lifeSystems.medicalIssue; step++) {
+        assert.strictEqual(advanceToNextEvent(life), life);
+        life = doLifeActivity(life, healthCareActivities(life)[0].id);
+      }
       const accelerated = advanceToNextEvent(life, 10);
       assert.equal(accelerated.age, 250);
       assert.ok(accelerated.history.some(row => row.id === "premium-vampire-vampire.milestone.250"));

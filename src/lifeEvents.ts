@@ -143,8 +143,8 @@ export function yearlyMoment(s: GameState, cityEntry?: Memory | null): Memory | 
     }
     : {
       id: "local-walk", title: t("Свободен ден в града", "A day in town"),
-      text: t("Излезе без план. Разходката те отведе до едно познато място. " + landmark.bg + ".",
-        "You went out without a plan and wound up somewhere familiar. " + landmark.en + "."),
+      text: t("Излезе без план. Разходката те отведе до познато място — „" + landmark.bg + "“.",
+        "You went out without a plan and ended up by " + landmark.en + "."),
     };
   if (s.history.slice(-8).some(event => event.id === moment.id && event.city === s.city)) return null;
   return entry(s, moment);

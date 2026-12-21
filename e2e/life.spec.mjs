@@ -6,6 +6,7 @@ import { defaultAvatar } from "../src/avatar.ts";
 import { builtGameServer, sitePath } from "./serve-built-game.mjs";
 import { choose, doAction, doLifeActivity, doPathAction, getChoices, hasPendingStoryDecision, newChapterLife, newLife, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
 import { weddingDecision } from "../src/journalDecisions.ts";
+import { healthCareActivities } from "../src/lifeCare.ts";
 import { familyRoll } from "../src/fertilityModel.ts";
 import { startPregnancyPlay } from "../src/pregnancyTimeline.ts";
 import { getWorkDecision } from "../src/workplace.ts";
@@ -132,6 +133,7 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
   await expect(page.getByRole("heading", { name: "Bulgarity", exact: true })).toBeVisible();
   await expect(page).toHaveTitle("Bulgarity");
   await page.getByRole("button", { name: /^New life/ }).tap();
+  await expect(page.getByLabel("Birth city")).toHaveText("Random city");
   await page.getByLabel("Name", { exact: true }).fill("Eva Petrova");
   await page.getByLabel("Birth city").tap();
   const cities = page.getByRole("dialog", { name: "Choose a city" });
@@ -179,6 +181,92 @@ test("the standalone playtest can open without network access", async ({ page, c
   await page.getByRole("button", { name: "Switch to English" }).tap();
   await page.getByRole("button", { name: /^New life/ }).tap();
   await expect(page.getByLabel("Birth city")).toBeVisible();
+});
+
+test("Upcoming stops at first-grade enrollment and opens the right panel", async ({ page }) => {
+  let life = startCareerLife(newLife(108, null, "varna"));
+  while (life.age < 6) life = playYear(life);
+  for (let step = 0; step < 2 && life.lifeSystems.medicalIssue; step++) life = doLifeActivity(life, healthCareActivities(life)[0].id);
+  await page.addInitScript(saved => {
+    localStorage.setItem("bglife.language", "en");
+    localStorage.setItem("bglife.journal.v1", saved);
+  }, serialize({ life, album: [] }));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await page.getByRole("button", { name: /^Continue/ }).tap();
+  await page.getByTestId("open-agenda").tap();
+  await page.getByTestId("agenda-advance").tap();
+  await expect(page.getByRole("heading", { name: "First-grade enrollment" })).toBeVisible();
+  await expect(page.getByTestId("agenda-advance")).toBeDisabled();
+  await page.getByRole("button", { name: "Open education", exact: true }).tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^7(?!\d)/);
+  await expect(page.locator('.career-view[data-panel="education"]')).toBeVisible();
+});
+
+test("the hospital takes the same case from symptoms through treatment to a saved recovery", async ({ page }) => {
+  let life = startCareerLife(newLife(0, null, "sofia"));
+  while (life.age < 5) life = playYear(life);
+  expect(life.lifeSystems.healthCondition?.id).toBe("infection");
+  await page.addInitScript(saved => {
+    localStorage.setItem("bglife.language", "en");
+    if (!localStorage.getItem("bglife.journal.v1")) localStorage.setItem("bglife.journal.v1", saved);
+  }, serialize({ life, album: [] }));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const resume = page.getByRole("button", { name: /^Continue/ });
+  await resume.tap();
+  const health = page.getByTestId("health-care-alert");
+  await expect(health).toContainText("Fever and low energy");
+  await health.getByRole("button", { name: "Hospital" }).tap();
+  await expect(page.locator('[data-activity-id="hospital.treatment"]')).toHaveCount(0);
+  await page.locator('[data-activity-id="hospital.clinic"]').tap();
+  await page.locator('[data-activity-confirm="hospital.clinic"]').tap();
+  await expect(page.getByText(/assessment identified Infection/)).toBeVisible();
+  await page.getByRole("button", { name: "Back to activities" }).tap();
+  await page.locator('[data-activity-id="hospital.treatment"]').tap();
+  await page.locator('[data-activity-confirm="hospital.treatment"]').tap();
+  await expect(page.getByText(/Recovery is underway/)).toBeVisible();
+  await page.reload();
+  await resume.tap();
+  await expect(health).toHaveCount(0);
+  await page.getByTestId("advance").tap();
+  await expect(page.locator('[data-life-year="6"]')).toContainText("The journal records your recovery.");
+});
+
+test("four Career tabs keep whole words visible at 320 pixels in both languages", async ({ page }) => {
+  let life = startCareerLife(newLife(108, null, "sofia"));
+  while (life.age < 19) life = playYear(life);
+  await page.addInitScript(saved => {
+    localStorage.setItem("bglife.language", "en");
+    localStorage.setItem("bglife.journal.v1", saved);
+  }, serialize({ life, album: [] }));
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await page.getByRole("button", { name: /^Continue/ }).tap();
+  await page.locator('[data-tab="career"]').tap();
+  const tabs = page.locator(".career-panel-tabs button");
+  await expect(tabs).toHaveCount(4);
+  const checkLabels = async () => {
+    const box = await tabs.evaluateAll(items => items.map(button => {
+      const { top } = button.getBoundingClientRect();
+      const label = button.querySelector("span");
+      const text = label.firstChild;
+      const splitsWord = [...text.textContent.matchAll(/\S+/g)].some(match => {
+        const range = document.createRange();
+        range.setStart(text, match.index);
+        range.setEnd(text, match.index + match[0].length);
+        return range.getClientRects().length > 1;
+      });
+      return { top, splitsWord, clipped: label.scrollWidth > label.clientWidth };
+    }));
+    expect(new Set(box.map(tab => tab.top)).size).toBe(2);
+    expect(box.every(tab => !tab.splitsWord && !tab.clipped)).toBe(true);
+  };
+  await checkLabels();
+  await page.getByTestId("language").tap();
+  await expect(page.locator("html")).toHaveAttribute("lang", "bg");
+  await checkLabels();
 });
 
 test("intimacy can repeat and a confirmed pregnancy changes Play until the birth", async ({ page }) => {
@@ -374,6 +462,13 @@ test("Career and Work have separate screens and workplace decisions go to the jo
   const work = page.getByTestId("workplace");
   await expect(work.getByRole("heading", { name: "Shop assistant" })).toBeVisible();
   await expect(work.getByRole("heading", { name: "Vacancies · Sofia" })).toHaveCount(0);
+  await expect(work.getByTestId("work-growth").getByRole("heading", { name: "Career development" })).toBeVisible();
+  await work.getByText("Employment contract", { exact: true }).tap();
+  await work.getByRole("button", { name: "Resign", exact: true }).tap();
+  const review = page.getByRole("dialog", { name: "Resign" });
+  await expect(review).toContainText("You keep the service you already earned.");
+  await review.getByRole("button", { name: "Cancel", exact: true }).tap();
+  await expect(work.getByRole("heading", { name: "Shop assistant" })).toBeVisible();
   await expect(work.locator("[data-work-contact]")).toHaveCount(3);
   await work.locator('[data-work-contact="boss"] button').first().tap();
   await work.getByRole("button", { name: "Ask for feedback" }).tap();

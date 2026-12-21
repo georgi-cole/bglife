@@ -213,9 +213,35 @@ export const workScenarios: WorkScenario[] = [
       task(t("Отдай заслуженото на колегата", "Give your coworker credit"), t("Казах чия беше идеята. Колегата оцени, че го споменах.", "I said whose idea it was, and my coworker appreciated the recognition."), { contact: "colleague-1", relationship: 10, stats: { influence: 1 } }),
       task(t("Приеми похвалата", "Accept the praise"), t("Приех похвалата. Колегата остана настрана след срещата.", "I accepted the praise. My coworker kept their distance after the meeting."), { performance: 5, contact: "colleague-1", relationship: -9 }),
     ]),
-  scenario("new-teammate", t("Първа седмица в екипа", "First week on the team"),
+  scenario("new-teammate", t("Първата седмица на новия колега", "Your new coworker’s first week"),
     t("Нов колега има нужда от помощ, а твоята задача е със срок до края на деня.", "A new coworker needs help, and your own assignment is due by the end of the day."), [
       task(t("Отдели време да помогнеш", "Make time to help"), t("Помогнах на новия колега и довърших задачата си в последния момент.", "I helped the new coworker and finished my own work just in time."), { performance: 3, contact: "colleague-2", relationship: 9, stats: { joy: 1 } }),
       task(t("Довърши задачата си навреме", "Finish your own assignment on time"), t("Предадох задачата рано. Друг колега пое въвеждането.", "I handed my work in early. Another coworker took over the onboarding."), { performance: 7 }),
     ]),
 ];
+
+export const promotionScenarios = {
+  specialist: scenario("repeat-commission", t("Потърсиха те отново", "They asked for you again"),
+    t("Заради предишната ти работа клиентът иска пак да се заемеш лично. Срокът е кратък. Можеш да поемеш допълнителната поръчка или да подготвиш колега да я довърши.",
+      "A client asked for you after your earlier work. The turnaround is tight. You can take the extra assignment yourself or help a coworker finish it."), [
+      task(t("Поеми поръчката за 90 €", "Take the assignment for €90"),
+        t("Клиентът получи поръчката навреме. Прибра 90 € и отложи плановете си за вечерта.", "The client got the work on time. You earned €90 and moved your evening plans."),
+        { cash: 9000, performance: 6, contact: "boss", relationship: 4, stats: { joy: -3 } }),
+      task(t("Предай задачата на колега", "Hand the assignment to a coworker"),
+        t("Показа на колегата какво очаква клиентът. След приемането клиентът записа и неговия телефон.",
+          "You showed your coworker what the client expected. After the work was accepted, the client took their number too."),
+        { performance: 3, contact: "colleague-1", relationship: 10, stats: { influence: 3 } }),
+    ]),
+  mentor: scenario("the-colleague-leads", t("Колега поема инициативата", "A coworker takes the lead"),
+    t("Колега, когото обучи, предлага промяна в начина на работа. На срещата очакват ти да говориш. Той вече е подготвил пример.",
+      "Someone you trained has an idea for changing how the team works. Everyone expects you to speak at the meeting. Your coworker has already prepared an example."), [
+      task(t("Дай думата на колегата", "Let your coworker present"),
+        t("Седна до колегата и остави той да отговаря. Екипът прие да пробва идеята му през следващия месец.",
+          "You sat beside your coworker and let them take the questions. The team agreed to try their idea for a month."),
+        { performance: 4, contact: "colleague-1", relationship: 13, stats: { influence: 3, joy: 2 } }),
+      task(t("Подгответе общо представяне", "Present it together"),
+        t("Ти обясни условията, а колегата показа примера. Ръководителят поиска да запишете новия ред с двете имена.",
+          "You explained the constraints and your coworker showed the example. Your supervisor asked you to write up the new procedure with both names on it."),
+        { performance: 8, contact: "boss", relationship: 6, stats: { brains: 2 } }),
+    ]),
+};

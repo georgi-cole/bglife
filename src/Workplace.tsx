@@ -31,7 +31,8 @@ export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics }: {
   const publicRole = activePoliticalOffice(s);
   const [openPerson, setOpenPerson] = useState<string | null>(null);
   const last = s.history.at(-1);
-  const feedback = last?.age === s.age && !last.decision && (last.id.startsWith("workplace.") || /^special\.[^.]+\.work\./.test(last.id) || ["work.raise", "work.leave"].includes(last.id)) ? last : null;
+  const feedback = last?.age === s.age && (!last.decision || last.id.includes(".growth."))
+    && (last.id.startsWith("workplace.") || /^special\.[^.]+\.work\./.test(last.id) || ["work.raise", "work.leave"].includes(last.id)) ? last : null;
   const track = { s, l, onAction };
   return <section className="career-view workplace-view" data-panel="work" data-testid="workplace" aria-labelledby="workplace-title">
     <header className="career-heading">
@@ -54,7 +55,7 @@ export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics }: {
       <section className="career-card workplace-contract">
         <div className="workplace-role">
           <span className="workplace-emblem"><Icon name="bag" size={23}/></span>
-          <div><h2>{work.job.title[l]}</h2><p>{work.job.employer[l]}</p></div>
+          <div><h2>{work.title[l]}</h2><p>{work.job.employer[l]}</p></div>
         </div>
         <div className="workplace-facts">
           <span>{t("Нетно / месец", "Take-home / month")} <strong>{money(netMonthly(work.contract.gross), l)}</strong></span>
@@ -100,6 +101,11 @@ export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics }: {
         <h2>{t("Задачи", "Tasks")}</h2>
         <Actions {...track} items={work.tasks}/>
       </section>}
+      <section className="career-card" data-testid="work-growth">
+        <h2>{t("Следваща стъпка", "Career development")}</h2>
+        <p>{work.growth.detail[l]}</p>
+        <Actions {...track} items={work.growth.actions}/>
+      </section>
       <details className="career-card career-fold workplace-contract-details">
         <summary><strong>{t("Трудов договор", "Employment contract")}</strong><Icon name="down" size={16}/></summary>
         <div className="career-fold-content">

@@ -144,6 +144,10 @@ summary::-webkit-details-marker { display: none; }
 .primary-button:hover { background: var(--coral-strong); }
 .secondary-button:hover { background: #4b383c; }
 .ending-actions, .dialog-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.ending-moments { list-style: none; margin: .8rem 0 1rem; padding: 0; display: grid; gap: .65rem; }
+.ending-moments li { display: grid; gap: .18rem; padding-left: .6rem; border-left: 2px solid var(--rule); }
+.ending-moments small { color: var(--secondary); }
+.journal-health-alert[data-guidance] { align-items: flex-start; flex-wrap: wrap; margin-bottom: .6rem; }
 .journal-links { display: flex; flex-wrap: wrap; gap: .45rem; }
 .journal-links .secondary-button { min-height: 2.75rem; font-size: .82rem; }
 .journal-health-alert { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .63rem .72rem; border: 1px solid #746247; border-radius: .74rem; background: #302a2c; }

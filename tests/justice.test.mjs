@@ -6,6 +6,7 @@ import {
 } from "../src/engine.ts";
 import { justiceView } from "../src/justice.ts";
 import { inCustody, recentConviction } from "../src/justiceState.ts";
+import { healthCareActivities } from "../src/lifeCare.ts";
 
 function atAge(seed, age) {
   let life = startCareerLife(newLife(seed, null, "sofia"));
@@ -54,9 +55,10 @@ test("a lie changes the chosen relationship while crime and contact selections o
 });
 
 test("an investigation can reopen two years later, stops fast-forward, and keeps the victim and case on reload", () => {
-  const offence = apply(atAge(3, 19), "offence.murder:friend");
+  let offence = apply(atAge(3, 19), "offence.murder:friend");
   assert.equal(offence.deceased.friend.cause, "homicide");
   assert.equal(offence.justice.case.stage, "investigation");
+  for (let step = 0; step < 2 && offence.lifeSystems.medicalIssue; step++) offence = doLifeActivity(offence, healthCareActivities(offence)[0].id);
   const arrest = advanceToNextEvent(roundTrip(offence));
   assert.equal(arrest.age, 21);
   assert.equal(arrest.justice.case.stage, "arrest");

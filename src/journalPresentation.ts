@@ -2,6 +2,7 @@ import type { Memory } from "./engine.ts";
 import { isJournalMilestone } from "./journalCopy.ts";
 
 const routineContact = /^contact-(work|study|relationship|retire)-/;
+const priorityEvents = /^(tuition-|school-resit-|work-end-|adoption-offer$|health-)/;
 
 export function presentJournalYear(yearEntries: readonly Memory[]) {
   const entries: Memory[] = [];
@@ -15,7 +16,8 @@ export function presentJournalYear(yearEntries: readonly Memory[]) {
       continue;
     }
     entries.push(entry);
-    const rank = entry.kind === "choice" || entry.decision ? 4
+    const rank = entry.kind === "end" || priorityEvents.test(entry.id) ? 5
+      : entry.kind === "choice" || entry.decision || entry.cityEvent?.id.startsWith("guest-") ? 4
       : isJournalMilestone(entry) ? 3
       : entry.cityEvent || entry.kind === "action" || entry.id.startsWith("childhood") ? 2 : 1;
     if (rank > priority) {

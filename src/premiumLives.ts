@@ -1,4 +1,4 @@
-import { continueLife, decodeSave, encodeSave, hasStartedLife, newLife, newProfileLife, startCareerLife, type GameState } from "./engine.ts";
+import { continueLife, decodeSave, encodeSave, hasPendingStoryDecision, hasStartedLife, newLife, newProfileLife, startCareerLife, type GameState } from "./engine.ts";
 import type { NewLifeDraft } from "./lifeProfile.ts";
 import { startFamilyDrama } from "./familyDrama.ts";
 import { startPregnancyPlay } from "./pregnancyTimeline.ts";
@@ -93,10 +93,11 @@ export function forkBirthdayChoices(session: Session): number[] {
   return ages;
 }
 
-type DecisionKind = "ritual" | "runoff" | "contract";
+type DecisionKind = "ritual" | "runoff" | "contract" | "spare-key";
 export type VipDecisionCheckpoint = { age: number; index: number; kind: DecisionKind };
 
 function pendingDecision(life: GameState, kind: DecisionKind): boolean {
+  if (kind === "spare-key") return life.sceneId === "spare-key" && hasPendingStoryDecision(life);
   if (kind === "ritual") return Boolean(life.premium?.vampire?.ritual);
   if (kind === "runoff") return life.premium?.politics?.campaign?.runoff !== undefined;
   return Boolean(life.premium?.actor?.offer);
@@ -154,6 +155,14 @@ export function forkDecisionChoices(session: Session): VipDecisionCheckpoint[] {
     }
   }
   const oldest = life.age - 5;
+  if (life.storyRoute && oldest <= 19 && life.age >= 19) {
+    if (!life.finished && pendingDecision(life, "spare-key")) add(life.age, life.commands.length, "spare-key");
+    else {
+      const index = birthdayIndex(life, 19);
+      const fork = index === null ? null : replayPrefix(life, index);
+      if (index !== null && fork && pendingDecision(fork, "spare-key")) add(19, index, "spare-key");
+    }
+  }
   const hasRecentChoices = life.commands.some(command => command.age >= oldest - 1 && decisionOpenedBy(command));
   if (!hasRecentChoices) return checkpoints;
   for (let position = life.commands.length - 1; position >= 0; position--) {

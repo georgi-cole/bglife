@@ -121,6 +121,7 @@ function VipLives({ navigation }: { navigation: Props["navigation"] }) {
     ritual: t("Нощен обет", "Midnight oath"),
     runoff: t("Балотаж", "Election runoff"),
     contract: t("Снимачна оферта", "Casting offer"),
+    "spare-key": t("Резервният ключ", "The spare key"),
   };
 
   return <>
@@ -169,7 +170,7 @@ function VipLives({ navigation }: { navigation: Props["navigation"] }) {
         </View>
         {birthdays.map(age => <Button key={age} label={ageLabel(age, language)} secondary disabled={saving} testID={"vip-fork-" + age}
           onPress={() => void fork(destination, current => forkLifeAtBirthday(current, age, destination))} />)}
-        {decisions.map(point => <Button key={point.index} label={decisionLabels[point.kind] + " · " + ageLabel(point.age, language)}
+        {decisions.map(point => <Button key={point.index + "-" + point.kind} label={decisionLabels[point.kind] + " · " + ageLabel(point.age, language)}
           secondary disabled={saving} testID={"vip-fork-point-" + point.index}
           onPress={() => void fork(destination, current => forkLifeAtCheckpoint(current, point.index, destination))} />)}
       </>}

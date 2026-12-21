@@ -3,7 +3,7 @@ import type { City, GameState, PersonId, Text } from "./engine.ts";
 import type { FamilyDrama } from "./familyDrama.ts";
 import type { Parenting } from "./separation.ts";
 import type { ContactWorld } from "./contactLives.ts";
-import type { HealthCondition } from "./lifeHealth.ts";
+import type { HealthCareCase, HealthCondition } from "./lifeHealth.ts";
 import { isKin, type KinId } from "./birthFamily.ts";
 import { talentBonus } from "./lifeProfile.ts";
 import type { AvatarPresentation } from "./avatar.ts";
@@ -40,6 +40,7 @@ export type ChildProfile = {
 export type LifeSystems = {
   medicalIssue: "routine" | "urgent" | null;
   healthCondition?: HealthCondition | null;
+  healthFollowUps?: HealthCareCase[];
   kinBonds?: Partial<Record<KinId, number>>;
   contacts?: ContactWorld;
   familyDrama?: FamilyDrama;
@@ -83,6 +84,7 @@ export type LifeActivityDefinition = {
   requires?: (s: GameState) => Text | null;
   update?: (s: GameState) => LifeSystems;
   resolvesMedicalIssue?: boolean;
+  medicalCare?: true;
   contact?: PeopleId;
   sameCity?: "always" | "new-actions";
   visible?: (s: GameState) => boolean;
@@ -145,7 +147,7 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
   const restriction = justiceRestriction(s);
   if (restriction && (hasCourtDecision(s) || (definition.category !== "bank" && definition.category !== "hospital"))) return restriction;
   const earlyActivity = definition.id === "gym.walk" || definition.id === "fun.child-play";
-  const care = definition.id === "hospital.clinic" || definition.id === "hospital.emergency";
+  const care = definition.medicalCare || definition.id === "hospital.clinic" || definition.id === "hospital.emergency";
   const specificAge = earlyActivity || (definition.contact && isKin(definition.contact)) ? 4
     : definition.contact || (definition.category === "hospital" && !care) ? 7
     : categoryAge[definition.category] ?? 0;

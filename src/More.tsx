@@ -1,5 +1,5 @@
 import { activityMoment } from "./activityMoments.ts";
-import { conditionLabel } from "./lifeHealth.ts";
+import { healthCareStatus } from "./lifeHealth.ts";
 import React, { useLayoutEffect, useRef, useState } from "react";
 import {
   annualBudget, getEstate, getLifeActivities, hasPendingStoryDecision, lifeHeirLabel, lifePartnerLabel,
@@ -77,18 +77,17 @@ function CategoryIcon({ category, size = 20 }: { category: Category; size?: numb
 }
 
 function CategoryStatus({ life, category, l }: { life: GameState; category: LifeActivityCategory; l: Language }) {
-  const { bank, family, legacy, medicalIssue, healthCondition, pets, social } = life.lifeSystems;
+  const { bank, family, legacy, pets, social } = life.lifeSystems;
   const t = (bg: string, en: string) => copy(l, bg, en);
   let fields: { label: string; value: string | number }[];
 
   switch (category) {
-    case "hospital":
-      fields = [{ label: t("Състояние","Condition"), value: medicalIssue === "urgent"
-        ? t("Спешен случай в играта","In-game emergency")
-        : medicalIssue === "routine" ? t("Нужен е преглед","Checkup needed")
-        : healthCondition ? t("Под наблюдение","Under monitoring") : t("Няма активен проблем","No active concern") }];
-      if (healthCondition) fields.push({ label: t("Здравословен проблем", "Health condition"), value: conditionLabel(healthCondition)[l] });
+    case "hospital": {
+      const health = healthCareStatus(life);
+      fields = [{ label: t("Състояние","Condition"), value: health?.title[l] ?? t("Няма активен проблем","No active concern") }];
+      if (health) fields.push({ label: t("Грижа", "Care"), value: health.detail[l] });
       break;
+    }
     case "pets": {
       const count = Number(pets.adopted) + Number(pets.rescued);
       fields = [{ label: t("Любимци","Pets at home"), value: count }];
@@ -185,6 +184,7 @@ function ActivityFeedback({ feedback, seed, onJournal, l }: { feedback: Memory; 
 const activityIcons: Record<string, IconName> = {
   "hospital.gp":"phone", "hospital.grandma":"home", "hospital.clinic":"plus", "hospital.emergency":"bolt",
   "hospital.therapy":"people", "hospital.psychiatrist":"journal", "hospital.eyes":"eye",
+  "hospital.treatment":"heart", "hospital.follow-up":"calendar",
   "gym.run":"shoes", "gym.hiit":"bolt", "gym.crossfit":"people",
   "holidays.weekend":"bag", "holidays.picnic":"food", "holidays.local":"pin", "holidays.abroad":"flight",
   "aesthetics.hair":"scissors", "aesthetics.massage":"leaf", "aesthetics.facial":"sparkle",
@@ -390,7 +390,7 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
       <span className="activity-category-copy"><strong>{child.title[l]}</strong><small>{child.id === "adoption" ? adoptionStatus(life)?.[l] ?? child.clue[l] : child.clue[l]}</small></span>
       <Icon name="next" size={16}/>
     </button>}
-    {!life.finished && hasPendingStoryDecision(life) && onJournal && <div className="activity-unlock">
+    {!life.finished && hasPendingStoryDecision(life) && onJournal && category.id !== "hospital" && <div className="activity-unlock">
       <span>{t("Първо вземи решението за тази година.", "Make this year’s story decision to unlock activities.")}</span>
       <button type="button" onClick={onJournal}>{t("Към решението", "Go to decision")}<Icon name="right" size={15} /></button>
     </div>}

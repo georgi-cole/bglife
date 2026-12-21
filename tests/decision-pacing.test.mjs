@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
-import { advance, advanceToNextEvent, decodeSave, doAction, encodeSave, newChapterLife, newProfileLife, skipDecision, startCareerLife } from "../src/engine.ts";
+import { advance, advanceToNextEvent, decodeSave, doAction, doLifeActivity, encodeSave, newChapterLife, newProfileLife, skipDecision, startCareerLife } from "../src/engine.ts";
 import { childhoodDecision, familyDecision, journalPrompt } from "../src/journalDecisions.ts";
+import { healthCareActivities } from "../src/lifeCare.ts";
 
 function newborn(seed, city = "tryavna") {
   return startCareerLife(newProfileLife({
@@ -15,7 +16,13 @@ test("a childhood choice appears once by the fifth birthday and survives a resta
   const openingAges = new Set();
   const openingTitles = new Set();
   for (let seed = 0; seed < 40; seed += 1) {
-    const child = advanceToNextEvent(newborn(seed, seed % 2 === 0 ? "tryavna" : "sofia"), 5);
+    let child = advanceToNextEvent(newborn(seed, seed % 2 === 0 ? "tryavna" : "sofia"), 5);
+    while (child.lifeSystems.medicalIssue && !childhoodDecision(child) && child.age < 5 && !child.finished) {
+      assert.strictEqual(advanceToNextEvent(child), child);
+      const afterCare = doLifeActivity(child, healthCareActivities(child)[0].id);
+      assert.notEqual(afterCare, child);
+      child = advanceToNextEvent(afterCare, 5 - child.age);
+    }
     if (child.finished) continue;
     const prompt = childhoodDecision(child);
     assert.ok(prompt, "childhood decision for seed " + seed);

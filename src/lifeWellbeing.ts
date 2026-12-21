@@ -1,6 +1,6 @@
 import type { GameState, Option, Text } from "./engine.ts";
 import { applyStats, boundStat, type LifeStats, type LifeSystems, type StatDelta } from "./lifeActivities.ts";
-import { ageHealth } from "./lifeHealth.ts";
+import { ageHealth, ageHealthCare } from "./lifeHealth.ts";
 import { studying } from "./lifePath.ts";
 import { newChildProfile } from "./peopleIdentity.ts";
 
@@ -26,7 +26,7 @@ export function storyStats(s: GameState, result: GameState, option: Option, kind
   });
 }
 
-export function settleWellbeing(s: GameState, bank: LifeSystems["bank"], unpaidCare: boolean, unpaidDebt: boolean, closingChapter: boolean) {
+export function settleWellbeing(s: GameState, bank: LifeSystems["bank"], unpaidCare: boolean, unpaidDebt: boolean, closingChapter: boolean, careRules?: 1) {
   const notes: Text[] = [];
   const full = s.lifespanStart !== null;
   const used = s.usedActions;
@@ -34,7 +34,7 @@ export function settleWellbeing(s: GameState, bank: LifeSystems["bank"], unpaidC
   const influenceActivity = used.some(id => /^(social\.|fun\.|family\.)/.test(id));
   const familyActivity = used.some(id => id.startsWith("family."));
   const petActivity = used.some(id => id.startsWith("pets."));
-  const agedHealth = full ? ageHealth(s, active, closingChapter) : null;
+  const agedHealth = full ? (careRules ? ageHealthCare : ageHealth)(s, active, closingChapter) : null;
   const wellbeing: StatDelta = {
     health: agedHealth?.health ?? (active ? 1 : -1),
     looks: full && s.age >= 85 ? -1 : s.age < 20 ? 1 : s.age > 22 ? -1 : 0,
@@ -82,6 +82,7 @@ export function settleWellbeing(s: GameState, bank: LifeSystems["bank"], unpaidC
     lifeSystems: {
       ...s.lifeSystems, bank, medicalIssue: issue,
       ...(agedHealth && { healthCondition: agedHealth.condition ?? null }),
+      ...(agedHealth?.followUps && { healthFollowUps: agedHealth.followUps }),
       family: {
         ...family, bond: boundStat(family.bond + bondChange), children, expecting: false,
         childProfiles: birth

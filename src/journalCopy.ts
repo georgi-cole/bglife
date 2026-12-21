@@ -103,7 +103,7 @@ const milestoneIds = new Set([
 ]);
 const milestonePrefixes = [
   "loss-", "caregiver-", "health-", "pregnancy-", "life.study.", "life.work.", "bank.mortgage.",
-  "school.enroll.", "school-diploma-", "university.enroll.", "degree-", "work.accept.", "work-end-", "scholarship-",
+  "school.enroll.", "school-diploma-", "school-resit-", "university.enroll.", "degree-", "work.accept.", "work.switch.", "work-end-", "scholarship-", "tuition-",
 ];
 
 export function isJournalMilestone(event: Memory): boolean {
@@ -317,6 +317,7 @@ function personLine(event: Memory, l: Language, contactOverride?: string): strin
 
 export function journalLine(event: Memory, l: Language, family?: BirthFamily | null): string {
   const original = event.text[l];
+  if (event.medicalCare) return original;
   const town = cities[event.city].name.en;
   if (event.id === "birth" && event.age === 0) return original;
   if (event.id.startsWith("loss-")) {

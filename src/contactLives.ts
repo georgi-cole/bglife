@@ -60,7 +60,9 @@ function eligibility(s: GameState): PeopleId[] {
 
 function contactName(s: GameState, id: PeopleId): Text {
   const name = personName(s, id);
-  return t(name.bg.split(" ")[0], name.en.split(" ")[0]);
+  const first = name.bg.split(" ")[0];
+  const duplicate = eligibility(s).some(other => other !== id && personName(s, other).bg.split(" ")[0] === first);
+  return duplicate ? name : t(first, name.en.split(" ")[0]);
 }
 
 function namedRelative(s: GameState, owner: PeopleId, id: KinId, role: KinRole, age: number): Relative {
