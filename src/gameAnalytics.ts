@@ -1,5 +1,4 @@
-const PROJECT_URL = "https://mavxfpzxfypawmeepqcz.supabase.co";
-const PUBLISHABLE_KEY = "sb_publishable_xpZBPOl4HJzhI00Q9hjbTQ_8KXWg2Hs";
+import { supabaseUrl as PROJECT_URL, supabasePublishableKey as PUBLISHABLE_KEY } from "./supabaseConfig.ts";
 const CONSENT_KEY = "bglife.analytics.consent.v1";
 const INSTALL_KEY = "bglife.analytics.install.v1";
 const FIRST_OPEN_KEY = "bglife.analytics.first-open.v1";

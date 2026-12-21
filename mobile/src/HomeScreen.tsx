@@ -2,11 +2,12 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { useFocusEffect, useIsFocused } from "@react-navigation/native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { Canvas, Fill, LinearGradient, vec } from "@shopify/react-native-skia";
-import { Image, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
+import { Image, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { gameName } from "../../src/brand.ts";
 import { hasStartedLife } from "../../src/engine.ts";
 import { getLifeAvatarLook } from "../../src/premiumLooks.ts";
+import { guideCopy } from "../../src/howToPlayCopy.ts";
 import { Avatar } from "./Avatar";
 import { type Screens, useGame } from "./game";
 import { ageLabel, color, Flag, labels, lifeName, town, translation } from "./ui";
@@ -20,7 +21,7 @@ const scenes = [
 ];
 
 export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home">) {
-  const { session, language, notice, dismissNotice, premiumOwned } = useGame();
+  const { account, session, language, notice, dismissNotice, premiumOwned } = useGame();
   const life = session.life;
   const hasLife = hasStartedLife(life);
   const look = useMemo(() => getLifeAvatarLook(life), [life]);
@@ -96,6 +97,11 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
             {premiumOwned.includes("vip") && <HomeShortcut label={t("Животи", "Lives")} onPress={() => navigation.navigate("Premium", { id: "vip" })} />}
             <HomeShortcut testID="open-settings" label={text.settings} onPress={() => navigation.navigate("Settings")} />
           </View>
+          {Platform.OS === "ios" && <View style={styles.shortcuts}>
+            <HomeShortcut testID="open-guide" label={guideCopy.title[language]} onPress={() => navigation.navigate("Guide")} />
+            <HomeShortcut testID="open-account" label={account.user ? t("Акаунт", "Account") : t("Вход", "Sign in")}
+              onPress={() => navigation.navigate("Account")} />
+          </View>}
         </ScrollView>
       </SafeAreaView>
     </View>

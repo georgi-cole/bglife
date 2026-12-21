@@ -1,0 +1,38 @@
+appId: ${APP_ID}
+---
+- scrollUntilVisible:
+    element:
+      id: open-guide
+    direction: DOWN
+- tapOn:
+    id: open-guide
+- assertVisible:
+    id: how-to-play-screen
+- assertVisible:
+    id: guide-sample-entry
+    text: '.*Родих се в Пловдив.*'
+- tapOn:
+    id: guide-advance
+- assertVisible:
+    id: guide-sample-entry
+    text: '.*Казах първата си дума.*'
+- tapOn:
+    id: guide-go-back
+- scrollUntilVisible:
+    element:
+      id: open-account
+    direction: DOWN
+- tapOn:
+    id: open-account
+- assertVisible:
+    id: account-email
+- assertVisible:
+    id: account-password
+- tapOn:
+    id: account-toggle-registration
+- assertVisible:
+    text: 'Нов акаунт'
+- tapOn:
+    id: account-go-back
+- assertVisible:
+    id: home-screen

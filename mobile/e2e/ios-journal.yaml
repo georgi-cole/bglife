@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+---
+- assertVisible:
+    id: journal-stats
+    below:
+      id: advance-year
