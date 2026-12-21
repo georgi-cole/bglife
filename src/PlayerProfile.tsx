@@ -109,7 +109,8 @@ function FamilyTree({ life, l, tree }: { life: GameState; l: Language; tree: Ret
     {chronicle.length > 0 && <details className="tree-extended">
       <summary><Icon name="journal" size={16}/><strong>{copy(l, "Семейна хроника", "Family chronicle")}</strong><Icon name="down" size={15}/></summary>
       <ol className="tree-chronicle">{chronicle.map(entry => <li key={entry.id}>
-        <small>{entry.age === null ? copy(l, "Преди раждането", "Before birth") : ageLabel(entry.age, l)}</small>
+        <small>{entry.age === null ? copy(l, "Преди раждането", "Before birth")
+          : entry.age === 0 ? copy(l, "При раждането", "At birth") : ageLabel(entry.age, l)}</small>
         <strong>{entry.title[l]}</strong>
         <p>{entry.text[l]}</p>
       </li>)}</ol>

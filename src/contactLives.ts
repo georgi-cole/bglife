@@ -131,6 +131,7 @@ export function advanceContactLives(s: GameState, rules: ContactRules = 1): Game
   const parents = siblingParents(s);
   const caregiver = s.age < 18 ? currentCaregiver(s)?.id : undefined;
   const news: ContactNews[] = [];
+  const withName = (name: string) => (rules === 2 && /^[сз]/iu.test(name) ? " със " : " с ") + name;
 
   function isCloseFamily(id: PeopleId) {
     const relative = isKin(id) && getRelative(s, id);
@@ -247,8 +248,9 @@ export function advanceContactLives(s: GameState, rules: ContactRules = 1): Game
       }
       if (together && !relationship.married && s.age > relationship.since && draw(s, id, 0xcbe84130) < .25) {
         world.lives[id] = {...life, relationship: {...relationship, married: true}};
-        note("wedding", id, city, t(name.bg + " сключи брак с " + contactName(updated, relationship.partner).bg + ".",
-          name.en + " married " + contactName(updated, relationship.partner).en + "."), [id, relationship.partner]);
+        const other = contactName(updated, relationship.partner);
+        note("wedding", id, city, t(name.bg + " сключи брак" + withName(other.bg) + ".",
+          name.en + " married " + other.en + "."), [id, relationship.partner]);
         continue;
       }
       if (together && s.age > relationship.since && !["grandchild","niece-nephew","contact-child"].includes(relative?.role ?? "")
@@ -261,7 +263,7 @@ export function advanceContactLives(s: GameState, rules: ContactRules = 1): Game
         const other = namedRelative(updated, id, partnerId, "contact-partner", partnerAge, rules);
         world.relatives.push(other);
         world.lives[id] = {...life, relationship: { partner: other.id, since: s.age }};
-        note("relationship", id, city, t(name.bg + " започна връзка с " + other.name.bg.split(" ")[0] + ".",
+        note("relationship", id, city, t(name.bg + " започна връзка" + withName(other.name.bg.split(" ")[0]) + ".",
           name.en + " started seeing " + other.name.en.split(" ")[0] + "."), [id, other.id]);
         continue;
       }
