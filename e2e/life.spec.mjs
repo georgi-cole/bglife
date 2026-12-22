@@ -8,6 +8,7 @@ import { choose, decodeSave, doAction, doLifeActivity, doPathAction, encodeSave,
 import { playYearWithEmergencyCare as playYear } from "../tests/play-year.mjs";
 import { weddingDecision } from "../src/journalDecisions.ts";
 import { healthCareActivities } from "../src/lifeCare.ts";
+import { healthCareStatus } from "../src/lifeHealth.ts";
 import { familyRoll } from "../src/fertilityModel.ts";
 import { startPregnancyPlay } from "../src/pregnancyTimeline.ts";
 import { getWorkDecision } from "../src/workplace.ts";
@@ -480,7 +481,7 @@ function beforeWorkDecision() {
     if (!life.path.work.job) continue;
     for (let year = 0; year < 4 && !life.finished; year++) {
       const next = playYear(life);
-      if (getWorkDecision(next)) return life;
+      if (getWorkDecision(next) && !healthCareStatus(life)?.urgent) return life;
       life = next;
     }
   }
