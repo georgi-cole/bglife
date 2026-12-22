@@ -7,6 +7,7 @@ import { pathText as t } from "./pathCatalog.ts";
 import { politicalEmploymentBlock } from "./politicalOffice.ts";
 import { promotionScenarios, workScenarios, workTrack, type WorkContactId, type WorkEffect } from "./workplaceContent.ts";
 import { hasWorkSample, workplaceTitle, workGrowthFor, workGrowthTitle, type WorkGrowth } from "./workplaceGrowth.ts";
+import { additionalWorkScenarios } from "./workplaceSituations.ts";
 
 export type WorkplaceProgress = {
   bonds: Partial<Record<WorkContactId, number>>;
@@ -201,29 +202,50 @@ export function workplaceView(s: GameState) {
   };
 }
 
+function roleScenarios(place: Workplace) {
+  return [place.track.scenario, ...additionalWorkScenarios[place.track.id]];
+}
+
 function scenarioPool(place: Workplace) {
   const promotion = place.contract.workplace?.growth;
-  return [place.track.scenario, ...workScenarios, ...(promotion?.level === 2 ? [promotionScenarios[promotion.route]] : [])];
+  return [...roleScenarios(place), ...workScenarios, ...(promotion?.level === 2 ? [promotionScenarios[promotion.route]] : [])];
 }
 
 export function drawWorkEvent(s: GameState): string | undefined {
   const place = workplaceContext(s);
-  if (!place || place.contract.tenure < 12 || s.age < 18) return;
+  if (!place || place.contract.tenure < 12 || s.age < 18 || s.finished) return;
   const previous = place.contract.workplace?.event;
-  const gap = previous ? s.age - previous.age : Math.floor(place.contract.tenure / 12);
-  if (previous && gap < 2) return;
+  const lastShown = new Map<string, number>();
+  let latestAge = previous?.age;
+  if (previous) lastShown.set(previous.id, previous.age);
+  for (const command of s.commands) {
+    if (command.kind !== "year" || !command.workEvent) continue;
+    const age = command.age + 1;
+    lastShown.set(command.workEvent, Math.max(lastShown.get(command.workEvent) ?? age, age));
+    latestAge = Math.max(latestAge ?? age, age);
+  }
+  const gap = latestAge === undefined ? Math.floor(place.contract.tenure / 12) : s.age - latestAge;
+  if (latestAge !== undefined && gap < 2) return;
   const promotion = place.contract.workplace?.growth;
   if (promotion?.level === 2 && s.age > promotion.startedAt) {
     const id = promotionScenarios[promotion.route].id;
-    const seen = s.commands.some(command => command.kind === "year" && command.age >= promotion.startedAt && command.workEvent === id);
-    if (!seen) return id;
+    if ((lastShown.get(id) ?? -1) <= promotion.startedAt) return id;
   }
   if (gap < 4 && pathRoll(s, "work-event." + place.key) >= .32) return;
-  if (!previous) return place.track.scenario.id;
-  const recent = new Set(s.commands.flatMap(command => command.kind === "year" && command.workEvent
-    && command.age + 1 >= place.contract.startedAt && s.age - command.age <= 8 ? [command.workEvent] : []));
-  const pool = [place.track.scenario, ...workScenarios].filter(scenario => scenario.id !== previous.id && !recent.has(scenario.id));
-  return pool[Math.floor(pathRoll(s, "work-event-choice." + place.key) * pool.length)]?.id;
+  const signature = place.track.scenario.id;
+  if (place.track.id !== "service" && !previous && !lastShown.has(signature)) return signature;
+  const role = roleScenarios(place).filter(item => place.contract.tenure >= (item.minTenure ?? 0));
+  const newForRole = role.filter(item => !lastShown.has(item.id));
+  const draw = pathRoll(s, "work-event-choice." + place.key);
+  if (newForRole.length) return newForRole[Math.floor(draw * newForRole.length)].id;
+  if (place.track.id !== "service") {
+    const newGeneral = workScenarios.filter(item => !lastShown.has(item.id));
+    if (newGeneral.length) return newGeneral[Math.floor(draw * newGeneral.length)].id;
+  }
+  const oldest = Math.min(...role.map(item => lastShown.get(item.id)!));
+  if (s.age - oldest < 12) return;
+  const returning = role.filter(item => lastShown.get(item.id) === oldest);
+  return returning[Math.floor(draw * returning.length)]?.id;
 }
 
 export function queueWorkEvent(s: GameState, id: string): GameState {
