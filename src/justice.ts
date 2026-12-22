@@ -401,6 +401,15 @@ function crimeSections(s: GameState): JusticeSection[] {
   const crimeTargets: JusticeTarget[] = [{ id: "stranger", label: t("Непознат човек", "A stranger") },
     ...targets(s, people.filter(id => (personAge(s, id) ?? 0) >= 18 && !(s.storyRoute && s.age < 26 && storyPeople.some(person => person === id))))];
   const minimum = (age: number) => s.age < age ? t("Достъпно от " + age + " г.", "Available from age " + age + ".") : undefined;
+  const offences: JusticeAction[] = playableOffences.map(offence => {
+    const rule = offenceRules[offence];
+    return { id: "offence." + offence, label: rule.title, detail: rule.detail, confirm: true,
+      ...(offence === "murder" && { targets: crimeTargets }),
+      blocked: minimum(rule.minAge) ?? (stateOf(s).case
+        ? t("Вече има започнало разследване.", "An investigation is already open.")
+        : used(s, "offence.") ? onceThisYear : undefined),
+      run: target => commitOffence(s, offence, target) };
+  });
   return [
     { title: t("Доверие", "Trust"), actions: [
       { id: "lie", label: t("Излъжи познат", "Lie to someone you know"), targets: lieTargets,
@@ -409,15 +418,8 @@ function crimeSections(s: GameState): JusticeSection[] {
           ? t("Нямаш познати в града.", "You have no contacts in this city.") : undefined),
         run: target => tellLie(s, target as PeopleId) },
     ] },
-    { title: t("Престъпни деяния", "Offences"), actions: playableOffences.map(offence => {
-      const rule = offenceRules[offence];
-      return { id: "offence." + offence, label: rule.title, detail: rule.detail, confirm: true,
-        ...(offence === "murder" && { targets: crimeTargets }),
-        blocked: minimum(rule.minAge) ?? (stateOf(s).case
-          ? t("Вече има започнало разследване.", "An investigation is already open.")
-          : used(s, "offence.") ? onceThisYear : undefined),
-        run: target => commitOffence(s, offence, target) };
-    }) },
+    { title: t("Имуществени престъпления", "Property offences"), actions: offences.filter(option => option.id !== "offence.murder") },
+    { title: t("Престъпления срещу личността", "Offences against a person"), actions: offences.filter(option => option.id === "offence.murder") },
   ];
 }
 
@@ -444,12 +446,15 @@ export function applyJusticeAction(s: GameState, input: string): GameState {
 
 export function justiceView(s: GameState) {
   const { case: trial, custody, supervision, convictions, owed } = stateOf(s);
-  const subtitle = hasCourtDecision(s) && trial ? chargeTitle(trial)
+  const subtitle = trial ? chargeTitle(trial)
     : custody ? t("Остават " + yearsText(custody.total - custody.served).bg,
       yearsText(custody.total - custody.served).en + " remaining") : undefined;
   const status = custody ? t("Изтърпени " + yearsText(custody.served).bg + " от " + yearsText(custody.total).bg,
     "Served " + yearsText(custody.served).en + " of " + yearsText(custody.total).en)
-    : trial?.stage === "investigation" ? t("Разследване в ход", "Investigation pending") : undefined;
+    : trial?.stage === "investigation" ? t(
+      "Досъдебно производство. В „Дневник“ ще видиш дали ще бъде повдигнато обвинение.",
+      "Pre-trial investigation. The journal will show whether charges are filed.",
+    ) : undefined;
   const courtFine = trial?.stage === "verdict" ? sentenceFine(trial.ruling) : 0;
   const evidence = trial?.stage === "hearing" || trial?.stage === "defense"
     ? trial.evidence >= .72 ? t("Обвинението разполага със силни доказателства.", "The prosecution has strong evidence.")
@@ -463,7 +468,8 @@ export function justiceView(s: GameState) {
     remaining: yearsText(term.until - s.age),
   }));
   return {
-    title: justiceTitle(s), subtitle, status, receipt, terms, owed, courtFine, evidence,
+    title: trial?.stage === "investigation" && !custody ? t("Разследване", "Investigation") : justiceTitle(s),
+    subtitle, status, receipt, terms, owed, courtFine, evidence,
     restitution: trial?.stage === "verdict" && trial.ruling.kind !== "acquittal" ? trial.proceeds : 0,
     sections: justiceActions(s).map(group => ({ ...group, actions: group.actions.map(({ run: _run, ...option }) => option) })),
     convictions: convictions.slice().reverse().map(record => ({
@@ -481,4 +487,5 @@ export function justiceShortcut(s: GameState): Text | undefined {
     return t(title.bg + " · остават " + remaining.bg, title.en + " · " + remaining.en + " remaining");
   }
   if (s.justice?.supervision.length) return t("Виж срока на наказанието", "View time under supervision");
+  if (s.justice?.case?.stage === "investigation") return t("Виж разследването", "View investigation");
 }

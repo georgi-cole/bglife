@@ -167,6 +167,29 @@ test("football uses club divisions, a medical clearance, a contract and real sea
   assert.ok(result.rank >= 1 && result.rank <= result.field);
   assert.ok(result.appearances > 0);
   replay(life);
+  life = act(act(life, "special.athlete.work.leave"), "special.athlete.retire");
+  assert.equal(life.path.special.sport.retired, true);
+  assert.equal(doPathAction(life, "special.athlete.train"), life);
+  const prepared = life.path.special.sport.skills.football;
+  life = act(life, "special.athlete.resume");
+  assert.equal(life.path.special.sport.retired, false);
+  assert.equal(life.path.special.sport.skills.football, prepared);
+  assert.equal(life.path.special.sport.seasons, 1);
+  assert.ok(specialCareerView(life, "athlete").cards.some(card => card.id === "levski"));
+  replay(life);
+});
+
+test("a creator can pause and return without opening a new channel", () => {
+  let life = act(toAge(newCareerLife(1), 19), "special.creator.open.youtube");
+  life = act(life, "special.creator.publish.long");
+  const followers = life.path.special.channel.followers;
+  life = act(life, "special.creator.pause");
+  assert.equal(doPathAction(life, "special.creator.publish.short"), life);
+  life = act(life, "special.creator.resume");
+  life = act(life, "special.creator.publish.short");
+  assert.ok(life.path.special.channel.followers > followers);
+  assert.equal(life.path.special.channel.platform, "youtube");
+  replay(life);
 });
 
 test("a special career prompt can be chosen or skipped once and replays cleanly", () => {

@@ -14,6 +14,15 @@ export type RelationshipProgress = {
   usesCondom: boolean | null;
 };
 
+export function relationshipDuration(s: GameState): Text | null {
+  const { partner, relationship } = s.lifeSystems.family;
+  if (!partner || !relationship || s.deceased[partner]) return null;
+  const years = s.age - relationship.startedAt;
+  if (years < 1) return t("Заедно отскоро", "Recently together");
+  if (years === 1) return t("Заедно от 1 година", "Together for 1 year");
+  return t("Заедно от " + years + " години", "Together for " + years + " years");
+}
+
 export function trackRelationship(s: GameState, systems: LifeSystems, action: string): LifeSystems {
   const { family } = systems;
   const previous = s.lifeSystems.family;

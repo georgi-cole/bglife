@@ -208,7 +208,7 @@ function personLine(event: Memory, l: Language, contactOverride?: string): strin
         : "I gave " + contact + " " + lowerInitial(option) + ".";
       break;
     case "give-money":
-      if (/^\d+$/.test(choice) && option) return l === "bg" ? "Дадох " + option + " на " + contact + "."
+      if (/^(?:custom-)?\d+$/.test(choice) && option) return l === "bg" ? "Дадох " + option + " на " + contact + "."
         : "I gave " + contact + " " + option + ".";
       if (choice === "billa-voucher") return l === "bg" ? "Дадох ваучер за BILLA на " + contact + "."
         : "I gave " + contact + " a BILLA voucher.";

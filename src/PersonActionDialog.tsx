@@ -1,10 +1,11 @@
-import {useLayoutEffect,useRef} from "react";
+import {useLayoutEffect,useRef,useState} from "react";
 import {activityMoment} from "./activityMoments.ts";
 import {getAvatarLook} from "./avatar.ts";
 import {AvatarPortrait} from "./AvatarPortrait.tsx";
 import {getPersonActivities,type GameState,type LifeActivityOption,type Memory,type Text} from "./engine.ts";
 import {familyActivityLine,journalLine} from "./journalCopy.ts";
-import type {ActivityBranch} from "./lifeActivities.ts";
+import {getLifeActivityDefinition,lifeActivityOption,type ActivityBranch} from "./lifeActivities.ts";
+import {customGiftId,giftAmount} from "./peopleMoney.ts";
 import {personAge,personAvatarTraits,personName,type PeopleId} from "./peopleIdentity.ts";
 import type {Language} from "./session.ts";
 import {Icon,NavigationButton,copy,money} from "./ui.tsx";
@@ -35,10 +36,14 @@ export function PersonActionDialog({flow,life,l,onClose,onChoose}: {
   flow:PersonActionFlow;life:GameState;l:Language;onClose:()=>void;onChoose:(id:string)=>void;
 }) {
   const ref=useRef<HTMLDialogElement>(null),heading=useRef<HTMLHeadingElement>(null);
+  const [gift,setGift]=useState("");
   const t=(bg:string,en:string)=>copy(l,bg,en);
   const options=!flow.outcome&&life.seed===flow.seed&&life.age===flow.age
     ?getPersonActivities(life,flow.contact).filter(option=>flow.ids.includes(option.id)):[];
   const confirmation=options.length===1&&options[0].confirm?options[0]:null;
+  const cents=options.length>0&&flow.branch?.id==="give-money"?giftAmount(gift):null;
+  const giftDefinition=cents===null?undefined:getLifeActivityDefinition(customGiftId(flow.contact,cents));
+  const giftOption=giftDefinition&&lifeActivityOption(life,giftDefinition);
   const stage=flow.outcome?"outcome":confirmation?"confirm":"choose";
   const title=flow.outcome?.title[l]??confirmation?.label[l]??flow.branch?.label[l]??t("Действие","Activity");
   const contact=personName(life,flow.contact)[l];
@@ -85,7 +90,18 @@ export function PersonActionDialog({flow,life,l,onClose,onChoose}: {
             {option.blocked&&<small className="person-dialog-lock">{option.blocked[l]}</small>}
           </span>
           <span className="person-option-arrow"><Icon name={option.blocked?"key":"next"} size={16}/></span>
-        </button>)}</div>:<p className="person-dialog-lock">{t("Вариантите вече не са достъпни.","These choices are no longer available.")}</p>)}
+        </button>)}
+        {flow.branch?.id==="give-money" && <div className="person-custom-gift">
+          <label htmlFor="person-gift-amount">{t("Друга сума в евро","Custom amount in euros")}</label>
+          <input id="person-gift-amount" value={gift} onChange={event=>setGift(event.target.value)} inputMode="decimal" maxLength={17}
+            placeholder={t("Например 12,50","For example, 12.50")}/>
+          {giftOption?.blocked && <small className="person-dialog-lock">{giftOption.blocked[l]}</small>}
+          <button type="button" className="primary-button" disabled={!giftOption||Boolean(giftOption.blocked)}
+            onClick={()=>{if(giftOption&&!giftOption.blocked)onChoose(giftOption.id);}}>
+            {cents===null?t("Дай сумата","Give amount"):t("Дай ","Give ")+money(cents,l)}
+          </button>
+        </div>}
+      </div>:<p className="person-dialog-lock">{t("Вариантите вече не са достъпни.","These choices are no longer available.")}</p>)}
       {confirmation && <>
         <p id="person-action-confirmation">{confirmation.description[l]}</p>
         {confirmation.blocked&&<p className="person-dialog-lock">{confirmation.blocked[l]}</p>}

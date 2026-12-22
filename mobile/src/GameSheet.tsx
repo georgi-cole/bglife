@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ImageBackground, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ImageBackground, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Canvas, Fill, LinearGradient, vec } from "@shopify/react-native-skia";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
@@ -55,27 +55,29 @@ export function GameSheet({ title, meta, icon, tone, scene, children, onClose, c
     if (!saving) onClose?.();
   }}>
     <SafeAreaView style={styles.overlay}>
-      <View style={[styles.sheet, { backgroundColor: paint.paper, borderColor: paint.edge }]}
-        accessibilityViewIsModal testID={testID}>
-        <ScrollView style={styles.scroll} bounces={false} keyboardShouldPersistTaps="handled">
-          <View style={[styles.hero, { backgroundColor: paint.surface, borderBottomColor: paint.edge }]}>
-            {scene && <SceneArt scene={scene} backdrop={paint.paper} />}
-            <View style={styles.heroRow}>
-              <View style={[styles.seal, { borderColor: paint.accent + "75", backgroundColor: paint.paper + "C0" }]}>
-                <LifeIcon name={icon} tint={paint.accent} size={22} />
+      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.keyboard}>
+        <View style={[styles.sheet, { backgroundColor: paint.paper, borderColor: paint.edge }]}
+          accessibilityViewIsModal testID={testID}>
+          <ScrollView style={styles.scroll} bounces={false} keyboardShouldPersistTaps="handled">
+            <View style={[styles.hero, { backgroundColor: paint.surface, borderBottomColor: paint.edge }]}>
+              {scene && <SceneArt scene={scene} backdrop={paint.paper} />}
+              <View style={styles.heroRow}>
+                <View style={[styles.seal, { borderColor: paint.accent + "75", backgroundColor: paint.paper + "C0" }]}>
+                  <LifeIcon name={icon} tint={paint.accent} size={22} />
+                </View>
+                {meta && <Text style={[styles.meta, { color: paint.accent }]}>{meta}</Text>}
               </View>
-              {meta && <Text style={[styles.meta, { color: paint.accent }]}>{meta}</Text>}
+              <Text accessibilityRole="header" style={styles.title}>{title}</Text>
             </View>
-            <Text accessibilityRole="header" style={styles.title}>{title}</Text>
-          </View>
-          <View style={styles.body}>{children}</View>
-        </ScrollView>
-        {onClose && <Pressable onPress={onClose} disabled={saving} testID={closeID}
-          accessibilityLabel={closeLabel} accessibilityRole="button" accessibilityState={{ disabled: saving }}
-          style={({ pressed }) => [styles.close, { backgroundColor: paint.paper, borderColor: paint.edge }, pressed && styles.pressed]}>
-          <LifeIcon name="close" tint={ink} size={19} />
-        </Pressable>}
-      </View>
+            <View style={styles.body}>{children}</View>
+          </ScrollView>
+          {onClose && <Pressable onPress={onClose} disabled={saving} testID={closeID}
+            accessibilityLabel={closeLabel} accessibilityRole="button" accessibilityState={{ disabled: saving }}
+            style={({ pressed }) => [styles.close, { backgroundColor: paint.paper, borderColor: paint.edge }, pressed && styles.pressed]}>
+            <LifeIcon name="close" tint={ink} size={19} />
+          </Pressable>}
+        </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   </Modal>;
 }
@@ -118,7 +120,8 @@ export function SheetOption({ label, detail, note, amount, icon, tone, onPress, 
 }
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, backgroundColor: "#100B13BD", paddingHorizontal: 10, paddingVertical: 8, justifyContent: "flex-end", alignItems: "center" },
+  overlay: { flex: 1, backgroundColor: "#100B13BD", paddingHorizontal: 10, paddingVertical: 8 },
+  keyboard: { flex: 1, justifyContent: "flex-end", alignItems: "center" },
   sheet: { width: "100%", maxWidth: 520, maxHeight: "95%", borderWidth: 1, borderRadius: 24, overflow: "hidden", elevation: 16 },
   scroll: { flexGrow: 0, flexShrink: 1 },
   hero: { paddingHorizontal: 19, paddingTop: 16, paddingBottom: 15, borderBottomWidth: StyleSheet.hairlineWidth, gap: 7 },

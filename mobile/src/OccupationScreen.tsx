@@ -1,46 +1,85 @@
 import { findStoreProduct } from "../../src/premiumStore.ts";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { doPathAction, type GameState } from "../../src/engine.ts";
-import { applicationLabel, insuranceView, jobGross, requirementName, techCareerRoute, workView } from "../../src/employment.ts";
+import { doPathAction, type GameState, type Memory } from "../../src/engine.ts";
+import { applicationLabel, currentJobActions, findJob, insuranceView, jobGross, jobMatch, requirementName, techCareerRoute, workView } from "../../src/employment.ts";
 import { pathActionBlock, pathBudget } from "../../src/lifePath.ts";
 import { pathReview } from "../../src/pathReview.ts";
 import { maternityPay, maternityStatus } from "../../src/maternity.ts";
 import { mark, type PathAction } from "../../src/pathActions.ts";
-import { pathCities, pathMoney } from "../../src/pathCatalog.ts";
+import { pathCities, pathMoney, type Job } from "../../src/pathCatalog.ts";
 import { netMonthly } from "../../src/pathPolicy.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { findProgram, fundingName, universityCosts, universityView } from "../../src/university.ts";
 import { workplaceView } from "../../src/workplace.ts";
-import { hasWorkSample } from "../../src/workplaceGrowth.ts";
 import { specialCareerIds, specialCareers } from "../../src/specialCareerCatalog.ts";
-import { specialCareerView } from "../../src/specialCareers.ts";
+import { specialCareerView, specialOccupation } from "../../src/specialCareers.ts";
 import { politicalEmploymentBlock, politicalMediaSummary } from "../../src/politicalOffice.ts";
 import { activePoliticalOffice } from "../../src/premiumPolitics.ts";
 import type { SpecialCard, SpecialCareerId } from "../../src/specialCareerTypes.ts";
 import { type Screens, useGame } from "./game";
 import { CityPicker } from "./NewLifeScreen";
-import { GameSheet, SheetOption, SheetText } from "./GameSheet";
+import { OutcomeDetails } from "./ActionOutcomeSheet";
+import { GameSheet, SceneArt, SheetOption, SheetText } from "./GameSheet";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
 import { SchoolCampus } from "./SchoolCampus";
-import { LifeBanner, LifeMenuRow } from "./LifeMenuRow";
-import { ageLabel, base, Button, Chip, darkGame, gameColor as color, lifeName, money, town, translation } from "./ui";
+import { LifeMenuRow, type LifeTone } from "./LifeMenuRow";
+import { base, Button, darkGame, gameColor as color, money, town, translation } from "./ui";
 
-type ActionsProps = { actions: Pick<PathAction<unknown>, "id" | "label" | "blocked">[]; onAct: (id: string) => void };
+type ActionsProps = { actions: Pick<PathAction<unknown>, "id" | "label" | "blocked" | "repeatable">[]; onAct: (id: string) => void };
 type Track = { life: GameState; language: Language; onAct: ActionsProps["onAct"] };
+
+function actionIcon(id: string): LifeIconName {
+  if (/(\.raise$|^insurance\.)/u.test(id)) return "assets";
+  if (/\.leave$/u.test(id)) return "separate";
+  if (/\.person\.|^work\.refer\./u.test(id)) return "chat";
+  if (/\.contract|\.sample$|^work\.prepare|\.accept\./u.test(id)) return "journal";
+  if (/\.growth\./u.test(id)) return "appearance";
+  return "pencil";
+}
 
 function ActionList({ actions, onAct }: ActionsProps) {
   const { session, language, saving } = useGame();
   const life = session.life;
-  return actions.filter(action => !life.path?.used.includes(action.id)).map(action => {
+  return actions.filter(action => action.repeatable || !life.path?.used.includes(action.id)).map(action => {
     const blocked = pathActionBlock(life, action);
-    return <View key={action.id} style={styles.action}>
-      <Button label={action.label[language]} secondary disabled={saving || Boolean(blocked)} testID={action.id} onPress={() => onAct(action.id)}/>
-      {blocked && <Text style={base.muted}>{blocked[language]}</Text>}
-    </View>;
+    return <Pressable key={action.id} style={({ pressed }) => [styles.action, pressed && styles.pressed]}
+      accessibilityRole="button" accessibilityState={{ disabled: saving || Boolean(blocked) }}
+      disabled={saving || Boolean(blocked)} testID={action.id} onPress={() => onAct(action.id)}>
+      <LifeIcon name={actionIcon(action.id)} tint={blocked ? color.muted : color.green} size={19} />
+      <View style={styles.contactName}>
+        <Text style={[styles.actionTitle, blocked && { color: color.muted }]}>{action.label[language]}</Text>
+        {blocked && <Text style={base.muted}>{blocked[language]}</Text>}
+      </View>
+      {!blocked && <LifeIcon name="chevron" tint={color.muted} size={15} />}
+    </Pressable>;
   });
+}
+
+function CareerCover({ title, detail, workplace, children }: { title: string; detail: string; workplace?: boolean; children?: ReactNode }) {
+  const backdrop = workplace ? "#162B27" : "#1B263C";
+  const accent = workplace ? "#B7DEC7" : "#DECEFC";
+  return <View style={[styles.cover, { backgroundColor: backdrop, borderColor: accent + "45" }]}>
+    <SceneArt scene="city" backdrop={backdrop} />
+    <View style={[styles.coverSeal, { borderColor: accent + "80", backgroundColor: backdrop }]}>
+      <LifeIcon name={workplace ? "store" : "career"} tint={accent} size={23} />
+    </View>
+    <Text accessibilityRole="header" style={styles.coverTitle}>{title}</Text>
+    <Text style={[styles.coverDetail, { color: accent }]}>{detail}</Text>
+    {children}
+  </View>;
+}
+
+function WorkSection({ title, icon, children, testID }: { title: string; icon: LifeIconName; children: ReactNode; testID?: string }) {
+  return <View style={styles.section} testID={testID}>
+    <View style={styles.sectionHeading}>
+      <LifeIcon name={icon} tint={darkGame ? color.gold : color.green} size={20} />
+      <Text style={styles.sectionTitle} accessibilityRole="header">{title}</Text>
+    </View>
+    {children}
+  </View>;
 }
 
 function Meter({ title, value }: { title: string; value: number }) {
@@ -87,22 +126,20 @@ function SpecialCareers({ life, language, onAct, onEducation }: Track & { onEduc
   const [selected, setSelected] = useState<SpecialCareerId | null>(null);
   const [showAway, setShowAway] = useState(false);
   const t = (bg: string, en: string) => translation(language, bg, en);
-  if (!selected) return <View style={base.card} testID="special-careers">
-    <Text accessibilityRole="header" style={base.section}>{t("Специални кариери", "Special careers")}</Text>
+  const appearance: Record<SpecialCareerId, { icon: LifeIconName; tone: LifeTone }> = {
+    creator: { icon: "chat", tone: "plum" }, actor: { icon: "appearance", tone: "gold" },
+    athlete: { icon: "activity", tone: "jade" }, politics: { icon: "bank", tone: "blue" },
+  };
+  if (!selected) return <WorkSection title={t("Специални кариери", "Special careers")} icon="appearance" testID="special-careers">
     {!!life.path?.special?.fame && <Meter title={t("Известност", "Fame")} value={life.path.special.fame}/>}
     {!!life.path?.special?.careerReceipts && <Text style={base.muted}>{t("Хонорари и премии общо", "Fees and prizes to date")} · {money(life.path.special.careerReceipts, language)}</Text>}
     {specialCareerIds.map(id => {
       const item = specialCareers[id], locked = life.age < item.minAge;
       const description = locked ? t("От " + item.minAge + " г.", "From age " + item.minAge) : item.summary[language];
-      if (darkGame) return <LifeMenuRow key={id} title={item.title[language]} detail={description} icon="career" tone="blue"
+      return <LifeMenuRow key={id} title={item.title[language]} detail={description} {...appearance[id]}
         testID={"special-career-" + id} disabled={locked} onPress={() => { setSelected(id); setShowAway(false); }} />;
-      return <View style={styles.group} key={id}>
-        <Button label={item.title[language]} testID={"special-career-" + id} disabled={locked} secondary
-          onPress={() => { setSelected(id); setShowAway(false); }}/>
-        <Text style={base.muted}>{description}</Text>
-      </View>;
     })}
-  </View>;
+  </WorkSection>;
   const { cards } = specialCareerView(life, selected);
   const here = cards.filter(card => !card.city || card.city === life.city || !card.fold);
   const away = cards.filter(card => card.city && card.city !== life.city && card.fold);
@@ -138,15 +175,30 @@ function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { 
     <Text style={base.section}>{t("Нямаш текуща работа", "No current job")}</Text>
     <Button label={t("Към обявите", "Browse vacancies")} secondary onPress={onCareer}/>
   </View>;
+  const practice = currentJobActions(life, work.work).find(action => action.id === "work.practice");
+  const remaining = [...work.tasks, ...(practice ? [practice] : [])].filter(action => !pathActionBlock(life, action));
   return <>
-    <View style={[base.card, styles.highlight]}>
-      <Text accessibilityRole="header" style={base.heading}>{work.title[language]}</Text>
-      <Text style={base.body}>{work.job.employer[language]}</Text>
-      <Text style={base.muted}>{money(netMonthly(work.contract.gross), language)} {t("нетно/мес.", "net/mo")} · {work.contract.hours} {t("ч./ден", "h/day")}</Text>
-      <Meter title={t("Представяне", "Performance")} value={work.contract.performance}/>
-    </View>
-    <View style={base.card}>
-      <Text accessibilityRole="header" style={base.section}>{t("Екип", "Team")}</Text>
+    <CareerCover title={work.title[language]} detail={work.job.employer[language]} workplace>
+      <View style={styles.workStats}>
+        <View style={styles.contactName}>
+          <Text style={styles.coverStat}>{money(netMonthly(work.contract.gross), language)}</Text>
+          <Text style={styles.coverCaption}>{t("Нетно на месец", "Monthly take-home")}</Text>
+        </View>
+        <View style={styles.contactName}>
+          <Text style={styles.coverStat}>{work.contract.hours} {t("ч.", "h")}</Text>
+          <Text style={styles.coverCaption}>{t("Работен ден", "Work day")}</Text>
+        </View>
+        <View style={styles.contactName}>
+          <Text style={styles.coverStat}>{work.contract.performance}/100</Text>
+          <Text style={styles.coverCaption}>{t("Представяне", "Performance")}</Text>
+        </View>
+      </View>
+    </CareerCover>
+    <WorkSection title={t("Работна смяна", "Assignments")} icon="agenda">
+      {remaining.length ? <ActionList actions={remaining} onAct={onAct} />
+        : <Text style={base.muted}>{t("Основните задачи за годината са изпълнени.", "Your main assignments for the year are complete.")}</Text>}
+    </WorkSection>
+    <WorkSection title={t("Екип", "Team")} icon="people">
       {work.team.map(person => {
         const key = work.key + person.id;
         const open = contact === key;
@@ -158,7 +210,7 @@ function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { 
               <Text style={base.section}>{person.name[language]}</Text>
               <Text style={base.muted}>{person.id === "boss" && t("Шеф · ", "Supervisor · ")}{person.role[language]}</Text>
             </View>
-            <Text accessible={false} style={styles.contactArrow}>{open ? "−" : "+"}</Text>
+            <LifeIcon name={open ? "close" : "chevron"} size={16} tint={color.green} />
           </Pressable>
           {open && <>
             <Meter title={t("Отношения", "Relationship")} value={person.bond}/>
@@ -166,68 +218,81 @@ function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { 
           </>}
         </View>;
       })}
-    </View>
-    <View style={base.card}>
-      <Text accessibilityRole="header" style={base.section}>{t("Задачи", "Tasks")}</Text>
-      <ActionList actions={work.tasks} onAct={onAct}/>
-      {work.tasks.every(action => life.path?.used.includes(action.id)) && <Text style={base.muted}>{t("Задачите за тази година са изпълнени.", "This year’s tasks are complete.")}</Text>}
-    </View>
-    <View style={base.card} testID="work-growth">
-      <Text accessibilityRole="header" style={base.section}>{t("Следваща стъпка", "Career development")}</Text>
+    </WorkSection>
+    <WorkSection title={t("Следваща стъпка", "Career development")} icon="appearance" testID="work-growth">
       <Text style={base.body}>{work.growth.detail[language]}</Text>
       <ActionList actions={work.growth.actions} onAct={onAct}/>
-    </View>
-    <View style={base.card}>
-      <Button label={t("Трудов договор", "Employment contract")} secondary onPress={() => setContract(!contract)}/>
-      {contract && <>
+    </WorkSection>
+    <LifeMenuRow title={t("Трудов договор", "Employment contract")} icon="journal" tone="blue"
+      detail={work.contract.monthsLeft === null ? t("Безсрочен договор", "Permanent contract")
+        : work.contract.monthsLeft + t(" месеца до края", " months remaining")}
+      onPress={() => setContract(!contract)}/>
+    {contract && <View style={base.card}>
         <Text style={base.body}>{work.contract.monthsLeft === null ? t("Безсрочен договор", "Permanent contract")
           : t("Оставащ срок", "Time remaining") + " · " + work.contract.monthsLeft + t(" месеца", " months")}</Text>
         <Text style={base.muted}>{money(work.contract.gross, language)} {t("брутно/мес.", "gross/mo")}</Text>
         <ActionList actions={work.contractActions} onAct={onAct}/>
-      </>}
-    </View>
+    </View>}
   </>;
 }
 
 function Vacancies({ life, language, onAct, onEducation }: Track & { onEducation: () => void }) {
+  const [selected, setSelected] = useState<string | null>(null);
   const work = life.path!.work;
   const { actions, vacancies } = workView(life, work);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const block = politicalEmploymentBlock(life);
   if (block) return <View style={base.card}><Text style={base.body}>{block[language]}</Text></View>;
+  const offers = vacancies.map(job => ({ job, reasons: jobMatch(life, work, job) }));
+  const matches = offers.filter(({ reasons }) => reasons.length);
+  const remaining = offers.filter(({ reasons }) => !reasons.length);
+  const vacancyIcon = (job: Job): LifeIconName => {
+    if (job.requirement === "tech" || job.requirement === "science") return "science";
+    if (job.requirement === "medicine" || job.requirement === "nursing") return "activity";
+    if (job.requirement === "art") return "appearance";
+    if (job.requirement === "education") return "book";
+    if (job.requirement === "transport") return "vehicle";
+    return job.requirement === "none" ? "store" : "career";
+  };
+  function listing({ job, reasons }: typeof offers[number]) {
+    const status = work.applications[job.id];
+    const open = selected === job.id;
+    const monthly = money(netMonthly(jobGross(life, job)), language);
+    const apply = actions.filter(action => action.id.endsWith("." + job.id) || action.id.startsWith("work.interview." + job.id + "."));
+    return <View key={job.id} style={[styles.vacancy, open && styles.vacancyOpen]}>
+      <Pressable onPress={() => setSelected(open ? null : job.id)} accessibilityRole="button"
+        accessibilityState={{ expanded: open }} testID={"vacancy-" + job.id} style={({ pressed }) => [styles.jobHeader, pressed && styles.pressed]}>
+        <View style={styles.jobIcon}><LifeIcon name={vacancyIcon(job)} tint="#BCD0FB" size={19} /></View>
+        <View style={styles.contactName}>
+          <Text style={base.section}>{job.title[language]}</Text>
+          <Text style={base.muted}>{job.employer[language]}</Text>
+          <Text style={styles.jobPay}>{monthly} {t("нетно/мес.", "net/mo")} · {job.hours} {t("ч./ден", "h/day")}</Text>
+          {status && <Text style={styles.jobStatus}>{applicationLabel[status][language]}</Text>}
+          {reasons.length > 0 && <Text style={styles.jobMatch}>{reasons.map(reason => reason[language]).join(" · ")}</Text>}
+        </View>
+        <LifeIcon name={open ? "close" : "chevron"} tint={color.muted} size={16} />
+      </Pressable>
+      {open && <View style={styles.vacancyDetail}>
+        <Text style={base.muted}>{requirementName(job)[language]}</Text>
+        {job.termMonths && <Text style={base.muted}>{t("Срок · ", "Term · ")}{job.termMonths}{t(" месеца", " months")}</Text>}
+        <ActionList actions={apply} onAct={onAct}/>
+      </View>}
+    </View>;
+  }
   return <>
-    <View style={base.card}>
-      <Text accessibilityRole="header" style={base.section}>{t("Свободни позиции", "Vacancies")} · {town(life.city, language)}</Text>
-      {work.prepared ? <Text style={base.muted}>{t("CV и интервю · подготвени", "CV and interview · ready")}</Text>
+    {matches.length > 0 && <WorkSection title={t("Подходящи за теб", "For your experience")} icon="appearance">{matches.map(listing)}</WorkSection>}
+    <WorkSection title={matches.length ? t("Още позиции", "More vacancies") : t("Свободни позиции", "Vacancies")} icon="store">
+      {remaining.map(listing)}
+      {vacancies.length === 0 && <Text style={base.muted}>{t("Летните позиции са от 16 г.", "Summer jobs open from age 16.")}</Text>}
+      {remaining.length === 0 && vacancies.length > 0 && <Text style={base.muted}>{t("Всички обяви отговарят на профила ти.", "All current vacancies match your profile.")}</Text>}
+    </WorkSection>
+    <WorkSection title={t("Кандидатстване", "Application preparation")} icon="journal">
+      {work.prepared ? <Text style={base.muted}>{t("CV-то е подготвено", "Your CV is ready")}</Text>
         : <ActionList actions={actions.filter(action => action.id === "work.prepare")} onAct={onAct}/>}
       <ActionList actions={actions.filter(action => action.id.startsWith("work.register."))} onAct={onAct}/>
-      {life.city === "sofia" && life.age >= 18 && <>
-        <Text style={base.body}>{techCareerRoute[language]} {t("За стажа стига средно образование.", "The traineeship requires a secondary diploma.")}</Text>
-        <Button label={t("Разгледай образованието", "Explore education")} secondary onPress={onEducation}/>
-      </>}
-    </View>
-    {vacancies.map(job => {
-      const status = work.applications[job.id];
-      const pay = money(netMonthly(jobGross(life, job)), language) + " " + t("нетно/мес.", "net/mo");
-      return <View key={job.id} style={base.card}>
-        {darkGame ? <View style={styles.jobHeader}>
-          <View style={styles.jobIcon}><LifeIcon name="career" tint="#BCD0FB" size={19} /></View>
-          <View style={styles.contactName}>
-            <Text style={base.section}>{job.title[language]}</Text>
-            <Text style={base.muted}>{job.employer[language]} · {job.hours} {t("ч./ден", "h/day")}</Text>
-            <Text style={styles.jobPay}>{pay}</Text>
-          </View>
-        </View> : <>
-          <Text style={base.section}>{job.title[language]}</Text>
-          <Text style={base.muted}>{job.employer[language]} · {job.hours} {t("ч./ден", "h/day")}</Text>
-          <Text style={base.body}>{pay}</Text>
-        </>}
-        {job.requirement !== "none" && <Text style={base.muted}>{requirementName(job)[language]}</Text>}
-        {hasWorkSample(work, job) && <Text style={base.muted}>{t("Имаш подходящ пример в CV-то си.", "Your CV includes a relevant work sample.")}</Text>}
-        {status && <Text style={base.muted}>{applicationLabel[status][language]}</Text>}
-        <ActionList actions={actions.filter(action => action.id.endsWith("." + job.id) || action.id.startsWith("work.interview." + job.id + "."))} onAct={onAct}/>
-      </View>;
-    })}
+      {life.city === "sofia" && life.age >= 18 && <LifeMenuRow title={t("Образование за софтуерно тестване", "Study routes for software testing")}
+        detail={techCareerRoute[language]} icon="book" tone="blue" onPress={onEducation} />}
+    </WorkSection>
   </>;
 }
 
@@ -289,23 +354,38 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
   const maternity = maternityStatus(life);
   const currentWork = route.params.section === "work" && !maternity;
   const [reviewId, setReviewId] = useState<string | null>(null);
+  const [outcome, setOutcome] = useState<Memory | null>(null);
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [panel, currentWork]);
   const review = reviewId ? pathReview(life, reviewId) : undefined;
-  const reviewingSchool = reviewId?.startsWith("school.");
+  const reviewingSchool = (outcome?.id ?? reviewId)?.startsWith("school.");
   const schoolMode = !currentWork && panel === "education" && Boolean(life.path && !life.path.school.diploma) && !life.finished;
-  function apply(id: string) {
-    void updateSession(current => {
+  async function apply(id: string) {
+    let result: Memory | undefined;
+    const saved = await updateSession(current => {
       if (current.life !== life) return current;
       const next = doPathAction(life, id, life.age);
-      return next === life ? current : { ...current, life: next };
+      if (next === life) return current;
+      const last = next.history.at(-1);
+      if (last?.id === id && last.kind === "path" && (reviewId || !id.startsWith("school."))) result = last;
+      return { ...current, life: next };
     });
+    if (saved && result) setOutcome(result);
+    setReviewId(null);
   }
   function onAct(id: string) {
     if (pathReview(life, id)) setReviewId(id);
-    else apply(id);
+    else void apply(id);
+  }
+  function closeSheet() {
+    setReviewId(null);
+    setOutcome(null);
   }
 
   const props: Track = { life, language, onAct };
   const work = life.path?.work;
+  const currentJob = work?.job;
+  const jobTitle = currentJob && (specialOccupation(life, currentJob) ?? findJob(currentJob.city, currentJob.job)?.title);
   const workAvailable = !maternity && Boolean(currentWork || work?.job || politicalEmploymentBlock(life));
   const links: { label: string; icon: LifeIconName; onPress: () => void; testID?: string }[] = [
     ...(life.age >= 7 ? [{ label: t("Специални", "Special"), icon: "appearance" as const, testID: "special-tab", onPress: () => setPanel("special") }] : []),
@@ -315,30 +395,32 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
     ...(workAvailable ? [{ label: t("Работа", "Work"), icon: "career" as const, testID: "open-workplace",
       onPress: () => navigation.setParams({ section: "work" }) }] : []),
   ];
-  const last = life.history.at(-1);
-  const workplaceAction = last?.id.startsWith("workplace.") || (last && /^special\.[^.]+\.work\./.test(last.id)) || last?.id === "work.raise" || last?.id === "work.leave";
-  const feedback = last?.age === life.age && last.kind === "path" && (!last.decision || last.id.includes(".growth."))
-    && Boolean(workplaceAction) === currentWork ? last.text[language] : null;
-  return <ScrollView style={base.page} contentContainerStyle={base.scroll} testID={currentWork ? "workplace-screen" : "career-screen"}>
-    {!schoolMode && <>
-      <LifeBanner title={lifeName(life, language)} detail={ageLabel(life.age, language) + " · " + town(life.city, language)}
-        icon="career" tone={currentWork ? "jade" : "blue"} scene={life.city === "sofia" ? "city" : undefined} />
-      <View style={base.row}>
-        <Chip label={life.age < 18 ? t("Даскало", "Education") : t("Кариера", "Career")} selected={!currentWork}
-          onPress={() => navigation.setParams({ section: "career" })}/>
-        {workAvailable && <Chip label={t("Работа", "Work")} testID="open-workplace" selected={currentWork}
-          onPress={() => navigation.setParams({ section: "work" })}/>}
+  const panels: { id: typeof panel; label: string; icon: LifeIconName; testID?: string }[] = [
+    ...(life.age >= 16 ? [{ id: "vacancies" as const, label: life.age >= 18 ? t("Обяви", "Vacancies") : t("Летни обяви", "Summer jobs"), icon: "store" as const }] : []),
+    { id: "education", label: t("Образование", "Education"), icon: "book" },
+    { id: "special", label: t("Специални", "Special"), icon: "appearance", testID: "special-tab" },
+    ...(life.age >= 18 ? [{ id: "insurance" as const, label: t("Осигуряване", "Social insurance"), icon: "bank" as const }] : []),
+  ];
+  return <ScrollView ref={scroll} style={base.page} contentContainerStyle={base.scroll} testID={currentWork ? "workplace-screen" : "career-screen"}>
+    {currentWork ? <Pressable accessibilityRole="button" onPress={() => navigation.setParams({ section: "career" })} style={styles.backToCareer}>
+      <LifeIcon name="store" tint={color.green} size={17} />
+      <Text style={styles.actionTitle}>{t("Към кариерата", "Back to career")}</Text>
+      <LifeIcon name="chevron" tint={color.muted} size={14} />
+    </Pressable> : !schoolMode && <>
+      <CareerCover title={t("Кариера", "Career")} detail={town(life.city, language)} />
+      {workAvailable && <LifeMenuRow title={t("Работа", "Work")} detail={jobTitle?.[language]} icon="store" tone="jade"
+        testID="open-workplace" onPress={() => navigation.setParams({ section: "work" })} />}
+      <View style={styles.careerTabs}>
+        {panels.map(item => <Pressable key={item.id} testID={item.testID}
+          accessibilityRole="tab" accessibilityState={{ selected: panel === item.id }} onPress={() => setPanel(item.id)}
+          style={({ pressed }) => [styles.careerTab, panel === item.id && styles.careerTabActive, pressed && styles.pressed]}>
+          <LifeIcon name={item.icon} tint={panel === item.id ? color.green : color.muted} size={19} />
+          <Text style={[styles.careerTabTitle, panel === item.id && { color: color.green }]}>{item.label}</Text>
+        </Pressable>)}
       </View>
-      {feedback && <Text accessibilityLiveRegion="polite" style={styles.feedback}>{feedback}</Text>}
     </>}
     {life.path && !life.finished && (currentWork ? <CurrentWork {...props} onCareer={() => { setPanel("vacancies"); navigation.setParams({ section: "career" }); }}
       onPolitics={() => navigation.navigate("Premium", { id: "politics" })}/> : <>
-      {!schoolMode && life.age >= 7 && <View style={base.row}>
-        <Chip label={life.age >= 18 ? t("Образование", "Education") : t("Училище", "School")} selected={panel === "education"} onPress={() => setPanel("education")}/>
-        {life.age >= 16 && <Chip label={life.age >= 18 ? t("Обяви", "Vacancies") : t("Летни обяви", "Summer jobs")} selected={panel === "vacancies"} onPress={() => setPanel("vacancies")}/>}
-        <Chip label={t("Специални", "Special")} testID="special-tab" selected={panel === "special"} onPress={() => setPanel("special")}/>
-        {life.age >= 18 && <Chip label={t("Осигуряване", "Social insurance")} selected={panel === "insurance"} onPress={() => setPanel("insurance")}/>}
-      </View>}
       {panel === "education" ? schoolMode
         ? <SchoolCampus {...props} saving={saving} toolbar={links.length > 0 && <View style={styles.schoolLinks}>
           {links.map(({ label, icon, testID, onPress }) => <Pressable key={label} testID={testID}
@@ -365,34 +447,65 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
         </View>}
       </>}
     </>)}
-    {review && reviewId && <GameSheet title={review.title[language]} icon={reviewingSchool ? "pencil" : "career"}
+    {(outcome || review) && <GameSheet title={(outcome?.title ?? review?.title)?.[language] ?? ""}
+      icon={outcome ? "journal" : reviewingSchool ? "pencil" : "career"}
       tone={reviewingSchool ? "jade" : "blue"} scene={reviewingSchool ? "classroom" : "city"}
-      saving={saving} closeLabel={t("Отказ", "Cancel")} onClose={() => setReviewId(null)}>
-      <SheetText>{review.detail[language]}</SheetText>
-      <SheetOption tone={reviewingSchool ? "jade" : "blue"} primary disabled={saving} label={review.confirm[language]}
-        onPress={() => { setReviewId(null); apply(reviewId); }} />
+      meta={outcome ? t("Резултат", "Outcome") : undefined}
+      testID={outcome ? "career-outcome" : "career-review"}
+      saving={saving} closeLabel={outcome ? t("Затвори", "Close") : t("Отказ", "Cancel")} onClose={closeSheet}>
+      {outcome ? <OutcomeDetails entry={outcome} language={language} note={outcome.text[language]} onClose={closeSheet}
+        tone={reviewingSchool ? "jade" : "blue"} /> : review && reviewId && <>
+        <SheetText>{review.detail[language]}</SheetText>
+        <SheetOption tone={reviewingSchool ? "jade" : "blue"} primary disabled={saving} label={review.confirm[language]}
+          onPress={() => { void apply(reviewId); }} />
+      </>}
     </GameSheet>}
   </ScrollView>;
 }
 
 const styles = StyleSheet.create({
   highlight: { backgroundColor: darkGame ? "#2B3C38" : "#EEF1E5", borderColor: darkGame ? "#4C6C60" : "#BBC9AA" },
-  action: { gap: 4 },
+  cover: { overflow: "hidden", minHeight: 159, borderWidth: 1, borderRadius: 19, padding: 16, gap: 6, justifyContent: "flex-end" },
+  coverSeal: { width: 42, height: 42, borderRadius: 13, borderWidth: StyleSheet.hairlineWidth, alignItems: "center",
+    justifyContent: "center", marginBottom: 2 },
+  coverTitle: { color: "#FBF2E6", fontFamily: "Georgia", fontSize: 27, lineHeight: 34, fontWeight: "700" },
+  coverDetail: { fontSize: 14, lineHeight: 19 },
+  workStats: { marginTop: 9, flexDirection: "row", alignItems: "flex-start", gap: 9,
+    backgroundColor: "#142420D9", borderColor: "#496859", borderWidth: StyleSheet.hairlineWidth, padding: 10, borderRadius: 11 },
+  coverStat: { fontSize: 17, fontWeight: "800", color: "#E2F0C1" },
+  coverCaption: { fontSize: 11, lineHeight: 15, color: "#D3E5D6" },
+  section: { backgroundColor: color.surface, borderRadius: 15, borderWidth: StyleSheet.hairlineWidth,
+    borderColor: color.line, padding: 12, gap: 8 },
+  sectionHeading: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 3 },
+  sectionTitle: { color: color.ink, fontSize: 18, fontWeight: "700", fontFamily: "Georgia" },
+  action: { gap: 9, minHeight: 45, paddingVertical: 7, flexDirection: "row", alignItems: "center",
+    borderTopColor: color.line, borderTopWidth: StyleSheet.hairlineWidth },
+  actionTitle: { color: color.ink, fontSize: 14, fontWeight: "700", lineHeight: 19, flexShrink: 1 },
+  pressed: { opacity: .73 },
+  backToCareer: { flexDirection: "row", alignItems: "center", gap: 7, alignSelf: "flex-start", minHeight: 44 },
+  careerTabs: { flexDirection: "row", gap: 4, padding: 4, borderRadius: 13, backgroundColor: color.surface,
+    borderWidth: StyleSheet.hairlineWidth, borderColor: color.line },
+  careerTab: { flex: 1, alignItems: "center", justifyContent: "center", gap: 4, minHeight: 49, borderRadius: 10, paddingHorizontal: 2, paddingVertical: 4 },
+  careerTabActive: { backgroundColor: color.lightGreen },
+  careerTabTitle: { color: color.muted, fontSize: 11, fontWeight: "700", textAlign: "center" },
   schoolLinks: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   schoolLink: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 10,
     borderRadius: 9, backgroundColor: "#253A35", borderWidth: StyleSheet.hairlineWidth, borderColor: "#406052" },
   schoolLinkText: { color: "#DCF0E2", fontSize: 12, fontWeight: "700" },
-  jobHeader: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
+  vacancy: { borderWidth: StyleSheet.hairlineWidth, borderColor: color.line, borderRadius: 12, overflow: "hidden" },
+  vacancyOpen: { borderColor: color.green },
+  vacancyDetail: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.line, padding: 9, gap: 6 },
+  jobHeader: { flexDirection: "row", alignItems: "center", gap: 9, minHeight: 59, padding: 9 },
   jobIcon: { width: 35, height: 35, alignItems: "center", justifyContent: "center", borderRadius: 9, backgroundColor: "#384661" },
   jobPay: { color: color.green, fontWeight: "700", fontSize: 13 },
+  jobMatch: { color: darkGame ? color.gold : color.green, fontSize: 12, lineHeight: 16 },
+  jobStatus: { color: color.ink, fontSize: 12, fontWeight: "700" },
   contact: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10 },
   contactName: { flex: 1, gap: 2 },
   contactIcon: { width: 38, height: 38, borderRadius: 11, backgroundColor: color.lightGreen, alignItems: "center", justifyContent: "center" },
-  contactArrow: { color: color.green, fontWeight: "700", fontSize: 20, paddingRight: 4 },
   group: { padding: 9, backgroundColor: darkGame ? "#392E34" : "#EFF2EB", borderRadius: 9, gap: 7 },
   meter: { gap: 5 },
   fact: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 6 },
   meterTrack: { height: 5, borderRadius: 5, backgroundColor: color.line, overflow: "hidden" },
   meterFill: { height: "100%" },
-  feedback: { ...base.body, color: color.green, backgroundColor: color.lightGreen, padding: 12, borderRadius: 10 },
 });

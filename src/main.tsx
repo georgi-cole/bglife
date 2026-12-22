@@ -20,6 +20,8 @@ import type {SurnameSource} from "./reproduction.ts";
 import {People} from "./People.tsx";
 import {GameMark,PersonActionDialog,type PersonActionFlow} from "./PersonActionDialog.tsx";
 import {personRelationship,type PeopleId} from "./peopleIdentity.ts";
+import {getLifeActivityDefinition,lifeActivityOption} from "./lifeActivities.ts";
+import {giftRecipient} from "./peopleMoney.ts";
 import {Journal} from "./Journal.tsx";
 import {More,StatsBars} from "./More.tsx";
 import {JusticeScreen} from "./JusticeScreen.tsx";
@@ -340,8 +342,10 @@ function App(){
   }
   function takePersonAction(flow:PersonActionFlow,id:string){
     const current=live.current;
-    if(flow.outcome||current.life!==s||s.seed!==flow.seed||s.age!==flow.age||!flow.ids.includes(id))return;
-    const option=getPersonActivities(s,flow.contact).find(choice=>choice.id===id);
+    if(flow.outcome||current.life!==s||s.seed!==flow.seed||s.age!==flow.age)return;
+    const gift=flow.branch?.id==="give-money"&&giftRecipient(id)===flow.contact&&id.split(".")[3]?.startsWith("custom-")
+      ?getLifeActivityDefinition(id):undefined;
+    const option=gift?lifeActivityOption(s,gift):flow.ids.includes(id)?getPersonActivities(s,flow.contact).find(choice=>choice.id===id):undefined;
     if(!option||option.blocked)return;
     const updated=doLifeActivity(s,option.id,s.age);
     const entry=updated.history.at(-1);

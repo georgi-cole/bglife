@@ -12,7 +12,6 @@ import { findStoreProduct, storeCopy } from "../../src/premiumStore.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
 import { usePremiumBilling } from "./premiumBilling";
 import { beginMobileAnalyticsSession, trackMobileGameEvent } from "./gameAnalytics";
-import { AgendaScreen } from "./AgendaScreen";
 import { PremiumScreen } from "./PremiumScreen";
 import { AssetsScreen } from "./AssetsScreen";
 import { Game, type Screens } from "./game";
@@ -212,8 +211,6 @@ function GameApp({ storage }: { storage: SaveStore }) {
             title: storeCopy.title[language],
             headerLeft: () => <BackButton language={language} testID="store-go-back" onPress={() => navigation.goBack()} />,
           })} />
-          <Stack.Screen name="Agenda" component={AgendaScreen}
-            options={{ title: translation(language, "Предстоящи", "Upcoming") }} />
           <Stack.Screen name="Premium" component={PremiumScreen} options={({ route }) => ({
             title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
           })} />

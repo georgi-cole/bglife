@@ -1,55 +1,57 @@
 import { useState } from "react";
 import { activityMoment } from "../../src/activityMoments.ts";
-import { doLifeActivity, type LifeActivityOption } from "../../src/engine.ts";
+import { doLifeActivity, type LifeActivityOption, type Memory } from "../../src/engine.ts";
 import { familyActivityLine } from "../../src/journalCopy.ts";
-import { GameSheet, SheetOption, SheetText, type SheetTone } from "./GameSheet";
+import { GameSheet, SheetOption, SheetText } from "./GameSheet";
+import { OutcomeDetails } from "./ActionOutcomeSheet";
+import { activityAppearance } from "./activityAppearance";
+import { CustomGiftForm } from "./CustomGiftForm";
 import { useGame } from "./game";
-import type { LifeIconName } from "./LifeIcon";
 import { money, translation } from "./ui";
 
-const activityStyle: Record<LifeActivityOption["category"], { icon: LifeIconName; tone: SheetTone }> = {
-  hospital: { icon: "activity", tone: "jade" }, gym: { icon: "activity", tone: "jade" },
-  fertility: { icon: "heart", tone: "plum" }, adoption: { icon: "home", tone: "plum" },
-  pets: { icon: "home", tone: "gold" }, family: { icon: "people", tone: "plum" },
-  holidays: { icon: "place", tone: "blue" }, bank: { icon: "bank", tone: "jade" },
-  aesthetics: { icon: "appearance", tone: "plum" }, fun: { icon: "music", tone: "coral" },
-  social: { icon: "people", tone: "blue" }, legacy: { icon: "journal", tone: "gold" },
-  assets: { icon: "assets", tone: "gold" },
-};
+type Outcome = { entry: Memory; note: string; appearance: ReturnType<typeof activityAppearance> };
 
 export function useLifeActivity() {
   const { session, language, saving, updateSession } = useGame();
   const [picked, setPicked] = useState<LifeActivityOption[]>([]);
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [result, setResult] = useState<string | null>(null);
   const life = session.life;
 
   async function apply(id: string) {
-    let outcome: string | null = null;
+    const option = picked.find(row => row.id === id) ?? picked[0];
+    let response: Memory | undefined;
+    let note: string | undefined;
     const updated = await updateSession(current => {
       if (current.life !== life) return current;
       const next = doLifeActivity(life, id, life.age);
       if (next === life) return current;
-      const entry = next.history.at(-1);
-      if (entry) outcome = familyActivityLine(entry, language, next)
-        ?? activityMoment(entry, life.seed)?.[language] ?? entry.text[language];
+      if (next.history.length > life.history.length) {
+        response = next.history.at(-1);
+        if (response) note = familyActivityLine(response, language, next)
+          ?? activityMoment(response, life.seed)?.[language] ?? response.text[language];
+      }
       return { ...current, life: next };
     });
-    if (updated && outcome !== null) {
+    if (updated && response && note !== undefined) {
       setPicked([]);
-      setResult(outcome);
+      setResult(note);
+      setOutcome({ entry: response, note, appearance: option ? activityAppearance(option) : { icon: "journal", tone: "jade" } });
     }
   }
 
+  const close = () => { setPicked([]); setOutcome(null); };
   return {
     result,
-    open: setPicked,
-    sheet: picked.length > 0 ? <LifeActivitySheet options={picked} saving={saving}
-      onClose={() => setPicked([])} onChoose={id => { void apply(id); }} /> : null,
+    open: (options: LifeActivityOption[]) => { setOutcome(null); setPicked(options); },
+    sheet: picked.length > 0 || outcome ? <LifeActivitySheet options={picked} outcome={outcome} saving={saving}
+      onClose={close} onChoose={id => { void apply(id); }} /> : null,
   };
 }
 
-function LifeActivitySheet({ options, saving, onClose, onChoose }: {
+function LifeActivitySheet({ options, outcome, saving, onClose, onChoose }: {
   options: LifeActivityOption[];
+  outcome: Outcome | null;
   saving: boolean;
   onClose: () => void;
   onChoose: (id: string) => void;
@@ -58,19 +60,24 @@ function LifeActivitySheet({ options, saving, onClose, onChoose }: {
   const t = (bg: string, en: string) => translation(language, bg, en);
   const single = options.length === 1;
   const first = options[0];
-  const title = single ? first.label : first.branch?.label ?? first.label;
-  const detail = single ? first.description : first.branch?.description;
-  const paint = activityStyle[first.category];
-  return <GameSheet {...paint} title={title[language]} saving={saving} closeLabel={t("Назад", "Back")}
-    testID="life-activity-sheet" onClose={onClose}>
-    {detail && <SheetText>{detail[language]}</SheetText>}
-    {options.map(option => <SheetOption key={option.id} tone={paint.tone} testID={option.id} primary={single}
-      label={single ? (option.confirm || option.cashDelta < 0 ? t("Потвърди", "Confirm") : t("Избери", "Choose")) : option.label[language]}
-      detail={!single ? option.description[language] : undefined}
-      note={option.blocked?.[language]} disabled={saving || Boolean(option.blocked)}
-      amount={option.cashDelta === 0 ? undefined : {
-        label: (option.cashDelta > 0 ? "+" : "−") + money(Math.abs(option.cashDelta), language), positive: option.cashDelta > 0,
-      }} onPress={() => onChoose(option.id)} />)}
+  const title = outcome ? outcome.entry.title : single ? first.label : first.branch?.label ?? first.label;
+  const detail = outcome ? undefined : single ? first.description : first.branch?.description;
+  const paint = outcome?.appearance ?? activityAppearance(first);
+  return <GameSheet {...paint} title={title[language]} saving={saving}
+    meta={outcome ? t("Резултат", "Outcome") : undefined}
+    closeLabel={outcome ? t("Затвори", "Close") : t("Назад", "Back")}
+    testID={outcome ? "activity-outcome" : "life-activity-sheet"} onClose={onClose}>
+    {outcome ? <OutcomeDetails entry={outcome.entry} note={outcome.note} tone={paint.tone} {...{ language, onClose }} /> : <>
+      {detail && <SheetText>{detail[language]}</SheetText>}
+      {options.map(option => <SheetOption key={option.id} {...activityAppearance(option)} testID={option.id} primary={single}
+        label={single ? (option.confirm || option.cashDelta < 0 ? t("Потвърди", "Confirm") : t("Избери", "Choose")) : option.label[language]}
+        detail={!single ? option.description[language] : undefined}
+        note={option.blocked?.[language]} disabled={saving || Boolean(option.blocked)}
+        amount={option.cashDelta === 0 ? undefined : {
+          label: (option.cashDelta > 0 ? "+" : "−") + money(Math.abs(option.cashDelta), language), positive: option.cashDelta > 0,
+        }} onPress={() => onChoose(option.id)} />)}
+      {first.branch?.id === "give-money" && <CustomGiftForm key={first.id} source={first.id} saving={saving} onChoose={onChoose} />}
+    </>}
   </GameSheet>;
 }
 

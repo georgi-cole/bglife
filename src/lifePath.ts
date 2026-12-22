@@ -56,17 +56,17 @@ export function pathOccupation(s: GameState): Text | null {
   if (path.university.student && !path.university.student.paused) return t(masculine ? "Студент" : "Студентка", "University student");
   if (path.school.grade !== null && !path.school.left) return t(masculine ? "Ученик" : "Ученичка", "School student");
   const channel = path.special?.channel;
-  if (s.age >= 18 && channel && (channel.monetized || channel.followers >= 1500))
+  if (s.age >= 18 && channel && !channel.paused && (channel.monetized || channel.followers >= 1500))
     return t("Създател на съдържание", "Content creator");
   return s.age < 18 ? t("Извън училище", "Out of school") : t("Без работа", "Between jobs");
 }
 
-export function pathActionBlock(s: GameState, action: Pick<PathAction<unknown>, "id" | "blocked">) {
+export function pathActionBlock(s: GameState, action: Pick<PathAction<unknown>, "id" | "blocked" | "repeatable">) {
   if (s.finished) return t("Историята е приключила.", "This life has ended.");
   if (s.lifeSystems.reproduction.naming) return t("Първо запиши името на бебето.", "Name the new baby first.");
   const restriction = justiceRestriction(s);
   if (restriction) return restriction;
-  if (s.path?.used.includes(action.id)) return t("Вече е направено тази година.", "Already done this year.");
+  if (!action.repeatable && s.path?.used.includes(action.id)) return t("Вече е направено тази година.", "Already done this year.");
   if (action.id.startsWith("special.") && onMaternityLeave(s))
     return t("Тази дейност е паузирана по време на майчинство.", "This activity is paused during maternity leave.");
   if (/^special\.(actor|athlete)\.(sign\.|work\.(?!leave$)|event\.)/.test(action.id)) {
@@ -95,7 +95,7 @@ export function resolvePathAction(s: GameState, id: string, replay = false) {
     const action = resolveWorkplaceAction(s, id);
     return action ? resolve("work", [action]) : undefined;
   }
-  if (id.startsWith("work.")) return resolve("work", workView(s, path.work).actions);
+  if (id.startsWith("work.")) return resolve("work", workView(s, path.work, replay).actions);
   if (id.startsWith("insurance.")) return resolve("work", insuranceView(s, path.work).actions);
 
 }

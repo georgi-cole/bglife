@@ -7,7 +7,7 @@ import type { HealthCareCase, HealthCondition } from "./lifeHealth.ts";
 import { isKin, type KinId } from "./birthFamily.ts";
 import { talentBonus } from "./lifeProfile.ts";
 import type { AvatarPresentation } from "./avatar.ts";
-import { getPeopleActivityDefinitions, personVisitDefinition } from "./peopleActivities.ts";
+import { customPersonGiftDefinition, getPeopleActivityDefinitions, personVisitDefinition } from "./peopleActivities.ts";
 import { isContactId, type PeopleId } from "./peopleIdentity.ts";
 import { lifeBank } from "./lifeEconomy.ts";
 import { assetActivities, assetTransferDefinition, type LifeAssets } from "./lifeAssets.ts";
@@ -135,8 +135,23 @@ export function getLifeActivityDefinition(id: string): LifeActivityDefinition | 
   if (id.startsWith("asset.transfer.")) return assetTransferDefinition(id);
   const [scope, contact, action, destination, extra] = id.split(".");
   if (scope !== "people" || !contact || (!isContactId(contact) && !isKin(contact))) return undefined;
+  if (action === "give-money" && extra === undefined && destination?.startsWith("custom-")) return customPersonGiftDefinition(contact, destination);
   if (action === "visit" && extra === undefined && isCity(destination)) return personVisitDefinition(contact, destination);
   return getPeopleActivityDefinitions(contact).find(option => option.id === id);
+}
+
+const repeatableOutings = new Set([
+  "gym.walk", "gym.run", "gym.weights", "gym.hiit", "gym.crossfit",
+  "fun.child-play", "fun.cinema", "fun.dinner", "fun.theatre", "fun.concert", "holidays.picnic",
+]);
+
+export function isRepeatedOuting(s: GameState, id: string) {
+  return s.lifespanStart !== null && repeatableOutings.has(id) && s.usedActions.includes(id);
+}
+
+function canRepeatActivity(s: GameState, definition: LifeActivityDefinition): boolean | undefined {
+  if (s.lifespanStart !== null && repeatableOutings.has(definition.id)) return true;
+  return definition.repeatable && (definition.medicalCare === true || familyPlayEnabled(s));
 }
 
 function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: number): Text | null {
@@ -168,7 +183,7 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
     const used = getLifeActivityDefinition(id);
     return used?.contact === definition.contact && (used?.branch?.id ?? used?.exclusive) === exclusive;
   }));
-  if (alreadyUsed && !(definition.repeatable && familyPlayEnabled(s))) return {
+  if (alreadyUsed && !canRepeatActivity(s, definition)) return {
     bg: "Вече е направено тази година.", en: "Already done this year.",
   };
   if (s.cash + cashDelta < 0) return { bg: "Няма достатъчно пари в портфейла.", en: "There isn’t enough in the wallet." };
@@ -182,10 +197,11 @@ export function lifeActivityOption(s: GameState, definition: LifeActivityDefinit
     id: definition.id, category: definition.category, label: definition.label,
     description: typeof definition.description === "function" ? definition.description(s) : definition.description,
     confirm: definition.confirm,
-    minAge: definition.minAge, branch: definition.branch, repeatable: definition.repeatable && familyPlayEnabled(s),
+    minAge: definition.minAge, branch: definition.branch, repeatable: canRepeatActivity(s, definition),
     group: platform ? { bg: platform, en: platform } : undefined,
     cashDelta,
-    statDelta: statsChange(s.stats, applyStats(applyStats(s.stats, definition.stats ?? {}), talentBonus(s.profile?.talent, definition.id))),
+    statDelta: isRepeatedOuting(s, definition.id) ? {}
+      : statsChange(s.stats, applyStats(applyStats(s.stats, definition.stats ?? {}), talentBonus(s.profile?.talent, definition.id))),
     blocked: blocked(s, definition, cashDelta),
   };
 }

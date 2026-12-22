@@ -4,9 +4,8 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { movingCost, type GameState } from "./engine.ts";
 import { CityPicker } from "./CityPicker.tsx";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
-import { applicationLabel, employmentIncome, findJob, healthCoverage, insuranceView, jobGross, recentInsuredMonths, requirementName, techCareerRoute, workView } from "./employment.ts";
+import { applicationLabel, employmentIncome, findJob, healthCoverage, insuranceView, jobGross, jobMatch, recentInsuredMonths, requirementName, techCareerRoute, workView } from "./employment.ts";
 import { isSchoolAge, pathActionBlock, pathBudget } from "./lifePath.ts";
-import { hasWorkSample } from "./workplaceGrowth.ts";
 import { maternityPay, maternityStatus, maternityYear, onMaternityLeave } from "./maternity.ts";
 import { mark, type PathAction } from "./pathActions.ts";
 import { fields, pathCities, pathMoney, subjects, type Subject } from "./pathCatalog.ts";
@@ -31,20 +30,20 @@ type Props = {
   onPremium?: (pack: PremiumProduct) => void;
 };
 type TrackProps = Pick<Props, "s" | "l" | "onAction">;
-type Control = Pick<PathAction<unknown>, "id" | "label" | "blocked">;
+type Control = Pick<PathAction<unknown>, "id" | "label" | "blocked" | "repeatable">;
 const subjectIcons: Partial<Record<Subject, IconName>> = {
   math: "plus", homeland: "home", world: "sun", history: "album", geography: "places",
   biology: "leaf", chemistry: "bolt", computing: "video", art: "sparkle", craft: "scissors", pe: "shoes",
 };
 
-function actionDone(s: GameState, id: string) {
-  return Boolean(s.path?.used.includes(id) || s.path?.school.used.includes(id));
+function actionDone(s: GameState, action: Control) {
+  return !action.repeatable && Boolean(s.path?.used.includes(action.id) || s.path?.school.used.includes(action.id));
 }
 
 export function Actions({ items, s, l, onAction }: TrackProps & { items: Control[] }) {
   if (!items.length) return null;
-  const done = items.filter(action => actionDone(s, action.id));
-  const choices = items.filter(action => !actionDone(s, action.id)).map(action => ({
+  const done = items.filter(action => actionDone(s, action));
+  const choices = items.filter(action => !actionDone(s, action)).map(action => ({
     action, reason: pathActionBlock(s, action)?.[l],
   }));
   const reasons = new Map<string, number>();
@@ -82,7 +81,7 @@ function CatalogList({ items, track }: { items: Listing[]; track: TrackProps }) 
   const { s, l, onAction } = track;
   return <ul className="career-list" role="list">
     {items.map(item => {
-      const controls = item.actions.filter(action => !actionDone(s, action.id));
+      const controls = item.actions.filter(action => !actionDone(s, action));
       const inline = controls.length === 1 ? controls[0] : undefined;
       const reason = inline && pathActionBlock(s, inline)?.[l];
       const hasDetails = Boolean(item.details || controls.length > 1);
@@ -408,19 +407,21 @@ function Vacancies({ s, l, onAction, onEducation, onPlaces }: TrackProps & { onE
       </div>}
       {view.vacancies.length === 0 && <p>{t("Летни позиции се появяват от 16 г.", "Summer roles unlock at 16.")}</p>}
       {([false, true] as const).map(qualified => {
-        const vacancies = view.vacancies.filter(item => (item.requirement !== "none") === qualified);
+        const vacancies = view.vacancies.filter(item => (item.requirement !== "none") === qualified)
+          .map(job => ({ job, matches: jobMatch(s, work, job) })).sort((a, b) => b.matches.length - a.matches.length);
         return vacancies.length > 0 && <div className="career-vacancies" key={String(qualified)}>
           <h3>{qualified ? t("С изисквана квалификация", "With qualification requirements") : t("Без изисквана квалификация", "No qualification required")}</h3>
-          <CatalogList track={track} items={vacancies.map(vacancy => {
+          <CatalogList track={track} items={vacancies.map(({ job: vacancy, matches }) => {
             const status = work.applications[vacancy.id];
             const gross = jobGross(s, vacancy);
             return {
               id: vacancy.id, title: vacancy.title[l], subtitle: vacancy.employer[l] + " · " + vacancy.hours + t(" ч./ден", " h/day"),
               facts: <span className="career-entry-pay">{money(netMonthly(gross), l)} {t("нетно/мес.", "net/mo")}</span>,
-              badge: status && <span className={"career-badge " + (status.includes("failed") || status === "no-callback" ? "career-badge--closed" : "")}>{applicationLabel[status][l]}</span>,
+              badge: status ? <span className={"career-badge " + (status.includes("failed") || status === "no-callback" ? "career-badge--closed" : "")}>{applicationLabel[status][l]}</span>
+                : matches.length ? <span className="career-badge">{t("Подходяща за теб", "Matches your profile")}</span> : undefined,
               details: <>
                 {qualified && <p>{requirementName(vacancy)[l]}</p>}
-                {hasWorkSample(work, vacancy) && <p>{t("Имаш подходящ пример за тази работа в CV-то си.", "You have a relevant work sample on your CV.")}</p>}
+                {matches.length > 0 && <p>{matches.map(match => match[l]).join(" · ")}</p>}
                 {vacancy.termMonths && <Row label={t("Срок на договора", "Contract term")}>{duration(vacancy.termMonths, l)}</Row>}
                 <Row label={t("Брутно / месец", "Gross / month")}>{money(gross, l)}</Row>
               </>,

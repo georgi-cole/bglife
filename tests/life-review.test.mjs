@@ -62,9 +62,28 @@ test("the calendar exposes both enrollment windows before taking the automatic p
 
 test("calling for support finds a living relative and preserves the interaction on replay", () => {
   const child = toAge(newborn(108, "burgas"), 7);
-  assert.ok(getLifeActivities(child).some(option => option.id === "hospital.family-support" && !option.blocked));
+  const option = getLifeActivities(child).find(option => option.id === "hospital.family-support");
+  assert.equal(option?.blocked, null);
+  assert.match(option.description.bg, /\(баба\)/u);
   const called = doLifeActivity(child, "hospital.family-support");
+  assert.match(called.history.at(-1).text.en, /\(grandmother\)/);
   assert.deepEqual(decodeSave(encodeSave(called)), called);
+  const calledAgain = doLifeActivity(called, "hospital.family-support");
+  assert.notEqual(calledAgain, called);
+  assert.deepEqual(calledAgain.stats, called.stats);
+  assert.deepEqual(calledAgain.lifeSystems.kinBonds, called.lifeSystems.kinBonds);
+  assert.deepEqual(decodeSave(encodeSave(calledAgain)), calledAgain);
+
+  const oldSave = JSON.parse(encodeSave(child));
+  oldSave.commands.push({ age: child.age, kind: "action", id: "hospital.family-support" });
+  const restored = decodeSave(JSON.stringify(oldSave));
+  assert.match(restored.history.at(-1).text.en, /heard you out/);
+  assert.doesNotMatch(restored.history.at(-1).text.en, /\(grandmother\)/);
+  const continued = doLifeActivity(restored, "hospital.family-support");
+  assert.equal(continued.commands.at(-1).care, 1);
+  assert.deepEqual(continued.stats, restored.stats);
+  assert.deepEqual(decodeSave(encodeSave(continued)), continued);
+
   const lateGrandmothers = Object.fromEntries(relativesOf(child).filter(relative => relative.role === "grandmother")
     .map(relative => [relative.id, { age: 71, cause: "heart" }]));
   assert.ok(Object.keys(lateGrandmothers).length);

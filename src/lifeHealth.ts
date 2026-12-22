@@ -244,7 +244,7 @@ export function ageHealthCare(s: GameState, active: boolean, died: boolean): Hea
   return { issue: condition.severity, condition, health: normal - decline };
 }
 
-export function diagnosisPlan(condition: HealthCareCase, age: number): HealthCareCase {
+export function diagnosisPlan(condition: Omit<HealthCareCase, "care">, age: number): HealthCareCase {
   return { ...condition, severity: "routine", care: { stage: "plan", due: age + 1 } };
 }
 

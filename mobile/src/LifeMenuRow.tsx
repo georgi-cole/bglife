@@ -36,29 +36,27 @@ export function LifeBanner({ title, detail, icon, tone, scene }: {
   </View>;
 }
 
-export function LifeMenuRow({ title, detail, icon, onPress, testID, tone = "jade", tile, disabled }: {
+export function LifeMenuRow({ title, detail, icon, onPress, testID, tone = "jade", disabled }: {
   title: string;
   detail?: string;
   icon: LifeIconName;
   onPress: () => void;
   testID?: string;
   tone?: LifeTone;
-  tile?: boolean;
   disabled?: boolean;
 }) {
   const paint = tones[tone];
-  const compact = darkGame && tile;
   return <Pressable testID={testID} accessibilityRole="button" accessibilityState={{ disabled }}
     disabled={disabled} onPress={onPress} style={({ pressed }) => [
-      styles.row, compact && styles.tile, darkGame && { backgroundColor: paint.surface, borderColor: paint.line },
+      styles.row, darkGame && { backgroundColor: paint.surface, borderColor: paint.line },
       pressed && styles.pressed, disabled && styles.disabled,
     ]}>
     <View style={[styles.icon, darkGame && { backgroundColor: paint.icon }]}><LifeIcon name={icon} tint={darkGame ? paint.ink : color.green} /></View>
-    <View style={[styles.label, compact && styles.tileLabel]}>
+    <View style={styles.label}>
       <Text style={styles.title}>{title}</Text>
       {detail && <Text style={base.muted}>{detail}</Text>}
     </View>
-    {!compact && <LifeIcon name="chevron" size={16} tint={darkGame ? paint.ink : color.muted} />}
+    <LifeIcon name="chevron" size={16} tint={darkGame ? paint.ink : color.muted} />
   </Pressable>;
 }
 
@@ -69,8 +67,6 @@ const styles = StyleSheet.create({
   },
   pressed: darkGame ? { opacity: 0.75 } : { backgroundColor: color.lightGreen },
   disabled: { opacity: 0.55 },
-  tile: { width: "48.5%", minHeight: 93, flexDirection: "column", alignItems: "flex-start", gap: 7 },
-  tileLabel: { flex: 0, width: "100%" },
   banner: { flexDirection: "row", alignItems: "center", gap: 11, minHeight: 83, padding: 14, borderRadius: 16,
     borderWidth: StyleSheet.hairlineWidth, overflow: "hidden" },
   bannerTitle: { color: color.ink, fontFamily: "Georgia", fontSize: 22, fontWeight: "700" },

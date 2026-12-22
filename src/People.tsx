@@ -39,7 +39,7 @@ function ActionRow({options,l,onClick}: {options:LifeActivityOption[];l:Language
   const symbol=actionIcons[branch?.id??action.id.split(".")[2]]??"people";
   const single=options.length===1;
   const blocked=single&&action.blocked;
-  const label = !single && branch ? branch.label : action.label;
+  const label = branch && (!single || branch.id === "persuade") ? branch.label : action.label;
   return <button type="button" className="people-action" data-action-group={branch?.id} aria-disabled={!!blocked}
     onClick={()=>{if(!blocked)onClick()}}>
     <span className="people-action-icon"><Icon name={symbol} size={20}/></span>
