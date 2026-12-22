@@ -14,6 +14,7 @@ import { pathBudget } from "../src/lifePath.ts";
 import { yearGuidance } from "../src/lifeGuidance.ts";
 import { pathCities } from "../src/pathCatalog.ts";
 import { policy } from "../src/pathPolicy.ts";
+import { schoolView } from "../src/school.ts";
 import { deserialize, serialize } from "../src/session.ts";
 
 const profile = { name: "Лора Иванова", talent: "none", vip: false, wealthy: false, disposition: null };
@@ -90,7 +91,17 @@ test("a newborn enters school at seven with pocket money, then goes through NVO,
   assert.equal(annualBudget(life).pay, 6_000);
   assert.equal(doPathAction(life, "work.apply.sofia-bookshop"), life);
   assert.equal(doPathAction(life, "school.leave"), life);
-  life = act(life, "school.zone.lozenets", "school.apply.107-ou", "school.enroll.107-ou");
+  function beforeEnrollment() {
+    assert.deepEqual(schoolView(life, life.path.school).subjects, []);
+    for (const id of ["school.study.math", "school.homework.bulgarian", "school.test.math", "school.test.bulgarian"]) {
+      assert.equal(doPathAction(life, id), life, id);
+    }
+  }
+  beforeEnrollment();
+  life = act(life, "school.zone.lozenets", "school.apply.107-ou");
+  assert.equal(life.path.school.enrollment["107-ou"], "offer");
+  beforeEnrollment();
+  life = act(life, "school.enroll.107-ou");
   for (let grade = 1; grade <= 12; grade++) {
     assert.equal(life.path.school.grade, grade);
     if (grade === 8) {
@@ -114,9 +125,25 @@ test("a newborn enters school at seven with pocket money, then goes through NVO,
   replay(life);
 });
 
+test("replay preserves grades from older saves that recorded a test before enrollment", () => {
+  const firstGrade = toAge(born(87), 7);
+  const save = JSON.parse(encodeSave(firstGrade));
+  save.commands.push({ age: 7, kind: "path", id: "school.test.math" });
+  const old = decodeSave(JSON.stringify(save));
+  assert.ok(old);
+  assert.equal(old.path.school.enrolled, false);
+  assert.equal(typeof old.path.school.assessments.math.test, "number");
+  assert.equal(doPathAction(old, "school.test.bulgarian"), old);
+  replay(old);
+});
+
 test("state-funded university enrollment outside your city shares the move ledger and can lead to a scholarship and qualified job", () => {
   let life = toAge(born(87, "plovdiv"), 7);
-  while (life.age < 19) life = playYear(prepareSchool(life));
+  while (life.age < 19) {
+    const school = life.path.school;
+    if (!school.enrolled) life = act(life, "school.apply." + school.schoolId, "school.enroll." + school.schoolId);
+    life = playYear(prepareSchool(life));
+  }
   assert.equal(doPathAction(life, "university.apply.mu-medicine"), life);
   life = act(life, "university.exam.mu-medicine", "university.apply.su-computing");
   assert.equal(life.path.university.entrance["mu-medicine"].length, 2);

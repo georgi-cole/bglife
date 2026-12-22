@@ -5,6 +5,7 @@ import { guestSceneLabel } from "./guestEvents.ts";
 import { familyActivityLine, isJournalMilestone, journalLine } from "./journalCopy.ts";
 import { childhoodDecision, familyDecision, weddingDecision } from "./journalDecisions.ts";
 import { presentJournalYear } from "./journalPresentation.ts";
+import { contactNewsCopy } from "./contactNewsCopy.ts";
 import { nationalNews } from "./nationalNews.ts";
 import { quietYear } from "./everydayEvents.ts";
 import { activityMoment } from "./activityMoments.ts";
@@ -42,7 +43,7 @@ function LifeEvent({ event, l, life, latestWithId, featured, children }: {
   const focusable = latestWithId && (event.decision || personEvent || decisionResult || familyEvent
     || (event.kind === "action" && /^(city-life|asset|bank)\./.test(event.id)));
   const eventDate = event.cityEvent && cityWeatherDate(event.cityEvent, l);
-  const detail = familyActivityLine(event, l, life) ?? activityMoment(event, life.seed)?.[l];
+  const detail = contactNewsCopy(life, event)?.[l] ?? familyActivityLine(event, l, life) ?? activityMoment(event, life.seed)?.[l];
   const line = detail ?? journalLine(event, l, life.birthFamily);
   const original = event.text[l];
   const showTitle = event.kind === "choice" || Boolean(event.decision);
@@ -170,7 +171,7 @@ export function LifeTimeline({ s, l, children, currentNotice, onCityDecision, on
           </LifeEvent>)}
         </ul> : <p className="life-quiet">{quietYear(s.seed, age)[l]}</p>}
         {bulletin && <div className="life-national-news" data-national-news={bulletin.id}>
-          <strong><Icon name="journal" size={15}/>{copy(l, "Национални новини · Сатира", "National news · Satire")}</strong>
+          <strong><Icon name="journal" size={15}/>{copy(l, "Национални новини", "National news")}</strong>
           <p>{bulletin.headline[l]}</p>
           <small>{bulletin.category[l]}</small>
         </div>}

@@ -4,6 +4,7 @@ import test from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
 import { getRelative } from "../src/birthFamily.ts";
 import { contactDetails } from "../src/contactLives.ts";
+import { contactNewsCopy } from "../src/contactNewsCopy.ts";
 import {
   choose, decodeSave, doAction, doLifeActivity, encodeSave, getActions, getChoices, getPersonActivities, hasPendingStoryDecision,
   newProfileLife, playYear, skipDecision, startCareerLife,
@@ -31,6 +32,33 @@ function throughYears(life, maximum, observe) {
   }
   return life;
 }
+
+test("saved contact headlines identify two relatives with the same name by their IDs", () => {
+  const life = start();
+  const name = { bg: "Борис Маринов", en: "Boris Marinov" };
+  const person = { gender: "male", name, ageAtBirth: 19, household: false, bond: 50 };
+  life.birthFamily.relatives = [
+    { ...person, id: "kin-father", role: "father", name: { bg: "Иван Маринов", en: "Ivan Marinov" } },
+    { ...person, id: "kin-paternal-uncle", role: "uncle" },
+    { ...person, id: "kin-born-kin-father-8", role: "sibling", halfSibling: true, ageAtBirth: -8 },
+  ];
+  assert.deepEqual(contactNewsCopy(life, {
+    age: 30, id: "contact-work-kin-paternal-uncle",
+    text: { bg: "Борис Маринов започна нова работа.", en: "Boris Marinov started a new job." },
+  }), { bg: "Чичо ми Борис Маринов започна нова работа.", en: "My uncle Boris Marinov started a new job." });
+  assert.deepEqual(contactNewsCopy(life, {
+    age: 31, id: "contact-work-kin-born-kin-father-8",
+    text: { bg: "Борис започна нова работа.", en: "Boris started a new job." },
+  }), { bg: "Полубрат ми Борис Маринов започна нова работа.", en: "My half-brother Boris Marinov started a new job." });
+  assert.deepEqual(contactNewsCopy(life, {
+    age: 8, id: "contact-birth-kin-father",
+    text: { bg: "Роди ми се полубрат. Казва се Борис.", en: "My little half-brother Boris was born." },
+  }), { bg: "Роди ми се полубрат. Казва се Борис Маринов.", en: "My little half-brother Boris Marinov was born." });
+  assert.equal(contactNewsCopy(life, {
+    age: 30, id: "contact-work-friend",
+    text: { bg: "Елица започна работа.", en: "Elitsa started a job." },
+  }), undefined);
+});
 
 test("contacts independently work, move, marry and add children to the same family on replay", () => {
   let moved;

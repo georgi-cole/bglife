@@ -11,7 +11,7 @@ import { maternityPay, maternityStatus, maternityYear, onMaternityLeave } from "
 import { mark, type PathAction } from "./pathActions.ts";
 import { fields, pathCities, pathMoney, subjects, type Subject } from "./pathCatalog.ts";
 import { netMonthly, PATH_POLICY_YEAR, policy } from "./pathPolicy.ts";
-import { gradeName, SCHOOL_EFFORT, schoolView } from "./school.ts";
+import { gradeName, schoolAdmissionTitle, SCHOOL_EFFORT, schoolView } from "./school.ts";
 import type { Language } from "./session.ts";
 import { Icon, MenuTitle, copy, money, type IconName } from "./ui.tsx";
 import { allPrograms, findProgram, fundingName, scholarshipAmount, universityCosts, universityCoursework, universityView } from "./university.ts";
@@ -194,6 +194,16 @@ function School({ s, l, onAction, onSubject }: TrackProps & { onSubject: (subjec
     <p>{t("Изборът на училище започва в I клас, на 7 години.", "Choose a school in first grade, at age seven.")}</p>
   </section>;
   const grade = school.grade;
+  if (!school.enrolled && !school.left) return <>
+    <section className="career-card career-school-summary">
+      <div className="career-card-title"><Icon name="school"/><h2>{schoolAdmissionTitle(grade)[l]}</h2></div>
+      <p>{t("Подай заявление и потвърди мястото си, за да започнеш занятия.", "Apply and accept a place to start classes.")}</p>
+      {grade === 8 && school.nvo?.grade === 7 && <Row label={t("Резултати от НВО", "National assessment results")}>
+        {t("БЕЛ", "Bulgarian")} {school.nvo.bulgarian}/100 · {t("Математика", "Mathematics")} {school.nvo.math}/100
+      </Row>}
+    </section>
+    <SchoolCatalog key={s.city + "." + grade} track={track} actions={view.actions}/>
+  </>;
   const report = school.report;
   const exams = view.actions.filter(action => action.id === "school.nvo" || action.id.startsWith("school.final."));
   const secondSubject = view.actions.filter(action => action.id.startsWith("school.final-subject."));

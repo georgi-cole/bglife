@@ -1,11 +1,21 @@
 import { useState } from "react";
-import { Modal, ScrollView, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { activityMoment } from "../../src/activityMoments.ts";
 import { doLifeActivity, type LifeActivityOption } from "../../src/engine.ts";
 import { familyActivityLine } from "../../src/journalCopy.ts";
+import { GameSheet, SheetOption, SheetText, type SheetTone } from "./GameSheet";
 import { useGame } from "./game";
-import { base, Button, gameColor as color, money, translation } from "./ui";
+import type { LifeIconName } from "./LifeIcon";
+import { money, translation } from "./ui";
+
+const activityStyle: Record<LifeActivityOption["category"], { icon: LifeIconName; tone: SheetTone }> = {
+  hospital: { icon: "activity", tone: "jade" }, gym: { icon: "activity", tone: "jade" },
+  fertility: { icon: "heart", tone: "plum" }, adoption: { icon: "home", tone: "plum" },
+  pets: { icon: "home", tone: "gold" }, family: { icon: "people", tone: "plum" },
+  holidays: { icon: "place", tone: "blue" }, bank: { icon: "bank", tone: "jade" },
+  aesthetics: { icon: "appearance", tone: "plum" }, fun: { icon: "music", tone: "coral" },
+  social: { icon: "people", tone: "blue" }, legacy: { icon: "journal", tone: "gold" },
+  assets: { icon: "assets", tone: "gold" },
+};
 
 export function useLifeActivity() {
   const { session, language, saving, updateSession } = useGame();
@@ -47,28 +57,21 @@ function LifeActivitySheet({ options, saving, onClose, onChoose }: {
   const { language } = useGame();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const single = options.length === 1;
-  const title = single ? options[0].label : options[0].branch?.label ?? options[0].label;
-  const detail = single ? undefined : options[0].branch?.description;
-  return <Modal visible transparent animationType="fade" onRequestClose={() => { if (!saving) onClose(); }}>
-    <SafeAreaView style={styles.overlay}>
-      <View accessibilityViewIsModal style={styles.sheet}>
-        <ScrollView contentContainerStyle={styles.content}>
-          <Text style={base.heading} accessibilityRole="header">{title[language]}</Text>
-          {detail && <Text style={base.muted}>{detail[language]}</Text>}
-          {options.map(option => <View key={option.id} style={styles.option}>
-            {!single && <Text style={base.section}>{option.label[language]}</Text>}
-            <Text style={base.body}>{option.description[language]}</Text>
-            {option.cashDelta !== 0 && <Text style={base.muted}>{option.cashDelta < 0
-              ? t("Цена", "Cost") : t("Постъпление", "Income")} · {money(Math.abs(option.cashDelta), language)}</Text>}
-            {option.blocked && <Text style={styles.blocked}>{option.blocked[language]}</Text>}
-            <Button label={!single ? option.label[language] : option.confirm || option.cashDelta < 0 ? t("Потвърди", "Confirm") : t("Избери", "Choose")}
-              testID={option.id} disabled={saving || Boolean(option.blocked)} onPress={() => onChoose(option.id)} />
-          </View>)}
-        </ScrollView>
-        <View style={styles.footer}><Button secondary label={t("Назад", "Back")} disabled={saving} onPress={onClose} /></View>
-      </View>
-    </SafeAreaView>
-  </Modal>;
+  const first = options[0];
+  const title = single ? first.label : first.branch?.label ?? first.label;
+  const detail = single ? first.description : first.branch?.description;
+  const paint = activityStyle[first.category];
+  return <GameSheet {...paint} title={title[language]} saving={saving} closeLabel={t("Назад", "Back")}
+    testID="life-activity-sheet" onClose={onClose}>
+    {detail && <SheetText>{detail[language]}</SheetText>}
+    {options.map(option => <SheetOption key={option.id} tone={paint.tone} testID={option.id} primary={single}
+      label={single ? (option.confirm || option.cashDelta < 0 ? t("Потвърди", "Confirm") : t("Избери", "Choose")) : option.label[language]}
+      detail={!single ? option.description[language] : undefined}
+      note={option.blocked?.[language]} disabled={saving || Boolean(option.blocked)}
+      amount={option.cashDelta === 0 ? undefined : {
+        label: (option.cashDelta > 0 ? "+" : "−") + money(Math.abs(option.cashDelta), language), positive: option.cashDelta > 0,
+      }} onPress={() => onChoose(option.id)} />)}
+  </GameSheet>;
 }
 
 export function groupActivityOptions(options: readonly LifeActivityOption[]) {
@@ -81,13 +84,3 @@ export function groupActivityOptions(options: readonly LifeActivityOption[]) {
   }
   return [...rows.values()];
 }
-
-const styles = StyleSheet.create({
-  overlay: { flex: 1, justifyContent: "flex-end", backgroundColor: "#14221BBF" },
-  sheet: { alignSelf: "center", width: "100%", maxWidth: 550, maxHeight: "89%", borderTopLeftRadius: 24,
-    borderTopRightRadius: 24, backgroundColor: color.paper, overflow: "hidden" },
-  content: { padding: 20, gap: 12 },
-  option: { ...base.card, gap: 7 },
-  blocked: { ...base.muted, color: color.red },
-  footer: { paddingHorizontal: 20, paddingBottom: 8 },
-});

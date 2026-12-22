@@ -1,7 +1,7 @@
 import { findStoreProduct } from "../../src/premiumStore.ts";
 
 import { useEffect, useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { doPathAction, type GameState } from "../../src/engine.ts";
 import { applicationLabel, insuranceView, jobGross, requirementName, techCareerRoute, workView } from "../../src/employment.ts";
@@ -9,9 +9,8 @@ import { pathActionBlock, pathBudget } from "../../src/lifePath.ts";
 import { pathReview } from "../../src/pathReview.ts";
 import { maternityPay, maternityStatus } from "../../src/maternity.ts";
 import { mark, type PathAction } from "../../src/pathActions.ts";
-import { pathCities, pathMoney, subjects, type Subject } from "../../src/pathCatalog.ts";
+import { pathCities, pathMoney } from "../../src/pathCatalog.ts";
 import { netMonthly } from "../../src/pathPolicy.ts";
-import { gradeName, schoolView } from "../../src/school.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { findProgram, fundingName, universityCosts, universityView } from "../../src/university.ts";
 import { workplaceView } from "../../src/workplace.ts";
@@ -23,7 +22,9 @@ import { activePoliticalOffice } from "../../src/premiumPolitics.ts";
 import type { SpecialCard, SpecialCareerId } from "../../src/specialCareerTypes.ts";
 import { type Screens, useGame } from "./game";
 import { CityPicker } from "./NewLifeScreen";
-import { LifeIcon } from "./LifeIcon";
+import { GameSheet, SheetOption, SheetText } from "./GameSheet";
+import { LifeIcon, type LifeIconName } from "./LifeIcon";
+import { SchoolCampus } from "./SchoolCampus";
 import { LifeBanner, LifeMenuRow } from "./LifeMenuRow";
 import { ageLabel, base, Button, Chip, darkGame, gameColor as color, lifeName, money, town, translation } from "./ui";
 
@@ -230,33 +231,15 @@ function Vacancies({ life, language, onAct, onEducation }: Track & { onEducation
   </>;
 }
 
-function Education({ life, language, onAct }: Track) {
+function UniversityEducation({ life, language, onAct }: Track) {
   const { school, university } = life.path!;
-  const view = schoolView(life, school);
   const study = universityView(life, university, school.diploma);
-  const [subject, setSubject] = useState<Subject | null>(null);
   const [city, setCity] = useState(life.city);
   const [cityPicker, setCityPicker] = useState(false);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const current = university.student;
   const tuitionShortfall = current && !current.paused ? pathBudget(life, life.path!).tuitionShortfall : 0;
   return <>
-    {!school.diploma && <View style={base.card}>
-      <Text style={base.section}>{school.grade === null ? t("Преди училище", "Before school") : gradeName(school.grade)[language]}</Text>
-      {school.grade === null ? <Text style={base.muted}>{t("Изборът на училище започва в I клас.", "School enrollment starts in first grade.")}</Text> : <>
-        <Text style={base.body}>{view.active.name[language]}</Text>
-        <ActionList actions={view.actions.filter(action => /^(school\.zone\.|school\.nvo$|school\.final[.-]|school\.(leave|return)$)/.test(action.id))} onAct={onAct}/>
-        {view.admissions.map(candidate => <View style={styles.group} key={candidate.id}>
-          <Text style={base.body}>{candidate.name[language]}</Text>
-          {candidate.id === "tues" && <Text style={base.muted}>{techCareerRoute[language]}</Text>}
-          <ActionList actions={view.actions.filter(action => action.id === "school.apply." + candidate.id || action.id === "school.enroll." + candidate.id)} onAct={onAct}/>
-        </View>)}
-        <View style={base.row}>
-          {view.subjects.map(id => <Chip key={id} label={subjects[id][language]} selected={id === subject} onPress={() => setSubject(id === subject ? null : id)}/>)}
-        </View>
-        {subject && <ActionList actions={view.actions.filter(action => /^(school\.(study|homework|test|classwork)\.)/.test(action.id) && action.id.endsWith("." + subject))} onAct={onAct}/>}
-      </>}
-    </View>}
     {school.diploma && <View style={base.card}>
       <Text style={base.section}>{t("Диплома за средно образование", "Secondary school diploma")} · {mark(school.diploma.average, language)}</Text>
       {university.degrees.map(degree => {
@@ -298,52 +281,72 @@ function Education({ life, language, onAct }: Track) {
 }
 
 export function OccupationScreen({ route, navigation }: NativeStackScreenProps<Screens, "Occupation">) {
-  const { session, language, updateSession } = useGame();
+  const { session, language, saving, updateSession } = useGame();
   const life = session.life;
   const t = (bg: string, en: string) => translation(language, bg, en);
   const [panel, setPanel] = useState<"education" | "vacancies" | "insurance" | "special">(route.params.panel ?? (life.age < 18 || life.path?.university.student ? "education" : "vacancies"));
   useEffect(() => { if (route.params.panel) setPanel(route.params.panel); }, [route.params.panel]);
   const maternity = maternityStatus(life);
   const currentWork = route.params.section === "work" && !maternity;
-  function onAct(id: string) {
-    const apply = () => { void updateSession(current => {
+  const [reviewId, setReviewId] = useState<string | null>(null);
+  const review = reviewId ? pathReview(life, reviewId) : undefined;
+  const reviewingSchool = reviewId?.startsWith("school.");
+  const schoolMode = !currentWork && panel === "education" && Boolean(life.path && !life.path.school.diploma) && !life.finished;
+  function apply(id: string) {
+    void updateSession(current => {
       if (current.life !== life) return current;
       const next = doPathAction(life, id, life.age);
       return next === life ? current : { ...current, life: next };
-    }); };
-    const review = pathReview(life, id);
-    if (review) Alert.alert(review.title[language], review.detail[language], [
-      { text: t("Отказ", "Cancel"), style: "cancel" },
-      { text: review.confirm[language], onPress: apply },
-    ]);
-    else apply();
+    });
+  }
+  function onAct(id: string) {
+    if (pathReview(life, id)) setReviewId(id);
+    else apply(id);
   }
 
   const props: Track = { life, language, onAct };
   const work = life.path?.work;
+  const workAvailable = !maternity && Boolean(currentWork || work?.job || politicalEmploymentBlock(life));
+  const links: { label: string; icon: LifeIconName; onPress: () => void; testID?: string }[] = [
+    ...(life.age >= 7 ? [{ label: t("Специални", "Special"), icon: "appearance" as const, testID: "special-tab", onPress: () => setPanel("special") }] : []),
+    ...(life.age >= 16 ? [{ label: life.age >= 18 ? t("Обяви", "Vacancies") : t("Летни обяви", "Summer jobs"),
+      icon: "assets" as const, onPress: () => setPanel("vacancies") }] : []),
+    ...(life.age >= 18 ? [{ label: t("Осигуряване", "Social insurance"), icon: "bank" as const, onPress: () => setPanel("insurance") }] : []),
+    ...(workAvailable ? [{ label: t("Работа", "Work"), icon: "career" as const, testID: "open-workplace",
+      onPress: () => navigation.setParams({ section: "work" }) }] : []),
+  ];
   const last = life.history.at(-1);
   const workplaceAction = last?.id.startsWith("workplace.") || (last && /^special\.[^.]+\.work\./.test(last.id)) || last?.id === "work.raise" || last?.id === "work.leave";
   const feedback = last?.age === life.age && last.kind === "path" && (!last.decision || last.id.includes(".growth."))
     && Boolean(workplaceAction) === currentWork ? last.text[language] : null;
   return <ScrollView style={base.page} contentContainerStyle={base.scroll} testID={currentWork ? "workplace-screen" : "career-screen"}>
-    <LifeBanner title={lifeName(life, language)} detail={ageLabel(life.age, language) + " · " + town(life.city, language)}
-      icon="career" tone={currentWork ? "jade" : "blue"} scene={life.city === "sofia" ? "city" : undefined} />
-    <View style={base.row}>
-      <Chip label={life.age < 18 ? t("Даскало", "Education") : t("Кариера", "Career")} selected={!currentWork}
-        onPress={() => navigation.setParams({ section: "career" })}/>
-      {!maternity && (currentWork || work?.job || politicalEmploymentBlock(life)) && <Chip label={t("Работа", "Work")} testID="open-workplace" selected={currentWork}
-        onPress={() => navigation.setParams({ section: "work" })}/>}
-    </View>
-    {feedback && <Text accessibilityLiveRegion="polite" style={styles.feedback}>{feedback}</Text>}
+    {!schoolMode && <>
+      <LifeBanner title={lifeName(life, language)} detail={ageLabel(life.age, language) + " · " + town(life.city, language)}
+        icon="career" tone={currentWork ? "jade" : "blue"} scene={life.city === "sofia" ? "city" : undefined} />
+      <View style={base.row}>
+        <Chip label={life.age < 18 ? t("Даскало", "Education") : t("Кариера", "Career")} selected={!currentWork}
+          onPress={() => navigation.setParams({ section: "career" })}/>
+        {workAvailable && <Chip label={t("Работа", "Work")} testID="open-workplace" selected={currentWork}
+          onPress={() => navigation.setParams({ section: "work" })}/>}
+      </View>
+      {feedback && <Text accessibilityLiveRegion="polite" style={styles.feedback}>{feedback}</Text>}
+    </>}
     {life.path && !life.finished && (currentWork ? <CurrentWork {...props} onCareer={() => { setPanel("vacancies"); navigation.setParams({ section: "career" }); }}
       onPolitics={() => navigation.navigate("Premium", { id: "politics" })}/> : <>
-      {life.age >= 7 && <View style={base.row}>
+      {!schoolMode && life.age >= 7 && <View style={base.row}>
         <Chip label={life.age >= 18 ? t("Образование", "Education") : t("Училище", "School")} selected={panel === "education"} onPress={() => setPanel("education")}/>
         {life.age >= 16 && <Chip label={life.age >= 18 ? t("Обяви", "Vacancies") : t("Летни обяви", "Summer jobs")} selected={panel === "vacancies"} onPress={() => setPanel("vacancies")}/>}
         <Chip label={t("Специални", "Special")} testID="special-tab" selected={panel === "special"} onPress={() => setPanel("special")}/>
         {life.age >= 18 && <Chip label={t("Осигуряване", "Social insurance")} selected={panel === "insurance"} onPress={() => setPanel("insurance")}/>}
       </View>}
-      {panel === "education" ? <Education {...props}/> : panel === "vacancies" ? (
+      {panel === "education" ? schoolMode
+        ? <SchoolCampus {...props} saving={saving} toolbar={links.length > 0 && <View style={styles.schoolLinks}>
+          {links.map(({ label, icon, testID, onPress }) => <Pressable key={label} testID={testID}
+            accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.schoolLink, pressed && { opacity: .7 }]}>
+            <LifeIcon name={icon} tint="#C5E6D0" size={16} /><Text style={styles.schoolLinkText}>{label}</Text>
+          </Pressable>)}
+        </View>}/>
+        : <UniversityEducation {...props}/> : panel === "vacancies" ? (
         maternity ? <View style={base.card}>
           <Text accessibilityRole="header" style={base.section}>{maternity[language]}</Text>
           <Text style={base.body}>{t("Обезщетение за годината", "Benefit this year")} · {money(maternityPay(life), language)}</Text>
@@ -362,12 +365,23 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
         </View>}
       </>}
     </>)}
+    {review && reviewId && <GameSheet title={review.title[language]} icon={reviewingSchool ? "pencil" : "career"}
+      tone={reviewingSchool ? "jade" : "blue"} scene={reviewingSchool ? "classroom" : "city"}
+      saving={saving} closeLabel={t("Отказ", "Cancel")} onClose={() => setReviewId(null)}>
+      <SheetText>{review.detail[language]}</SheetText>
+      <SheetOption tone={reviewingSchool ? "jade" : "blue"} primary disabled={saving} label={review.confirm[language]}
+        onPress={() => { setReviewId(null); apply(reviewId); }} />
+    </GameSheet>}
   </ScrollView>;
 }
 
 const styles = StyleSheet.create({
   highlight: { backgroundColor: darkGame ? "#2B3C38" : "#EEF1E5", borderColor: darkGame ? "#4C6C60" : "#BBC9AA" },
   action: { gap: 4 },
+  schoolLinks: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  schoolLink: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 10,
+    borderRadius: 9, backgroundColor: "#253A35", borderWidth: StyleSheet.hairlineWidth, borderColor: "#406052" },
+  schoolLinkText: { color: "#DCF0E2", fontSize: 12, fontWeight: "700" },
   jobHeader: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
   jobIcon: { width: 35, height: 35, alignItems: "center", justifyContent: "center", borderRadius: 9, backgroundColor: "#384661" },
   jobPay: { color: color.green, fontWeight: "700", fontSize: 13 },

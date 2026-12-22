@@ -31,6 +31,10 @@ const CLASSWORK = new Set<Subject>(["bulgarian", "math", "english", "german", "s
 const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 export const gradeName = (grade: number) => t(roman[grade] + " клас", "Grade " + grade);
 
+export function schoolAdmissionTitle(grade: number): Text {
+  return grade === 1 ? t("Записване в първи клас", "First-grade enrollment") : t("Прием след седми клас", "High school admissions");
+}
+
 export function startSchool(s: GameState): SchoolState {
   const { city, age, enrollment } = s;
   const grade = age >= 7 && age < 19 ? age - 6 : null;
@@ -126,7 +130,7 @@ function highSchoolScore(s: GameState, state: SchoolState, school: School) {
   return exam.math * mathWeight + exam.bulgarian * (.8 - mathWeight) + gradePoints * .2;
 }
 
-export function schoolView(s: GameState, school: SchoolState) {
+export function schoolView(s: GameState, school: SchoolState, replay = false) {
   const grade = school.grade;
   const active = currentSchool(s, school);
   const actions: PathAction<SchoolState>[] = [];
@@ -139,7 +143,7 @@ export function schoolView(s: GameState, school: SchoolState) {
     });
     return { active, actions, subjects: [], admissions: [] };
   }
-  if (s.age >= 16) actions.push({
+  if (s.age >= 16 && (school.enrolled || replay)) actions.push({
     id: "school.leave", label: t("Прекъсни училище", "Leave school"),
     run: () => ({ state: { ...school, left: true }, note: t("Прекъсна училище. Можеш да се върнеш, за да довършиш класа.", "You left school. You can return to finish this grade.") }),
   });
@@ -189,6 +193,9 @@ export function schoolView(s: GameState, school: SchoolState) {
       }),
     });
   }
+
+  // Recorded years from older builds can include coursework during admission.
+  if (!school.enrolled && !replay) return { active, actions, subjects: [], admissions };
 
   const curriculum = schoolSubjects(grade, active);
   for (const subject of curriculum) {

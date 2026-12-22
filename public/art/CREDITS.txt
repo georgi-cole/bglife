@@ -13,3 +13,6 @@ Stara Planina, Danube, Thrace, Pirin and Khan Asparuh. Created for Bulgarity usi
 
 Store illustrations
 Eight original illustrations for the Bulgarity premium packs, created using OpenAI image generation in November 2026. The Sofia and Tryavna scenes and the parliamentary chamber are imaginative compositions. Artwork is bundled locally in WebP format.
+
+school-classroom.webp
+An original Bulgarian classroom illustration created for Bulgarity using OpenAI image generation, December 2026. Bundled locally in WebP format.

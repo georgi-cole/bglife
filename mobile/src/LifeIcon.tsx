@@ -24,6 +24,13 @@ const paths = {
   bank: "m2 8 10-5 10 5H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20",
   vehicle: "m4 10 2-5h12l2 5m-16 0h16l1 3v5H3v-5l1-3Zm2 8v3m12-3v3M6 14h2m8 0h2",
   chevron: "M9 5l7 7-7 7",
+  close: "M6 6l12 12M18 6L6 18",
+  check: "m4 12 5 5L20 6",
+  pencil: "m4 16 11-11 4 4L8 20H4v-4Zm9-9 4 4",
+  book: "M12 5C8 3 5 3 2 4v15c4-1 7-1 10 1 4-2 7-2 10-1V4c-4-1-7-1-10 1Zm0 0v15",
+  math: "M3 7h6M6 4v6m9-3h6M3 17h6m6-2 6 6m0-6-6 6",
+  science: "M9 3h6m-5 0v7l-6 8a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-8V3m-7 12h10",
+  globe: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c5 5 5 15 0 20C7 17 7 7 12 2Z",
 } as const;
 
 export type LifeIconName = keyof typeof paths;

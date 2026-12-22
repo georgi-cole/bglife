@@ -5,7 +5,7 @@ import { nationalNews } from "../src/nationalNews.ts";
 import { nationalNewsArchive } from "../src/nationalNewsArchive.ts";
 import { nationalNewsCatalogue } from "../src/nationalNewsCatalogue.ts";
 
-test("national satire is bilingual and the rotation covers a full life without repetition", () => {
+test("national news is bilingual and the rotation covers a full life without repetition", () => {
   const archive = Object.values(nationalNewsArchive).flat();
   const regular = Object.values(nationalNewsCatalogue).flat();
   const headlines = [...archive, ...regular];
