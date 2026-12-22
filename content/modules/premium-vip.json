@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "premium-vip",
+  "kind": "copy",
+  "strings": {
+    "action.relocation.label": {
+      "bg": "Семейство между два града",
+      "en": "Family between two cities"
+    },
+    "action.sports.label": {
+      "bg": "Спортно семейство",
+      "en": "Sporting family"
+    },
+    "action.studio.label": {
+      "bg": "Семейно ателие",
+      "en": "Family studio"
+    },
+    "action.vip.frame.label": {
+      "bg": "Портретна рамка",
+      "en": "Portrait frame"
+    },
+    "action.vip.theme.label": {
+      "bg": "Тема на дневника",
+      "en": "Journal theme"
+    },
+    "card": {
+      "bg": "Три живота и втори шанс за важните решения.",
+      "en": "Three lives and a second chance at life’s big decisions."
+    },
+    "entrance": {
+      "bg": "Начало → Животи. Избери отделен слот или разклони приключил рожден ден от дневника.",
+      "en": "Home → Lives. Choose a separate slot or branch from a completed birthday in the journal."
+    },
+    "feature.1": {
+      "bg": "Три активни живота с отделни дневници",
+      "en": "Three active lives with separate journals"
+    },
+    "feature.2": {
+      "bg": "„Ами ако?“ разклонява живот до пет рождени дни назад",
+      "en": "What If? branches a life from one of the last five birthdays"
+    },
+    "feature.3": {
+      "bg": "Три начални истории, тема за дневника и портретни рамки",
+      "en": "Three starting stories, a journal theme and portrait frames"
+    },
+    "name": {
+      "bg": "Булгарити VIP",
+      "en": "Bulgarity VIP"
+    },
+    "pitch": {
+      "bg": "Върни се на важен рожден ден и виж какво става, когато избереш друг път.",
+      "en": "Return to a turning-point birthday and see where a different choice takes you."
+    },
+    "scene.first.label": {
+      "bg": "Замини за София",
+      "en": "Move to Sofia"
+    },
+    "scene.first.outcome": {
+      "bg": "Новата работа влиза в твоя втори слот. Животът в Трявна остава достъпен, за да проследиш и него.",
+      "en": "The new job goes into a second slot. Your life in Tryavna is still there to play."
+    },
+    "scene.prompt": {
+      "bg": "На 24 г. получаваш предложение за работа в София. Семейното ателие в Трявна също разчита на теб.",
+      "en": "At 24, you get a job offer in Sofia. The family workshop in Tryavna is counting on you too."
+    },
+    "scene.second.label": {
+      "bg": "Остани в ателието",
+      "en": "Stay at the workshop"
+    },
+    "scene.second.outcome": {
+      "bg": "Вземаш първата си поръчка за собствен дизайн. И двата дневника започват от същия рожден ден.",
+      "en": "You get the first commission for your design. Both journals begin at the same birthday."
+    }
+  }
+}

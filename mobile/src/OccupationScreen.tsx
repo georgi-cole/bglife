@@ -1,4 +1,5 @@
 import { findStoreProduct } from "../../src/premiumStore.ts";
+import { describeJob, describeProgram, describeSpecialCareer } from "../../src/careerCopy.ts";
 
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -14,7 +15,7 @@ import { netMonthly } from "../../src/pathPolicy.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { findProgram, fundingName, universityCosts, universityView } from "../../src/university.ts";
 import { workplaceView } from "../../src/workplace.ts";
-import { specialCareerIds, specialCareers } from "../../src/specialCareerCatalog.ts";
+import { specialCareerIds } from "../../src/specialCareerCatalog.ts";
 import { specialCareerView, specialOccupation } from "../../src/specialCareers.ts";
 import { politicalEmploymentBlock, politicalMediaSummary } from "../../src/politicalOffice.ts";
 import { activePoliticalOffice } from "../../src/premiumPolitics.ts";
@@ -134,7 +135,7 @@ function SpecialCareers({ life, language, onAct, onEducation }: Track & { onEduc
     {!!life.path?.special?.fame && <Meter title={t("Известност", "Fame")} value={life.path.special.fame}/>}
     {!!life.path?.special?.careerReceipts && <Text style={base.muted}>{t("Хонорари и премии общо", "Fees and prizes to date")} · {money(life.path.special.careerReceipts, language)}</Text>}
     {specialCareerIds.map(id => {
-      const item = specialCareers[id], locked = life.age < item.minAge;
+      const item = describeSpecialCareer(id), locked = life.age < item.minAge;
       const description = locked ? t("От " + item.minAge + " г.", "From age " + item.minAge) : item.summary[language];
       return <LifeMenuRow key={id} title={item.title[language]} detail={description} {...appearance[id]}
         testID={"special-career-" + id} disabled={locked} onPress={() => { setSelected(id); setShowAway(false); }} />;
@@ -145,7 +146,7 @@ function SpecialCareers({ life, language, onAct, onEducation }: Track & { onEduc
   const away = cards.filter(card => card.city && card.city !== life.city && card.fold);
   return <>
     <View style={[base.card, styles.highlight]}>
-      <Text accessibilityRole="header" style={base.heading}>{specialCareers[selected].title[language]}</Text>
+      <Text accessibilityRole="header" style={base.heading}>{describeSpecialCareer(selected).title[language]}</Text>
       <Button label={t("Към кариерите", "Back to careers")} secondary onPress={() => setSelected(null)}/>
     </View>
     <CareerCards key={selected} cards={here} language={language} onAct={onAct} onEducation={life.age >= 18 ? onEducation : undefined}/>
@@ -178,7 +179,7 @@ function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { 
   const practice = currentJobActions(life, work.work).find(action => action.id === "work.practice");
   const remaining = [...work.tasks, ...(practice ? [practice] : [])].filter(action => !pathActionBlock(life, action));
   return <>
-    <CareerCover title={work.title[language]} detail={work.job.employer[language]} workplace>
+    <CareerCover title={work.title[language]} detail={work.employer[language]} workplace>
       <View style={styles.workStats}>
         <View style={styles.contactName}>
           <Text style={styles.coverStat}>{money(netMonthly(work.contract.gross), language)}</Text>
@@ -243,7 +244,7 @@ function Vacancies({ life, language, onAct, onEducation }: Track & { onEducation
   const t = (bg: string, en: string) => translation(language, bg, en);
   const block = politicalEmploymentBlock(life);
   if (block) return <View style={base.card}><Text style={base.body}>{block[language]}</Text></View>;
-  const offers = vacancies.map(job => ({ job, reasons: jobMatch(life, work, job) }));
+  const offers = vacancies.map(job => ({ job: describeJob(life.city, job), reasons: jobMatch(life, work, job) }));
   const matches = offers.filter(({ reasons }) => reasons.length);
   const remaining = offers.filter(({ reasons }) => !reasons.length);
   const vacancyIcon = (job: Job): LifeIconName => {
@@ -299,6 +300,7 @@ function Vacancies({ life, language, onAct, onEducation }: Track & { onEducation
 function UniversityEducation({ life, language, onAct }: Track) {
   const { school, university } = life.path!;
   const study = universityView(life, university, school.diploma);
+  const active = study.active && describeProgram(study.active);
   const [city, setCity] = useState(life.city);
   const [cityPicker, setCityPicker] = useState(false);
   const t = (bg: string, en: string) => translation(language, bg, en);
@@ -309,13 +311,13 @@ function UniversityEducation({ life, language, onAct }: Track) {
       <Text style={base.section}>{t("Диплома за средно образование", "Secondary school diploma")} · {mark(school.diploma.average, language)}</Text>
       {university.degrees.map(degree => {
         const program = findProgram(degree.city, degree.program);
-        return program && <Text key={degree.program} style={base.body}>{program.title[language]} · {mark(degree.mark, language)}</Text>;
+        return program && <Text key={degree.program} style={base.body}>{describeProgram(program).title[language]} · {mark(degree.mark, language)}</Text>;
       })}
     </View>}
-    {current && study.active ? <View style={base.card}>
-      <Text style={base.section}>{study.active.title[language]}</Text>
-      <Text style={base.muted}>{study.active.institution[language]} · {fundingName[current.funding][language]}</Text>
-      <Text style={base.body}>{t("Курс", "Year of study")} {current.yearsPassed + 1} / {study.active.years} · {money(universityCosts(university).due, language)} {t("/ год.", "/ yr")}</Text>
+    {current && active ? <View style={base.card}>
+      <Text style={base.section}>{active.title[language]}</Text>
+      <Text style={base.muted}>{active.institution[language]} · {fundingName[current.funding][language]}</Text>
+      <Text style={base.body}>{t("Курс", "Year of study")} {current.yearsPassed + 1} / {active.years} · {money(universityCosts(university).due, language)} {t("/ год.", "/ yr")}</Text>
       {tuitionShortfall > 0 && <Text style={base.muted}>{t("Не достигат ", "You’re short by ")}{money(tuitionShortfall, language)}{t(". Без платена такса курсът се повтаря.", ". You’ll repeat the year if tuition goes unpaid.")}</Text>}
       <ActionList actions={study.actions} onAct={onAct}/>
     </View> : school.diploma && life.age >= 18 && <>
@@ -326,7 +328,7 @@ function UniversityEducation({ life, language, onAct }: Track) {
       </View>
       {cityPicker && <CityPicker language={language} selected={city} title={t("Град на университета", "University city")}
         onSelect={next => { setCity(next); setCityPicker(false); }} onClose={() => setCityPicker(false)}/>}
-      {pathCities[city].programs.filter(program => !university.degrees.some(degree => degree.program === program.id)).map(program => {
+      {pathCities[city].programs.filter(program => !university.degrees.some(degree => degree.program === program.id)).map(describeProgram).map(program => {
         const application = university.applications[program.id];
         const fees = [program.fee.state !== undefined && fundingName.state[language] + " " + money(pathMoney(program.fee.state), language),
           program.fee.paid !== undefined && fundingName.paid[language] + " " + money(pathMoney(program.fee.paid), language)].filter(Boolean);

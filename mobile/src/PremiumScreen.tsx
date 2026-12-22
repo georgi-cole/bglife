@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { doPremiumAction, hasPendingStoryDecision, type GameState } from "../../src/engine.ts";
-import { premiumView } from "../../src/premiumGameplay.ts";
+import { premiumDisplayView } from "../../src/premiumGameplay.ts";
 import { politicalActionSections } from "../../src/politicalConnections.ts";
 import { archiveLifeSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, vipSlots, type VipSlot } from "../../src/premiumLives.ts";
 import type { PremiumAction } from "../../src/premiumModel.ts";
@@ -227,7 +227,7 @@ function PlayPack({ product, navigation, initialAction }: {
       requestApproval={() => navigation.push("Premium", { id: "actor", action: "negotiate-look" })} />;
   }
 
-  const view = premiumView(life, product.id);
+  const view = premiumDisplayView(life, product.id);
   const actions = view.actions;
   const highlighted = initialAction ? actions.find(action => action.id === initialAction) : undefined;
   const orderedActions = highlighted ? [highlighted, ...actions.filter(action => action !== highlighted)] : actions;

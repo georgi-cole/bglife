@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { AvatarPortrait } from "./AvatarPortrait.tsx";
 import type { AvatarTraits } from "./avatar.ts";
-import { featuredStoreProduct, findStoreProduct, storeCardCopy, storeCopy, storeFilters, storePortrait, storeSections, wardrobeStages, type StoreFilter, type StoreProduct, type StoreProductId } from "./premiumStore.ts";
+import { featuredStoreProduct, findStoreProduct, storeCardPitch, storeCopy, storeFilters, storePortrait, storeSections, wardrobeStages, type StoreFilter, type StoreProduct, type StoreProductId } from "./premiumStore.ts";
 import { toggleWardrobePiece, wardrobeItemsFor, wardrobeOpeningLook, type HairLengthFilter, type WardrobeSelection, type WardrobeSlot } from "./premiumWardrobe.ts";
 import { wardrobeHairColors, wardrobeLiners } from "./premiumAvatarArt.ts";
 import { WardrobeFilters } from "./WardrobeFilters.tsx";
@@ -41,7 +41,7 @@ function StoreCard({ product, l, onOpen, featured, owned }: {
       <div className="store-card-art"><ProductArt product={product} eager={featured} /></div>
       <div className="store-card-copy">
         <strong>{product.name[l]}</strong>
-        <span>{storeCardCopy[product.id][l]}</span>
+        <span>{storeCardPitch(product.id)[l]}</span>
         <span className="store-card-action">
           {owned ? (l === "bg" ? "Купен" : "Owned") : (l === "bg" ? "Разгледай" : "Explore")}
           <Icon name="next" size={15} />

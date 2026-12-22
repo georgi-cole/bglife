@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-stories",
+  "kind": "copy",
+  "strings": {
+    "borrowed-tool.body": {
+      "bg": "Стефан е оставил любимото си длето на твоя тезгях. Острието е леко нащърбено. Утре ще му трябва за демонстрация.",
+      "en": "Stefan’s favourite chisel is on your bench. There is a small nick in its edge. He needs it for a demonstration tomorrow."
+    },
+    "borrowed-tool.find-backup.label": {
+      "bg": "Донеси резервното на Ели",
+      "en": "Bring Eli’s spare"
+    },
+    "borrowed-tool.sharpen.label": {
+      "bg": "Наточи го заедно със Стефан",
+      "en": "Sharpen it together"
+    },
+    "borrowed-tool.title": {
+      "bg": "Чуждото длето",
+      "en": "A borrowed chisel"
+    },
+    "deposit-tile.body": {
+      "bg": "Наемодателят посочва пукнатата плочка в кухнята. Почти сигурно е, че я има на снимките от нанасянето. Съквартирантката бърза за работа.",
+      "en": "The landlord points at a cracked kitchen tile. You are almost sure you photographed it on move-in day. Your flatmate is late for work."
+    },
+    "deposit-tile.patch.label": {
+      "bg": "Разделете малкия ремонт · 20 €",
+      "en": "Split the small repair · €20"
+    },
+    "deposit-tile.photo.label": {
+      "bg": "Намери старата снимка",
+      "en": "Find the move-in photo"
+    },
+    "deposit-tile.title": {
+      "bg": "Пукнатата плочка",
+      "en": "The cracked tile"
+    },
+    "empty-lobby.body": {
+      "bg": "След онзи петък Ники сам си урежда прибирането. Днес те кани да го чуеш. „Само ако можеш, де.“ Залата е същата.",
+      "en": "Since the Friday you missed, Niki has arranged his own way home. Today he asks you to hear him play. “Only if you can.” It is the same hall."
+    },
+    "empty-lobby.early.label": {
+      "bg": "Отиди половин час по-рано",
+      "en": "Be there half an hour early"
+    },
+    "empty-lobby.honest.label": {
+      "bg": "Кажи кога наистина можеш",
+      "en": "Offer a date you can keep"
+    },
+    "empty-lobby.title": {
+      "bg": "Пред същата врата",
+      "en": "Outside the same door"
+    },
+    "flat-homecoming.body": {
+      "bg": "В Трявна Ели те чака на гарата. Минали са седем години от първия ти наем. Тя носи празна платнена чанта. „Да видим какво носиш този път.“",
+      "en": "Eli meets you at Tryavna station. Seven years have passed since your first rent payment. She has brought an empty tote bag. “Let’s see what you’ve brought this time.”"
+    },
+    "flat-homecoming.lunch.label": {
+      "bg": "Покани я на обяд · 18 €",
+      "en": "Buy her lunch · €18"
+    },
+    "flat-homecoming.title": {
+      "bg": "Обратният билет",
+      "en": "The return ticket"
+    },
+    "flat-homecoming.walk.label": {
+      "bg": "Минете пеша през пазара",
+      "en": "Walk through the market"
+    },
+    "frame-returns.body": {
+      "bg": "В читалището свалят старата рамка за освежаване. Отзад още стои твоят подпис от шестнайсетата ти година. Стефан държи нов молив.",
+      "en": "The community centre takes down an old frame for a touch-up. On the back is your signature from age sixteen. Stefan has brought a new pencil."
+    },
+    "frame-returns.eli.label": {
+      "bg": "Покани Ели на откриването",
+      "en": "Invite Eli to the reopening"
+    },
+    "frame-returns.title": {
+      "bg": "Името на гърба",
+      "en": "The name on the back"
+    },
+    "frame-returns.trace.label": {
+      "bg": "Запази стария подпис",
+      "en": "Keep your first signature"
+    },
+    "free-friday.body": {
+      "bg": "Пробният ден за новия екип е в петък. Можеш да останеш до седем. Ники свири първото си соло същата вечер и ти е запазил място.",
+      "en": "The new team’s trial is on Friday and you can stay until seven. Niki has his first solo that evening and has saved you a seat."
+    },
+    "free-friday.solo.label": {
+      "bg": "Иди на първото соло",
+      "en": "Go hear the solo"
+    },
+    "free-friday.title": {
+      "bg": "Свободен петък",
+      "en": "A Friday of your own"
+    },
+    "free-friday.trial.label": {
+      "bg": "Избери платената проба",
+      "en": "Take the paid trial"
+    },
+    "friday-promise.body": {
+      "bg": "Платен пробен ден за новия екип. В петък до седем. Ники праща снимка на палките си с въпрос „В шест, нали?“. Руми вече е на смяна.",
+      "en": "A paid trial with the new team runs until seven on Friday. Niki sends a picture of his drumsticks. “Six, right?” Rumi is already at work."
+    },
+    "friday-promise.cover.label": {
+      "bg": "Уговори смяна с Руми",
+      "en": "Arrange cover with Rumi"
+    },
+    "friday-promise.keep.label": {
+      "bg": "Вземи Ники, откажи пробата",
+      "en": "Pick up Niki, decline the trial"
+    },
+    "friday-promise.miss.label": {
+      "bg": "Остани на пробата",
+      "en": "Stay for the trial"
+    },
+    "friday-promise.title": {
+      "bg": "Точно в петък",
+      "en": "Of course it’s Friday"
+    },
+    "graduation-frame.body": {
+      "bg": "Фотографът за бала е закъснял. Класът се разпилява, а Стефан е донесъл дървена рамка за общата ви снимка.",
+      "en": "The graduation photographer is late. The class is drifting away. Stefan has brought a wooden frame for the group picture."
+    },
+    "graduation-frame.finish.label": {
+      "bg": "Довърши рамката",
+      "en": "Finish the frame"
+    },
+    "graduation-frame.gather.label": {
+      "bg": "Събери всички отново",
+      "en": "Round everyone up"
+    },
+    "graduation-frame.title": {
+      "bg": "Снимка на стълбите",
+      "en": "The photo on the steps"
+    },
+    "graduation-table.body": {
+      "bg": "За бала сте повече хора, отколкото места на достъпна цена. След пазара Ели ти поверява списъка. Някой е писал „ще видим“ срещу шест имена.",
+      "en": "There are more classmates than affordable seats at the graduation ball. Eli hands you the list. Six names have “we’ll see” beside them."
+    },
+    "graduation-table.lend.label": {
+      "bg": "Дай роклята си назаем",
+      "en": "Lend your dress"
+    },
+    "graduation-table.second-table.label": {
+      "bg": "Намери по-малка зала",
+      "en": "Find a smaller venue"
+    },
+    "graduation-table.title": {
+      "bg": "Куверт за бала",
+      "en": "A seat at the ball"
+    },
+    "handover.body": {
+      "bg": "Асансьорът пак е спрял. Руми рови в един кашон. „Ти помниш ли колко ни взеха миналия път?“ Пред входа вече има три версии на сумата.",
+      "en": "The lift is out again. Rumi goes through a box. “Do you remember what they charged last time?” Three different figures are circulating downstairs."
+    },
+    "handover.help.label": {
+      "bg": "Поеми покупките на Руми",
+      "en": "Carry Rumi’s shopping upstairs"
+    },
+    "handover.minutes.label": {
+      "bg": "Прочети стария протокол",
+      "en": "Read out your old minutes"
+    },
+    "handover.neighbour.label": {
+      "bg": "Питай съседа от първия етаж",
+      "en": "Ask the downstairs neighbour"
+    },
+    "handover.records.label": {
+      "bg": "Извади трите оферти",
+      "en": "Bring out your three quotes"
+    },
+    "handover.title": {
+      "bg": "Папката с офертите",
+      "en": "The folder of quotes"
+    },
+    "jars-at-flat.body": {
+      "bg": "Кашонът с лютеницата ти заема половината обща кухня. Съквартирантката е надписала своя рафт. Твоят е колкото за две чаши.",
+      "en": "Your crate of homemade lyutenitsa fills half the shared kitchen. Your flatmate has labelled her shelf. Yours is about two mugs wide."
+    },
+    "jars-at-flat.keep.label": {
+      "bg": "Запази бурканите за гости",
+      "en": "Save the jars for visitors"
+    },
+    "jars-at-flat.supper.label": {
+      "bg": "Покани всички на вечеря",
+      "en": "Host a kitchen supper"
+    },
+    "jars-at-flat.title": {
+      "bg": "Чий е този рафт?",
+      "en": "Whose shelf is this?"
+    },
+    "jars-at-rumi.body": {
+      "bg": "„Нищо не ми пращайте“, каза по телефона. На автогарата в София те чака кашон лютеница. Руми отваря шкафа. Вътре има място за три буркана.",
+      "en": "“Please don’t send anything,” you said. Twelve jars of lyutenitsa are waiting at Sofia bus station. Rumi opens her cupboard. There is room for three."
+    },
+    "jars-at-rumi.soup.label": {
+      "bg": "Сготви с Руми",
+      "en": "Cook with Rumi"
+    },
+    "jars-at-rumi.stairs.label": {
+      "bg": "Раздай част на съседите",
+      "en": "Share some upstairs"
+    },
+    "jars-at-rumi.title": {
+      "bg": "Дванайсет буркана",
+      "en": "Twelve jars"
+    },
+    "key-homecoming.body": {
+      "bg": "Тръгваш за Трявна. Руми те изпраща на гарата. В ръката ти лежи ключът от първата стая в София. До него има място за още един спомен.",
+      "en": "You are heading back to Tryavna for a visit. Rumi walks you to the station. In your hand is the key to your first room in Sofia. There is space beside it for one more memory."
+    },
+    "key-homecoming.keep-key.label": {
+      "bg": "Попитай дали да го запазиш",
+      "en": "Ask to keep the key"
+    },
+    "key-homecoming.pass-key.label": {
+      "bg": "Остави ключа за следващия гост",
+      "en": "Leave the key for the next guest"
+    },
+    "key-homecoming.title": {
+      "bg": "Ключът в синия плик",
+      "en": "The key in its blue envelope"
+    },
+    "lift-quotes.body": {
+      "bg": "На бележката във входа пише „Кратко събрание“. Някой е донесъл стол. Асансьорът спира между етажите и трябват три оферти.",
+      "en": "The notice downstairs promises a quick meeting. Someone has brought a chair. The lift keeps stopping between floors and the building needs three repair quotes."
+    },
+    "lift-quotes.notes.label": {
+      "bg": "Води протокола",
+      "en": "Take the minutes"
+    },
+    "lift-quotes.quotes.label": {
+      "bg": "Събери офертите",
+      "en": "Collect the quotes"
+    },
+    "lift-quotes.title": {
+      "bg": "Кратко събрание",
+      "en": "A quick meeting"
+    },
+    "lobby-keys.body": {
+      "bg": "Ники завърта нов ключ на пръста си. Може вече сам да се прибира в петък. „Ама понякога пак може да идваш.“",
+      "en": "Niki spins a new key around his finger. He can get home by himself on Fridays now. “You can still come sometimes, though.”"
+    },
+    "lobby-keys.give-space.label": {
+      "bg": "Остави го да те кани сам",
+      "en": "Let him invite you himself"
+    },
+    "lobby-keys.listen.label": {
+      "bg": "Запази вечер за концертите му",
+      "en": "Keep an evening for his concerts"
+    },
+    "lobby-keys.title": {
+      "bg": "Вече има свой ключ",
+      "en": "His own key now"
+    },
+    "market-book.body": {
+      "bg": "Ели вади тетрадка с поръчки. „Пиши едро. Тате иначе носи десет кила вместо едно.“ Пред сергията Стефан избира круши.",
+      "en": "Eli pulls out the order book. “Write big. Dad once delivered ten kilos instead of one.” Stefan is picking out pears at the stall."
+    },
+    "market-book.orders.label": {
+      "bg": "Запиши поръчките",
+      "en": "Take the orders"
+    },
+    "market-book.sketch.label": {
+      "bg": "Нарисувай табелите",
+      "en": "Draw the stall signs"
+    },
+    "market-book.title": {
+      "bg": "Тетрадката под кантара",
+      "en": "The book under the scales"
+    },
+    "market-returns.body": {
+      "bg": "Ели изкарва сенника от същия стар кашон. Наблизо едно момиче се чуди как се вързва нестабилната стойка. Ти още помниш възела.",
+      "en": "Eli unpacks the awning from the same old crate. A young stallholder struggles with a wobbly stand nearby. Your hands still remember the knot."
+    },
+    "market-returns.make.label": {
+      "bg": "Направи стабилна подпора",
+      "en": "Make a sturdy brace"
+    },
+    "market-returns.teach.label": {
+      "bg": "Покажи ѝ възела",
+      "en": "Teach her the knot"
+    },
+    "market-returns.title": {
+      "bg": "Сутринта на пазара",
+      "en": "Morning at the market"
+    },
+    "one-saturday.body": {
+      "bg": "Ели те чака на пазара в осем. Пред работилницата майстор Стефан показва една недовършена рамка. „Още две ръце ми трябват.“ До читалищния концерт остават три часа.",
+      "en": "Eli is expecting you at the market at eight. Outside his workshop, Stefan holds up an unfinished frame. “I could use another pair of hands.” The concert starts in three hours."
+    },
+    "one-saturday.frame.label": {
+      "bg": "Помогни с рамката",
+      "en": "Help with the frame"
+    },
+    "one-saturday.stall.label": {
+      "bg": "Отиди при Ели",
+      "en": "Keep your word to Eli"
+    },
+    "one-saturday.title": {
+      "bg": "Една свободна събота",
+      "en": "One free Saturday"
+    },
+    "pencil.body": {
+      "bg": "Стефан те вика да надпишеш гърба на още една рамка. Ели минава покрай вратата с два празни кашона. Този път имаш време да я настигнеш.",
+      "en": "Stefan wants you to sign another frame. Eli passes the door carrying two empty crates. This time you can catch her."
+    },
+    "pencil.catch-eli.label": {
+      "bg": "Настигни Ели",
+      "en": "Catch up with Eli"
+    },
+    "pencil.learn.label": {
+      "bg": "Остани да учиш резба",
+      "en": "Stay for a carving lesson"
+    },
+    "pencil.title": {
+      "bg": "Молив зад ухото",
+      "en": "A pencil behind your ear"
+    },
+    "pepper-roast.body": {
+      "bg": "Ели е донесла чувал с чушки и още топъл хляб. Дворът мирише на есен. Поръчката в работилницата може да изчака, но клиентът ще иска отстъпка.",
+      "en": "Eli turns up with a sack of peppers and bread that’s still warm. The yard smells of autumn. Your commission can wait, although the customer will expect a discount."
+    },
+    "pepper-roast.cook.label": {
+      "bg": "Остани за лютеницата · 15 €",
+      "en": "Stay for the lyutenitsa · €15"
+    },
+    "pepper-roast.deliver.label": {
+      "bg": "Предай поръчката навреме",
+      "en": "Deliver the commission on time"
+    },
+    "pepper-roast.title": {
+      "bg": "Печените чушки",
+      "en": "Roasted peppers"
+    },
+    "release-week.body": {
+      "bg": "Пет минути преди края на смяната колежка открива грешка в приложението. Тя може да оправи описанието сама, но това ще ѝ струва вечерта.",
+      "en": "Five minutes before the end of your shift a colleague spots a bug in the app. She can write it up herself, at the cost of her evening."
+    },
+    "release-week.morning.label": {
+      "bg": "Поеми утрешната проверка",
+      "en": "Take the morning check"
+    },
+    "release-week.pair.label": {
+      "bg": "Довършете го двете",
+      "en": "Finish it together"
+    },
+    "release-week.title": {
+      "bg": "Преди последното метро",
+      "en": "Before the last metro"
+    },
+    "rhythm.body": {
+      "bg": "Ники барабани по масата, докато Руми точи кори. „Хайде поне в такт“, казва тя и тупва тестото. Изведнъж двамата звучат като репетиран дует.",
+      "en": "Niki drums on the table while Rumi rolls pastry. “At least keep time,” she says, slapping down the dough. Suddenly they sound like a rehearsed duet."
+    },
+    "rhythm.learn-recipe.label": {
+      "bg": "Научи се да точиш кори",
+      "en": "Learn to roll the pastry"
+    },
+    "rhythm.record.label": {
+      "bg": "Запиши ги за семейния албум",
+      "en": "Record it for the family album"
+    },
+    "rhythm.title": {
+      "bg": "На кухненската маса",
+      "en": "On the kitchen table"
+    },
+    "second-bench.body": {
+      "bg": "Стефан смята, че е време за твой тезгях. Първата поръчка е за читалището и плаща скромно. Ели има клиент с по-дебел портфейл.",
+      "en": "Stefan thinks you are ready for your own bench. The first order is for the community centre and pays modestly. Eli knows a customer with deeper pockets."
+    },
+    "second-bench.centre.label": {
+      "bg": "Приеми поръчката за читалището",
+      "en": "Take the community commission"
+    },
+    "second-bench.private.label": {
+      "bg": "Срещни се с клиента на Ели",
+      "en": "Meet Eli’s customer"
+    },
+    "second-bench.title": {
+      "bg": "Вторият тезгях",
+      "en": "The second workbench"
+    },
+    "share-lease.body": {
+      "bg": "Ели има обучение в София и пита дали може да спи три нощи при теб. Съквартирантката е на нощни смени, а диванът скърца като трамвай на завой.",
+      "en": "Eli has a training course in Sofia and asks for three nights on your sofa. Your flatmate is working nights. The sofa sounds like a tram taking a corner."
+    },
+    "share-lease.host.label": {
+      "bg": "Дай ѝ своята стая",
+      "en": "Give her your room"
+    },
+    "share-lease.room.label": {
+      "bg": "Помогни за стая наблизо · 30 €",
+      "en": "Chip in for a room nearby · €30"
+    },
+    "share-lease.title": {
+      "bg": "Място за още един стол",
+      "en": "Room for one more chair"
+    },
+    "shop-front.bench.label": {
+      "bg": "Сподели тезгяха със Стефан",
+      "en": "Keep sharing Stefan’s bench"
+    },
+    "shop-front.body": {
+      "bg": "Намира се малко помещение за работа на двайсет крачки от пазара. Ели носи метър. Стефан е дошъл уж само за кафе.",
+      "en": "A tiny workspace opens up twenty paces from the market. Eli brings a measuring tape. Stefan says he is only here for the coffee."
+    },
+    "shop-front.lease.label": {
+      "bg": "Запази помещението · 120 €",
+      "en": "Reserve the space · €120"
+    },
+    "shop-front.title": {
+      "bg": "Табела за твоята врата",
+      "en": "A sign for your own door"
+    },
+    "spare-key.body": {
+      "bg": "В София има интервю за стаж в софтуерен екип. Руми предлага стая срещу 150 € месечно и петъчните репетиции на Ники. Съквартирантка иска 300 € на месец. В Трявна Стефан предлага чирашко място.",
+      "en": "A Sofia software team is interviewing trainees. Rumi offers a room for €150 a month if you collect Niki on Fridays. A flatmate wants €300 a month. Back in Tryavna, Stefan offers you an apprenticeship."
+    },
+    "spare-key.rumi.label": {
+      "bg": "Вземи ключа · 60 € за път",
+      "en": "Take Rumi’s key · €60 move"
+    },
+    "spare-key.shared.label": {
+      "bg": "Наеми стая · 460 € с депозита",
+      "en": "Rent a room · €460 incl. deposit"
+    },
+    "spare-key.stay.label": {
+      "bg": "Остани при Стефан",
+      "en": "Take Stefan’s apprenticeship"
+    },
+    "spare-key.title": {
+      "bg": "Резервният ключ",
+      "en": "The spare key"
+    },
+    "two-aprons.body": {
+      "bg": "Ученичката вече има свое длето. За първата ѝ поръчка искат твоя подпис. Стефан кима към празното място до твоето име.",
+      "en": "Your apprentice now owns a chisel. Her first client asks for your signature. Stefan nods at the space beside your name."
+    },
+    "two-aprons.both.label": {
+      "bg": "Подпишете се и двете",
+      "en": "Sign both names"
+    },
+    "two-aprons.hers.label": {
+      "bg": "Остави само нейното име",
+      "en": "Leave just her name"
+    },
+    "two-aprons.title": {
+      "bg": "Още една престилка",
+      "en": "A second apron"
+    },
+    "two-train-seats.body": {
+      "bg": "Отдавна каниш Ели на гости. Този уикенд тя най-после пристига. Написала е „Ще те позная ли на гарата?“ и осем смеещи се човечета.",
+      "en": "You have invited Eli to visit for years. This weekend she finally comes. “Will I recognise you at the station?” she texts, followed by eight laughing faces."
+    },
+    "two-train-seats.invite-niki.label": {
+      "bg": "Покани Ники да я посрещнете",
+      "en": "Bring Niki to meet her"
+    },
+    "two-train-seats.meet.label": {
+      "bg": "Посрещни я с баничка",
+      "en": "Meet her with a warm pastry"
+    },
+    "two-train-seats.title": {
+      "bg": "Мястото до прозореца",
+      "en": "The window seat"
+    },
+    "workshop-sign.body": {
+      "bg": "Кафенето до моста иска табела, готова до понеделник. Стефан ти оставя ключа за работилницата. Ели познава собственичката.",
+      "en": "The café by the bridge wants a sign by Monday. Stefan leaves you the workshop key. Eli knows the owner."
+    },
+    "workshop-sign.design.label": {
+      "bg": "Направи скица с Ели",
+      "en": "Sketch it with Eli"
+    },
+    "workshop-sign.lettering.label": {
+      "bg": "Изрежи буквите на ръка",
+      "en": "Carve the letters by hand"
+    },
+    "workshop-sign.title": {
+      "bg": "Първата табела",
+      "en": "Your first sign"
+    },
+    "young-maker.body": {
+      "bg": "Момиче от читалището е дошло да се учи. Първото ѝ дървено листо е криво, точно като твоето някога. Пита дали да започне отначало.",
+      "en": "A girl from the community centre wants to learn. Her first wooden leaf is crooked, just as yours once was. She asks whether to start over."
+    },
+    "young-maker.invent.label": {
+      "bg": "Измислете нов мотив",
+      "en": "Invent a pattern together"
+    },
+    "young-maker.show.label": {
+      "bg": "Покажи как се поправя",
+      "en": "Show her how to mend it"
+    },
+    "young-maker.title": {
+      "bg": "Първото криво листо",
+      "en": "A crooked first leaf"
+    }
+  }
+}

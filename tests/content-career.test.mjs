@@ -41,8 +41,7 @@ const generic = (extra = {}) => event({ id: "generic-note", family: "generic-not
 
 afterEach(() => { clearContentPacks(); setContentHistory({ life: birth(112), album: [] }); });
 
-test("workTracks uses the canonical workplace IDs and engine 2 retains engine 1 manifests and packs", () => {
-  assert.equal(CONTENT_ENGINE_VERSION, 2);
+test("workTracks uses the canonical workplace IDs and current clients retain earlier manifests and packs", () => {
   assert.deepEqual([...workTrackIds].sort(), ["cafe", "craft", "culture", "health", "hospitality", "industry", "logistics", "office", "qa", "retail", "service", "software"]);
   assert.ok(parseContentPack(pack(event({ conditions: { workTracks: [...workTrackIds] } }))));
   for (const workTracks of [[], ["qa", "qa"], ["surgeon"], ["QA"], [null], "software", null]) {
@@ -57,11 +56,24 @@ test("workTracks uses the canonical workplace IDs and engine 2 retains engine 1 
     disabledEventIds: [], disabledFamilies: [], packs: [] };
   assert.ok(parseContentManifest(manifest));
   assert.ok(parseContentManifest({ ...manifest, minEngineVersion: 2 }));
-  assert.equal(parseContentManifest({ ...manifest, minEngineVersion: 3 }), null);
+  assert.equal(parseContentManifest({ ...manifest, minEngineVersion: CONTENT_ENGINE_VERSION + 1 }), null);
   installContentPacks([pack(event())]);
   const historical = drawContentEvent(atAge(), true);
   assert.ok(parseResolvedContentEvent(historical));
   assert.equal(historical.conditions, undefined, "old snapshots do not acquire a new condition");
+});
+
+test("module stories require matching gameplay state and carry their condition into the saved event", () => {
+  const life = atAge();
+  const conditions = { module: "bank" };
+  assert.equal(parseContentPack(pack(event({ conditions: { module: "unrecognized" } }))), null);
+  installContentPacks([pack(event({ conditions }))]);
+  assert.equal(drawContentEvent(life, true), null);
+  const customer = { ...life, lifeSystems: { ...life.lifeSystems, bank: { ...life.lifeSystems.bank, accountOpen: true } } };
+  const chosen = drawContentEvent(customer, true);
+  assert.deepEqual(parseResolvedContentEvent(chosen)?.conditions, conditions);
+  assert.ok(contentConditionsMatch({ ...life, premium: { writer: {} } }, { module: "premium-writer" }));
+  assert.equal(contentConditionsMatch(life, { module: "premium-writer" }), false);
 });
 
 test("profession conditions use real job classifications, including existing local mappings", () => {

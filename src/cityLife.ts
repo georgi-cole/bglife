@@ -7,6 +7,7 @@ import { guestEvents } from "./guestEvents.ts";
 import { lifeVignettes } from "./lifeVignettes.ts";
 import { lifeDraw } from "./mortality.ts";
 import { hasPendingStoryDecision } from "./story.ts";
+import { getContentModule } from "./content/modules.ts";
 
 const months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 const monthFormats = {
@@ -37,7 +38,8 @@ export function cityWeatherDate(roll: CityEventRoll, language: keyof Text) {
 }
 
 export function cityPlaces(city: City): readonly Text[] {
-  return [cities[city].landmark, ...cityCulture[city].places, ...cityLifeData[city].places];
+  return getContentModule("city-places", "city-places")?.places[city]
+    ?? [cities[city].landmark, ...cityCulture[city].places, ...cityLifeData[city].places];
 }
 
 export function cityEventKey(city: City, id: string) {

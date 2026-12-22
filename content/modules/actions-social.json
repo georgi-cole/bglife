@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-social",
+  "kind": "copy",
+  "strings": {
+    "social.facebook.event.description": {
+      "bg": "Помогни на съседите да научат за събитие в града.",
+      "en": "Help neighbours hear about an event in town."
+    },
+    "social.facebook.event.label": {
+      "bg": "Сподели местно събитие · Facebook",
+      "en": "Share a local event · Facebook"
+    },
+    "social.facebook.live.description": {
+      "bg": "Организирай разговор за нещо, което засяга местната общност.",
+      "en": "Host a conversation about something that matters to your community."
+    },
+    "social.facebook.live.label": {
+      "bg": "Предавай на живо · Facebook",
+      "en": "Broadcast live · Facebook"
+    },
+    "social.facebook.post.description": {
+      "bg": "Разкажи на познатите си какво ново при теб.",
+      "en": "Tell the people you know what you have been up to."
+    },
+    "social.facebook.post.label": {
+      "bg": "Сподели новина · Facebook",
+      "en": "Share an update · Facebook"
+    },
+    "social.facebook.register.description": {
+      "bg": "Поддържай връзка с познати и с местната общност.",
+      "en": "Stay in touch with friends and the local community."
+    },
+    "social.facebook.register.label": {
+      "bg": "Създай профил · Facebook",
+      "en": "Create a profile · Facebook"
+    },
+    "social.instagram.live.description": {
+      "bg": "Отговори на въпросите на хората, които вече те следят.",
+      "en": "Take questions from the people who already follow you."
+    },
+    "social.instagram.live.label": {
+      "bg": "Включи се на живо · Instagram",
+      "en": "Go live · Instagram"
+    },
+    "social.instagram.photo.description": {
+      "bg": "Подбери няколко кадъра от ежедневието си.",
+      "en": "Share a few photos from everyday life."
+    },
+    "social.instagram.photo.label": {
+      "bg": "Качи снимки · Instagram",
+      "en": "Post photos · Instagram"
+    },
+    "social.instagram.reel.description": {
+      "bg": "Подбери кадри, монтирай ги и добави надписи.",
+      "en": "Pick your shots, edit them and add captions."
+    },
+    "social.instagram.reel.label": {
+      "bg": "Направи Reel · Instagram",
+      "en": "Make a Reel · Instagram"
+    },
+    "social.instagram.register.description": {
+      "bg": "Споделяй снимки, Reels и предавания на живо.",
+      "en": "Share photos, Reels and live broadcasts."
+    },
+    "social.instagram.register.label": {
+      "bg": "Създай профил · Instagram",
+      "en": "Create a profile · Instagram"
+    },
+    "social.onlyfans.live.description": {
+      "bg": "Покани хората, които следят проекта, на разговор.",
+      "en": "Invite the people following your project to a conversation."
+    },
+    "social.onlyfans.live.label": {
+      "bg": "Отговаряй на въпроси на живо · OnlyFans",
+      "en": "Host a live Q&A · OnlyFans"
+    },
+    "social.onlyfans.post.description": {
+      "bg": "Покажи как върви работата по твой творчески проект.",
+      "en": "Show how work on your creative project is coming along."
+    },
+    "social.onlyfans.post.label": {
+      "bg": "Сподели какво подготвяш · OnlyFans",
+      "en": "Share a project update · OnlyFans"
+    },
+    "social.onlyfans.register.description": {
+      "bg": "Споделяй авторско съдържание с хора, които подкрепят работата ти.",
+      "en": "Share original creator content with people who support your work."
+    },
+    "social.onlyfans.register.label": {
+      "bg": "Създай профил · OnlyFans",
+      "en": "Create a profile · OnlyFans"
+    },
+    "social.onlyfans.video.description": {
+      "bg": "Заснеми кратък урок или покажи как се прави нещо от проекта.",
+      "en": "Record a quick tutorial or demonstrate part of your project."
+    },
+    "social.onlyfans.video.label": {
+      "bg": "Качи видео за последователите · OnlyFans",
+      "en": "Post a video for followers · OnlyFans"
+    },
+    "social.tiktok.duet.description": {
+      "bg": "Направи творчески отговор на видео, което харесваш.",
+      "en": "Make a creative response to a video you like."
+    },
+    "social.tiktok.duet.label": {
+      "bg": "Заснеми дует · TikTok",
+      "en": "Film a duet · TikTok"
+    },
+    "social.tiktok.live.description": {
+      "bg": "Импровизирай и говори директно с аудиторията си.",
+      "en": "Improvise and talk directly to your audience."
+    },
+    "social.tiktok.live.label": {
+      "bg": "Пусни предаване на живо · TikTok",
+      "en": "Start a live broadcast · TikTok"
+    },
+    "social.tiktok.register.description": {
+      "bg": "Снимай кратки видеа, прави дуети и предавай на живо.",
+      "en": "Make short videos, duets and live broadcasts."
+    },
+    "social.tiktok.register.label": {
+      "bg": "Създай профил · TikTok",
+      "en": "Create a profile · TikTok"
+    },
+    "social.tiktok.video.description": {
+      "bg": "Разкажи една малка история за няколко секунди.",
+      "en": "Tell a small story in a few seconds."
+    },
+    "social.tiktok.video.label": {
+      "bg": "Качи кратко видео · TikTok",
+      "en": "Post a short video · TikTok"
+    },
+    "social.vbox7.clip.description": {
+      "bg": "Заснеми история от града си.",
+      "en": "Film a story from your hometown."
+    },
+    "social.vbox7.clip.label": {
+      "bg": "Качи клип · Vbox7",
+      "en": "Upload a clip · Vbox7"
+    },
+    "social.vbox7.collab.description": {
+      "bg": "Направи видео с друг местен автор.",
+      "en": "Make a video with another local creator."
+    },
+    "social.vbox7.collab.label": {
+      "bg": "Заснеми общ клип · Vbox7",
+      "en": "Film a collaboration · Vbox7"
+    },
+    "social.vbox7.register.description": {
+      "bg": "Споделяй български видеа и намери местна публика.",
+      "en": "Share Bulgarian videos and find a local audience."
+    },
+    "social.vbox7.register.label": {
+      "bg": "Създай профил · Vbox7",
+      "en": "Create a profile · Vbox7"
+    },
+    "social.vbox7.series.description": {
+      "bg": "Върни се към тема от предишния клип и я развий в епизоди.",
+      "en": "Return to a topic from your last clip and develop it into a series."
+    },
+    "social.vbox7.series.label": {
+      "bg": "Пусни епизод от поредица · Vbox7",
+      "en": "Release a series episode · Vbox7"
+    },
+    "social.youtube.live.description": {
+      "bg": "Отдели време да покажеш процеса си и да отговаряш на въпроси.",
+      "en": "Set aside time to show your process and answer questions."
+    },
+    "social.youtube.live.label": {
+      "bg": "Пусни стрийм · YouTube",
+      "en": "Start a stream · YouTube"
+    },
+    "social.youtube.register.description": {
+      "bg": "Развивай канал с видеа, Shorts и предавания на живо.",
+      "en": "Build a channel with videos, Shorts and live broadcasts."
+    },
+    "social.youtube.register.label": {
+      "bg": "Създай профил · YouTube",
+      "en": "Create a profile · YouTube"
+    },
+    "social.youtube.short.description": {
+      "bg": "Превърни една добра идея в стегнат кратък клип.",
+      "en": "Turn one good idea into a concise short video."
+    },
+    "social.youtube.short.label": {
+      "bg": "Публикувай Short · YouTube",
+      "en": "Publish a Short · YouTube"
+    },
+    "social.youtube.video.description": {
+      "bg": "Подготви, заснеми и монтирай видео по тема, която познаваш.",
+      "en": "Plan, film and edit a video about a subject you know."
+    },
+    "social.youtube.video.label": {
+      "bg": "Качи видео · YouTube",
+      "en": "Upload a video · YouTube"
+    }
+  }
+}

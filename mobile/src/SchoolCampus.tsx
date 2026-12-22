@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { describeSchool } from "../../src/careerCopy.ts";
 import type { GameState } from "../../src/engine.ts";
 import { techCareerRoute } from "../../src/employment.ts";
 import { pathActionBlock } from "../../src/lifePath.ts";
@@ -272,7 +273,8 @@ export function SchoolCampus({ toolbar, ...props }: CampusProps & { toolbar?: Re
   const { life, language, onAct, saving } = props;
   const school = life.path!.school;
   const grade = school.grade;
-  const view = schoolView(life, school);
+  const original = schoolView(life, school);
+  const view = { ...original, active: describeSchool(original.active), admissions: original.admissions.map(describeSchool) };
   const t = (bg: string, en: string) => translation(language, bg, en);
   const last = life.history.at(-1);
   const feedback = last?.kind === "path" && last.age === life.age && last.id.startsWith("school.") ? last.text[language] : null;

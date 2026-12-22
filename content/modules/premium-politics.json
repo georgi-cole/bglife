@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "premium-politics",
+  "kind": "copy",
+  "strings": {
+    "action.candidate.council.label": {
+      "bg": "Подготви кандидатура · Общински съветник",
+      "en": "Prepare candidacy · Municipal councillor"
+    },
+    "action.candidate.deputy.label": {
+      "bg": "Подготви кандидатура · Народен представител",
+      "en": "Prepare candidacy · Member of Parliament"
+    },
+    "action.candidate.mayor.label": {
+      "bg": "Подготви кандидатура · Кмет",
+      "en": "Prepare candidacy · Mayor"
+    },
+    "action.candidate.president.label": {
+      "bg": "Подготви кандидатура · Президент",
+      "en": "Prepare candidacy · President"
+    },
+    "action.circle.debating.label": {
+      "bg": "Запиши се в клуб по дебати",
+      "en": "Join a debating club"
+    },
+    "action.circle.meet.kvadratov.label": {
+      "bg": "Запознай се · Григор Квадратов",
+      "en": "Meet · Grigor Kvadratov"
+    },
+    "action.circle.meet.yana.label": {
+      "bg": "Запознай се · Яна Кварталова",
+      "en": "Meet · Yana Kvartalova"
+    },
+    "action.civic.abroad.label": {
+      "bg": "Замини на частен престой в чужбина",
+      "en": "Begin a private stay abroad"
+    },
+    "action.community.label": {
+      "bg": "Работи по местна кауза",
+      "en": "Work on a local cause"
+    },
+    "action.diplomacy.prepare.label": {
+      "bg": "Кандидатирай се в конкурс за дипломатическата служба",
+      "en": "Enter the diplomatic service competition"
+    },
+    "card": {
+      "bg": "Спечели избори и управлявай мандат.",
+      "en": "Win elections and serve a term."
+    },
+    "entrance": {
+      "bg": "Кариера → Специални → Политик. Възрастта, адресът и условията за участие зависят от избора.",
+      "en": "Career → Special → Politician. Age, residence and eligibility depend on the office."
+    },
+    "feature.1": {
+      "bg": "Местни и парламентарни избори, кабинет и президентска надпревара",
+      "en": "Local and parliamentary elections, cabinet formation and a presidential race"
+    },
+    "feature.2": {
+      "bg": "Платформи, дебати, коалиции и отчет на кампанията",
+      "en": "Platforms, debates, coalitions and campaign accounts"
+    },
+    "feature.3": {
+      "bg": "Мандати с бюджет, гласувания и последствия за следващите избори",
+      "en": "Terms with budgets, votes and consequences for your next election"
+    },
+    "name": {
+      "bg": "Политик",
+      "en": "Politician"
+    },
+    "pitch": {
+      "bg": "Спечели доверието на квартала. След изборите идва по-трудното — да изпълниш обещанията си.",
+      "en": "Earn your neighbourhood’s trust. After the election comes the harder part: keeping your promises."
+    },
+    "scene.first.label": {
+      "bg": "Увеличи автобусите",
+      "en": "Add more buses"
+    },
+    "scene.first.outcome": {
+      "bg": "Съветът приема мярката. Пътуването от кварталите се подобрява, но училището остава задача за догодина.",
+      "en": "The council approves. Commutes improve, but the school remains on next year’s agenda."
+    },
+    "scene.prompt": {
+      "bg": "След победа в общината имаш бюджет или за по-чести автобуси, или за ремонт на покрива на училището.",
+      "en": "After winning locally, your budget can fund either more frequent buses or repairs to the school roof."
+    },
+    "scene.second.label": {
+      "bg": "Ремонтирай училището",
+      "en": "Repair the school"
+    },
+    "scene.second.outcome": {
+      "bg": "Учебната година започва по план. Следващото обществено обсъждане започва с въпрос за автобусите.",
+      "en": "The school year starts on time. At the next public meeting, the first question is about buses."
+    }
+  }
+}

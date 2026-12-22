@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-holidays",
+  "kind": "copy",
+  "strings": {
+    "holidays.abroad.description": {
+      "bg": "Планирай по-дълго пътуване с полет и нощувки.",
+      "en": "Plan a longer trip with flights and accommodation."
+    },
+    "holidays.abroad.label": {
+      "bg": "Замини за далечна дестинация",
+      "en": "Visit a faraway destination"
+    },
+    "holidays.local.description": {
+      "bg": "Избери близък град и прекарай деня в разглеждане.",
+      "en": "Pick a nearby town and spend the day exploring."
+    },
+    "holidays.local.label": {
+      "bg": "Разходи се из България",
+      "en": "Take a trip around Bulgaria"
+    },
+    "holidays.picnic.description": {
+      "bg": "Покани Ели и вземете по нещо за хапване.",
+      "en": "Invite Eli and pick up something to eat."
+    },
+    "holidays.picnic.label": {
+      "bg": "Направи си пикник",
+      "en": "Go on a picnic"
+    },
+    "holidays.weekend.description": {
+      "bg": "Намери нощувка и прекарай два дни извън града.",
+      "en": "Book a place to stay and spend two days out of town."
+    },
+    "holidays.weekend.label": {
+      "bg": "Планирай уикенд извън града",
+      "en": "Plan a weekend away"
+    }
+  }
+}

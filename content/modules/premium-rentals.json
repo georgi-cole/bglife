@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "premium-rentals",
+  "kind": "copy",
+  "strings": {
+    "action.rentals.buy.plovdiv.cash.label": {
+      "bg": "Пловдив · Купи в брой",
+      "en": "Plovdiv · Buy outright"
+    },
+    "action.rentals.buy.plovdiv.mortgage.label": {
+      "bg": "Пловдив · Купи с ипотека",
+      "en": "Plovdiv · Buy with a mortgage"
+    },
+    "action.rentals.buy.sofia.cash.label": {
+      "bg": "София · Купи в брой",
+      "en": "Sofia · Buy outright"
+    },
+    "action.rentals.buy.sofia.mortgage.label": {
+      "bg": "София · Купи с ипотека",
+      "en": "Sofia · Buy with a mortgage"
+    },
+    "action.rentals.buy.tryavna.cash.label": {
+      "bg": "Трявна · Купи в брой",
+      "en": "Tryavna · Buy outright"
+    },
+    "action.rentals.buy.tryavna.mortgage.label": {
+      "bg": "Трявна · Купи с ипотека",
+      "en": "Tryavna · Buy with a mortgage"
+    },
+    "action.rentals.buy.varna.cash.label": {
+      "bg": "Варна · Купи в брой",
+      "en": "Varna · Buy outright"
+    },
+    "action.rentals.buy.varna.mortgage.label": {
+      "bg": "Варна · Купи с ипотека",
+      "en": "Varna · Buy with a mortgage"
+    },
+    "card": {
+      "bg": "Купувай имоти и управлявай наематели.",
+      "en": "Buy property and manage tenants."
+    },
+    "entrance": {
+      "bg": "Състояние → Имоти → Имоти и наеми. Първият договор е достъпен за пълнолетен герой с подходящ имот.",
+      "en": "Assets → Property → Property & Rentals. An adult character with an eligible property can sign the first lease."
+    },
+    "feature.1": {
+      "bg": "До три инвестиционни имота в София, Пловдив, Варна и Трявна",
+      "en": "Up to three investment properties across Sofia, Plovdiv, Varna and Tryavna"
+    },
+    "feature.2": {
+      "bg": "Обяви, договори, депозити и решения за ремонт",
+      "en": "Listings, leases, deposits and renovation decisions"
+    },
+    "feature.3": {
+      "bg": "Годишен отчет за приходи, празни месеци, разходи и ипотека",
+      "en": "Annual reports on rent, vacancy, expenses and financing"
+    },
+    "name": {
+      "bg": "Имоти и наеми",
+      "en": "Property & Rentals"
+    },
+    "pitch": {
+      "bg": "Купи жилище, избери наемател и виж дали ремонтът ще се изплати.",
+      "en": "Buy a home, choose a tenant and see whether the renovation pays off."
+    },
+    "scene.first.label": {
+      "bg": "Подпиши за година",
+      "en": "Sign for a year"
+    },
+    "scene.first.outcome": {
+      "bg": "Получаваш €540 месечно за 12 месеца. След €1 280 разходи остават €5 200 преди данък и ипотека.",
+      "en": "You receive €540 a month for 12 months. After €1,280 of costs, €5,200 is left before tax and mortgage payments."
+    },
+    "scene.prompt": {
+      "bg": "Двустаен апартамент във Варна е празен. Предлагат ти по-нисък наем за цялата година.",
+      "en": "A one-bedroom flat in Varna is empty. A tenant offers a lower rent for a full year."
+    },
+    "scene.second.label": {
+      "bg": "Изчакай по-висок наем",
+      "en": "Wait for a higher rent"
+    },
+    "scene.second.outcome": {
+      "bg": "Два месеца по-късно подписваш за €610. За годината остават €4 820 след същите разходи, преди данък и ипотека.",
+      "en": "Two months later you sign at €610. After the same costs, the year leaves €4,820 before tax and mortgage payments."
+    }
+  }
+}

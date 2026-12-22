@@ -1,0 +1,863 @@
+{
+  "schemaVersion": 1,
+  "id": "schools",
+  "kind": "copy",
+  "strings": {
+    "107-ou.name": {
+      "bg": "107. ОУ „Хан Крум“",
+      "en": "107th Han Krum Primary School"
+    },
+    "118-su.name": {
+      "bg": "118. СУ „Акад. Людмил Стоянов“",
+      "en": "118th Lyudmil Stoyanov School"
+    },
+    "119-su.name": {
+      "bg": "119. СУ „Акад. Михаил Арнаудов“",
+      "en": "119th Mihail Arnaudov School"
+    },
+    "119-su.profile": {
+      "bg": "Природни науки",
+      "en": "Natural sciences"
+    },
+    "120-ou.name": {
+      "bg": "120. ОУ „Георги С. Раковски“",
+      "en": "120th Georgi S. Rakovski Primary School"
+    },
+    "125-su.name": {
+      "bg": "125. СУ „Боян Пенев“",
+      "en": "125th Boyan Penev School"
+    },
+    "125-su.profile": {
+      "bg": "Общообразователна паралелка",
+      "en": "General studies"
+    },
+    "144-su.name": {
+      "bg": "144. СУ „Народни будители“",
+      "en": "144th Narodni Buditeli School"
+    },
+    "164-gpie.name": {
+      "bg": "164. ГПИЕ „Мигел де Сервантес“",
+      "en": "164th Miguel de Cervantes Spanish School"
+    },
+    "164-gpie.profile": {
+      "bg": "Испански език",
+      "en": "Spanish"
+    },
+    "33-ou.name": {
+      "bg": "33. ОУ „Санкт Петербург“",
+      "en": "33rd Saint Petersburg Primary School"
+    },
+    "6-ou.name": {
+      "bg": "6. ОУ „Граф Н. Игнатиев“",
+      "en": "6th Count N. Ignatiew Primary School"
+    },
+    "81-su.name": {
+      "bg": "81. СУ „Виктор Юго“",
+      "en": "81st Victor Hugo School"
+    },
+    "81-su.profile": {
+      "bg": "Чужди езици",
+      "en": "Languages"
+    },
+    "9-feg.name": {
+      "bg": "9. ФЕГ „Алфонс дьо Ламартин“",
+      "en": "9th Alphonse de Lamartine French School"
+    },
+    "9-feg.profile": {
+      "bg": "Френски език",
+      "en": "French"
+    },
+    "91-neg.name": {
+      "bg": "91. НЕГ „Проф. Константин Гълъбов“",
+      "en": "91st Konstantin Galabov German School"
+    },
+    "91-neg.profile": {
+      "bg": "Немски език",
+      "en": "German"
+    },
+    "art-tryavna.name": {
+      "bg": "НГПИ „Тревненска школа“",
+      "en": "Tryavna School of Applied Arts"
+    },
+    "art-tryavna.profile": {
+      "bg": "Дърворезба",
+      "en": "Woodcarving"
+    },
+    "general-blagoevgrad.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-blagoevgrad.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-burgas.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-burgas.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-dobrich.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-dobrich.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-gabrovo.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-gabrovo.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-haskovo.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-haskovo.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-kardzhali.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-kardzhali.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-kyustendil.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-kyustendil.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-lovech.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-lovech.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-montana.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-montana.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-pazardzhik.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-pazardzhik.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-pernik.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-pernik.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-pleven.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-pleven.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-plovdiv.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-plovdiv.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-razgrad.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-razgrad.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-ruse.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-ruse.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-samokov.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-samokov.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-shumen.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-shumen.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-silistra.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-silistra.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-sliven.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-sliven.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-smolyan.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-smolyan.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-stara-zagora.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-stara-zagora.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-varna.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-varna.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-veliko-tarnovo.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-veliko-tarnovo.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-vidin.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-vidin.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-vratsa.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-vratsa.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "general-yambol.name": {
+      "bg": "Местна гимназия",
+      "en": "Local secondary school"
+    },
+    "general-yambol.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "raykov.name": {
+      "bg": "ОУ „Проф. Пенчо Райков“",
+      "en": "Prof. Pencho Raykov Primary School"
+    },
+    "school-blagoevgrad-0.name": {
+      "bg": "II ОУ „Димитър Благоев“",
+      "en": "Dimitar Blagoev Primary School"
+    },
+    "school-blagoevgrad-1.name": {
+      "bg": "ППМГ „Акад. Сергей Корольов“",
+      "en": "Sergey Korolyov Mathematics and Science School"
+    },
+    "school-blagoevgrad-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-blagoevgrad-2.name": {
+      "bg": "НХГ „Св. св. Кирил и Методий“",
+      "en": "St Cyril and Methodius Humanities School"
+    },
+    "school-blagoevgrad-2.profile": {
+      "bg": "Хуманитарни науки",
+      "en": "Humanities"
+    },
+    "school-burgas-0.name": {
+      "bg": "ОУ „Александър Георгиев-Коджакафалията“",
+      "en": "Aleksandar Georgiev-Kodzhakafaliyata Primary School"
+    },
+    "school-burgas-1.name": {
+      "bg": "ППМГ „Акад. Никола Обрешков“",
+      "en": "Nikola Obreshkov Mathematics and Science School"
+    },
+    "school-burgas-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-burgas-2.name": {
+      "bg": "ПГ по туризъм „Проф. д-р Асен Златаров“",
+      "en": "Asen Zlatarov Tourism School"
+    },
+    "school-burgas-2.profile": {
+      "bg": "Туризъм",
+      "en": "Tourism"
+    },
+    "school-dobrich-0.name": {
+      "bg": "ОУ „Стефан Караджа“",
+      "en": "Stefan Karadzha Primary School"
+    },
+    "school-dobrich-1.name": {
+      "bg": "ПМГ „Иван Вазов“",
+      "en": "Ivan Vazov Mathematics and Science School"
+    },
+    "school-dobrich-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-dobrich-2.name": {
+      "bg": "ЕГ „Гео Милев“",
+      "en": "Geo Milev Language School"
+    },
+    "school-dobrich-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-gabrovo-0.name": {
+      "bg": "ОУ „Неофит Рилски“",
+      "en": "Neofit Rilski Primary School"
+    },
+    "school-gabrovo-1.name": {
+      "bg": "Национална Априловска гимназия",
+      "en": "National Aprilov High School"
+    },
+    "school-gabrovo-1.profile": {
+      "bg": "Хуманитарни науки",
+      "en": "Humanities"
+    },
+    "school-gabrovo-2.name": {
+      "bg": "ПМГ „Акад. Иван Гюзелев“",
+      "en": "Ivan Gyuzelev Mathematics and Science School"
+    },
+    "school-gabrovo-2.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-haskovo-0.name": {
+      "bg": "ОУ „Св. Иван Рилски“",
+      "en": "St Ivan Rilski Primary School"
+    },
+    "school-haskovo-1.name": {
+      "bg": "ПМГ „Акад. Боян Петканчин“",
+      "en": "Boyan Petkanchin Mathematics and Science School"
+    },
+    "school-haskovo-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-haskovo-2.name": {
+      "bg": "ЕГ „Проф. д-р Асен Златаров“",
+      "en": "Asen Zlatarov Language School"
+    },
+    "school-haskovo-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-kardzhali-0.name": {
+      "bg": "ОУ „Пейо Крачолов Яворов“",
+      "en": "Peyo Yavorov Primary School"
+    },
+    "school-kardzhali-1.name": {
+      "bg": "ЕГ „Христо Ботев“",
+      "en": "Hristo Botev Language School"
+    },
+    "school-kardzhali-1.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-kardzhali-2.name": {
+      "bg": "ПГ по икономика „Алеко Константинов“",
+      "en": "Aleko Konstantinov Economics School"
+    },
+    "school-kardzhali-2.profile": {
+      "bg": "Икономика и бизнес",
+      "en": "Economics and business"
+    },
+    "school-kyustendil-0.name": {
+      "bg": "II ОУ „Даскал Димитри“",
+      "en": "Daskal Dimitri Primary School"
+    },
+    "school-kyustendil-1.name": {
+      "bg": "ПМГ „Проф. Емануил Иванов“",
+      "en": "Emanuil Ivanov Mathematics and Science School"
+    },
+    "school-kyustendil-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-kyustendil-2.name": {
+      "bg": "ЕГ „Д-р Петър Берон“",
+      "en": "Petar Beron Language School"
+    },
+    "school-kyustendil-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-lovech-0.name": {
+      "bg": "ОУ „Васил Левски“",
+      "en": "Vasil Levski Primary School"
+    },
+    "school-lovech-1.name": {
+      "bg": "ПЕГ „Екзарх Йосиф I“",
+      "en": "Exarch Joseph I Language School"
+    },
+    "school-lovech-1.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-lovech-2.name": {
+      "bg": "ПГ по механоелектротехника",
+      "en": "Mechanical and Electrical Engineering School"
+    },
+    "school-lovech-2.profile": {
+      "bg": "Инженерство",
+      "en": "Engineering"
+    },
+    "school-montana-0.name": {
+      "bg": "I ОУ „Христо Ботев“",
+      "en": "Hristo Botev Primary School"
+    },
+    "school-montana-1.name": {
+      "bg": "ПМПГ „Св. Климент Охридски“",
+      "en": "St Kliment Ohridski Mathematics and Science School"
+    },
+    "school-montana-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-montana-2.name": {
+      "bg": "ГПЧЕ „Петър Богдан“",
+      "en": "Petar Bogdan Language School"
+    },
+    "school-montana-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-pazardzhik-0.name": {
+      "bg": "ОУ „Проф. Иван Батаклиев“",
+      "en": "Ivan Batakliev Primary School"
+    },
+    "school-pazardzhik-1.name": {
+      "bg": "ПМГ „Константин Величков“",
+      "en": "Konstantin Velichkov Mathematics and Science School"
+    },
+    "school-pazardzhik-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-pazardzhik-2.name": {
+      "bg": "ЕГ „Бертолт Брехт“",
+      "en": "Bertolt Brecht Language School"
+    },
+    "school-pazardzhik-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-pernik-0.name": {
+      "bg": "VIII ОУ „Кракра Пернишки“",
+      "en": "Krakra Pernishki Primary School"
+    },
+    "school-pernik-1.name": {
+      "bg": "ГПЧЕ „Симеон Радев“",
+      "en": "Simeon Radev Language School"
+    },
+    "school-pernik-1.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-pernik-2.name": {
+      "bg": "ПМГ „Христо Смирненски“",
+      "en": "Hristo Smirnenski Mathematics and Science School"
+    },
+    "school-pernik-2.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-pleven-0.name": {
+      "bg": "ОУ „Д-р Петър Берон“",
+      "en": "Petar Beron Primary School"
+    },
+    "school-pleven-1.name": {
+      "bg": "МГ „Гео Милев“",
+      "en": "Geo Milev Mathematics School"
+    },
+    "school-pleven-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-pleven-2.name": {
+      "bg": "ДФСГ „Интелект“",
+      "en": "Intelect Finance and Business School"
+    },
+    "school-pleven-2.profile": {
+      "bg": "Икономика и бизнес",
+      "en": "Economics and business"
+    },
+    "school-plovdiv-0.name": {
+      "bg": "ОУ „Душо Хаджидеков“",
+      "en": "Dusho Hadzhidekov Primary School"
+    },
+    "school-plovdiv-1.name": {
+      "bg": "МГ „Акад. Кирил Попов“",
+      "en": "Kiril Popov Mathematics School"
+    },
+    "school-plovdiv-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-plovdiv-2.name": {
+      "bg": "ФЕГ „Антоан дьо Сент-Екзюпери“",
+      "en": "Antoine de Saint-Exupéry French Language School"
+    },
+    "school-plovdiv-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-razgrad-0.name": {
+      "bg": "ОУ „Иван Сергеевич Тургенев“",
+      "en": "Ivan Turgenev Primary School"
+    },
+    "school-razgrad-1.name": {
+      "bg": "ПГПЧЕ „Екзарх Йосиф“",
+      "en": "Exarch Joseph Language School"
+    },
+    "school-razgrad-1.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-razgrad-2.name": {
+      "bg": "ППМГ „Акад. Никола Обрешков“",
+      "en": "Nikola Obreshkov Mathematics and Science School"
+    },
+    "school-razgrad-2.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-ruse-0.name": {
+      "bg": "ОУ „Отец Паисий“",
+      "en": "Father Paisiy Primary School"
+    },
+    "school-ruse-1.name": {
+      "bg": "МГ „Баба Тонка“",
+      "en": "Baba Tonka Mathematics School"
+    },
+    "school-ruse-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-ruse-2.name": {
+      "bg": "АЕГ „Гео Милев“",
+      "en": "Geo Milev English Language School"
+    },
+    "school-ruse-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-samokov-0.name": {
+      "bg": "СУ „Отец Паисий“",
+      "en": "Father Paisiy Secondary School"
+    },
+    "school-samokov-1.name": {
+      "bg": "Спортно училище „Никола Велчев“",
+      "en": "Nikola Velchev Sports School"
+    },
+    "school-samokov-1.profile": {
+      "bg": "Спорт",
+      "en": "Sport"
+    },
+    "school-samokov-2.name": {
+      "bg": "ПГ по туризъм",
+      "en": "Samokov Tourism School"
+    },
+    "school-samokov-2.profile": {
+      "bg": "Туризъм",
+      "en": "Tourism"
+    },
+    "school-shumen-0.name": {
+      "bg": "II ОУ „Д-р Петър Берон“",
+      "en": "Petar Beron Primary School"
+    },
+    "school-shumen-1.name": {
+      "bg": "ППМГ „Нанчо Попович“",
+      "en": "Nancho Popovich Mathematics and Science School"
+    },
+    "school-shumen-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-shumen-2.name": {
+      "bg": "СУ „Сава Доброплодни“",
+      "en": "Sava Dobroplodni Secondary School"
+    },
+    "school-shumen-2.profile": {
+      "bg": "Музика и изкуства",
+      "en": "Music and arts"
+    },
+    "school-silistra-0.name": {
+      "bg": "ОУ „Св. св. Кирил и Методий“",
+      "en": "St Cyril and Methodius Primary School"
+    },
+    "school-silistra-1.name": {
+      "bg": "ПМГ „Св. Климент Охридски“",
+      "en": "St Kliment Ohridski Mathematics and Science School"
+    },
+    "school-silistra-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-silistra-2.name": {
+      "bg": "ЕГ „Пейо Яворов“",
+      "en": "Peyo Yavorov Language School"
+    },
+    "school-silistra-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-sliven-0.name": {
+      "bg": "VIII ОУ „Юрий Гагарин“",
+      "en": "Yuri Gagarin Primary School"
+    },
+    "school-sliven-1.name": {
+      "bg": "ППМГ „Добри Чинтулов“",
+      "en": "Dobri Chintulov Mathematics and Science School"
+    },
+    "school-sliven-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-sliven-2.name": {
+      "bg": "ПГТО „Добри Желязков“",
+      "en": "Dobri Zhelyazkov Textile and Apparel School"
+    },
+    "school-sliven-2.profile": {
+      "bg": "Текстил и облекло",
+      "en": "Textiles and apparel"
+    },
+    "school-smolyan-0.name": {
+      "bg": "ОУ „Иван Вазов“",
+      "en": "Ivan Vazov Primary School"
+    },
+    "school-smolyan-1.name": {
+      "bg": "ППМГ „Васил Левски“",
+      "en": "Vasil Levski Mathematics and Science School"
+    },
+    "school-smolyan-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-smolyan-2.name": {
+      "bg": "ЕГ „Иван Вазов“",
+      "en": "Ivan Vazov Language School"
+    },
+    "school-smolyan-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-stara-zagora-0.name": {
+      "bg": "ОУ „Кирил Христов“",
+      "en": "Kiril Hristov Primary School"
+    },
+    "school-stara-zagora-1.name": {
+      "bg": "ППМГ „Гео Милев“",
+      "en": "Geo Milev Mathematics and Science School"
+    },
+    "school-stara-zagora-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-stara-zagora-2.name": {
+      "bg": "ГПЧЕ „Ромен Ролан“",
+      "en": "Romain Rolland Language School"
+    },
+    "school-stara-zagora-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-targovishte-0.name": {
+      "bg": "I ОУ „Христо Ботев“",
+      "en": "Hristo Botev Primary School"
+    },
+    "school-targovishte-1.name": {
+      "bg": "I СУ „Св. Седмочисленици“",
+      "en": "St Sedmochislenitsi Secondary School"
+    },
+    "school-targovishte-1.profile": {
+      "bg": "Общо образование",
+      "en": "General education"
+    },
+    "school-targovishte-2.name": {
+      "bg": "ПГИЧЕ „Митрополит Андрей“",
+      "en": "Metropolitan Andrey Language School"
+    },
+    "school-targovishte-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "school-varna-0.name": {
+      "bg": "ОУ „Петко Р. Славейков“",
+      "en": "Petko R. Slaveykov Primary School"
+    },
+    "school-varna-1.name": {
+      "bg": "МГ „Д-р Петър Берон“",
+      "en": "Petar Beron Mathematics School"
+    },
+    "school-varna-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-varna-2.name": {
+      "bg": "ПГ по туризъм „Проф. д-р Асен Златаров“",
+      "en": "Asen Zlatarov Tourism School"
+    },
+    "school-varna-2.profile": {
+      "bg": "Туризъм",
+      "en": "Tourism"
+    },
+    "school-veliko-tarnovo-0.name": {
+      "bg": "ОУ „Бачо Киро“",
+      "en": "Bacho Kiro Primary School"
+    },
+    "school-veliko-tarnovo-1.name": {
+      "bg": "ПМГ „Васил Друмев“",
+      "en": "Vasil Drumev Mathematics and Science School"
+    },
+    "school-veliko-tarnovo-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-veliko-tarnovo-2.name": {
+      "bg": "ПГ по туризъм „Д-р Васил Берон“",
+      "en": "Vasil Beron Tourism School"
+    },
+    "school-veliko-tarnovo-2.profile": {
+      "bg": "Туризъм",
+      "en": "Tourism"
+    },
+    "school-vidin-0.name": {
+      "bg": "ОУ „Любен Каравелов“",
+      "en": "Lyuben Karavelov Primary School"
+    },
+    "school-vidin-1.name": {
+      "bg": "ППМГ „Екзарх Антим I“",
+      "en": "Exarch Antim I Mathematics and Science School"
+    },
+    "school-vidin-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-vidin-2.name": {
+      "bg": "ПГ по туризъм „Михалаки Георгиев“",
+      "en": "Mihalaki Georgiev Tourism School"
+    },
+    "school-vidin-2.profile": {
+      "bg": "Туризъм",
+      "en": "Tourism"
+    },
+    "school-vratsa-0.name": {
+      "bg": "НУ „Иванчо Младенов“",
+      "en": "Ivancho Mladenov Elementary School"
+    },
+    "school-vratsa-1.name": {
+      "bg": "ППМГ „Акад. Иван Ценов“",
+      "en": "Ivan Tsenov Mathematics and Science School"
+    },
+    "school-vratsa-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-vratsa-2.name": {
+      "bg": "ПГСА „Димитраки Хаджитошин“",
+      "en": "Dimitraki Hadzhitoshin Construction and Architecture School"
+    },
+    "school-vratsa-2.profile": {
+      "bg": "Строителство и архитектура",
+      "en": "Construction and architecture"
+    },
+    "school-yambol-0.name": {
+      "bg": "ОУ „Любен Каравелов“",
+      "en": "Lyuben Karavelov Primary School"
+    },
+    "school-yambol-1.name": {
+      "bg": "ПМГ „Атанас Радев“",
+      "en": "Atanas Radev Mathematics and Science School"
+    },
+    "school-yambol-1.profile": {
+      "bg": "Математика и природни науки",
+      "en": "Mathematics and natural sciences"
+    },
+    "school-yambol-2.name": {
+      "bg": "ЕГ „Васил Карагьозов“",
+      "en": "Vasil Karagyozov Language School"
+    },
+    "school-yambol-2.profile": {
+      "bg": "Чужди езици",
+      "en": "Foreign languages"
+    },
+    "slaveykov.name": {
+      "bg": "СУ „Петко Р. Славейков“",
+      "en": "Petko R. Slaveykov School"
+    },
+    "slaveykov.profile": {
+      "bg": "Общообразователна паралелка",
+      "en": "General studies"
+    },
+    "smg.name": {
+      "bg": "СМГ „Паисий Хилендарски“",
+      "en": "Sofia High School of Mathematics"
+    },
+    "smg.profile": {
+      "bg": "Математика",
+      "en": "Mathematics"
+    },
+    "tues.name": {
+      "bg": "ТУЕС към ТУ – София",
+      "en": "Technology School Electronic Systems"
+    },
+    "tues.profile": {
+      "bg": "Системно програмиране",
+      "en": "Systems programming"
+    }
+  }
+}

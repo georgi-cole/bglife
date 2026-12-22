@@ -1,0 +1,1143 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-assets",
+  "kind": "copy",
+  "strings": {
+    "asset.buy.camera.description": {
+      "bg": "Компактен цифров фотоапарат.",
+      "en": "A compact digital camera."
+    },
+    "asset.buy.camera.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.casio-cts1.description": {
+      "bg": "Компактен клавир с 61 динамични клавиша.",
+      "en": "A portable keyboard with 61 touch-sensitive keys."
+    },
+    "asset.buy.casio-cts1.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.ceramics.description": {
+      "bg": "Ръчно изработена ваза с троянска шарка.",
+      "en": "A handmade vase with a Troyan pattern."
+    },
+    "asset.buy.ceramics.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.chiprovtsi-rug.description": {
+      "bg": "Ръчно тъкан вълнен килим с геометричен мотив.",
+      "en": "A handwoven wool rug with a geometric motif."
+    },
+    "asset.buy.chiprovtsi-rug.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.city-car.description": {
+      "bg": "Малък автомобил втора употреба.",
+      "en": "A small second-hand car."
+    },
+    "asset.buy.city-car.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.corolla-hybrid.description": {
+      "bg": "Нов хибриден седан.",
+      "en": "New hybrid saloon."
+    },
+    "asset.buy.corolla-hybrid.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.diamond-ring.description": {
+      "bg": "Бяло злато 14K с диамант 0,40 карата.",
+      "en": "14K white gold with a 0.40-carat diamond."
+    },
+    "asset.buy.diamond-ring.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.duster.description": {
+      "bg": "Нов SUV с висок просвет за извънградски пътища.",
+      "en": "New SUV with extra clearance for country roads."
+    },
+    "asset.buy.duster.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.family-car.description": {
+      "bg": "Употребявано комби с повече място за багаж.",
+      "en": "A used estate car with extra luggage space."
+    },
+    "asset.buy.family-car.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.galaxy-a56.description": {
+      "bg": "Смартфон от среден клас с OLED екран.",
+      "en": "A midrange smartphone with an OLED screen."
+    },
+    "asset.buy.galaxy-a56.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.gold-chain.description": {
+      "bg": "Тънка верижка от жълто злато.",
+      "en": "A fine yellow-gold chain."
+    },
+    "asset.buy.gold-chain.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.golf-vi.description": {
+      "bg": "Употребяван хечбек. Удобен за града и лесен за обслужване.",
+      "en": "Used hatchback for city driving and straightforward servicing."
+    },
+    "asset.buy.golf-vi.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.ideapad-slim.description": {
+      "bg": "Лаптоп със SSD за работа, учене и всекидневна употреба.",
+      "en": "An SSD laptop for work, study and everyday use."
+    },
+    "asset.buy.ideapad-slim.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.kremona-s65c.description": {
+      "bg": "Класическа китара от Казанлък с масивен кедров плот.",
+      "en": "A classical guitar from Kazanlak with a solid cedar top."
+    },
+    "asset.buy.kremona-s65c.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.laptop.description": {
+      "bg": "Лек лаптоп за учене и работа.",
+      "en": "A light laptop for study and work."
+    },
+    "asset.buy.laptop.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.longines-conquest.description": {
+      "bg": "Швейцарски автоматичен часовник със сапфирено стъкло.",
+      "en": "A Swiss automatic watch with sapphire crystal."
+    },
+    "asset.buy.longines-conquest.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.montblanc-meisterstuck.description": {
+      "bg": "Класическа писалка с перо за мастило и калъф.",
+      "en": "A classic fountain pen with a case."
+    },
+    "asset.buy.montblanc-meisterstuck.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.octavia-combi.description": {
+      "bg": "Употребявано семейно комби с голям багажник.",
+      "en": "Used family estate with a large boot."
+    },
+    "asset.buy.octavia-combi.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.painting.description": {
+      "bg": "Малък пейзаж с маслени бои от местен художник.",
+      "en": "A small oil landscape by a local artist."
+    },
+    "asset.buy.painting.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.silver-ring.description": {
+      "bg": "Семпла халка от сребро 925.",
+      "en": "A plain sterling silver band."
+    },
+    "asset.buy.silver-ring.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.tissot-prx.description": {
+      "bg": "Швейцарски часовник със стоманена верижка.",
+      "en": "A Swiss watch with a steel bracelet."
+    },
+    "asset.buy.tissot-prx.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.buy.yamaha-c40.description": {
+      "bg": "Класическа китара с найлонови струни за първите уроци.",
+      "en": "A nylon-string classical guitar for first lessons."
+    },
+    "asset.buy.yamaha-c40.label": {
+      "bg": "Купи",
+      "en": "Buy"
+    },
+    "asset.home.buy.description": {
+      "bg": "Плащаш цялата цена от портфейла си.",
+      "en": "Pay the full price from your wallet."
+    },
+    "asset.home.buy.label": {
+      "bg": "Купи в брой",
+      "en": "Buy with cash"
+    },
+    "asset.home.payoff.description": {
+      "bg": "Погасяваш целия остатък по ипотеката.",
+      "en": "Pay the entire remaining mortgage balance."
+    },
+    "asset.home.payoff.label": {
+      "bg": "Изплати ипотеката",
+      "en": "Pay off the mortgage"
+    },
+    "asset.home.sell.description": {
+      "bg": "При продажбата се погасява остатъкът по ипотеката.",
+      "en": "The remaining mortgage is settled on sale."
+    },
+    "asset.home.sell.label": {
+      "bg": "Продай жилището",
+      "en": "Sell the home"
+    },
+    "asset.invest.bonds.description": {
+      "bg": "По-малки колебания при годишната преоценка.",
+      "en": "Smaller swings at the yearly revaluation."
+    },
+    "asset.invest.bonds.label": {
+      "bg": "Вложи",
+      "en": "Invest"
+    },
+    "asset.invest.equities.description": {
+      "bg": "По-големи колебания при годишната преоценка.",
+      "en": "Larger swings at the yearly revaluation."
+    },
+    "asset.invest.equities.label": {
+      "bg": "Вложи",
+      "en": "Invest"
+    },
+    "asset.pawn.camera.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.camera.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.casio-cts1.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.casio-cts1.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.ceramics.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.ceramics.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.chiprovtsi-rug.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.chiprovtsi-rug.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.city-car.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.city-car.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.corolla-hybrid.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.corolla-hybrid.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.diamond-ring.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.diamond-ring.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.duster.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.duster.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.family-car.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.family-car.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.galaxy-a56.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.galaxy-a56.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.gold-chain.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.gold-chain.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.golf-vi.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.golf-vi.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.home.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.home.label": {
+      "bg": "Заложи жилището",
+      "en": "Pledge the home"
+    },
+    "asset.pawn.ideapad-slim.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.ideapad-slim.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.kremona-s65c.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.kremona-s65c.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.laptop.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.laptop.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.longines-conquest.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.longines-conquest.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.montblanc-meisterstuck.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.montblanc-meisterstuck.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.octavia-combi.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.octavia-combi.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.painting.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.painting.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.silver-ring.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.silver-ring.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.tissot-prx.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.tissot-prx.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.pawn.yamaha-c40.description": {
+      "bg": "Получаваш 50% от оценката. За да си го върнеш, плати сумата плюс 10% преди да минат две години.",
+      "en": "Receive 50% of the appraised value. Redeem it before two years pass by repaying the advance plus 10%."
+    },
+    "asset.pawn.yamaha-c40.label": {
+      "bg": "Заложи",
+      "en": "Pawn"
+    },
+    "asset.realty.cash.brick.description": {
+      "bg": "Плащаш цялата цена от портфейла си.",
+      "en": "Pay the full price from your wallet."
+    },
+    "asset.realty.cash.brick.label": {
+      "bg": "Купи в брой",
+      "en": "Buy with cash"
+    },
+    "asset.realty.cash.house.description": {
+      "bg": "Плащаш цялата цена от портфейла си.",
+      "en": "Pay the full price from your wallet."
+    },
+    "asset.realty.cash.house.label": {
+      "bg": "Купи в брой",
+      "en": "Buy with cash"
+    },
+    "asset.realty.cash.panel.description": {
+      "bg": "Плащаш цялата цена от портфейла си.",
+      "en": "Pay the full price from your wallet."
+    },
+    "asset.realty.cash.panel.label": {
+      "bg": "Купи в брой",
+      "en": "Buy with cash"
+    },
+    "asset.realty.cash.studio.description": {
+      "bg": "Плащаш цялата цена от портфейла си.",
+      "en": "Pay the full price from your wallet."
+    },
+    "asset.realty.cash.studio.label": {
+      "bg": "Купи в брой",
+      "en": "Buy with cash"
+    },
+    "asset.realty.mortgage.brick.description": {
+      "bg": "Плащаш 20% самоучастие. Годишната вноска влиза в бюджета ти.",
+      "en": "Pay 20% upfront. The annual payment goes into your budget."
+    },
+    "asset.realty.mortgage.brick.label": {
+      "bg": "Купи с ипотека",
+      "en": "Buy with a mortgage"
+    },
+    "asset.realty.mortgage.house.description": {
+      "bg": "Плащаш 20% самоучастие. Годишната вноска влиза в бюджета ти.",
+      "en": "Pay 20% upfront. The annual payment goes into your budget."
+    },
+    "asset.realty.mortgage.house.label": {
+      "bg": "Купи с ипотека",
+      "en": "Buy with a mortgage"
+    },
+    "asset.realty.mortgage.panel.description": {
+      "bg": "Плащаш 20% самоучастие. Годишната вноска влиза в бюджета ти.",
+      "en": "Pay 20% upfront. The annual payment goes into your budget."
+    },
+    "asset.realty.mortgage.panel.label": {
+      "bg": "Купи с ипотека",
+      "en": "Buy with a mortgage"
+    },
+    "asset.realty.mortgage.studio.description": {
+      "bg": "Плащаш 20% самоучастие. Годишната вноска влиза в бюджета ти.",
+      "en": "Pay 20% upfront. The annual payment goes into your budget."
+    },
+    "asset.realty.mortgage.studio.label": {
+      "bg": "Купи с ипотека",
+      "en": "Buy with a mortgage"
+    },
+    "asset.redeem.bonds.description": {
+      "bg": "Текущата стойност се прехвърля в портфейла.",
+      "en": "The current value moves into your wallet."
+    },
+    "asset.redeem.bonds.label": {
+      "bg": "Продай всички дялове",
+      "en": "Sell all holdings"
+    },
+    "asset.redeem.equities.description": {
+      "bg": "Текущата стойност се прехвърля в портфейла.",
+      "en": "The current value moves into your wallet."
+    },
+    "asset.redeem.equities.label": {
+      "bg": "Продай всички дялове",
+      "en": "Sell all holdings"
+    },
+    "asset.release.camera.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.camera.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.casio-cts1.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.casio-cts1.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.ceramics.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.ceramics.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.chiprovtsi-rug.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.chiprovtsi-rug.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.city-car.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.city-car.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.corolla-hybrid.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.corolla-hybrid.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.diamond-ring.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.diamond-ring.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.duster.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.duster.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.family-car.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.family-car.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.galaxy-a56.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.galaxy-a56.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.gold-chain.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.gold-chain.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.golf-vi.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.golf-vi.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.home.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.home.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.ideapad-slim.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.ideapad-slim.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.kremona-s65c.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.kremona-s65c.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.laptop.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.laptop.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.longines-conquest.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.longines-conquest.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.montblanc-meisterstuck.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.montblanc-meisterstuck.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.octavia-combi.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.octavia-combi.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.painting.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.painting.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.silver-ring.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.silver-ring.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.tissot-prx.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.tissot-prx.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.release.yamaha-c40.description": {
+      "bg": "Плащаш дължимото и отново можеш да ползваш вещта.",
+      "en": "Pay the balance to regain use of the asset."
+    },
+    "asset.release.yamaha-c40.label": {
+      "bg": "Откупи",
+      "en": "Redeem"
+    },
+    "asset.repair.camera.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.camera.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.casio-cts1.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.casio-cts1.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.ceramics.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.ceramics.label": {
+      "bg": "Реставрирай",
+      "en": "Restore"
+    },
+    "asset.repair.chiprovtsi-rug.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.chiprovtsi-rug.label": {
+      "bg": "Реставрирай",
+      "en": "Restore"
+    },
+    "asset.repair.city-car.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.city-car.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.corolla-hybrid.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.corolla-hybrid.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.diamond-ring.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.diamond-ring.label": {
+      "bg": "Почисти и полирай",
+      "en": "Clean and polish"
+    },
+    "asset.repair.duster.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.duster.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.family-car.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.family-car.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.galaxy-a56.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.galaxy-a56.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.gold-chain.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.gold-chain.label": {
+      "bg": "Почисти и полирай",
+      "en": "Clean and polish"
+    },
+    "asset.repair.golf-vi.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.golf-vi.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.home.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.home.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.ideapad-slim.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.ideapad-slim.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.kremona-s65c.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.kremona-s65c.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.laptop.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.laptop.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.longines-conquest.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.longines-conquest.label": {
+      "bg": "Сервизирай",
+      "en": "Service"
+    },
+    "asset.repair.montblanc-meisterstuck.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.montblanc-meisterstuck.label": {
+      "bg": "Сервизирай",
+      "en": "Service"
+    },
+    "asset.repair.octavia-combi.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.octavia-combi.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.repair.painting.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.painting.label": {
+      "bg": "Реставрирай",
+      "en": "Restore"
+    },
+    "asset.repair.silver-ring.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.silver-ring.label": {
+      "bg": "Почисти и полирай",
+      "en": "Clean and polish"
+    },
+    "asset.repair.tissot-prx.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.tissot-prx.label": {
+      "bg": "Сервизирай",
+      "en": "Service"
+    },
+    "asset.repair.yamaha-c40.description": {
+      "bg": "Връщаш състоянието на 100% и повишаваш текущата оценка.",
+      "en": "Restore condition to 100% and improve the appraised value."
+    },
+    "asset.repair.yamaha-c40.label": {
+      "bg": "Ремонтирай",
+      "en": "Repair"
+    },
+    "asset.sell.camera.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.camera.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.casio-cts1.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.casio-cts1.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.ceramics.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.ceramics.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.chiprovtsi-rug.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.chiprovtsi-rug.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.city-car.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.city-car.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.corolla-hybrid.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.corolla-hybrid.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.diamond-ring.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.diamond-ring.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.duster.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.duster.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.family-car.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.family-car.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.galaxy-a56.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.galaxy-a56.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.gold-chain.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.gold-chain.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.golf-vi.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.golf-vi.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.ideapad-slim.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.ideapad-slim.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.kremona-s65c.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.kremona-s65c.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.laptop.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.laptop.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.longines-conquest.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.longines-conquest.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.montblanc-meisterstuck.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.montblanc-meisterstuck.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.octavia-combi.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.octavia-combi.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.painting.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.painting.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.silver-ring.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.silver-ring.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.tissot-prx.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.tissot-prx.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.sell.yamaha-c40.description": {
+      "bg": "Сумата от продажбата влиза в портфейла.",
+      "en": "The sale proceeds go into your wallet."
+    },
+    "asset.sell.yamaha-c40.label": {
+      "bg": "Продай",
+      "en": "Sell"
+    },
+    "asset.upgrade.camera.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.camera.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.casio-cts1.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.casio-cts1.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.city-car.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.city-car.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.corolla-hybrid.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.corolla-hybrid.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.duster.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.duster.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.family-car.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.family-car.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.galaxy-a56.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.galaxy-a56.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.golf-vi.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.golf-vi.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.home.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.home.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.ideapad-slim.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.ideapad-slim.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.kremona-s65c.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.kremona-s65c.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.laptop.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.laptop.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.octavia-combi.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.octavia-combi.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    },
+    "asset.upgrade.yamaha-c40.description": {
+      "bg": "Еднократно подобрение, което повишава оценката.",
+      "en": "A one-time improvement that increases the appraised value."
+    },
+    "asset.upgrade.yamaha-c40.label": {
+      "bg": "Обнови",
+      "en": "Upgrade"
+    }
+  }
+}

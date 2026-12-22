@@ -1,6 +1,6 @@
 import { backupFilename, gameName } from "./brand.ts";
 import { PremiumAgendaScreen } from "./PremiumAgendaScreen.tsx";
-import React,{useCallback,useEffect,useLayoutEffect,useRef,useState} from "react";
+import React,{useCallback,useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from "react";
 import {createRoot} from "react-dom/client";
 import {advanceToNextEvent,choose,doAction,doJusticeAction,doLifeActivity,doPremiumAction,doMaternityReturn,doPregnancyAction,getPersonActivities,giveUp,nameNewborns,hasStartedLife,hasPendingStoryDecision,playYear,skipDecision,doPathAction,startCareerLife,type City,type GameState,type LifeActivityCategory,type LifeActivityOption,type Memory,type PregnancyAction} from "./engine.ts";
 import {Album,Places} from "./Views.tsx";
@@ -49,6 +49,7 @@ import { createWebContentLibrary } from "./content/webLibrary.ts";
 import { setContentHistory } from "./content/runtime.ts";
 import { CONTENT_REFRESH_INTERVAL } from "./content/remoteClient.ts";
 import { contentContextForLife } from "./content/context.ts";
+import { contentModuleSnapshot, subscribeContentModules } from "./content/modules.ts";
 
 type Dialog="profile"|"settings"|"replay"|"guide"|"give-up"|"pregnancy-end"|null;
 type Screen = "home" | "game" | "album" | "avatar" | "store" | "premium" | "agenda" | "justice";
@@ -71,6 +72,7 @@ function scrollToLog(position: LogPosition) {
 function App(){
   const [first]=useState(loadSession),[session,setSession]=useState(first.session),[notice,setNotice]=useState(first.notice);
   const [contentLibrary]=useState(createWebContentLibrary);
+  useSyncExternalStore(subscribeContentModules, contentModuleSnapshot);
   const [analyticsConsent,setAnalyticsConsent]=useState(readAnalyticsConsent);
   const [l,setLanguage]=useState(initialLanguage),[tab,setTab]=useState<Tab>("journal"),[dialog,setDialog]=useState<Dialog>(null);
   const [screen,setScreen]=useState<Screen>("home");

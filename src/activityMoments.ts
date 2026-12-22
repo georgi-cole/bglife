@@ -1,5 +1,6 @@
 import { cityPlaces } from "./cityLife.ts";
 import type { Memory, Text } from "./engine.ts";
+import { getContentModule } from "./content/modules.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 
@@ -170,7 +171,8 @@ export function activityMoment(event: Memory, seed: number, includeContact = tru
   const person = event.id.startsWith("people.");
   const action = person ? event.id.split(".").slice(2).join(".") : event.id;
   const key = aliases[action] ?? action;
-  const variants = moments[key];
+  const catalogue = getContentModule("journal", "journal")?.activityMoments ?? moments;
+  const variants = Object.hasOwn(catalogue, key) ? catalogue[key] : undefined;
   if (!variants) return;
 
   // One position per rotation keeps the original generic copy in circulation.
@@ -183,10 +185,9 @@ export function activityMoment(event: Memory, seed: number, includeContact = tru
     ? contact?.[lang] ?? (event.text[lang].includes(" · ") ? event.text[lang].split(" · ", 1)[0] : "") : "";
   const bg = name("bg");
   const en = name("en");
-  return {
-    bg: selected.bg.replace("{place}", place.bg).replace("{with}", bg ? (/^[сз]/iu.test(bg) ? " със " : " с ") + bg : "")
-      .replace("{for}", bg ? " за " + bg : ""),
-    en: selected.en.replace("{place}", place.en).replace("{with}", en ? " with " + en : "")
-      .replace("{for}", en ? " for " + en : ""),
-  };
+  const bgSlots = { place: place.bg, with: bg ? (/^[сз]/iu.test(bg) ? " със " : " с ") + bg : "", for: bg ? " за " + bg : "" };
+  const enSlots = { place: place.en, with: en ? " with " + en : "", for: en ? " for " + en : "" };
+  const render = (text: string, slots: typeof bgSlots) =>
+    text.replace(/\{(place|with|for)\}/g, (_match, slot: keyof typeof slots) => slots[slot]);
+  return { bg: render(selected.bg, bgSlots), en: render(selected.en, enSlots) };
 }

@@ -55,7 +55,7 @@ export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics }: {
       <section className="career-card workplace-contract">
         <div className="workplace-role">
           <span className="workplace-emblem"><Icon name="bag" size={23}/></span>
-          <div><h2>{work.title[l]}</h2><p>{work.job.employer[l]}</p></div>
+          <div><h2>{work.title[l]}</h2><p>{work.employer[l]}</p></div>
         </div>
         <div className="workplace-facts">
           <span>{t("Нетно / месец", "Take-home / month")} <strong>{money(netMonthly(work.contract.gross), l)}</strong></span>

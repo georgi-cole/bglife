@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "special-careers",
+  "kind": "copy",
+  "strings": {
+    "actor.summary": {
+      "bg": "Прослушвания, сцена и екран",
+      "en": "Auditions, stage and screen"
+    },
+    "actor.title": {
+      "bg": "Актьорство",
+      "en": "Acting"
+    },
+    "athlete.summary": {
+      "bg": "Школа, клуб и състезания",
+      "en": "Academy, club and competition"
+    },
+    "athlete.title": {
+      "bg": "Спортист",
+      "en": "Athlete"
+    },
+    "creator.summary": {
+      "bg": "Канал, публика и партньорства",
+      "en": "Channels, audiences and partnerships"
+    },
+    "creator.title": {
+      "bg": "Инфлуенсър",
+      "en": "Influencer"
+    },
+    "politics.summary": {
+      "bg": "Кампании, избори и мандати",
+      "en": "Campaigns, elections and public office"
+    },
+    "politics.title": {
+      "bg": "Политика",
+      "en": "Politics"
+    }
+  }
+}

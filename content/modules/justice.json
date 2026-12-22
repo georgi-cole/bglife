@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "justice",
+  "kind": "copy",
+  "strings": {
+    "bribe-police.detail": {
+      "bg": "Предложението за подкуп може да стане част от дело.",
+      "en": "A bribe offer can lead to criminal charges."
+    },
+    "counsel.appointed.detail": {
+      "bg": "Съдът назначава защитник. В играта няма предварителен хонорар.",
+      "en": "The court appoints counsel. There is no upfront fee in the game."
+    },
+    "counsel.appointed.label": {
+      "bg": "Служебен защитник",
+      "en": "Appointed counsel"
+    },
+    "counsel.local.detail": {
+      "bg": "Адвокатът подготвя възражения по обвинението.",
+      "en": "The lawyer prepares challenges to the prosecution’s case."
+    },
+    "counsel.local.label": {
+      "bg": "Наеми адвокат",
+      "en": "Hire a lawyer"
+    },
+    "counsel.specialist.detail": {
+      "bg": "Опитен защитник с повече време за преглед на делото.",
+      "en": "Experienced counsel with more time to review the case."
+    },
+    "counsel.specialist.label": {
+      "bg": "Наеми наказателен адвокат",
+      "en": "Hire a criminal defense specialist"
+    },
+    "offence.fraud.detail": {
+      "bg": "Нечестна сделка срещу пари. Оплакване може да доведе до разследване и обезщетение.",
+      "en": "A dishonest deal for money. A complaint could lead to investigation and restitution."
+    },
+    "offence.fraud.label": {
+      "bg": "Измама",
+      "en": "Fraud"
+    },
+    "offence.murder.detail": {
+      "bg": "Избери персонаж. Последиците могат да включват смърт, загуба на близък и дълга присъда.",
+      "en": "Choose a fictional character. The outcome can include a death, loss of a loved one and a long sentence."
+    },
+    "offence.murder.label": {
+      "bg": "Убийство",
+      "en": "Murder"
+    },
+    "offence.shoplift.detail": {
+      "bg": "Дребна стока от местен магазин. Собственикът може да подаде сигнал.",
+      "en": "A small item from a local shop. The owner might report it."
+    },
+    "offence.shoplift.label": {
+      "bg": "Дребна кражба",
+      "en": "Shoplifting"
+    },
+    "offence.theft.detail": {
+      "bg": "Посегателство срещу чужда собственост. Рискът е по-сериозно дело.",
+      "en": "Steal someone’s property and risk a more serious case."
+    },
+    "offence.theft.label": {
+      "bg": "Кражба",
+      "en": "Theft"
+    }
+  }
+}

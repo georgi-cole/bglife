@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "premium-actor",
+  "kind": "copy",
+  "strings": {
+    "action.agent.label": {
+      "bg": "Наеми актьорски агент",
+      "en": "Hire a talent agent"
+    },
+    "action.join.troupe.label": {
+      "bg": "Запиши се в читалищната трупа",
+      "en": "Join the local community troupe"
+    },
+    "action.showreel.label": {
+      "bg": "Подготви актьорско портфолио",
+      "en": "Build an acting reel"
+    },
+    "action.train.camera.label": {
+      "bg": "Сними и анализирай пробен дубъл",
+      "en": "Record and review a screen test"
+    },
+    "action.train.series.label": {
+      "bg": "Чети и изиграй сцена с кратка подготовка",
+      "en": "Cold-read and perform a television scene"
+    },
+    "action.train.stage.label": {
+      "bg": "Репетирай монолог и сценично движение",
+      "en": "Practise a monologue and stage movement"
+    },
+    "action.train.voice.label": {
+      "bg": "Упражнявай дикция и синхрон",
+      "en": "Practise diction and sync"
+    },
+    "card": {
+      "bg": "От първи кастинг до голямата сцена.",
+      "en": "From your first audition to the big stage."
+    },
+    "entrance": {
+      "bg": "Кариера → Специални → Актьор. В „Работа“ репетираш и снимаш по подписания договор.",
+      "en": "Career → Special → Actor. Rehearse and shoot under your signed contract in Work."
+    },
+    "feature.1": {
+      "bg": "Театрални трупи, кино и сериали, дублаж",
+      "en": "Theatre companies, film and TV, and voice acting"
+    },
+    "feature.2": {
+      "bg": "Кастинги, агенти, договаряне и подготовка за роля",
+      "en": "Auditions, agents, negotiation and role preparation"
+    },
+    "feature.3": {
+      "bg": "Критика, фестивали, премиери, награди и повторно използване на записи",
+      "en": "Reviews, festivals, premieres, awards and reuse of recordings"
+    },
+    "name": {
+      "bg": "Актьор",
+      "en": "Actor"
+    },
+    "pitch": {
+      "bg": "От първи кастинг до роля, която хората помнят. Построй кариера на сцена, пред камера или зад микрофон.",
+      "en": "From your first audition to a role people remember. Build a career on stage, on screen or behind the mic."
+    },
+    "scene.first.label": {
+      "bg": "Влез в трупата",
+      "en": "Join the company"
+    },
+    "scene.first.outcome": {
+      "bg": "Отказваш снимките. Първата роля носи редовен доход и запознанство с режисьор, който те кани за следващ сезон.",
+      "en": "You turn down the shoot. Your first role brings steady income and a director who invites you back next season."
+    },
+    "scene.prompt": {
+      "bg": "Театърът ти предлага сезонен договор, но първите две репетиции съвпадат със снимки за независим филм.",
+      "en": "A theatre offers a season contract, but the first two rehearsals clash with your shoot for an independent film."
+    },
+    "scene.second.label": {
+      "bg": "Избери филма",
+      "en": "Choose the film"
+    },
+    "scene.second.outcome": {
+      "bg": "Договорът е по-кратък. Пилотната прожекция ти носи рецензия и нов материал за портфолиото.",
+      "en": "The contract is shorter. A test screening gets you a review and new material for your reel."
+    }
+  }
+}
