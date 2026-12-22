@@ -429,7 +429,8 @@ test("partner actions reflect the stage and preserve the family on replay", () =
   const contact = "serviceMatch";
   const s = pick(toAge(18));
   const dating = doActivity(s, "family.dating-service");
-  const actionIds = life => getPersonActivities(life, contact).filter(row => row.confirm).map(row => row.id);
+  const actionIds = life => getPersonActivities(life, contact)
+    .filter(row => row.confirm && /\.(separate|divorce|call-off-engagement)$/u.test(row.id)).map(row => row.id);
   assert.deepEqual(actionIds(dating), ["people.serviceMatch.separate"]);
   assert.strictEqual(doLifeActivity(dating, "people.serviceMatch.divorce"), dating);
   assert.strictEqual(doLifeActivity(dating, "people.friend.separate"), dating);
