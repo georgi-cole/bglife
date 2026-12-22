@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 955a4ee14943b286095e379e33de3ed51e91af29
+          ref: cc3bbc86d4c48311450c98ccb54f6e406c834ece
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
