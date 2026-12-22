@@ -20,7 +20,7 @@ import type { CityEventRoll } from "./cityLifeModel.ts";
 import { birthEntry, retirementEligible, yearlyMoment } from "./lifeEvents.ts";
 import { everydayEvents } from "./everydayEvents.ts";
 import { childhoodMoment, openChildhoodMoment } from "./childhoodEvents.ts";
-import { mortalityCondition, treatHealth } from "./lifeHealth.ts";
+import { healthCareCase, mortalityCondition, treatHealth } from "./lifeHealth.ts";
 import { healthCareActivities, healthCareIds } from "./lifeCare.ts";
 import { recordContactDeath, settlePeople } from "./lifeLoss.ts";
 import { applyPremium, premiumAgenda, premiumView, savedPremiumRules, settlePremiumYear, type PremiumState } from "./premiumGameplay.ts";
@@ -318,6 +318,7 @@ export function playYear(s: GameState, expectedAge = s.age): GameState {
   const { pregnancy, naming, notice } = s.lifeSystems.reproduction;
   if (s.age !== expectedAge || s.finished || naming || notice) return s;
   if (pregnancy?.gestation) return doPregnancyAction(s, "pregnancy-turn", expectedAge);
+  if (healthCareCase(s)?.severity === "urgent") return s;
   if (!hasPendingStoryDecision(s)) return advance(s, expectedAge);
   const option = defaultPlayChoice(s);
   return option ? advance(choose(s, option.id, expectedAge), expectedAge) : s;

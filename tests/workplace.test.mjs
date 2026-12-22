@@ -1,7 +1,8 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { advanceToNextEvent, decodeSave, doPathAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { advanceToNextEvent, decodeSave, doPathAction, encodeSave, newLife, startCareerLife } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { cityIds } from "../src/cities.ts";
 import { findJob, jobMatch, workView } from "../src/employment.ts";
 import { emptyJustice } from "../src/justiceState.ts";

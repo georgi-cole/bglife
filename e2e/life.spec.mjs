@@ -4,7 +4,8 @@ import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { defaultAvatar } from "../src/avatar.ts";
 import { builtGameServer, sitePath } from "./serve-built-game.mjs";
-import { choose, doAction, doLifeActivity, doPathAction, getChoices, hasPendingStoryDecision, newChapterLife, newLife, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
+import { choose, decodeSave, doAction, doLifeActivity, doPathAction, encodeSave, getChoices, hasPendingStoryDecision, newChapterLife, newLife, newProfileLife, skipDecision, startCareerLife } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "../tests/play-year.mjs";
 import { weddingDecision } from "../src/journalDecisions.ts";
 import { healthCareActivities } from "../src/lifeCare.ts";
 import { familyRoll } from "../src/fertilityModel.ts";
@@ -241,6 +242,39 @@ test("the hospital takes the same case from symptoms through treatment to a save
   await expect(health).toHaveCount(0);
   await page.getByTestId("advance").tap();
   await expect(page.locator('[data-life-year="6"]')).toContainText("The journal records your recovery.");
+});
+
+test("the play control opens Hospital without advancing an emergency", async ({ page }) => {
+  const save = JSON.parse(encodeSave(startCareerLife(newLife(10, null, "sofia"))));
+  save.commands = Array.from({ length: 42 }, (_, age) => ({ kind: "year", age }));
+  const life = decodeSave(JSON.stringify(save));
+  await page.addInitScript(saved => {
+    localStorage.setItem("bglife.language", "en");
+    if (!localStorage.getItem("bglife.journal.v1")) localStorage.setItem("bglife.journal.v1", saved);
+  }, serialize({ life, album: [] }));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const resume = page.getByRole("button", { name: /^Continue/ });
+  const play = page.getByTestId("advance");
+  const health = page.getByTestId("health-care-alert");
+  const call = page.locator('[data-activity-id="hospital.emergency"]');
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await page.reload();
+    await resume.tap();
+    await expect(health).toContainText("In-game emergency");
+    await expect(page.locator('[data-life-year="43"]')).toHaveCount(0);
+    await expect(play).toHaveAttribute("data-play-mode", "hospital");
+    await play.tap();
+    await expect(call).toBeVisible();
+  }
+  await call.tap();
+  await page.locator('[data-activity-confirm="hospital.emergency"]').tap();
+  await expect(page.getByText(/Emergency care stabilized/)).toBeVisible();
+  await page.reload();
+  await resume.tap();
+  await expect(play).toHaveAttribute("data-play-mode", "year");
+  await play.tap();
+  await expect(page.locator('[data-life-year="43"]')).toBeVisible();
 });
 
 test("four Career tabs keep whole words visible at 320 pixels in both languages", async ({ page }) => {

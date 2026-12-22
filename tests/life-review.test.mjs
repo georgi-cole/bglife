@@ -5,8 +5,9 @@ import { relativesOf } from "../src/birthFamily.ts";
 import { cityIds } from "../src/cities.ts";
 import {
   advanceToNextEvent, choose, decodeSave, doAction, doLifeActivity, encodeSave, getCityOpportunity,
-  getLifeActivities, newProfileLife, playYear, startCareerLife,
+  getLifeActivities, newProfileLife, startCareerLife,
 } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { cityDecision } from "../src/journalDecisions.ts";
 import { getCityEvent } from "../src/cityLife.ts";
 import { guestEvents } from "../src/guestEvents.ts";

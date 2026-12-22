@@ -9,7 +9,8 @@ import {Career, type CareerPanel} from "./Career.tsx";
 import {ChoiceSheet} from "./ChoiceSheet.tsx";
 import {pathReview} from "./pathReview.ts";
 import {nextLifeAmbition} from "./lifeRecap.ts";
-import type {GuidanceDestination} from "./lifeGuidance.ts";
+import {guidanceAction,type GuidanceDestination} from "./lifeGuidance.ts";
+import {healthCareStatus} from "./lifeHealth.ts";
 import {Workplace} from "./Workplace.tsx";
 import {WorkDecisionDialog} from "./WorkDecisionDialog.tsx";
 import {isSchoolAge} from "./lifePath.ts";
@@ -118,6 +119,8 @@ function App(){
   const labels=tabLabels(l,s.age);
   const pregnancyNotice=s.lifeSystems.reproduction.notice;
   const pregnancyTurn=pregnancyTurnLabel(s);
+  const hospitalTurn=!pregnancyTurn&&!pregnancyNotice&&!s.lifeSystems.reproduction.naming
+    &&!hasCourtDecision(s)&&healthCareStatus(s)?.urgent===true;
   const replayAmbition=dialog==="replay"&&s.finished ? nextLifeAmbition(s) : null;
   const menuDialog=dialog==="settings"||dialog==="guide";
   const showJournal=screen==="game"&&tab==="journal";
@@ -392,6 +395,10 @@ function App(){
       openJustice();
       return;
     }
+    if(hospitalTurn){
+      openGuidance("hospital");
+      return;
+    }
     if(!pregnancyTurn&&hasPendingStoryDecision(s)){
       route("journal");
       return;
@@ -481,7 +488,7 @@ function App(){
     close();
     openJournal(restored.life);
   }
-  const playLabel = pregnancyTurn?.[l] ?? (s.finished ? t("Нов живот","New life")
+  const playLabel = hospitalTurn ? guidanceAction("hospital")[l] : pregnancyTurn?.[l] ?? (s.finished ? t("Нов живот","New life")
     : hasCourtDecision(s) ? t("Виж делото","Open criminal case") : t("Следваща година","Next year"));
   function navItem(k:Exclude<Tab,"workplace">) {
     const icon = k==="career" ? isSchoolAge(s.age) ? "school" : "bag" : k;
@@ -556,9 +563,9 @@ function App(){
     {showNav&&!menuDialog&&<footer className="game-footer"><nav className="bottom-nav" aria-label={t("Навигация","Navigation")}>
       <div className="nav-inner">
         {navItem("career")}{navItem("people")}
-        <button className="play-control" data-testid="advance" data-play-mode={pregnancyTurn ? "pregnancy" : "year"} onClick={nextYear}
+        <button className="play-control" data-testid="advance" data-play-mode={hospitalTurn ? "hospital" : pregnancyTurn ? "pregnancy" : "year"} onClick={nextYear}
           aria-label={playLabel} title={playLabel}>
-          <span className="play-face" aria-hidden="true"><PlaySymbol/></span><span>{s.finished || pregnancyTurn || hasCourtDecision(s) ? playLabel : "+1 " + t("година","year")}</span>
+          <span className="play-face" aria-hidden="true">{hospitalTurn ? <Icon name="plus"/> : <PlaySymbol/>}</span><span>{hospitalTurn || s.finished || pregnancyTurn || hasCourtDecision(s) ? playLabel : "+1 " + t("година","year")}</span>
         </button>
         {navItem("assets")}{navItem("more")}
       </div>

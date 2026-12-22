@@ -50,7 +50,8 @@ test('matched real-play cohorts attain their states, select contextual events an
   const byId = Object.fromEntries(report.policies.map(policy => [policy.id, policy]));
   assert.equal(byId.baseline.milestones.employed.livesAchieving, 0);
   assert.equal(byId.baseline.milestones.married.livesAchieving, 0);
-  assert.ok(Object.keys(byId.baseline.actions).every(id => id.startsWith('decision:')));
+  assert.ok(byId.baseline.actions['activity:hospital.emergency'] > 0);
+  assert.ok(Object.keys(byId.baseline.actions).every(id => id.startsWith('decision:') || id === 'activity:hospital.emergency'));
   assert.ok(Object.keys(byId.employment.actions).some(id => id.startsWith('path:work.accept.')));
   assert.ok(byId.employment.actions['path:insurance.pension'] > 0);
   assert.ok(byId.employment.actions['path:work.leave'] > 0);

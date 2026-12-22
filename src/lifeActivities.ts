@@ -186,7 +186,9 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
   if (alreadyUsed && !canRepeatActivity(s, definition)) return {
     bg: "Вече е направено тази година.", en: "Already done this year.",
   };
-  if (s.cash + cashDelta < 0) return { bg: "Няма достатъчно пари в портфейла.", en: "There isn’t enough in the wallet." };
+  if (s.cash + cashDelta < 0 && definition.id !== "hospital.emergency") {
+    return { bg: "Няма достатъчно пари в портфейла.", en: "There isn’t enough in the wallet." };
+  }
   return null;
 }
 

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { advanceToNextEvent, decodeSave, doLifeActivity, doPremiumAction, encodeSave, newLife, playYear } from "../src/engine.ts";
+import { advanceToNextEvent, decodeSave, doLifeActivity, doPremiumAction, encodeSave, newLife } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { healthCareActivities } from "../src/lifeCare.ts";
 import {
   applyVampire, closeVampire, isTurned, turnedVampireDeath, vampireAgeRisk, vampireAppearanceAge, vampireDeath,

@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { avatarPalettes, avatarPresets, defaultAvatar, defaultMaleAvatar, getAvatarLook, getAvatarTreatments } from "../src/avatar.ts";
 import { drawAvatar } from "../src/avatarArt.ts";
-import { decodeSave, doAction, doPremiumAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doAction, doPremiumAction, encodeSave, newLife, startCareerLife } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { applyLooks, currentWardrobe, getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, looksPrice, looksView, wardrobeComparison, wearWardrobe } from "../src/premiumLooks.ts";
 import { wardrobeCollections, wardrobeSlots } from "../src/premiumWardrobe.ts";
 

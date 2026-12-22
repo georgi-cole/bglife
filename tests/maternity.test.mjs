@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import { assetPageData } from "../src/assetMenu.ts";
 import {
   choose, continueLife, decodeSave, doLifeActivity, doMaternityReturn, doPathAction, doPregnancyAction,
-  encodeSave, getChoices, getScene, nameNewborns, newChapterLife, playYear, startCareerLife,
+  encodeSave, getChoices, getScene, nameNewborns, newChapterLife, startCareerLife,
 } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { serviceMonths } from "../src/employment.ts";
 import { familyRoll } from "../src/fertilityModel.ts";
 import { pathBudget } from "../src/lifePath.ts";
