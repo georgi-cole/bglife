@@ -69,24 +69,57 @@ function applyWorkEffect(place: Workplace, effect: WorkEffect, note: Text): Path
   };
 }
 
-function teamActions(place: Workplace, person: Workplace["staff"][number]): PathAction<EmploymentState>[] {
+const handovers = {
+  qa: t("Прегледайте тестовете за новата версия", "Compare release checks"),
+  software: t("Прегледайте решение заедно", "Review a solution together"),
+  health: t("Уточнете дежурствата и предаването на смяната", "Review shifts and handover together"),
+  cafe: t("Подгответе се за натоварения час", "Plan for the busy hour"),
+  retail: t("Сверете наличностите преди смяната", "Check stock before the next shift"),
+  logistics: t("Сверете пратките за следващата смяна", "Check shipments for the next shift"),
+  hospitality: t("Уточнете резервациите за утре", "Review tomorrow’s reservations"),
+  craft: t("Прегледайте поръчка в ателието", "Review a workshop order"),
+  culture: t("Подгответе програмата за посетителите", "Prepare the visitor programme"),
+  industry: t("Уточнете задачите по производството", "Review production assignments"),
+  office: t("Прегледайте общия отчет", "Review the shared report"),
+  service: t("Предайте сложен клиентски случай", "Hand over a tricky customer case"),
+} satisfies Record<Workplace["track"]["id"], Text>;
+
+function teamActions(place: Workplace, person: Workplace["staff"][number], used: readonly string[]): PathAction<EmploymentState>[] {
   const { key } = place;
   const id = key + ".person." + person.id;
   const first = { bg: person.name.bg.split(" ")[0], en: person.name.en.split(" ")[0] };
-  if (person.id === "boss") return [{
-    id: id + ".feedback", label: t("Поискай обратна връзка", "Ask for feedback"),
-    run: () => applyWorkEffect(place, { performance: 5, contact: person.id, relationship: 6 },
+  const action = (suffix: string, label: Text, effect: Pick<WorkEffect, "performance" | "relationship" | "stats">, outcome: Text): PathAction<EmploymentState> => ({
+    id: id + "." + suffix, label, run: () => applyWorkEffect(place, { ...effect, contact: person.id }, outcome),
+  });
+  if (person.id === "boss") return [
+    action("feedback", t("Поискай обратна връзка", "Ask for feedback"), { performance: 5, relationship: 6 },
       t("Обсъдих с " + first.bg + " какво да подобря в работата си.", "I talked with " + first.en + " about how to improve my work.")),
-  }];
+    place.contract.performance >= 72 && person.bond >= 62
+      ? action("own-assignment", t("Предложи да водиш задача", "Pitch taking the lead on an assignment"), { performance: 6, relationship: 5, stats: { influence: 2, joy: -1 } },
+        t(first.bg + " ми повери задачата. Уточнихме срока и кой от екипа ще помага.",
+          first.en + " put me in charge. We agreed on a deadline and who could help."))
+      : action("set-priorities", t("Уточни приоритетите за смяната", "Agree on priorities for the shift"), { performance: 3, relationship: 3 },
+        t(first.bg + " ми посочи кое е най-спешно. Подредих задачите за смяната.",
+          first.en + " pointed out what was most urgent. I planned my shift around it.")),
+  ];
+  const coffeeCount = used.filter(chosen => chosen === id + ".coffee").length;
+  const handover = handovers[place.track.id];
   return [{
-    id: id + ".coffee", label: t("Пийте кафе в почивката", "Catch up over coffee"),
-    run: () => applyWorkEffect(place, { contact: person.id, relationship: 5, stats: { joy: 2 } },
-      t("В почивката пих кафе с " + first.bg + ".", "I had coffee with " + first.en + " on our break.")),
+    id: id + ".coffee", label: t("Пийте кафе в почивката", "Catch up over coffee"), repeatable: true,
+    run: () => applyWorkEffect(place, {
+      contact: person.id, relationship: [5, 2][coffeeCount] ?? 0, stats: coffeeCount < 2 ? { joy: 2 - coffeeCount } : undefined,
+    }, t("В почивката пих кафе с " + first.bg + ".", "I had coffee with " + first.en + " on our break.")),
   }, {
     id: id + ".help", label: t("Помогни със задача", "Help with a task"),
     run: () => applyWorkEffect(place, { performance: 4, contact: person.id, relationship: 8 },
       t("Помогнах на " + first.bg + " да приключи навреме.", "I helped " + first.en + " finish on time.")),
-  }];
+  }, person.bond >= 58
+    ? action("handover", handover, { performance: 6, relationship: 4, stats: { brains: 1 } },
+      t("С " + first.bg + " разпределихме работата. Предадохме задачата навреме и управителят отбеляза добрата координация.",
+        first.en + " and I split the work, met the deadline and got positive feedback for coordinating well."))
+    : action("get-acquainted", t("Попитай как предпочита да работите", "Ask how they like to work together"), { relationship: 6 },
+      t("Попитах " + first.bg + " как да си предаваме задачите. Уточнихме какво да записваме за следващата смяна.",
+        "I asked " + first.en + " what a good handover looks like. We agreed on what to leave for the next shift."))];
 }
 
 function growthView(s: GameState, place: Workplace) {
@@ -162,7 +195,7 @@ export function workplaceView(s: GameState) {
       id: place.key + ".task." + i, label: task.label, run: () => applyWorkEffect(place, task, task.outcome),
     })),
     team: place.staff.map(person => ({
-      ...person, actions: [...teamActions(place, person), ...contractActions.filter(action => person.id === "boss" && action.id === "work.raise")],
+      ...person, actions: [...teamActions(place, person, s.path!.used), ...contractActions.filter(action => person.id === "boss" && action.id === "work.raise")],
     })),
     contractActions: contractActions.filter(action => action.id === "work.leave"),
   };

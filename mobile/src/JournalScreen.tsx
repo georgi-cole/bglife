@@ -18,14 +18,13 @@ import { maternityPay, maternityStatus, maternityYear } from "../../src/maternit
 import { canEndPregnancy, pregnancyNoticeCopy, pregnancyTurnLabel } from "../../src/pregnancyTimeline.ts";
 import { newbornName, newbornSurname, pregnancyStatus, type BirthNaming } from "../../src/reproduction.ts";
 import { hasCourtDecision, inCustody } from "../../src/justiceState.ts";
-import { careerJournalDecision, childhoodDecision, cityDecision, familyDecision, journalPrompt, weddingDecision } from "../../src/journalDecisions.ts";
+import { careerJournalDecision, childhoodDecision, cityDecision, familyDecision, journalPrompt, weddingDecision, type JournalDecision } from "../../src/journalDecisions.ts";
 import { familyActivityLine, isJournalMilestone, journalLine } from "../../src/journalCopy.ts";
 import { presentJournalYear } from "../../src/journalPresentation.ts";
 import { contactNewsCopy } from "../../src/contactNewsCopy.ts";
 import { nationalNews } from "../../src/nationalNews.ts";
 import { quietYear } from "../../src/everydayEvents.ts";
 import type { Language } from "../../src/sessionCodec.ts";
-import type { CareerDecision } from "../../src/specialCareers.ts";
 import { DecisionModal } from "./DecisionModal";
 import { GameSheet, SheetOption, SheetText } from "./GameSheet";
 import { JournalDock, JournalProfile, JournalStats } from "./JournalFrame";
@@ -35,7 +34,7 @@ import { type Screens, useGame } from "./game";
 import { ageLabel, base, Button, Chip, color, labels, money, translation } from "./ui";
 import { guidanceAction, yearGuidance } from "../../src/lifeGuidance.ts";
 import { healthCareStatus } from "../../src/lifeHealth.ts";
-import { openGuidance } from "./AgendaScreen";
+import { openGuidance } from "./guidanceNavigation";
 import { adoptionOfferFor } from "./adoptionOffer";
 import { LifeEpilogue } from "./LifeEpilogue";
 
@@ -238,21 +237,6 @@ function DecisionSound({ decisionKey, life, explicit }: { decisionKey: string; l
   return null;
 }
 
-function WorkPrompt({ life, decision }: { life: GameState; decision: CareerDecision }) {
-  const { language, saving, updateSession } = useGame();
-  const chooseWork = (id: string) => {
-    void updateSession(current => {
-      if (current.life !== life) return current;
-      const next = doPathAction(life, id, life.age);
-      return next === life ? current : { ...current, life: next };
-    });
-  };
-  const dismiss = decision.dismiss;
-  const skip = dismiss ? () => chooseWork(dismiss) : undefined;
-  return <DecisionModal decision={careerJournalDecision(decision)} age={life.age} language={language} saving={saving}
-    onChoose={chooseWork} onClose={skip} />;
-}
-
 function BirthNames({ life, birth }: { life: GameState; birth: BirthNaming }) {
   const { language, saving, updateSession } = useGame();
   const [names, setNames] = useState(() => birth.newborns.map(baby => baby.firstName));
@@ -303,6 +287,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const [explicitPrompt, setExplicitPrompt] = useState<string | null>(null);
   const [readingFinishedJournal, setReadingFinishedJournal] = useState(false);
   const [confirmPregnancyEnd, setConfirmPregnancyEnd] = useState(false);
+  const [decisionReceipt, setDecisionReceipt] = useState<{ decision: JournalDecision; entry: Memory } | null>(null);
+  const [submittedDecision, setSubmittedDecision] = useState<JournalDecision | null>(null);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const text = labels(language);
 
@@ -314,14 +300,17 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const { naming: birth, notice } = life.lifeSystems.reproduction;
   const turn = pregnancyTurnLabel(life);
   const pregnancy = pregnancyStatus(life);
-  const pregnancyPrompt = !archived && focused && notice ? pregnancyNoticeCopy(notice) : null;
+  const pregnancyPrompt = !archived && focused && notice && !decisionReceipt && !submittedDecision ? pregnancyNoticeCopy(notice) : null;
   const maternity = maternityStatus(life);
   const court = hasCourtDecision(life);
   const confined = inCustody(life);
-  const showDecision = !archived && focused && !birth && !notice && !court && !confined;
+  const showDecision = !archived && focused && !birth && !notice && !court && !confined && !decisionReceipt && !submittedDecision;
   const { workDecision, decision, explicit } = showDecision
     ? journalPrompt(life, explicitPrompt)
     : { workDecision: null, decision: null, explicit: false };
+  const openDecision = focused
+    ? decisionReceipt?.decision ?? submittedDecision ?? (workDecision ? careerJournalDecision(workDecision) : decision) : null;
+  const dismissWork = workDecision?.dismiss;
   const decisionSoundKey = workDecision?.key ?? decision?.key
     ?? (pregnancyPrompt && notice ? [life.seed, age, notice.kind].join("-") : null);
   const opportunities = new Map<string, { key: string; label: string; testID: string }>();
@@ -348,6 +337,19 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
       const next = change(current.life);
       return next === current.life ? current : { ...current, life: next };
     });
+  }
+
+  async function resolveDecision(prompt: JournalDecision, id: string, showOutcome: boolean) {
+    if (showOutcome) setSubmittedDecision(prompt);
+    let response: Memory | undefined;
+    const saved = await changeLife(current => {
+      const next = prompt.kind === "work" ? doPathAction(current, id, age)
+        : prompt.kind === "story" ? choose(current, id, age) : doAction(current, id, age);
+      if (showOutcome && next.history.length > current.history.length) response = next.history.at(-1);
+      return next;
+    });
+    if (saved && response) setDecisionReceipt({ decision: prompt, entry: response });
+    setSubmittedDecision(null);
   }
 
   async function advance() {
@@ -383,13 +385,11 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
           <LifeIcon name="journal" size={15} tint={journalColor.accent} />
           <Text style={styles.timelineHeadingText} accessibilityRole="header">{text.journal}</Text>
         </View>
-        <Pressable style={({ pressed }) => [styles.agendaLink, pressed && styles.pressed]}
-          testID={life.finished ? "journal-epilogue" : "journal-agenda"} accessibilityRole="button"
-          accessibilityLabel={life.finished ? t("Епилог", "Epilogue") : t("Предстоящи", "Upcoming")}
-          onPress={() => life.finished ? setReadingFinishedJournal(false) : navigation.navigate("Agenda")}>
-          <LifeIcon name={life.finished ? "journal" : "agenda"} size={14} tint={journalColor.accent} />
-          <Text style={styles.timelineHeadingText}>{life.finished ? t("Епилог", "Epilogue") : t("Предстоящи", "Upcoming")}</Text>
-        </Pressable>
+        {life.finished && <Pressable style={({ pressed }) => [styles.epilogueLink, pressed && styles.pressed]}
+          testID="journal-epilogue" accessibilityRole="button" onPress={() => setReadingFinishedJournal(false)}>
+          <LifeIcon name="journal" size={14} tint={journalColor.accent} />
+          <Text style={styles.timelineHeadingText}>{t("Епилог", "Epilogue")}</Text>
+        </Pressable>}
       </View>}
       <FlatList ref={list} data={years} inverted={darkJournal} keyExtractor={year => String(year.age)}
         contentContainerStyle={[base.scroll, styles.feed, darkJournal && styles.chronological]}
@@ -400,8 +400,6 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
           <View style={styles.journalHeader}>
             {!darkJournal && !archived && <View style={styles.yearTitle}>
               <Text style={styles.journalTitle} accessibilityRole="header">{text.journal}</Text>
-              {!life.finished && <JournalButton secondary label={t("Предстоящи", "Upcoming")} testID="journal-agenda"
-                onPress={() => navigation.navigate("Agenda")} />}
             </View>}
             {!archived && yearGuidance(life).map(entry => <View key={entry.id} style={journal.card} testID={"guidance-" + entry.id}>
               <Text style={journal.section}>{entry.title[language]}</Text>
@@ -431,7 +429,6 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
         )} />
       </>}
       {decisionSoundKey && <DecisionSound decisionKey={decisionSoundKey} life={life} explicit={explicit} />}
-      {workDecision && <WorkPrompt life={life} decision={workDecision}/>}
       <SafeAreaView style={darkJournal && styles.footerBackground} edges={darkJournal ? ["bottom"] : []}>
         {!archived && (life.finished
           ? <View style={styles.finishedDock}><JournalButton label={text.newLife} onPress={() => navigation.replace("NewLife")} /></View>
@@ -461,9 +458,12 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
           void changeLife(current => doPregnancyAction(current, "pregnancy-end", age));
         }} />
       </GameSheet>}
-      {decision && <DecisionModal key={decision.key} decision={decision} age={age} language={language} saving={saving}
-        onClose={() => { void changeLife(current => skipDecision(current, decision.id, age)); }}
-        onChoose={id => { void changeLife(current => decision.kind === "story" ? choose(current, id, age) : doAction(current, id, age)); }}/>}
+      {openDecision && <DecisionModal key={openDecision.key} decision={openDecision} age={age} language={language} saving={saving || Boolean(submittedDecision)}
+        outcome={decisionReceipt?.entry}
+        onClose={decisionReceipt ? () => setDecisionReceipt(null) : workDecision
+          ? (dismissWork ? () => { void resolveDecision(openDecision, dismissWork, false); } : undefined)
+          : () => { void changeLife(current => skipDecision(current, openDecision.id, age)); }}
+        onChoose={id => { void resolveDecision(openDecision, id, true); }}/>}
     </SafeAreaView>
   );
 }
@@ -498,7 +498,7 @@ const styles = StyleSheet.create({
     width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 13, paddingVertical: 5 },
   timelineHeading: { flexDirection: "row", alignItems: "center", gap: 7 },
   timelineHeadingText: { color: journalColor.muted, fontSize: 13, fontWeight: "700" },
-  agendaLink: { flexDirection: "row", alignItems: "center", gap: 5, minHeight: 34, paddingHorizontal: 3 },
+  epilogueLink: { flexDirection: "row", alignItems: "center", gap: 5, minHeight: 34, paddingHorizontal: 3 },
   pressed: { opacity: 0.72 },
   yearCard: { padding: 12, gap: 12 },
   currentYear: { borderColor: darkJournal ? "#745649" : "#C9B384" },

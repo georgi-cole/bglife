@@ -1,9 +1,17 @@
 appId: ${APP_ID}
 ---
+- assertNotVisible:
+    id: journal-agenda
 - tapOn:
     id: open-more
 - assertVisible:
     id: life-directory
+- assertVisible:
+    id: open-aesthetics
+    below:
+      id: more-wardrobe
+- assertNotVisible:
+    id: open-agenda
 - takeScreenshot: smoke-results/more-design
 - scrollUntilVisible:
     element:

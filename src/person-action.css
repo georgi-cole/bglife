@@ -21,6 +21,10 @@
 .person-dialog-body > p { margin: 0; color: #e0deea; font-size: .9rem; }
 .person-dialog-body p.person-dialog-lock, .person-action-option .person-dialog-lock { color: #ebc295; }
 .person-action-options { display: grid; gap: .4rem; }
+.person-custom-gift { display: grid; gap: .45rem; margin-top: .3rem; padding: .65rem; border: 1px solid #575170; border-radius: .65rem; }
+.person-custom-gift label { color: #dcd2f4; font-size: .81rem; font-weight: 720; }
+.person-custom-gift input { min-width: 0; min-height: 2.5rem; border: 1px solid #575170; border-radius: .4rem; background: #262638; color: #efecfb; font: inherit; padding: .35rem .5rem; }
+.person-custom-gift .person-dialog-lock { color: #ebc295; }
 .person-action-option {
   display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem; min-height: 3rem;
   color: #efecfb; background: #ffffff08; text-align: start; padding: .56rem .62rem; border: 1px solid #575170; border-radius: .65rem;

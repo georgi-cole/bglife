@@ -1,9 +1,10 @@
 import { hasSteadyIncome } from "./lifePath.ts";
 import { getAvatarName, type AvatarPresentation } from "./avatar.ts";
+import { assetValues } from "./lifeAssets.ts";
 import type { Contraception } from "./contraception.ts";
 import { bulgarianChildName, familySurname, suggestedFirstName } from "./babyNames.ts";
 import { justiceRestriction } from "./justiceState.ts";
-import type { GameState, Text } from "./engine.ts";
+import { annualBudget, type GameState, type Text } from "./engine.ts";
 import { birthCount, familyRoll, miscarriageChance, type ConceptionMethod } from "./fertilityModel.ts";
 import { birthMoment, childFreeMoment, lossSupport, pregnancyMoment } from "./familyMoments.ts";
 import { recordMaternityBirth, type Maternity } from "./maternity.ts";
@@ -11,6 +12,8 @@ import type { ChildProfile, LifeSystems, PartnerId } from "./lifeActivities.ts";
 import { applyStats, statsChange, type StatDelta } from "./lifeStats.ts";
 import { bilingualName, distinctFamilyGivenName } from "./lifeProfile.ts";
 import { personAge, personGender, personName } from "./peopleIdentity.ts";
+import { pathCities } from "./pathCatalog.ts";
+import { rentalsEstateValues } from "./premiumRentals.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 
@@ -37,9 +40,9 @@ export type BirthNaming = Parents & {
   newborns: { index: number; firstName: string }[];
   surnames: SurnameSource[];
 };
-export type Adoption =
+export type Adoption = { resourceReview?: true } & (
   | { stage: "review" | "waiting"; nextAge: number; spouse: PartnerId | null }
-  | { stage: "offer"; spouse: PartnerId | null; age: number; gender: AvatarPresentation; firstName: string };
+  | { stage: "offer"; spouse: PartnerId | null; age: number; gender: AvatarPresentation; firstName: string });
 export type Reproduction = {
   familyEventsFrom: number | null;
   familyPlayFrom: number | null;
@@ -244,6 +247,21 @@ export function adoptionAges(s: GameState, spouse: PartnerId | null): number[] {
     .filter(age => parentAges.some(parent => parent - age >= 15 && parent - age <= 50));
 }
 
+export function hasAdoptionResources(s: GameState): boolean {
+  const { bank, familyDrama } = s.lifeSystems;
+  const { homeValue, investments, pledgedDebt } = assetValues(s);
+  const rentals = rentalsEstateValues(s.premium?.rentals);
+  const budget = annualBudget(s);
+  const annualReserve = Math.max(pathCities[s.city].essentials * 12, budget.essentials + budget.housing + budget.obligations) + 84_000;
+  const liquid = s.cash + bank.balance + Math.floor(investments * .8) - bank.loan - pledgedDebt
+    - (familyDrama?.settlementDue ?? 0) - (familyDrama?.supportArrears ?? 0) - (s.justice?.owed ?? 0);
+  const homeEquity = homeValue - bank.mortgage;
+  const rentalEquity = rentals.value - rentals.debt;
+  // Keep the first year's care liquid. Count part of any property equity toward subsequent years.
+  return liquid >= annualReserve
+    && liquid + Math.min(homeEquity, Math.floor(homeEquity * .25)) + Math.min(rentalEquity, Math.floor(rentalEquity * .5)) >= 3 * annualReserve;
+}
+
 export function adoptionStatus(s: GameState): Text | null {
   const { adoption } = s.lifeSystems.reproduction;
   if (!adoption) return null;
@@ -261,14 +279,16 @@ function settleAdoption(s: GameState, adoption: Adoption): GameState {
         "Your household changed. You can submit a new application."));
   }
   if (adoption.stage === "offer") {
-    const lifeSystems = updateReproduction(s, { adoption: { stage: "waiting", nextAge: s.age + 1, spouse: adoption.spouse } });
+    const lifeSystems = updateReproduction(s, { adoption: {
+      stage: "waiting", nextAge: s.age + 1, spouse: adoption.spouse, ...(adoption.resourceReview && { resourceReview: true }),
+    } });
     return familyEvent({ ...s, lifeSystems }, "adoption-expired", title,
       t("Срокът за отговор изтече. Оставаш в регистъра и ще получиш следващо предложение.",
         "The response window expired. You remain registered for another match."));
   }
   if (s.age < adoption.nextAge) return s;
   const ages = adoptionAges(s, adoption.spouse);
-  if (!hasSteadyIncome(s) || !ages.length) {
+  if ((!hasSteadyIncome(s) && !(adoption.resourceReview && hasAdoptionResources(s))) || !ages.length) {
     return familyEvent({ ...s, lifeSystems: updateReproduction(s, { adoption: null }) }, "adoption-denied", title,
       t("Социалните приключиха проверката с отказ. Можеш да кандидатстваш отново при промяна на обстоятелствата.",
         "The social services review declined the application. You can reapply if your circumstances change."));
@@ -283,7 +303,9 @@ function settleAdoption(s: GameState, adoption: Adoption): GameState {
   const age = ages[Math.floor(familyRoll(s.seed, s.age, "adoption-match-age") * ages.length)];
   const gender = familyRoll(s.seed, s.age, "adoption-match-gender") < 0.5 ? "female" : "male";
   const firstName = suggestedFirstName(gender, familyRoll(s.seed, s.age, "adoption-match-name"));
-  const lifeSystems = updateReproduction(s, { adoption: { stage: "offer", spouse: adoption.spouse, age, gender, firstName } });
+  const lifeSystems = updateReproduction(s, { adoption: {
+    stage: "offer", spouse: adoption.spouse, age, gender, firstName, ...(adoption.resourceReview && { resourceReview: true }),
+  } });
   return familyEvent({ ...s, lifeSystems }, "adoption-offer", t("Предложение за осиновяване", "Adoption match"),
     t("Социалният работник ти предлага среща. Можеш да отговориш в „Осиновяване“.",
       "Your social worker has arranged an introduction. You can respond in Adoption."));

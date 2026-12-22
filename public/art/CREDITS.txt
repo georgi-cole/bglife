@@ -16,3 +16,6 @@ Eight original illustrations for the Bulgarity premium packs, created using Open
 
 school-classroom.webp
 An original Bulgarian classroom illustration created for Bulgarity using OpenAI image generation, December 2026. Bundled locally in WebP format.
+
+health-clinic.webp
+An original Bulgarian outpatient clinic illustration created for Bulgarity using OpenAI image generation, December 2026. Bundled locally in WebP format.

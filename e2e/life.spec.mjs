@@ -894,7 +894,7 @@ test("politics lets a player meet a contact and find relevant degrees", async ({
   await expect(page.getByText("Public administration", { exact: true })).toBeVisible();
 });
 
-test("a partner offers four amounts and a breakup requires confirmation", async ({ page }) => {
+test("a partner can receive a custom gift and a breakup requires confirmation", async ({ page }) => {
   let life = newChapterLife(108);
   while (life.age < 18) life = playYear(choose(life, getChoices(life)[0].id));
   life = doLifeActivity(choose(life, getChoices(life)[0].id), "family.tinder");
@@ -911,6 +911,13 @@ test("a partner offers four amounts and a breakup requires confirmation", async 
   const chooser = page.getByRole("dialog", { name: "Ask for money" });
   await expect(chooser.locator("[data-person-option] strong")).toHaveText(["€10", "€50", "€100", "€1000"]);
   await chooser.getByRole("button", { name: "Close" }).tap();
+  await page.getByRole("button", { name: "Give money" }).tap();
+  const gift = page.getByRole("dialog", { name: "Give money" });
+  await gift.getByLabel("Custom amount in euros").fill("12,50");
+  await gift.getByRole("button", { name: "Give €12.50" }).tap();
+  await expect(gift).toHaveAttribute("data-action-phase", "outcome");
+  await expect(gift.locator("#person-action-result")).toContainText("€12.50");
+  await gift.getByRole("button", { name: "Continue" }).tap();
   await page.getByRole("button", { name: "Break up" }).tap();
   const confirmation = page.getByRole("dialog", { name: "Break up" });
   await expect(confirmation).toHaveAttribute("data-action-phase", "confirm");

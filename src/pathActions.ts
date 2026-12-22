@@ -19,6 +19,7 @@ export type PathAction<T> = {
   label: Text;
   run: () => PathResult<T>;
   blocked?: Text;
+  repeatable?: true;
 };
 export type PathEvent = { id: string; title: Text; note: Text };
 

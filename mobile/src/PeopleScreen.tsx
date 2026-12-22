@@ -13,6 +13,7 @@ import { isContactId, personAvatarTraits, personCity, personName } from "../../s
 import { reconciliationStatus } from "../../src/reconciliation.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
+import { activityAppearance } from "./activityAppearance";
 import { groupActivityOptions, useLifeActivity } from "./LifeActivitySheet";
 import { LifeIcon } from "./LifeIcon";
 import { LifeMenuRow } from "./LifeMenuRow";
@@ -122,8 +123,8 @@ export function PersonScreen({ route }: NativeStackScreenProps<Screens, "Person"
         <Text style={styles.section} accessibilityRole="header">{t("Действия", "Activities")}</Text>
         {actions.map(row => {
           const action = row[0];
-          const title = row.length > 1 ? action.branch?.label ?? action.label : action.label;
-          return <LifeMenuRow key={action.branch?.id ?? action.id} title={title[language]} icon="people"
+          const title = row.length > 1 || action.branch?.id === "persuade" ? action.branch?.label ?? action.label : action.label;
+          return <LifeMenuRow key={action.branch?.id ?? action.id} title={title[language]} {...activityAppearance(action)}
             detail={row.length === 1 ? action.blocked?.[language] : undefined}
             testID={"activity-" + (action.branch?.id ?? action.id)} onPress={() => activity.open(row)} />;
         })}

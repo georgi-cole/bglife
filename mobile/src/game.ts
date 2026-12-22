@@ -30,7 +30,6 @@ export type Screens = {
   Store: undefined;
   StoreProduct: { id: StoreProductId; action?: string; fromPremium?: boolean };
   Premium: { id: PremiumProduct; action?: string };
-  Agenda: undefined;
   Justice: undefined;
 };
 

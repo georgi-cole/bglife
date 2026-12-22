@@ -79,7 +79,7 @@ function promptKind(life: GameState): SpecialCareerId | undefined {
     || progress.decision && life.age - progress.decision.age < 2) return undefined;
   const role = life.path?.work.job;
   if (role?.special && role.tenure >= 12 && !(life.politicalOffice && role.special.kind === "politics")) return role.special.kind;
-  if (progress.channel && progress.channel.followers >= 1500 && role?.special?.kind !== "politics") return "creator";
+  if (progress.channel && !progress.channel.paused && progress.channel.followers >= 1500 && role?.special?.kind !== "politics") return "creator";
   return undefined;
 }
 
@@ -129,7 +129,7 @@ function decisionOptions(ctx: SpecialContext, kind: SpecialCareerId): Option[] {
         note: t("Организирах обсъждане и чух предложенията.", "I organized an open meeting and heard the proposals."),
         effect: () => ({ politics: { ...politics, approval: range(politics.approval + 5), standing: range(politics.standing + 2) } }) },
     ] : [];
-    case "creator": return channel ? [
+    case "creator": return channel && !channel.paused ? [
       { id: "label", label: t("Постави условие за ясно обозначение", "Insist on a clear ad label"),
         note: t("Уточних, че приемам само ясно обозначена реклама.", "I agreed to consider a campaign only with clear disclosure."),
         effect: () => ({ channel: { ...channel, trust: range(channel.trust + 5) } }) },
@@ -182,7 +182,7 @@ function alternativeOptions(ctx: SpecialContext, kind: SpecialCareerId): Option[
       note: t("Спрях участието си, докато получа становище. Обясних защо пред гражданите.", "I paused my involvement pending a review and explained it publicly."),
       effect: () => ({ politics: { ...politics, integrity: range(politics.integrity + 4), approval: range(politics.approval + 4) } }),
     }] : [];
-    case "creator": return channel ? [{
+    case "creator": return channel && !channel.paused ? [{
       id: "correction", label: t("Добави ясна поправка", "Publish a clear correction"),
       note: t("Поставих поправката до клипа, за да я видят всички.", "I put the correction next to the video so everyone could see it."),
       effect: () => ({ channel: { ...channel, trust: range(channel.trust + 8) } }),

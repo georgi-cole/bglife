@@ -6,7 +6,7 @@ import { clinicChance, familyRoll, menopauseAge, naturalChance, type ConceptionM
 import type { ActivityBranch, ActivityResolution, LifeActivityDefinition, PartnerId } from "./lifeActivities.ts";
 import { isChild, personAge, personGender, type ContactId } from "./peopleIdentity.ts";
 import {
-  acceptAdoption, adoptionAges, adoptionSpouse, casualParent, conception, contactParent, familyEvent, familyPlayEnabled, isExpecting,
+  acceptAdoption, adoptionAges, adoptionSpouse, casualParent, conception, contactParent, familyEvent, familyPlayEnabled, hasAdoptionResources, isExpecting,
   naturalParents, playerParent, updateReproduction, type Parent, type Parents,
 } from "./reproduction.ts";
 
@@ -254,10 +254,24 @@ const adoptionActions: LifeActivityDefinition[] = [
     result: t("Документите са подадени. Социален работник ще направи проучване през следващата година.",
       "You submitted your documents. A social worker will assess your application next year."),
     visible: s => canAccessAdoption(s) && !s.lifeSystems.reproduction.adoption,
-    requires: s => !hasSteadyIncome(s) ? t("За кандидатурата ти е нужен постоянен доход.", "Your application needs a steady income.")
+    requires: s => !hasSteadyIncome(s) ? t("За кандидатурата ти е нужен постоянен доход или достатъчен резерв за издръжка.",
+      "Your application needs steady income or sufficient reserves to cover living and childcare costs.")
       : adoptionAges(s, adoptionSpouse(s)).length ? null
       : t("Няма подходяща възрастова разлика за процедурата.", "You’re outside the age-gap range for this route."),
     update: s => updateReproduction(s, { adoption: { stage: "review", spouse: adoptionSpouse(s), nextAge: s.age + 1 } }),
+  }, {
+    id: "adoption.apply-resources", category: "adoption", minAge: 18,
+    label: t("Подай заявление", "Submit an application"),
+    description: t("В социалното проучване ще се вземат предвид наличните средства, спестяванията и имуществото ти.",
+      "The social assessment will consider your available funds, savings and property."),
+    result: t("Подаде документи за осиновяване и представи финансовия си резерв за издръжка. Следва социално проучване.",
+      "You applied to adopt and presented your financial reserves. A social assessment will follow."),
+    visible: s => canAccessAdoption(s) && !s.lifeSystems.reproduction.adoption && hasAdoptionResources(s),
+    requires: s => adoptionAges(s, adoptionSpouse(s)).length ? null
+      : t("Няма подходяща възрастова разлика за процедурата.", "You’re outside the age-gap range for this route."),
+    update: s => updateReproduction(s, {
+      adoption: { stage: "review", spouse: adoptionSpouse(s), nextAge: s.age + 1, resourceReview: true },
+    }),
   }, {
     id: "adoption.accept", category: "adoption", minAge: 18, beforeChoice: true,
     label: t("Продължи с предложението", "Accept the match"),
@@ -278,7 +292,10 @@ const adoptionActions: LifeActivityDefinition[] = [
       "You passed on this match. Social services will contact you when another is available."),
     visible: s => s.lifeSystems.reproduction.adoption?.stage === "offer",
     requires: adoptionHouseholdChanged,
-    update: s => updateReproduction(s, { adoption: { stage: "waiting", spouse: adoptionSpouse(s), nextAge: s.age + 1 } }),
+    update: s => updateReproduction(s, { adoption: {
+      stage: "waiting", spouse: adoptionSpouse(s), nextAge: s.age + 1,
+      ...(s.lifeSystems.reproduction.adoption?.resourceReview && { resourceReview: true }),
+    } }),
   }, {
     id: "adoption.withdraw", category: "adoption", minAge: 18, beforeChoice: true,
     label: t("Оттегли кандидатурата", "Withdraw the application"),

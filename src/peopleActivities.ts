@@ -1,10 +1,12 @@
 import { cities, cityIds, inCityBg, type City } from "./cities.ts";
-import { isKin } from "./birthFamily.ts";
+import { getRelative, isKin } from "./birthFamily.ts";
 import { changeKinBond } from "./kinActivities.ts";
 import { weddingInvitation } from "./contactLives.ts";
 import { cityCulture } from "./cityCulture.ts";
 import type {GameState,Text} from "./engine.ts";
 import {partnerIntimacy} from "./lifeReproduction.ts";
+import { pathAmount } from "./pathActions.ts";
+import { customGiftCents } from "./peopleMoney.ts";
 import {relationshipActivities, relationshipChangeActivities} from "./relationships.ts";
 import {parentingActivities} from "./separation.ts";
 import {reconciliationActivities} from "./reconciliation.ts";
@@ -116,7 +118,9 @@ const contextualActivities = (contact: ContactId): LifeActivityDefinition[] =>
 type BranchVariant = {
   id:string;label:Text;description:Text;city?:City;cost?:number;request?:number;
   minAge?:number;maxAge?:number;impact?:number;reaction?:Text;sameCity?:true;
-  requestPenalty?:number;replayOnly?:true;
+  requestPenalty?:number;replayOnly?:true;repeatable?:true;
+  available?: (s: GameState, contact: PeopleId, kind: Context) => boolean;
+  reluctance?: number;
 };
 type BranchGroup = ActivityBranch & {variants:BranchVariant[]; minAge?:number; sameCity?:true; available?: (kind:Context)=>boolean};
 
@@ -125,7 +129,20 @@ const variant=(id:string,bg:string,en:string,detailBg:string,detailEn:string,ext
 const moneyChoice=(amount:number,request=false,details:Pick<BranchVariant,"requestPenalty"|"replayOnly">={}):BranchVariant=>variant(String(amount),amount+" €","€"+amount,
   request?"Попитай дали може да ти помогне с тази сума.":"Предложи тази сума като помощ.",
   request?"Ask whether they can help with this amount.":"Offer this amount as a little help.",
-  request?{request:amount*100,...details}:{cost:amount*100,impact:amount===10?3:5});
+  request?{request:amount*100,...details}:{cost:amount*100,impact:amount===10?3:5,repeatable:true});
+
+const giveMoney: BranchGroup = {
+  id: "give-money", label: t("Дай пари", "Give money"),
+  description: t("Избери сума, с която да помогнеш.", "Choose an amount to help out."), minAge: 6,
+  variants: [moneyChoice(10), moneyChoice(30), moneyChoice(50),
+    variant("old-leva","Отърви се от старите левове","Pass on some old leva","Подари шепа монети като спомен.","Pass on a handful of coins as a keepsake.",{sameCity:true,impact:2,reaction:t("Прие монетите за спомен и веднага започна да ги разглежда.","They kept the coins as a souvenir and started looking through them.")}),
+    variant("billa-voucher","Ваучер за BILLA","BILLA voucher","Дай ваучер за следващото пазаруване.","Give a voucher for their next shop.",{minAge:10,cost:1500,impact:5,reaction:t("Прие ваучера и вече имаше план за половината покупки.","They accepted the voucher and already had plans for half the shopping.")})],
+};
+
+function isParent(s: GameState, id: PeopleId) {
+  const relative = isKin(id) && getRelative(s, id);
+  return relative && (relative.role === "mother" || relative.role === "father");
+}
 
 const groups:BranchGroup[] = [
   {id:"compliment",label:t("Комплимент","Compliment"),description:t("Кажи нещо хубаво и конкретно.","Say something kind and specific."),minAge:3,variants:[
@@ -146,9 +163,7 @@ const groups:BranchGroup[] = [
     variant("lyutenitsa","Буркан домашна лютеница","A jar of homemade lyutenitsa","Подари буркан с уговорката да ти го върнат празен.","Give a jar on condition that it comes back empty.",{minAge:8,cost:600,impact:4,reaction:t("Бурканът замина. Уговорката да се върне празен беше приета.","The jar changed hands. They agreed to return it empty.")}),
     variant("toy","Плюшена играчка","A soft toy","Избери малка играчка.","Pick a small toy.",{maxAge:9,cost:1400,impact:6}),
   ]},
-  {id:"give-money",label:t("Дай пари","Give money"),description:t("Избери сума, с която да помогнеш.","Choose an amount to help out."),minAge:6,variants:[moneyChoice(10),moneyChoice(30),moneyChoice(50),
-    variant("old-leva","Отърви се от старите левове","Pass on some old leva","Подари шепа монети като спомен.","Pass on a handful of coins as a keepsake.",{sameCity:true,impact:2,reaction:t("Прие монетите за спомен и веднага започна да ги разглежда.","They kept the coins as a souvenir and started looking through them.")}),
-    variant("billa-voucher","Ваучер за BILLA","BILLA voucher","Дай ваучер за следващото пазаруване.","Give a voucher for their next shop.",{minAge:10,cost:1500,impact:5,reaction:t("Прие ваучера и вече имаше план за половината покупки.","They accepted the voucher and already had plans for half the shopping.")})]},
+  giveMoney,
   {id:"ask-money",label:t("Поискай пари","Ask for money"),description:t("Избери сума и попитай дали човекът може да ти помогне.","Choose an amount and ask whether they can help."),minAge:18,
     available:kind=>kind!=="former"&&kind!=="mentor",variants:[
       moneyChoice(10,true),moneyChoice(50,true),moneyChoice(100,true,{requestPenalty:54}),moneyChoice(1000,true,{requestPenalty:78}),
@@ -186,11 +201,49 @@ const groups:BranchGroup[] = [
     variant("pizza","За последното парче пица","Over the last slice of pizza","Виж кой има по-добър аргумент за последното парче.","See who makes a better case for the last slice.",{minAge:10,sameCity:true}),
     variant("messages","За тона в чата","About the tone in chat","Обсъдете как са прозвучали съобщенията.","Talk about how the messages came across.",{minAge:12}),
   ]},
-  {id:"persuade",label:t("Накарай","Persuade"),description:t("Опитай се да убедиш човека да направите нещо заедно.","Try to persuade them to do something together."),minAge:5,variants:[
-    variant("offline","Да оставите телефоните","Put the phones away","Предложи малко време без екрани.","Suggest spending a little time without screens.",{minAge:8,sameCity:true}),
-    variant("help","Да ти помогне","Help you with a task","Помоли за помощ с нещо конкретно.","Ask for help with something specific."),
-    variant("voice-note","Да праща по-кратки войсове","Send shorter voice notes","Предложи едно съобщение под минута и виж дали ще се навие.","Ask if they’ll keep their next voice note under a minute.",{minAge:13,reaction:t("Отговорът дойде като 54-секундно гласово. Засега работи.","The reply was a 54-second voice note. So far, so good.")}),
-    variant("outing","Да дойде на разходка","Come for a walk","Опитай да промениш плановете му за деня.","See if they want to change their plans for the day.",{sameCity:true}),
+  {id:"persuade",label:t("Накарай","Persuade"),description:t("Избери какво да предложиш. Отговорът зависи от близостта ви.","Make a suggestion. The answer depends on how close you are."),minAge:5,variants:[
+    // Retain the previous choices for saved journals.
+    variant("offline","Да оставите телефоните","Put the phones away","Предложи малко време без екрани.","Suggest spending a little time without screens.",{minAge:8,sameCity:true,replayOnly:true}),
+    variant("help","Да ти помогне","Help you with a task","Помоли за помощ с нещо конкретно.","Ask for help with something specific.",{replayOnly:true}),
+    variant("voice-note","Да праща по-кратки войсове","Send shorter voice notes","Предложи едно съобщение под минута и виж дали ще се навие.","Ask if they’ll keep their next voice note under a minute.",{minAge:13,replayOnly:true,reaction:t("Отговорът дойде като 54-секундно гласово. Засега работи.","The reply was a 54-second voice note. So far, so good.")}),
+    variant("outing","Да дойде на разходка","Come for a walk","Опитай да промениш плановете му за деня.","See if they want to change their plans for the day.",{sameCity:true,replayOnly:true}),
+    variant("child-tidy","Да си подреди стаята","Tidy their room","Помоли детето да прибере играчките и дрехите си.","Ask your child to put away their toys and clothes.",{
+      maxAge: 13, sameCity: true, available: (_s, _contact, kind) => kind === "child",
+      reaction: t("Детето прибра играчките и сложи дрехите в коша.", "Your child put their toys away and placed their clothes in the laundry basket."),
+    }),
+    variant("child-homework","Да седне над домашните","Get started on homework","Предложи да започне с най-кратката задача.","Suggest starting with the shortest exercise.",{
+      minAge: 7, maxAge: 17, sameCity: true, reluctance: 8, available: (_s, _contact, kind) => kind === "child",
+      reaction: t("Детето отвори тетрадката и започна с първата задача.", "Your child opened their notebook and started the first exercise."),
+    }),
+    variant("adult-child-visit","Да се видите през уикенда","Meet over the weekend","Попитай кога е удобно да се видите.","Ask when would be a good time to get together.",{
+      minAge: 18, sameCity: true, available: (_s, _contact, kind) => kind === "child",
+      reaction: t("Уговорихте се да обядвате заедно в неделя.", "You arranged lunch together on Sunday."),
+    }),
+    variant("parent-story","Да ти разкаже семеен спомен","Share a family memory","Попитай какво помни от детството ти.","Ask what they remember about your childhood.",{
+      available: (s, contact) => Boolean(isParent(s, contact)),
+      reaction: t("Разказът започна с една стара снимка и стигна до истории, които не беше чувал.", "An old photo started a conversation full of stories you hadn't heard before."),
+    }),
+    variant("parent-tables","Да прегледате семейния бюджет","Review the family budget together","Попитай родителя си дали иска да прегледате предстоящите разходи.","Ask your parent if they'd like to go over upcoming expenses together.",{
+      reluctance: 12, available: (s, contact) => s.age >= 18 && Boolean(isParent(s, contact)),
+      reaction: t("Прегледахте сметките и записахте кои разходи предстоят.", "You went over the bills and listed the upcoming expenses."),
+    }),
+    variant("partner-chores","Да си поделите задачите вкъщи","Share the chores","Предложи да се разберете кой с какво ще се заеме.","Suggest deciding who takes care of which chores.",{
+      sameCity: true, reluctance: 8, available: (s, _contact, kind) => kind === "partner" && ["committed", "engaged", "married"].includes(s.lifeSystems.family.stage),
+      reaction: t("Разбрахте се да редувате пазаруването и чистенето.", "You agreed to take turns with the shopping and cleaning."),
+    }),
+    variant("partner-evening","Да си отделите вечер за двама","Set aside an evening together","Намерете време, в което и двамата сте свободни.","Find an evening that works for both of you.",{
+      available: (_s, _contact, kind) => kind === "partner",
+      reaction: t("Намерихте обща свободна вечер и я запазихте за вас.", "You found an evening when you're both free and set it aside for yourselves."),
+    }),
+    variant("peer-walk","Да дойде на разходка","Come for a walk","Предложи място и час за среща.","Suggest a time and place to meet.",{
+      minAge: 7, sameCity: true,
+      available: (s, contact, kind) => {
+        const relative = isKin(contact) && getRelative(s, contact);
+        return kind === "cousin" || (kind === "friend" && (personRelationship(s, contact) ?? 0) >= 40)
+          || Boolean(relative && (relative.role === "sibling" || relative.role === "cousin"));
+      },
+      reaction: t("Прие поканата и се уговорихте къде да се срещнете.", "They accepted the invitation and you agreed where to meet."),
+    }),
   ]},
 ];
 
@@ -209,7 +262,9 @@ function reaction(s:GameState,contact:PeopleId,group:BranchGroup,choice:BranchVa
   if(group.id==="argue")return roll<bond/2?
     {amount:0,delta:1,joy:-1,result:t("Поговорихте открито и намерихте общ език.","You spoke honestly and found some common ground.")}:
     {amount:0,delta:-7,joy:-3,result:t("Никой не отстъпи и разговорът приключи напрегнато.","Neither of you backed down and the conversation ended tensely.")};
-  if(group.id==="persuade"&&roll>bond+10)return {amount:0,delta:-2,joy:-1,result:t("Човекът предпочете да запази своите планове.","They preferred to stick to their own plans.")};
+  if(group.id==="persuade"&&roll>bond+10-(choice.reluctance??0))return {amount:0,delta:-2,joy:-1,
+    result:choice.replayOnly?t("Човекът предпочете да запази своите планове.","They preferred to stick to their own plans."):
+      t("Предложението не беше прието. Оставихте темата за друг път.","They declined, so you left the subject for another time.")};
   if(group.id==="walk"||group.id==="fitness")return {amount:0,delta:4+(roll<bond?3:0),joy:4,
     result:group.id==="walk"?t("Разходихте се заедно. Място: "+choice.label.bg+".","You went for a walk together at "+choice.label.en+"."):
       t("Тренирахте заедно. Място: "+choice.label.bg+".","You worked out together at "+choice.label.en+".")};
@@ -220,36 +275,53 @@ function reaction(s:GameState,contact:PeopleId,group:BranchGroup,choice:BranchVa
         t("Жестът беше приет спокойно.","They acknowledged it quietly."))};
 }
 
-const branchActivities = (contact: PeopleId): LifeActivityDefinition[] => groups.flatMap(group=>group.variants.map(choice=>{
+function branchActivity(contact: PeopleId, group: BranchGroup, choice: BranchVariant): LifeActivityDefinition {
   const knownContact = storyPeople.find(id => id === contact);
   const kin = isKin(contact);
   const kinMinAge = Math.max(4, group.id === "ask-money" ? 10 : group.minAge ?? 0, choice.minAge ?? 0);
+  const repeatable = choice.repeatable || group.id === "conversation" || group.id === "compliment";
+  const prefix = "people." + contact + "." + group.id + ".";
   return {
-    id:"people."+contact+"."+group.id+"."+choice.id, category:"family", contact, branch:{id:group.id,label:group.label,description:group.description},
+    id:prefix+choice.id, category:"family", contact, branch:{id:group.id,label:group.label,description:group.description},
     label:choice.label, description:choice.request && !choice.replayOnly ? s=>t(
       personGender(s,contact)==="male" ? "Попитай го дали може да ти помогне с тази сума." : "Попитай я дали може да ти помогне с тази сума.",
       choice.description.en,
     ) : choice.description,
-    result:choice.description, city:choice.city, cost:choice.cost, replayOnly:choice.replayOnly,
+    result:choice.description, city:choice.city, cost:choice.cost, replayOnly:choice.replayOnly, repeatable,
+    confirm: group.id === "persuade" && !choice.replayOnly ? true : undefined,
     walletDelta:choice.request?s=>reaction(s,contact,group,choice).amount:undefined,
     person:knownContact,
     sameCity:group.sameCity || choice.sameCity ? kin ? "always" : "new-actions" : undefined,
     visible:s=>{
       const age=personAge(s,contact),kind=context(s,contact);
       return age!==null&&kind!==null&&(!kin || s.age >= kinMinAge)&&(group.available?.(kind)??true)
+        && (choice.available?.(s, contact, kind) ?? true)
         && (!choice.id.startsWith("local-") || choice.city === s.city)
         && age >= Math.max(group.minAge ?? 0, choice.minAge ?? 0) && age <= (choice.maxAge ?? Infinity);
     },
     resolve:s=>{
       const outcome=reaction(s,contact,group,choice);
+      if (repeatable && s.usedActions.some(id => id.startsWith(prefix))) return { result: outcome.result, stats: {} };
       return {
         result:outcome.result,
         stats:{joy:outcome.joy,...(group.id==="fitness"?{health:3}:group.id==="walk"?{health:1}:{})},
         ...contactReaction(s,contact,outcome.delta),
       };
     },
-  } satisfies LifeActivityDefinition;
-}));
+  };
+}
+
+const branchActivities = (contact: PeopleId) => groups.flatMap(group => group.variants.map(choice => branchActivity(contact, group, choice)));
+
+export function customPersonGiftDefinition(contact: PeopleId, token: string): LifeActivityDefinition | undefined {
+  const cents = customGiftCents(token);
+  if (cents === null || ("people." + contact + ".give-money." + token).length > 100) return;
+  const amount = t(pathAmount(cents, "bg"), pathAmount(cents, "en"));
+  return branchActivity(contact, giveMoney, {
+    id: token, label: amount, repeatable: true, cost: cents, impact: Math.min(5, 1 + Math.floor(cents / 1000)),
+    description: t("Подари " + amount.bg + " от портфейла си.", "Give " + amount.en + " from your wallet."),
+  });
+}
 
 const remoteActions = [
   interaction("remote-message", t("Прати съобщение", "Send a message"),

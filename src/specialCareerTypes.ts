@@ -22,7 +22,7 @@ export type SpecialJob =
 export type Channel = {
   platform: Platform; niche: Niche; followers: number; trust: number;
   views: number; watchHours: number; shorts: number; posts: number;
-  verified: boolean; monetized: boolean; sponsorAge?: number;
+  verified: boolean; monetized: boolean; paused?: true; sponsorAge?: number;
   sponsor?: { age: number; gross: number };
 };
 export type ActorProgress = {

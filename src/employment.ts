@@ -3,13 +3,14 @@ import { jobTypes, type JobId } from "./cityPaths.ts";
 import type { Career, GameState, Text } from "./engine.ts";
 import { maternityPay, onMaternityLeave } from "./maternity.ts";
 import { inCustody, recentConviction } from "./justiceState.ts";
-import { average, limit, pathRoll, type PathAction, type PathEvent } from "./pathActions.ts";
+import { average, limit, pathAmount, pathRoll, type PathAction, type PathEvent } from "./pathActions.ts";
 import { fields, legacyGenericJob, legacyLocalJobId, pathCities, pathMoney, pathText as t, type Field, type Job } from "./pathCatalog.ts";
 import { netMonthly, policy } from "./pathPolicy.ts";
 import { politicalEmploymentBlock } from "./politicalOffice.ts";
+import { personCity, personName, personRelationship, type PeopleId } from "./peopleIdentity.ts";
 import type { SpecialJob } from "./specialCareerTypes.ts";
 import type { WorkplaceProgress } from "./workplace.ts";
-import type { TrackId } from "./workplaceContent.ts";
+import { workTrack, type TrackId } from "./workplaceContent.ts";
 import { hasWorkSample } from "./workplaceGrowth.ts";
 
 export type Contract = {
@@ -44,6 +45,7 @@ export type EmploymentState = {
   healthDebt: number;
   registrations: { field: RegulatedField; city: City }[];
   samples?: Partial<Record<TrackId, true>>;
+  experience?: Partial<Record<TrackId, number>>;
 };
 export type HealthCoverage = "public" | "employee" | "benefit" | "pension" | "own";
 export const applicationLabel: Record<Application, Text> = {
@@ -135,6 +137,40 @@ function qualification(s: GameState, requirement: Job["requirement"]) {
   return degree.length ? Math.max(...degree) : undefined;
 }
 
+export function jobMatch(s: GameState, work: EmploymentState, job: Job): Text[] {
+  if (qualification(s, job.requirement) === undefined || work.job?.job === job.id
+    || registrationBlock(s, work, job) || recordBlock(s, job)) return [];
+  const track = workTrack(job).id;
+  const currentJob = work.job && findJob(work.job.city, work.job.job);
+  const months = Math.max(work.experience?.[track] ?? 0, currentJob && workTrack(currentJob).id === track ? work.job!.tenure : 0);
+  const reasons = [];
+  if (job.requirement !== "none" && job.requirement !== "secondary")
+    reasons.push(t("Диплома по „" + fields[job.requirement].bg + "“", "Qualification in " + fields[job.requirement].en));
+  if (months >= 6) reasons.push(t(months + " месеца опит в сектора", months + " months of relevant experience"));
+  if (hasWorkSample(work, job)) reasons.push(t("Подходящ пример в CV-то", "Relevant work sample"));
+  return reasons;
+}
+
+function recordBlock(s: GameState, job: Job) {
+  const last = s.justice?.convictions.filter(item => !item.youth).at(-1);
+  if (!last || s.age - Math.max(last.at, s.justice?.releasedAt ?? 0) >= 5) return;
+  const screensRecord = ["medicine", "nursing", "education", "law"].includes(job.requirement);
+  if (screensRecord) return t("Работодателят проверява съдимостта за тази позиция. Скорошната присъда е пречка за назначаване.",
+    "This employer screens criminal records for this role. A recent conviction blocks this appointment.");
+}
+
+function referralContact(s: GameState, job: Job) {
+  const known = s.lifeSystems.contacts?.lives;
+  const track = workTrack(job).id;
+  return known && Object.entries(known).flatMap(([key, contact]) => {
+    const id = key as PeopleId;
+    if (!contact?.work || contact.work === "retired" || s.deceased[id] || personCity(s, id) !== s.city) return [];
+    const relatedJob = findJob(s.city, legacyLocalJobId(s.city, contact.work.job));
+    const bond = personRelationship(s, id) ?? 0;
+    return bond >= 60 && (job.requirement === "none" || (relatedJob && workTrack(relatedJob).id === track)) ? [{ id, bond }] : [];
+  }).sort((a, b) => b.bond - a.bond)[0];
+}
+
 export function jobGross(s: GameState, job: Job): number {
   const scale = job.hours / (s.age < 18 ? 7 : 8);
   const fluctuation = .93 + pathRoll(s, "gross." + job.id) * .14;
@@ -176,6 +212,11 @@ function registered(s: GameState, work: EmploymentState, field: RegulatedField) 
   return work.registrations.some(item => item.field === field && cities[item.city].district === district);
 }
 
+function registrationBlock(s: GameState, work: EmploymentState, job: Job) {
+  const field = job.requirement;
+  return (field === "medicine" || field === "nursing") && !registered(s, work, field) ? register[field] : undefined;
+}
+
 export function currentJobActions(s: GameState, work: EmploymentState): PathAction<EmploymentState>[] {
   const actions: PathAction<EmploymentState>[] = [];
   if (onMaternityLeave(s)) return actions;
@@ -185,9 +226,12 @@ export function currentJobActions(s: GameState, work: EmploymentState): PathActi
     actions.push({
       id: "work.practice", label: t("Поеми отговорност на работа", "Take on responsibility"),
       blocked: work.worked ? t("Приключено за тази година.", "Done for this year.") : undefined,
-      run: () => ({ state: { ...work, worked: true, job: { ...current, performance: Math.min(current.performance + 14, 100) } },
-        stats: { influence: 2, joy: -2 },
-        note: t("Колегите забелязаха, че могат да разчитат на теб.", "Your coworkers noticed they can count on you.") }),
+      run: () => {
+        const performance = Math.min(current.performance + 14, 100);
+        return { state: { ...work, worked: true, job: { ...current, performance } }, stats: { influence: 2, joy: -2 },
+          workImpact: { performance: performance - current.performance },
+          note: t("Колегите забелязаха, че могат да разчитат на теб.", "Your coworkers noticed they can count on you.") };
+      },
     });
     const salaryLimit = Math.max(policy.minimumWage, pathCities[current.city].benchmark * job.wageRatio) * current.hours / 8
       * (1.6 + (current.workplace?.growth?.level ?? 0) * .15);
@@ -199,9 +243,14 @@ export function currentJobActions(s: GameState, work: EmploymentState): PathActi
       run: () => {
         const bossBond = current.workplace?.bonds.boss ?? 55;
         const accepted = current.performance >= 88 || pathRoll(s, "raise." + current.job) < limit(.78 + (bossBond - 55) * .004, .6, .95);
-        return { state: { ...work, job: { ...current, gross: accepted ? Math.round(Math.min(current.gross * 1.08, salaryLimit)) : current.gross,
+        const gross = accepted ? Math.round(Math.min(current.gross * 1.08, salaryLimit)) : current.gross;
+        const increase = gross - current.gross;
+        return { state: { ...work, job: { ...current, gross,
           performance: accepted ? current.performance - 10 : current.performance } },
-          note: accepted ? t("Договори увеличение на брутната заплата.", "You negotiated a gross pay raise.")
+          note: increase > 0 ? t("Договори +" + pathAmount(increase, "bg") + " брутно на месец. Новата заплата е "
+            + pathAmount(gross, "bg") + " брутно (" + pathAmount(netMonthly(gross), "bg") + " нетно).",
+          "You negotiated +" + pathAmount(increase, "en") + " gross per month. Your new monthly pay is "
+            + pathAmount(gross, "en") + " gross (" + pathAmount(netMonthly(gross), "en") + " net).")
             : t("Началникът отложи разговора за следващия бюджет.", "Your manager put it off until the next budget.") };
       },
     });
@@ -216,7 +265,7 @@ export function currentJobActions(s: GameState, work: EmploymentState): PathActi
   return actions;
 }
 
-export function workView(s: GameState, work: EmploymentState) {
+export function workView(s: GameState, work: EmploymentState, replay = false) {
   if (onMaternityLeave(s)) return { actions: [], vacancies: [] };
   const actions = currentJobActions(s, work);
   if (politicalEmploymentBlock(s)) return { actions: actions.filter(action => action.id === "work.leave"), vacancies: [] };
@@ -242,13 +291,31 @@ export function workView(s: GameState, work: EmploymentState) {
   for (const job of vacancies) {
     const status = work.applications[job.id];
     const credential = qualification(s, job.requirement);
-    const field = job.requirement;
-    const missingRegistration = (field === "medicine" || field === "nursing") && !registered(s, work, field) ? register[field] : undefined;
+    const missingRegistration = registrationBlock(s, work, job);
+    const blockedRecord = replay ? undefined : recordBlock(s, job);
+    const currentRole = current?.job === job.id;
+    if ((!status || status === "no-callback") && !currentRole && credential !== undefined && !missingRegistration && !blockedRecord) {
+      const contact = referralContact(s, job);
+      if (contact) {
+        const name = personName(s, contact.id);
+        actions.push({
+          id: "work.refer." + job.id, label: t("Пусни връзки · " + name.bg, "Ask " + name.en + " for a referral"),
+          run: () => {
+            const called = pathRoll(s, "callback." + job.id) < Math.min(.99, callbackChance(s, work, job, credential) + .25);
+            return { state: { ...work, applications: { ...work.applications, [job.id]: called ? "interview" : "no-callback" } },
+              note: called ? t(name.bg + " предаде CV-то ти. " + job.employer.bg + " те покани на интервю.",
+                name.en + " passed your CV along. " + job.employer.en + " invited you to interview.")
+                : t(name.bg + " предаде CV-то ти. Работодателят продължи с други кандидати.",
+                  name.en + " passed your CV along. The employer moved forward with other candidates.") };
+          },
+        });
+      }
+    }
     if (!status) {
       actions.push({
         id: "work.apply." + job.id, label: t("Изпрати кандидатура", "Submit application"),
         blocked: credential === undefined ? t("Изисква се " + requirementName(job).bg.toLowerCase() + ".", "Requires " + requirementName(job).en.toLowerCase() + ".")
-          : missingRegistration ?? (current?.job === job.id ? t("Вече си на тази позиция.", "You already hold this role.") : undefined),
+          : missingRegistration ?? blockedRecord ?? (currentRole ? t("Вече си на тази позиция.", "You already hold this role.") : undefined),
         run: () => {
           const called = pathRoll(s, "callback." + job.id) < callbackChance(s, work, job, credential!);
           return { state: { ...work, applications: { ...work.applications, [job.id]: called ? "interview" : "no-callback" } },
@@ -274,7 +341,7 @@ export function workView(s: GameState, work: EmploymentState) {
     actions.push({
       id: (canSwitch ? "work.switch." : "work.accept.") + job.id,
       label: canSwitch ? t("Смени работата", "Switch jobs") : t("Подпиши договора", "Sign the contract"),
-      blocked: current && !canSwitch ? t("Първо приключи настоящия си договор.", "End your current contract first.") : undefined,
+      blocked: blockedRecord ?? (current && !canSwitch ? t("Първо приключи настоящия си договор.", "End your current contract first.") : undefined),
       run: () => ({
         state: { ...work, job: { job: job.id, city: s.city, gross: jobGross(s, job), hours: job.hours,
           monthsLeft: job.termMonths ?? null, tenure: 0, performance: 56, startedAt: s.age },
@@ -403,7 +470,12 @@ export function closeEmploymentYear(s: GameState, work: EmploymentState) {
     const expired = remaining !== null && remaining === 0;
     const dismissed = !current.special && !onLeave && !expired && performance < 35 && pathRoll(s, "dismissal." + current.job) < .48;
     next.job = expired || dismissed ? null : { ...current, monthsLeft: remaining, tenure: current.tenure + months, performance };
-    const title = findJob(current.city, current.job)?.title ?? t("Трудов договор", "Employment contract");
+    const position = findJob(current.city, current.job);
+    if (position && !onLeave && months) {
+      const track = workTrack(position).id;
+      next.experience = { ...work.experience, [track]: (work.experience?.[track] ?? 0) + months };
+    }
+    const title = position?.title ?? t("Трудов договор", "Employment contract");
     if (!onLeave && !current.special) events.push({ id: "work-year-" + s.age, title,
       note: t(months + " месеца с трудов договор. Отчетени са заплатата и осигуровките.", months + " months on contract. Pay and contributions have been recorded.") });
     if (expired || dismissed) {

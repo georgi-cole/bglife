@@ -51,6 +51,11 @@ test("an acute episode starts with symptoms, gets diagnosed and only then enters
 
 test("a delayed chronic case can become urgent and returns for follow-up after stabilization and care", () => {
   const symptoms = reachCase(2, "pressure");
+  const assessed = doCare(symptoms, "hospital.cardiology");
+  assert.equal(conditionOf(assessed).id, "pressure");
+  assert.equal(conditionOf(assessed).care.stage, "plan");
+  assert.equal(conditionOf(assessed).since, symptoms.age);
+  assert.equal(doLifeActivity(assessed, "hospital.cardiology"), assessed);
   const emergency = playYear(playYear(symptoms));
   assert.equal(emergency.lifeSystems.medicalIssue, "urgent");
   assert.equal(conditionOf(emergency).since, symptoms.age);
@@ -92,6 +97,38 @@ test("stress and vision cases open the relevant specialists, and checkups never 
   const checkup = getLifeActivities(well).find(action => action.id === "hospital.clinic");
   assert.deepEqual(checkup.statDelta, {});
   assert.equal(conditionOf(doCare(well, "hospital.clinic")), undefined);
+});
+
+test("preventive appointments are open when well, and screening can start care for a new finding", () => {
+  let well = start(0);
+  while (well.age < 12) {
+    const next = playYear(well);
+    assert.notEqual(next, well);
+    well = next;
+  }
+  assert.equal(well.lifeSystems.medicalIssue, null);
+  for (const id of ["hospital.gp", "hospital.clinic", "hospital.vision-check", "hospital.dental", "hospital.psychology"]) {
+    assert.equal(getLifeActivities(well).find(option => option.id === id)?.blocked, null, id);
+  }
+  assert.equal(doLifeActivity(well, "hospital.emergency"), well);
+
+  const dental = doCare(well, "hospital.dental");
+  const secondVisit = doCare(dental, "hospital.dental");
+  assert.equal(secondVisit.cash, well.cash - 4_000);
+  assert.deepEqual(secondVisit.stats, well.stats);
+  assert.equal(secondVisit.lifeSystems.medicalIssue, null);
+
+  const finding = doCare(secondVisit, "hospital.vision-check");
+  assert.equal(conditionOf(finding).id, "vision");
+  assert.equal(conditionOf(finding).care.stage, "plan");
+  assert.equal(finding.history.at(-1).age, well.age);
+  assert.equal(doLifeActivity(finding, "hospital.vision-check"), finding);
+  const separateVisit = doCare(finding, "hospital.dental");
+  assert.deepEqual(conditionOf(separateVisit), conditionOf(finding));
+  const monitored = doCare(separateVisit, "hospital.treatment");
+  assert.equal(conditionOf(monitored).care.stage, "managed");
+  const checkup = doCare(monitored, "hospital.physical-check");
+  assert.deepEqual(conditionOf(checkup), conditionOf(monitored));
 });
 
 test("another illness can open during monitoring without losing the prior condition’s follow-up", () => {

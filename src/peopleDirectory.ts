@@ -3,6 +3,7 @@ import { familyConnection } from "./contactLives.ts";
 import type { GameState, PersonId } from "./engine.ts";
 import type { Death } from "./mortality.ts";
 import { isKnownPerson, personAge, personName, personRelationship, type PeopleId } from "./peopleIdentity.ts";
+import { relationshipDuration } from "./relationships.ts";
 import { personProfiles } from "./story.ts";
 import type { Language } from "./sessionCodec.ts";
 
@@ -21,6 +22,7 @@ type Group = { title: string; people: Person[]; dating?: boolean };
 export function getPeople(s: GameState, l: Language): Group[] {
   const t = (bg: string, en: string) => l === "bg" ? bg : en;
   const {partner,stage,bond,formerPartners,childProfiles}=s.lifeSystems.family;
+  const duration = relationshipDuration(s);
   const stages = {
     single:t("Без връзка","Single"), dating:t("Срещате се","Dating"), committed:t("Във връзка","In a relationship"),
     engaged:t("Сгодени","Engaged"), married:t("В брак","Married"),
@@ -72,7 +74,7 @@ export function getPeople(s: GameState, l: Language): Group[] {
       };
     })},
     {title:t("Любов","Love"),dating:s.age>=18,people:partner?[{
-      ...knownPartner(partner,stages[stage]),score:{label:t("Близост","Bond"),value:bond},
+      ...knownPartner(partner, duration ? stages[stage] + " · " + duration[l] : stages[stage]),score:{label:t("Близост","Bond"),value:bond},
     }]:[]},
     {title:t("Приятели","Friends"),people:friends},
     {title:t("Наставници","Mentors"),people:[contact("mentor")]},

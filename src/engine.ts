@@ -33,7 +33,7 @@ import { deathCauses, MAX_AGE, rollDeath, type Death } from "./mortality.ts";
 import { actions, hasPendingStoryDecision, scenes } from "./story.ts";
 import { parseAvatar, type AvatarTraits } from "./avatar.ts";
 import {
-  activityDefinitions, applyStats, getLifeActivityDefinition, lifeActivityOption, startingLifeSystems,
+  activityDefinitions, applyStats, getLifeActivityDefinition, isRepeatedOuting, lifeActivityOption, startingLifeSystems,
   startingStats, statsChange, type LifeActivityOption, type LifeStats, type LifeSystems, type StatDelta,
 } from "./lifeActivities.ts";
 import { billText, settleFinances } from "./lifeEconomy.ts";
@@ -506,7 +506,8 @@ function applyEffect(s: GameState, effect?: Effect): GameState {
 
 function applyOption(s: GameState, kind: "choice" | "action", option: Option, title: Text, situation?: Text, medicalCare?: true): GameState {
   const result = applyEffect(s, option.effect);
-  const stats = applyStats(storyStats(s, result, option, kind), talentBonus(s.profile?.talent, option.id));
+  const stats = kind === "action" && isRepeatedOuting(s, option.id) ? s.stats
+    : applyStats(storyStats(s, result, option, kind), talentBonus(s.profile?.talent, option.id));
   const witnesses = storyPeople.filter((id) => id === option.effect?.person || option.effect?.trust?.[id] !== undefined);
   const memory: Memory = {
     age: s.age, city: result.city, kind, id: option.id, title, text: option.result,
@@ -610,7 +611,9 @@ function applyAction(s: GameState, actionId: string, expectedAge: number, replay
 export function getLifeActivities(s: GameState): LifeActivityOption[] {
   const definitions = s.lifespanStart === null ? activityDefinitions
     : [...healthCareActivities(s), ...activityDefinitions.filter(definition => !healthCareIds.has(definition.id))];
-  return definitions.filter(definition => !definition.contact && !definition.replayOnly && (definition.visible?.(s) ?? true))
+  const visible = definitions.filter(definition => !definition.contact && !definition.replayOnly && (definition.visible?.(s) ?? true));
+  const resourceApplication = visible.some(definition => definition.id === "adoption.apply-resources");
+  return visible.filter(definition => definition.id !== "adoption.apply" || !resourceApplication)
     .map(definition => lifeActivityOption(s, definition));
 }
 

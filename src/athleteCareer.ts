@@ -44,7 +44,12 @@ export function sportView(ctx: SpecialContext): SpecialView {
     id: "retired", title: t("След състезателната кариера", "After competition"),
     facts: [{ label: t("Сезони", "Seasons"), value: sport.seasons }, { label: t("Титли", "Titles"), value: sport.titles },
       { label: t("Национални участия", "International appearances"), value: sport.caps }],
-    actions: [action("athlete", "mentor", t("Сподели опит с юношите", "Mentor youth athletes"), () =>
+    actions: [action("athlete", "resume", t("Поднови състезателната кариера", "Return to competition"), () =>
+      change(ctx, { sport: { ...sport, retired: false, form: Math.max(sport.form, 36), offer: undefined } },
+        t("Върнах се към подготовката. Запазих опита си и мога да се явя отново на клубни проби.",
+          "I returned to training. My experience carries over and I can try out for a club again.")),
+      sport.injury || life.stats.health < 45 ? needsWorkingHealth : undefined),
+    action("athlete", "mentor", t("Сподели опит с юношите", "Mentor youth athletes"), () =>
       change(ctx, {}, t("Разказах на младите спортисти как се готвех за състезания.", "I shared how I prepared for competition with the youth team."),
         { stats: { influence: 2, joy: 2 } }))],
   }] };

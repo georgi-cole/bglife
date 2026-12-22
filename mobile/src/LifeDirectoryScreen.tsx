@@ -4,10 +4,12 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { getLifeActivities, type LifeActivityCategory } from "../../src/engine.ts";
 import { justiceShortcut } from "../../src/justice.ts";
 import { marriageSummary } from "../../src/maritalFinances.ts";
+import { relationshipDuration } from "../../src/relationships.ts";
 import { wardrobeProductFor } from "../../src/premiumStore.ts";
 import { type Screens, useGame } from "./game";
-import { healthCareStatus } from "../../src/lifeHealth.ts";
 import { groupActivityOptions, useLifeActivity } from "./LifeActivitySheet";
+import { activityAppearance } from "./activityAppearance";
+import { HospitalCare } from "./HospitalCare";
 import { adoptionOfferFor } from "./adoptionOffer";
 import { EstateSummary } from "./EstateSummary";
 import type { LifeIconName } from "./LifeIcon";
@@ -46,23 +48,22 @@ export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Scree
         icon="place" tone="jade" scene="hills" />
       {!life.finished && <>
         <Text style={styles.section} accessibilityRole="header">{t("Външен вид", "Appearance")}</Text>
-        <View style={styles.tiles}>
+        <View style={styles.list}>
           <LifeMenuRow title={t("Гардероб", "Wardrobe")} detail={t("Прически и облекло", "Hair and outfits")}
-            tone="gold" tile icon="wardrobe" onPress={() => navigation.navigate("Premium", { id: wardrobeProductFor(life.avatar?.presentation) })} />
+            tone="gold" icon="wardrobe" testID="more-wardrobe" onPress={() => navigation.navigate("Premium", { id: wardrobeProductFor(life.avatar?.presentation) })} />
           <LifeMenuRow title={t("Салон", "Salon")} detail={t("Пробвай нова визия", "Try a new look")}
-            tone="plum" tile icon="appearance" testID="open-aesthetics" onPress={() => navigation.navigate("Premium", { id: "aesthetics" })} />
+            tone="plum" icon="appearance" testID="open-aesthetics" onPress={() => navigation.navigate("Premium", { id: "aesthetics" })} />
         </View>
       </>}
-      {openCategories.length > 0 && <Text style={styles.section} accessibilityRole="header">{t("Дейности", "Activities")}</Text>}
-      {!life.finished && <View style={styles.tiles}>
-        {openCategories.map(category => <LifeMenuRow key={category} title={categories[category][language]} tile
+      {!life.finished && <View style={styles.list}>
+        <Text style={styles.section} accessibilityRole="header">{t("Дейности", "Activities")}</Text>
+        {openCategories.map(category => <LifeMenuRow key={category} title={categories[category][language]}
           tone={categories[category].tone} icon={categories[category].icon}
+          testID={"open-activities-" + category}
           onPress={() => navigation.navigate("Activities", { category })} />)}
-        {life.age >= 10 && <LifeMenuRow title={court?.[language] ?? t("Правосъдие", "Justice")} tile tone="gold"
+        {life.age >= 10 && <LifeMenuRow title={court?.[language] ?? t("Правосъдие", "Justice")} tone="gold"
           icon="justice" testID="open-justice" onPress={() => navigation.navigate("Justice")} />}
-        <LifeMenuRow title={t("Предстоящи", "Upcoming")} tile tone="blue"
-          icon="agenda" testID="open-agenda" onPress={() => navigation.navigate("Agenda")} />
-        <LifeMenuRow title={t("След полунощ", "After Midnight")} tile tone="plum" icon="night"
+        <LifeMenuRow title={t("След полунощ", "After Midnight")} tone="plum" icon="night"
           onPress={() => navigation.navigate("Premium", { id: "vampire" })} />
       </View>}
       <Text style={styles.section} accessibilityRole="header">{t("Игра", "Game")}</Text>
@@ -73,43 +74,41 @@ export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Scree
   </SafeAreaView>;
 }
 
-export function ActivitiesScreen({ route }: NativeStackScreenProps<Screens, "Activities">) {
+export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<Screens, "Activities">) {
   const { session: { life }, language } = useGame();
   const activity = useLifeActivity();
   const category = route.params.category;
   const t = (bg: string, en: string) => translation(language, bg, en);
   const offer = category === "adoption" ? adoptionOfferFor(life) : null;
   const offerActions = new Set(offer?.options.map(option => option.id));
-  const rows = groupActivityOptions(getLifeActivities(life).filter(option =>
-    option.category === category && (option.minAge ?? 0) <= life.age && !offerActions.has(option.id)));
+  const options = getLifeActivities(life).filter(option =>
+    option.category === category && (option.minAge ?? 0) <= life.age && !offerActions.has(option.id));
+  const rows = groupActivityOptions(options);
   const summary = category === "family" ? marriageSummary(life) : null;
-  const health = category === "hospital" ? healthCareStatus(life) : null;
+  const duration = category === "family" ? relationshipDuration(life) : null;
   return <SafeAreaView style={base.page} edges={["bottom"]} testID={"activities-" + category}>
     <ScrollView contentContainerStyle={[base.scroll, styles.directory]}>
-      <LifeBanner title={lifeName(life, language)} detail={town(life.city, language)}
-        icon={categories[category].icon} tone={categories[category].tone} />
-      {offer && <View style={[base.card, styles.adoption]} testID="adoption-offer">
-        <Text style={base.section} accessibilityRole="header">{t("Предложение за осиновяване", "Adoption match")}</Text>
-        {offer.match && <Text style={base.body}>{offer.match[language]}</Text>}
-        {offer.options.map(option => <LifeMenuRow key={option.id} title={option.label[language]} detail={option.blocked?.[language]}
-          testID={"open-" + option.id} icon={option.id === "adoption.accept" ? "people" : "agenda"}
-          tone="gold" onPress={() => activity.open([option])} />)}
-      </View>}
-      {summary && <Text style={styles.receipt}>{summary[language]}</Text>}
-      {category === "legacy" && <EstateSummary life={life} language={language} />}
-      {health && <View style={base.card}>
-        <Text style={base.section}>{health.title[language]}</Text>
-        <Text style={base.body}>{health.detail[language]}</Text>
-      </View>}
-      {activity.result && <Text style={styles.receipt} accessibilityLiveRegion="polite">{activity.result}</Text>}
-      {rows.map(row => {
-        const first = row[0];
-        const title = row.length > 1 ? first.branch?.label ?? first.label : first.label;
-        return <LifeMenuRow key={first.branch?.id ?? first.id} title={title[language]}
-          detail={row.length === 1 ? first.blocked?.[language] : undefined} tone={categories[category].tone}
-          icon={categories[category].icon} onPress={() => activity.open(row)} />;
-      })}
-      {!rows.length && !offer && <Text style={base.muted}>{t("Все още няма достъпни дейности.", "There are no available activities yet.")}</Text>}
+      {category === "hospital" ? <HospitalCare {...{ life, language, options }} onOpen={activity.open}
+        onCosmetic={() => navigation.navigate("Premium", { id: "aesthetics" })} /> : <>
+        <LifeBanner title={lifeName(life, language)} detail={duration?.[language] ?? town(life.city, language)}
+          icon={categories[category].icon} tone={categories[category].tone} />
+        {offer && <View style={[base.card, styles.adoption]} testID="adoption-offer">
+          <Text style={base.section} accessibilityRole="header">{t("Предложение за осиновяване", "Adoption match")}</Text>
+          {offer.match && <Text style={base.body}>{offer.match[language]}</Text>}
+          {offer.options.map(option => <LifeMenuRow key={option.id} title={option.label[language]} detail={option.blocked?.[language]}
+            testID={"open-" + option.id} {...activityAppearance(option)} onPress={() => activity.open([option])} />)}
+        </View>}
+        {summary && <Text style={styles.receipt}>{summary[language]}</Text>}
+        {category === "legacy" && <EstateSummary life={life} language={language} />}
+        {activity.result && <Text style={styles.receipt} accessibilityLiveRegion="polite">{activity.result}</Text>}
+        {rows.map(row => {
+          const first = row[0];
+          const title = row.length > 1 ? first.branch?.label ?? first.label : first.label;
+          return <LifeMenuRow key={first.branch?.id ?? first.id} title={title[language]} {...activityAppearance(first)}
+            detail={row.length === 1 ? first.blocked?.[language] : undefined} onPress={() => activity.open(row)} />;
+        })}
+        {!rows.length && !offer && <Text style={base.muted}>{t("Все още няма достъпни дейности.", "There are no available activities yet.")}</Text>}
+      </>}
     </ScrollView>
     {activity.sheet}
   </SafeAreaView>;
@@ -117,7 +116,7 @@ export function ActivitiesScreen({ route }: NativeStackScreenProps<Screens, "Act
 
 const styles = StyleSheet.create({
   directory: { gap: 8 },
-  tiles: darkGame ? { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 8 } : { gap: 8 },
+  list: { gap: 8 },
   section: { ...base.section, marginTop: 8, marginBottom: 2 },
   receipt: { ...base.body, backgroundColor: color.lightGreen, borderRadius: 12, padding: 12 },
   adoption: { borderColor: darkGame ? "#8F6946" : color.line, backgroundColor: darkGame ? "#3C2E28" : color.surface },

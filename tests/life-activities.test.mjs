@@ -6,6 +6,9 @@ import {
 } from "../src/engine.ts";
 import { defaultAvatar } from "../src/avatar.ts";
 import { personAvatarTraits, personCity, personName, personRelationship } from "../src/peopleIdentity.ts";
+import { getPeople } from "../src/peopleDirectory.ts";
+import { customGiftId, giftAmount } from "../src/peopleMoney.ts";
+import { relationshipDuration } from "../src/relationships.ts";
 
 const option = (s, id) => getLifeActivities(s).find(activity => activity.id === id);
 function pick(s) {
@@ -236,6 +239,19 @@ function familyAt(age) {
   return choice ? choose(life, choice.id) : life;
 }
 
+test("routine outings can repeat without giving another stat bonus or waiving the cost", () => {
+  let life = familyAt(18);
+  for (const id of ["gym.walk", "fun.cinema"]) {
+    const first = doActivity(life, id);
+    const again = doActivity(first, id);
+    assert.deepEqual(again.stats, first.stats);
+    assert.equal(again.cash - first.cash, first.history.at(-1).cashDelta);
+    assert.equal(again.history.at(-1).id, id);
+    life = again;
+  }
+  roundTrip(life);
+});
+
 test("relatives share the social catalogue and get different family activities by role", () => {
   const life = familyAt(18);
   const mother = life.birthFamily.relatives.find(row => row.role === "mother");
@@ -259,8 +275,79 @@ test("relatives share the social catalogue and get different family activities b
   const compliment = "people." + mother.id + ".compliment.effort";
   const after = doLifeActivity(life, compliment);
   assert.ok(personRelationship(after, mother.id) > personRelationship(life, mother.id));
-  assert.strictEqual(doLifeActivity(after, "people." + mother.id + ".compliment.style"), after);
-  roundTrip(after);
+  const second = doLifeActivity(after, "people." + mother.id + ".compliment.style");
+  assert.notStrictEqual(second, after);
+  assert.equal(personRelationship(second, mother.id), personRelationship(after, mother.id));
+  assert.equal(second.stats.joy, after.stats.joy);
+  roundTrip(second);
+});
+
+test("custom cash gifts use exact cents, respect the wallet and can repeat without farming trust", () => {
+  const life = familyAt(18);
+  const contact = "kin-mother";
+  assert.equal(giftAmount("12,50"), 1250);
+  assert.equal(giftAmount("12.5"), 1250);
+  for (const invalid of ["0", "-2", "1e2", "12,005", "90071992547410"]) assert.equal(giftAmount(invalid), null);
+  const id = customGiftId(contact, 1250);
+  const first = doLifeActivity(life, id);
+  assert.equal(first.cash, life.cash - 1250);
+  assert.match(first.history.at(-1).title.bg, /12,50/);
+  const twice = doLifeActivity(first, id);
+  assert.equal(twice.cash, life.cash - 2500);
+  assert.equal(personRelationship(twice, contact), personRelationship(first, contact));
+  for (const invalid of [0, -200, life.cash + 1, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.strictEqual(doLifeActivity(life, customGiftId(contact, invalid)), life);
+  }
+  assert.strictEqual(doLifeActivity(life, customGiftId("kin-missing", 100)), life);
+  roundTrip(twice);
+});
+
+test("the relationship duration uses the original dating year in the People directory", () => {
+  const life = familyAt(18);
+  const dating = doLifeActivity(life, "family.tinder");
+  assert.notEqual(dating, life);
+  assert.equal(relationshipDuration(dating).bg, "Заедно отскоро");
+  const next = playYear(dating);
+  assert.equal(relationshipDuration(next).bg, "Заедно от 1 година");
+  assert.match(getPeople(next, "bg").flatMap(group => group.people).find(person => person.id === "appMatch").status, /Заедно от 1 година/);
+  roundTrip(next);
+});
+
+test("parents, children and partners are offered different suggestions and older commands still replay", () => {
+  const life = familyAt(24);
+  const choices = (state, contact) => getPersonActivities(state, contact)
+    .filter(option => option.branch?.id === "persuade").map(option => option.id.split(".").at(-1));
+  assert.deepEqual(choices(life, "kin-mother"), ["parent-story", "parent-tables"]);
+  assert.deepEqual(choices(life, "mentor"), []);
+  const withFamily = { ...life, lifeSystems: { ...life.lifeSystems, family: {
+    ...life.lifeSystems.family, partner: "appMatch", stage: "committed", bond: 70,
+    childProfiles: [{ ageAtJoin: 8, joinedAt: life.age, gender: "female", bond: 100 }],
+  } } };
+  assert.deepEqual(choices(withFamily, "child-0"), ["child-tidy", "child-homework"]);
+  assert.deepEqual(choices(withFamily, "appMatch"), ["partner-chores", "partner-evening"]);
+  const homework = doLifeActivity(withFamily, "people.child-0.persuade.child-homework");
+  assert.match(homework.history.at(-1).text.bg, /отвори тетрадката/);
+  assert.strictEqual(doLifeActivity(withFamily, "people.child-0.persuade.parent-tables"), withFamily);
+  const legacy = JSON.parse(encodeSave(life));
+  legacy.commands.push({ age: life.age, kind: "action", id: "people.kin-mother.persuade.help" });
+  assert.ok(decodeSave(JSON.stringify(legacy)));
+});
+
+test("enough reserves can support adoption without an employment contract", () => {
+  const life = familyAt(21);
+  assert.equal(life.path.work.job, null);
+  const loanHeavy = { ...life, lifeSystems: { ...life.lifeSystems, bank: { ...life.lifeSystems.bank, loan: life.cash } } };
+  assert.ok(getLifeActivities(loanHeavy).find(option => option.id === "adoption.apply")?.blocked);
+  const bankWealth = { ...life, cash: 0, lifeSystems: { ...life.lifeSystems, bank: {
+    ...life.lifeSystems.bank, accountOpen: true, balance: life.cash,
+  } } };
+  assert.equal(getLifeActivities(bankWealth).find(option => option.id === "adoption.apply-resources")?.blocked, null);
+  const applicant = doLifeActivity(life, "adoption.apply-resources");
+  assert.equal(applicant.lifeSystems.reproduction.adoption.stage, "review");
+  const assessed = playYear(applicant);
+  assert.equal(assessed.lifeSystems.reproduction.adoption.stage, "waiting");
+  assert.equal(assessed.lifeSystems.reproduction.adoption.resourceReview, true);
+  roundTrip(assessed);
 });
 
 test("moving switches contacts to remote actions and visits use the destination without relocating", () => {

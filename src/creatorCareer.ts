@@ -81,6 +81,15 @@ export function creatorView(ctx: SpecialContext): SpecialCard[] {
       change(ctx, { channel: newChannel(id) }, t("Създадох канал в " + platforms[id].title.bg + ".", "I opened a channel on " + platforms[id].title.en + ".")))),
   }];
   const platform = platforms[channel.platform];
+  if (channel.paused) return [{
+    id: "paused", title: platform.title,
+    detail: t("Каналът е в пауза. Профилът и досегашните публикации са запазени.",
+      "The channel is on hiatus. Your profile and existing posts are still there."),
+    facts: [{ label: audience, value: channel.followers }],
+    actions: [action("creator", "resume", t("Поднови публикациите", "Resume publishing"), () =>
+      change(ctx, { channel: { ...channel, paused: undefined } },
+        t("Върнах се към публикациите със същия канал и аудитория.", "I resumed publishing with my existing channel and audience.")))],
+  }];
   const paid = channel.sponsor?.age === life.age ? channel.sponsor.gross : undefined;
   const allowedAds = channel.followers >= 1000 && (channel.watchHours >= 4000 || channel.shorts >= 10_000_000);
   const publicOffice = Boolean(politicalEmploymentBlock(life)) || ctx.path.work.job?.special?.kind === "politics";
@@ -115,6 +124,13 @@ export function creatorView(ctx: SpecialContext): SpecialCard[] {
       "Disclose paid posts. Fees appear in the annual ledger."),
     facts: paid === undefined ? undefined : [{ label: t("Договорен хонорар", "Agreed gross fee"), value: paid, money: true }],
     actions: partnershipActions(ctx, channel),
+  }, {
+    id: "break", title: t("Почивка от публикациите", "Publishing break"), fold: true,
+    actions: [action("creator", "pause", t("Постави канала на пауза", "Take a break from publishing"), () =>
+      change(ctx, { channel: { ...channel, paused: true } },
+        t("Взех си почивка от публикациите. Каналът и съдържанието останаха достъпни.",
+          "I took a break from publishing. My channel and content stayed available.")),
+      paid === undefined ? undefined : t("Първо приключи или откажи договорената кампания.", "Finish or cancel the agreed campaign first."))],
   }, ...(channel.platform === "youtube" ? [{
     id: "monetization", title: earnings,
     detail: channel.monetized ? t("Рекламните приходи се отчитат в края на годината.", "Ad revenue is settled at year-end.")
