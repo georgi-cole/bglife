@@ -844,6 +844,10 @@ test("special careers keep casting, the current role and side projects on distin
   await expect(page.locator(".career-row").filter({ hasText: "Followers" })).not.toContainText(/^Followers0$/);
   await page.reload();
   await resume.tap();
+  const productionDecision = page.getByTestId("work-decision");
+  await expect(productionDecision.getByRole("heading")).toHaveText(/^(A line off camera|A heavy coat in a July scene|The cup is in the other hand)$/);
+  await productionDecision.getByRole("button", { name: "Skip", exact: true }).tap();
+  await expect(productionDecision).toHaveCount(0);
   await openSpecial();
   await page.locator('[data-special-career="creator"]').tap();
   await expect(page.getByRole("heading", { name: "TikTok" })).toBeVisible();
