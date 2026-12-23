@@ -1194,3 +1194,34 @@ test("creator keeps the draft while previewing the character at an older age", a
 
   await expect(page.getByTestId("chapter-age")).toHaveText(/^0(?!\d)/);
 });
+
+test("inheritance shows two actions and lists eligible people inside the heir picker", async ({ page }) => {
+  let adult = startCareerLife(newProfileLife({
+    seed: 1, city: "sofia", avatar: defaultAvatar, presentation: "female",
+    profile: { name: "Лора Иванова", talent: "none", vip: false, wealthy: false, disposition: null },
+  }));
+  while (adult.age < 18) adult = playYear(adult);
+  await resumeFixture(page, adult);
+  await page.locator('[data-tab="more"]').tap();
+  await page.locator('[data-category="legacy"]').tap();
+
+  const menu = page.getByRole("region", { name: "Наследство" });
+  await expect(menu.locator("[data-activity-id]")).toHaveCount(2);
+  const designate = menu.getByRole("button", { name: "Посочи наследник" });
+  await designate.tap();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.getByRole("heading", { name: "Посочи наследник" })).toBeVisible();
+  const parent = sheet.getByRole("button", { name: /Майка/u });
+  await expect(parent).toBeVisible();
+  await expect(sheet.getByRole("button", { name: /Ели|Руми/u })).toHaveCount(0);
+  await parent.tap();
+  await expect(sheet.getByRole("status")).toContainText("Оставих свободната част");
+  await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
+  await expect(designate).toBeFocused();
+  await menu.getByRole("button", { name: "Раздели по равно" }).tap();
+  await sheet.getByRole("button", { name: "Потвърди" }).tap();
+  await expect(sheet.getByRole("status")).toContainText("по равно");
+  await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
+  const saved = deserialize(await page.evaluate(() => localStorage.getItem("bglife.journal.v1")));
+  expect(saved.life.lifeSystems.legacy.plan).toEqual({ mode: "equal" });
+});

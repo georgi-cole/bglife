@@ -270,3 +270,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .life-status-track span { transition: none; } }
+
+
+.activity-sheet .heir-picker {
+  margin-block-start: .35rem;
+  background: transparent;
+}
+
+.heir-picker .activity-card {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.heir-picker-name {
+  display: grid;
+  gap: .12rem;
+}
+
+.heir-picker-name small {
+  color: var(--secondary);
+}

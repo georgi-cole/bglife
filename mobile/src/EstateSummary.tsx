@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import { getEstate, lifeHeirLabel, type GameState } from "../../src/engine.ts";
-import type { Heir } from "../../src/lifeActivities.ts";
+import type { EstateHeir } from "../../src/lifeActivities.ts";
 import { personName, type PeopleId } from "../../src/peopleIdentity.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { heirsForSuccession } from "../../src/succession.ts";
@@ -14,12 +14,12 @@ export function EstateSummary({ life, language }: { life: GameState; language: L
   const family = life.lifeSystems.family;
   const t = (bg: string, en: string) => translation(language, bg, en);
   const livingChildren = family.childProfiles.map((_, index) => `child-${index}` as const).filter(id => !life.deceased[id]);
-  function people(heir: Heir): PeopleId[] {
+  function people(heir: EstateHeir): PeopleId[] {
     if (heir === "children") return livingChildren;
     const id = heir === "partner" ? family.partner : heir;
     return id && !life.deceased[id] ? [id] : [];
   }
-  const names = (heir: Heir) => people(heir).map(id => personName(life, id)[language]);
+  const names = (heir: EstateHeir) => people(heir).map(id => personName(life, id)[language]);
   const pending = [...new Set(legacy.heirs.flatMap(people))];
   const closeFamily = [...people("partner"), ...livingChildren];
   const amounts = estate.shares.length > 0;

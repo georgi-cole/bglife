@@ -75,7 +75,7 @@ export function recordContactDeath(s: GameState, id: PeopleId, outcome: Death | 
       ...systems,
       family: partner ? { ...systems.family, partner: null, bond: 0, stage: "single", relationship: null } : systems.family,
       ...(partner && systems.familyDrama && { familyDrama: { ...systems.familyDrama, marriage: undefined, marriagePlan: undefined } }),
-      legacy: { heirs: keptHeirs, prepared: systems.legacy.prepared && keptHeirs.length > 0 },
+      legacy: { ...systems.legacy, heirs: keptHeirs, prepared: systems.legacy.prepared && (keptHeirs.length > 0 || !!systems.legacy.plan) },
     },
   }, id, s);
 }

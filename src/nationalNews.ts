@@ -17,6 +17,10 @@ const labels: Record<NewsCategory, Text> = {
 const fromTuple = ([id, bg, en]: SatireHeadline): Headline => ({ id, bg, en });
 const bulletin = ({ id, bg, en }: Headline, category: NewsCategory) => ({ id, category: labels[category], headline: { bg, en } });
 
+function isPublishedHeadline({ id, bg, en }: Headline) {
+  return id !== "milkov" && !/Милен Цветков/iu.test(bg) && !/Milen Tsvetkov/iu.test(en);
+}
+
 export function nationalNews(seed: number, age: number) {
   if (!Number.isInteger(age) || age < 1) return null;
   const offset = Math.floor(lifeDraw(seed, 0, 0xdc97419f) * newsCategories.length);
@@ -28,8 +32,8 @@ export function nationalNews(seed: number, age: number) {
   const turn = round % 3;
   const archive = turn < 2;
   const news = getContentModule("national-news", "national-news");
-  const pool = news?.[archive ? "archive" : "regular"][category]
-    ?? (archive ? nationalNewsArchive[category] : nationalNewsCatalogue[category]);
+  const livePool = news?.[archive ? "archive" : "regular"][category].filter(isPublishedHeadline);
+  const pool = livePool?.length ? livePool : (archive ? nationalNewsArchive[category] : nationalNewsCatalogue[category]);
   if (!pool.length) return null;
   const edition = archive ? group * 2 + turn : group;
   const rotation = Math.floor(lifeDraw(seed, offset, 0x1829c917) * pool.length);
@@ -39,7 +43,7 @@ export function nationalNews(seed: number, age: number) {
 }
 
 export function nationalBulletins(seed: number, age: number, current: boolean) {
-  const latest = current ? getContentModule("national-news", "national-news")?.latest : undefined;
+  const latest = current ? getContentModule("national-news", "national-news")?.latest?.filter(isPublishedHeadline) : undefined;
   if (latest?.length) return latest.map(headline => bulletin(headline, headline.category));
   const edition = nationalNews(seed, age);
   return edition ? [edition] : [];

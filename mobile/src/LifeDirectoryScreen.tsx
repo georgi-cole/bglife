@@ -2,8 +2,8 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { getLifeActivities, type LifeActivityCategory } from "../../src/engine.ts";
-import { adoptionOptions, canRunInline, isAdoptionApplication, showActivityInDirectory, singleDirectoryAction } from "../../src/activityNavigation.ts";
+import { getEstate, getLifeActivities, type LifeActivityCategory } from "../../src/engine.ts";
+import { adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, showActivityInDirectory, singleDirectoryAction } from "../../src/activityNavigation.ts";
 import { adoptionStatus } from "../../src/reproduction.ts";
 import { canAccessAdoption } from "../../src/lifeReproduction.ts";
 import { justiceShortcut } from "../../src/justice.ts";
@@ -11,14 +11,14 @@ import { marriageSummary } from "../../src/maritalFinances.ts";
 import { relationshipDuration } from "../../src/relationships.ts";
 import { wardrobeProductFor } from "../../src/premiumStore.ts";
 import { type Screens, useGame } from "./game";
-import { groupActivityOptions, useLifeActivity } from "./LifeActivitySheet";
+import { useLifeActivity } from "./LifeActivitySheet";
 import { activityAppearance } from "./activityAppearance";
 import { HospitalCare } from "./HospitalCare";
 import { adoptionOfferFor } from "./adoptionOffer";
-import { EstateSummary } from "./EstateSummary";
+import { willStatus } from "../../src/inheritanceActivities.ts";
 import type { LifeIconName } from "./LifeIcon";
 import { LifeBanner, LifeMenuRow, type LifeTone } from "./LifeMenuRow";
-import { ageLabel, base, gameColor as color, labels, lifeName, town, translation } from "./ui";
+import { ageLabel, base, gameColor as color, labels, lifeName, money, town, translation } from "./ui";
 
 const categories = {
   hospital: { bg: "Болница", en: "Hospital", icon: "activity", tone: "coral" },
@@ -44,7 +44,7 @@ export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Scree
   const activity = useLifeActivity();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const options = life.finished ? [] : getLifeActivities(life).filter(option =>
-    (option.minAge ?? 0) <= life.age && showActivityInDirectory(life, option));
+    (option.category === "legacy" || (option.minAge ?? 0) <= life.age) && showActivityInDirectory(life, option));
   const openCategories = (Object.keys(categories) as ActivityCategory[]).filter(category => category !== "adoption" &&
     (category === "family" && canAccessAdoption(life) || options.some(option => option.category === category)));
   const court = justiceShortcut(life);
@@ -101,7 +101,7 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
   const showAdoption = category === "family" && canAccessAdoption(life) && !life.finished;
   const offer = showAdoption && adoptionOpen ? adoptionOfferFor(life) : null;
   const adoption = showAdoption && adoptionOpen ? adoptionOptions(allOptions) : [];
-  const options = allOptions.filter(option => option.category === category && (option.minAge ?? 0) <= life.age && showActivityInDirectory(life, option));
+  const options = allOptions.filter(option => option.category === category && (option.category === "legacy" || (option.minAge ?? 0) <= life.age) && showActivityInDirectory(life, option));
   const rows = groupActivityOptions(options);
   const summary = category === "family" ? marriageSummary(life) : null;
   const duration = category === "family" ? relationshipDuration(life) : null;
@@ -122,12 +122,16 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
           </View>}
         </View>}
         {summary && <Text style={styles.receipt}>{summary[language]}</Text>}
-        {category === "legacy" && <EstateSummary life={life} language={language} />}
+        {category === "legacy" && <View style={styles.estate} testID="estate-summary">
+          <Text style={base.muted}>{t("Нетно наследство", "Net estate")} <Text style={styles.estateValue}>{money(getEstate(life).net, language)}</Text></Text>
+          <Text style={base.muted}>{t("Завещание", "Will")} <Text style={styles.estateValue}>{willStatus(life)[language]}</Text></Text>
+        </View>}
         {rows.map(row => {
           const first = row[0];
-          const title = row.length > 1 ? first.branch?.label ?? first.label : first.label;
+          const title = first.branch?.label ?? first.label;
           return <LifeMenuRow key={first.branch?.id ?? first.id} title={title[language]} flat {...activityAppearance(first)}
-            detail={row.length === 1 ? first.blocked?.[language] : undefined} onPress={() => activity.open(row)} />;
+            testID={"open-" + (first.branch?.id ?? first.id)}
+            detail={row.every(option => option.blocked) ? first.blocked?.[language] : undefined} onPress={() => activity.open(row)} />;
         })}
         {!rows.length && !showAdoption && <Text style={base.muted}>{t("Все още няма достъпни дейности.", "There are no available activities yet.")}</Text>}
       </>}
@@ -142,5 +146,7 @@ const styles = StyleSheet.create({
   section: { ...base.section, marginTop: 8, marginBottom: 2 },
   receipt: { ...base.body, backgroundColor: color.lightGreen, borderRadius: 12, padding: 12 },
   inline: { paddingLeft: 8 },
+  estate: { flexDirection: "row", flexWrap: "wrap", gap: 12, paddingVertical: 8 },
+  estateValue: { color: color.gold, fontWeight: "700" },
   note: { paddingVertical: 6, paddingHorizontal: 10 },
 });

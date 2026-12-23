@@ -24,7 +24,19 @@ export function canRunInline(option: LifeActivityOption) {
   return isAdoptionApplication(option.id) || (option.category !== "adoption" && !option.confirm && option.cashDelta >= 0);
 }
 
+export function groupActivityOptions(options: readonly LifeActivityOption[]) {
+  const rows = new Map<string, LifeActivityOption[]>();
+  for (const option of options) {
+    const id = option.branch?.id ?? option.id;
+    const row = rows.get(id);
+    if (row) row.push(option);
+    else rows.set(id, [option]);
+  }
+  return [...rows.values()];
+}
+
 export function showActivityInDirectory(life: GameState, option: LifeActivityOption) {
+  if (option.category === "legacy") return option.id === "legacy.equal" || option.id.startsWith("legacy.designate");
   if (option.category !== "social") return true;
   const [, platform, action] = option.id.split(".");
   const account = life.lifeSystems.social[platform as keyof GameState["lifeSystems"]["social"]];

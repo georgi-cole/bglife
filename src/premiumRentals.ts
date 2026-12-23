@@ -1,3 +1,4 @@
+import { plannedInheritance } from "./inheritance.ts";
 import { cities } from "./cities.ts";
 import { netMonthly } from "./pathPolicy.ts";
 import type { GameState, Text } from "./engine.ts";
@@ -136,6 +137,7 @@ type RentalAction = { action: PremiumAction; run: () => PremiumUpdate<RentalStat
 function designatedRecipients(life: GameState): PeopleId[] {
   const { legacy, family } = life.lifeSystems;
   if (!legacy.prepared) return [];
+  if (legacy.plan) return plannedInheritance(life).map(person => person.id);
   const choices = legacy.heirs.flatMap((heir): PeopleId[] => {
     if (heir === "partner") return family.partner ? [family.partner] : [];
     if (heir === "children") return family.childProfiles.map((_, index) => `child-${index}` as const);

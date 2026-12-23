@@ -1,5 +1,7 @@
 import { cities, inCityBg, isCity } from "./cities.ts";
 import type { City, GameState, PersonId, Text } from "./engine.ts";
+import { designateHeirDefinition, splitInheritance } from "./inheritanceActivities.ts";
+import type { InheritancePlan } from "./inheritance.ts";
 import type { FamilyDrama } from "./familyDrama.ts";
 import type { Parenting } from "./separation.ts";
 import type { ContactWorld } from "./contactLives.ts";
@@ -8,7 +10,7 @@ import { isKin, type KinId } from "./birthFamily.ts";
 import { talentBonus } from "./lifeProfile.ts";
 import type { AvatarPresentation } from "./avatar.ts";
 import { customPersonGiftDefinition, getPeopleActivityDefinitions, personVisitDefinition } from "./peopleActivities.ts";
-import { isContactId, type PeopleId } from "./peopleIdentity.ts";
+import { isContactId, personName, type PeopleId } from "./peopleIdentity.ts";
 import { lifeBank } from "./lifeEconomy.ts";
 import { assetActivities, assetTransferDefinition, type LifeAssets } from "./lifeAssets.ts";
 import { lifeFamily } from "./lifeFamily.ts";
@@ -29,6 +31,7 @@ export type { LifeStat, LifeStats, StatDelta } from "./lifeStats.ts";
 export type LifeActivityCategory = "hospital" | "fertility" | "adoption" | "gym" | "pets" | "holidays" | "family" | "bank" | "aesthetics" | "fun" | "social" | "legacy" | "assets";
 export type Platform = "instagram" | "facebook" | "tiktok" | "youtube" | "vbox7" | "onlyfans";
 export type Heir = "partner" | "children" | "rumi" | "friend";
+export type EstateHeir = Heir | PeopleId;
 
 export type PartnerId = PersonId | "appMatch" | "serviceMatch";
 
@@ -61,7 +64,7 @@ export type LifeSystems = {
   bank: { accountOpen: boolean; balance: number; loan: number; mortgage: number; ownsHome: boolean; homeCity?: City };
   assets: LifeAssets;
   social: Partial<Record<Platform, { followers: number; posts: number }>>;
-  legacy: { heirs: Heir[]; prepared: boolean };
+  legacy: { heirs: Heir[]; prepared: boolean; plan?: InheritancePlan };
 };
 
 export type ActivityBranch = { id: string; label: Text; description: Text };
@@ -124,7 +127,7 @@ const platformNames = {
   youtube: "YouTube", vbox7: "Vbox7", onlyfans: "OnlyFans",
 };
 export const activityDefinitions: LifeActivityDefinition[] = [
-  ...lifeLeisure, ...lifeFamily, ...lifeBank, ...lifeSocial, ...lifeReproduction, ...assetActivities,
+  ...lifeLeisure, ...lifeFamily, splitInheritance, ...lifeBank, ...lifeSocial, ...lifeReproduction, ...assetActivities,
 ];
 
 const byId = new Map(activityDefinitions.map(definition => [definition.id, definition]));
@@ -134,6 +137,7 @@ const categoryAge: Partial<Record<LifeActivityCategory, number>> = {
 export function getLifeActivityDefinition(id: string): LifeActivityDefinition | undefined {
   const standard = byId.get(id);
   if (standard) return standard;
+  if (id.startsWith("legacy.designate.")) return designateHeirDefinition(id);
   if (id.startsWith("asset.transfer.")) return assetTransferDefinition(id);
   const [scope, contact, action, destination, extra] = id.split(".");
   if (scope !== "people" || !contact || (!isContactId(contact) && !isKin(contact))) return undefined;
@@ -153,7 +157,7 @@ export function isRepeatedOuting(s: GameState, id: string) {
 
 function canRepeatActivity(s: GameState, definition: LifeActivityDefinition): boolean | undefined {
   if (s.lifespanStart !== null && repeatableOutings.has(definition.id)) return true;
-  return definition.repeatable && (definition.medicalCare === true || familyPlayEnabled(s));
+  return definition.repeatable && (definition.medicalCare === true || definition.category === "legacy" || familyPlayEnabled(s));
 }
 
 function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: number): Text | null {
@@ -218,8 +222,8 @@ export function lifePartnerLabel(s: GameState, partner = s.lifeSystems.family.pa
   return personProfiles[partner].name;
 }
 
-export function lifeHeirLabel(s: GameState, heir: Heir): Text {
+export function lifeHeirLabel(s: GameState, heir: EstateHeir): Text {
   if (heir === "children") return { bg: "Децата", en: "Children" };
   if (heir === "partner") return lifePartnerLabel(s) ?? { bg: "Партньор", en: "Partner" };
-  return personProfiles[heir].name;
+  return personName(s, heir);
 }

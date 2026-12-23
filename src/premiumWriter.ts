@@ -31,7 +31,7 @@ export type PublishingTerms = { advance: number; royalty: number; adaptationRigh
 export type LiteraryEstate = {
   workId: string;
   title: string;
-  shares: { heir: import("./lifeActivities.ts").Heir | "estate"; fraction: number }[];
+  shares: { heir: import("./lifeActivities.ts").EstateHeir | "estate"; fraction: number }[];
   licenses: { format: Format; territory: "bg" | "europe" | "world"; until: number }[];
 };
 export type Work = {
@@ -63,7 +63,7 @@ export type Work = {
   trust?: number;
   terms?: PublishingTerms;
   media?: { age: number; kind: "reading" | "interview" | "review" | "correction"; result: number }[];
-  beneficiary?: import("./lifeActivities.ts").Heir;
+  beneficiary?: import("./lifeActivities.ts").EstateHeir;
   serial?: boolean;
 };
 

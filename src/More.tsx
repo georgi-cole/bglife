@@ -2,7 +2,7 @@ import { activityMoment } from "./activityMoments.ts";
 import { healthCareStatus } from "./lifeHealth.ts";
 import React, { useLayoutEffect, useRef, useState } from "react";
 import {
-  annualBudget, getEstate, getLifeActivities, hasPendingStoryDecision, lifeHeirLabel, lifePartnerLabel,
+  annualBudget, getEstate, getLifeActivities, hasPendingStoryDecision, lifePartnerLabel,
   type GameState, type LifeActivityCategory, type LifeActivityOption, type LifeStat, type Memory,
 } from "./engine.ts";
 import { marriageSummary } from "./maritalFinances.ts";
@@ -15,7 +15,8 @@ import { avatarTreatments, getAvatarStage, getAvatarTreatments } from "./avatar.
 import { LifePortrait } from "./AvatarPortrait.tsx";
 import { Icon, MenuTitle, copy, lifeStatLabels, money, type IconName } from "./ui.tsx";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
-import { adoptionOptions, canRunInline, isAdoptionApplication, showActivityInDirectory, singleDirectoryAction } from "./activityNavigation.ts";
+import { adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, showActivityInDirectory, singleDirectoryAction } from "./activityNavigation.ts";
+import { willStatus } from "./inheritanceActivities.ts";
 import "./more.css";
 
 const categories = [
@@ -80,7 +81,7 @@ function CategoryIcon({ category, size = 20 }: { category: Category; size?: numb
 }
 
 function CategoryStatus({ life, category, l }: { life: GameState; category: LifeActivityCategory; l: Language }) {
-  const { bank, family, legacy, pets, social } = life.lifeSystems;
+  const { bank, family, pets, social } = life.lifeSystems;
   const t = (bg: string, en: string) => copy(l, bg, en);
   let fields: { label: string; value: string | number }[];
 
@@ -154,14 +155,8 @@ function CategoryStatus({ life, category, l }: { life: GameState; category: Life
       const estate = getEstate(life);
       fields = [
         { label: t("Нетно наследство","Net estate"), value: money(estate.net, l) },
-        { label: t("Завещание","Affairs"), value: legacy.prepared ? t("Уредено","Prepared") : t("Неуредено","Unprepared") },
+        { label: t("Завещание","Will"), value: willStatus(life)[l] },
       ];
-      if (estate.shares.length) fields.push(...estate.shares.map(({ heir, amount }) =>
-        ({ label: lifeHeirLabel(life, heir)[l], value: money(amount, l) })));
-      else if (legacy.heirs.length) fields.push({
-        label: t("Избрани наследници","Selected heirs"),
-        value: legacy.heirs.map(heir => lifeHeirLabel(life, heir)[l]).join(", "),
-      });
       break;
     }
     default:
@@ -224,7 +219,7 @@ const activityIcons: Record<string, IconName> = {
   "adoption.apply":"journal", "adoption.accept":"people", "adoption.decline":"clock", "adoption.withdraw":"close",
   "bank.open":"wallet", "bank.deposit":"plus", "bank.withdraw":"down", "bank.loan":"bag",
   "bank.pay-loan":"check", "bank.mortgage":"home", "bank.pay-mortgage":"key",
-  "legacy.add":"plus", "legacy.remove":"close", "legacy.prepare":"journal",
+  "legacy.designate":"people", "legacy.equal":"wallet",
 };
 const platformIcons: Record<string, IconName> = {
   Instagram:"photo", Facebook:"people", TikTok:"music", YouTube:"video", Vbox7:"video", OnlyFans:"sparkle",
@@ -288,6 +283,7 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
   const [platform, setPlatform] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(initialCategory === "adoption" ? "adoption" : null);
   const [panel, setPanel] = useState<{ option: LifeActivityOption; feedback?: Memory; message?: string }>();
+  const [picker, setPicker] = useState<LifeActivityOption[]>([]);
   const focusHeading = useRef(initialCategory !== null);
   const animateDirectory = useRef(animateEntry);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -314,6 +310,7 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
     animateDirectory.current = false;
     focusHeading.current = true;
     setPanel(undefined);
+    setPicker([]);
     setExpanded(next === "adoption" ? "adoption" : null);
     setPlatform(null);
     setSelected(next === "adoption" ? "family" : next);
@@ -337,7 +334,8 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
   }
 
   function closePanel() {
-    const id = panel?.option.id;
+    const id = picker[0]?.branch?.id ?? panel?.option.id;
+    setPicker([]);
     setPanel(undefined);
     if (!id) return;
     requestAnimationFrame(() => {
@@ -348,18 +346,41 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
 
   function rows(item: Category, options: LifeActivityOption[], inline = false) {
     return <ul className={"activity-list" + (inline ? " activity-inline-list" : "")} role="list">
-      {options.map((option, index) => <ActivityRow category={item} option={option} tone={rowTones[index % rowTones.length]}
-        ageLock={!life.finished && option.minAge !== undefined && life.age < option.minAge ? option.minAge : undefined}
-        key={option.id} onOpen={() => openActivity(option, isAdoptionApplication(option.id) ||
-          (inline && options.length === 1 && canRunInline(option)))} l={l}/>)}
+      {groupActivityOptions(options).map(([first, ...others], index) => {
+        const branch = first.branch;
+        const option = branch ? {
+          ...first, id: branch.id, label: branch.label,
+          blocked: others.every(candidate => candidate.blocked) ? first.blocked : null,
+        } : first;
+        return <ActivityRow category={item} option={option} tone={rowTones[index % rowTones.length]}
+          ageLock={!life.finished && option.minAge !== undefined && life.age < option.minAge ? option.minAge : undefined}
+          key={option.id} onOpen={() => branch && !option.blocked ? setPicker([first, ...others]) : openActivity(option,
+            isAdoptionApplication(option.id) || (inline && options.length === 1 && canRunInline(option)))} l={l}/>;
+      })}
     </ul>;
   }
 
-  const modal = panel && <ChoiceSheet className="activity-sheet" title={panel.feedback?.title[l] ?? panel.option.label[l]}
+  const branch = picker[0]?.branch;
+  const modal = (panel || branch) && <ChoiceSheet className="activity-sheet" title={
+    panel?.feedback?.title[l] ?? panel?.option.label[l] ?? branch?.label[l] ?? ""
+  }
     closeLabel={t("Затвори", "Close")} onClose={closePanel}>
-    {panel.feedback ? <ActivityFeedback feedback={panel.feedback} {...{life, onJournal, onHospital, l}}/>
+    {panel ? (panel.feedback ? <ActivityFeedback feedback={panel.feedback} {...{life, onJournal, onHospital, l}}/>
       : panel.message ? <p className="activity-blocked" role="status">{panel.message}</p>
-      : <ActivityDetails option={panel.option} onChoose={() => chooseActivity(panel.option)} l={l}/>}
+      : <ActivityDetails option={panel.option} onChoose={() => chooseActivity(panel.option)} l={l}/>)
+      : branch && <>
+        <p className="activity-description">{branch.description[l]}</p>
+        <ul className="activity-list heir-picker" role="list">
+          {picker.map(option => <li className="activity-entry" key={option.id}>
+            <button type="button" className="activity-card" data-activity-person={option.id}
+              disabled={Boolean(option.blocked)} onClick={() => chooseActivity(option)}>
+              <span className="activity-row-icon" data-tone="sage"><Icon name="people" size={16}/></span>
+              <span className="heir-picker-name"><strong>{option.label[l]}</strong><small>{option.description[l]}</small></span>
+              <Icon name="next" size={14}/>
+            </button>
+          </li>)}
+        </ul>
+      </>}
   </ChoiceSheet>;
 
   if (!category) return <section key="directory" ref={screen} className={animateDirectory.current ? "more-screen menu-enter" : "more-screen"} aria-labelledby="more-heading">
@@ -440,7 +461,7 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
       </button>
       {expanded === nested.id && rows(nested, nestedOptions, true)}
     </div>}
-    {!life.finished && hasPendingStoryDecision(life) && onJournal && category.id !== "hospital" && <div className="activity-unlock">
+    {!life.finished && hasPendingStoryDecision(life) && onJournal && category.id !== "hospital" && category.id !== "legacy" && <div className="activity-unlock">
       <span>{t("Първо вземи решението за тази година.", "Make this year’s story decision to unlock activities.")}</span>
       <button type="button" onClick={onJournal}>{t("Към решението", "Go to decision")}<Icon name="right" size={15} /></button>
     </div>}

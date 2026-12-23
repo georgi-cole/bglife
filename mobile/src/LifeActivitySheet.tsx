@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { heirPicker } from "../../src/inheritanceActivities.ts";
 import { activityMoment } from "../../src/activityMoments.ts";
 import { doLifeActivity, type LifeActivityOption, type Memory } from "../../src/engine.ts";
 import { familyActivityLine } from "../../src/journalCopy.ts";
@@ -70,20 +71,23 @@ function LifeActivitySheet({ options, outcome, saving, failure, onClose, onChoos
   const t = (bg: string, en: string) => translation(language, bg, en);
   const single = options.length === 1;
   const first = options[0];
-  const title = outcome ? outcome.entry.title : single ? first.label : first.branch?.label ?? first.label;
-  const detail = outcome ? undefined : single ? first.description : first.branch?.description;
+  const picker = first?.branch?.id === heirPicker.id;
+  const list = !single || picker;
+  const title = outcome ? outcome.entry.title : list ? first.branch?.label ?? first.label : first.label;
+  const detail = outcome ? undefined : list ? first.branch?.description : first.description;
   const paint = outcome?.appearance ?? activityAppearance(first);
   const blocked = failure ? t("Действието вече не е достъпно.", "This activity is no longer available.")
-    : single && first.branch?.id !== "give-money" ? first.blocked?.[language] : undefined;
+    : !outcome && options.every(option => option.blocked) && first.branch?.id !== "give-money"
+      ? first.blocked?.[language] : undefined;
   return <GameSheet {...paint} title={title[language]} saving={saving}
     meta={outcome ? t("Резултат", "Outcome") : undefined}
     closeLabel={outcome ? t("Затвори", "Close") : t("Назад", "Back")}
     testID={outcome ? "activity-outcome" : "life-activity-sheet"} onClose={onClose}>
     {outcome ? <OutcomeDetails entry={outcome.entry} note={outcome.note} tone={paint.tone} {...{ language, onClose }} /> : blocked ? <SheetText>{blocked}</SheetText> : <>
       {detail && <SheetText>{detail[language]}</SheetText>}
-      {options.map(option => <SheetOption key={option.id} {...activityAppearance(option)} testID={option.id} primary={single}
-        label={single ? (option.confirm || option.cashDelta < 0 ? t("Потвърди", "Confirm") : t("Избери", "Choose")) : option.label[language]}
-        detail={!single ? option.description[language] : undefined}
+      {options.map(option => <SheetOption key={option.id} {...activityAppearance(option)} testID={option.id} primary={!list}
+        label={!list ? (option.confirm || option.cashDelta < 0 ? t("Потвърди", "Confirm") : t("Избери", "Choose")) : option.label[language]}
+        detail={list ? option.description[language] : undefined}
         note={option.blocked?.[language]} disabled={saving || Boolean(option.blocked)}
         amount={option.cashDelta === 0 ? undefined : {
           label: (option.cashDelta > 0 ? "+" : "−") + money(Math.abs(option.cashDelta), language), positive: option.cashDelta > 0,
@@ -91,15 +95,4 @@ function LifeActivitySheet({ options, outcome, saving, failure, onClose, onChoos
       {first.branch?.id === "give-money" && <CustomGiftForm key={first.id} source={first.id} saving={saving} onChoose={onChoose} />}
     </>}
   </GameSheet>;
-}
-
-export function groupActivityOptions(options: readonly LifeActivityOption[]) {
-  const rows = new Map<string, LifeActivityOption[]>();
-  for (const option of options) {
-    const id = option.branch?.id ?? option.id;
-    const row = rows.get(id);
-    if (row) row.push(option);
-    else rows.set(id, [option]);
-  }
-  return [...rows.values()];
 }

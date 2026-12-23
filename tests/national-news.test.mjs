@@ -57,3 +57,22 @@ test("the shipped reading-room story and Mariya sketches are in the yearly rotat
     installContentModules(null);
   }
 });
+
+test("an older news release cannot bring back the withdrawn Milen Tsvetkov headline", () => {
+  const file = JSON.parse(readFileSync(new URL("../content/modules/national-news.json", import.meta.url), "utf8"));
+  const removed = { id: "milkov", bg: "Стар текст за Милен Цветков", en: "Old Milen Tsvetkov story" };
+  assert.ok(!JSON.stringify(file).includes(removed.id));
+  const old = {
+    ...file, latest: [{ ...removed, category: "screen" }],
+    regular: { ...file.regular, screen: [removed, ...file.regular.screen.slice(1)] },
+  };
+  installContentModules({ schemaVersion: 1, files: [old] });
+  try {
+    assert.equal(nationalBulletins(91, 20, true).length, 1);
+    for (let age = 1; age < 132; age++) {
+      for (const edition of nationalBulletins(91, age, true)) assert.notEqual(edition.id, removed.id);
+    }
+  } finally {
+    installContentModules(null);
+  }
+});

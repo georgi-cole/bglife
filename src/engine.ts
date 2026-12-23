@@ -21,6 +21,7 @@ import { birthEntry, retirementEligible, yearlyMoment } from "./lifeEvents.ts";
 import { everydayEvents } from "./everydayEvents.ts";
 import { childhoodMoment, openChildhoodMoment } from "./childhoodEvents.ts";
 import { mortalityCondition, treatHealth } from "./lifeHealth.ts";
+import { heirPickerActivities } from "./inheritanceActivities.ts";
 import { healthCareActivities, healthCareIds } from "./lifeCare.ts";
 import { recordContactDeath, settlePeople } from "./lifeLoss.ts";
 import { applyPremium, premiumAgenda, premiumView, savedPremiumRules, settlePremiumYear, type PremiumState } from "./premiumGameplay.ts";
@@ -617,7 +618,7 @@ export function getLifeActivities(s: GameState): LifeActivityOption[] {
     : [...healthCareActivities(s), ...activityDefinitions.filter(definition => !healthCareIds.has(definition.id))];
   const visible = definitions.filter(definition => !definition.contact && !definition.replayOnly && (definition.visible?.(s) ?? true));
   const resourceApplication = visible.some(definition => definition.id === "adoption.apply-resources");
-  return visible.filter(definition => definition.id !== "adoption.apply" || !resourceApplication)
+  return [...heirPickerActivities(s), ...visible].filter(definition => definition.id !== "adoption.apply" || !resourceApplication)
     .map(definition => lifeActivityOption(s, definition));
 }
 
