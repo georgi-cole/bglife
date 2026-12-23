@@ -1,18 +1,19 @@
-# Remote stories: operation and architecture
+# Remote game content
 
 ## What ships where
 
 | Location | Purpose |
 |---|---|
 | `content/catalog/*.json` on the source branch | Original BG/EN scenarios, choices, text components and continuation links |
+| `content/modules/*.json` | Live news, journal wording and display copy for the game's catalogues and modules |
 | `content/control.json` | Catalogue version and switches for future event/family selection |
 | `content-dist/` | Reproducible, generated manifest and hash-addressed packs; ignored locally |
-| `content-live` branch | Published manifest and immutable JSON packs; no app executable |
+| `content-live` branch | Published manifest and immutable JSON story packs and module catalogue |
 | `src/content/` | The small, built-in interpreter, validator, transport and selection code |
 | Browser IndexedDB / native SQLite | Disposable, downloaded content cache, separate from saved lives |
 | Existing game save | Only the exact events that were selected, their options and effects |
 
-The new source catalogue is not imported by the application. The browser build checks its dependency graph, and Metro excludes both source and compiled content directories. Existing bundled gameplay remains available on a fresh install without a connection.
+The application downloads the source catalogues' published output. The browser build checks its dependency graph, and Metro excludes both source and compiled content directories. Bundled gameplay is available on a fresh install without a connection.
 
 The default public endpoint is:
 
@@ -28,11 +29,15 @@ The initial source repository is public, so the downloadable text is public too.
 4. Open and review the content change. A merge to `main` runs **Publish story content**, validates the data and replay tests, and publishes to `content-live`.
 5. Compatible builds check for updates automatically on startup, changes to the current life, and resume. The app also checks every 15 minutes while active. Web clients check again on reconnection. These checks use the client’s normal refresh interval and retry backoff.
 
+For news or module copy, edit just the relevant file in [`content/modules/`](../content/modules/). The compiler hashes the complete module catalogue and includes its descriptor in the same manifest. A module-only edit can keep the story catalogue version. New clients fetch the module catalogue when its hash changes. Older clients can continue reading ordinary story packs from the same manifest. Stories that use `conditions.module` require interpreter version 3.
+
+For editing instructions and the national bulletin format, see the [content guide](../content/README.md). Deleting a module copy key restores built-in wording. Emptying the `latest` array restores ordinary news rotation in the active journal. A module download is validated before it replaces the previous catalogue. The story disable switch controls story draws independently of module wording and news.
+
 For a controlled first publication from an already reviewed checkout, `npm run content:publish` publishes the previously built `content-dist/`. It uses ordinary non-forced Git pushes and preserves previous immutable packs. The normal workflow is a reviewed merge to `main`.
 
 Publication requires Git write credentials for this repository. The GitHub workflow supplies its scoped `contents: write` token. An unauthenticated local checkout can validate and build public content but cannot push a release.
 
-Content-only edits do not match the existing TestFlight workflow's app-code paths and do not require a new IPA/APK. The first release of the interpreter itself does require a new app build. New game operations beyond the built-in schema also require an app release. The CE03 occupation conditions require interpreter version 2; its manifest rejects older interpreters while version 2 continues to accept version 1 content and historical saved snapshots.
+The `content/**` path publishes through the content workflow. TestFlight and the GitHub Pages app build run for app changes. The first release of a new interpreter feature requires an app build. The occupation conditions require interpreter version 2, and newer interpreters continue to accept historical saved snapshots.
 
 ## Stop an event or roll back
 
@@ -61,6 +66,7 @@ Past-life novelty is based on the last 30 distinct saved/archived/VIP lives in t
 |---|---:|
 | Supported descriptors in one manifest | 10,000 |
 | Manifest response | 4 MiB |
+| Module catalogue response and offline copy | 1 MiB |
 | Events in a pack | 250 |
 | One pack's UTF-8 payload | 512 KiB |
 | Active packs | 8 |

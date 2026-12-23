@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-family",
+  "kind": "copy",
+  "strings": {
+    "family.affair.description": {
+      "bg": "Уговори среща с друг пълнолетен човек зад гърба на партньора си.",
+      "en": "Arrange a date with another adult behind your partner’s back."
+    },
+    "family.affair.label": {
+      "bg": "Тайна среща",
+      "en": "Go on a secret date"
+    },
+    "family.call-off-engagement.description": {
+      "bg": "Отменете сватбените планове и останете заедно като двойка.",
+      "en": "Cancel your wedding plans and stay together as a couple."
+    },
+    "family.call-off-engagement.label": {
+      "bg": "Отмени годежа",
+      "en": "Call off the engagement"
+    },
+    "family.casual.protected.description": {
+      "bg": "Запознай се с друг пълнолетен човек и се уговорете да използвате предпазни средства.",
+      "en": "Meet another adult and agree to use protection."
+    },
+    "family.casual.protected.label": {
+      "bg": "Среща за една вечер · с предпазване",
+      "en": "One-night encounter · use protection"
+    },
+    "family.casual.unprotected.description": {
+      "bg": "Запознай се с друг пълнолетен човек и се уговорете да продължите без предпазване.",
+      "en": "Meet another adult and agree to go ahead without protection."
+    },
+    "family.casual.unprotected.label": {
+      "bg": "Среща за една вечер · без предпазване",
+      "en": "One-night encounter · without protection"
+    },
+    "family.commit.description": {
+      "bg": "Поговорете за това какво искате от връзката си.",
+      "en": "Talk about what you both want from the relationship."
+    },
+    "family.commit.label": {
+      "bg": "Обвържи се",
+      "en": "Make it official"
+    },
+    "family.date-eli.description": {
+      "bg": "Покани Ели от кръга ти за разходка и кафе.",
+      "en": "Ask Eli, your childhood friend, to go for a walk and coffee."
+    },
+    "family.date-eli.label": {
+      "bg": "Покани Ели на среща",
+      "en": "Ask Eli on a date"
+    },
+    "family.dating-service.description": {
+      "bg": "Уговори първа среща с човек, с когото имаш общи интереси.",
+      "en": "Arrange a first date with someone who shares your interests."
+    },
+    "family.dating-service.label": {
+      "bg": "Ползвай услуга за запознанства",
+      "en": "Use a dating service"
+    },
+    "family.divorce-mutually.label": {
+      "bg": "Развод по взаимно съгласие",
+      "en": "Divorce by mutual consent"
+    },
+    "family.divorce.label": {
+      "bg": "Разведи се",
+      "en": "Get divorced"
+    },
+    "family.drama-boundary.description": {
+      "bg": "Кажи спокойно какво искаш да се промени.",
+      "en": "Explain calmly what you need to change."
+    },
+    "family.drama-boundary.label": {
+      "bg": "Постави граница",
+      "en": "Set a boundary"
+    },
+    "family.drama-compromise.description": {
+      "bg": "Предложи решение, удобно и за двама ви.",
+      "en": "Offer a compromise that makes room for both of you."
+    },
+    "family.drama-compromise.label": {
+      "bg": "Намери компромис",
+      "en": "Find a compromise"
+    },
+    "family.drama-confess.description": {
+      "bg": "Разкажи какво се случи, преди да го научи от друг.",
+      "en": "Tell them what happened before they hear it from someone else."
+    },
+    "family.drama-confess.label": {
+      "bg": "Признай за срещата",
+      "en": "Tell your partner about the date"
+    },
+    "family.drama-counselling.description": {
+      "bg": "Уговорете среща със семеен консултант.",
+      "en": "Book a session with a relationship counsellor."
+    },
+    "family.drama-counselling.label": {
+      "bg": "Потърсете семеен консултант",
+      "en": "See a relationship counsellor"
+    },
+    "family.drama-talk.description": {
+      "bg": "Изслушайте се и уговорете какво да се промени.",
+      "en": "Hear each other out and agree on a change you can both stick to."
+    },
+    "family.drama-talk.label": {
+      "bg": "Поговорете насаме",
+      "en": "Talk it through"
+    },
+    "family.engage.description": {
+      "bg": "Предложи брак, след като вече сте говорили за общо бъдеще.",
+      "en": "Propose after you have talked about building a future together."
+    },
+    "family.engage.label": {
+      "bg": "Сгоди се",
+      "en": "Get engaged"
+    },
+    "family.joint-deposit.description": {
+      "bg": "Прехвърли пари от портфейла си.",
+      "en": "Transfer money from your wallet."
+    },
+    "family.joint-deposit.label": {
+      "bg": "Внеси €200 в общата сметка",
+      "en": "Deposit €200 into the joint account"
+    },
+    "family.joint-open.description": {
+      "bg": "Внеси €200. Партньорът ти внася до €200 от наличните си спестявания и може да добавя пари всяка година.",
+      "en": "Deposit €200. Your spouse matches up to €200 from available savings and can add to the account each year."
+    },
+    "family.joint-open.label": {
+      "bg": "Открийте обща сметка",
+      "en": "Open a joint account"
+    },
+    "family.joint-withdraw.description": {
+      "bg": "Прехвърли до €200 от твоя дял в портфейла си.",
+      "en": "Move up to €200 of your share to your wallet."
+    },
+    "family.joint-withdraw.label": {
+      "bg": "Изтегли от общата сметка",
+      "en": "Withdraw from the joint account"
+    },
+    "family.marriage-community.description": {
+      "bg": "Общите придобивки по време на брака се поделят поравно при развод.",
+      "en": "Share qualifying marital acquisitions equally on divorce."
+    },
+    "family.marriage-community.label": {
+      "bg": "Режим на общност",
+      "en": "Community property"
+    },
+    "family.marriage-contract.description": {
+      "bg": "Уговорете дял 60% за теб и 40% за партньора ти за общите придобивки. Запазвате предбрачното си имущество.",
+      "en": "Agree on a 60% share for you and 40% for your partner on joint acquisitions. You both keep premarital property."
+    },
+    "family.marriage-contract.label": {
+      "bg": "Сключи предбрачен договор",
+      "en": "Sign a prenuptial agreement"
+    },
+    "family.marriage-separation.description": {
+      "bg": "Всеки запазва правата върху собствените си придобивки.",
+      "en": "You each retain your own acquisitions."
+    },
+    "family.marriage-separation.label": {
+      "bg": "Режим на разделност",
+      "en": "Separate property"
+    },
+    "family.marry.description": {
+      "bg": "Съберете близките си и отпразнувайте решението да сте семейство.",
+      "en": "Gather those close to you and celebrate becoming a family."
+    },
+    "family.marry.label": {
+      "bg": "Вдигни сватба",
+      "en": "Get married"
+    },
+    "family.parenting-other.label": {
+      "bg": "Основно при другия родител",
+      "en": "Mainly with the other parent"
+    },
+    "family.parenting-player.label": {
+      "bg": "Основно при теб",
+      "en": "Mainly with you"
+    },
+    "family.parenting-shared.label": {
+      "bg": "Редувате грижите",
+      "en": "Care across both homes"
+    },
+    "family.rebuild-trust.label": {
+      "bg": "Възстанови доверието",
+      "en": "Rebuild trust with your ex"
+    },
+    "family.rekindle.description": {
+      "bg": "Предложи да започнете да се виждате отново.",
+      "en": "Ask if you can start seeing each other again."
+    },
+    "family.rekindle.label": {
+      "bg": "Дайте си втори шанс",
+      "en": "Give it another chance"
+    },
+    "family.separate-mutually.label": {
+      "bg": "Разделете се приятелски",
+      "en": "Part as friends"
+    },
+    "family.separate.label": {
+      "bg": "Раздели се",
+      "en": "Break up"
+    },
+    "family.time-together.description": {
+      "bg": "Отделете време за среща и разговор.",
+      "en": "Make time for a date and a conversation."
+    },
+    "family.time-together.label": {
+      "bg": "Прекарайте време заедно",
+      "en": "Spend time together"
+    },
+    "family.tinder.description": {
+      "bg": "Разгледай профили и уговори среща, ако интересът е взаимен.",
+      "en": "Browse profiles and arrange a date if the interest is mutual."
+    },
+    "family.tinder.label": {
+      "bg": "Намери съвпадение в Tinder",
+      "en": "Find a Tinder match"
+    }
+  }
+}

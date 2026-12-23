@@ -4,6 +4,7 @@ import { cityCulture } from "./cityCulture.ts";
 import type { GameState, Memory, Text } from "./engine.ts";
 import { lifeDraw } from "./mortality.ts";
 import { isKnownPerson, personAge, personName, type PeopleId } from "./peopleIdentity.ts";
+import { getContentModule } from "./content/modules.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 type Episode = readonly [id: string, bg: string, en: string];
@@ -206,6 +207,7 @@ const littleQuietLines = [
 ];
 
 export function quietYear(seed: number, age: number): Text {
-  const pool = age < 5 ? littleQuietLines : quietLines;
+  const lines = getContentModule("journal", "journal")?.quietYears;
+  const pool = age < 5 ? lines?.early ?? littleQuietLines : lines?.later ?? quietLines;
   return pool[Math.floor(lifeDraw(seed, age, 0xc6c897b1) * pool.length)];
 }

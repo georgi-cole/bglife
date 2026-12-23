@@ -6,6 +6,7 @@ import { limit, pathRoll, type PathAction, type PathResult } from "./pathActions
 import { pathText as t } from "./pathCatalog.ts";
 import { politicalEmploymentBlock } from "./politicalOffice.ts";
 import { promotionScenarios, workScenarios, workTrack, type WorkContactId, type WorkEffect } from "./workplaceContent.ts";
+import { moduleText } from "./content/modules.ts";
 import { hasWorkSample, workplaceTitle, workGrowthFor, workGrowthTitle, type WorkGrowth } from "./workplaceGrowth.ts";
 
 export type WorkplaceProgress = {
@@ -187,9 +188,12 @@ export function workplaceView(s: GameState) {
   const place = workplaceContext(s);
   if (!place) return null;
   const contractActions = currentJobActions(s, place.work);
+  const key = `${place.contract.city}.${place.job.id}`;
+  const title = moduleText("work", `${key}.title`, place.job.title);
   return {
     ...place,
-    title: workplaceTitle(place.job, place.contract),
+    title: workplaceTitle({ ...place.job, title }, place.contract),
+    employer: moduleText("work", `${key}.employer`, place.job.employer),
     growth: growthView(s, place),
     tasks: place.track.tasks.map((task, i): PathAction<EmploymentState> => ({
       id: place.key + ".task." + i, label: task.label, run: () => applyWorkEffect(place, task, task.outcome),
@@ -264,8 +268,11 @@ function decisionFor(s: GameState, place: Workplace) {
       note: t("", ""), silent: true }),
   });
   return {
-    actions, dismiss, key, title: scenario.title, situation: scenario.situation, employer: place.job.employer,
-    choices: scenario.choices.map(choice => ({ id: key + "." + choice.id, label: choice.label })),
+    actions, dismiss, key, employer: moduleText("work", `${place.contract.city}.${place.job.id}.employer`, place.job.employer),
+    title: moduleText("workplace", `${scenario.id}.title`, scenario.title),
+    situation: moduleText("workplace", `${scenario.id}.situation`, scenario.situation),
+    choices: scenario.choices.map(choice => ({ id: key + "." + choice.id,
+      label: moduleText("workplace", `${scenario.id}.${choice.id}.label`, choice.label) })),
   };
 }
 

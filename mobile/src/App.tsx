@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ActivityIndicator, Alert, AppState, Platform, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -27,6 +27,7 @@ import { StoreProductScreen, StoreScreen } from "./StoreScreen";
 import { openSaveStore, type SaveStore } from "./saveStore";
 import { base, Button, darkGame, gameColor as color, labels, translation } from "./ui";
 import { CONTENT_REFRESH_INTERVAL, createContentClient } from "../../src/content/remoteClient.ts";
+import { contentModuleSnapshot, installContentModules, subscribeContentModules } from "../../src/content/modules.ts";
 import { installContentPacks, setContentHistory } from "../../src/content/runtime.ts";
 import { nativeContentStore } from "./contentStore";
 import { contentContextForLife } from "../../src/content/context.ts";
@@ -61,7 +62,8 @@ function GameApp({ storage }: { storage: SaveStore }) {
   const accountUser = useAccount();
   const [session, setSession] = useState(storage.session);
   const [contentLibrary] = useState(() => createContentClient({ store: nativeContentStore(), activate: installContentPacks,
-    sourceUrl: process.env.EXPO_PUBLIC_CONTENT_URL || undefined }));
+    activateModules: installContentModules, sourceUrl: process.env.EXPO_PUBLIC_CONTENT_URL || undefined }));
+  useSyncExternalStore(subscribeContentModules, contentModuleSnapshot);
   const [language, setLanguage] = useState(storage.language);
   const [notice, setNotice] = useState(storage.notice);
   const [saving, setSaving] = useState(false);

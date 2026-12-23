@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
 import type { GameState } from "./engine.ts";
 import type { Language } from "./session.ts";
-import { specialCareerIds, specialCareers } from "./specialCareerCatalog.ts";
+import { specialCareerIds } from "./specialCareerCatalog.ts";
+import { describeSpecialCareer } from "./careerCopy.ts";
 import { specialCareerView } from "./specialCareers.ts";
 import type { SpecialAction, SpecialCard, SpecialCareerId } from "./specialCareerTypes.ts";
 import { Icon, copy, money, type IconName } from "./ui.tsx";
@@ -46,7 +47,7 @@ export function SpecialCareerPanel({ s, l, renderActions, onEducation }: Props) 
     {!!progress?.careerReceipts && <div className="career-row"><span>{t("Хонорари и премии общо", "Fees and prizes to date")}</span><strong>{money(progress.careerReceipts, l)}</strong></div>}
     <div className="special-career-choices">
       {specialCareerIds.map(id => {
-        const item = specialCareers[id], locked = s.age < item.minAge;
+        const item = describeSpecialCareer(id), locked = s.age < item.minAge;
         return <button type="button" className="career-action-row" key={id} data-special-career={id} disabled={locked}
           onClick={() => { setActive(id); setShowAway(false); }}>
           <span className="special-career-icon"><Icon name={icons[id]} size={21}/></span>
@@ -56,7 +57,7 @@ export function SpecialCareerPanel({ s, l, renderActions, onEducation }: Props) 
       })}
     </div>
   </section>;
-  const item = specialCareers[active];
+  const item = describeSpecialCareer(active);
   const { cards } = specialCareerView(s, active);
   const here = cards.filter(card => !card.city || card.city === s.city || !card.fold);
   const away = cards.filter(card => card.city && card.city !== s.city && card.fold);

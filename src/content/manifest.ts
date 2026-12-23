@@ -1,5 +1,6 @@
 import { isCity, type City } from "../cities.ts";
 import { CONTENT_ENGINE_VERSION, MAX_PACK_BYTES, MAX_PACK_EVENTS, contentId } from "./schema.ts";
+import { parseModuleDescriptor, type ModuleDescriptor } from "./moduleSchema.ts";
 
 export const MAX_MANIFEST_BYTES = 4 * 1024 * 1024;
 export const MAX_ACTIVE_BYTES = 4 * 1024 * 1024;
@@ -15,6 +16,7 @@ export type PackDescriptor = {
 export type ContentManifest = {
   schemaVersion: 1; catalogVersion: string; minEngineVersion: number; enabled: boolean;
   disabledEventIds: string[]; disabledFamilies: string[]; packs: PackDescriptor[];
+  modules?: ModuleDescriptor;
   counts?: Record<string, unknown>;
 };
 export type ContentContext = { age: number; city: City; seed: number; pinnedPackIds?: string[] };
@@ -26,6 +28,7 @@ export function parseContentManifest(value: unknown): ContentManifest | null {
   if (!object(value) || value.schemaVersion !== 1 || !integer(value.minEngineVersion, 1, CONTENT_ENGINE_VERSION)
     || typeof value.catalogVersion !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/.test(value.catalogVersion)
     || typeof value.enabled !== "boolean" || !ids(value.disabledEventIds, 10_000) || !ids(value.disabledFamilies, 10_000)
+    || (value.modules !== undefined && !parseModuleDescriptor(value.modules))
     || !Array.isArray(value.packs) || value.packs.length > 10_000) return null;
   const seen = new Set<string>();
   for (const pack of value.packs) {

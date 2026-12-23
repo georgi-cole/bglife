@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-gym",
+  "kind": "copy",
+  "strings": {
+    "gym.crossfit.description": {
+      "bg": "Тренирай с група и се запознай с хората в залата.",
+      "en": "Train with a group and get to know people at the gym."
+    },
+    "gym.crossfit.label": {
+      "bg": "Отиди на CrossFit",
+      "en": "Try CrossFit"
+    },
+    "gym.hiit.description": {
+      "bg": "Запиши се за интензивна групова тренировка.",
+      "en": "Sign up for a high-intensity group session."
+    },
+    "gym.hiit.label": {
+      "bg": "Направи HIIT тренировка",
+      "en": "Do a HIIT session"
+    },
+    "gym.run.description": {
+      "bg": "Излез за спокойно бягане по маршрут близо до дома.",
+      "en": "Take an easy run along a route close to home."
+    },
+    "gym.run.label": {
+      "bg": "Отиди да тичаш",
+      "en": "Go for a run"
+    },
+    "gym.walk.description": {
+      "bg": "Раздвижи се със свое темпо.",
+      "en": "Get moving at your own pace."
+    },
+    "gym.walk.label": {
+      "bg": "Излез на разходка",
+      "en": "Go for a walk"
+    },
+    "gym.weights.description": {
+      "bg": "Посети залата за силова тренировка.",
+      "en": "Head to the gym for a strength session."
+    },
+    "gym.weights.label": {
+      "bg": "Тренирай с тежести",
+      "en": "Lift weights"
+    }
+  }
+}

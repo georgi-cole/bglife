@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-bank",
+  "kind": "copy",
+  "strings": {
+    "bank.deposit.description": {
+      "bg": "Прехвърляш 200 € от портфейла в спестовната сметка.",
+      "en": "Move €200 from your wallet into your savings account."
+    },
+    "bank.deposit.label": {
+      "bg": "Задели 200 €",
+      "en": "Save €200"
+    },
+    "bank.loan.description": {
+      "bg": "Получаваш 600 €. Вноските и лихвата влизат в годишния бюджет.",
+      "en": "Receive €600. Instalments and interest go into the annual budget."
+    },
+    "bank.loan.label": {
+      "bg": "Вземи личен заем",
+      "en": "Take a personal loan"
+    },
+    "bank.mortgage.description": {
+      "bg": "Купуваш малко жилище с 3 000 € самоучастие. Вноските по ипотеката влизат в годишния бюджет.",
+      "en": "Buy a small home with a €3,000 down payment. Mortgage payments count towards your annual budget."
+    },
+    "bank.mortgage.label": {
+      "bg": "Купи жилище с ипотека",
+      "en": "Buy a home with a mortgage"
+    },
+    "bank.open.description": {
+      "bg": "Получаваш сметка за спестявания и достъп до заемите в играта.",
+      "en": "Get a savings account and access to the game’s loans."
+    },
+    "bank.open.label": {
+      "bg": "Открий сметка",
+      "en": "Open a bank account"
+    },
+    "bank.pay-loan.description": {
+      "bg": "Плащаш до 200 € от главницата преди края на годината.",
+      "en": "Pay up to €200 of principal before the year closes."
+    },
+    "bank.pay-loan.label": {
+      "bg": "Внеси по личния заем",
+      "en": "Pay down the personal loan"
+    },
+    "bank.pay-mortgage.description": {
+      "bg": "До 500 € от портфейла отиват директно за ипотечната главница.",
+      "en": "Put up to €500 from your wallet directly towards the mortgage principal."
+    },
+    "bank.pay-mortgage.label": {
+      "bg": "Направи вноска по ипотеката",
+      "en": "Pay down the mortgage"
+    },
+    "bank.withdraw.description": {
+      "bg": "Връщаш до 200 € от сметката в портфейла.",
+      "en": "Move up to €200 from savings back to your wallet."
+    },
+    "bank.withdraw.label": {
+      "bg": "Изтегли от спестяванията",
+      "en": "Withdraw from savings"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-pets",
+  "kind": "copy",
+  "strings": {
+    "pets.adopt.description": {
+      "bg": "Подготви дома и бюджета си за нов любимец. Грижата за него влиза в годишните разходи.",
+      "en": "Prepare your home and budget for a pet. Its care becomes an annual expense."
+    },
+    "pets.adopt.label": {
+      "bg": "Осинови любимец от приют",
+      "en": "Adopt a shelter pet"
+    },
+    "pets.play.description": {
+      "bg": "Отдели време за движение и игра.",
+      "en": "Make time to move around and play together."
+    },
+    "pets.play.label": {
+      "bg": "Поиграй с любимеца си",
+      "en": "Play with your pet"
+    },
+    "pets.rescue.description": {
+      "bg": "Заведи намерената котка на преглед и я прибери, ако няма стопанин.",
+      "en": "Have a stray cat checked and take it home if no owner comes forward."
+    },
+    "pets.rescue.label": {
+      "bg": "Спаси бездомно животно",
+      "en": "Rescue a stray"
+    },
+    "pets.vet.description": {
+      "bg": "Направи профилактичен преглед на домашния си любимец.",
+      "en": "Book a routine checkup for your pet."
+    },
+    "pets.vet.label": {
+      "bg": "Заведи любимеца на ветеринар",
+      "en": "Take your pet to the vet"
+    }
+  }
+}

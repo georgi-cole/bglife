@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "premium-vampire",
+  "kind": "copy",
+  "strings": {
+    "action.vampire.awaken.legacy.label": {
+      "bg": "Отвори семейното писмо",
+      "en": "Open the family letter"
+    },
+    "action.vampire.awaken.stranger.label": {
+      "bg": "Приеми нощната покана",
+      "en": "Accept the night invitation"
+    },
+    "card": {
+      "bg": "Пробуди се в Трявна. Живей през вековете.",
+      "en": "Awaken in Tryavna. Live through the centuries."
+    },
+    "entrance": {
+      "bg": "Места → След полунощ или магазинът → Кръволак. Пробуждането е от 18 г. след твой избор.",
+      "en": "Places → After Midnight or Store → Kravolak. Choose to awaken at 18 or older."
+    },
+    "feature.1": {
+      "bg": "Два произхода, три развръзки и шанс да надживееш 250 години",
+      "en": "Two origins, three endings and a chance to live beyond 250"
+    },
+    "feature.2": {
+      "bg": "Кръвен глад, доброволни дарители и синтетична кръв",
+      "en": "Blood hunger, willing donors and synthetic blood"
+    },
+    "feature.3": {
+      "bg": "Убежища, ловци, нощни обети и решения с последици за семейството",
+      "en": "Safehouses, hunters, midnight oaths and choices that affect your family"
+    },
+    "name": {
+      "bg": "Кръволак",
+      "en": "Kravolak · The Undying"
+    },
+    "pitch": {
+      "bg": "В Трявна някой пази писмо с твоето име. Отвори го и започни вампирски живот, който може да продължи векове.",
+      "en": "Someone in Tryavna has a letter with your name on it. Open it and begin a vampire life that could last centuries."
+    },
+    "scene.first.label": {
+      "bg": "Използвай синтетичния запас",
+      "en": "Use the synthetic supply"
+    },
+    "scene.first.outcome": {
+      "bg": "Гладът намалява, без никой да идва в къщата. Остава ти една доза, а следващата доставка струва пари.",
+      "en": "Hunger falls without bringing anyone to the house. One ration remains, and the next delivery costs money."
+    },
+    "scene.prompt": {
+      "bg": "Писмото на баба ти те отвежда в убежище в Трявна. Гладът расте, а ловец разпитва съседите.",
+      "en": "Your grandmother’s letter leads you to a safehouse in Tryavna. Your hunger is growing and a hunter is questioning the neighbours."
+    },
+    "scene.second.label": {
+      "bg": "Помоли доверен дарител",
+      "en": "Ask a trusted donor"
+    },
+    "scene.second.outcome": {
+      "bg": "Дарителят се съгласява и гладът спада повече. Съсед разпознава госта. Ловецът получава нова следа.",
+      "en": "The donor agrees and hunger falls further. A neighbour recognizes your visitor, giving the hunter a new lead."
+    }
+  }
+}

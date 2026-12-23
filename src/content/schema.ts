@@ -1,16 +1,24 @@
 import { isCity, type City } from "../cities.ts";
 import type { Text } from "../engine.ts";
 import type { StatDelta } from "../lifeStats.ts";
+import { gameplayPacks } from "../premiumModel.ts";
 import { workTrackIds, type TrackId } from "../workplaceContent.ts";
+import { validContentText } from "./text.ts";
+
+export { validContentText } from "./text.ts";
 
 /** Data only. New operations require a reviewed app release, never downloaded code. */
-export const CONTENT_ENGINE_VERSION = 2;
+export const CONTENT_ENGINE_VERSION = 3;
 export const MAX_PACK_EVENTS = 250;
 export const MAX_PACK_BYTES = 512 * 1024;
 export type ContentEffect = { cash?: number; stats?: StatDelta; bond?: number; flags?: string[] };
 export type ContentChoice = { id: string; label: Text; result: Text; effect?: ContentEffect };
+export const storyModules = ["family", "pregnancy", "fertility", "adoption", "health", "bank", "assets", "pets", "social", "legacy",
+  "justice", "acting", "athlete", "creator", "politics", ...gameplayPacks.map(pack => `premium-${pack}` as const)] as const;
+export type StoryModule = typeof storyModules[number];
 export type ContentConditions = {
   cities?: City[];
+  module?: StoryModule;
   employment?: "employed" | "unemployed" | "retired";
   workTracks?: TrackId[];
   schooling?: "school" | "university" | "none";
@@ -53,10 +61,6 @@ const optional = (value: unknown, check: (value: unknown) => boolean) => value =
 const list = (value: unknown, check: (value: unknown) => boolean, max = 16): value is unknown[] => Array.isArray(value) && value.length <= max && value.every(check);
 const oneOf = (value: unknown, values: readonly unknown[]) => values.includes(value);
 const flags = (value: unknown) => list(value, flag => typeof flag === "string" && /^content\.[a-z][a-z0-9.-]{0,62}$/.test(flag));
-export const validContentText = (value: unknown, maximum = 2400): value is Text => obj(value) && keys(value, ["bg", "en"])
-  && typeof value.bg === "string" && value.bg.trim().length > 0 && value.bg.length <= maximum
-  && typeof value.en === "string" && value.en.trim().length > 0 && value.en.length <= maximum
-  && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value.bg + value.en);
 export const validContentEffect = (value: unknown): value is ContentEffect => obj(value)
   && keys(value, ["cash", "stats", "bond", "flags"])
   && optional(value.cash, v => integer(v, -500_000, 500_000))
@@ -69,8 +73,9 @@ export const validContentChoice = (value: unknown): value is ContentChoice => ob
   && validContentText(value.label, 240) && validContentText(value.result)
   && optional(value.effect, validContentEffect);
 export const validContentConditions = (value: unknown): value is ContentConditions => obj(value)
-  && keys(value, ["cities", "employment", "workTracks", "schooling", "relationship", "children", "minCash", "maxCash", "flags", "without"])
+  && keys(value, ["cities", "module", "employment", "workTracks", "schooling", "relationship", "children", "minCash", "maxCash", "flags", "without"])
   && optional(value.cities, v => list(v, isCity, 29) && v.length > 0)
+  && optional(value.module, v => oneOf(v, storyModules))
   && optional(value.employment, v => oneOf(v, ["employed", "unemployed", "retired"]))
   && optional(value.workTracks, v => list(v, id => oneOf(id, workTrackIds), workTrackIds.length)
     && v.length > 0 && new Set(v).size === v.length)

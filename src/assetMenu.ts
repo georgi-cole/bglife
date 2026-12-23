@@ -9,6 +9,7 @@ import { mortgageQuote, mortgageYear } from "./lifeEconomy.ts";
 import { pathBudget } from "./lifePath.ts";
 import { maternityPay } from "./maternity.ts";
 import { personName } from "./peopleIdentity.ts";
+import { moduleText } from "./content/modules.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 
@@ -162,7 +163,8 @@ function ownershipData(s: GameState, id: OwnedAsset, title: Text): AssetPageData
     isHome ? "asset.home.sell" : "asset.sell." + id];
   return {
     title, summary: { label: valuation, value: owned.value }, condition: owned.condition, status,
-    note: isHome ? cities[s.lifeSystems.bank.homeCity ?? "tryavna"].name : goods[id].description,
+    note: isHome ? cities[s.lifeSystems.bank.homeCity ?? "tryavna"].name
+      : moduleText("property", `goods.${id}.description`, goods[id].description),
     groups: [{ fields }], actions: actions(s, ids),
     rows: !pledge && !debt && !s.finished && transferRecipients(s, id).length ? [{
       label: t("Прехвърли на човек", "Transfer to someone"), icon: "people", page: { kind: "recipients", item: id },
@@ -248,7 +250,8 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
       return ownershipData(s, "home", ownedAssetDetails(s, "home")?.title ?? sections["real-estate"]);
     case "realtor":
       return { title: sections.realtor, note: cities[s.city].name, rows: houseIds.map(listing => ({
-        label: houseListings[listing].title, icon: "home", value: listingPrice(s.city, listing), page: { kind: "house-offer", listing },
+        label: moduleText("property", `houses.${listing}.title`, houseListings[listing].title),
+        icon: "home", value: listingPrice(s.city, listing), page: { kind: "house-offer", listing },
       })) };
     case "house-offer": {
       const price = listingPrice(s.city, page.listing);
@@ -256,7 +259,8 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
       const bought = bank.ownsHome && bank.homeCity === s.city && assets.home?.listing === page.listing;
       const quote = mortgageQuote(price);
       return {
-        title: offer.title, condition: offer.condition, note: offer.description,
+        title: moduleText("property", `houses.${page.listing}.title`, offer.title), condition: offer.condition,
+        note: moduleText("property", `houses.${page.listing}.description`, offer.description),
         summary: { label: priceLabel, value: price },
         groups: bought ? undefined : [{ fields: [
           { label: t("Самоучастие", "Down payment"), value: quote.downPayment },
@@ -280,7 +284,7 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
       return {
         title: offer ? shop.title : shop.collection,
         rows: items.map(id => ({
-          label: goods[id].title, icon: shopIcons[page.shop],
+          label: moduleText("property", `goods.${id}.title`, goods[id].title), icon: shopIcons[page.shop],
           value: offer ? goods[id].price : ownedAssetDetails(s, id)?.value,
           hint: assets.goods[id]?.pledge ? t("Заложено", "Pledged") : undefined,
           page: { kind: "good", good: id, offer },
@@ -291,10 +295,11 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
     }
     case "good": {
       const good = goods[page.good];
-      if (!page.offer) return ownershipData(s, page.good, good.title);
+      const title = moduleText("property", `goods.${page.good}.title`, good.title);
+      if (!page.offer) return ownershipData(s, page.good, title);
       const owned = assets.goods[page.good];
       return {
-        title: good.title, note: good.description, condition: good.condition ?? 100,
+        title, note: moduleText("property", `goods.${page.good}.description`, good.description), condition: good.condition ?? 100,
         summary: { label: priceLabel, value: good.price },
         rows: owned ? [{
           label: t("Виж в притежанията", "View in your belongings"), icon: shopIcons[good.shop], page: assetOwnedPage(page.good),

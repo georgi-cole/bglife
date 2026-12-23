@@ -6,7 +6,7 @@ import type { GameState, Memory } from "./engine.ts";
 import { getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, wardrobeComparison } from "./premiumLooks.ts";
 import { wardrobeItemsFor, type HairLengthFilter, type WardrobeSlot } from "./premiumWardrobe.ts";
 import { WardrobeFilters } from "./WardrobeFilters.tsx";
-import { premiumView } from "./premiumGameplay.ts";
+import { premiumDisplayView } from "./premiumGameplay.ts";
 import { politicalActionSections } from "./politicalConnections.ts";
 import { archiveLifeSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, vipSlots, type VipSlot } from "./premiumLives.ts";
 import { findStoreProduct } from "./premiumStore.ts";
@@ -112,7 +112,7 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
   const wardrobe = definition?.category === "wardrobe" ? definition : undefined;
   const [slot, setSlot] = useState<WardrobeSlot>("hair");
   const [length, setLength] = useState<HairLengthFilter>("all");
-  const { actions, facts } = premiumView(life, product);
+  const { actions, facts } = premiumDisplayView(life, product);
   const pieceIds = wardrobe && new Set(wardrobeItemsFor(wardrobe.presentation, slot, length).map(piece => piece.id as string));
   const visibleActions = pieceIds ? actions.filter(action => pieceIds.has(action.id)) : actions;
   const [selected, setSelected] = useState<string | undefined>(initialAction);

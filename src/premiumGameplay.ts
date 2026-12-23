@@ -14,6 +14,7 @@ import type { GameplayPack, PremiumAgendaEvent, PremiumRules, PremiumProduct, Pr
 import type { PeopleId } from "./peopleIdentity.ts";
 import { agendaExpiries, ordinaryAgenda, orderAgenda } from "./premiumAgenda.ts";
 import { canEnterAuthoredEvent, familyOriginEvents } from "./premiumEventCatalog.ts";
+import { getContentModule, moduleText } from "./content/modules.ts";
 
 const text = (bg: string, en: string): Text => ({ bg, en });
 const restriction = text("Този публичен мандат ограничава новите търговски договори.", "This public office restricts new commercial contracts.");
@@ -65,6 +66,16 @@ export function premiumView(life: GameState, product: PremiumProduct, rules: Pre
     const cause = held.find(event => event.action === action.id)?.heldTitle;
     return !cause ? action : { ...action, disabled: text("Първо приключи „" + cause.bg + "“.", "Resolve “" + cause.en + "” first.") };
   }) };
+}
+
+export function premiumDisplayView(life: GameState, product: PremiumProduct): PremiumView {
+  const view = premiumView(life, product);
+  const moduleId = "premium-" + product;
+  if (!getContentModule(moduleId, "copy")) return view;
+  return { ...view, actions: view.actions.map(action => ({
+    ...action,
+    label: moduleText(moduleId, `action.${action.id}.label`, action.label),
+  })) };
 }
 
 function routePremiumView(life: GameState, product: PremiumProduct, rules: PremiumRules): PremiumView {

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "premium-creator",
+  "kind": "copy",
+  "strings": {
+    "action.open.community.label": {
+      "bg": "Общност и публикации",
+      "en": "Community posts"
+    },
+    "action.open.long.label": {
+      "bg": "Дълги видеа",
+      "en": "Long videos"
+    },
+    "action.open.short.label": {
+      "bg": "Кратки видеа",
+      "en": "Short videos"
+    },
+    "card": {
+      "bg": "Изгради публика и сключвай сделки с марки.",
+      "en": "Build an audience and sign brand deals."
+    },
+    "entrance": {
+      "bg": "Кариера → Специални → Инфлуенсър. От 14 г. можеш да развиваш канал. Платените сделки в играта започват от 18 г.",
+      "en": "Career → Special → Influencer. Build a channel from age 14. In-game paid deals begin at 18."
+    },
+    "feature.1": {
+      "bg": "Канали за кратко видео, дълги формати и общност",
+      "en": "Channels for short video, long-form content and community"
+    },
+    "feature.2": {
+      "bg": "Съдържателен календар, колаборации и договори с марки",
+      "en": "Content calendar, collaborations and brand contracts"
+    },
+    "feature.3": {
+      "bg": "Доходи, авторски претенции и решения при публична криза",
+      "en": "Income, copyright claims and public crisis decisions"
+    },
+    "name": {
+      "bg": "Инфлуенсър",
+      "en": "Influencer"
+    },
+    "pitch": {
+      "bg": "Започни с един клип. Изгради аудитория, избирай с кого работиш и превърни канала си в професия.",
+      "en": "Start with one video. Build an audience, choose your partners and turn a channel into a career."
+    },
+    "scene.first.label": {
+      "bg": "Договори по-кратък срок",
+      "en": "Negotiate a shorter term"
+    },
+    "scene.first.outcome": {
+      "bg": "Сделката пада на €620 с ясно обозначено партньорство. След месец можеш да приемеш предложение от друга марка.",
+      "en": "You agree to a disclosed €620 partnership. After one month, you can work with another brand."
+    },
+    "scene.prompt": {
+      "bg": "След популярен клип местна марка предлага €800 за видео. Иска изключителност за три месеца.",
+      "en": "After a popular video, a local brand offers €800 for a post and asks for three months of exclusivity."
+    },
+    "scene.second.label": {
+      "bg": "Откажи сделката",
+      "en": "Turn down the deal"
+    },
+    "scene.second.outcome": {
+      "bg": "Приходът отпада. Запазваш свобода за темата и използваш мястото в календара за съвместен клип.",
+      "en": "You give up the fee. You keep editorial control and use the calendar slot for a collaboration."
+    }
+  }
+}

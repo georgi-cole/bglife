@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-aesthetics",
+  "kind": "copy",
+  "strings": {
+    "aesthetics.augmentation.description": {
+      "bg": "Уговори консултация, операция и период за възстановяване.",
+      "en": "Plan for a consultation, surgery and time to recover."
+    },
+    "aesthetics.augmentation.label": {
+      "bg": "Направи си операция за уголемяване на бюста",
+      "en": "Get breast augmentation"
+    },
+    "aesthetics.barber.description": {
+      "bg": "Поискай къса прическа и оформяне.",
+      "en": "Ask for a short cut and a clean-up."
+    },
+    "aesthetics.barber.label": {
+      "bg": "Отиди в барбър салон",
+      "en": "Visit a barber"
+    },
+    "aesthetics.botox.description": {
+      "bg": "Обсъди естетична процедура в клиника и отдели време за възстановяване.",
+      "en": "Discuss a cosmetic procedure at a clinic and leave time to recover."
+    },
+    "aesthetics.botox.label": {
+      "bg": "Постави си ботокс",
+      "en": "Get Botox"
+    },
+    "aesthetics.facial.description": {
+      "bg": "Посети козметичен салон за грижа за лицето.",
+      "en": "Visit a salon for a facial treatment."
+    },
+    "aesthetics.facial.label": {
+      "bg": "Направи си терапия за лице",
+      "en": "Get a facial"
+    },
+    "aesthetics.filler.description": {
+      "bg": "Уговори естетична процедура и планирай възстановяването си.",
+      "en": "Book a cosmetic procedure and plan for recovery."
+    },
+    "aesthetics.filler.label": {
+      "bg": "Постави си филър",
+      "en": "Get filler"
+    },
+    "aesthetics.hair.description": {
+      "bg": "Освежи прическата и естествения си цвят.",
+      "en": "Refresh your hairstyle and natural color."
+    },
+    "aesthetics.hair.label": {
+      "bg": "Отиди на фризьор",
+      "en": "Get your hair done"
+    },
+    "aesthetics.liposuction.description": {
+      "bg": "Планирай операция и отдели време и пари за възстановяване.",
+      "en": "Plan the surgery and set aside time and money for recovery."
+    },
+    "aesthetics.liposuction.label": {
+      "bg": "Направи си липосукция",
+      "en": "Get liposuction"
+    },
+    "aesthetics.makeup.description": {
+      "bg": "Направи пробен грим за снимки или повод.",
+      "en": "Try a make-up look for photos or an occasion."
+    },
+    "aesthetics.makeup.label": {
+      "bg": "Пробвай професионален грим",
+      "en": "Try professional make-up"
+    },
+    "aesthetics.massage.description": {
+      "bg": "Запази час за релаксиращ масаж.",
+      "en": "Book a relaxing massage."
+    },
+    "aesthetics.massage.label": {
+      "bg": "Отиди на масаж",
+      "en": "Get a massage"
+    },
+    "aesthetics.nails.description": {
+      "bg": "Избери цвят и запази час в салона.",
+      "en": "Choose a colour and book a salon appointment."
+    },
+    "aesthetics.nails.label": {
+      "bg": "Направи си маникюр и педикюр",
+      "en": "Get a manicure and pedicure"
+    }
+  }
+}

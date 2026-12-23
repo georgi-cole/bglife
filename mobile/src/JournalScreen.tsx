@@ -22,7 +22,7 @@ import { careerJournalDecision, childhoodDecision, cityDecision, familyDecision,
 import { familyActivityLine, isJournalMilestone, journalLine } from "../../src/journalCopy.ts";
 import { presentJournalYear } from "../../src/journalPresentation.ts";
 import { contactNewsCopy } from "../../src/contactNewsCopy.ts";
-import { nationalNews } from "../../src/nationalNews.ts";
+import { nationalBulletins } from "../../src/nationalNews.ts";
 import { quietYear } from "../../src/everydayEvents.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { DecisionModal } from "./DecisionModal";
@@ -68,7 +68,7 @@ function YearCard({ life, year, language, current, opportunities, onDecision, on
   const [budgetOpen, setBudgetOpen] = useState(false);
   const { featured, entries, routine } = presentJournalYear(year.entries);
   const budget = year.entries.find(entry => entry.kind === "year");
-  const bulletin = nationalNews(life.seed, year.age);
+  const bulletins = nationalBulletins(life.seed, year.age, current);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const yearHeading = darkJournal
     ? t(year.age + (year.age === 1 ? " година" : " години"), "Age " + year.age)
@@ -117,13 +117,15 @@ function YearCard({ life, year, language, current, opportunities, onDecision, on
     {featured && renderEntry(featured, -1)}
     {entries.map((entry, index) => entry === featured ? null : renderEntry(entry, index))}
     {darkJournal && entries.length === 0 && <Text style={[styles.timelineText, styles.timelineDetail]}>{quietYear(life.seed, year.age)[language]}</Text>}
-    {bulletin && <View style={styles.bulletin} testID={"national-news-" + year.age}>
+    {bulletins.length > 0 && <View style={styles.bulletin} testID={"national-news-" + year.age}>
       <View style={styles.bulletinTop}>
         <LifeIcon name="journal" size={16} tint={darkJournal ? "#E3B18D" : "#81512E"} />
         <Text style={styles.bulletinLabel}>{t("Национални новини", "National news")}</Text>
       </View>
-      <Text style={styles.bulletinHeadline}>{bulletin.headline[language]}</Text>
-      <Text style={styles.bulletinCategory}>{bulletin.category[language]}</Text>
+      {bulletins.map(bulletin => <View key={bulletin.id}>
+        <Text style={styles.bulletinHeadline}>{bulletin.headline[language]}</Text>
+        <Text style={styles.bulletinCategory}>{bulletin.category[language]}</Text>
+      </View>)}
     </View>}
     {routine.length > 0 && <>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: updatesOpen }}

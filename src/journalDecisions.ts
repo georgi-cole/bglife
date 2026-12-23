@@ -12,6 +12,7 @@ import { politicalOfficeDecision } from "./politicalOffice.ts";
 import { getSpecialDecision, type CareerDecision } from "./specialCareers.ts";
 import { getWorkDecision } from "./workplace.ts";
 import { getChoices, getCityOpportunity, getScene, hasPendingStoryDecision, type GameState, type Option, type Text } from "./engine.ts";
+import { moduleText } from "./content/modules.ts";
 
 type DecisionOption = Pick<Option, "id" | "label" | "effect">;
 
@@ -31,8 +32,11 @@ export function storyDecision(life: GameState): JournalDecision | null {
   const scene = getScene(life);
   return scene && {
     id: scene.id, key: [life.seed, life.age, scene.id].join("-"),
-    kind: "story", title: scene.title, body: scene.body,
-    options: getChoices(life).map(option => ({ option, blocked: false })),
+    kind: "story", title: moduleText("chapter-stories", `${scene.id}.title`, scene.title),
+    body: moduleText("chapter-stories", `${scene.id}.body`, scene.body),
+    options: getChoices(life).map(option => ({ blocked: false, option: {
+      ...option, label: moduleText("chapter-stories", `${scene.id}.${option.id}.label`, option.label),
+    } })),
   };
 }
 
@@ -41,10 +45,17 @@ export function cityDecision(life: GameState): JournalDecision | null {
   if (!opportunity) return null;
   const { entry, options } = opportunity;
   const roll = entry.cityEvent;
+  const editorial = roll && roll.id !== "day-trip";
+  const copy = (key: string, fallback: Text) => moduleText("city-situations", `${entry.city}.${key}`,
+    moduleText("shared-situations", key, fallback));
   return {
     id: entry.id, key: [life.seed, life.age, entry.id].join("-"),
-    kind: entry.id.startsWith("remote-content.") ? "content" : "city", title: entry.title, body: entry.text,
-    options: options.map(row => ({ ...row, ...(row.blocked && { blockedReason: {
+    kind: entry.id.startsWith("remote-content.") ? "content" : "city",
+    title: editorial ? copy(`${roll.id}.title`, entry.title) : entry.title,
+    body: editorial ? copy(`${roll.id}.body`, entry.text) : entry.text,
+    options: options.map(({ option, ...row }) => ({ ...row, option: editorial ? {
+      ...option, label: copy(`${roll.id}.${option.id.slice(entry.id.length + 1)}.label`, option.label),
+    } : option, ...(row.blocked && { blockedReason: {
       bg: "Нямаш достатъчно средства.", en: "You don’t have enough money.",
     } }) })),
     date: roll ? { bg: cityWeatherDate(roll, "bg"), en: cityWeatherDate(roll, "en") } : undefined,
@@ -93,8 +104,11 @@ export function childhoodDecision(life: GameState): JournalDecision | null {
   const { entry, choices } = scene;
   return {
     id: entry.id, key: [life.seed, life.age, entry.id].join("-"), kind: "childhood",
-    title: entry.title, body: entry.text, context: cities[entry.city].name,
-    options: choices.map(option => ({ option, blocked: false })),
+    title: moduleText("childhood-decisions", `${entry.id}.title`, entry.title),
+    body: moduleText("childhood-decisions", `${entry.id}.body`, entry.text), context: cities[entry.city].name,
+    options: choices.map(option => ({ blocked: false, option: {
+      ...option, label: moduleText("childhood-decisions", `${option.id}.label`, option.label),
+    } })),
   };
 }
 

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-hospital",
+  "kind": "copy",
+  "strings": {
+    "care.hospital.dental.description": {
+      "bg": "Посети стоматолог за профилактика.",
+      "en": "Go to the dentist for a routine exam."
+    },
+    "care.hospital.dental.label": {
+      "bg": "Стоматологичен преглед",
+      "en": "Dental checkup"
+    },
+    "care.hospital.gp.description": {
+      "bg": "Обсъди състоянието си и избери къде да отидеш на преглед.",
+      "en": "Discuss how you are feeling and where to go for an appointment."
+    },
+    "care.hospital.gp.label": {
+      "bg": "Обади се на личния лекар",
+      "en": "Call your GP"
+    },
+    "care.hospital.massage.description": {
+      "bg": "Запази час за почивка и отпускане.",
+      "en": "Book a session to unwind."
+    },
+    "care.hospital.massage.label": {
+      "bg": "Масаж за отпускане",
+      "en": "Relaxation massage"
+    },
+    "care.hospital.psychology.description": {
+      "bg": "Отдели време за разговор за настроение, навици или стрес.",
+      "en": "Make time to talk about mood, habits or stress."
+    },
+    "care.hospital.psychology.label": {
+      "bg": "Психолог",
+      "en": "Psychologist"
+    },
+    "care.hospital.relax.description": {
+      "bg": "Отдели спокойно време за разтоварване.",
+      "en": "Take some quiet time to unwind."
+    },
+    "care.hospital.relax.label": {
+      "bg": "Занимание за отпускане",
+      "en": "Guided relaxation"
+    },
+    "care.hospital.vision-check.description": {
+      "bg": "Провери зрението си в очния кабинет.",
+      "en": "Have your vision checked at the eye clinic."
+    },
+    "care.hospital.vision-check.label": {
+      "bg": "Профилактичен очен преглед",
+      "en": "Routine eye exam"
+    },
+    "hospital.clinic.description": {
+      "bg": "Отиди на преглед за неспешен здравословен проблем.",
+      "en": "Get checked for a non-emergency health issue."
+    },
+    "hospital.clinic.label": {
+      "bg": "Отиди в поликлиниката",
+      "en": "Visit the clinic"
+    },
+    "hospital.emergency.description": {
+      "bg": "Потърси спешна помощ при сериозен инцидент в играта.",
+      "en": "Get emergency help when a serious incident occurs in the game."
+    },
+    "hospital.emergency.label": {
+      "bg": "Обади се на 112",
+      "en": "Call 112"
+    },
+    "hospital.eyes.description": {
+      "bg": "Запази час за очен преглед.",
+      "en": "Make an appointment for an eye exam."
+    },
+    "hospital.eyes.label": {
+      "bg": "Провери зрението си",
+      "en": "Get an eye exam"
+    },
+    "hospital.family-support.label": {
+      "bg": "Обади се на близък",
+      "en": "Call someone close"
+    },
+    "hospital.gp.description": {
+      "bg": "Обсъди как се чувстваш и уговори преглед при нужда.",
+      "en": "Talk about how you have been feeling and arrange a check-up if needed."
+    },
+    "hospital.gp.label": {
+      "bg": "Обади се на личния лекар",
+      "en": "Call your GP"
+    },
+    "hospital.psychiatrist.description": {
+      "bg": "Запази консултация, ако стресът пречи на ежедневието ти.",
+      "en": "Book a consultation if stress is getting in the way of everyday life."
+    },
+    "hospital.psychiatrist.label": {
+      "bg": "Посети психиатър",
+      "en": "Visit a psychiatrist"
+    },
+    "hospital.therapy.description": {
+      "bg": "Отдели време за разговор за стреса и настроението.",
+      "en": "Make time to talk about stress and how you have been feeling."
+    },
+    "hospital.therapy.label": {
+      "bg": "Срещни се с психолог",
+      "en": "See a psychologist"
+    }
+  }
+}

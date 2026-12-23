@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "workplace",
+  "kind": "copy",
+  "strings": {
+    "cafe-shortage.first.label": {
+      "bg": "Предложи наличната алтернатива",
+      "en": "Offer an alternative from stock"
+    },
+    "cafe-shortage.second.label": {
+      "bg": "Уреди доставка с колега",
+      "en": "Arrange a delivery with a coworker"
+    },
+    "cafe-shortage.situation": {
+      "bg": "В сутрешния наплив свършва любимото кафе на редовните клиенти.",
+      "en": "During the morning rush, you run out of the regulars’ favourite coffee."
+    },
+    "cafe-shortage.title": {
+      "bg": "Кафе без кафе",
+      "en": "Out of the house blend"
+    },
+    "cover-shift.first.label": {
+      "bg": "Поеми смяната за 60 €",
+      "en": "Cover the shift for €60"
+    },
+    "cover-shift.second.label": {
+      "bg": "Запази свободния си ден",
+      "en": "Keep your day off"
+    },
+    "cover-shift.situation": {
+      "bg": "Колега отсъства, а ръководителят търси човек за допълнителна платена смяна.",
+      "en": "A coworker is away, and the manager needs someone to cover an extra paid shift."
+    },
+    "cover-shift.title": {
+      "bg": "Смяна в последния момент",
+      "en": "A last-minute shift"
+    },
+    "craft-order.first.label": {
+      "bg": "Предложи промяна с нов срок",
+      "en": "Offer a change with a new deadline"
+    },
+    "craft-order.second.label": {
+      "bg": "Довърши с помощ от ателието",
+      "en": "Finish it with the studio team"
+    },
+    "craft-order.situation": {
+      "bg": "Клиент иска промяна по поръчката в деня преди предаване.",
+      "en": "A customer asks for a design change the day before delivery."
+    },
+    "craft-order.title": {
+      "bg": "Поръчка за вчера",
+      "en": "A rush order"
+    },
+    "credit.first.label": {
+      "bg": "Отдай заслуженото на колегата",
+      "en": "Give your coworker credit"
+    },
+    "credit.second.label": {
+      "bg": "Приеми похвалата",
+      "en": "Accept the praise"
+    },
+    "credit.situation": {
+      "bg": "Ръководителят хвали твоя принос, а идеята всъщност е на колега от екипа.",
+      "en": "The manager praises you for an idea that came from someone else on the team."
+    },
+    "credit.title": {
+      "bg": "Чия беше идеята?",
+      "en": "Whose idea was it?"
+    },
+    "culture-visit.first.label": {
+      "bg": "Подготви кратка обиколка",
+      "en": "Put together a short tour"
+    },
+    "culture-visit.second.label": {
+      "bg": "Потърси свободно място с колега",
+      "en": "Look for an opening with a coworker"
+    },
+    "culture-visit.situation": {
+      "bg": "Учител води цял клас, но резервацията им е за следващата седмица.",
+      "en": "A teacher arrives with a whole class, but their booking is for next week."
+    },
+    "culture-visit.title": {
+      "bg": "Група без записване",
+      "en": "An unscheduled visit"
+    },
+    "health-handover.first.label": {
+      "bg": "Остани да помогнеш с графика",
+      "en": "Stay to help with the schedule"
+    },
+    "health-handover.second.label": {
+      "bg": "Поискай помощ от ръководителя",
+      "en": "Ask the lead for cover"
+    },
+    "health-handover.situation": {
+      "bg": "В края на смяната чакалнята е пълна. Колега се опитва да подреди приема сам.",
+      "en": "The waiting room is still full at closing time. A colleague is organising admissions alone."
+    },
+    "health-handover.title": {
+      "bg": "Натоварена смяна",
+      "en": "A packed shift"
+    },
+    "hospitality-booking.first.label": {
+      "bg": "Намери вариант на място",
+      "en": "Find room on site"
+    },
+    "hospitality-booking.second.label": {
+      "bg": "Уреди алтернатива наблизо",
+      "en": "Arrange a place nearby"
+    },
+    "hospitality-booking.situation": {
+      "bg": "Две групи са с една и съща резервация, а едната вече пристига.",
+      "en": "Two groups have the same booking, and one is already arriving."
+    },
+    "hospitality-booking.title": {
+      "bg": "Две резервации",
+      "en": "A double booking"
+    },
+    "industry-check.first.label": {
+      "bg": "Отдели партидата и провери причината",
+      "en": "Set the batch aside and review the cause"
+    },
+    "industry-check.second.label": {
+      "bg": "Премести поръчката към следващата партида",
+      "en": "Move the order to the next batch"
+    },
+    "industry-check.situation": {
+      "bg": "При проверка откриваш дефекти. Началникът пита как да наваксате поръчката.",
+      "en": "You find defects during a check. The supervisor asks how you can still make the order."
+    },
+    "industry-check.title": {
+      "bg": "Бракувана партида",
+      "en": "A failed batch check"
+    },
+    "logistics-delivery.first.label": {
+      "bg": "Премести я на следващия курс",
+      "en": "Rebook it for the next run"
+    },
+    "logistics-delivery.second.label": {
+      "bg": "Помогни на колегите да я подготвят",
+      "en": "Help the team get it ready"
+    },
+    "logistics-delivery.situation": {
+      "bg": "Една пратка още не е готова, а последният курс потегля след 20 минути.",
+      "en": "One shipment isn’t ready, and the last run leaves in 20 minutes."
+    },
+    "logistics-delivery.title": {
+      "bg": "Последният курс",
+      "en": "The last run"
+    },
+    "new-teammate.first.label": {
+      "bg": "Отдели време да помогнеш",
+      "en": "Make time to help"
+    },
+    "new-teammate.second.label": {
+      "bg": "Довърши задачата си навреме",
+      "en": "Finish your own assignment on time"
+    },
+    "new-teammate.situation": {
+      "bg": "Нов колега има нужда от помощ, а твоята задача е със срок до края на деня.",
+      "en": "A new coworker needs help, and your own assignment is due by the end of the day."
+    },
+    "new-teammate.title": {
+      "bg": "Първата седмица на новия колега",
+      "en": "Your new coworker’s first week"
+    },
+    "office-deadline.first.label": {
+      "bg": "Договори кой срок е с приоритет",
+      "en": "Agree on which deadline comes first"
+    },
+    "office-deadline.second.label": {
+      "bg": "Раздели задачата с колегата",
+      "en": "Split the work with your coworker"
+    },
+    "office-deadline.situation": {
+      "bg": "Две задачи са за днес. Колега казва, че ще успеете с едната, ако си разделите работата.",
+      "en": "Two tasks are due today. A coworker says you can finish one if you split the work."
+    },
+    "office-deadline.title": {
+      "bg": "Два срока наведнъж",
+      "en": "Two deadlines at once"
+    },
+    "qa-release.first.label": {
+      "bg": "Поискай да спрем пускането",
+      "en": "Ask to hold the release"
+    },
+    "qa-release.second.label": {
+      "bg": "Пусни само готовата част",
+      "en": "Release the unaffected features"
+    },
+    "qa-release.situation": {
+      "bg": "Час преди пускането намираш бъг, при който поръчките се дублират.",
+      "en": "An hour before release, you find a bug that duplicates orders."
+    },
+    "qa-release.title": {
+      "bg": "Бъг в петък",
+      "en": "A Friday bug"
+    },
+    "repeat-commission.first.label": {
+      "bg": "Поеми поръчката за 90 €",
+      "en": "Take the assignment for €90"
+    },
+    "repeat-commission.second.label": {
+      "bg": "Предай задачата на колега",
+      "en": "Hand the assignment to a coworker"
+    },
+    "repeat-commission.situation": {
+      "bg": "Заради предишната ти работа клиентът иска пак да се заемеш лично. Срокът е кратък. Можеш да поемеш допълнителната поръчка или да подготвиш колега да я довърши.",
+      "en": "A client asked for you after your earlier work. The turnaround is tight. You can take the extra assignment yourself or help a coworker finish it."
+    },
+    "repeat-commission.title": {
+      "bg": "Потърсиха те отново",
+      "en": "They asked for you again"
+    },
+    "retail-rush.first.label": {
+      "bg": "Организирай обслужването с колега",
+      "en": "Organise service with a coworker"
+    },
+    "retail-rush.second.label": {
+      "bg": "Извикай управителя",
+      "en": "Call the store manager"
+    },
+    "retail-rush.situation": {
+      "bg": "Точно преди обяд терминалът спира. От опашката вече питат дали има смисъл да чакат.",
+      "en": "Just before lunch the card terminal goes down. People are asking whether they should wait."
+    },
+    "retail-rush.title": {
+      "bg": "Опашка до входа",
+      "en": "The queue reaches the door"
+    },
+    "service-callback.first.label": {
+      "bg": "Поеми случая до край",
+      "en": "Own the case until it’s resolved"
+    },
+    "service-callback.second.label": {
+      "bg": "Организирай общ разговор с отдела",
+      "en": "Arrange a joint call with the other team"
+    },
+    "service-callback.situation": {
+      "bg": "Клиент звъни за трети път за същия проблем. Досега са го препращали между два отдела.",
+      "en": "A customer calls a third time about the same issue. Two departments have already passed them around."
+    },
+    "service-callback.title": {
+      "bg": "Трето обаждане",
+      "en": "The third call"
+    },
+    "software-outage.first.label": {
+      "bg": "Върни последната стабилна версия",
+      "en": "Restore the last stable version"
+    },
+    "software-outage.second.label": {
+      "bg": "Отстрани проблема с екипа",
+      "en": "Fix the issue with the team"
+    },
+    "software-outage.situation": {
+      "bg": "След обновяване клиентите не могат да влязат в профилите си. Колегите чакат решение.",
+      "en": "After an update, customers can’t sign in. The team is waiting for a decision."
+    },
+    "software-outage.title": {
+      "bg": "Понеделник без достъп",
+      "en": "Monday outage"
+    },
+    "the-colleague-leads.first.label": {
+      "bg": "Дай думата на колегата",
+      "en": "Let your coworker present"
+    },
+    "the-colleague-leads.second.label": {
+      "bg": "Подгответе общо представяне",
+      "en": "Present it together"
+    },
+    "the-colleague-leads.situation": {
+      "bg": "Колега, когото обучи, предлага промяна в начина на работа. На срещата очакват ти да говориш. Той вече е подготвил пример.",
+      "en": "Someone you trained has an idea for changing how the team works. Everyone expects you to speak at the meeting. Your coworker has already prepared an example."
+    },
+    "the-colleague-leads.title": {
+      "bg": "Колега поема инициативата",
+      "en": "A coworker takes the lead"
+    }
+  }
+}

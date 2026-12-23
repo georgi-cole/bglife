@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "university",
+  "kind": "copy",
+  "strings": {
+    "mu-medicine.institution": {
+      "bg": "Медицински университет – София",
+      "en": "Medical University of Sofia"
+    },
+    "mu-medicine.title": {
+      "bg": "Медицина",
+      "en": "Medicine"
+    },
+    "mu-nursing.institution": {
+      "bg": "Медицински университет – София",
+      "en": "Medical University of Sofia"
+    },
+    "mu-nursing.title": {
+      "bg": "Медицинска сестра",
+      "en": "Nursing"
+    },
+    "natfiz-acting.institution": {
+      "bg": "НАТФИЗ „Кръстьо Сарафов“",
+      "en": "Krastyo Sarafov National Academy for Theatre and Film Arts"
+    },
+    "natfiz-acting.title": {
+      "bg": "Актьорство за драматичен театър",
+      "en": "Acting for drama theatre"
+    },
+    "nbu-visual.institution": {
+      "bg": "Нов български университет",
+      "en": "New Bulgarian University"
+    },
+    "nbu-visual.title": {
+      "bg": "Визуални изкуства",
+      "en": "Visual arts"
+    },
+    "program-blagoevgrad-3.institution": {
+      "bg": "ЮЗУ „Неофит Рилски“",
+      "en": "South-West University"
+    },
+    "program-blagoevgrad-3.title": {
+      "bg": "Икономика",
+      "en": "Economics"
+    },
+    "program-blagoevgrad-4.institution": {
+      "bg": "Американски университет в България",
+      "en": "American University in Bulgaria"
+    },
+    "program-blagoevgrad-4.title": {
+      "bg": "Информатика",
+      "en": "Computer science"
+    },
+    "program-burgas-3.institution": {
+      "bg": "Бургаски държавен университет „Проф. д-р Асен Златаров“",
+      "en": "Burgas State University"
+    },
+    "program-burgas-3.title": {
+      "bg": "Инженерство",
+      "en": "Engineering"
+    },
+    "program-burgas-4.institution": {
+      "bg": "Бургаски свободен университет",
+      "en": "Burgas Free University"
+    },
+    "program-burgas-4.title": {
+      "bg": "Информатика",
+      "en": "Computer science"
+    },
+    "program-gabrovo-3.institution": {
+      "bg": "Технически университет – Габрово",
+      "en": "Technical University of Gabrovo"
+    },
+    "program-gabrovo-3.title": {
+      "bg": "Инженерство",
+      "en": "Engineering"
+    },
+    "program-haskovo-3.institution": {
+      "bg": "УНСС, Регионален център – Хасково",
+      "en": "University of National and World Economy, Haskovo Centre"
+    },
+    "program-haskovo-3.title": {
+      "bg": "Икономика",
+      "en": "Economics"
+    },
+    "program-kardzhali-3.institution": {
+      "bg": "ПУ „Паисий Хилендарски“, филиал „Любен Каравелов“",
+      "en": "University of Plovdiv, Lyuben Karavelov Branch"
+    },
+    "program-kardzhali-3.title": {
+      "bg": "Педагогика",
+      "en": "Education"
+    },
+    "program-pleven-3.institution": {
+      "bg": "Медицински университет – Плевен",
+      "en": "Medical University of Pleven"
+    },
+    "program-pleven-3.title": {
+      "bg": "Медицина",
+      "en": "Medicine"
+    },
+    "program-plovdiv-3.institution": {
+      "bg": "ПУ „Паисий Хилендарски“",
+      "en": "University of Plovdiv"
+    },
+    "program-plovdiv-3.title": {
+      "bg": "Информатика",
+      "en": "Computer science"
+    },
+    "program-plovdiv-4.institution": {
+      "bg": "Аграрен университет – Пловдив",
+      "en": "Agricultural University of Plovdiv"
+    },
+    "program-plovdiv-4.title": {
+      "bg": "Агрономство",
+      "en": "Agronomy"
+    },
+    "program-plovdiv-5.institution": {
+      "bg": "Медицински университет – Пловдив",
+      "en": "Medical University of Plovdiv"
+    },
+    "program-plovdiv-5.title": {
+      "bg": "Медицина",
+      "en": "Medicine"
+    },
+    "program-razgrad-3.institution": {
+      "bg": "Русенски университет, филиал Разград",
+      "en": "University of Ruse, Razgrad Branch"
+    },
+    "program-razgrad-3.title": {
+      "bg": "Биотехнологии",
+      "en": "Biotechnology"
+    },
+    "program-ruse-3.institution": {
+      "bg": "Русенски университет „Ангел Кънчев“",
+      "en": "University of Ruse"
+    },
+    "program-ruse-3.title": {
+      "bg": "Транспорт",
+      "en": "Transport"
+    },
+    "program-shumen-3.institution": {
+      "bg": "ШУ „Епископ Константин Преславски“",
+      "en": "Shumen University"
+    },
+    "program-shumen-3.title": {
+      "bg": "Педагогика",
+      "en": "Education"
+    },
+    "program-silistra-3.institution": {
+      "bg": "Русенски университет, филиал Силистра",
+      "en": "University of Ruse, Silistra Branch"
+    },
+    "program-silistra-3.title": {
+      "bg": "Педагогика",
+      "en": "Education"
+    },
+    "program-sliven-3.institution": {
+      "bg": "Технически университет – София, ИПФ Сливен",
+      "en": "Technical University of Sofia, Sliven Faculty"
+    },
+    "program-sliven-3.title": {
+      "bg": "Инженерство",
+      "en": "Engineering"
+    },
+    "program-smolyan-3.institution": {
+      "bg": "ПУ „Паисий Хилендарски“, филиал Смолян",
+      "en": "University of Plovdiv, Smolyan Branch"
+    },
+    "program-smolyan-3.title": {
+      "bg": "Педагогика",
+      "en": "Education"
+    },
+    "program-sofia-6.institution": {
+      "bg": "УАСГ",
+      "en": "University of Architecture, Civil Engineering and Geodesy"
+    },
+    "program-sofia-6.title": {
+      "bg": "Архитектура",
+      "en": "Architecture"
+    },
+    "program-stara-zagora-3.institution": {
+      "bg": "Тракийски университет",
+      "en": "Trakia University"
+    },
+    "program-stara-zagora-3.title": {
+      "bg": "Ветеринарна медицина",
+      "en": "Veterinary medicine"
+    },
+    "program-varna-3.institution": {
+      "bg": "ВВМУ „Н. Й. Вапцаров“",
+      "en": "Nikola Vaptsarov Naval Academy"
+    },
+    "program-varna-3.title": {
+      "bg": "Корабоводене",
+      "en": "Navigation"
+    },
+    "program-varna-4.institution": {
+      "bg": "Технически университет – Варна",
+      "en": "Technical University of Varna"
+    },
+    "program-varna-4.title": {
+      "bg": "Инженерство",
+      "en": "Engineering"
+    },
+    "program-varna-5.institution": {
+      "bg": "Медицински университет – Варна",
+      "en": "Medical University of Varna"
+    },
+    "program-varna-5.title": {
+      "bg": "Медицина",
+      "en": "Medicine"
+    },
+    "program-veliko-tarnovo-3.institution": {
+      "bg": "ВТУ „Св. св. Кирил и Методий“",
+      "en": "St Cyril and Methodius University of Veliko Tarnovo"
+    },
+    "program-veliko-tarnovo-3.title": {
+      "bg": "История",
+      "en": "History"
+    },
+    "program-vratsa-3.institution": {
+      "bg": "МУ – София, филиал „Проф. д-р Иван Митев“ – Враца",
+      "en": "Medical University of Sofia, Vratsa Branch"
+    },
+    "program-vratsa-3.title": {
+      "bg": "Медицинска сестра",
+      "en": "Nursing"
+    },
+    "program-yambol-3.institution": {
+      "bg": "Тракийски университет, Факултет „Техника и технологии“ – Ямбол",
+      "en": "Trakia University, Faculty of Engineering and Technology in Yambol"
+    },
+    "program-yambol-3.title": {
+      "bg": "Инженерство",
+      "en": "Engineering"
+    },
+    "su-computing.institution": {
+      "bg": "СУ „Св. Климент Охридски“",
+      "en": "Sofia University"
+    },
+    "su-computing.title": {
+      "bg": "Информатика",
+      "en": "Computer science"
+    },
+    "su-law.institution": {
+      "bg": "СУ „Св. Климент Охридски“",
+      "en": "Sofia University"
+    },
+    "su-law.title": {
+      "bg": "Право",
+      "en": "Law"
+    },
+    "su-politics.institution": {
+      "bg": "СУ „Св. Климент Охридски“",
+      "en": "Sofia University"
+    },
+    "su-politics.title": {
+      "bg": "Политология",
+      "en": "Political science"
+    },
+    "tu-software.institution": {
+      "bg": "Технически университет – София",
+      "en": "Technical University of Sofia"
+    },
+    "tu-software.title": {
+      "bg": "Компютърно и софтуерно инженерство",
+      "en": "Computer and software engineering"
+    },
+    "unwe-econ.institution": {
+      "bg": "УНСС",
+      "en": "University of National and World Economy"
+    },
+    "unwe-econ.title": {
+      "bg": "Икономика",
+      "en": "Economics"
+    },
+    "unwe-public-admin.institution": {
+      "bg": "УНСС",
+      "en": "University of National and World Economy"
+    },
+    "unwe-public-admin.title": {
+      "bg": "Публична администрация",
+      "en": "Public administration"
+    }
+  }
+}

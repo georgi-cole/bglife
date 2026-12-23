@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "id": "premium-after-eight-female",
+  "kind": "copy",
+  "strings": {
+    "action.apricot-copper.label": {
+      "bg": "Кайсиева мед",
+      "en": "Apricot Copper"
+    },
+    "action.beige-babylights.label": {
+      "bg": "Фини бежови кичури",
+      "en": "Beige Babylights"
+    },
+    "action.berry-flush.label": {
+      "bg": "Малинов руж и гланц",
+      "en": "Berry Blush & Gloss"
+    },
+    "action.black-plum.label": {
+      "bg": "Тъмна слива",
+      "en": "Black Plum"
+    },
+    "action.blue-black.label": {
+      "bg": "Синьо-черно",
+      "en": "Blue-Black Gloss"
+    },
+    "action.brown-kohl.label": {
+      "bg": "Мек кафяв молив",
+      "en": "Smudged Brown Kohl"
+    },
+    "action.brown-mascara.label": {
+      "bg": "Кафява спирала",
+      "en": "Brown Mascara"
+    },
+    "action.butterfly-layers.label": {
+      "bg": "Дълги пластове тип пеперуда",
+      "en": "Butterfly Layers"
+    },
+    "action.caramel-ribbons.label": {
+      "bg": "Карамелени кичури",
+      "en": "Caramel Ribbon Highlights"
+    },
+    "action.cat-eye-clusters.label": {
+      "bg": "Снопчета за котешки поглед",
+      "en": "Cat-Eye Lash Clusters"
+    },
+    "action.cherry-cola.label": {
+      "bg": "Черешова кола",
+      "en": "Cherry Cola"
+    },
+    "action.city-layers.label": {
+      "bg": "Градски пластове",
+      "en": "City Layers"
+    },
+    "action.cobalt-wing.label": {
+      "bg": "Кобалтова котешка линия",
+      "en": "Cobalt Cat-Eye"
+    },
+    "action.coily-halo.label": {
+      "bg": "Обемни спираловидни къдрици",
+      "en": "Coily Halo"
+    },
+    "action.collarbone-lob.label": {
+      "bg": "Каре до ключиците",
+      "en": "Collarbone Lob"
+    },
+    "action.crystal-pins.label": {
+      "bg": "Фиби с кристали",
+      "en": "Crystal Hairpins"
+    },
+    "action.curly-wolf.label": {
+      "bg": "Къдрави етажи",
+      "en": "Curly Wolf Cut"
+    },
+    "action.defined-bow.label": {
+      "bg": "Ясна извивка",
+      "en": "Defined Bow"
+    },
+    "action.emerald-cut.label": {
+      "bg": "Графична изумрудена линия",
+      "en": "Emerald Graphic Liner"
+    },
+    "action.espresso-smoke.label": {
+      "bg": "Опушени сенки еспресо",
+      "en": "Espresso Smoky Eye"
+    },
+    "action.french-bob.label": {
+      "bg": "Френско каре с бретон",
+      "en": "French Bob"
+    },
+    "action.frosted-blue.label": {
+      "bg": "Ледени сини сенки",
+      "en": "Frosted Blue Shadow"
+    },
+    "action.full-strip.label": {
+      "bg": "Цяла лента мигли",
+      "en": "Full Strip Lashes"
+    },
+    "action.gallery-night.label": {
+      "bg": "Вечер в галерията",
+      "en": "Gallery Night"
+    },
+    "action.gold-hoops.label": {
+      "bg": "Златни халки",
+      "en": "Gold Hoops"
+    },
+    "action.green-velvet.label": {
+      "bg": "Зелено кадифе",
+      "en": "Green Velvet"
+    },
+    "action.lavender-dip.label": {
+      "bg": "Лавандулови връхчета",
+      "en": "Lavender Dip Dye"
+    },
+    "action.low-knot.label": {
+      "bg": "Нисък кок",
+      "en": "Low Knot"
+    },
+    "action.micro-wing.label": {
+      "bg": "Фина черна очна линия",
+      "en": "Black Micro-Wing"
+    },
+    "action.midi-blowout.label": {
+      "bg": "Обем до раменете",
+      "en": "Midi Blowout"
+    },
+    "action.mocha-balayage.label": {
+      "bg": "Мока балеаж",
+      "en": "Mocha Balayage"
+    },
+    "action.open-round.label": {
+      "bg": "Отворен поглед",
+      "en": "Open Round"
+    },
+    "action.pearl-barrette.label": {
+      "bg": "Перлена шнола",
+      "en": "Pearl Barrette"
+    },
+    "action.pearl-drops.label": {
+      "bg": "Висящи перли",
+      "en": "Pearl Drop Earrings"
+    },
+    "action.plum-line.label": {
+      "bg": "Сливов акцент",
+      "en": "Plum Line"
+    },
+    "action.polished-pixie.label": {
+      "bg": "Гладка пикси прическа",
+      "en": "Polished Pixie"
+    },
+    "action.rooted-ice.label": {
+      "bg": "Ледено русо с тъмни корени",
+      "en": "Rooted Icy Blonde"
+    },
+    "action.rose-glow.label": {
+      "bg": "Розов отблясък",
+      "en": "Rose Glow"
+    },
+    "action.satin-ribbon.label": {
+      "bg": "Бордова сатенена панделка",
+      "en": "Burgundy Satin Bow"
+    },
+    "action.sculpted-full.label": {
+      "bg": "Мек обем",
+      "en": "Sculpted Full"
+    },
+    "action.sculpted-spikes.label": {
+      "bg": "Изразителни мигли на снопчета",
+      "en": "Sculpted Spike Lashes"
+    },
+    "action.shoulder-locs.label": {
+      "bg": "Дредове до раменете",
+      "en": "Shoulder-Length Locs"
+    },
+    "action.silk-wave.label": {
+      "bg": "Копринена вълна",
+      "en": "Silk Wave"
+    },
+    "action.silver-cuffs.label": {
+      "bg": "Сребърни кафи за уши",
+      "en": "Silver Ear Cuffs"
+    },
+    "action.silver-double.label": {
+      "bg": "Двойна сребриста линия",
+      "en": "Silver Double Wing"
+    },
+    "action.soft-almond.label": {
+      "bg": "Мек бадем",
+      "en": "Soft Almond"
+    },
+    "action.teal-split.label": {
+      "bg": "Тюркоазено и черно",
+      "en": "Black & Teal Split Dye"
+    },
+    "action.tortoise-frames.label": {
+      "bg": "Очила с кехлибарени рамки",
+      "en": "Tortoiseshell Glasses"
+    },
+    "action.twin-braids.label": {
+      "bg": "Две дълги плитки",
+      "en": "Long Twin Braids"
+    },
+    "action.velvet-bob.label": {
+      "bg": "Кадифено каре",
+      "en": "Velvet Bob"
+    },
+    "action.wispy-half.label": {
+      "bg": "Фини половинки мигли",
+      "en": "Wispy Half Lashes"
+    },
+    "action.xxl-waves.label": {
+      "bg": "Екстра дълги вълни",
+      "en": "XXL Waves"
+    },
+    "action.zigzag-band.label": {
+      "bg": "Зигзагообразна диадема",
+      "en": "Zigzag Headband"
+    },
+    "card": {
+      "bg": "Прически, грим и аксесоари за женска вечерна визия.",
+      "en": "Hairstyles, makeup, and accessories for a women’s evening look."
+    },
+    "entrance": {
+      "bg": "Профил → Гардероб. Пробвай всеки елемент и съчетай няколко в една визия.",
+      "en": "Profile → Wardrobe. Try every piece and mix several in a single look."
+    },
+    "feature.1": {
+      "bg": "Къси, средни, дълги и прибрани прически, включително къдрици и дредове",
+      "en": "Short, medium, long, and tied styles, including curls and locs"
+    },
+    "feature.2": {
+      "bg": "10 цветови ефекта, включително балеаж, кичури и двуцветно боядисване",
+      "en": "10 color options, including balayage, highlights, and split dye"
+    },
+    "feature.3": {
+      "bg": "Гримове, 5 очни линии и 5 вида мигли за комбиниране",
+      "en": "Makeup looks, 5 eyeliners, and 5 lash styles to mix and match"
+    },
+    "feature.4": {
+      "bg": "8 аксесоара, 2 тоалета и отделни форми за очи и устни",
+      "en": "8 accessories, 2 outfits, and independent eye and lip shapes"
+    },
+    "feature.5": {
+      "bg": "Елементите могат да се носят от 13 г.",
+      "en": "Pieces can be worn from age 13"
+    },
+    "name": {
+      "bg": "София след 8 · Женска",
+      "en": "Sofia After 8 · Women’s"
+    },
+    "pitch": {
+      "bg": "От френско каре до дълги пластове с балеаж. Довърши визията с очна линия, мигли и бижута.",
+      "en": "Go from a French bob to long balayage layers. Finish the look with liner, lashes, and jewelry."
+    }
+  }
+}

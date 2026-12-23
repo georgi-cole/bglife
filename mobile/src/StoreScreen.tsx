@@ -3,7 +3,7 @@ import { Image, Pressable, ScrollView, StyleSheet, Text, View, type ImageSourceP
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { AvatarTraits } from "../../src/avatar.ts";
-import { featuredStoreProduct, findStoreProduct, storeCardCopy, storeCopy, storeFilters, storePortrait, storeSections, wardrobeStages, type StoreFilter, type StoreProduct } from "../../src/premiumStore.ts";
+import { featuredStoreProduct, findStoreProduct, storeCardPitch, storeCopy, storeFilters, storePortrait, storeSections, wardrobeStages, type StoreFilter, type StoreProduct } from "../../src/premiumStore.ts";
 import { toggleWardrobePiece, wardrobeItemsFor, wardrobeOpeningLook, type HairLengthFilter, type WardrobeSelection, type WardrobeSlot } from "../../src/premiumWardrobe.ts";
 import { wardrobeHairColors, wardrobeLiners } from "../../src/premiumAvatarArt.ts";
 import { WardrobeFilters } from "./WardrobeFilters";
@@ -50,7 +50,7 @@ function StoreCard({ product, l, onPress, featured }: { product: StoreProduct; l
       <ProductArt product={product} featured={featured} />
       <View style={[styles.cardCopy, featured && styles.featuredCopy]}>
         <Text style={[styles.cardName, featured && styles.featuredName]}>{product.name[l]}</Text>
-        <Text style={[styles.cardPitch, featured && styles.featuredPitch]}>{storeCardCopy[product.id][l]}</Text>
+        <Text style={[styles.cardPitch, featured && styles.featuredPitch]}>{storeCardPitch(product.id)[l]}</Text>
         <View style={styles.cardFooter}>
           <Text style={[styles.cardAction, featured && styles.featuredAction]}>{action}</Text>
           <Text accessible={false} style={[styles.cardAction, featured && styles.featuredAction]}>›</Text>

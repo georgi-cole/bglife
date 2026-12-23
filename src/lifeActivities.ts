@@ -20,6 +20,7 @@ import { lifeSocial } from "./lifeSocial.ts";
 import { hasPendingStoryDecision, personProfiles } from "./story.ts";
 import { applyStats, statsChange, type StatDelta } from "./lifeStats.ts";
 import { hasCourtDecision, justiceRestriction } from "./justiceState.ts";
+import { moduleText } from "./content/modules.ts";
 
 export { applyStats, boundStat, lifeStatKeys, startingStats, statsChange } from "./lifeStats.ts";
 
@@ -193,9 +194,12 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
 export function lifeActivityOption(s: GameState, definition: LifeActivityDefinition): LifeActivityOption {
   const cashDelta = definition.walletDelta?.(s) ?? (definition.cost ? -definition.cost : 0);
   const platform = definition.category === "social" ? platformNames[definition.id.split(".")[1] as Platform] : undefined;
+  const moduleId = "actions-" + definition.category;
+  const contentKey = definition.medicalCare ? `care.${definition.id}` : definition.id;
   return {
-    id: definition.id, category: definition.category, label: definition.label,
-    description: typeof definition.description === "function" ? definition.description(s) : definition.description,
+    id: definition.id, category: definition.category, label: moduleText(moduleId, `${contentKey}.label`, definition.label),
+    description: typeof definition.description === "function" ? definition.description(s)
+      : moduleText(moduleId, `${contentKey}.description`, definition.description),
     confirm: definition.confirm,
     minAge: definition.minAge, branch: definition.branch, repeatable: canRepeatActivity(s, definition),
     group: platform ? { bg: platform, en: platform } : undefined,

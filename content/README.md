@@ -1,13 +1,45 @@
-# Remote story library
+# Съдържание на Булгарити
 
-Edit reviewed bilingual JSON arrays in `catalog/`, manage availability/version in `control.json`, and read [`docs/CONTENT_AUTHORING.md`](../docs/CONTENT_AUTHORING.md) for the schema, limits, workflow and real content counts.
+Редактирай JSON файловете в GitHub и слей промяната в `main`. GitHub Actions проверява файловете и публикува готовия каталог в клона `content-live`. Уеб и мобилната игра проверяват при стартиране, при връщане в играта и през 15 минути, докато е активна. След първата версия с тази поддръжка редакциите на съдържанието пристигат без нова версия на приложението.
 
-This directory is source material for independently published JSON content. It must not be copied into an app's bundled assets, browser JavaScript or offline playtest HTML. Imported files in `proposals/` are excluded from publication until reviewed and moved into `catalog/`.
+## Национални новини
 
-Commands:
+Отвори [national-news.json](modules/national-news.json). Добави запис в `latest`, за да се появи сред водещите новини в текущата година на дневника. Можеш да подредиш до пет водещи новини. Промени `bg` и `en` за редакция или изтрий целия запис, за да го свалиш.
+
+```json
+{
+  "id": "new-library-room",
+  "category": "society",
+  "bg": "Градската библиотека отвори нова читалня.",
+  "en": "The city library opened a new reading room."
+}
+```
+
+`archive` и `regular` съдържат новините за годишната ротация по теми. Там темата идва от списъка, в който е записът. Ползвай уникален `id` във файла. При преместване от `latest` към ротацията премести записа и махни полето `category` от него.
+
+## Ситуации и модули
+
+| Къде | Какво се редактира |
+| --- | --- |
+| [`catalog/`](catalog/) | Житейски ситуации с условия, герои, варианти, избори и продължения. |
+| [`city-places.json`](modules/city-places.json), [`journal.json`](modules/journal.json) | Места по градове и варианти на разказа в дневника. |
+| [`city-situations.json`](modules/city-situations.json), [`shared-situations.json`](modules/shared-situations.json), [`chapter-stories.json`](modules/chapter-stories.json), [`childhood-decisions.json`](modules/childhood-decisions.json) | Заглавия, обстановка и реплики за избор в съществуващи ситуации. |
+| [`schools.json`](modules/schools.json), [`university.json`](modules/university.json), [`work.json`](modules/work.json), [`workplace.json`](modules/workplace.json), [`special-careers.json`](modules/special-careers.json) | Имена и описания в кариерните каталози и диалозите на работното място. |
+| [`actions-*.json`](modules/) | Текстове на действията по категории като семейство, болница, финанси, домашни любимци, спорт и свободно време. |
+| [`property.json`](modules/property.json), [`justice.json`](modules/justice.json), [`premium-*.json`](modules/) | Текстове за имоти, предмети, съдебни действия и разширения. |
+
+За нова **ситуация** добави запис в `catalog/`, например в `family.json` или `work.json`. Запази идентификаторите при редакция и повиши `version` на променения запис. За сваляне от бъдещи тегления добави идентификатора към `disabledEventIds` в [control.json](control.json). В `conditions` можеш да зададеш град, образование, работа, семейно положение или активен модул. Кодът на играта изпълнява поддържаните последствия от изборите.
+
+За текст в **съществуващ модул** редактирай стойността под `strings`. Ключът сочи конкретното училище, позиция, предмет или действие. Изтриването му връща вградения текст. Списъците с новини, места и реплики позволяват добавяне и премахване на цели записи. Изцяло нови бутони, правила и видове последствия се добавят с версия на играта.
+
+Сейвовете пазят ситуациите и вариантите, които играчът действително е получил. Текстовете в каталозите и новините се обновяват с последния валиден пакет. При липса на връзка играта ползва кеша или вграденото съдържание.
+
+## Проверка преди публикация
 
 ```sh
 npm run content:validate
 npm run content:build
 npm run content:simulate
 ```
+
+Виж [подробната схема за истории](../docs/CONTENT_AUTHORING.md) и [публикуването и връщането на версия](../docs/REMOTE_CONTENT.md). Файловете в `proposals/` са чернови за преглед. Премести одобрените истории в `catalog/`, за да влязат в публикацията.

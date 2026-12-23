@@ -1,0 +1,645 @@
+{
+  "schemaVersion": 1,
+  "id": "city-places",
+  "kind": "city-places",
+  "places": {
+    "blagoevgrad": [
+      {
+        "bg": "Вароша",
+        "en": "Varosha"
+      },
+      {
+        "bg": "Регионалният исторически музей",
+        "en": "Regional History Museum"
+      },
+      {
+        "bg": "парк „Бачиново“",
+        "en": "Bachinovo Park"
+      },
+      {
+        "bg": "площад „Георги Измирлиев“",
+        "en": "Georgi Izmirliev Square"
+      },
+      {
+        "bg": "алеята край Бистрица",
+        "en": "the path along the Bistritsa"
+      }
+    ],
+    "burgas": [
+      {
+        "bg": "Морската градина",
+        "en": "the Sea Garden"
+      },
+      {
+        "bg": "Морското казино",
+        "en": "Sea Casino"
+      },
+      {
+        "bg": "Пристанище Бургас",
+        "en": "Port of Burgas"
+      },
+      {
+        "bg": "Моста",
+        "en": "the pier"
+      },
+      {
+        "bg": "Атанасовско езеро край града",
+        "en": "Lake Atanasovsko on the edge of town"
+      }
+    ],
+    "varna": [
+      {
+        "bg": "Морската градина",
+        "en": "the Sea Garden"
+      },
+      {
+        "bg": "Римските терми",
+        "en": "Roman Baths"
+      },
+      {
+        "bg": "Морска гара",
+        "en": "Marine Station"
+      },
+      {
+        "bg": "Фестивалният и конгресен център",
+        "en": "the Festival and Congress Centre"
+      },
+      {
+        "bg": "Аспаруховият парк",
+        "en": "Asparuhovo Park"
+      }
+    ],
+    "veliko-tarnovo": [
+      {
+        "bg": "Самоводската чаршия",
+        "en": "Samovodska Charshia"
+      },
+      {
+        "bg": "Царевец",
+        "en": "Tsarevets Fortress"
+      },
+      {
+        "bg": "улица „Гурко“",
+        "en": "Gurko Street"
+      },
+      {
+        "bg": "площад „Майка България“",
+        "en": "Mayka Bulgaria Square"
+      },
+      {
+        "bg": "парк „Света гора“",
+        "en": "Sveta Gora Park"
+      }
+    ],
+    "vidin": [
+      {
+        "bg": "Баба Вида",
+        "en": "Baba Vida"
+      },
+      {
+        "bg": "Кръстатата казарма",
+        "en": "Cross-Shaped Barracks"
+      },
+      {
+        "bg": "крайдунавският парк",
+        "en": "Danube riverside park"
+      },
+      {
+        "bg": "площад „Бдинци“",
+        "en": "Bdintsi Square"
+      },
+      {
+        "bg": "Дунавският кей във Видин",
+        "en": "Vidin’s Danube quay"
+      }
+    ],
+    "vratsa": [
+      {
+        "bg": "Вратцата",
+        "en": "Vratsata Gorge"
+      },
+      {
+        "bg": "Регионалният исторически музей",
+        "en": "Regional History Museum"
+      },
+      {
+        "bg": "площад „Христо Ботев“",
+        "en": "Hristo Botev Square"
+      },
+      {
+        "bg": "Градската градина",
+        "en": "the City Garden"
+      },
+      {
+        "bg": "Ботевата алея към Околчица",
+        "en": "the Botev trail towards Okolchitsa"
+      }
+    ],
+    "gabrovo": [
+      {
+        "bg": "Домът на хумора и сатирата",
+        "en": "the Museum of Humour and Satire"
+      },
+      {
+        "bg": "Интерактивният музей на индустрията",
+        "en": "Interactive Museum of Industry"
+      },
+      {
+        "bg": "Етъра",
+        "en": "Etar open-air museum"
+      },
+      {
+        "bg": "площад „Възраждане“",
+        "en": "Vazrazhdane Square"
+      },
+      {
+        "bg": "парк „Маркотея“",
+        "en": "Markoteya Park"
+      }
+    ],
+    "dobrich": [
+      {
+        "bg": "Старият Добрич",
+        "en": "Old Dobrich"
+      },
+      {
+        "bg": "Градският парк „Св. Георги“",
+        "en": "St George City Park"
+      },
+      {
+        "bg": "Художествената галерия",
+        "en": "Art Gallery"
+      },
+      {
+        "bg": "площад „Свобода“",
+        "en": "Svoboda Square"
+      },
+      {
+        "bg": "парк „Кобаклъка“ край Добрич",
+        "en": "Kobaklaka Park near Dobrich"
+      }
+    ],
+    "kardzhali": [
+      {
+        "bg": "парк „Арпезос“",
+        "en": "Arpezos Park"
+      },
+      {
+        "bg": "Регионалният исторически музей",
+        "en": "Regional History Museum"
+      },
+      {
+        "bg": "Перперикон край Кърджали",
+        "en": "Perperikon near Kardzhali"
+      },
+      {
+        "bg": "централният пазар в Кърджали",
+        "en": "Kardzhali’s central market"
+      },
+      {
+        "bg": "алеите край Водното огледало",
+        "en": "the paths by the Water Mirror"
+      }
+    ],
+    "kyustendil": [
+      {
+        "bg": "Хисарлъка",
+        "en": "Hisarlaka"
+      },
+      {
+        "bg": "галерията на Майстора",
+        "en": "Vladimir Dimitrov Art Gallery"
+      },
+      {
+        "bg": "Римските терми",
+        "en": "Roman Baths"
+      },
+      {
+        "bg": "площад „Велбъжд“",
+        "en": "Velbazhd Square"
+      },
+      {
+        "bg": "овощни градини край Кюстендил",
+        "en": "orchards near Kyustendil"
+      }
+    ],
+    "lovech": [
+      {
+        "bg": "Покритият мост",
+        "en": "the Covered Bridge"
+      },
+      {
+        "bg": "квартал „Вароша“",
+        "en": "Varosha quarter"
+      },
+      {
+        "bg": "Хисарската крепост",
+        "en": "Hisarya Fortress"
+      },
+      {
+        "bg": "Младежкият дом",
+        "en": "the Youth Centre"
+      },
+      {
+        "bg": "алеята край Осъм",
+        "en": "the path along the Osam"
+      }
+    ],
+    "montana": [
+      {
+        "bg": "парк „Слънчевата градина“",
+        "en": "Sunny Garden"
+      },
+      {
+        "bg": "площад „Жеравица“",
+        "en": "Zheravitsa Square"
+      },
+      {
+        "bg": "язовир „Огоста“ край Монтана",
+        "en": "Ogosta reservoir near Montana"
+      },
+      {
+        "bg": "Младежкият дом в Монтана",
+        "en": "Montana Youth Centre"
+      },
+      {
+        "bg": "язовир „Огоста“ край Монтана",
+        "en": "Ogosta Reservoir near Montana"
+      }
+    ],
+    "pazardzhik": [
+      {
+        "bg": "парк „Острова“",
+        "en": "Ostrova Park"
+      },
+      {
+        "bg": "Регионалният исторически музей",
+        "en": "Regional History Museum"
+      },
+      {
+        "bg": "площад „Константин Величков“",
+        "en": "Konstantin Velichkov Square"
+      },
+      {
+        "bg": "градският пазар в Пазарджик",
+        "en": "Pazardzhik’s city market"
+      },
+      {
+        "bg": "крайбрежната алея покрай Марица",
+        "en": "the path along the Maritsa"
+      }
+    ],
+    "pernik": [
+      {
+        "bg": "крепостта Кракра",
+        "en": "Krakra Fortress"
+      },
+      {
+        "bg": "Подземният минен музей",
+        "en": "Underground Mining Museum"
+      },
+      {
+        "bg": "Дворецът на културата",
+        "en": "Palace of Culture"
+      },
+      {
+        "bg": "площад „Кракра“",
+        "en": "Krakra Square"
+      },
+      {
+        "bg": "парк „Кракра“",
+        "en": "Krakra Park"
+      }
+    ],
+    "pleven": [
+      {
+        "bg": "Кайлъка",
+        "en": "Kaylaka Park"
+      },
+      {
+        "bg": "Панорамата „Плевенска епопея“",
+        "en": "Pleven Panorama"
+      },
+      {
+        "bg": "Скобелевият парк",
+        "en": "Skobelev Park"
+      },
+      {
+        "bg": "площад „Възраждане“",
+        "en": "Vazrazhdane Square"
+      },
+      {
+        "bg": "алеите в Скобелевия парк",
+        "en": "the trails in Skobelev Park"
+      }
+    ],
+    "plovdiv": [
+      {
+        "bg": "Старият град",
+        "en": "the Old Town"
+      },
+      {
+        "bg": "Артистичният квартал „Капана“",
+        "en": "Kapana arts quarter"
+      },
+      {
+        "bg": "Главната улица и Римският стадион",
+        "en": "High Street and Roman Stadium"
+      },
+      {
+        "bg": "квартал „Тракия“",
+        "en": "Trakia district"
+      },
+      {
+        "bg": "Гребната база",
+        "en": "the Rowing Canal"
+      }
+    ],
+    "razgrad": [
+      {
+        "bg": "парк „Градската градина“",
+        "en": "the City Garden"
+      },
+      {
+        "bg": "Абритус",
+        "en": "Abritus"
+      },
+      {
+        "bg": "Етнографският музей",
+        "en": "Ethnographic Museum"
+      },
+      {
+        "bg": "площад „Независимост“",
+        "en": "Nezavisimost Square"
+      },
+      {
+        "bg": "местност „Пчелина“ край Разград",
+        "en": "the Pchelina area near Razgrad"
+      }
+    ],
+    "ruse": [
+      {
+        "bg": "кеят на Дунав",
+        "en": "the Danube quay"
+      },
+      {
+        "bg": "Доходното здание",
+        "en": "Revenue Building"
+      },
+      {
+        "bg": "Пантеонът на възрожденците",
+        "en": "Pantheon of National Revival Heroes"
+      },
+      {
+        "bg": "площад „Свобода“ в Русе",
+        "en": "Ruse’s Svoboda Square"
+      },
+      {
+        "bg": "Лесопарк „Липник“ край Русе",
+        "en": "Lipnik Forest Park near Ruse"
+      }
+    ],
+    "silistra": [
+      {
+        "bg": "Дунавският парк",
+        "en": "Danube Park"
+      },
+      {
+        "bg": "Меджиди табия",
+        "en": "Medzhidi Tabia Fortress"
+      },
+      {
+        "bg": "Дуросторум и крайдунавските разкопки",
+        "en": "Durostorum and riverside excavations"
+      },
+      {
+        "bg": "площад „Свобода“ в Силистра",
+        "en": "Silistra’s Svoboda Square"
+      },
+      {
+        "bg": "езерото Сребърна край Силистра",
+        "en": "Lake Srebarna near Silistra"
+      }
+    ],
+    "sliven": [
+      {
+        "bg": "Сините камъни",
+        "en": "the Blue Rocks"
+      },
+      {
+        "bg": "Националният музей на текстилната индустрия",
+        "en": "National Museum of the Textile Industry"
+      },
+      {
+        "bg": "Хаджидимитровата къща",
+        "en": "Hadzhidimitrov House Museum"
+      },
+      {
+        "bg": "площад „Хаджи Димитър“",
+        "en": "Hadzhi Dimitar Square"
+      },
+      {
+        "bg": "Карандила над Сливен",
+        "en": "Karandila above Sliven"
+      }
+    ],
+    "smolyan": [
+      {
+        "bg": "Смолянските езера",
+        "en": "the Smolyan Lakes"
+      },
+      {
+        "bg": "Планетариумът",
+        "en": "Planetarium"
+      },
+      {
+        "bg": "Старият център в Райково",
+        "en": "The old centre of Raykovo"
+      },
+      {
+        "bg": "квартал „Райково“",
+        "en": "Raykovo district"
+      },
+      {
+        "bg": "алеите край Смолянските езера",
+        "en": "the paths around the Smolyan Lakes"
+      }
+    ],
+    "sofia": [
+      {
+        "bg": "Южният парк",
+        "en": "South Park"
+      },
+      {
+        "bg": "площад „Славейков“",
+        "en": "Slaveykov Square"
+      },
+      {
+        "bg": "пазар „Иван Вазов“",
+        "en": "Ivan Vazov Market"
+      },
+      {
+        "bg": "квартал „Младост“",
+        "en": "Mladost district"
+      },
+      {
+        "bg": "алеите край Панчаревското езеро",
+        "en": "the paths around Lake Pancharevo"
+      }
+    ],
+    "stara-zagora": [
+      {
+        "bg": "Аязмото",
+        "en": "Ayazmoto Park"
+      },
+      {
+        "bg": "Античният форум на Августа Траяна",
+        "en": "Augusta Traiana Roman Forum"
+      },
+      {
+        "bg": "Неолитните жилища",
+        "en": "Neolithic Dwellings Museum"
+      },
+      {
+        "bg": "парк „Артилерийски“",
+        "en": "Artileriyski Park"
+      },
+      {
+        "bg": "алеите на „Бедечка“",
+        "en": "the paths in Bedechka Park"
+      }
+    ],
+    "targovishte": [
+      {
+        "bg": "парк „Борово око“",
+        "en": "Borovo Oko Park"
+      },
+      {
+        "bg": "квартал „Вароша“",
+        "en": "Varosha quarter"
+      },
+      {
+        "bg": "езерото „Борово око“",
+        "en": "Borovo Oko Lake"
+      },
+      {
+        "bg": "площад „Свобода“ в Търговище",
+        "en": "Targovishte’s Svoboda Square"
+      },
+      {
+        "bg": "Мисионис край Търговище",
+        "en": "Missionis near Targovishte"
+      }
+    ],
+    "haskovo": [
+      {
+        "bg": "Кенана",
+        "en": "Kenana Park"
+      },
+      {
+        "bg": "Монументът „Света Богородица“",
+        "en": "Holy Virgin monument"
+      },
+      {
+        "bg": "площад „Свобода“",
+        "en": "Svoboda Square"
+      },
+      {
+        "bg": "парк „Ямача“",
+        "en": "Yamacha Park"
+      },
+      {
+        "bg": "парк „Лебеда“",
+        "en": "Lebeda Park"
+      }
+    ],
+    "shumen": [
+      {
+        "bg": "Шуменското плато",
+        "en": "the Shumen Plateau"
+      },
+      {
+        "bg": "Шуменската крепост",
+        "en": "Shumen Fortress"
+      },
+      {
+        "bg": "Томбул джамия",
+        "en": "Tombul Mosque"
+      },
+      {
+        "bg": "площад „Кристал“",
+        "en": "Kristal Square"
+      },
+      {
+        "bg": "лесопарк „Кьошковете“",
+        "en": "Kyoshkovete Forest Park"
+      }
+    ],
+    "yambol": [
+      {
+        "bg": "Безистенът",
+        "en": "the Bezisten"
+      },
+      {
+        "bg": "парк „Боровец“",
+        "en": "Borovets Park"
+      },
+      {
+        "bg": "градският парк край Тунджа",
+        "en": "City park by the Tundzha"
+      },
+      {
+        "bg": "площад „Освобождение“",
+        "en": "Osvobozhdenie Square"
+      },
+      {
+        "bg": "алеята край Тунджа",
+        "en": "the path along the Tundzha"
+      }
+    ],
+    "samokov": [
+      {
+        "bg": "Голямата чешма",
+        "en": "the Great Fountain"
+      },
+      {
+        "bg": "Историческият музей",
+        "en": "History Museum"
+      },
+      {
+        "bg": "Боровец край Самоков",
+        "en": "Borovets near Samokov"
+      },
+      {
+        "bg": "площад „Захарий Зограф“",
+        "en": "Zahari Zograf Square"
+      },
+      {
+        "bg": "алеите край Искъра",
+        "en": "the paths by the Iskar"
+      }
+    ],
+    "tryavna": [
+      {
+        "bg": "Часовниковата кула",
+        "en": "the Clock Tower"
+      },
+      {
+        "bg": "Старата школа",
+        "en": "Old School Museum"
+      },
+      {
+        "bg": "Даскаловата къща",
+        "en": "Daskalov House"
+      },
+      {
+        "bg": "каменният мост в Трявна",
+        "en": "Tryavna’s stone bridge"
+      },
+      {
+        "bg": "пътеката към Боженци",
+        "en": "the trail towards Bozhentsi"
+      }
+    ]
+  }
+}
