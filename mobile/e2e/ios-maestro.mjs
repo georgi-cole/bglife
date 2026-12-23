@@ -81,3 +81,5 @@ if (!death.death || lifeCue(elder, death) !== "death" ||
 }
 await loadFixture(elder);
 await testFlow("e2e/ios-death.yaml");
+await loadFixture(death);
+await testFlow("e2e/ios-succession.yaml");

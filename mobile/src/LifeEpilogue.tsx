@@ -1,27 +1,40 @@
+import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { cities } from "../../src/cities.ts";
 import type { GameState } from "../../src/engine.ts";
 import { lifeRecap, nextLifeAmbition } from "../../src/lifeRecap.ts";
 import { deathCauses } from "../../src/mortality.ts";
+import type { PeopleId } from "../../src/peopleIdentity.ts";
 import { endingCopy } from "../../src/story.ts";
 import type { Language } from "../../src/sessionCodec.ts";
+import { heirsForSuccession } from "../../src/succession.ts";
 import { EstateSummary } from "./EstateSummary";
 import { DeathMemorial } from "./DeathMemorial";
+import { GameSheet, SheetOption, SheetText } from "./GameSheet";
 import { LifeBanner, LifeMenuRow } from "./LifeMenuRow";
-import { ageLabel, base, darkGame, gameColor as color, town, translation } from "./ui";
+import { ageLabel, base, darkGame, gameColor as color, money, town, translation } from "./ui";
 
-export function LifeEpilogue({ life, language, onJournal, onTree, onAlbum }: {
+export function LifeEpilogue({ life, language, saving, onJournal, onTree, onAlbum, onContinue }: {
   life: GameState;
   language: Language;
+  saving: boolean;
   onJournal?: () => void;
   onTree: () => void;
   onAlbum?: () => void;
+  onContinue?: (heir: PeopleId) => void;
 }) {
+  const [choosing, setChoosing] = useState(false);
+  const [selected, setSelected] = useState<PeopleId | null>(null);
   const recap = lifeRecap(life);
   const ending = life.endReason === "chapter" ? endingCopy(life) : null;
   const ambition = onAlbum ? nextLifeAmbition(life) : null;
   const t = (bg: string, en: string) => translation(language, bg, en);
   const label = t("Епилог", "Epilogue") + " · " + recap.summary[language];
+  const heirs = onContinue ? heirsForSuccession(life) : [];
+  const heir = heirs.find(person => person.id === selected);
+  const detail = (person: (typeof heirs)[number]) =>
+    [person.relation[language], ageLabel(person.age, language), money(person.amount, language)].join(" · ");
+  const continueLabel = t("Продължи като наследник", "Continue as an heir");
   return <View style={styles.epilogue} testID="life-ended">
     {life.death ? <DeathMemorial name={recap.name} death={life.death} place={cities[life.city].name}
       cause={recap.end?.text ?? deathCauses[life.death.cause]} language={language} /> : darkGame
@@ -30,6 +43,8 @@ export function LifeEpilogue({ life, language, onJournal, onTree, onAlbum }: {
     {!life.death && (ending || recap.end) && <Text style={styles.ending}>{(ending?.body ?? recap.end?.text)?.[language]}</Text>}
     <EstateSummary life={life} language={language} />
     <View style={styles.actions}>
+      {heirs.length > 0 && <LifeMenuRow title={continueLabel} icon="people" tone="gold"
+        testID="epilogue-continue-heir" disabled={saving} onPress={() => setChoosing(true)} />}
       {onJournal && <LifeMenuRow title={t("Прочети дневника", "Read the journal")} icon="journal" tone="blue"
         testID="epilogue-journal" onPress={onJournal} />}
       <LifeMenuRow title={t("Родословно дърво", "Family tree")} tone="plum" icon="people" testID="epilogue-family-tree" onPress={onTree} />
@@ -47,6 +62,18 @@ export function LifeEpilogue({ life, language, onJournal, onTree, onAlbum }: {
       <Text style={base.section}>{ambition.title[language]}</Text>
       <Text style={base.body}>{ambition.detail[language]}</Text>
     </View>}
+    {choosing && <GameSheet title={continueLabel} icon="people" tone="gold" saving={saving}
+      onClose={() => { setSelected(null); setChoosing(false); }} closeLabel={t("Затвори", "Close")} testID="succession-picker">
+      {heir ? <>
+        <SheetText>{heir.name[language]} · {detail(heir)}</SheetText>
+        <SheetOption tone="gold" primary label={t("Продължи", "Continue")} disabled={saving} testID="succession-confirm"
+          onPress={() => onContinue?.(heir.id)} />
+        <SheetOption tone="gold" label={t("Избери друг наследник", "Choose another heir")} disabled={saving}
+          onPress={() => setSelected(null)} />
+      </> : heirs.map(person => <SheetOption key={person.id} tone="gold" icon="account"
+        label={person.name[language]} detail={detail(person)} disabled={saving} testID={"succession-heir-" + person.id}
+        onPress={() => setSelected(person.id)} />)}
+    </GameSheet>}
   </View>;
 }
 

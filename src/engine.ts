@@ -30,6 +30,7 @@ import { advancePoliticalCircle, type PoliticalCircle } from "./politicalConnect
 import { advancePoliticalOversight, choosePoliticalOfficeDecision, politicalOfficeDecision, startPoliticalOversight, type PoliticalOfficeState } from "./politicalOffice.ts";
 import { isAwakenedVampire, vampireDeath, vampireDeathText, vampireImportantEvent } from "./premiumVampire.ts";
 import { deathCauses, MAX_AGE, rollDeath, type Death } from "./mortality.ts";
+import { applySuccessionOrigin, parseSuccessionOrigin, type SuccessionOrigin } from "./successionOrigin.ts";
 import { actions, hasPendingStoryDecision, scenes } from "./story.ts";
 import { parseAvatar, type AvatarTraits } from "./avatar.ts";
 import {
@@ -132,6 +133,7 @@ export type GameState = {
   profile: LifeProfile | null;
   birthFamily: BirthFamily | null;
   birthFamilyVersion?: 1;
+  succession?: SuccessionOrigin;
   enrollment: Enrollment | null;
   localJob: JobId | null;
   age: number;
@@ -179,6 +181,7 @@ const ORIGINAL_CONTENT = "tryavna-sofia-1";
 const LIFESPAN_CONTENT = "bulgarian-lifespan-1";
 const FAMILY_CONTENT = "bulgarian-family-1";
 const CAREER_CONTENT = "bulgarian-career-1";
+const SUCCESSION_CONTENT = "bulgarian-succession-1";
 
 function eligible(s: GameState, filter?: Condition): boolean {
   if (!filter) return true;
@@ -985,11 +988,13 @@ export function encodeSave(s: GameState): string {
     ...(s.careerFrom !== null && { careerFrom: s.careerFrom }), commands: s.commands,
   };
   if (s.lifespanStart === null) return JSON.stringify({ ...base, version: 1, content: ORIGINAL_CONTENT });
-  const edition = s.careerFrom !== null ? { version: 4, content: CAREER_CONTENT }
+  const edition = s.succession ? { version: 5, content: SUCCESSION_CONTENT }
+    : s.careerFrom !== null ? { version: 4, content: CAREER_CONTENT }
     : s.profile ? { version: 3, content: FAMILY_CONTENT } : { version: 2, content: LIFESPAN_CONTENT };
   return JSON.stringify({
     ...base, ...edition,
     ...(s.birthFamilyVersion && { birthFamilyVersion: s.birthFamilyVersion }),
+    ...(s.succession && { succession: s.succession }),
     ...(s.origin === "birth" ? { birthCity: s.birthCity, ...(s.profile && { profile: s.profile }) } : { upgradeAt: s.lifespanStart }),
   });
 }
@@ -1006,8 +1011,10 @@ export function decodeSave(raw: string): GameState | null {
     const legacy = saved.content === ORIGINAL_CONTENT && (saved.version === undefined || saved.version === 1);
     const full = saved.content === LIFESPAN_CONTENT && saved.version === 2;
     const family = saved.content === FAMILY_CONTENT && saved.version === 3;
-    const career = saved.content === CAREER_CONTENT && saved.version === 4;
+    const inherited = saved.content === SUCCESSION_CONTENT && saved.version === 5;
+    const career = inherited || (saved.content === CAREER_CONTENT && saved.version === 4);
     if (!legacy && !full && !family && !career) return null;
+    if (inherited !== ("succession" in saved)) return null;
     const profiled = family || (career && "profile" in saved);
     if ("birthFamilyVersion" in saved && (!profiled || saved.birthFamilyVersion !== 1)) return null;
     if (typeof saved.seed !== "number" || !Number.isSafeInteger(saved.seed) || saved.seed < 0 || saved.seed > 0xffffffff) return null;
@@ -1039,6 +1046,11 @@ export function decodeSave(raw: string): GameState | null {
     let s = legacy || upgradeAt !== null ? newChapterLife(saved.seed, avatar) : profile && avatar
       ? newProfileLife({ seed: saved.seed, city: saved.birthCity as City, presentation: avatar.presentation ?? "female", avatar, profile }, saved.birthFamilyVersion === 1)
       : newLife(saved.seed, avatar, saved.birthCity as City);
+    if ("succession" in saved) {
+      const succession = parseSuccessionOrigin(saved.succession);
+      if (!profile || !avatar || !succession || upgradeAt !== null || legacy) return null;
+      s = applySuccessionOrigin({ ...s, avatar }, succession);
+    }
     s = { ...s, lifeSystems: updateReproduction(s, { familyEventsFrom, familyPlayFrom: null }) };
     delete s.lifeSystems.familyDrama;
     delete s.politicalOffice;

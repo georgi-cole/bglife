@@ -34,6 +34,8 @@ import { type Screens, useGame } from "./game";
 import { ageLabel, base, Button, Chip, color, labels, money, translation } from "./ui";
 import { guidanceAction, yearGuidance } from "../../src/lifeGuidance.ts";
 import { healthCareStatus } from "../../src/lifeHealth.ts";
+import type { PeopleId } from "../../src/peopleIdentity.ts";
+import { continueAsHeir } from "../../src/succession.ts";
 import { openGuidance } from "./guidanceNavigation";
 import { adoptionOfferFor } from "./adoptionOffer";
 import { LifeEpilogue } from "./LifeEpilogue";
@@ -330,10 +332,22 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const blocked = Boolean(birth || notice || (!turn && hasPendingStoryDecision(life)));
   const adoptionOffer = !archived && !life.finished && adoptionOfferFor(life);
   const openAdoption = () => openGuidance(navigation, "adoption");
-  const epilogue = life.finished ? <LifeEpilogue life={life} language={language}
+  const epilogue = life.finished ? <LifeEpilogue life={life} language={language} saving={saving}
     onJournal={darkJournal ? () => setReadingFinishedLife(life) : undefined}
     onTree={() => navigation.navigate("FamilyTree", { archive })}
+    onContinue={archived ? undefined : id => { void startAsHeir(id); }}
     onAlbum={archived ? undefined : () => navigation.navigate("Album")} /> : null;
+
+  async function startAsHeir(id: PeopleId) {
+    let started = false;
+    const saved = await updateSession(current => {
+      if (archived || current.life !== life) return current;
+      const next = continueAsHeir(current, id);
+      started = next !== current;
+      return next;
+    }, false);
+    if (saved && started) navigation.replace("Journal");
+  }
 
   function changeLife(change: (state: GameState) => GameState) {
     return updateSession(current => {

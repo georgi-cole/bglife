@@ -3,6 +3,7 @@ import { getEstate, lifeHeirLabel, type GameState } from "../../src/engine.ts";
 import type { Heir } from "../../src/lifeActivities.ts";
 import { personName, type PeopleId } from "../../src/peopleIdentity.ts";
 import type { Language } from "../../src/sessionCodec.ts";
+import { heirsForSuccession } from "../../src/succession.ts";
 import { memorialColor } from "./DeathMemorial";
 import { base, darkGame, gameColor as color, money, translation } from "./ui";
 
@@ -22,6 +23,7 @@ export function EstateSummary({ life, language }: { life: GameState; language: L
   const pending = [...new Set(legacy.heirs.flatMap(people))];
   const closeFamily = [...people("partner"), ...livingChildren];
   const amounts = estate.shares.length > 0;
+  const automatic = amounts ? [] : heirsForSuccession(life);
   return <View style={[base.card, styles.estate, life.death && styles.memorial]} testID="estate-summary">
     <Text style={base.section} accessibilityRole="header">{t("Наследство", "Estate")}</Text>
     <View style={styles.amountRow}>
@@ -35,6 +37,12 @@ export function EstateSummary({ life, language }: { life: GameState; language: L
           {heir === "children" && <Text style={base.muted}>{t("Общ дял на децата", "Children’s combined share")}</Text>}
           {people(heir).map(id => <Text style={base.body} key={id}>{personName(life, id)[language]}</Text>)}
         </View>
+        <Text style={styles.amount}>{money(amount, language)}</Text>
+      </View>)}
+    </View> : automatic.length > 0 ? <View style={styles.heirs} testID="estate-heirs">
+      <Text style={base.section} accessibilityRole="header">{t("Наследници", "Heirs")}</Text>
+      {automatic.map(({ id, name, amount }) => <View key={id} style={styles.amountRow}>
+        <Text style={[base.body, styles.name]}>{name[language]}</Text>
         <Text style={styles.amount}>{money(amount, language)}</Text>
       </View>)}
     </View> : <>
