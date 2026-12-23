@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { nationalNews } from "../src/nationalNews.ts";
+import { installContentModules } from "../src/content/modules.ts";
+import { nationalBulletins, nationalNews } from "../src/nationalNews.ts";
 import { nationalNewsArchive } from "../src/nationalNewsArchive.ts";
 import { nationalNewsCatalogue } from "../src/nationalNewsCatalogue.ts";
 
@@ -29,4 +31,29 @@ test("national news is bilingual and the rotation covers a full life without rep
     editions.forEach(edition => seen.add(edition.id));
   }
   assert.deepEqual(seen, new Set(headlines.map(([id]) => id)));
+});
+
+test("the shipped reading-room story and Mariya sketches are in the yearly rotation", () => {
+  const file = JSON.parse(readFileSync(new URL("../content/modules/national-news.json", import.meta.url), "utf8"));
+  assert.ok(!file.latest.some(headline => headline.id === "new-library-room"));
+  const expected = new Map([
+    ["new-library-room", /Георги Господинов.*Времеубежище/u],
+    ["mara-half-kilo", /Мара Отварачката.*500 грама ягоди.*половин кило/u],
+    ["archive-mara-bottle-encore", /Мара Отварачката.*бирената реклама|бирената реклама.*Мара Отварачката/u],
+  ]);
+  for (const [id, cue] of expected) {
+    const bundled = [...Object.values(file.archive).flat(), ...Object.values(file.regular).flat()].find(row => row.id === id);
+    const fallback = [...Object.values(nationalNewsArchive).flat(), ...Object.values(nationalNewsCatalogue).flat()].find(row => row[0] === id);
+    assert.match(bundled.bg, cue);
+    assert.deepEqual([bundled.id, bundled.bg, bundled.en], fallback);
+  }
+
+  installContentModules({ schemaVersion: 1, files: [{ ...file, latest: [] }] });
+  try {
+    const current = age => nationalBulletins(11, age, true)[0]?.id;
+    assert.notEqual(current(4), current(5));
+    assert.deepEqual(nationalBulletins(11, 4, true), nationalBulletins(11, 4, false));
+  } finally {
+    installContentModules(null);
+  }
 });
