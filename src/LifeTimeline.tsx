@@ -177,7 +177,7 @@ export function LifeTimeline({ s, l, children, currentNotice, onCityDecision, on
           </LifeEvent>)}
         </ul> : <p className="life-quiet">{quietYear(s.seed, age)[l]}</p>}
         {bulletins.length > 0 && <div className="life-national-news" data-national-news={bulletins[0].id}>
-          <strong><Icon name="journal" size={15}/>{copy(l, "Национални новини", "National news")}</strong>
+          <h3>{copy(l, "Национални новини", "National news")}</h3>
           {bulletins.map(bulletin => <div key={bulletin.id} data-news-id={bulletin.id}>
             <p>{bulletin.headline[l]}</p>
             <small>{bulletin.category[l]}</small>

@@ -162,7 +162,7 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
   await expect(age).toHaveText(/^1(?!\d)/);
   const firstYear = page.locator('[data-life-year="1"]');
   await expect(firstYear).toBeVisible();
-  await expect(firstYear.locator("[data-national-news] > strong")).toHaveText("National news");
+  await expect(firstYear.locator("[data-national-news]").getByRole("heading", { name: "National news" })).toBeVisible();
   const firstYearEvents = firstYear.locator(":scope > ul.life-entries");
   const peopleUpdates = firstYear.getByText("Updates from people", { exact: true });
   await expect(peopleUpdates).toBeVisible();
@@ -600,7 +600,8 @@ test("a preschool memory reads directly in the journal and keeps its heading as 
   await page.setViewportSize({ width: 320, height: 760 });
   await resumeFixture(page, life);
 
-  const entry = page.locator('[data-life-year="4"] [data-event-id="city-life.sofia.life-preschool-puzzle"]');
+  const year = page.locator('[data-life-year="4"]');
+  const entry = year.locator('[data-event-id="city-life.sofia.life-preschool-puzzle"]');
   const heading = entry.getByRole("heading", { name: "Предучилищна група" });
   await expect(entry).toHaveClass(/life-event-featured/);
   await expect(heading).toBeVisible();
@@ -609,6 +610,19 @@ test("a preschool memory reads directly in the journal and keeps its heading as 
   await expect(entry.locator("details")).toHaveCount(0);
   await expect(entry).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(entry).toHaveCSS("border-left-width", "0px");
+  const lines = year.locator(":scope > ul.life-entries .life-event-line");
+  await expect(lines).toHaveCount(2);
+  const metrics = await lines.evaluateAll(items => items.map(line => {
+    const { fontSize, fontFamily } = getComputedStyle(line);
+    return { left: line.getBoundingClientRect().left, fontSize, fontFamily };
+  }));
+  expect(metrics[0]).toEqual(metrics[1]);
+
+  const bulletin = year.locator("[data-national-news]");
+  await expect(bulletin.getByRole("heading", { name: "Национални новини" })).toBeVisible();
+  await expect(bulletin).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(bulletin).toHaveCSS("border-left-width", "0px");
+  await expect(bulletin).toHaveCSS("border-top-width", "0px");
   await page.getByTestId("advance").tap();
   await expect(page.getByTestId("chapter-age")).toHaveText("5 г.");
   await expect(heading).toBeVisible();

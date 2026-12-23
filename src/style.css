@@ -83,6 +83,18 @@ img { display: block; max-width: 100%; }
 .life-year-title::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 .life-year-latest .life-year-title { color: var(--coral-strong); }
 .life-year-latest .life-year-title::after { background: linear-gradient(90deg, #a56a56, var(--rule)); }
+.life-year-title[aria-current="step"]::before {
+  content: "";
+  order: 1;
+  flex: none;
+  width: .32rem;
+  height: .32rem;
+  margin-inline-end: .28rem;
+  background: #ecc5a1;
+  transform: rotate(45deg);
+  box-shadow: .24rem 0 0 -.06rem #bf7a6e, -.24rem 0 0 -.06rem #bf7a6e,
+    0 .24rem 0 -.06rem #bf7a6e, 0 -.24rem 0 -.06rem #bf7a6e;
+}
 .life-entries { list-style: none; margin: 0; padding: 0; }
 .life-event, .life-year-budget {
   min-width: 0; scroll-margin-block-start: .55rem; color: #dfd2c8; overflow-wrap: anywhere;
@@ -90,11 +102,14 @@ img { display: block; max-width: 100%; }
 }
 .life-year-title:focus-visible, .life-event:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .life-quiet { margin: 0; padding-block: .16rem; color: var(--secondary); font-size: .84rem; line-height: 1.38; }
-.life-national-news { margin-block: .58rem .38rem; display: grid; gap: .24rem; padding-block: .42rem .22rem;
-  border-block-start: 3px double #83654f; }
-.life-national-news strong { display: flex; align-items: center; gap: .38rem; color: var(--gold); font: 700 .88rem/1.26 var(--serif); }
-.life-national-news p { margin: 0; color: #e7d5c7; font-size: .85rem; line-height: 1.4; }
-.life-national-news small { color: var(--secondary); font: italic .78rem/1.3 var(--serif); }
+.life-national-news { margin-block: .54rem .32rem; display: grid; gap: .2rem; }
+.life-national-news h3 {
+  display: flex; align-items: center; gap: .55rem; margin: 0; color: #e4ba83;
+  font: 750 .72rem/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+}
+.life-national-news h3::after { content: ""; flex: 1; height: 1px; background: #715644; }
+.life-national-news p { margin: 0; color: #dfd2c8; font-size: .85rem; line-height: 1.38; }
+.life-national-news small { color: var(--secondary); font-size: .71rem; }
 .life-event-line { margin: 0; padding-block: .12rem; min-height: 1.4rem; }
 .life-event-line strong { color: var(--ink); font-weight: 750; }
 .life-event-disclosure > summary {
@@ -337,25 +352,10 @@ dialog.game-menu-dialog[open] { display: grid; grid-template-rows: auto minmax(0
   padding: .8rem max(var(--gutter), env(safe-area-inset-right, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px));
 }
 
-.life-event-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; margin-top: .24rem; }
-.life-event-heading h3 { margin: 0; color: #ecc5a1; font: 700 .95rem/1.26 var(--serif); }
-.life-event-heading small { color: var(--secondary); font: italic .82rem/1.3 var(--serif); }
-.life-event-featured { position: relative; margin: .45rem 0 .56rem; padding-inline-start: 1.55rem; color: var(--ink); }
-.life-event-featured::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: .36rem;
-  inset-block-start: .45rem;
-  width: .44rem;
-  height: .44rem;
-  background: #ecc5a1;
-  transform: rotate(45deg);
-  box-shadow: .34rem 0 0 -.08rem #bf7a6e, -.34rem 0 0 -.08rem #bf7a6e,
-    0 .34rem 0 -.08rem #bf7a6e, 0 -.34rem 0 -.08rem #bf7a6e;
-}
-.life-event-featured .life-event-heading { margin-top: 0; }
-.life-event-featured .life-event-heading h3 { font-size: 1.08rem; }
-.life-event-featured .life-event-line { font: 400 clamp(1.02rem, .98rem + .2vw, 1.1rem)/1.44 var(--serif); }
+.life-event-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; margin-top: .18rem; }
+.life-event-heading h3 { margin: 0; color: #ecc5a1; font: 700 .88rem/1.26 var(--serif); }
+.life-event-heading small { color: var(--secondary); font: italic .78rem/1.3 var(--serif); }
+.life-event-featured { color: var(--ink); }
 .life-routine { margin-top: .32rem; }
 .life-routine > summary {
   list-style: none; display: flex; align-items: center; gap: .42rem; min-height: 2.75rem;
