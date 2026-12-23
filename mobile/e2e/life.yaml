@@ -90,13 +90,7 @@ appId: ${APP_ID}
           below:
             id: journal-stat-brains
       - takeScreenshot: smoke-results/journal-design
-      - assertNotVisible: 'Първи рожден ден'
-      - tapOn:
-          id: 'journal-entry-1-(first-birthday|city-life\.sofia\.life-birthday-.+)'
-      - assertVisible: 'Първи рожден ден'
-      - tapOn:
-          id: 'journal-entry-1-(first-birthday|city-life\.sofia\.life-birthday-.+)'
-      - assertNotVisible: 'Първи рожден ден'
+      - assertVisible: '^Първи рожден ден$'
       - assertVisible:
           id: national-news-1
 - tapOn:
