@@ -2,7 +2,7 @@ import type { Memory } from "./engine.ts";
 import { isJournalMilestone } from "./journalCopy.ts";
 
 const routineContact = /^contact-(work|study|relationship|retire)-/;
-const priorityEvents = /^(tuition-|school-resit-|work-end-|adoption-offer$|health-)/;
+const priorityEvents = /^(tuition-|school-resit-|work-end-|adoption-offer$|health-|pets-(offer|extended|departure|postcard|inherited)-|budget-(recovery|emergency-lodging)$)/;
 
 export function presentJournalYear(yearEntries: readonly Memory[]) {
   const entries: Memory[] = [];

@@ -37,6 +37,7 @@ import {HowToPlay} from "./HowToPlay.tsx";
 import { PremiumStore } from "./PremiumStore.tsx";
 import { PremiumGameplayScreen } from "./PremiumGameplayScreen.tsx";
 import { createLifeInSlot, type VipSlot } from "./premiumLives.ts";
+import { continueAsHeir } from "./succession.ts";
 import { isWebPremiumPlaytest, previewPremiumProducts } from "./premiumAccess.ts";
 import type { PremiumProduct } from "./premiumModel.ts";
 import { storeCopy, wardrobeProductFor, type StoreProductId } from "./premiumStore.ts";
@@ -282,6 +283,7 @@ function App(){
       case "journal": openJournal(live.current.life,true); return;
       case "justice": openJustice(); return;
       case "hospital": case "adoption": setScreen("game");openMore(destination);return;
+      case "bank": setScreen("game");openAssets("funds");return;
       case "workplace": setScreen("game");route("workplace");return;
       default: setScreen("game");route("career",destination);
     }
@@ -414,6 +416,14 @@ function App(){
     else if(screen==="justice"&&(naming||notice||pregnancy?.gestation||next.finished))openJournal(next,true);
     else setTab("journal");
   }
+  function takeOverLife(id:PeopleId){
+    const current=live.current;
+    if(current.life!==s)return;
+    const updated=continueAsHeir(current,id);
+    if(updated===current)return;
+    commit(updated);
+    openJournal(updated.life,true);
+  }
   function pregnancyAction(kind:PregnancyAction){
     const current=live.current;
     if(current.life!==s)return;
@@ -538,7 +548,7 @@ function App(){
         onChoose={id=>act(v=>doJusticeAction(v,id,s.age))}/>:
        screen==="avatar"?<AvatarCreator l={l} vip={vip || newVipSlot.current !== undefined} onVip={toggleTrialVip} nightAvailable={premiumOwned.includes("vampire")} onClose={cancelAvatarCreator} onStart={startWithAvatar}/>:
        screen==="album"?<Album {...menuProps} back s={s} archive={session.album} l={l}/>:
-       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onChildhoodDecision={()=>setCityPrompt(childhoodDecision(s)?.key??null)} onFamilyDecision={()=>setCityPrompt(familyDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")} onJustice={()=>openJustice()} onGuidance={openGuidance}/>:
+       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onChildhoodDecision={()=>setCityPrompt(childhoodDecision(s)?.key??null)} onFamilyDecision={()=>setCityPrompt(familyDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")} onJustice={()=>openJustice()} onGuidance={openGuidance} onContinueHeir={takeOverLife}/>:
        tab==="career"?<Career key={careerStart} initialPanel={careerStart} s={s} l={l} onClose={closeMenu} onMaternityReturn={()=>act(v=>doMaternityReturn(v,s.age))} onWorkplace={()=>route("workplace")} onPlaces={()=>{setPlacesFromCareer(true);route("places");}} onPremium={openPremium} onAction={requestCareerAction}/>:
        tab==="workplace"?<Workplace s={s} l={l} onClose={closeMenu} onCareer={()=>route("career")} onPolitics={()=>openPremium("politics")} onAction={requestCareerAction}/>:
        tab==="people"?<People {...menuProps} s={s} l={l} onFamily={()=>openMore("family","people")} onActivity={openPersonAction} onNight={id => openPremium("vampire", "game", id)}/>:

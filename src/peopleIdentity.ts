@@ -3,16 +3,24 @@ import type {ChildProfile,PartnerId} from "./lifeActivities.ts";
 import {getRelative,isKin,type KinId} from "./birthFamily.ts";
 import {bilingualName,genderedSurname} from "./lifeProfile.ts";
 import {avatarPalettes,avatarPresets,type AvatarPresentation,type AvatarTraits} from "./avatar.ts";
+import type { DatingPace } from "./matchmaking.ts";
 
 export type ContactId = PartnerId | `child-${number}`;
 export type PeopleId = ContactId | KinId;
+export type MatchId = `match-${number}`;
+export type PersonalContact = { name: Text; gender: AvatarPresentation; city: City; ageOffset: number; avatar?: AvatarTraits; pace?: DatingPace };
 export const storyPeople: readonly PersonId[] = ["rumi", "niki", "mentor", "friend"];
+
+export function isMatchId(id: string): id is MatchId {
+  return /^match-(?:0|[1-9]\d{0,7})$/u.test(id);
+}
 
 export function isKnownPerson(s: GameState, id: PeopleId): boolean {
   if (isKin(id)) return getRelative(s,id) !== undefined;
   if (isChild(id)) return s.lifeSystems.family.childProfiles[childIndex(id)] !== undefined;
   const { partner, formerPartners } = s.lifeSystems.family;
   if (partner === id || formerPartners.some(row => row.id === id)) return true;
+  if (isMatchId(id)) return Boolean(s.lifeSystems.family.individuals?.[id]);
   if (id === "appMatch" || id === "serviceMatch") return false;
   if (s.lifespanStart === null) return true;
   if (s.profile && (id === "rumi" || id === "niki")) return s.birthCity === "tryavna" && s.age >= 16;
@@ -26,9 +34,14 @@ export function hasLivingChildren(s: GameState): boolean {
 }
 
 export function personCity(s: GameState, id: PeopleId): City {
+  const established = !isKin(id) && !isChild(id) && s.lifeSystems.family.partnerHomes?.[id];
+  if (established && s.lifeSystems.family.partner === id) return established;
+  const individual = isMatchId(id) && s.lifeSystems.family.individuals?.[id];
+  if (individual && (s.lifeSystems.family.partner === id || !s.lifeSystems.contacts?.lives[id]?.city)) return individual.city;
   if (s.lifeSystems.family.partner === id) return s.city;
   const independentCity = s.lifeSystems.contacts?.lives[id]?.city;
   if (independentCity) return independentCity;
+  if (established) return established;
   const homeWith = isKin(id) ? getRelative(s, id)?.homeWith : undefined;
   if (homeWith) return personCity(s, homeWith);
   if (isChild(id)) {
@@ -43,7 +56,7 @@ export function personCity(s: GameState, id: PeopleId): City {
   return s.birthCity;
 }
 
-const identities: Record<PartnerId, {name: Text; ageOffset: number; gender: AvatarPresentation}> = {
+const identities: Record<Exclude<PartnerId, MatchId>, {name: Text; ageOffset: number; gender: AvatarPresentation}> = {
   rumi:{name:{bg:"Румяна Димитрова",en:"Rumyana Dimitrova"},ageOffset:23,gender:"female"},
   niki:{name:{bg:"Николай Димитров",en:"Nikolay Dimitrov"},ageOffset:-4,gender:"male"},
   mentor:{name:{bg:"Стефан Стоянов",en:"Stefan Stoyanov"},ageOffset:33,gender:"male"},
@@ -74,7 +87,7 @@ const portraitPresets = {
 }>;
 
 export function isContactId(id: string | undefined): id is ContactId {
-  return !!id && (Object.hasOwn(identities, id) || /^child-(?:0|[1-9]\d*)$/u.test(id));
+  return !!id && (Object.hasOwn(identities, id) || isMatchId(id) || /^child-(?:0|[1-9]\d*)$/u.test(id));
 }
 
 export function isChild(id: PeopleId): id is `child-${number}` {
@@ -101,12 +114,14 @@ export function newChildProfile(s: GameState, joinedAt: number, ageAtJoin: numbe
 
 export function personGender(s: GameState, id: PeopleId): AvatarPresentation {
   if (isKin(id)) return getRelative(s,id)?.gender ?? "female";
+  if (isMatchId(id)) return s.lifeSystems.family.individuals?.[id]?.gender ?? "female";
   if(!isChild(id))return identities[id].gender;
   return s.lifeSystems.family.childProfiles[childIndex(id)]?.gender ?? childGender(s.seed,id);
 }
 
 export function personName(s: GameState, id: PeopleId): Text {
   if (isKin(id)) return getRelative(s,id)?.name ?? { bg: "Роднина", en: "Relative" };
+  if (isMatchId(id)) return s.lifeSystems.family.individuals?.[id]?.name ?? { bg: "Познат", en: "Contact" };
   if(!isChild(id))return identities[id].name;
   const savedName = s.lifeSystems.family.childProfiles[childIndex(id)]?.name;
   if (savedName) return savedName;
@@ -122,6 +137,8 @@ export function personName(s: GameState, id: PeopleId): Text {
 }
 
 export function personAvatarTraits(s: GameState, id: PeopleId): AvatarTraits {
+  const individual = isMatchId(id) ? s.lifeSystems.family.individuals?.[id]?.avatar : undefined;
+  if (individual) return individual;
   const inherited = isKin(id) ? s.succession?.relatives.find(person => person.id === id)?.avatar
     : isChild(id) ? s.succession?.children[childIndex(id)]?.avatar : undefined;
   if (inherited) return inherited;
@@ -143,7 +160,7 @@ export function personRelationship(s: GameState,id: PeopleId): number | null {
   if (isKin(id)) return s.lifeSystems.kinBonds?.[id] ?? getRelative(s,id)?.bond ?? null;
   if(isChild(id))return s.lifeSystems.family.childProfiles[childIndex(id)]?.bond??null;
   if(s.lifeSystems.family.partner===id)return s.lifeSystems.family.bond;
-  return id==="appMatch"||id==="serviceMatch"?null:s.trust[id];
+  return id==="appMatch"||id==="serviceMatch"||isMatchId(id)?null:s.trust[id];
 }
 
 export function personAge(s: GameState, id: PeopleId): number | null {
@@ -152,6 +169,10 @@ export function personAge(s: GameState, id: PeopleId): number | null {
   if (isKin(id)) {
     const relative = getRelative(s,id);
     return relative ? relative.ageAtBirth + s.age : null;
+  }
+  if (isMatchId(id)) {
+    const contact = s.lifeSystems.family.individuals?.[id];
+    return contact ? s.age + contact.ageOffset : null;
   }
   if(!isChild(id))return s.age+identities[id].ageOffset;
   const child=s.lifeSystems.family.childProfiles[childIndex(id)];

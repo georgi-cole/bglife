@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState} from "react";
 import {healthCareStatus} from "./lifeHealth.ts";
 import {getActions, getEstate, lifeHeirLabel, type GameState, type LifeActivityCategory} from "./engine.ts";
 import {LifeTimeline} from "./LifeTimeline.tsx";
@@ -12,6 +12,9 @@ import {adoptionStatus, pregnancyStatus} from "./reproduction.ts";
 import {canEndPregnancy} from "./pregnancyTimeline.ts";
 import type {Language} from "./session.ts";
 import {Icon,ageLabel,copy,money,town} from "./ui.tsx";
+import {heirsForSuccession} from "./succession.ts";
+import {companionsAtHome, restoreCompanions} from "./companions.ts";
+import type {PeopleId} from "./peopleIdentity.ts";
 
 type Props = {
   s: GameState;
@@ -28,13 +31,18 @@ type Props = {
   onCareer: () => void;
   onJustice: () => void;
   onGuidance: (destination: GuidanceDestination) => void;
+  onContinueHeir: (heir: PeopleId) => void;
 };
-export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision, onAction, onReplay, onAlbum, onMore, onEndPregnancy, onCareer, onJustice, onGuidance}: Props) {
+export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision, onAction, onReplay, onAlbum, onMore, onEndPregnancy, onCareer, onJustice, onGuidance, onContinueHeir}: Props) {
+  const [selectedHeir, setSelectedHeir] = useState<PeopleId | null>(null);
   const actions = getActions(s);
   const ending = s.endReason === "chapter" ? endingCopy(s) : null;
   const health = healthCareStatus(s);
   const estate = s.finished ? getEstate(s) : null;
   const recap = s.finished ? lifeRecap(s) : null;
+  const heirs = recap ? heirsForSuccession(s) : [];
+  const heir = heirs.find(person => person.id === selectedHeir);
+  const pets = s.death ? companionsAtHome(restoreCompanions(s)).map(pet => pet.name[l]).join(", ") : "";
   const pregnancy = s.finished ? null : pregnancyStatus(s);
   const maternity = maternityStatus(s);
   const adoptionOffer = !s.finished && s.lifeSystems.reproduction.adoption?.stage === "offer" ? adoptionStatus(s) : null;
@@ -97,6 +105,25 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDec
                 : lifeHeirLabel(s, share.heir)[l]) + " " + Math.round(share.fraction * 100) + "%").join(" · ")}</span>
             </div>)}
           </div>}
+          {heirs.length > 0 && <details className="estate-summary" data-testid="web-succession">
+            <summary>{copy(l, "Продължи като наследник", "Continue as an heir")}</summary>
+            {heir ? <>
+              <p>{heir.name[l]} · {ageLabel(heir.age, l)} · {money(heir.amount, l)}</p>
+              {pets && <p>{copy(l, "Ще се грижиш за", "You’ll take care of")} {pets}.</p>}
+              <div className="ending-actions">
+                <button type="button" className="primary-button" data-testid="web-succession-confirm"
+                  onClick={() => {setSelectedHeir(null); onContinueHeir(heir.id);}}>{copy(l, "Продължи", "Continue")}</button>
+                <button type="button" className="secondary-button" onClick={() => setSelectedHeir(null)}>
+                  {copy(l, "Избери друг наследник", "Choose another heir")}</button>
+              </div>
+            </> : <div className="ending-actions">{heirs.map(person => <button type="button" className="secondary-button" key={person.id}
+              data-testid={"web-heir-" + person.id} onClick={() => setSelectedHeir(person.id)}>
+              {person.name[l]} · {person.relation[l]} · {ageLabel(person.age, l)}
+            </button>)}</div>}
+          </details>}
+          {heirs.length === 0 && pets && <p className="story-body">
+            {copy(l, "Ветеринарният екип намери сигурен дом за", "The veterinary team found a safe home for")} {pets}.
+          </p>}
           <div className="ending-actions">
             <button className="primary-button" onClick={onAlbum}>{copy(l, "Отвори албума", "Open your album")}<Icon name="right"/></button>
             <button className="secondary-button" data-testid="replay" onClick={onReplay}>{copy(l, "Изживей друга история", "Play another life")}</button>

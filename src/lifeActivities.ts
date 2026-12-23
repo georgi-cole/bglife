@@ -1,6 +1,8 @@
 import { cities, inCityBg, isCity } from "./cities.ts";
 import type { City, GameState, PersonId, Text } from "./engine.ts";
 import type { FamilyDrama } from "./familyDrama.ts";
+import type { Pets } from "./companions.ts";
+import type { HouseholdBudget } from "./householdBudget.ts";
 import type { Parenting } from "./separation.ts";
 import type { ContactWorld } from "./contactLives.ts";
 import type { HealthCareCase, HealthCondition } from "./lifeHealth.ts";
@@ -8,7 +10,7 @@ import { isKin, type KinId } from "./birthFamily.ts";
 import { talentBonus } from "./lifeProfile.ts";
 import type { AvatarPresentation } from "./avatar.ts";
 import { customPersonGiftDefinition, getPeopleActivityDefinitions, personVisitDefinition } from "./peopleActivities.ts";
-import { isContactId, type PeopleId } from "./peopleIdentity.ts";
+import { isContactId, isMatchId, personName, type MatchId, type PeopleId, type PersonalContact } from "./peopleIdentity.ts";
 import { lifeBank } from "./lifeEconomy.ts";
 import { assetActivities, assetTransferDefinition, type LifeAssets } from "./lifeAssets.ts";
 import { lifeFamily } from "./lifeFamily.ts";
@@ -30,7 +32,7 @@ export type LifeActivityCategory = "hospital" | "fertility" | "adoption" | "gym"
 export type Platform = "instagram" | "facebook" | "tiktok" | "youtube" | "vbox7" | "onlyfans";
 export type Heir = "partner" | "children" | "rumi" | "friend";
 
-export type PartnerId = PersonId | "appMatch" | "serviceMatch";
+export type PartnerId = PersonId | "appMatch" | "serviceMatch" | MatchId;
 
 export type ChildProfile = {
   joinedAt: number; ageAtJoin: number; bond: number; gender: AvatarPresentation;
@@ -45,9 +47,13 @@ export type LifeSystems = {
   kinBonds?: Partial<Record<KinId, number>>;
   contacts?: ContactWorld;
   familyDrama?: FamilyDrama;
-  pets: { adopted: boolean; rescued: boolean; bond: number };
+  pets: Pets;
+  householdBudget?: HouseholdBudget;
   family: {
     partner: PartnerId | null;
+    individuals?: Partial<Record<MatchId, PersonalContact>>;
+    partnerHomes?: Partial<Record<PartnerId, City>>;
+    relocation?: { partner: PartnerId; at: number };
     formerPartners: { id: PartnerId; endedAt: number }[];
     childProfiles: ChildProfile[];
     stage: "single" | "dating" | "committed" | "engaged" | "married";
@@ -162,7 +168,7 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
   if (s.lifeSystems.reproduction.notice) return { bg: "Първо виж съобщението за бременността.", en: "Read the pregnancy update first." };
   const restriction = justiceRestriction(s);
   if (restriction && (hasCourtDecision(s) || (definition.category !== "bank" && definition.category !== "hospital"))) return restriction;
-  const earlyActivity = definition.id === "gym.walk" || definition.id === "fun.child-play";
+  const earlyActivity = definition.id === "gym.walk" || definition.id === "fun.child-play" || definition.id.startsWith("pets.play.");
   const care = definition.medicalCare || definition.id === "hospital.clinic" || definition.id === "hospital.emergency";
   const specificAge = earlyActivity || (definition.contact && isKin(definition.contact)) ? 4
     : definition.contact || (definition.category === "hospital" && !care) ? 7
@@ -214,6 +220,7 @@ export function lifePartnerLabel(s: GameState, partner = s.lifeSystems.family.pa
   if (partner === null) return null;
   if (partner === "appMatch") return { bg: "Алекс", en: "Alex" };
   if (partner === "serviceMatch") return { bg: "Дани", en: "Dani" };
+  if (isMatchId(partner)) return personName(s, partner);
   return personProfiles[partner].name;
 }
 

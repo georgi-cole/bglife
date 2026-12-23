@@ -13,6 +13,7 @@ import { getSpecialDecision, type CareerDecision } from "./specialCareers.ts";
 import { getWorkDecision } from "./workplace.ts";
 import { getChoices, getCityOpportunity, getScene, hasPendingStoryDecision, type GameState, type Option, type Text } from "./engine.ts";
 import { moduleText } from "./content/modules.ts";
+import { progressionActivities, progressionPrompts } from "./lifeProgression.ts";
 
 type DecisionOption = Pick<Option, "id" | "label" | "effect">;
 
@@ -139,7 +140,21 @@ export function journalPrompt(life: GameState, explicitKey: string | null = null
     entry.kind === "event" && entry.age === life.age && entry.id === family.id);
   const respondedToWork = birthdayFamilyEvent && life.commands.some(command =>
     command.age === life.age && command.kind === "path" && command.id.includes(".event."));
-  return { ...emptyPrompt, decision: alreadyResponded || respondedToWork ? null : family };
+  const activeFamily = alreadyResponded || respondedToWork ? null : family;
+  if (activeFamily || pregnancy?.gestation) return { ...emptyPrompt, decision: activeFamily };
+  const prompt = progressionPrompts(life).find(row => !life.skippedDecisions.includes(row.id));
+  if (!prompt) return emptyPrompt;
+  const definitions = progressionActivities(life);
+  const options = prompt.choices.flatMap(id => {
+    const definition = definitions.find(row => row.id === id);
+    if (!definition) return [];
+    const action = lifeActivityOption(life, definition);
+    return [{ option: { id, label: action.label, effect: { cash: action.cashDelta } },
+      blocked: Boolean(action.blocked), blockedReason: action.blocked ?? undefined }];
+  });
+  return options.some(row => !row.blocked)
+    ? { ...emptyPrompt, decision: { ...prompt, kind: "family", key: [life.seed, life.age, prompt.id].join("-"), options } }
+    : emptyPrompt;
 }
 
 export function shownDecisionCash(option: DecisionOption, language: keyof Text): number {

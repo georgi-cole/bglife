@@ -2,7 +2,7 @@ import type { KinId } from "./birthFamily.ts";
 import type { GameState, Text } from "./engine.ts";
 import { familyRoll } from "./fertilityModel.ts";
 import { changeKinBond } from "./kinActivities.ts";
-import type { MarriageFinances, PartnerFinances } from "./maritalFinances.ts";
+import { markMarriage, type MarriageFinances, type PartnerFinances } from "./maritalFinances.ts";
 import type { ExTrust } from "./reconciliation.ts";
 import type { LifeActivityDefinition, LifeSystems, PartnerId } from "./lifeActivities.ts";
 import { isKnownPerson, personAge, personName } from "./peopleIdentity.ts";
@@ -47,7 +47,8 @@ const relatives = [
 
 export function startFamilyDrama(s: GameState): GameState {
   if (s.finished || s.lifeSystems.familyDrama) return s;
-  return { ...s, lifeSystems: { ...s.lifeSystems, familyDrama: { from: s.commands.length, settlementDue: 0 } } };
+  const systems = { ...s.lifeSystems, familyDrama: { from: s.commands.length, settlementDue: 0 } };
+  return { ...s, lifeSystems: s.succession?.partner?.married ? markMarriage(s, systems) : systems };
 }
 
 function withDrama(s: GameState, patch: Partial<FamilyDrama>): LifeSystems {

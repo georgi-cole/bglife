@@ -99,6 +99,10 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
             testID={"open-" + option.id} {...activityAppearance(option)} onPress={() => activity.open([option])} />)}
         </View>}
         {summary && <Text style={styles.receipt}>{summary[language]}</Text>}
+        {category === "pets" && life.lifeSystems.pets.companions?.map(pet => <View key={pet.id} style={base.card}>
+          <Text style={base.section}>{pet.name[language]}</Text>
+          <Text style={base.body}>{companionDetail(pet)[language]}</Text>
+        </View>)}
         {category === "legacy" && <EstateSummary life={life} language={language} />}
         {activity.result && <Text style={styles.receipt} accessibilityLiveRegion="polite">{activity.result}</Text>}
         {rows.map(row => {
@@ -121,3 +125,4 @@ const styles = StyleSheet.create({
   receipt: { ...base.body, backgroundColor: color.lightGreen, borderRadius: 12, padding: 12 },
   adoption: { borderColor: darkGame ? "#8F6946" : color.line, backgroundColor: darkGame ? "#3C2E28" : color.surface },
 });
+import { companionDetail } from "../../src/companions.ts";

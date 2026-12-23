@@ -7,8 +7,9 @@ import { pathBudget } from "./lifePath.ts";
 import { onMaternityLeave } from "./maternity.ts";
 import { pathAmount } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
+import { activeLodging, budgetRecovery } from "./householdBudget.ts";
 
-export type GuidanceDestination = "education" | "vacancies" | "workplace" | "hospital" | "journal" | "justice" | "adoption";
+export type GuidanceDestination = "education" | "vacancies" | "workplace" | "hospital" | "journal" | "justice" | "adoption" | "bank";
 type Guidance = { id: string; title: Text; detail: Text; destination: GuidanceDestination };
 
 export function guidanceAction(destination: GuidanceDestination): Text {
@@ -20,12 +21,19 @@ export function guidanceAction(destination: GuidanceDestination): Text {
     case "justice": return t("Виж делото", "Open case");
     case "adoption": return t("Към осиновяването", "Open adoption");
     case "journal": return t("Към дневника", "Open journal");
+    case "bank": return t("Към бюджета", "Open budget options");
   }
 }
 
 export function yearGuidance(life: GameState): Guidance[] {
   if (life.finished || inCustody(life)) return [];
   const entries: Guidance[] = [];
+  const recovery = budgetRecovery(life);
+  if (recovery) entries.push({ id: recovery.id, title: recovery.title, detail: recovery.body, destination: "bank" });
+  const lodging = activeLodging(life);
+  if (lodging) entries.push({ id: "temporary-lodging", destination: "bank",
+    title: lodging.kind === "family" ? t("Живееш временно при близък", "Staying with family") : t("Живееш във временна стая", "Staying in temporary lodging"),
+    detail: t(`По-ниски разходи до ${lodging.until} г.`, `Lower expenses until age ${lodging.until}.`) });
   const path = life.path;
   const school = path?.school;
   if (school && !school.left && !school.enrolled && (school.grade === 1 || school.grade === 8)) {

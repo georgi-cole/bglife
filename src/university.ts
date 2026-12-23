@@ -37,6 +37,22 @@ export const findProgram = (city: City, id: string) => pathCities[city].programs
 
 export function startUniversity(s: GameState): UniversityState {
   const state: UniversityState = { student: null, applications: {}, preparation: null, entrance: {}, degrees: [] };
+  const career = s.succession?.career;
+  if (career?.education === "university" || career?.education === "higher") {
+    const field = career.job === "software" ? "tech" : career.job === "electronics" || career.job === "energy" ? "engineering"
+      : career.job === "metro" || career.job === "port" || career.job === "rail" ? "transport" : undefined;
+    const choice = (field && (allPrograms.find(row => row.city === s.city && row.program.field === field)
+      ?? allPrograms.find(row => row.program.field === field)))
+      || allPrograms.find(row => row.city === s.city && ["business", "tech", "humanities", "engineering"].includes(row.program.field))
+      || allPrograms.find(row => row.program.field === "business")!;
+    const { city, program } = choice;
+    if (career.education === "higher") return { ...state,
+      degrees: [{ program: program.id, city, field: program.field, mark: 4.1, age: Math.min(s.age, 19 + program.years) }] };
+    const yearsPassed = Math.max(0, Math.min(program.years - 1, s.age - 19));
+    return { ...state, student: { program: program.id, city, funding: program.fee.state !== undefined ? "state" : "paid",
+      yearsPassed, marks: Array<number>(yearsPassed).fill(4.1), paused: false, study: false, coursework: false,
+      session: null, scholarship: null } };
+  }
   const recorded = s.enrollment;
   if (!recorded || cityPaths[recorded.city].schools[recorded.index].level !== "higher") return state;
   const program = findProgram(recorded.city, legacyProgramId(recorded));

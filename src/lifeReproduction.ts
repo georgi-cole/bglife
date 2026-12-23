@@ -4,7 +4,7 @@ import { conceptionRoll, offerPregnancyCheck } from "./pregnancyTimeline.ts";
 import type { GameState, Text } from "./engine.ts";
 import { clinicChance, familyRoll, menopauseAge, naturalChance, type ConceptionMethod } from "./fertilityModel.ts";
 import type { ActivityBranch, ActivityResolution, LifeActivityDefinition, PartnerId } from "./lifeActivities.ts";
-import { isChild, personAge, personGender, type ContactId } from "./peopleIdentity.ts";
+import { isChild, personAge, personCity, personGender, type ContactId } from "./peopleIdentity.ts";
 import {
   acceptAdoption, adoptionAges, adoptionSpouse, casualParent, conception, contactParent, familyEvent, familyPlayEnabled, hasAdoptionResources, isExpecting,
   naturalParents, playerParent, updateReproduction, type Parent, type Parents,
@@ -53,6 +53,7 @@ export function backgroundPregnancy(s: GameState): GameState {
   const { partner, bond, stage, relationship } = s.lifeSystems.family;
   if (!familyPlayEnabled(s) || s.finished || s.age < 18 || !partner || s.deceased[partner] || bond < 48
     || !relationship || (stage === "dating" && bond < 60) || isExpecting(s)
+    || (s.progressionFrom !== undefined && personCity(s, partner) !== s.city)
     || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.deliveredAt === s.age - 1) return s;
   const partnerParent = contactParent(s, partner);
   if (partnerParent.age < 18) return s;

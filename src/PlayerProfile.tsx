@@ -149,7 +149,8 @@ export function PlayerProfile({ life, l, onAesthetics, onWardrobe }: {
   const male = life.avatar?.presentation === "male";
   const { partner, children } = pedigree;
   const job = playerJob(life);
-  const petsList = [pets.adopted && copy(l, "куче", "dog"), pets.rescued && copy(l, "котка", "cat")].filter(Boolean).join(", ");
+  const petsList = pets.companions ? companionsAtHome(pets).map(pet => pet.name[l]).join(", ")
+    : [pets.adopted && copy(l, "куче", "dog"), pets.rescued && copy(l, "котка", "cat")].filter(Boolean).join(", ");
   const none = copy(l, "Няма", "None");
   const facts: [string, React.ReactNode][] = [
     [copy(l, "Пол", "Sex"), male ? copy(l, "Мъжки", "Male") : copy(l, "Женски", "Female")],
@@ -191,3 +192,4 @@ export function PlayerProfile({ life, l, onAesthetics, onWardrobe }: {
     </>}
   </>;
 }
+import { companionsAtHome } from "./companions.ts";
