@@ -258,7 +258,8 @@ export function createContentClient(options: {
         if (!next.enabled) snapshot.manifest = next;
         await Promise.all([
           refreshJson("modules", next.modules, parseModuleBundle, options.activateModules),
-          refreshJson("history", next.history, parseHistoryCatalogue, options.activateHistory),
+          // Older releases may omit the atlas. A verified empty catalogue withdraws its facts.
+          next.history && refreshJson("history", next.history, parseHistoryCatalogue, options.activateHistory),
         ]);
         await persist();
       } catch { networkFailed = true; }
