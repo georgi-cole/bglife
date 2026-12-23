@@ -5,13 +5,14 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { doPremiumAction, hasPendingStoryDecision, type GameState } from "../../src/engine.ts";
 import { premiumDisplayView } from "../../src/premiumGameplay.ts";
 import { politicalActionSections } from "../../src/politicalConnections.ts";
-import { archiveLifeSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, vipSlots, type VipSlot } from "../../src/premiumLives.ts";
 import type { PremiumAction } from "../../src/premiumModel.ts";
 import { findStoreProduct, wardrobeProductFor, type StoreProduct } from "../../src/premiumStore.ts";
-import type { Language, Session } from "../../src/sessionCodec.ts";
+import type { Language } from "../../src/sessionCodec.ts";
 import { AppearanceStudio } from "./AppearanceStudio";
+import { NightLifeScreen } from "./NightLifeScreen";
+import { VipScreen } from "./VipScreen";
 import { useGame, type Screens } from "./game";
-import { ageLabel, base, Button, Chip, gameColor as color, lifeName, money, translation } from "./ui";
+import { base, Button, gameColor as color, money, translation } from "./ui";
 
 type Props = NativeStackScreenProps<Screens, "Premium">;
 
@@ -57,125 +58,6 @@ function gameplayBlock(life: GameState, owned: boolean, language: Language) {
     return t("Завърши текущото събитие в дневника.", "Finish the current event in the journal.");
   }
   return undefined;
-}
-
-function VipLives({ navigation }: { navigation: Props["navigation"] }) {
-  const { session, updateSession, language, saving } = useGame();
-  const [target, setTarget] = useState<VipSlot>();
-  const [archiveTarget, setArchiveTarget] = useState<{ id: VipSlot; life: GameState }>();
-  const [notice, setNotice] = useState<string>();
-  const slots = vipSlots(session);
-  const empty = slots.filter(slot => !slot.active && !slot.life);
-  const destination = empty.find(slot => slot.id === target)?.id ?? empty[0]?.id;
-  const birthdays = forkBirthdayChoices(session);
-  const decisions = forkDecisionChoices(session);
-  const t = (bg: string, en: string) => translation(language, bg, en);
-
-  function slotName(id: VipSlot) {
-    return t("Слот ", "Slot ") + (id + 1);
-  }
-
-  async function switchTo(id: VipSlot) {
-    let moved = false;
-    const saved = await updateSession(current => {
-      if (current !== session) return current;
-      const next = moveLifeSlot(current, id);
-      moved = next !== current;
-      return next;
-    });
-    if (saved && moved) navigation.navigate("Journal");
-  }
-
-  async function archive(id: VipSlot) {
-    if (archiveTarget?.id !== id) return;
-    let moved = false;
-    const saved = await updateSession(current => {
-      if (current !== session) return current;
-      const selected = vipSlots(current).find(slot => slot.id === id);
-      if (selected?.life !== archiveTarget.life) return current;
-      const next = archiveLifeSlot(current, id);
-      moved = next !== current;
-      return next;
-    });
-    if (saved && moved) {
-      setArchiveTarget(undefined);
-      setNotice(slotName(id) + " · " + t("Дневникът е преместен в албума.", "Journal moved to the album."));
-    }
-  }
-
-  async function fork(id: VipSlot, branch: (current: Session) => Session) {
-    let moved = false;
-    const saved = await updateSession(current => {
-      if (current !== session) return current;
-      const next = branch(current);
-      moved = next !== current;
-      return next;
-    });
-    if (saved && moved) {
-      setNotice(t("Разклонението е създадено в ", "Branch created in ") + slotName(id) + ".");
-      navigation.navigate("Journal");
-    }
-  }
-
-  const decisionLabels = {
-    ritual: t("Нощен обет", "Midnight oath"),
-    runoff: t("Балотаж", "Election runoff"),
-    contract: t("Снимачна оферта", "Casting offer"),
-    "spare-key": t("Резервният ключ", "The spare key"),
-  };
-
-  return <>
-    <View style={base.card}>
-      <Text accessibilityRole="header" style={base.section}>{t("Твоите животи", "Your lives")}</Text>
-      {slots.map(slot => {
-        const character = slot.life;
-        const mayArchive = character && (!slot.active || character.finished);
-        const confirming = archiveTarget?.id === slot.id && archiveTarget.life === character;
-        return <View key={slot.id} style={styles.action}>
-          <Text style={base.section}>{slotName(slot.id)}{slot.active && slot.life ? " · " + t("Текущ", "Current") : ""}</Text>
-          <Text style={base.body}>{slot.life ? lifeName(slot.life, language) + " · " + ageLabel(slot.life.age, language) +
-            (slot.life.finished ? " · " + t("Приключил", "Ended") : "") : t("Свободен слот", "Empty slot")}</Text>
-          <View style={base.row}>
-            {!slot.life && <Button label={t("Започни живот", "Start a life")} testID={"vip-new-" + slot.id}
-              disabled={saving} onPress={() => navigation.navigate("NewLife", { vipSlot: slot.id })} />}
-            {slot.active && slot.life && <Button label={t("Към дневника", "Open journal")} secondary
-              onPress={() => navigation.navigate("Journal")} />}
-            {!slot.active && slot.life && <Button label={t("Играй този живот", "Play this life")} testID={"vip-switch-" + slot.id}
-              disabled={saving} onPress={() => void switchTo(slot.id)} />}
-            {mayArchive && !confirming && <Button label={t("В албума", "Move to album")} secondary testID={"vip-archive-" + slot.id}
-              disabled={saving} onPress={() => setArchiveTarget({ id: slot.id, life: character })} />}
-          </View>
-          {mayArchive && confirming && <View style={base.field}>
-            <Text style={base.body}>{t("Дневникът ще остане в албума. Слотът ще се освободи.", "The journal will stay in your album. The slot will become available.")}</Text>
-            <View style={base.row}>
-              <Button label={t("Отказ", "Cancel")} secondary disabled={saving} onPress={() => setArchiveTarget(undefined)}
-                testID={"vip-cancel-archive-" + slot.id} />
-              <Button label={t("Потвърди преместването", "Confirm move to album")} disabled={saving}
-                testID={"vip-confirm-archive-" + slot.id} onPress={() => void archive(slot.id)} />
-            </View>
-          </View>}
-        </View>;
-      })}
-      {notice && <Text accessibilityLiveRegion="polite" style={[base.body, styles.receipt]}>{notice}</Text>}
-    </View>
-    <View style={base.card}>
-      <Text accessibilityRole="header" style={base.section}>{t("Ами ако?", "What if?")}</Text>
-      <Text style={base.body}>{t("Избери минал рожден ден и продължи историята в свободен слот.", "Choose a past birthday and continue the story in an empty slot.")}</Text>
-      {destination === undefined && <Text style={base.muted}>{t("Освободи слот, като преместиш дневник в албума.", "Move a journal to the album to free a slot.")}</Text>}
-      {!birthdays.length && !decisions.length &&
-        <Text style={base.muted}>{t("Още няма момент за разклонение.", "There is no moment available to branch yet.")}</Text>}
-      {destination !== undefined && (birthdays.length > 0 || decisions.length > 0) && <>
-        <View style={base.row} accessibilityRole="radiogroup" accessibilityLabel={t("Свободен слот за разклонение", "Empty slot for the branch")}>
-          {empty.map(slot => <Chip key={slot.id} label={slotName(slot.id)} selected={destination === slot.id} onPress={() => setTarget(slot.id)} />)}
-        </View>
-        {birthdays.map(age => <Button key={age} label={ageLabel(age, language)} secondary disabled={saving} testID={"vip-fork-" + age}
-          onPress={() => void fork(destination, current => forkLifeAtBirthday(current, age, destination))} />)}
-        {decisions.map(point => <Button key={point.index + "-" + point.kind} label={decisionLabels[point.kind] + " · " + ageLabel(point.age, language)}
-          secondary disabled={saving} testID={"vip-fork-point-" + point.index}
-          onPress={() => void fork(destination, current => forkLifeAtCheckpoint(current, point.index, destination))} />)}
-      </>}
-    </View>
-  </>;
 }
 
 function PlayPack({ product, navigation, initialAction }: {
@@ -224,7 +106,7 @@ function PlayPack({ product, navigation, initialAction }: {
       openSalon={() => {
         if (product.id !== "aesthetics") navigation.replace("Premium", { id: "aesthetics" });
       }}
-      requestApproval={() => navigation.push("Premium", { id: "actor", action: "negotiate-look" })} />;
+      requestApproval={() => navigation.push("Occupation", { section: "career", panel: "special", track: "actor", action: "negotiate-look" })} />;
   }
 
   const view = premiumDisplayView(life, product.id);
@@ -245,7 +127,6 @@ function PlayPack({ product, navigation, initialAction }: {
           onPress={() => openStore()} />}
         {blocked && <Text accessibilityLiveRegion="polite" style={base.muted}>{blocked}</Text>}
       </View>
-      {owned && product.id === "vip" && <VipLives navigation={navigation} />}
       {owned && view.facts.length > 0 && <View style={base.card}>
         <Text accessibilityRole="header" style={base.section}>{t("Състояние", "Status")}</Text>
         {view.facts.map((fact, index) => <Text key={index} style={base.body}>{fact[language]}</Text>)}
@@ -274,6 +155,8 @@ function PlayPack({ product, navigation, initialAction }: {
 export function PremiumScreen({ route, navigation }: Props) {
   const product = findStoreProduct(route.params.id);
   const action = route.params.action;
+  if (route.params.id === "vampire") return <NightLifeScreen key={action ?? "night"} navigation={navigation} initialAction={action} />;
+  if (route.params.id === "vip") return <VipScreen key={action ?? "vip"} navigation={navigation} initialAction={action} />;
   return product ? <PlayPack key={product.id + ":" + (action ?? "")} product={product} navigation={navigation} initialAction={action} /> : null;
 }
 

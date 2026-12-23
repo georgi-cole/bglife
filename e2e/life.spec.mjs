@@ -4,16 +4,18 @@ import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { defaultAvatar } from "../src/avatar.ts";
 import { builtGameServer, sitePath } from "./serve-built-game.mjs";
-import { choose, doAction, doLifeActivity, doPathAction, getChoices, hasPendingStoryDecision, newChapterLife, newLife, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
+import { advance, choose, doAction, doLifeActivity, doPathAction, getChoices, hasPendingStoryDecision, newChapterLife, newLife, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
 import { weddingDecision } from "../src/journalDecisions.ts";
 import { healthCareActivities } from "../src/lifeCare.ts";
+import { healthCareStatus } from "../src/lifeHealth.ts";
 import { familyRoll } from "../src/fertilityModel.ts";
 import { startPregnancyPlay } from "../src/pregnancyTimeline.ts";
 import { getWorkDecision } from "../src/workplace.ts";
 import { nextElectionAge } from "../src/politicalCareer.ts";
 import { getRelative } from "../src/birthFamily.ts";
 import { personRelationship } from "../src/peopleIdentity.ts";
-import { serialize } from "../src/sessionCodec.ts";
+import { deserialize, serialize } from "../src/sessionCodec.ts";
+import { heirsForSuccession } from "../src/succession.ts";
 
 const test = base.extend({
   baseURL: async ({}, use) => {
@@ -29,9 +31,18 @@ const test = base.extend({
 });
 
 // Keep baseline fixtures independent of the live editorial release.
-test.beforeEach(async ({ page }) => {
-  await page.route("https://raw.githubusercontent.com/georgi-cole/bglife/content-live/**", route => route.abort("internetdisconnected"));
+test.beforeEach(async ({ context }) => {
+  await context.route("https://raw.githubusercontent.com/georgi-cole/bglife/content-live/**", route => route.abort("internetdisconnected"));
 });
+
+async function changeLanguage(page, language) {
+  await expect(page.getByTestId("language")).toHaveCount(0);
+  await page.getByTestId("settings").tap();
+  await page.getByTestId("language").tap();
+  await expect(page.locator("html")).toHaveAttribute("lang", language);
+  const back = language === "bg" ? /^(Затвори|Назад към менюто)$/u : /^(Close|Back to main menu)$/u;
+  await page.getByRole("dialog").getByRole("button", { name: back }).tap();
+}
 
 test("crime leads to a court hearing, prison actions, and a sentence that resumes after reload", async ({ page }) => {
   let life = startCareerLife(newLife(5, null, "sofia"));
@@ -130,7 +141,7 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
   await expect(page.locator("html")).toHaveAttribute("lang", "bg");
   await expect(page.getByRole("heading", { name: "Булгарити", exact: true })).toBeVisible();
   await expect(page).toHaveTitle("Булгарити");
-  await page.getByRole("button", { name: "Switch to English" }).tap();
+  await changeLanguage(page, "en");
   await expect(page.getByRole("heading", { name: "Bulgarity", exact: true })).toBeVisible();
   await expect(page).toHaveTitle("Bulgarity");
   await page.getByRole("button", { name: /^New life/ }).tap();
@@ -151,7 +162,7 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
   await expect(age).toHaveText(/^1(?!\d)/);
   const firstYear = page.locator('[data-life-year="1"]');
   await expect(firstYear).toBeVisible();
-  await expect(firstYear.locator("[data-national-news] > strong")).toHaveText("National news");
+  await expect(firstYear.locator("[data-national-news]").getByRole("heading", { name: "National news" })).toBeVisible();
   const firstYearEvents = firstYear.locator(":scope > ul.life-entries");
   const peopleUpdates = firstYear.getByText("Updates from people", { exact: true });
   await expect(peopleUpdates).toBeVisible();
@@ -180,7 +191,7 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
 test("the standalone playtest can open without network access", async ({ page, context }) => {
   await context.route(/^https?:\/\//, route => route.abort());
   await page.goto(pathToFileURL(resolve("release/BgLife-Playable.html")).href);
-  await page.getByRole("button", { name: "Switch to English" }).tap();
+  await changeLanguage(page, "en");
   await page.getByRole("button", { name: /^New life/ }).tap();
   await expect(page.getByLabel("Birth city")).toBeVisible();
 });
@@ -239,7 +250,7 @@ test("the hospital takes the same case from symptoms through treatment to a save
   await page.locator('[data-activity-id="hospital.clinic"]').tap();
   await page.locator('[data-activity-confirm="hospital.clinic"]').tap();
   await expect(page.getByText(/assessment identified Infection/)).toBeVisible();
-  await page.getByRole("button", { name: "Back to activities" }).tap();
+  await page.getByRole("dialog").getByRole("button", { name: "Close", exact: true }).tap();
   await page.locator('[data-activity-id="hospital.treatment"]').tap();
   await page.locator('[data-activity-confirm="hospital.treatment"]').tap();
   await expect(page.getByText(/Recovery is underway/)).toBeVisible();
@@ -281,8 +292,7 @@ test("four Career tabs keep whole words visible at 320 pixels in both languages"
     expect(box.every(tab => !tab.splitsWord && !tab.clipped)).toBe(true);
   };
   await checkLabels();
-  await page.getByTestId("language").tap();
-  await expect(page.locator("html")).toHaveAttribute("lang", "bg");
+  await changeLanguage(page, "bg");
   await checkLabels();
 });
 
@@ -374,7 +384,7 @@ test("intimacy can repeat and a confirmed pregnancy changes Play until the birth
   await expect(age).toHaveText(/^22(?!\d)/);
 });
 
-test("the shopping directory is separate from possessions and a purchase survives reload", async ({ page }) => {
+test("the shopping directory is separate from possessions and a purchase survives reopening the game", async ({ context, page }) => {
   let life = startCareerLife(newProfileLife({ seed: 108, city: "plovdiv", presentation: "female", avatar: defaultAvatar,
     profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null } }));
   for (let year = 0; year < 18; year++) life = playYear(life);
@@ -418,28 +428,34 @@ test("the shopping directory is separate from possessions and a purchase survive
   await expect(page.locator('[data-event-id="asset.buy.laptop"]')).toBeFocused();
   await expect(page.locator('[data-event-id="asset.buy.laptop"]')).toContainText("Купих лаптоп.");
   await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^19(?!\d)/);
 
-  await page.reload();
-  await page.getByRole("button", { name: /^Продължи/ }).tap();
-  await assets.tap();
-  await menu.getByRole("button", { name: /^Други/ }).tap();
-  await page.getByRole("button", { name: "Техника", exact: true }).tap();
-  await page.getByRole("button", { name: /^Лаптоп/ }).tap();
-  await expect(page.getByRole("meter", { name: "Състояние на притежанието" })).toHaveAttribute("aria-valuenow", "93");
-  await page.getByRole("button", { name: /^Заложи/ }).tap();
-  await page.locator('[data-asset-confirm="asset.pawn.laptop"]').tap();
-  await expect(page.getByText("Залог · Откупи преди 21 г.")).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Продай/ })).toHaveCount(0);
-  await page.getByRole("button", { name: /^Откупи/ }).tap();
-  await page.locator('[data-asset-confirm="asset.release.laptop"]').tap();
-  await expect(page.getByRole("button", { name: /^Продай/ })).toBeVisible();
-  for (let level = 0; level < 3; level++) await page.getByRole("button", { name: "Назад", exact: true }).tap();
-  await menu.getByRole("button", { name: /^Финанси/ }).tap();
-  await expect(page.getByRole("button", { name: /^Средства/ })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Инвестиции/ })).toHaveCount(0);
-  await page.getByRole("button", { name: "Придобивки", exact: true }).tap();
-  await page.getByRole("button", { name: /^Лаптоп/ }).tap();
-  await expect(page.locator('[data-event-id="asset.buy.laptop"]')).toBeFocused();
+  await page.close();
+  const reopened = await context.newPage();
+  await reopened.emulateMedia({ reducedMotion: "reduce" });
+  await reopened.goto("./");
+  await reopened.getByRole("button", { name: /^Продължи/ }).tap();
+  await expect(reopened.getByTestId("chapter-age")).toHaveText(/^19(?!\d)/);
+  await reopened.getByRole("navigation").getByRole("button", { name: "Състояние", exact: true }).tap();
+  const reopenedMenu = reopened.getByRole("region", { name: "Състояние", exact: true });
+  await reopenedMenu.getByRole("button", { name: /^Други/ }).tap();
+  await reopened.getByRole("button", { name: "Техника", exact: true }).tap();
+  await reopened.getByRole("button", { name: /^Лаптоп/ }).tap();
+  await expect(reopened.getByRole("meter", { name: "Състояние на притежанието" })).toHaveAttribute("aria-valuenow", "93");
+  await reopened.getByRole("button", { name: /^Заложи/ }).tap();
+  await reopened.locator('[data-asset-confirm="asset.pawn.laptop"]').tap();
+  await expect(reopened.getByText("Залог · Откупи преди 21 г.")).toBeVisible();
+  await expect(reopened.getByRole("button", { name: /^Продай/ })).toHaveCount(0);
+  await reopened.getByRole("button", { name: /^Откупи/ }).tap();
+  await reopened.locator('[data-asset-confirm="asset.release.laptop"]').tap();
+  await expect(reopened.getByRole("button", { name: /^Продай/ })).toBeVisible();
+  for (let level = 0; level < 3; level++) await reopened.getByRole("button", { name: "Назад", exact: true }).tap();
+  await reopenedMenu.getByRole("button", { name: /^Финанси/ }).tap();
+  await expect(reopened.getByRole("button", { name: /^Средства/ })).toBeVisible();
+  await expect(reopened.getByRole("button", { name: /^Инвестиции/ })).toHaveCount(0);
+  await reopened.getByRole("button", { name: "Придобивки", exact: true }).tap();
+  await reopened.getByRole("button", { name: /^Лаптоп/ }).tap();
+  await expect(reopened.locator('[data-event-id="asset.buy.laptop"]')).toBeFocused();
 });
 
 function beforeWorkDecision() {
@@ -591,6 +607,40 @@ test("city invitations show options only after opening the dialog", async ({ pag
   await expect(page.locator('[data-decision-result][data-event-id="' + choice + '"]')).toBeFocused();
 });
 
+test("a preschool memory reads directly in the journal and keeps its heading as the life advances", async ({ page }) => {
+  let life = startCareerLife(newLife(11, defaultAvatar, "sofia"));
+  for (let year = 0; year < 4; year++) life = playYear(life);
+  await page.setViewportSize({ width: 320, height: 760 });
+  await resumeFixture(page, life);
+
+  const year = page.locator('[data-life-year="4"]');
+  const entry = year.locator('[data-event-id="city-life.sofia.life-preschool-puzzle"]');
+  const heading = entry.getByRole("heading", { name: "Предучилищна група" });
+  await expect(entry).toHaveClass(/life-event-featured/);
+  await expect(heading).toBeVisible();
+  await expect(entry).toContainText("две парчета от един пъзел");
+  await expect(entry).not.toContainText(/септември|ясно/iu);
+  await expect(entry.locator("details")).toHaveCount(0);
+  await expect(entry).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(entry).toHaveCSS("border-left-width", "0px");
+  const lines = year.locator(":scope > ul.life-entries .life-event-line");
+  await expect(lines).toHaveCount(2);
+  const metrics = await lines.evaluateAll(items => items.map(line => {
+    const { fontSize, fontFamily } = getComputedStyle(line);
+    return { left: line.getBoundingClientRect().left, fontSize, fontFamily };
+  }));
+  expect(metrics[0]).toEqual(metrics[1]);
+
+  const bulletin = year.locator("[data-national-news]");
+  await expect(bulletin.getByRole("heading", { name: "Национални новини" })).toBeVisible();
+  await expect(bulletin).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(bulletin).toHaveCSS("border-left-width", "0px");
+  await expect(bulletin).toHaveCSS("border-top-width", "0px");
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText("5 г.");
+  await expect(heading).toBeVisible();
+});
+
 test("a partner activity after a skipped decision uses the same local detail in its result and journal", async ({ page }) => {
   let life = newChapterLife(107);
   while (life.age < 18) {
@@ -688,6 +738,200 @@ test("grandparents appear on the same row above their child in the family tree",
   expect(grandmother.y).toBe(grandfather.y);
   expect(grandmother.x + grandmother.width).toBeLessThan(grandfather.x);
   expect(mother.y).toBeGreaterThan(grandfather.y + grandfather.height);
+  await page.getByRole("dialog").getByRole("button", { name: "Затвори" }).tap();
+  await page.locator('[data-tab="people"]').tap();
+  await page.getByTestId("open-family-tree").tap();
+  await expect(page.getByRole("dialog", { name: "Родословно дърво" })).toContainText("Яна Костова");
+});
+
+test("More keeps one row per activity and shows a casual encounter and its clinic follow-up", async ({ page }) => {
+  let life = startCareerLife(newProfileLife({
+    seed: 10, city: "vratsa", presentation: "female", avatar: defaultAvatar,
+    profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null },
+  }));
+  for (let year = 0; year < 18; year++) {
+    if (healthCareStatus(life)?.urgent) life = doLifeActivity(life, "hospital.emergency");
+    life = playYear(life);
+  }
+  expect(life.age).toBe(18);
+  await page.setViewportSize({ width: 900, height: 800 });
+  await resumeFixture(page, life);
+  await page.locator('[data-tab="more"]').tap();
+  const rows = page.locator(".more-directory > button");
+  const first = await rows.nth(0).boundingBox();
+  const second = await rows.nth(1).boundingBox();
+  expect(first.x).toBe(second.x);
+  expect(first.y + first.height).toBeLessThanOrEqual(second.y);
+  await page.locator('.more-directory [data-category="family"]').tap();
+  await page.locator('[data-activity-id="family.casual.unprotected"]').tap();
+  await page.locator('[data-activity-confirm="family.casual.unprotected"]').tap();
+  const outcome = page.getByTestId("activity-outcome");
+  await expect(outcome).toContainText("хамали");
+  await expect(outcome).toContainText("полово предавана инфекция");
+  await expect(outcome.locator(".activity-outcome-changes > span")).toHaveCount(2);
+  await outcome.getByRole("button", { name: "Към болницата" }).tap();
+  await page.locator('[data-activity-id="hospital.sti-test"]').tap();
+  await page.locator('[data-activity-confirm="hospital.sti-test"]').tap();
+  await expect(outcome).toContainText("Изследването установи полово предавана инфекция");
+  await page.getByRole("dialog").getByRole("button", { name: "Затвори", exact: true }).tap();
+  await page.locator('[data-activity-id="hospital.sti-treatment"]').tap();
+  await page.locator('[data-activity-confirm="hospital.sti-treatment"]').tap();
+  await expect(outcome).toContainText("Лечението приключи");
+});
+
+function adoptionFixture(age) {
+  let life = startCareerLife(newProfileLife({
+    seed: 117, city: "sofia", presentation: "female", avatar: defaultAvatar,
+    profile: { name: "Яна Иванова", talent: "none", vip: true, wealthy: true, disposition: null },
+  }));
+  for (let year = 0; year < age; year++) life = advance(life);
+  expect(life.age).toBe(age);
+  return life;
+}
+
+for (const age of [21, 68]) {
+  test(`an adoption application at age ${age} stays in Love and family and reports the outcome`, async ({ page }) => {
+    await resumeFixture(page, adoptionFixture(age));
+    await page.locator('[data-tab="more"]').tap();
+    await page.locator('[data-category="family"]').tap();
+    const adoption = page.locator('[data-category="adoption"]');
+    await expect(adoption).toHaveAttribute("aria-expanded", "false");
+    await adoption.tap();
+    await expect(adoption).toHaveAttribute("aria-expanded", "true");
+    const region = page.getByRole("region", { name: "Любов и семейство" });
+    const apply = region.getByRole("button", { name: /^Подай заявление/ });
+    await expect(apply).toHaveCount(1);
+    await apply.tap();
+    const sheet = page.getByRole("dialog");
+    await expect(sheet.getByRole("status")).toContainText(age === 21 ? "социално проучване" : "между 15 и 50 години");
+    await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
+    await expect(region).toBeVisible();
+    const saved = deserialize(await page.evaluate(() => localStorage.getItem("bglife.journal.v1"))).life;
+    expect(saved.lifeSystems.reproduction.adoption?.stage).toBe(age === 21 ? "review" : undefined);
+  });
+}
+
+test("the journal opens an adoption match inside the expanded family section", async ({ page }) => {
+  const submitted = doLifeActivity(adoptionFixture(21), "adoption.apply-resources");
+  const life = advance(advance(submitted));
+  expect(life.lifeSystems.reproduction.adoption.stage).toBe("offer");
+  await resumeFixture(page, life);
+  await page.locator(".journal-family-alert").filter({ hasText: "Предложение за осиновяване" })
+    .getByRole("button", { name: "Виж", exact: true }).tap();
+  await expect(page.getByRole("heading", { name: "Любов и семейство" })).toBeVisible();
+  const adoption = page.locator('[data-category="adoption"]');
+  await expect(adoption).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator('[data-activity-id="adoption.accept"]')).toBeVisible();
+  await expect(page.locator('[data-activity-id="adoption.decline"]')).toBeVisible();
+});
+
+test("a social network with one available action expands in the same list", async ({ page }) => {
+  await resumeFixture(page, adoptionFixture(21));
+  await page.locator('[data-tab="more"]').tap();
+  await page.locator('[data-category="social"]').tap();
+  const region = page.getByRole("region", { name: "Социални мрежи" });
+  const instagram = region.getByRole("button", { name: /^Instagram/ });
+  await instagram.tap();
+  await expect(instagram).toHaveAttribute("aria-expanded", "true");
+  await region.locator('[data-activity-id="social.instagram.register"]').tap();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.getByRole("status")).toContainText("Профилът ти в Instagram е готов");
+  await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
+  await expect(region.locator('[data-activity-id="social.instagram.photo"]')).toBeVisible();
+});
+
+test("a death opens the animated memorial and a named heir can continue after reading the journal", async ({ page }) => {
+  let life = startCareerLife(newProfileLife({
+    seed: 2, city: "sofia", avatar: defaultAvatar, presentation: "female",
+    profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null },
+  }));
+  for (let year = 0; year < 60; year++) {
+    if (life.age === 20) life = doLifeActivity(doLifeActivity(life, "legacy.add.friend"), "legacy.prepare");
+    if (healthCareStatus(life)?.urgent) life = doLifeActivity(life, "hospital.emergency");
+    life = playYear(life);
+  }
+  if (healthCareStatus(life)?.urgent) life = doLifeActivity(life, "hospital.emergency");
+  const ended = playYear(life);
+  const [heir] = heirsForSuccession(ended);
+  expect(heir?.id).toBe("friend");
+  await page.addInitScript(() => {
+    window.deathCues = 0;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.src.endsWith("/bglife_death.wav")) window.deathCues++;
+      return Promise.resolve();
+    };
+  });
+  await resumeFixture(page, life);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.getByTestId("advance").tap();
+  const memorial = page.getByTestId("death-memorial");
+  await expect(memorial).toContainText("Лора Иванова");
+  await expect(memorial.getByTestId("death-cause")).toContainText(/\S/u);
+  await expect(memorial.locator(".memorial-stone")).toHaveCSS("animation-name", "memorial-reveal");
+  expect(await page.evaluate(() => window.deathCues)).toBe(1);
+  await page.getByRole("button", { name: "Прочети дневника" }).tap();
+  await expect(page.locator('[data-event-id="death"]')).toContainText("Животът ми приключи");
+  await page.getByRole("button", { name: "Към епилога" }).tap();
+  await page.getByTestId("epilogue-continue-heir").tap();
+  await page.getByTestId("succession-heir-friend").tap();
+  await page.getByTestId("succession-confirm").tap();
+  await expect(page.getByTestId("chapter-age")).toContainText(String(heir.age));
+  const saved = deserialize(await page.evaluate(() => localStorage.getItem("bglife.journal.v1")));
+  expect(saved.life.profile.name).toBe(heir.name.bg);
+  expect(saved.album.at(-1)?.death).toEqual(ended.death);
+});
+
+test("the playtest can turn back time from the journal or the first memorial action", async ({ page }) => {
+  let life = startCareerLife(newLife(331, defaultAvatar, "sofia"));
+  while (life.age < 3 && !life.finished) life = playYear(life);
+  expect(playYear(life).death?.age).toBe(3);
+  await page.addInitScript(saved => {
+    localStorage.setItem("bglife.language", "bg");
+    for (const key of ["bglife.journal.v1", "bglife.premium.playtest.v1"]) {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, saved);
+    }
+  }, serialize({ life, album: [] }));
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const resume = page.getByRole("button", { name: /^Продължи/ });
+  const rewind = page.getByTestId("rewind-year");
+  const memorialRewind = page.getByTestId("epilogue-rewind");
+  const confirm = page.getByTestId("confirm-rewind");
+  const age = page.getByTestId("chapter-age");
+
+  await page.goto("./");
+  await resume.tap();
+  await expect(rewind).toHaveCount(0);
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("death-memorial")).toBeVisible();
+  await expect(memorialRewind).toHaveCount(0);
+
+  await page.goto("./?premium=playtest");
+  await resume.tap();
+  const buttons = page.locator(".journal-banner button");
+  await expect(buttons).toHaveCount(5);
+  const bounds = await buttons.evaluateAll(items => items.map(button => {
+    const { left, right, top, height } = button.getBoundingClientRect();
+    return { left, right, center: top + height / 2 };
+  }));
+  expect(new Set(bounds.map(button => button.center)).size).toBe(1);
+  expect(bounds.every((button, index) => button.left >= (bounds[index - 1]?.right ?? 0) && button.right <= 320)).toBe(true);
+  await rewind.tap();
+  await page.getByRole("dialog", { name: "Върни времето" }).getByRole("button", { name: "Отказ" }).tap();
+  await expect(age).toHaveText("3 г.");
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("life-recap").locator(".ending-actions button").first()).toHaveText("Върни времето");
+  await expect(memorialRewind).toHaveCSS("background-color", "rgb(185, 209, 246)");
+  await memorialRewind.tap();
+  await confirm.tap();
+  await expect(age).toHaveText("2 г.");
+  await expect(page.getByTestId("death-memorial")).toHaveCount(0);
+  await rewind.tap();
+  await confirm.tap();
+  await expect(age).toHaveText("1 г.");
+  await page.reload();
+  await resume.tap();
+  await expect(age).toHaveText("1 г.");
 });
 
 test("an out-of-town family profile offers contact by phone and a visit in the right city", async ({ page }) => {
@@ -795,7 +1039,7 @@ test("special careers keep casting, the current role and side projects on distin
   };
   await openSpecial();
   await expect(page.getByTestId("special-careers")).toBeVisible();
-  await expect(page.locator("[data-special-career]")).toHaveCount(4);
+  await expect(page.locator("[data-special-career]")).toHaveCount(5);
   await page.locator('[data-special-career="actor"]').tap();
   await page.locator("summary").filter({ hasText: "Under the Last Bridge" }).tap();
   const action = id => page.locator('[data-career-action="' + id + '"]');
@@ -962,4 +1206,64 @@ test("creator keeps the draft while previewing the character at an older age", a
   await page.getByRole("button", { name: "Start life", exact: true }).tap();
 
   await expect(page.getByTestId("chapter-age")).toHaveText(/^0(?!\d)/);
+});
+
+test("inheritance shows two actions and lists eligible people inside the heir picker", async ({ page }) => {
+  let adult = startCareerLife(newProfileLife({
+    seed: 1, city: "sofia", avatar: defaultAvatar, presentation: "female",
+    profile: { name: "Лора Иванова", talent: "none", vip: false, wealthy: false, disposition: null },
+  }));
+  while (adult.age < 18) adult = playYear(adult);
+  await resumeFixture(page, adult);
+  await page.locator('[data-tab="more"]').tap();
+  await page.locator('[data-category="legacy"]').tap();
+
+  const menu = page.getByRole("region", { name: "Наследство" });
+  await expect(menu.locator("[data-activity-id]")).toHaveCount(2);
+  const designate = menu.getByRole("button", { name: "Посочи наследник" });
+  await designate.tap();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.getByRole("heading", { name: "Посочи наследник" })).toBeVisible();
+  const parent = sheet.getByRole("button", { name: /Майка/u });
+  await expect(parent).toBeVisible();
+  await expect(sheet.getByRole("button", { name: /Ели|Руми/u })).toHaveCount(0);
+  await parent.tap();
+  await expect(sheet.getByRole("status")).toContainText("Оставих свободната част");
+  await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
+  await expect(designate).toBeFocused();
+  await menu.getByRole("button", { name: "Раздели по равно" }).tap();
+  await sheet.getByRole("button", { name: "Потвърди" }).tap();
+  await expect(sheet.getByRole("status")).toContainText("по равно");
+  await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
+  const saved = deserialize(await page.evaluate(() => localStorage.getItem("bglife.journal.v1")));
+  expect(saved.life.lifeSystems.legacy.plan).toEqual({ mode: "equal" });
+});
+
+test("the home shortcuts fit on one row and open the guide, mail composer and history", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("./");
+  const home = page.getByRole("navigation", { name: "Начално меню" });
+  const shortcuts = home.getByRole("group", { name: "Преки пътища" });
+  const controls = shortcuts.locator("button, a");
+  await expect(controls).toHaveCount(6);
+  const tops = await controls.evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+  expect(new Set(tops).size).toBe(1);
+  await expect(shortcuts.getByRole("link", { name: "Докладвай бъг" })).toHaveAttribute("href", "mailto:support@kolequant.com");
+  const music = shortcuts.getByRole("button", { name: "Музика" });
+  await music.tap();
+  await expect(music).toHaveAttribute("aria-pressed", "false");
+  await shortcuts.getByRole("button", { name: "Как се играе" }).tap();
+  const guide = page.getByRole("dialog");
+  await expect(guide.getByText(/Автоматичен запис в браузъра/u)).toHaveCount(0);
+  await guide.getByRole("button", { name: "Към менюто" }).tap();
+
+  const history = home.getByRole("button", { name: "BG История" });
+  const lives = home.getByRole("button", { name: "Животи" });
+  expect((await history.boundingBox()).y).toBe((await lives.boundingBox()).y);
+  await history.tap();
+  const region = page.getByRole("region", { name: "BG История" });
+  await expect(region.locator("img")).toBeVisible();
+  await expect(region.getByRole("status")).toContainText("Свържи се с интернет");
+  await region.getByRole("button", { name: "Назад към менюто" }).tap();
+  await expect(history).toBeVisible();
 });

@@ -1,6 +1,7 @@
 import { defaultAvatar, getAvatarName } from "./avatar.ts";
 import { getRelative, relativesOf, type KinId } from "./birthFamily.ts";
-import { encodeSave, getEstate, newProfileLife, type GameState, type Text } from "./engine.ts";
+import { encodeSave, getEstate, newProfileLife, type GameState } from "./engine.ts";
+import { inheritanceAmounts, inheritanceRelation } from "./inheritance.ts";
 import { bilingualName, validName } from "./lifeProfile.ts";
 import { MAX_AGE } from "./mortality.ts";
 import { childIndex, isChild, personAge, personAvatarTraits, personCity, personGender, personName, type PeopleId } from "./peopleIdentity.ts";
@@ -8,8 +9,6 @@ import { createLifeInSlot } from "./premiumLives.ts";
 import type { Session } from "./sessionCodec.ts";
 import { applySuccessionOrigin, type SuccessionChild, type SuccessionOrigin, type SuccessionRelative } from "./successionOrigin.ts";
 import { companionsAtHome, restoreCompanions } from "./companions.ts";
-
-const t = (bg: string, en: string): Text => ({ bg, en });
 
 function childIds(life: GameState) {
   return life.lifeSystems.family.childProfiles.map((_, index) => `child-${index}` as const);
@@ -20,19 +19,12 @@ export function heirsForSuccession(life: GameState) {
   const { family } = life.lifeSystems;
   const estate = getEstate(life);
   const livingChildren = childIds(life).filter(id => !life.deceased[id]);
-  function living(ids: (PeopleId | null)[]): PeopleId[] {
-    return ids.filter((id): id is PeopleId => id !== null && !life.deceased[id]);
-  }
 
-  function divide(ids: PeopleId[], amount: number) {
-    if (!ids.length) return [];
-    const cents = Math.floor(amount / ids.length);
-    return ids.map((id, i) => ({ id, amount: cents + Number(i < amount % ids.length) }));
-  }
-
-  const shares = estate.shares.length ? estate.shares.flatMap(({ heir, amount }) =>
-    divide(heir === "children" ? livingChildren : living([heir === "partner" ? family.partner : heir]), amount))
-    : divide([...livingChildren, ...living([family.stage === "married" ? family.partner : null])], Math.max(estate.net, 0));
+  const shares = !life.lifeSystems.legacy.plan && estate.shares.length ? estate.shares.flatMap(({ heir, amount }) => {
+    if (heir === "children") return inheritanceAmounts(livingChildren.map(id => ({ id, fraction: 1 / livingChildren.length })), amount);
+    const id = heir === "partner" ? family.partner : heir;
+    return id && !life.deceased[id] ? [{ id, amount }] : [];
+  }) : estate.beneficiaries;
   const amounts = new Map<PeopleId, number>();
   for (const { id, amount } of shares) amounts.set(id, (amounts.get(id) ?? 0) + amount);
   return [...amounts].flatMap(([id, amount]) => {
@@ -40,9 +32,7 @@ export function heirsForSuccession(life: GameState) {
     const name = personName(life, id);
     if (age === null || age < 0 || age >= MAX_AGE || validName(name.bg) !== name.bg) return [];
     const gender = personGender(life, id);
-    const relation = isChild(id) ? t(gender === "male" ? "Син" : "Дъщеря", gender === "male" ? "Son" : "Daughter")
-      : id === family.partner ? t("Партньор", "Partner") : t("Посочен наследник", "Named heir");
-    return [{ id, amount, age, name, gender, relation }];
+    return [{ id, amount, age, name, gender, relation: inheritanceRelation(life, id) }];
   });
 }
 

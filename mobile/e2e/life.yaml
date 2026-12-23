@@ -1,5 +1,14 @@
 appId: ${APP_ID}
 ---
+# The Android emulator can display this system dialog over the running game.
+- runFlow:
+    when:
+      visible:
+        id: android:id/alertTitle
+        text: "^Pixel Launcher isn't responding$"
+    commands:
+      - tapOn:
+          id: android:id/aerr_close
 - scrollUntilVisible:
     element:
       id: open-store
@@ -90,13 +99,7 @@ appId: ${APP_ID}
           below:
             id: journal-stat-brains
       - takeScreenshot: smoke-results/journal-design
-      - assertNotVisible: 'Първи рожден ден'
-      - tapOn:
-          id: 'journal-entry-1-(first-birthday|city-life\.sofia\.life-birthday-.+)'
-      - assertVisible: 'Първи рожден ден'
-      - tapOn:
-          id: 'journal-entry-1-(first-birthday|city-life\.sofia\.life-birthday-.+)'
-      - assertNotVisible: 'Първи рожден ден'
+      - assertVisible: '^Първи рожден ден$'
       - assertVisible:
           id: national-news-1
 - tapOn:

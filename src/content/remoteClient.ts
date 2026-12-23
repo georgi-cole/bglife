@@ -1,17 +1,19 @@
 import { type ContentPack, type ContentControl, parseContentPack } from "./schema.ts";
 import { chooseContentPacks, DEFAULT_CONTENT_URL, MAX_CACHE_BYTES, MAX_CACHE_PACKS, MAX_MANIFEST_BYTES,
-  parseContentManifest, type ContentContext, type ContentManifest, type PackDescriptor } from "./manifest.ts";
+  parseContentManifest, parseHistoryDescriptor, type ContentContext, type ContentManifest, type PackDescriptor } from "./manifest.ts";
 import { sha256, utf8Bytes } from "./sha256.ts";
+import { MAX_HISTORY_BYTES, parseHistoryCatalogue, type HistoryCatalogue } from "./historySchema.ts";
 import { MAX_MODULE_BYTES, parseModuleBundle, parseModuleDescriptor, type ModuleBundle, type ModuleDescriptor } from "./moduleSchema.ts";
 
 export const CONTENT_REFRESH_INTERVAL = 15 * 60 * 1000;
 const REQUEST_TIMEOUT = 8000;
 type CachedPack = { descriptor: PackDescriptor; text: string; lastUsed: number };
-type CachedModules = { descriptor: ModuleDescriptor; text: string };
+type CachedJson = { descriptor: ModuleDescriptor; text: string };
 type CacheSnapshot = {
   schemaVersion: 1; sourceUrl: string; manifest: ContentManifest | null;
   control: ContentControl; entries: CachedPack[]; checkedAt: number;
-  modules?: CachedModules;
+  modules?: CachedJson;
+  history?: CachedJson;
 };
 export type ContentStore = { read(): Promise<string | null>; write(raw: string): Promise<void> };
 export type ContentStatus = {
@@ -48,11 +50,17 @@ function verifiedPack(entry: CachedPack): ContentPack | null {
   } catch { return null; }
 }
 
-function verifiedModules(entry: CachedModules): ModuleBundle | null {
+function verifiedJson<T>(entry: CachedJson, parse: (value: unknown) => T | null): T | null {
   if (entry.text.length > entry.descriptor.bytes || bytes(entry.text) !== entry.descriptor.bytes
     || sha256(entry.text) !== entry.descriptor.sha256) return null;
-  try { return parseModuleBundle(JSON.parse(entry.text)); }
+  try { return parse(JSON.parse(entry.text)); }
   catch { return null; }
+}
+
+function cachedJson(value: unknown, parseDescriptor: (value: unknown) => ModuleDescriptor | null): CachedJson | undefined {
+  if (!value || typeof value !== "object" || !("descriptor" in value) || !("text" in value) || typeof value.text !== "string") return;
+  const descriptor = parseDescriptor(value.descriptor);
+  if (descriptor && value.text.length <= descriptor.bytes) return { descriptor, text: value.text };
 }
 
 function uniquePacks(packs: ContentPack[]): boolean {
@@ -66,7 +74,7 @@ function uniquePacks(packs: ContentPack[]): boolean {
 
 /** Hash-verified local data is staged before activation; corrupt cache is discardable, saves are not. */
 function readCache(raw: string | null, sourceUrl: string): CacheSnapshot {
-  if (!raw || raw.length > (MAX_CACHE_BYTES + MAX_MODULE_BYTES) * 3) return empty(sourceUrl);
+  if (!raw || raw.length > (MAX_CACHE_BYTES + MAX_MODULE_BYTES + MAX_HISTORY_BYTES) * 3) return empty(sourceUrl);
   try {
     const value = JSON.parse(raw);
     if (value?.schemaVersion !== 1 || value.sourceUrl !== sourceUrl || !Array.isArray(value.entries) || value.entries.length > MAX_CACHE_PACKS) return empty(sourceUrl);
@@ -88,9 +96,9 @@ function readCache(raw: string | null, sourceUrl: string): CacheSnapshot {
       hashes.add(entry.descriptor.sha256);
       entries.push(entry);
     }
-    const descriptor = parseModuleDescriptor(value.modules?.descriptor);
-    const modules = descriptor && typeof value.modules.text === "string" ? { descriptor, text: value.modules.text } : undefined;
-    return { schemaVersion: 1, sourceUrl, manifest, entries, control: controls(controlManifest), ...(modules && { modules }),
+    const modules = cachedJson(value.modules, parseModuleDescriptor);
+    const history = cachedJson(value.history, parseHistoryDescriptor);
+    return { schemaVersion: 1, sourceUrl, manifest, entries, control: controls(controlManifest), ...(modules && { modules }), ...(history && { history }),
       checkedAt: typeof value.checkedAt === "number" && Number.isFinite(value.checkedAt) && value.checkedAt >= 0 ? value.checkedAt : 0 };
   } catch { return empty(sourceUrl); }
 }
@@ -137,6 +145,7 @@ async function fetchText(fetcher: typeof fetch, url: string, limit: number, muta
 export function createContentClient(options: {
   store: ContentStore; activate: (packs: ContentPack[], control: ContentControl) => void;
   activateModules?: (modules: ModuleBundle | null) => void;
+  activateHistory?: (catalogue: HistoryCatalogue | null) => void;
   sourceUrl?: string; fetcher?: typeof fetch; now?: () => number;
 }) {
   const sourceUrl = safeSource(options.sourceUrl ?? DEFAULT_CONTENT_URL);
@@ -167,35 +176,41 @@ export function createContentClient(options: {
     catch { status.persistent = false; }
   }
 
+  function activateCachedJson<T>(slot: "modules" | "history", parse: (value: unknown) => T | null, activate?: (value: T | null) => void) {
+    if (!activate) return;
+    const entry = snapshot[slot];
+    const value = entry ? verifiedJson(entry, parse) : null;
+    if (!value) delete snapshot[slot];
+    activate(value);
+  }
+
   async function initialize() {
     initial ??= (async () => {
       try { snapshot = readCache(await options.store.read(), sourceUrl); }
       catch { status.persistent = false; }
-      if (options.activateModules) {
-        const bundle = snapshot.modules ? verifiedModules(snapshot.modules) : null;
-        if (!bundle) delete snapshot.modules;
-        options.activateModules(bundle);
-      }
+      activateCachedJson("modules", parseModuleBundle, options.activateModules);
+      activateCachedJson("history", parseHistoryCatalogue, options.activateHistory);
     })();
     await initial;
   }
 
-  async function refreshModules(descriptor: ModuleDescriptor | undefined) {
-    if (!options.activateModules || snapshot.modules?.descriptor.sha256 === descriptor?.sha256) return;
+  async function refreshJson<T>(slot: "modules" | "history", descriptor: ModuleDescriptor | undefined,
+    parse: (value: unknown) => T | null, activate?: (value: T | null) => void) {
+    if (!activate || snapshot[slot]?.descriptor.sha256 === descriptor?.sha256) return;
     if (!descriptor) {
-      delete snapshot.modules;
-      options.activateModules(null);
+      delete snapshot[slot];
+      activate(null);
       return;
     }
     try {
       const text = await fetchText(fetcher, new URL(descriptor.path, sourceUrl).href, descriptor.bytes);
       const entry = { descriptor, text };
-      const bundle = verifiedModules(entry);
-      if (bundle) {
-        snapshot.modules = entry;
-        options.activateModules(bundle);
+      const value = verifiedJson(entry, parse);
+      if (value) {
+        snapshot[slot] = entry;
+        activate(value);
       }
-    } catch { /* The last verified module files are still usable. */ }
+    } catch { /* The last verified catalogue is still usable. */ }
   }
 
   function cachedSelection(manifest: ContentManifest, context: ContentContext): ContentPack[] {
@@ -241,7 +256,11 @@ export function createContentClient(options: {
         snapshot.checkedAt = now();
         activate(active);
         if (!next.enabled) snapshot.manifest = next;
-        await refreshModules(next.modules);
+        await Promise.all([
+          refreshJson("modules", next.modules, parseModuleBundle, options.activateModules),
+          // Older releases may omit the atlas. A verified empty catalogue withdraws its facts.
+          next.history && refreshJson("history", next.history, parseHistoryCatalogue, options.activateHistory),
+        ]);
         await persist();
       } catch { networkFailed = true; }
     }

@@ -27,9 +27,26 @@ appId: ${APP_ID}
       id: open-store
 - assertVisible:
     id: open-account
-    below:
+    above:
       id: new-life
 - takeScreenshot: smoke-results/home-design
+- assertVisible:
+    id: open-history
+    rightOf:
+      id: home-lives
+- assertVisible:
+    id: home-share
+    rightOf:
+      id: home-report
+- tapOn:
+    id: open-history
+- assertVisible:
+    id: bg-history-screen
+- assertVisible:
+    id: history-fact-title
+- tapOn:
+    id: history-next
+- tapOn: Назад към менюто
 - scrollUntilVisible:
     element:
       id: open-guide
@@ -48,10 +65,6 @@ appId: ${APP_ID}
     text: '.*Казах първата си дума.*'
 - tapOn:
     id: guide-go-back
-- scrollUntilVisible:
-    element:
-      id: open-account
-    direction: DOWN
 - tapOn:
     id: open-account
 - assertVisible:

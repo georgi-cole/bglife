@@ -4,14 +4,17 @@
   gap: .48rem; min-height: 3rem; max-width: var(--measure); margin-inline: auto;
   border-bottom: 1px solid #523d43;
 }
-.journal-banner .icon-button, .journal-banner .lang-button {
+.journal-banner .icon-button {
   min-width: 2.15rem; min-height: 2.15rem; border-radius: .49rem; padding: 0;
   background: #392a2d; border-color: #5d4549;
 }
 .journal-banner .masthead-actions { gap: .26rem; }
+.journal-banner .store-control { color: #f3cf92; border-color: #856749; background: #403127; }
+.journal-banner .store-control:hover { background: #584536; }
 .banner-identity { display: flex; align-items: center; gap: .52rem; min-width: 0; }
-.banner-identity .game-brand { font-size: 1.19rem; flex: none; }
-.city-token { display: inline-flex; align-items: center; gap: .3rem; min-width: 0; overflow: hidden; white-space: nowrap; color: #d5dbc9; font-size: .71rem; }
+.banner-identity .game-brand { font-size: 1.19rem; min-width: 0; }
+.banner-identity .game-brand > span { overflow: hidden; text-overflow: ellipsis; }
+.city-token { display: inline-flex; flex: none; }
 .city-insignia {
   display: inline-flex; align-items: center; gap: .22rem; flex: none; padding: .19rem .32rem;
   border: 1px solid #536553; border-radius: .35rem; background: #26392f; color: #c8e1bd;
@@ -22,11 +25,15 @@
 }
 .city-token[data-terrain="capital"] .city-insignia { color: #f4cca6; background: #42332d; border-color: #7a5a49; }
 .city-token[data-terrain="inland"] .city-insignia { color: #e8d4a2; background: #39352b; border-color: #756748; }
-@media (max-width: 355px) {
-  .banner-identity { gap: .39rem; }
-  .banner-identity .game-brand { font-size: .96rem; }
-  .city-insignia { gap: .14rem; padding-inline: .21rem; }
-  .city-token { font-size: .67rem; }
+@media (max-width: 380px) {
+  .journal-banner { gap: .34rem; }
+  .journal-banner .icon-button { min-width: 2rem; min-height: 2.45rem; }
+  .journal-banner .masthead-actions { gap: .22rem; }
+  .banner-identity { gap: .29rem; }
+  .banner-identity .game-brand { font-size: .92rem; gap: .22rem; }
+  .banner-identity .game-brand svg { width: 1.05rem; }
+  .city-insignia { padding-inline: .15rem; }
+  .city-code { display: none; }
 }
 
 .character-header {
@@ -76,6 +83,7 @@ button.character-summary:hover, button.character-money:hover { background: #ffff
 .journal-finances > .life-year-budget { margin-block: .34rem; }
 
 .player-profile-dialog.modal-card { width: min(29rem, calc(100% - 1.3rem)); max-height: calc(100dvh - 1.4rem); padding: .78rem; }
+.family-tree-dialog.modal-card { width: min(41rem, calc(100% - 1.3rem)); }
 .player-profile-dialog .dialog-head { margin-bottom: .43rem; }
 .player-profile-dialog .dialog-head h2 { font: 700 1.25rem/1.15 var(--serif); color: #f0d2ab; }
 .profile-heading { display: flex; align-items: center; gap: .68rem; padding: .6rem; border-radius: .64rem; background: linear-gradient(110deg, #45382b, #33282d 80%); }

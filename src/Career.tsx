@@ -1,6 +1,6 @@
-import { findStoreProduct } from "./premiumStore.ts";
 import { describeJob, describeProgram, describeSchool } from "./careerCopy.ts";
 import type { PremiumProduct } from "./premiumModel.ts";
+import { premiumWork, type PremiumCareerAction, type PremiumCareerId } from "./premiumCareers.ts";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { movingCost, type GameState } from "./engine.ts";
 import { CityPicker } from "./CityPicker.tsx";
@@ -25,10 +25,13 @@ type Props = {
   onAction: (id: string) => void;
   onClose: () => void;
   onMaternityReturn: () => void;
-  onWorkplace: () => void;
+  onWorkplace: (pack?: PremiumCareerId) => void;
   onPlaces: () => void;
   initialPanel?: CareerPanel;
-  onPremium?: (pack: PremiumProduct) => void;
+  initialTrack?: PremiumCareerId;
+  owned: readonly PremiumProduct[];
+  onPremiumAction: (action: PremiumCareerAction) => void;
+  onPremiumStore: (pack: PremiumCareerId) => void;
 };
 type TrackProps = Pick<Props, "s" | "l" | "onAction">;
 type Control = Pick<PathAction<unknown>, "id" | "label" | "blocked" | "repeatable">;
@@ -494,7 +497,8 @@ function Insurance({ s, l, onAction }: TrackProps) {
 
 export type CareerPanel = "education" | "vacancies" | "insurance" | "special";
 
-export function Career({ s, l, onAction, onClose, onWorkplace, onPlaces, onMaternityReturn, onPremium, initialPanel }: Props) {
+export function Career({ s, l, onAction, onClose, onWorkplace, onPlaces, onMaternityReturn,
+  onPremiumAction, onPremiumStore, owned, initialPanel, initialTrack }: Props) {
   const t = (bg: string, en: string) => copy(l, bg, en);
   const path = s.path;
   const child = isSchoolAge(s.age);
@@ -503,7 +507,7 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onPlaces, onMater
     { id: "education", label: child ? t("Училище", "School") : t("Образование", "Education"), icon: "school" },
   ];
   if (s.age >= 16) panels.push({ id: "vacancies", label: child ? t("Летни обяви", "Summer jobs") : t("Обяви", "Vacancies"), icon: "bag" });
-  if (s.age >= 7) panels.push({ id: "special", label: t("Специални", "Special"), icon: "sparkle" });
+  if (s.age >= 7 || initialTrack) panels.push({ id: "special", label: t("Специални", "Special"), icon: "sparkle" });
   if (!child) panels.push({ id: "insurance", label: t("Осигуряване", "Social insurance"), icon: "heart" });
   const panel = panels.some(item => item.id === selected) ? selected : panels[0].id;
   const [requestedSubject, setSubject] = useState<{ id: Subject; age: number; city: GameState["city"] } | null>(null);
@@ -532,8 +536,8 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onPlaces, onMater
         closeLabel={subject ? t("Към предметите", "Back to subjects") : t("Към дневника", "Back to journal")} back>
         <h1 id="career-title" ref={heading} tabIndex={-1}>{subject ? subjects[subject][l] : child ? t("Даскало", "Education") : t("Кариера", "Career")}</h1>
       </MenuTitle>
-      {!subject && ((path?.work.job || politicalEmploymentBlock(s)) && !s.finished && !onMaternityLeave(s)
-        ? <button type="button" className="career-route-link" data-testid="open-workplace" onClick={onWorkplace}>
+      {!subject && ((path?.work.job || politicalEmploymentBlock(s) || premiumWork(s, owned).length) && !s.finished && !onMaternityLeave(s)
+        ? <button type="button" className="career-route-link" data-testid="open-workplace" onClick={() => onWorkplace(initialTrack)}>
           <Icon name="bag" size={16}/>{t("Работа", "Work")}<Icon name="next" size={13}/>
         </button>
         : <span><Icon name="pin" size={15}/>{pathCities[s.city].name[l]}</span>)}
@@ -548,15 +552,9 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onPlaces, onMater
         {!child && <University {...track}/>}
       </> : panel === "vacancies" ? (
         onMaternityLeave(s) ? <MaternityCard s={s} l={l} onMaternityReturn={onMaternityReturn}/> : <Vacancies {...track} onEducation={() => setSelected("education")} onPlaces={onPlaces}/>
-      ) : panel === "special" ? <>
-        {onPremium && <div className="store-options career-premium">
-          {(["creator", "actor", "politics", "writer"] as const).map(id => <button type="button" className="secondary-button" key={id} onClick={() => onPremium(id)}>
-            {findStoreProduct(id)?.name[l]} <Icon name="sparkle" size={14}/>
-          </button>)}
-        </div>}
-        <SpecialCareerPanel s={s} l={l} renderActions={items => <Actions {...track} items={items}/>}
-          onEducation={() => setSelected("education")}/>
-      </>
+      ) : panel === "special" ? <SpecialCareerPanel s={s} l={l} initial={initialTrack} owned={owned}
+        onPremiumAction={onPremiumAction} onStore={onPremiumStore} renderActions={items => <Actions {...track} items={items}/>}
+        onEducation={() => setSelected("education")} onWorkplace={onWorkplace}/>
         : <Insurance {...track}/>}
     </> : <section className="career-card"><p>{t("Тази история е приключила. Можеш да разгледаш дневника ѝ.", "This life has ended. You can still read its journal.")}</p></section>}
   </section>;

@@ -8,7 +8,8 @@ import { hasLivingChildren } from "./peopleIdentity.ts";
 import { assetValues } from "./lifeAssets.ts";
 import { playerJointShare } from "./maritalFinances.ts";
 import { childCareBudget } from "./separation.ts";
-import type { Heir, LifeActivityDefinition, LifeSystems } from "./lifeActivities.ts";
+import { inheritanceAmounts, plannedInheritance } from "./inheritance.ts";
+import type { EstateHeir, LifeActivityDefinition, LifeSystems } from "./lifeActivities.ts";
 
 const txt = (bg: string, en: string): Text => ({ bg, en });
 export { HOME_VALUE } from "./assetCatalog.ts";
@@ -235,15 +236,19 @@ export function getEstate(s: GameState) {
   const rentalDeposit = s.deposit;
   const net = s.cash + bank.balance + playerJointShare(s.lifeSystems.familyDrama?.marriage) + homeValue + rentalDeposit + investments + belongings + rentalEstate.value - debt;
   const heirs = legacy.prepared ? legacy.heirs.filter(heir => (
-    heir !== "partner" || family.partner !== null
+    heir !== "partner" || (family.partner !== null && !s.deceased[family.partner])
   ) && (heir !== "children" || hasLivingChildren(s))
     && ((heir !== "friend" && heir !== "rumi") || !s.deceased[heir])) : [];
   const distributable = Math.max(net, 0);
   const share = heirs.length === 0 ? 0 : Math.floor(distributable / heirs.length);
   const remaining = distributable - share * heirs.length;
+  const beneficiaries = inheritanceAmounts(plannedInheritance(s), distributable);
+  const shares: { heir: EstateHeir; amount: number }[] = legacy.plan
+    ? beneficiaries.map(({ id, amount }) => ({ heir: id, amount }))
+    : heirs.map((heir, i) => ({ heir, amount: share + Number(i < remaining) }));
   return {
     cash: s.cash, bankBalance: bank.balance, homeValue, homeEquity, rentalDeposit, investments, belongings, ...(rentalEstate.value ? { investmentHomes: rentalEstate.value } : {}), debt, net,
     ...(literaryRights.length > 0 && { literaryRights }),
-    shares: heirs.map((heir: Heir, i: number) => ({ heir, amount: share + Number(i < remaining) })),
+    shares, beneficiaries,
   };
 }

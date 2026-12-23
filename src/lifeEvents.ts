@@ -78,11 +78,11 @@ export function birthEntry(s: GameState): Memory {
     const siblings = s.birthFamily.relatives.filter(relative => relative.role === "sibling");
     if (siblings.length === 1) {
       const brother = siblings[0].gender === "male";
-      text.bg += brother ? " Имаш по-голям брат." : " Имаш по-голяма сестра.";
+      text.bg += brother ? " Имам по-голям брат." : " Имам по-голяма сестра.";
       text.en += brother ? " I have an older brother." : " I have an older sister.";
     } else if (siblings.length > 1) {
-      text.bg += " В семейството вече има " + siblings.length + " по-големи деца.";
-      text.en += " There are already " + siblings.length + " older children in my family.";
+      text.bg += " В семейството ми вече има " + siblings.length + " по-големи деца.";
+      text.en += " I have " + siblings.length + " older siblings.";
     }
     if (s.profile?.wealthy) {
       text.bg += " На мое име е оставено наследство.";

@@ -288,7 +288,7 @@ export function findStoreProduct(id: StoreProductId | undefined) {
 }
 
 export const wardrobeStages = avatarStages.filter(stage => stage.tier >= 3);
-export const wardrobeProductFor = (presentation: AvatarPresentation | undefined): StoreProductId =>
+export const wardrobeProductFor = (presentation: AvatarPresentation | undefined): WardrobePack =>
   presentation === "male" ? "after-eight-male" : "after-eight-female";
 
 export function storePortrait(presentation: AvatarPresentation, traits: AvatarTraits | null, age: number, selection: WardrobeSelection) {

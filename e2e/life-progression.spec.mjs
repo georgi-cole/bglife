@@ -80,10 +80,10 @@ test("the web memorial transfers a pet to a married heir with their education an
   expect(deserialize(serialize(retiredSuccessor)).life.path.work.pension.monthly).toBeGreaterThan(0);
   await open(page, life);
 
-  await page.getByText("Продължи като наследник", { exact: true }).tap();
-  await page.getByTestId("web-heir-" + heir.id).tap();
+  await page.getByTestId("epilogue-continue-heir").tap();
+  await page.getByTestId("succession-heir-" + heir.id).tap();
   await expect(page.getByText("Ще се грижиш за " + pet.name.bg + ".", { exact: true })).toBeVisible();
-  await page.getByTestId("web-succession-confirm").tap();
+  await page.getByTestId("succession-confirm").tap();
   await expect(page.getByTestId("chapter-age")).toHaveText(new RegExp("^" + heir.age + "(?!\\d)"));
   const successor = await readLife(page);
   expect(successor.lifeSystems.family.stage).toBe("married");

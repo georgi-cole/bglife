@@ -1,8 +1,16 @@
 import type { Memory } from "./engine.ts";
+import { getCityEvent } from "./cityLife.ts";
 import { isJournalMilestone } from "./journalCopy.ts";
 
 const routineContact = /^contact-(work|study|relationship|retire)-/;
 const priorityEvents = /^(tuition-|school-resit-|work-end-|adoption-offer$|health-|pets-(offer|extended|departure|postcard|inherited)-|budget-(recovery|emergency-lodging)$)/;
+
+export function journalSceneHeading(entry: Memory, featured: boolean) {
+  const event = entry.cityEvent;
+  if (event && (featured || event.day !== undefined || event.id.startsWith("guest-") || getCityEvent(entry.city, event.id)?.milestone)) {
+    return entry.title;
+  }
+}
 
 export function presentJournalYear(yearEntries: readonly Memory[]) {
   const entries: Memory[] = [];

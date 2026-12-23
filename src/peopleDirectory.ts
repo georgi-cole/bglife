@@ -6,6 +6,7 @@ import { isKnownPerson, isMatchId, personAge, personName, personRelationship, ty
 import { relationshipDuration } from "./relationships.ts";
 import { personProfiles } from "./story.ts";
 import type { Language } from "./sessionCodec.ts";
+import { isTurned } from "./premiumVampire.ts";
 
 type Partner = NonNullable<GameState["lifeSystems"]["family"]["partner"]>;
 
@@ -80,7 +81,10 @@ export function getPeople(s: GameState, l: Language): Group[] {
     {title:t("Наставници","Mentors"),people:[contact("mentor")]},
     {title:t("Бивши партньори","Former partners"),people:former.map(({id,endedAt})=>
       knownPartner(id,t("Разделихте се на "+endedAt+" г.","Relationship ended at age "+endedAt)))},
-  ].map(group => ({ ...group, people: group.people.filter(person => isKnownPerson(s,person.id) && !s.deceased[person.id]) }));
+  ].map(group => ({ ...group, people: group.people.filter(person => isKnownPerson(s,person.id) && !s.deceased[person.id])
+    .map(person => isTurned(s.premium?.vampire, person.id) ? {
+      ...person, status: person.status + " · " + t("Нощен сродник", "Night kin"),
+    } : person) }));
   const remembered: Person[] = [];
   for (const [id, death] of Object.entries(s.deceased) as [PeopleId,Death][]) {
     remembered.push({ id, death, name: personName(s,id)[l], portraitAge: death.age,

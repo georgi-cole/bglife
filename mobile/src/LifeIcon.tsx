@@ -1,11 +1,16 @@
 import { Canvas, Path } from "@shopify/react-native-skia";
 
 const paths = {
+  bug: "M8 8V7a4 4 0 0 1 8 0v1M6 9h12v6a6 6 0 0 1-12 0V9Zm6 1v11M3 9l3 2m12 0 3-2M3 15h3m12 0h3m-1 6-3-3M4 21l3-3",
+  share: "M18 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm12 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM8.1 10.7l7.8-4.9m-7.8 7.5 7.8 4.9",
+  musicOff: "M3 3l18 18M9 10V6l12-3v12M9 16v2c0 1.4-1.6 2.5-3.5 2.5S2 19.4 2 18s1.6-2.5 3.5-2.5H7m10-2a5 5 0 0 1 2.4-.2",
   career: "M2 9l10-5 10 5-10 5L2 9Zm4 2v5q6 5 12 0v-5m3-1v6",
   people: "M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM4 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1",
   assets: "M3 7h17q1 0 1 1v11H3q-1 0-1-1V8q0-1 1-1Zm0 0V5l14-2v4m4 5h-6v4h6m-4-2h1",
   more: "M4 12h1m6 0h1m6 0h1",
   play: "M8 5l11 7-11 7V5Z",
+  plus: "M12 5v14M5 12h14",
+  rewind: "M3 4v5h5m-5 0 3-3a8 8 0 1 1-2 9m8-7v4l3 2",
   journal: "M5 3h13a1 1 0 0 1 1 1v16H6q-2 0-2-2V4q0-1 1-1Zm3 1v13m3-8h5m-5 4h4m-9 4h13",
   wardrobe: "M10 7a2 2 0 1 1 3 2l-1 1v2m0 0 9 5q1 1 0 2H3q-1-1 0-2l9-5Z",
   appearance: "M12 2c0 6-2 8-8 8 6 0 8 2 8 8 0-6 2-8 8-8-6 0-8-2-8-8ZM5 15v6m-3-3h6m12-5v7m-3-3h6",

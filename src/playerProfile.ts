@@ -2,7 +2,7 @@ import { getAvatarStage } from "./avatar.ts";
 import { cityPaths, jobTypes } from "./cityPaths.ts";
 import { findJob } from "./employment.ts";
 import type { GameState, Text } from "./engine.ts";
-import { pathOccupation } from "./lifePath.ts";
+import { pathOccupation, premiumOccupation } from "./lifePath.ts";
 import { custodyTitle, inCustody } from "./justiceState.ts";
 import { HEIR_CASH } from "./lifeProfile.ts";
 import { lifeDraw } from "./mortality.ts";
@@ -33,6 +33,8 @@ export function zodiacFor(date: Date): Text {
 }
 
 export function playerJob(life: GameState): Text | null {
+  const premium = premiumOccupation(life);
+  if (premium) return premium;
   const contract = life.path?.work.job;
   if (contract) return findJob(contract.city, contract.job)?.title ?? t("На работа", "Employed");
   if (life.path || life.retirement) return null;

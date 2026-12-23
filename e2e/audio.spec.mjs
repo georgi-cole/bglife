@@ -22,10 +22,12 @@ test("the HomeHub and newborn play distinct cues, and audio preferences survive 
     const origin = "http://127.0.0.1:" + server.address().port + sitePath;
     await page.goto(origin);
 
-    await page.getByRole("button", { name: "Switch to English" }).tap();
+    await page.getByTestId("settings").tap();
     await expect.poll(() => page.evaluate(() => window.playedBgLifeAudio)).toEqual([
       expect.stringMatching(/bglife_homehub\.mp3$/),
     ]);
+    await page.getByTestId("language").tap();
+    await page.getByRole("dialog", { name: "Settings" }).getByRole("button", { name: "Back to main menu", exact: true }).tap();
     await page.getByRole("button", { name: /^New life/ }).tap();
     await page.getByRole("button", { name: "Start life" }).tap();
     await expect(page.getByTestId("chapter-age")).toHaveText(/^0(?!\d)/);
