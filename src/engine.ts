@@ -28,7 +28,7 @@ import { isPremiumProduct, type PremiumProduct, type PremiumRules } from "./prem
 import { isAgendaUrgent } from "./premiumAgenda.ts";
 import { advancePoliticalCircle, type PoliticalCircle } from "./politicalConnections.ts";
 import { advancePoliticalOversight, choosePoliticalOfficeDecision, politicalOfficeDecision, startPoliticalOversight, type PoliticalOfficeState } from "./politicalOffice.ts";
-import { isAwakenedVampire, vampireDeath, vampireDeathText, vampireImportantEvent } from "./premiumVampire.ts";
+import { isAwakenedVampire, vampireDeath, vampireDeathText, vampireImportantEvent, vampireYearImpact } from "./premiumVampire.ts";
 import { deathCauses, MAX_AGE, rollDeath, type Death } from "./mortality.ts";
 import { applySuccessionOrigin, parseSuccessionOrigin, type SuccessionOrigin } from "./successionOrigin.ts";
 import { actions, hasPendingStoryDecision, scenes } from "./story.ts";
@@ -104,7 +104,7 @@ export type Command =
   | { age: number; kind: "choice" | "skip-decision"; id: string }
   | ({ age: number; kind: "action"; id: string } & LifeActionRules)
   | { age: number; kind: "path"; id: string; criminalReview?: 1 }
-  | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; contactLives?: ContactRules; childhood?: 1; contentEvent?: ResolvedContentEvent | null; care?: 1 }
+  | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; contactLives?: ContactRules; childhood?: 1; contentEvent?: ResolvedContentEvent | null; care?: 1; nightLife?: 1 }
   | { age: number; kind: "end" | "maternity-return" | PregnancyAction }
   | { age: number; kind: "premium"; rules: PremiumRules; pack: PremiumProduct; id: string; input?: string }
   | { age: number; kind: "name-children"; names: string[]; surname: SurnameSource }
@@ -798,14 +798,16 @@ function currency(amount: number, locale: keyof typeof formatters): string {
 export function advance(s: GameState, expectedAge = s.age): GameState {
   return advanceYear(s, expectedAge, s.path ? "draw" : undefined, s.path ? "draw" : undefined,
     s.lifespanStart !== null ? 2 : undefined, { childhood: true, care: s.lifespanStart !== null ? 1 : undefined,
-      contentEvent: s.lifespanStart !== null ? "draw" : undefined });
+      contentEvent: s.lifespanStart !== null ? "draw" : undefined, nightLife: isAwakenedVampire(s.premium?.vampire) ? 1 : undefined });
 }
+
+type YearFeatures = { childhood?: boolean; contentEvent?: ResolvedContentEvent | null | "draw"; care?: 1; nightLife?: 1 };
 
 function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRoll | null | "draw" | undefined,
   workResult?: string, contactLives?: ContactRules,
-  features: { childhood?: boolean; contentEvent?: ResolvedContentEvent | null | "draw"; care?: 1 } = {}): GameState {
-  const { childhood = false, contentEvent: contentResult, care } = features;
-  const next = advanceYearCore(s, expectedAge, cityResult, workResult, contactLives, childhood, care);
+  features: YearFeatures = {}): GameState {
+  const { contentEvent: contentResult } = features;
+  const next = advanceYearCore(s, expectedAge, cityResult, workResult, contactLives, features);
   if (next === s || contentResult === undefined) return next;
   const command = next.commands.at(-1);
   if (command?.kind !== "year" || next.commands.length !== s.commands.length + 1) return s;
@@ -827,7 +829,8 @@ function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRol
 }
 
 function advanceYearCore(s: GameState, expectedAge: number, cityResult: CityEventRoll | null | "draw" | undefined,
-  workResult?: string, contactLives?: ContactRules, withChildhood = false, care?: 1): GameState {
+  workResult: string | undefined, contactLives: ContactRules | undefined,
+  { childhood: withChildhood, care, nightLife }: YearFeatures): GameState {
   const { pregnancy, naming, notice } = s.lifeSystems.reproduction;
   if (s.finished || s.age !== expectedAge || hasCourtDecision(s) || hasPendingStoryDecision(s)
     || naming || notice || pregnancy?.gestation || politicalOfficeDecision(s)) return s;
@@ -850,7 +853,10 @@ function advanceYearCore(s: GameState, expectedAge: number, cityResult: CityEven
   if (drama) assetsYear.lifeSystems = { ...assetsYear.lifeSystems,
     familyDrama: { ...drama, settlementDue: finances.settlementDue,
       ...(finances.supportArrears || drama.supportArrears ? { supportArrears: finances.supportArrears } : {}) } };
-  const stats = pathFinances?.shortfall ? applyStats(wellbeing.stats, { joy: -3 }) : wellbeing.stats;
+  const daytimeStats = pathFinances?.shortfall ? applyStats(wellbeing.stats, { joy: -3 }) : wellbeing.stats;
+  const nightImpact = nightLife && !finished && isAwakenedVampire(vampire) ? vampireYearImpact(s, vampire) : null;
+  const stats = nightImpact ? applyStats(daytimeStats, nightImpact.stats) : daytimeStats;
+  if (nightImpact) notes.push(...nightImpact.notes);
   if (budget.obligations > 0) notes.unshift(billText(budget.obligations));
   const summary: Text = !confined && s.age < 19 && (!pathFinances || pathFinances.pay === pathFinances.pocket)
     ? budget.pay === 0
@@ -893,7 +899,7 @@ function advanceYearCore(s: GameState, expectedAge: number, cityResult: CityEven
     },
     cashDelta: budget.net, statsDelta: statsChange(s.stats, stats),
   };
-  const yearCommand: Extract<Command, { kind: "year" }> = { age: s.age, kind: "year", ...(care && { care }) };
+  const yearCommand: Extract<Command, { kind: "year" }> = { age: s.age, kind: "year", ...(care && { care }), ...(nightLife && { nightLife }) };
   let closed: GameState = {
     ...s, cash: s.cash + budget.net, stats, lifeSystems: assetsYear.lifeSystems, death, finished,
     serviceYears: pathYear ? Math.floor(serviceMonths(pathYear.path.work) / 12)
@@ -1088,6 +1094,7 @@ export function decodeSave(raw: string): GameState | null {
       if ("care" in c && (c.care !== 1 || s.lifespanStart === null || (c.kind !== "year" && (c.kind !== "action" || typeof c.id !== "string" || !healthCareIds.has(c.id))))) return null;
       if ("encounter" in c && (c.encounter !== 1 || c.kind !== "action" || typeof c.id !== "string" || !isIntimacyAction(c.id)
         || s.lifespanStart === null || !familyPlayEnabled(s))) return null;
+      if ("nightLife" in c && (c.nightLife !== 1 || c.kind !== "year" || !isAwakenedVampire(s.premium?.vampire))) return null;
       const care = c.care === 1 ? 1 : undefined;
       let next: GameState;
       if (c.kind === "year") {
@@ -1110,7 +1117,7 @@ export function decodeSave(raw: string): GameState | null {
         }
         // Replay each feature only when recorded; old years must never draw either new kind of scene.
         next = advanceYear(s, s.age, cityResult, typeof c.workEvent === "string" ? c.workEvent : undefined,
-          contactRules, { childhood: c.childhood === 1, contentEvent: contentResult, care });
+          contactRules, { childhood: c.childhood === 1, contentEvent: contentResult, care, nightLife: c.nightLife === 1 ? 1 : undefined });
         const recorded = next.commands.at(-1);
         if (recorded?.kind !== "year" || (contactRules && recorded.contactLives !== contactRules)
           || (c.childhood === 1 && recorded.childhood !== 1)) return null;

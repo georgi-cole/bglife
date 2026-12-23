@@ -10,6 +10,7 @@ import type { PremiumAction } from "../../src/premiumModel.ts";
 import { findStoreProduct, wardrobeProductFor, type StoreProduct } from "../../src/premiumStore.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
 import { AppearanceStudio } from "./AppearanceStudio";
+import { NightLifeScreen } from "./NightLifeScreen";
 import { useGame, type Screens } from "./game";
 import { ageLabel, base, Button, Chip, gameColor as color, lifeName, money, translation } from "./ui";
 
@@ -274,6 +275,7 @@ function PlayPack({ product, navigation, initialAction }: {
 export function PremiumScreen({ route, navigation }: Props) {
   const product = findStoreProduct(route.params.id);
   const action = route.params.action;
+  if (route.params.id === "vampire") return <NightLifeScreen key={action ?? "night"} navigation={navigation} initialAction={action} />;
   return product ? <PlayPack key={product.id + ":" + (action ?? "")} product={product} navigation={navigation} initialAction={action} /> : null;
 }
 

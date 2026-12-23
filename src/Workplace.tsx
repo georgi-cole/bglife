@@ -12,15 +12,17 @@ import { SpecialCards } from "./SpecialCareer.tsx";
 import { specialCareerView } from "./specialCareers.ts";
 import { politicalEmploymentBlock, politicalMediaSummary } from "./politicalOffice.ts";
 import { activePoliticalOffice } from "./premiumPolitics.ts";
+import { NightWorkNotice } from "./NightLifeScreen.tsx";
 import "./workplace.css";
 
-export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics }: {
+export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics, onNight }: {
   s: GameState;
   l: Language;
   onAction: (id: string) => void;
   onClose: () => void;
   onCareer: () => void;
   onPolitics: () => void;
+  onNight?: (id: string) => void;
 }) {
   const t = (bg: string, en: string) => copy(l, bg, en);
   const work = s.finished ? null : workplaceView(s);
@@ -43,6 +45,7 @@ export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics }: {
         <Icon name="school" size={16}/>{s.age < 18 ? t("Даскало", "Education") : t("Кариера", "Career")}<Icon name="next" size={13}/>
       </button>
     </header>
+    {onNight && <NightWorkNotice life={s} l={l} onSelect={onNight}/>}
     {feedback && <div className="career-feedback" role="status">
       <Icon name="check" size={17}/><p>{feedback.text[l]}</p>
     </div>}

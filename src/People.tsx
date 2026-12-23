@@ -1,4 +1,5 @@
 import { vampirePersonActions } from "./premiumVampire.ts";
+import { NightOptions } from "./NightLifeScreen.tsx";
 import {useLayoutEffect,useRef,useState} from "react";
 import {currentCaregiver} from "./birthFamily.ts";
 import {AvatarPortrait} from "./AvatarPortrait.tsx";
@@ -66,6 +67,7 @@ export function People({s,l,onFamily,onTree,onClose,closeLabel,onActivity,onNigh
   const {partner}=s.lifeSystems.family;
   const pregnancy=pregnancyStatus(s);
   const actions=person?getPersonActivities(s,person.id):[];
+  const nightActions=person&&onNight?vampirePersonActions(s,s.premium?.vampire,person.id):[];
   const details=person&&!person.death?contactDetails(s,person.id):null;
   const partnerId=details?.relationship?.partner;
   const relationship=details?.relationship;
@@ -121,12 +123,14 @@ export function People({s,l,onFamily,onTree,onClose,closeLabel,onActivity,onNigh
           <span>{item[l]}</span><small>{ageLabel(age,l)}</small>
         </li>)}</ul>
       </section>}
+      {onNight && nightActions.length > 0 && <section className="night-context" aria-labelledby="person-night-heading">
+        <h2 id="person-night-heading">{t("След полунощ","After Midnight")}</h2>
+        <NightOptions actions={nightActions} l={l} onSelect={onNight}/>
+      </section>}
       {!person.death && <section className="people-actions" aria-labelledby="people-actions-title">
         <h2 id="people-actions-title" className="people-group-heading">
           {t("Действия","Activities")}
         </h2>
-        {onNight && vampirePersonActions(s, s.premium?.vampire, person.id).map(action =>
-          <button type="button" key={action.id} className="secondary-button" onClick={() => onNight(action.id)}>{action.label[l]}</button>)}
         {[...actionRows].map(([key,options])=><div className="people-action-entry" key={key}>
           <ActionRow options={options} l={l} onClick={()=>onActivity(person.id,options)}/>
         </div>)}

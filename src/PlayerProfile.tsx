@@ -6,6 +6,7 @@ import { cities, type City } from "./cities.ts";
 import type { GameState } from "./engine.ts";
 import { personAge, personAvatarTraits, personGender, personName } from "./peopleIdentity.ts";
 import { maritalStatus, playerBirthday, playerEducation, playerJob, playerStatus, zodiacFor } from "./playerProfile.ts";
+import { isAwakenedVampire, vampireAppearanceAge } from "./premiumVampire.ts";
 import type { Language } from "./session.ts";
 import { ageLabel, copy, Icon, lifeName, money, town } from "./ui.tsx";
 import "./player-profile.css";
@@ -36,12 +37,13 @@ export function CityBadge({ city, l }: { city: City; l: Language }) {
 export function CharacterHeader({ life, l, onProfile, onWallet }: {
   life: GameState; l: Language; onProfile?: () => void; onWallet?: () => void;
 }) {
+  const night = isAwakenedVampire(life.premium?.vampire);
   const identity = <>
     <span className="character-avatar"><LifePortrait life={life} region="badge"/></span>
     <span className="character-identity">
       <strong className="character-name">{lifeName(l, life)}</strong>
       <span className="character-occupation">
-        <span className="character-status">{playerStatus(life)[l]}</span>
+        <span className="character-status">{night && <span className="character-night">{copy(l, "Кръволак", "Kravolak")} · </span>}{playerStatus(life)[l]}</span>
         <span className="character-age" data-testid={onProfile ? "chapter-age" : undefined}>{life.age}<span aria-hidden="true"> {copy(l, "г.", "yr")}</span></span>
       </span>
     </span>
@@ -152,6 +154,10 @@ export function PlayerProfile({ life, l, onAesthetics, onWardrobe }: {
   const petsList = [pets.adopted && copy(l, "куче", "dog"), pets.rescued && copy(l, "котка", "cat")].filter(Boolean).join(", ");
   const none = copy(l, "Няма", "None");
   const facts: [string, React.ReactNode][] = [
+    ...(isAwakenedVampire(life.premium?.vampire) ? [
+      [copy(l, "Природа", "Nature"), copy(l, "Кръволак", "Kravolak")],
+      [copy(l, "Видима възраст", "Visible age"), ageLabel(vampireAppearanceAge(life, life.premium?.vampire), l)],
+    ] as [string, string][] : []),
     [copy(l, "Пол", "Sex"), male ? copy(l, "Мъжки", "Male") : copy(l, "Женски", "Female")],
     [copy(l, "Дата на раждане", "Date of birth"), <time dateTime={birthday.toISOString().slice(0, 10)}>{birthdays[l].format(birthday)}</time>],
     [copy(l, "Зодия", "Zodiac sign"), zodiacFor(birthday)[l]],

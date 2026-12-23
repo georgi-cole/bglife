@@ -36,6 +36,8 @@ import { guidanceAction, yearGuidance } from "../../src/lifeGuidance.ts";
 import { healthCareStatus } from "../../src/lifeHealth.ts";
 import { sexualHealthFollowUp } from "../../src/lifeCare.ts";
 import { vampireFamilyLetter } from "../../src/premiumVampire.ts";
+import { nightStatus } from "../../src/nightLife.ts";
+import { NightRow, useNightActivity } from "./NightLifeScreen";
 import type { PeopleId } from "../../src/peopleIdentity.ts";
 import { continueAsHeir } from "../../src/succession.ts";
 import { openGuidance } from "./guidanceNavigation";
@@ -284,6 +286,7 @@ function BirthNames({ life, birth }: { life: GameState; birth: BirthNaming }) {
 
 export function JournalScreen({ navigation, route }: NativeStackScreenProps<Screens, "Journal">) {
   const { session, language, saving, updateSession } = useGame();
+  const nightActivity = useNightActivity();
   const focused = useIsFocused();
   const archive = route.params?.archive;
   const archived = archive !== undefined;
@@ -307,6 +310,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const health = !archived && !life.finished ? healthCareStatus(life) : null;
   const sexualHealth = archived ? undefined : sexualHealthFollowUp(life);
   const letter = archived ? undefined : vampireFamilyLetter(life);
+  const night = !archived && nightActivity.owned ? nightStatus(life) : null;
   const { naming: birth, notice } = life.lifeSystems.reproduction;
   const turn = pregnancyTurnLabel(life);
   const pregnancy = pregnancyStatus(life);
@@ -445,6 +449,13 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
               <JournalButton secondary label={letter.button[language]}
                 onPress={() => navigation.navigate("Premium", { id: letter.pack, action: letter.action })} />
             </View>}
+            {night && <>
+              <NightRow label={night.awakening ? t("Първа нощ като кръволак", "First night as a Kravolak") : t("След полунощ", "After Midnight")}
+                detail={night.hunger[language] + " · " + night.rations[language]} testID="journal-open-night"
+                onPress={() => navigation.navigate("Premium", { id: "vampire" })} />
+              {night.urgent.map(entry => <NightRow key={entry.id} label={entry.title[language]} detail={entry.detail[language]}
+                onPress={() => entry.action ? nightActivity.open(entry.action) : navigation.navigate("Premium", { id: "vampire" })} />)}
+            </>}
             {!darkJournal && epilogue}
             {!archived && pregnancy && <View style={journal.card}>
               <Text style={journal.section}>{pregnancy[language]}</Text>
@@ -463,6 +474,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
         )} />
       </>}
       {decisionSoundKey && <DecisionSound decisionKey={decisionSoundKey} life={life} explicit={explicit} />}
+      {focused && !archived && nightActivity.sheet}
       <SafeAreaView style={showMemorial ? styles.memorialBackground : darkJournal && styles.footerBackground} edges={darkJournal ? ["bottom"] : []}>
         {!archived && (life.finished
           ? <View style={styles.finishedDock}><JournalButton label={text.newLife} onPress={() => navigation.replace("NewLife")} /></View>

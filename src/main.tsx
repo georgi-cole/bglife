@@ -52,6 +52,9 @@ import { CONTENT_REFRESH_INTERVAL } from "./content/remoteClient.ts";
 import { contentContextForLife } from "./content/context.ts";
 import { contentModuleSnapshot, subscribeContentModules } from "./content/modules.ts";
 import { continueAsHeir } from "./succession.ts";
+import { NightActionDialog, NightLifeScreen } from "./NightLifeScreen.tsx";
+import type { NightAct, NightSection } from "./nightLife.ts";
+import { isAwakenedVampire } from "./premiumVampire.ts";
 
 type Dialog="profile"|"family-tree"|"settings"|"replay"|"guide"|"give-up"|"pregnancy-end"|null;
 type Screen = "home" | "game" | "album" | "avatar" | "store" | "premium" | "agenda" | "justice";
@@ -86,6 +89,8 @@ function App(){
   const [storeProduct,setStoreProduct]=useState<StoreProductId>();
   const [premiumAction, setPremiumAction] = useState<string>();
   const [premiumProduct, setPremiumProduct] = useState<PremiumProduct>("vip");
+  const [nightSection, setNightSection] = useState<NightSection>();
+  const [nightAction, setNightAction] = useState<string>();
   const premiumOrigin = useRef<"store" | "game" | "home" | "agenda">("store");
   const newVipSlot = useRef<VipSlot | undefined>(undefined);
   const [homeIntro,setHomeIntro]=useState(()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -111,6 +116,8 @@ function App(){
   const pregnancyEndTarget=useRef<GameState|null>(null);
   const nextLogPosition=useRef<LogPosition|null>(null);
   const s=session.life,t=(bg:string,en:string)=>copy(l,bg,en);
+  const awakened=isAwakenedVampire(s.premium?.vampire);
+  const nightAvailable=awakened&&!s.finished&&premiumOwned.includes("vampire");
   useEffect(()=>{setContentHistory(session);},[session]);
   useEffect(()=>{void contentLibrary.refresh(contentContextForLife(s));},[contentLibrary,s.age,s.city,s.seed]);
   useEffect(()=>{
@@ -128,7 +135,7 @@ function App(){
   const showJournal=screen==="game"&&tab==="journal";
   const showMemorial=showJournal&&Boolean(s.death)&&readingFinishedLife!==s;
   const showNav=screen==="game"&&!showMemorial&&(tab==="journal"||tab==="career"||tab==="workplace");
-  const showDecision=showJournal&&!s.finished&&!dialog&&!personAction&&!pregnancyNotice&&!s.lifeSystems.reproduction.naming
+  const showDecision=showJournal&&!s.finished&&!dialog&&!personAction&&!nightAction&&!pregnancyNotice&&!s.lifeSystems.reproduction.naming
     && !hasCourtDecision(s) && !inCustody(s);
   const {workDecision, decision:pendingDecision, explicit:optional}=showDecision
     ? journalPrompt(s,cityPrompt) : {workDecision:null,decision:null,explicit:false};
@@ -211,6 +218,10 @@ function App(){
     if (from === "profile") setDialog("profile");
   }
   function openPremium(product: PremiumProduct, from: "store" | "game" | "home" | "agenda" = "game", action?: string) {
+    if(product==="vampire"){
+      setNightSection(undefined);
+      if(action&&nightAvailable){setNightAction(action);return;}
+    }
     premiumOrigin.current = from;
     setPremiumProduct(product);
     setPremiumAction(action);
@@ -219,6 +230,22 @@ function App(){
     setScreen("premium");
     viewportRef.current?.scrollTo(0, 0);
   }
+  function openNight(section?: NightSection) {
+    openPremium("vampire");
+    setNightSection(section);
+  }
+  const runNight: NightAct = id => {
+    const before = live.current.life;
+    act(life => doPremiumAction(life, "vampire", id, premiumOwned, undefined, before.age));
+    const after = live.current.life;
+    if (after === before) return;
+    const entry = after.history.slice(before.history.length).find(row => row.id === "premium-vampire-" + id);
+    if (!entry) return;
+    if (!isAwakenedVampire(before.premium?.vampire) && isAwakenedVampire(after.premium?.vampire)) {
+      openJournal(after, true);
+    }
+    return { entry, before, after };
+  };
   function openPremiumStore() {
     if (premiumOrigin.current !== "store") storeOrigin.current = "premium";
     setStoreProduct(premiumProduct);
@@ -524,7 +551,7 @@ function App(){
     <button className="lang-button" data-testid="language" onClick={setLocale} aria-label={t("Switch to English","Премини на български")}>{l==="bg"?"EN":"БГ"}</button>
     <button className="icon-button" data-testid="settings" onClick={openSettings} aria-label={t("Настройки","Settings")}><Icon name="settings"/></button>
   </div>;
-  return <div className={screen==="home"?"app-shell app-shell--home":"app-shell"} data-vip-theme={s.premium?.vip?.theme || undefined} data-vip-frame={s.premium?.vip?.frame || undefined}>
+  return <div className={screen==="home"?"app-shell app-shell--home":"app-shell"} data-night={awakened || undefined} data-vip-theme={s.premium?.vip?.theme || undefined} data-vip-frame={s.premium?.vip?.frame || undefined}>
     {!showMemorial&&(screen==="game"||screen==="album")&&<header className={"masthead"+(showNav?" journal-masthead":"")}>
       {showNav&&<div className="journal-banner">
         <button type="button" className="icon-button" aria-label={t("Главно меню","Main menu")} onClick={()=>openMenuScreen("home")}><Icon name="menu" size={18}/></button>
@@ -537,7 +564,7 @@ function App(){
         onWallet={showNav?()=>openAssets("funds"):undefined}/>
     </header>}
     {notice&&<div className="save-notice" role="status"><span>{notice==="temporary"?t("Браузърът не запази играта. Можеш да изтеглиш копие от Настройки.","This browser couldn’t save your game. Download a backup in Settings."):notice==="recovered"?t("Дневникът е възстановен от предишния запис.","Your journal was restored from its previous save."):t("Предишният запис е повреден. Започваш нова глава.","The previous save was damaged. A new chapter has begun.")}</span><NavigationButton label={t("Затвори","Dismiss")} onClick={()=>setNotice(null)}/></div>}
-    <div className={showMemorial?"game-layout memorial-layout":screen==="store"||screen==="premium"||screen==="agenda"?"game-layout store-layout":screen==="avatar"?"game-layout avatar-layout":screen==="game"?(tab==="journal"?"game-layout journal-layout":tab==="more"||tab==="people"||tab==="assets"?"game-layout more-layout":"game-layout"):"game-layout start-layout"} ref={viewportRef}>
+    <div className={showMemorial?"game-layout memorial-layout":screen==="premium"&&premiumProduct==="vampire"?"game-layout night-layout":screen==="store"||screen==="premium"||screen==="agenda"?"game-layout store-layout":screen==="avatar"?"game-layout avatar-layout":screen==="game"?(tab==="journal"?"game-layout journal-layout":tab==="more"||tab==="people"||tab==="assets"?"game-layout more-layout":"game-layout"):"game-layout start-layout"} ref={viewportRef}>
       <main className={screen==="home"?"main-column start-column":((tab==="people"||tab==="assets")&&screen==="game"&&slideMenu)?"main-column menu-enter":"main-column"} id="main" ref={mainRef} tabIndex={-1}>
       {screen==="home"?<HomeHub life={s} l={l} intro={homeIntro} onIntroEnd={finishHomeIntro} onContinue={()=>openJournal(live.current.life)} onNewLife={startLife}
         onStore={()=>openStore("home")} onLives={premiumPlaytest ? () => openPremium("vip", "home") : undefined} onGuide={()=>setDialog("guide")}>{toolbar}</HomeHub>:
@@ -548,6 +575,9 @@ function App(){
           if(life.finished){trackWebGameEvent("life_ended");openJournal(life,true);}}}
         onGuidance={openGuidance}
         onOpen={(pack, action)=>pack ? openPremium(pack, "agenda", action) : openJournal(live.current.life)}/>:
+       screen==="premium"&&premiumProduct==="vampire"?<NightLifeScreen life={s} l={l} initialSection={nightSection} initialAction={premiumAction}
+        owned={premiumOwned.includes("vampire")} onClose={closePremium} onStore={openPremiumStore}
+        onPeople={()=>{setScreen("game");route("people");}} onSelect={setNightAction} onAct={runNight}/>:
        screen==="premium"?<PremiumGameplayScreen key={premiumProduct + "-" + s.seed + "-" + (session.vip?.active ?? 0)} product={premiumProduct} initialAction={premiumAction} session={session} l={l} playtest={premiumPlaytest}
         onStore={openPremiumStore} onClose={closePremium} onAppearanceApproval={()=>openPremium("actor", "game", "negotiate-look")} onNewSlot={openVipDraft}
         onSession={update => { const next = update(live.current); if (next !== live.current) commit(next); }}
@@ -562,17 +592,19 @@ function App(){
        screen==="album"?<Album {...menuProps} back s={s} archive={session.album} l={l}/>:
        showMemorial?<LifeEpilogue life={s} l={l} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")}
          onTree={()=>setDialog("family-tree")} onJournal={readFinishedJournal} onContinue={startHeir}/>:
-       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onChildhoodDecision={()=>setCityPrompt(childhoodDecision(s)?.key??null)} onFamilyDecision={()=>setCityPrompt(familyDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMemorial={()=>setReadingFinishedLife(null)} onFamilyLetter={id=>openPremium("vampire","game",id)} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")} onJustice={()=>openJustice()} onGuidance={openGuidance}/>:
+       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onChildhoodDecision={()=>setCityPrompt(childhoodDecision(s)?.key??null)} onFamilyDecision={()=>setCityPrompt(familyDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMemorial={()=>setReadingFinishedLife(null)} onFamilyLetter={id=>openPremium("vampire","game",id)} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")} onJustice={()=>openJustice()} onGuidance={openGuidance}
+         onNight={nightAvailable?openNight:undefined} onNightAction={setNightAction}/>:
        tab==="career"?<Career key={careerStart} initialPanel={careerStart} s={s} l={l} onClose={closeMenu} onMaternityReturn={()=>act(v=>doMaternityReturn(v,s.age))} onWorkplace={()=>route("workplace")} onPlaces={()=>{setPlacesFromCareer(true);route("places");}} onPremium={openPremium} onAction={requestCareerAction}/>:
-       tab==="workplace"?<Workplace s={s} l={l} onClose={closeMenu} onCareer={()=>route("career")} onPolitics={()=>openPremium("politics")} onAction={requestCareerAction}/>:
-       tab==="people"?<People {...menuProps} s={s} l={l} onFamily={()=>openMore("family","people")} onTree={()=>setDialog("family-tree")} onActivity={openPersonAction} onNight={id => openPremium("vampire", "game", id)}/>:
+       tab==="workplace"?<Workplace s={s} l={l} onClose={closeMenu} onCareer={()=>route("career")} onPolitics={()=>openPremium("politics")} onAction={requestCareerAction} onNight={nightAvailable?setNightAction:undefined}/>:
+       tab==="people"?<People {...menuProps} s={s} l={l} onFamily={()=>openMore("family","people")} onTree={()=>setDialog("family-tree")} onActivity={openPersonAction} onNight={nightAvailable?setNightAction:undefined}/>:
        tab==="assets"?<Assets life={s} l={l} initialPage={assetStart} onClose={closeMenu} onRentals={()=>{setAssetStart("property");openPremium("rentals");}}
         onAction={id=>act(v=>doLifeActivity(v,id,s.age))} onJournal={entry=>openJournal(live.current.life,true,entry)}/>:
        tab==="places"?<Places back focusJobs={placesFromCareer} onClose={placesFromCareer?()=>route("career","vacancies"):()=>openMore()}
         closeLabel={placesFromCareer?t("Назад към обявите","Back to vacancies"):t("Назад към Още","Back to More")}
-        s={s} l={l} onVampire={()=>openPremium("vampire")} onHolidays={()=>openMore("holidays","places")} onMove={relocate}/>:
+        s={s} l={l} onVampire={()=>openPremium("vampire")} onNightAction={nightAvailable?setNightAction:undefined} onHolidays={()=>openMore("holidays","places")} onMove={relocate}/>:
        tab==="more"?<More {...menuProps} key={moreMenu.version} life={s} l={l} initialCategory={moreMenu.category} animateEntry={slideMenu&&moreMenu.category===null}
         onActivity={id=>act(v=>doLifeActivity(v,id,s.age))} onGiveUp={requestGiveUp} onJournal={()=>openJournal(live.current.life,true)} onHospital={()=>openMore("hospital")} onAlbum={()=>openAlbum(true)} onPlaces={()=>{setPlacesFromCareer(false);route("places");}} onJustice={()=>openJustice("more")}
+        onNight={nightAvailable?()=>openNight():undefined}
         onAesthetics={()=>{setMoreMenu({...moreMenu,category:"aesthetics"});openPremium("aesthetics");}} onCategoryBack={moreMenu.category?backFromCategory:undefined} categoryBackLabel={categoryBackLabel}/>:
        <Album {...albumMenu} s={s} archive={session.album} l={l}/>}
     </main></div>
@@ -601,6 +633,8 @@ function App(){
       onChoose={id=>act(v=>pendingDecision.kind==="story"?choose(v,id,s.age):doAction(v,id,s.age))}/>}
     {personAction&&<PersonActionDialog flow={personAction} life={s} l={l} onClose={()=>setPersonAction(null)}
       onChoose={id=>takePersonAction(personAction,id)}/>}
+    {nightAction&&nightAvailable&&<NightActionDialog key={nightAction} id={nightAction} life={s} l={l}
+      onClose={()=>setNightAction(undefined)} onSelect={setNightAction} onAct={runNight}/>}
     {dialog&&<dialog key={dialog} ref={dialogRef} className={dialog==="guide"?"modal-card game-menu-dialog how-to-play-dialog":menuDialog?"modal-card game-menu-dialog":dialog==="profile"?"modal-card player-profile-dialog":dialog==="family-tree"?"modal-card family-tree-dialog":"modal-card"} onCancel={close} aria-labelledby="dialog-heading" onClick={e=>{if(e.target===e.currentTarget){const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}}}>
       {dialog==="guide"?<HowToPlay l={l} hasLife={hasStartedLife(s)} onBack={close} onPlay={()=>{
         close();

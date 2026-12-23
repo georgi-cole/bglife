@@ -67,6 +67,7 @@ type MoreProps = {
   onHospital?: () => void;
   onAlbum?: () => void;
   onPlaces?: () => void;
+  onNight?: () => void;
   onJustice: () => void;
   onCategoryBack?: () => void;
   categoryBackLabel: string;
@@ -287,7 +288,7 @@ function ActivityDetails({ option, onChoose, l }: { option: LifeActivityOption; 
   </div>;
 }
 
-export function More({ life, l, onActivity, onGiveUp, initialCategory = null, animateEntry = false, onJournal, onHospital, onAlbum, onPlaces, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
+export function More({ life, l, onActivity, onGiveUp, initialCategory = null, animateEntry = false, onJournal, onHospital, onAlbum, onPlaces, onNight, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
   const [selected, setSelected] = useState(initialCategory);
   const [platform, setPlatform] = useState<string | null>(null);
   const [activityId, setActivityId] = useState<string | null>(null);
@@ -355,6 +356,11 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
       <MenuTitle onClose={onClose} closeLabel={closeLabel}><h1 ref={heading} id="more-heading" tabIndex={-1}>{t("Още", "More")}</h1></MenuTitle>
     </header>
     <div className="activity-directory more-directory">
+      {onNight && <button type="button" className="activity-category activity-night night-entry" data-testid="more-open-night" onClick={onNight}>
+        <span className="activity-category-icon"><Icon name="moon"/></span>
+        <span className="activity-category-copy"><strong>{t("След полунощ", "After Midnight")}</strong><small>{t("Дажби, убежище и Обет", "Rations, refuge and the oath")}</small></span>
+        <Icon name="next" size={15}/>
+      </button>}
       {directory.map(item => <button type="button" key={item.id} data-category={item.id}
         aria-labelledby={"directory-title-" + item.id} aria-describedby={"directory-clue-" + item.id}
         className={`activity-category activity-${item.id}`} onClick={() => changeCategory(item.id)}>

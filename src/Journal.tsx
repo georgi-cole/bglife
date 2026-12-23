@@ -11,6 +11,8 @@ import {maternityStatus} from "./maternity.ts";
 import {adoptionStatus, pregnancyStatus} from "./reproduction.ts";
 import {canEndPregnancy} from "./pregnancyTimeline.ts";
 import {vampireFamilyLetter} from "./premiumVampire.ts";
+import {NightJournal} from "./NightLifeScreen.tsx";
+import type {NightSection} from "./nightLife.ts";
 import type {Language} from "./session.ts";
 import {Icon,copy} from "./ui.tsx";
 
@@ -26,13 +28,15 @@ type Props = {
   onAlbum: () => void;
   onMemorial: () => void;
   onFamilyLetter: (action: string) => void;
+  onNight?: (section?: NightSection) => void;
+  onNightAction: (id: string) => void;
   onMore: (category?: LifeActivityCategory) => void;
   onEndPregnancy: () => void;
   onCareer: () => void;
   onJustice: () => void;
   onGuidance: (destination: GuidanceDestination) => void;
 };
-export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision, onAction, onReplay, onAlbum, onMemorial, onFamilyLetter, onMore, onEndPregnancy, onCareer, onJustice, onGuidance}: Props) {
+export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision, onAction, onReplay, onAlbum, onMemorial, onFamilyLetter, onNight, onNightAction, onMore, onEndPregnancy, onCareer, onJustice, onGuidance}: Props) {
   const actions = getActions(s);
   const health = healthCareStatus(s);
   const sexualHealth = sexualHealthFollowUp(s);
@@ -70,6 +74,7 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDec
     </div>}
     <LifeTimeline s={s} l={l} onCityDecision={onCityDecision} onWeddingDecision={onWeddingDecision} onChildhoodDecision={onChildhoodDecision} onFamilyDecision={onFamilyDecision}
       currentNotice={<>
+        {onNight && <NightJournal life={s} l={l} onOpen={onNight} onSelect={onNightAction}/>}
         {sexualHealth && <div className="journal-health-alert journal-family-alert" data-guidance="sexual-health">
           <span><strong>{sexualHealth.title[l]}</strong><small>{sexualHealth.detail[l]}</small></span>
           <button type="button" className="secondary-button" onClick={() => onMore("hospital")}>

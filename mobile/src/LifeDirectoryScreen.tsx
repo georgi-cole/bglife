@@ -63,7 +63,7 @@ export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Scree
           onPress={() => navigation.navigate("Activities", { category })} />)}
         {life.age >= 10 && <LifeMenuRow title={court?.[language] ?? t("Правосъдие", "Justice")} tone="gold"
           icon="justice" testID="open-justice" onPress={() => navigation.navigate("Justice")} />}
-        <LifeMenuRow title={t("След полунощ", "After Midnight")} tone="plum" icon="night"
+        <LifeMenuRow title={t("След полунощ", "After Midnight")} tone="plum" icon="night" testID="more-open-night"
           onPress={() => navigation.navigate("Premium", { id: "vampire" })} />
       </View>}
       <Text style={styles.section} accessibilityRole="header">{t("Игра", "Game")}</Text>

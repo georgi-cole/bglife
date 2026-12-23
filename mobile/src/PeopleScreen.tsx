@@ -11,12 +11,14 @@ import { deathCauses } from "../../src/mortality.ts";
 import { getPeople, type Person } from "../../src/peopleDirectory.ts";
 import { isContactId, personAvatarTraits, personCity, personName } from "../../src/peopleIdentity.ts";
 import { reconciliationStatus } from "../../src/reconciliation.ts";
+import { vampirePersonActions } from "../../src/premiumVampire.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
 import { activityAppearance } from "./activityAppearance";
 import { groupActivityOptions, useLifeActivity } from "./LifeActivitySheet";
 import { LifeIcon } from "./LifeIcon";
 import { LifeMenuRow } from "./LifeMenuRow";
+import { NightRow, useNightActivity } from "./NightLifeScreen";
 import { type Screens, useGame } from "./game";
 import { ageLabel, base, color as originalColor, darkGame, gameColor as color, town, translation } from "./ui";
 
@@ -80,6 +82,7 @@ export function PeopleScreen({ navigation }: NativeStackScreenProps<Screens, "Pe
 export function PersonScreen({ route }: NativeStackScreenProps<Screens, "Person">) {
   const { session: { life }, language } = useGame();
   const activity = useLifeActivity();
+  const nightActivity = useNightActivity();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const person = useMemo(() => getPeople(life, language).flatMap(group => group.people)
     .find(row => row.id === route.params.id), [life, language, route.params.id]);
@@ -89,6 +92,7 @@ export function PersonScreen({ route }: NativeStackScreenProps<Screens, "Person"
   const relationship = info?.relationship;
   const actions = life.finished || person.death ? [] : groupActivityOptions(getPersonActivities(life, person.id)
     .filter(option => (option.minAge ?? 0) <= life.age));
+  const nightActions = nightActivity.owned ? vampirePersonActions(life, life.premium?.vampire, person.id) : [];
   const finances = life.lifeSystems.family.partner === person.id ? marriageSummary(life) : null;
   const reconciliation = isContactId(person.id) ? reconciliationStatus(life, person.id) : null;
   const assets = life.lifeSystems.assets.transfers?.filter(transfer => transfer.recipient === person.id);
@@ -119,6 +123,11 @@ export function PersonScreen({ route }: NativeStackScreenProps<Screens, "Person"
           {reconciliation && <Text style={base.body}>{reconciliation[language]}</Text>}
         </View>}
       {activity.result && <Text style={styles.notice} accessibilityLiveRegion="polite" testID="person-result">{activity.result}</Text>}
+      {nightActions.length > 0 && <View style={styles.group}>
+        <Text style={styles.section} accessibilityRole="header">{t("След полунощ", "After Midnight")}</Text>
+        {nightActions.map(action => <NightRow key={action.id} label={action.label[language]} detail={action.disabled?.[language]}
+          testID={"premium-action-" + action.id} onPress={() => nightActivity.open(action.id)} />)}
+      </View>}
       {actions.length > 0 && <View style={styles.group}>
         <Text style={styles.section} accessibilityRole="header">{t("Действия", "Activities")}</Text>
         {actions.map(row => {
@@ -135,6 +144,7 @@ export function PersonScreen({ route }: NativeStackScreenProps<Screens, "Person"
       </View>}
     </ScrollView>
     {activity.sheet}
+    {nightActivity.sheet}
   </SafeAreaView>;
 }
 

@@ -13,11 +13,14 @@ import {pathCities} from "./pathCatalog.ts";
 import type {Language} from "./session.ts";
 import {LifePortrait} from "./AvatarPortrait.tsx";
 import {Icon,MenuTitle,ageLabel,copy,lifeName,money,town} from "./ui.tsx";
+import { NightOptions } from "./NightLifeScreen.tsx";
+import { nightActions, nightStatus } from "./nightLife.ts";
 
 type MenuControls = {onClose:()=>void;closeLabel:string;back?:boolean};
 
-export function Places({s,l,onHolidays,onMove,onVampire,focusJobs,...menu}: MenuControls & {
-  s: GameState; l: Language; onHolidays: () => void; onMove: (city: City) => void; onVampire?: () => void; focusJobs?: boolean;
+export function Places({s,l,onHolidays,onMove,onVampire,onNightAction,focusJobs,...menu}: MenuControls & {
+  s: GameState; l: Language; onHolidays: () => void; onMove: (city: City) => void; onVampire?: () => void;
+  onNightAction?: (id: string) => void; focusJobs?: boolean;
 }) {
   const [selected, setSelected] = useState(s.city);
   const profile = cities[selected];
@@ -30,6 +33,7 @@ export function Places({s,l,onHolidays,onMove,onVampire,focusJobs,...menu}: Menu
   const population = new Intl.NumberFormat(l === "bg" ? "bg-BG" : "en-GB").format(local.population);
   const populationYear = cityLifeSources.population.date.slice(0, 4);
   const atHome = s.city === selected;
+  const night = atHome && onNightAction ? nightStatus(s) : null;
   const blocked = moveBlocker(s, selected);
   const t = (bg: string, en: string) => copy(l, bg, en);
   return <>
@@ -62,6 +66,11 @@ export function Places({s,l,onHolidays,onMove,onVampire,focusJobs,...menu}: Menu
         </div>}
       </div>
     </article>
+    {night && onNightAction && <section className="night-context" aria-labelledby="places-night-heading">
+      <h2 id="places-night-heading">{t("След полунощ", "After Midnight")} · {night.site[l]}</h2>
+      {night.localRefuge && night.refuge && <p>{t("Твоето убежище", "Your refuge")} · {night.refuge[l]}</p>}
+      <NightOptions actions={nightActions(s, "places")} l={l} onSelect={onNightAction}/>
+    </section>}
     <details className="detail-card city-details" open>
       <summary><Icon name="places" size={17}/>{t("Места и местен живот","Places and local life")}</summary>
       <div className="city-details-body">

@@ -47,6 +47,9 @@ const paths = {
   live:"M5.5 5.5a9.2 9.2 0 0 0 0 13m13-13a9.2 9.2 0 0 1 0 13M8.5 8.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M12 12h.01",
   ring:"m8 5 2-2h4l2 2-4 4Zm4 16a6 6 0 1 1 0-12 6 6 0 0 1 0 12Z",
   sun:"M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z",
+  moon:"M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z",
+  drop:"M12 2c1.6 3.1 6.5 8 6.5 12.5a6.5 6.5 0 1 1-13 0C5.5 10 10.4 5.1 12 2Z",
+  letter:"M3 5h18v14H3zM3 6l9 7 9-7",
 };
 export type IconName = keyof typeof paths;
 export function Icon({ name, size=20 }: { name: IconName; size?:number }) {

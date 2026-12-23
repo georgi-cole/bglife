@@ -1,6 +1,7 @@
 import { relativesOf } from "./birthFamily.ts";
 import { cities, type City } from "./cities.ts";
 import type { GameState, Text } from "./engine.ts";
+import type { StatDelta } from "./lifeStats.ts";
 import { lifeDraw, type Death } from "./mortality.ts";
 import { isKnownPerson, personAge, personCity, personName, personRelationship, personSeed, storyPeople, type PeopleId } from "./peopleIdentity.ts";
 import type { PremiumAction, PremiumAgendaEvent, PremiumUpdate, PremiumView, PremiumYear } from "./premiumModel.ts";
@@ -97,6 +98,39 @@ function willUseReserve(state: VampireState): boolean {
 
 function naturalHunger(state: VampireState): number {
   return clamp(state.hunger + 18 - (willUseReserve(state) ? 29 : 0));
+}
+
+export function vampireNightContext(life: GameState, state: VampireState) {
+  const site = currentSite(life, state);
+  const refuge = state.night?.refugeSite ?? state.refuge;
+  return {
+    site: siteName(site),
+    refuge: refuge ? nightHub(refuge)?.refuge ?? siteName(refuge) : null,
+    localRefuge: hasRefuge(life, state),
+    interrupted: Boolean(state.night && nightSupplyInterrupted(site, life.age)),
+    hungerNextYear: naturalHunger(state),
+    consumesRation: willUseReserve(state),
+  };
+}
+
+export function vampireYearImpact(life: GameState, state: VampireState): { stats: StatDelta; notes: Text[] } {
+  const hunger = naturalHunger(state);
+  const strained = hunger >= 64;
+  const exposed = state.exposure >= 65 && state.usedAt["public.prepare"] !== life.age;
+  const stats: StatDelta = {};
+  const notes: Text[] = [];
+  if (strained) {
+    stats.health = hunger >= 82 ? -8 : -4;
+    stats.joy = hunger >= 82 ? -5 : -2;
+    notes.push(t("Кръвният глад ми отне сили и се отрази на здравето и настроението ми.",
+      "Blood hunger drained me and affected my health and mood."));
+  }
+  if (exposed) {
+    stats.influence = -3;
+    notes.push(t("Слуховете за нощния ми живот стигнаха до хората, с които се виждам през деня. Влиянието ми спадна.",
+      "Rumours about my nights reached the people I see during the day. My influence fell."));
+  }
+  return { stats, notes };
 }
 
 export function vampireDeath(life: GameState, state: VampireState): Death | null {
@@ -320,8 +354,8 @@ function generalActions(life: GameState, state: VampireState): PremiumAction[] {
 
   if (state.night) {
     if (state.exposure >= 47) actions.push(action("public.prepare", t("Приготви се за публична поява", "Prepare for a public appearance"),
-      t("Използваш 7 сила, за да защитиш тайната си при премиера или нашумяла публикация през тази година.",
-        "Spend 7 power to protect your secret during a premiere or a breakout post this year."),
+      t("Използваш 7 сила. През тази година слуховете няма да намалят влиянието ти и ще оставиш по-малко следи при премиера или нашумяла публикация.",
+        "Spend 7 strength. Rumours won’t reduce your influence this year, and you’ll leave fewer traces after a premiere or a breakout post."),
       once("public.prepare") ?? (state.resolve < 7 ? t("Нужни са 7 сила.", "You need 7 power.") : undefined)));
     if (life.city === "burgas") actions.push(site === "sozopol"
       ? action("travel.burgas", t("Върни се в Бургас", "Return to Burgas"), undefined, state.ritual || state.confrontation ? pendingNote : undefined)
@@ -637,6 +671,34 @@ function loreResult(life: GameState): Text {
   }
 }
 
+const routineScenes = {
+  buy: [
+    t("Куриерът позна знака от Обета. Остави охладената дажба до прозореца, преди да се съмне.", "The courier recognised the oath mark and left a chilled ration by the window before dawn."),
+    t("Взе запечатана дажба от нощния доставчик и я прибра за следващия глад.", "You collected a sealed ration from the night supplier and put it away for your next spell of hunger."),
+    t("След последния автобус доставчикът отвори задната врата. Цената не се беше променила. Дажбата вече е в запаса ти.", "After the last bus the supplier opened the back door. The price hadn’t changed. The ration is now in your reserve."),
+  ],
+  trade: [
+    t("Нощният доставчик те помоли да разчетеш знак по кутия с писма. Това ти отне част от силата, но той спази уговорката за дажбата.", "The night supplier asked you to read a mark on a box of letters. It cost you some strength, but they kept their promise about the ration."),
+    t("Задържа сянката край прага, докато доставчикът пренесе чуплива реликва. В замяна остави дажба, без да ти поиска пари.", "You held the shadow in place while the supplier carried a fragile relic across the threshold. In return they left a ration and asked for no money."),
+    t("Доставчикът прие малко от твоята сила в замяна на синтетична дажба. Прибра я за по-тежка нощ.", "The supplier accepted some of your strength in exchange for a synthetic ration. You put it away for a harder night."),
+  ],
+  drink: [
+    t("Отвори една от запечатаните дажби. Когато часовникът удари отново, гладът вече беше отстъпил.", "You opened one of the sealed rations. By the next strike of the clock, the hunger had eased."),
+    t("Синтетичната дажба имаше вкус на студено желязо. След нея най-после можеше да мислиш за нещо различно от глад.", "The synthetic ration tasted of cold iron. Afterwards you could finally think about something other than hunger."),
+    t("Използва една дажба от запаса. Гладът отслабна, без да се налага да търсиш дарител.", "You used a ration from your reserve. Your hunger eased without having to approach a donor."),
+  ],
+  "lay-low": [
+    t("В квартала няколко вечери не чуха нищо необичайно. Свикнаха пак да говорят за теча от горния етаж.", "The neighbourhood heard nothing unusual for several evenings. People went back to talking about the upstairs leak."),
+    t("Остави нощта да отмине тихо. На сутринта случката, която всички обсъждаха, беше нечия счупена антена.", "You let the night pass quietly. By morning the only story going round was about someone’s broken aerial."),
+    t("За известно време около теб не се появиха нови слухове. Следата избледня.", "For a while, no new rumours spread about you. Your trail faded."),
+  ],
+} as const;
+
+function nightRoutine(life: GameState, action: keyof typeof routineScenes): Text {
+  const scenes = routineScenes[action];
+  return scenes[(life.seed + life.age) % scenes.length];
+}
+
 export function applyVampire(life: GameState, state: VampireState | undefined, id: string, _input?: string,
   rules: 1 | 2 = 1): PremiumUpdate<VampireState> | null {
   if (life.finished || !id.startsWith("vampire.")) return null;
@@ -664,15 +726,15 @@ export function applyVampire(life: GameState, state: VampireState | undefined, i
 
   switch (key) {
     case "buy": return { state: { ...used(key), reserve: state.reserve + 1 }, cashDelta: -supplyPrice(site),
-      text: t("Синтетична дажба влезе в запаса ти.", "A synthetic ration went into your reserve.") };
+      text: nightRoutine(life, key) };
     case "trade": return { state: { ...used(key), reserve: state.reserve + 1, resolve: state.resolve - 10 },
-      text: t("Изпълни услуга за нощен доставчик и получи синтетична дажба.", "You did a favour for a night supplier and received a synthetic ration.") };
+      text: nightRoutine(life, key) };
     case "drink": return { state: { ...used(key), reserve: state.reserve - 1, hunger: clamp(state.hunger - 38) },
-      text: t("Използва синтетична дажба и гладът отстъпи.", "You used a synthetic ration and the hunger eased.") };
+      text: nightRoutine(life, key) };
     case "refuge": return { state: patchNight({ ...used(key), refuge: life.city }, { refugeSite: site }), cashDelta: -(hub?.price ?? 18_000),
       text: hub?.benefit ?? t("Подготви местно убежище. Там следите се губят по-лесно.", "You set up a local refuge. Your trail is easier to lose there.") };
     case "lay-low": return { state: trail(life, used(key), hasRefuge(life, state) ? (state.night && site === "vidin" ? -30 : -23) : -12),
-      text: t("За известно време около теб не се появиха нови слухове.", "For a while, no new rumours spread about you.") };
+      text: nightRoutine(life, key) };
     case "keeper":
     case "lore": {
       const visited = { ...used(key), resolve: clamp(state.resolve + 8),

@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { getAvatarStage, type AvatarLook } from "../../src/avatar.ts";
 import type { GameState } from "../../src/engine.ts";
 import type { Language } from "../../src/sessionCodec.ts";
+import { isAwakenedVampire } from "../../src/premiumVampire.ts";
 import { Avatar } from "./Avatar";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
 import { ageLabel, color, lifeName, money, town, translation } from "./ui";
@@ -28,7 +29,8 @@ export function JournalProfile({ life, language, look, archived, onAppearance }:
   const portrait = <View style={[styles.portrait, life.premium?.vip?.frame && styles.vipFrame]}>
     <Avatar look={look} size={darkJournal ? 37 : 48} />
   </View>;
-  return <View style={[styles.banner, life.premium?.vip?.theme && styles.vipTheme]}>
+  const night = isAwakenedVampire(life.premium?.vampire);
+  return <View style={[styles.banner, life.premium?.vip?.theme && styles.vipTheme, night && styles.nightBanner]}>
     <View style={styles.bannerInner}>
       <View style={styles.identity}>
         {onAppearance ? <Pressable onPress={onAppearance} accessibilityRole="button"
@@ -42,6 +44,7 @@ export function JournalProfile({ life, language, look, archived, onAppearance }:
             <Text testID="current-age" accessibilityLiveRegion="polite" style={styles.profileDetail}>{ageLabel(life.age, language)}</Text>
             <Text style={styles.profileDetail}>· {city}</Text>
           </View>
+          {night && <Text style={styles.nightIdentity}>{translation(language, "Кръволак", "Kravolak")}</Text>}
           {archived && <Text style={styles.profileDetail}>{translation(language, "От албума", "From the album")} · {stage}</Text>}
         </View>
         <Text style={styles.wallet} accessibilityLabel={translation(language, "Наличност", "Balance") + " " + money(life.cash, language)}>
@@ -95,6 +98,8 @@ export function JournalDock({ items }: { items: DockItem[] }) {
 }
 
 const styles = StyleSheet.create({
+  nightBanner: { backgroundColor: "#372539" },
+  nightIdentity: { color: "#F1BDD7", fontSize: 12, fontWeight: "700" },
   banner: { backgroundColor: journalColor.banner, borderBottomWidth: 1, borderColor: darkJournal ? journalColor.rule : "#4D695B" },
   bannerInner: { width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: darkJournal ? 13 : 15,
     paddingVertical: darkJournal ? 4 : 11, gap: 10 },
