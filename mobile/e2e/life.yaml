@@ -1,5 +1,14 @@
 appId: ${APP_ID}
 ---
+# The Android emulator can display this system dialog over the running game.
+- runFlow:
+    when:
+      visible:
+        id: android:id/alertTitle
+        text: "^Pixel Launcher isn't responding$"
+    commands:
+      - tapOn:
+          id: android:id/aerr_close
 - scrollUntilVisible:
     element:
       id: open-store

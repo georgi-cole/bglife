@@ -30,4 +30,6 @@ appId: ${APP_ID}
     id: family-previous-generation
 - tapOn:
     id: family-previous-generation
-- assertVisible: 'Лора Иванова'
+- assertVisible:
+    id: family-member-self
+    text: '^Лора Иванова, Ти, Край на живота$'
