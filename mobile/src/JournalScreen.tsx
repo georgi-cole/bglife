@@ -37,6 +37,7 @@ import { healthCareStatus } from "../../src/lifeHealth.ts";
 import { openGuidance } from "./guidanceNavigation";
 import { adoptionOfferFor } from "./adoptionOffer";
 import { LifeEpilogue } from "./LifeEpilogue";
+import { memorialColor } from "./DeathMemorial";
 
 type Year = { age: number; entries: Memory[]; balance: number };
 
@@ -287,7 +288,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const look = useMemo(() => life ? getLifeAvatarLook(life) : null, [life]);
   const list = useRef<FlatList<Year>>(null);
   const [explicitPrompt, setExplicitPrompt] = useState<string | null>(null);
-  const [readingFinishedJournal, setReadingFinishedJournal] = useState(false);
+  const [readingFinishedLife, setReadingFinishedLife] = useState<GameState | null>(null);
   const [confirmPregnancyEnd, setConfirmPregnancyEnd] = useState(false);
   const [decisionReceipt, setDecisionReceipt] = useState<{ decision: JournalDecision; entry: Memory } | null>(null);
   const [submittedDecision, setSubmittedDecision] = useState<JournalDecision | null>(null);
@@ -297,7 +298,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   if (!life || !look) return <View style={journal.page} />;
 
   const age = life.age;
-  const showEpilogue = darkJournal && life.finished && !readingFinishedJournal;
+  const showEpilogue = darkJournal && life.finished && readingFinishedLife !== life;
+  const showMemorial = showEpilogue && Boolean(life.death);
   const health = !archived && !life.finished ? healthCareStatus(life) : null;
   const { naming: birth, notice } = life.lifeSystems.reproduction;
   const turn = pregnancyTurnLabel(life);
@@ -306,11 +308,11 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const maternity = maternityStatus(life);
   const court = hasCourtDecision(life);
   const confined = inCustody(life);
-  const showDecision = !archived && focused && !birth && !notice && !court && !confined && !decisionReceipt && !submittedDecision;
+  const showDecision = !archived && focused && !life.finished && !birth && !notice && !court && !confined && !decisionReceipt && !submittedDecision;
   const { workDecision, decision, explicit } = showDecision
     ? journalPrompt(life, explicitPrompt)
     : { workDecision: null, decision: null, explicit: false };
-  const openDecision = focused
+  const openDecision = focused && !life.finished
     ? decisionReceipt?.decision ?? submittedDecision ?? (workDecision ? careerJournalDecision(workDecision) : decision) : null;
   const dismissWork = workDecision?.dismiss;
   const decisionSoundKey = workDecision?.key ?? decision?.key
@@ -329,7 +331,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const adoptionOffer = !archived && !life.finished && adoptionOfferFor(life);
   const openAdoption = () => openGuidance(navigation, "adoption");
   const epilogue = life.finished ? <LifeEpilogue life={life} language={language}
-    onJournal={darkJournal ? () => setReadingFinishedJournal(true) : undefined}
+    onJournal={darkJournal ? () => setReadingFinishedLife(life) : undefined}
     onTree={() => navigation.navigate("FamilyTree", { archive })}
     onAlbum={archived ? undefined : () => navigation.navigate("Album")} /> : null;
 
@@ -362,7 +364,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
     const next = playYear(life, age);
     if (next === life) return;
     const changed = await changeLife(() => next);
-    if (!changed) return;
+    if (!changed || next.finished) return;
     void selectionAsync().catch(() => {});
     list.current?.scrollToOffset({ offset: 0, animated: false });
     const { naming, notice, pregnancy } = next.lifeSystems.reproduction;
@@ -374,9 +376,10 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   }
 
   return (
-    <SafeAreaView style={journal.page} edges={darkJournal ? [] : ["bottom"]} testID="journal-screen">
+    <SafeAreaView style={[journal.page, showMemorial && styles.memorialBackground]} edges={darkJournal ? [] : ["bottom"]} testID="journal-screen">
       {focused && (darkJournal || !archived) && <StatusBar barStyle="light-content" />}
-      <SafeAreaView edges={archived ? [] : ["top"]} style={life.premium?.vip?.theme ? styles.vipBanner : styles.banner}>
+      <SafeAreaView edges={archived ? [] : ["top"]}
+        style={showMemorial ? styles.memorialBackground : life.premium?.vip?.theme ? styles.vipBanner : styles.banner}>
         {!showEpilogue && <JournalProfile life={life} language={language} look={look} archived={archived}
           onAppearance={archived || life.finished ? undefined
             : () => navigation.navigate("Premium", { id: wardrobeProductFor(life.avatar?.presentation) })} />}
@@ -388,7 +391,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
           <Text style={styles.timelineHeadingText} accessibilityRole="header">{text.journal}</Text>
         </View>
         {life.finished && <Pressable style={({ pressed }) => [styles.epilogueLink, pressed && styles.pressed]}
-          testID="journal-epilogue" accessibilityRole="button" onPress={() => setReadingFinishedJournal(false)}>
+          testID="journal-epilogue" accessibilityRole="button" onPress={() => setReadingFinishedLife(null)}>
           <LifeIcon name="journal" size={14} tint={journalColor.accent} />
           <Text style={styles.timelineHeadingText}>{t("Епилог", "Epilogue")}</Text>
         </Pressable>}
@@ -431,7 +434,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
         )} />
       </>}
       {decisionSoundKey && <DecisionSound decisionKey={decisionSoundKey} life={life} explicit={explicit} />}
-      <SafeAreaView style={darkJournal && styles.footerBackground} edges={darkJournal ? ["bottom"] : []}>
+      <SafeAreaView style={showMemorial ? styles.memorialBackground : darkJournal && styles.footerBackground} edges={darkJournal ? ["bottom"] : []}>
         {!archived && (life.finished
           ? <View style={styles.finishedDock}><JournalButton label={text.newLife} onPress={() => navigation.replace("NewLife")} /></View>
           : <JournalDock items={[
@@ -443,7 +446,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
             { label: assetTitle[language], icon: "assets", testID: "assets", onPress: () => navigation.navigate("Assets") },
             { label: t("Още", "More"), icon: "more", testID: "open-more", onPress: () => navigation.navigate("More") },
           ]} />)}
-        {darkJournal && <JournalStats stats={life.stats} language={language} />}
+        {darkJournal && !showEpilogue && <JournalStats stats={life.stats} language={language} />}
       </SafeAreaView>
       {pregnancyPrompt && <GameSheet title={pregnancyPrompt.title[language]} icon="heart" tone="plum"
         saving={saving} closeLabel={t("Затвори", "Close")} onClose={notice?.kind === "test" ? undefined : proceedWithPregnancyNotice}>
@@ -486,6 +489,7 @@ const journal = StyleSheet.create({
 
 const styles = StyleSheet.create({
   banner: { backgroundColor: journalColor.banner },
+  memorialBackground: { backgroundColor: memorialColor.paper },
   footerBackground: { backgroundColor: "#1B1619" },
   primaryButton: { backgroundColor: journalColor.play },
   primaryLabel: { color: "#352024" },

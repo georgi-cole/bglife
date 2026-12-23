@@ -4,7 +4,9 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { promisify } from "node:util";
 import { defaultAvatar } from "../../src/avatar.ts";
-import { newProfileLife, playYear, startCareerLife } from "../../src/engine.ts";
+import { doLifeActivity, getEstate, newProfileLife, playYear, startCareerLife } from "../../src/engine.ts";
+import { lifeCue } from "../../src/gameAudio.ts";
+import { healthCareStatus } from "../../src/lifeHealth.ts";
 import { serialize } from "../../src/sessionCodec.ts";
 
 const [simulator, appId, maestro, firstLaunch] = process.argv.slice(2);
@@ -44,15 +46,38 @@ for (let year = 0; year < 7; year++) pupil = playYear(pupil);
 const school = pupil.path?.school;
 if (pupil.age !== 7 || school?.grade !== 1 || school.enrolled) throw new Error("Expected a life ready for first grade");
 
-// Load the admission fixture after the fresh-install and save/resume checks.
-await run("xcrun", ["simctl", "terminate", simulator, appId]);
-const { stdout: data } = await run("xcrun", ["simctl", "get_app_container", simulator, appId, "data"]);
-const db = new DatabaseSync(join(data.trim(), "Documents", "SQLite", "bglife.db"));
-try {
-  db.prepare("UPDATE game SET current_save = ?, previous_save = NULL, language = 'bg' WHERE id = 1")
-    .run(serialize({ life: pupil, album: [] }));
-} finally {
-  db.close();
+async function loadFixture(life) {
+  await run("xcrun", ["simctl", "terminate", simulator, appId]);
+  const { stdout: data } = await run("xcrun", ["simctl", "get_app_container", simulator, appId, "data"]);
+  const db = new DatabaseSync(join(data.trim(), "Documents", "SQLite", "bglife.db"));
+  try {
+    db.prepare("UPDATE game SET current_save = ?, previous_save = NULL, language = 'bg' WHERE id = 1")
+      .run(serialize({ life, album: [] }));
+  } finally {
+    db.close();
+  }
+  await run("xcrun", ["simctl", "launch", simulator, appId], { timeout: 110_000 });
 }
-await run("xcrun", ["simctl", "launch", simulator, appId], { timeout: 110_000 });
+
+await loadFixture(pupil);
 await testFlow("e2e/ios-school.yaml", ["-e", "SCHOOL_ID=" + school.schoolId]);
+
+let elder = startCareerLife(newProfileLife({
+  seed: 2, city: "sofia", avatar: defaultAvatar, presentation: "female",
+  profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null },
+}));
+while (elder.age < 60 && !elder.finished) {
+  if (elder.age === 20) elder = doLifeActivity(doLifeActivity(elder, "legacy.add.friend"), "legacy.prepare");
+  if (healthCareStatus(elder)?.urgent) elder = doLifeActivity(elder, "hospital.emergency");
+  const next = playYear(elder);
+  if (next.age !== elder.age + 1) throw new Error("Expected the memorial fixture to reach age 60");
+  elder = next;
+}
+if (healthCareStatus(elder)?.urgent) elder = doLifeActivity(elder, "hospital.emergency");
+const death = playYear(elder);
+if (!death.death || lifeCue(elder, death) !== "death" ||
+  !getEstate(death).shares.some(share => share.heir === "friend" && share.amount > 0)) {
+  throw new Error("Expected a death with a named heir and death cue");
+}
+await loadFixture(elder);
+await testFlow("e2e/ios-death.yaml");
