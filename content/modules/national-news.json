@@ -2,7 +2,14 @@
   "schemaVersion": 1,
   "id": "national-news",
   "kind": "national-news",
-  "latest": [],
+  "latest": [
+    {
+      "id": "new-library-room",
+      "category": "society",
+      "bg": "Градската библиотека отвори нова читалня.",
+      "en": "The city library opened a new reading room."
+    }
+  ],
   "archive": {
     "politics": [
       {
