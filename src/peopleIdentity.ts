@@ -122,6 +122,9 @@ export function personName(s: GameState, id: PeopleId): Text {
 }
 
 export function personAvatarTraits(s: GameState, id: PeopleId): AvatarTraits {
+  const inherited = isKin(id) ? s.succession?.relatives.find(person => person.id === id)?.avatar
+    : isChild(id) ? s.succession?.children[childIndex(id)]?.avatar : undefined;
+  if (inherited) return inherited;
   const gender=personGender(s,id);
   const presets=portraitPresets[gender];
   let number=personSeed(s.seed,id);

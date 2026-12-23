@@ -21,12 +21,28 @@ export function useNativeGameAudio(onHome: boolean, preferences: AudioPreference
   const active = useRef<AudioPlayer | null>(null);
   const request = useRef(0);
   const starting = useRef(false);
+  const audioMode = useRef(Promise.resolve());
+
+  const allowSoundInSilentMode = useCallback((playsInSilentMode: boolean) => {
+    audioMode.current = audioMode.current.then(() =>
+      setAudioModeAsync({ interruptionMode: "mixWithOthers", playsInSilentMode })).catch(() => {});
+    return audioMode.current;
+  }, []);
 
   useEffect(() => {
-    void setAudioModeAsync({ interruptionMode: "mixWithOthers", playsInSilentMode: false }).catch(() => {});
+    void allowSoundInSilentMode(false);
     const subscription = AppState.addEventListener("change", state => setForeground(state === "active"));
     return () => subscription.remove();
-  }, []);
+  }, [allowSoundInSilentMode]);
+
+  useEffect(() => {
+    const subscription = death.addListener("playbackStatusUpdate", status => {
+      if (!status.didJustFinish || active.current !== death || starting.current) return;
+      active.current = null;
+      void allowSoundInSilentMode(false);
+    });
+    return () => subscription.remove();
+  }, [allowSoundInSilentMode, death]);
 
   useEffect(() => {
     if (!onHome || !preferences.music || !foreground) return;
@@ -39,24 +55,33 @@ export function useNativeGameAudio(onHome: boolean, preferences: AudioPreference
   useEffect(() => {
     if (preferences.effects && foreground) return;
     request.current++;
+    if (active.current === death) void allowSoundInSilentMode(false);
     active.current?.pause();
     active.current = null;
     starting.current = false;
-  }, [foreground, preferences.effects]);
+  }, [allowSoundInSilentMode, death, foreground, preferences.effects]);
 
   return useCallback((cue: GameCue) => {
     if (!foreground || !preferences.effects) return;
     if (cue === "popup" && (starting.current || active.current?.playing)) return;
     const player = { popup, birth, death, milestone }[cue];
+    const wasDeath = active.current === death;
     active.current?.pause();
     active.current = player;
     const id = ++request.current;
     starting.current = true;
     player.volume = cueVolume[cue];
-    void player.seekTo(0).then(() => {
+    const ready = cue === "death" || wasDeath ? allowSoundInSilentMode(cue === "death") : audioMode.current;
+    void ready.then(() => {
+      if (id === request.current) return player.seekTo(0);
+    }).then(() => {
       if (id === request.current) player.play();
-    }).catch(() => {}).finally(() => {
+    }).catch(() => {
+      if (id !== request.current || player !== death) return;
+      active.current = null;
+      void allowSoundInSilentMode(false);
+    }).finally(() => {
       if (id === request.current) starting.current = false;
     });
-  }, [birth, death, foreground, milestone, popup, preferences.effects]);
+  }, [allowSoundInSilentMode, birth, death, foreground, milestone, popup, preferences.effects]);
 }

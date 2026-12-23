@@ -1,0 +1,41 @@
+appId: ${APP_ID}
+---
+- tapOn:
+    id: continue-life
+- assertVisible:
+    id: current-age
+    text: '60 г.'
+- tapOn:
+    id: advance-year
+- assertVisible:
+    id: death-memorial
+- assertVisible:
+    id: death-cause
+- assertNotVisible:
+    id: journal-stat-health
+- takeScreenshot: smoke-results/death-memorial
+- scrollUntilVisible:
+    element:
+      id: estate-heirs
+    direction: DOWN
+- assertVisible: 'Елица Петрова'
+- scrollUntilVisible:
+    element:
+      id: epilogue-journal
+    direction: DOWN
+- tapOn:
+    id: epilogue-journal
+- assertVisible:
+    id: journal-epilogue
+- tapOn:
+    id: journal-epilogue
+- assertVisible:
+    id: death-memorial
+- scrollUntilVisible:
+    element:
+      id: epilogue-family-tree
+    direction: DOWN
+- tapOn:
+    id: epilogue-family-tree
+- assertVisible:
+    id: family-tree-screen

@@ -94,7 +94,11 @@ export function JusticeScreen({ navigation }: NativeStackScreenProps<Screens, "J
     });
     if (!saved || !committed) return;
     clearSheet();
-    if (next.finished || next.lifeSystems.reproduction.naming || next.lifeSystems.reproduction.notice) {
+    if (next.finished) {
+      navigation.popTo("Journal");
+      return;
+    }
+    if (next.lifeSystems.reproduction.naming || next.lifeSystems.reproduction.notice) {
       navigation.goBack();
       return;
     }

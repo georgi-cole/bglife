@@ -16,7 +16,9 @@ export function familyTree(life: GameState) {
     id: relative.id, label: relativeLabel(relative), connection: familyConnection(life, relative),
   });
   const branches = (["maternal", "paternal"] as const).map(side => {
-    const parent = relatives.find(relative => relative.role === (side === "maternal" ? "mother" : "father"));
+    const role = side === "maternal" ? "mother" : "father";
+    const parent = relatives.find(relative => relative.id === "kin-" + role)
+      ?? relatives.find(relative => relative.role === role && relative.id !== (side === "maternal" ? "kin-father" : "kin-mother"));
     return {
       side, parent: parent && member(parent),
       elders: relatives.filter(relative => relative.id.startsWith("kin-" + side + "-grand")).map(member),
@@ -35,9 +37,10 @@ export function familyTree(life: GameState) {
     ];
     extended.push(...storyKin.filter(relative => isKnownPerson(life, relative.id)));
   }
+  const recordedPartner = relatives.find(relative => relative.id === "kin-heir-partner");
   const partner: FamilyMember | null = family.partner
     ? { id: family.partner, label: { bg: "Партньор", en: "Partner" } }
-    : null;
+    : recordedPartner ? member(recordedPartner) : null;
   const children: FamilyMember[] = family.childProfiles.map((child, index) => {
     const otherParent = child.otherParent && personName(life, child.otherParent);
     return {
@@ -77,7 +80,10 @@ export function familyChronicle(life: GameState): FamilyChronicleEntry[] {
     });
   }
   const foundingFamily = life.birthFamily;
-  if (foundingFamily) {
+  if (life.succession) {
+    const event = life.history.find(entry => entry.id === "inheritance-received");
+    if (event) entries.push({ ...event, people: [] });
+  } else if (foundingFamily) {
     const background = birthHouseholdStory(foundingFamily, life.seed);
     if (background) entries.push({
       id: "family-before-birth", age: null, title: { bg: "Как започна семейството", en: "How the family began" },
