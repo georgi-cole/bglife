@@ -9,7 +9,7 @@ import { pathAmount } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
 
 export type GuidanceDestination = "education" | "vacancies" | "workplace" | "hospital" | "journal" | "justice" | "adoption";
-type Guidance = { id: string; title: Text; detail: Text; destination: GuidanceDestination; blocksAdvance?: false };
+type Guidance = { id: string; title: Text; detail: Text; destination: GuidanceDestination };
 
 export function guidanceAction(destination: GuidanceDestination): Text {
   switch (destination) {
@@ -42,7 +42,7 @@ export function yearGuidance(life: GameState): Guidance[] {
   if (path?.university.student && !path.university.student.paused) {
     const { tuitionShortfall } = pathBudget(life, path);
     const unpaid = life.history.find(row => row.id === "tuition-" + (life.age - 1));
-    if (unpaid) entries.push({ id: "unpaid-tuition", destination: "education", title: unpaid.title, detail: unpaid.text, blocksAdvance: false });
+    if (unpaid) entries.push({ id: "unpaid-tuition", destination: "education", title: unpaid.title, detail: unpaid.text });
     if (tuitionShortfall) entries.push({ id: "tuition-shortfall", destination: "education", title: t("Не достигат средства за таксата", "Expected tuition shortfall"),
       detail: t(`Според текущия бюджет не достигат ${pathAmount(tuitionShortfall, "bg")}. И при издържана сесия курсът ще се повтори без платена такса.`,
         `Your current budget is ${pathAmount(tuitionShortfall, "en")} short. You’ll repeat the year if tuition goes unpaid, even if you pass the exams.`) });
@@ -85,17 +85,13 @@ function calendarDecision(life: GameState): Guidance | undefined {
   };
 }
 
-export function calendarBoundary(life: GameState): Guidance | undefined {
-  return calendarDecision(life) ?? yearGuidance(life).find(entry => entry.blocksAdvance !== false);
-}
-
 export function calendarGuidance(life: GameState) {
   const guidance = yearGuidance(life);
   const decision = calendarDecision(life);
   if (decision) guidance.unshift(decision);
   if (!life.finished) for (const review of scheduledHealthReviews(life)) guidance.push({
     id: "medical-review-scheduled-" + review.id, destination: "hospital", title: conditionLabel(review),
-    detail: t(`Контролен преглед на ${review.care.due} г.`, `Follow-up at age ${review.care.due}.`), blocksAdvance: false,
+    detail: t(`Контролен преглед на ${review.care.due} г.`, `Follow-up at age ${review.care.due}.`),
   });
   return guidance;
 }

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
 import {
-  advance, advanceToNextEvent, decodeSave, doAction, encodeSave, getCityOpportunity,
+  advance, decodeSave, doAction, encodeSave, getCityOpportunity,
   newProfileLife, playYear, skipDecision, startCareerLife,
 } from "../src/engine.ts";
 import { childhoodDecision, cityDecision, journalPrompt } from "../src/journalDecisions.ts";
@@ -40,7 +40,10 @@ const toAge = (initial, age) => {
   return life;
 };
 const child = () => {
-  const life = advanceToNextEvent(newborn(), 5);
+  let life = newborn();
+  while (life.age < 5 && !life.finished && !childhoodDecision(life)) {
+    life = toAge(life, life.age + 1);
+  }
   assert.ok(childhoodDecision(life));
   return life;
 };

@@ -5,7 +5,7 @@ import { defaultAvatar } from "../src/avatar.ts";
 import { cityIds } from "../src/cities.ts";
 import { cityPaths } from "../src/cityPaths.ts";
 import {
-  advanceToNextEvent, annualBudget, choose, continueLife, decodeSave, doAction, doLifeActivity, doPathAction, encodeSave, getActions, getChoices,
+  annualBudget, choose, continueLife, decodeSave, doAction, doLifeActivity, doPathAction, encodeSave, getActions, getChoices,
   getLifeActivities, movingCost, nameNewborns, newChapterLife, newLife, newProfileLife, playYear, startCareerLife,
 } from "../src/engine.ts";
 import { healthCoverage, pensionRequirements, recentInsuredMonths, serviceMonths, workView } from "../src/employment.ts";
@@ -174,7 +174,6 @@ test("a fixed-term job can cover tuition and qualify for unemployment when the c
   assert.equal(life.path.university.student.funding, "paid");
   assert.equal(pathBudget(life, life.path).tuitionPaid, false);
   assert.ok(yearGuidance(life).some(entry => entry.id === "tuition-shortfall"));
-  assert.strictEqual(advanceToNextEvent(life), life);
   const unableToPay = playYear(life);
   assert.equal(unableToPay.path.university.student.yearsPassed, 0);
   assert.ok(yearGuidance(unableToPay).some(entry => entry.id === "unpaid-tuition"));

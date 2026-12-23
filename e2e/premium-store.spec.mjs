@@ -181,7 +181,13 @@ test("the calendar opens a VIP origin decision at its deadline and records the r
   await page.getByTestId("open-agenda").tap();
   const agenda = page.getByTestId("premium-agenda");
   await expect(agenda.getByRole("heading", { name: "Поръчка от ателието" })).toBeVisible();
-  await page.getByTestId("agenda-advance").tap();
+  await expect(agenda.getByRole("button", { name: "До следващото важно събитие" })).toHaveCount(0);
+  await agenda.getByRole("button", { name: "Назад", exact: true }).tap();
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^20(?!\d)/);
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^21(?!\d)/);
+  await page.getByTestId("open-agenda").tap();
   await agenda.getByRole("button", { name: "Към решението" }).tap();
   await page.getByTestId("premium-action-vip.studio.first-order.accept").tap();
   await page.getByRole("button", { name: "Потвърди", exact: true }).tap();

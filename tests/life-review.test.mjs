@@ -4,13 +4,13 @@ import { defaultAvatar } from "../src/avatar.ts";
 import { relativesOf } from "../src/birthFamily.ts";
 import { cityIds } from "../src/cities.ts";
 import {
-  advanceToNextEvent, choose, decodeSave, doAction, doLifeActivity, encodeSave, getCityOpportunity,
+  choose, decodeSave, doAction, doLifeActivity, encodeSave, getCityOpportunity,
   getLifeActivities, newProfileLife, playYear, startCareerLife,
 } from "../src/engine.ts";
 import { cityDecision } from "../src/journalDecisions.ts";
 import { getCityEvent } from "../src/cityLife.ts";
 import { guestEvents } from "../src/guestEvents.ts";
-import { yearGuidance } from "../src/lifeGuidance.ts";
+import { calendarGuidance, yearGuidance } from "../src/lifeGuidance.ts";
 import { healthCareActivities } from "../src/lifeCare.ts";
 import { lifeRecap, nextLifeAmbition } from "../src/lifeRecap.ts";
 import { forkDecisionChoices, forkLifeAtCheckpoint } from "../src/premiumLives.ts";
@@ -48,12 +48,11 @@ test("the calendar exposes both enrollment windows before taking the automatic p
       for (let step = 0; step < 2 && before.lifeSystems.medicalIssue; step++) {
         before = doLifeActivity(before, healthCareActivities(before)[0].id);
       }
-      const opened = advanceToNextEvent(before);
+      const opened = playYear(before);
       assert.equal(opened.age, age + 1, city);
       assert.equal(opened.path.school.grade, grade, city);
       assert.equal(opened.path.school.enrolled, false, city);
       assert.ok(yearGuidance(opened).some(entry => entry.id === "school-enrollment"), city);
-      assert.equal(advanceToNextEvent(opened), opened, city);
       assert.equal(playYear(opened).path.school.enrolled, true, city);
       assert.deepEqual(decodeSave(encodeSave(opened)), opened, city);
     }
@@ -105,7 +104,7 @@ test("a guest choice is replayable and changes which later encounter can appear"
   }
   assert.ok(guest);
   assert.equal(cityDecision(guest).context.en, "Fictional guest encounter");
-  assert.equal(advanceToNextEvent(guest), guest);
+  assert.ok(calendarGuidance(guest).some(entry => entry.id === cityDecision(guest).id && entry.destination === "journal"));
   const [include, showcase] = getCityOpportunity(guest).options.map(choice => choice.option.id);
   const withSubstitutes = doAction(guest, include);
   const withShowcase = doAction(guest, showcase);

@@ -2,7 +2,7 @@ import { backupFilename, gameName } from "./brand.ts";
 import { PremiumAgendaScreen } from "./PremiumAgendaScreen.tsx";
 import React,{useCallback,useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from "react";
 import {createRoot} from "react-dom/client";
-import {advanceToNextEvent,choose,doAction,doJusticeAction,doLifeActivity,doPremiumAction,doMaternityReturn,doPregnancyAction,getPersonActivities,giveUp,nameNewborns,hasStartedLife,hasPendingStoryDecision,playYear,skipDecision,doPathAction,startCareerLife,type City,type GameState,type LifeActivityCategory,type LifeActivityOption,type Memory,type PregnancyAction} from "./engine.ts";
+import {choose,doAction,doJusticeAction,doLifeActivity,doPremiumAction,doMaternityReturn,doPregnancyAction,getPersonActivities,giveUp,nameNewborns,hasStartedLife,hasPendingStoryDecision,playYear,skipDecision,doPathAction,startCareerLife,type City,type GameState,type LifeActivityCategory,type LifeActivityOption,type Memory,type PregnancyAction} from "./engine.ts";
 import {Album,Places} from "./Views.tsx";
 import {Assets} from "./Assets.tsx";
 import {Career, type CareerPanel} from "./Career.tsx";
@@ -524,9 +524,6 @@ function App(){
         onStore={()=>openStore("home")} onLives={premiumPlaytest ? () => openPremium("vip", "home") : undefined} onGuide={()=>setDialog("guide")}>{toolbar}</HomeHub>:
        screen==="store"?<PremiumStore l={l} avatar={s.avatar} age={s.age} initialProduct={storeProduct} owned={premiumOwned} onPlay={id => openPremium(id, "store")} onClose={closeStore}/>:
        screen==="agenda"?<PremiumAgendaScreen life={s} l={l} onBack={()=>openJournal(live.current.life)}
-        onAdvance={()=>{const current=live.current; if(current.life!==s)return; const life=advanceToNextEvent(s); if(life===s)return;
-          commit({...current,life});trackWebGameEvent("year_advanced");
-          if(life.finished){trackWebGameEvent("life_ended");openJournal(life,true);}}}
         onGuidance={openGuidance}
         onOpen={(pack, action)=>pack ? openPremium(pack, "agenda", action) : openJournal(live.current.life)}/>:
        screen==="premium"?<PremiumGameplayScreen key={premiumProduct + "-" + s.seed + "-" + (session.vip?.active ?? 0)} product={premiumProduct} initialAction={premiumAction} session={session} l={l} playtest={premiumPlaytest}

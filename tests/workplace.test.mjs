@@ -1,7 +1,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { advanceToNextEvent, decodeSave, doPathAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doPathAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
 import { cityIds } from "../src/cities.ts";
 import { findJob, jobMatch, workView } from "../src/employment.ts";
 import { emptyJustice } from "../src/justiceState.ts";
@@ -266,7 +266,6 @@ test("permanent jobs in all 29 cities support two distinct promotion routes thro
 test("a fixed-term job lets you bank a sample before expiry and keeps it during the next job search", () => {
   let life = employed("sofia-warehouse");
   assert.ok(yearGuidance(life).some(entry => entry.id === "contract-deadline"));
-  assert.equal(advanceToNextEvent(life), life);
   const place = workplaceView(life);
   const sample = place.growth.actions.find(action => action.id.endsWith(".sample"));
   assert.ok(sample.blocked);
@@ -275,7 +274,6 @@ test("a fixed-term job lets you bank a sample before expiry and keeps it during 
   assert.equal(life.path.work.job, null);
   assert.equal(life.path.work.samples.logistics, true);
   assert.ok(yearGuidance(life).some(entry => entry.id === "contract-ended"));
-  assert.equal(advanceToNextEvent(life), life);
   assert.deepEqual(decodeSave(encodeSave(life)), life);
 });
 

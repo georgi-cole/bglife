@@ -1,19 +1,17 @@
 import { MenuTitle } from "./ui.tsx";
 import { premiumAgenda } from "./premiumGameplay.ts";
 import { calendarGuidance, guidanceAction, type GuidanceDestination } from "./lifeGuidance.ts";
-import { isAgendaUrgent } from "./premiumAgenda.ts";
 import type { GameState } from "./engine.ts";
 import type { GameplayPack } from "./premiumModel.ts";
 import type { Language } from "./sessionCodec.ts";
 
-export function PremiumAgendaScreen({ life, l, onBack, onAdvance, onOpen, onGuidance }: {
-  life: GameState; l: Language; onBack: () => void; onAdvance: () => void;
+export function PremiumAgendaScreen({ life, l, onBack, onOpen, onGuidance }: {
+  life: GameState; l: Language; onBack: () => void;
   onOpen: (pack?: GameplayPack, action?: string) => void;
   onGuidance: (destination: GuidanceDestination) => void;
 }) {
   const entries = premiumAgenda(life);
   const guidance = calendarGuidance(life);
-  const paused = guidance.some(entry => entry.blocksAdvance !== false) || entries.some(entry => !entry.heldBy && isAgendaUrgent(entry, life.age));
   const t = (bg: string, en: string) => l === "bg" ? bg : en;
   return <section className="premium-store premium-gameplay" data-testid="premium-agenda">
     <MenuTitle back onClose={onBack} closeLabel={t("Назад", "Back")}><h1>{t("Предстоящи", "Upcoming")}</h1></MenuTitle>
@@ -31,8 +29,5 @@ export function PremiumAgendaScreen({ life, l, onBack, onAdvance, onOpen, onGuid
       {entry.heldTitle ? <p>{t("Изчаква", "Waiting for")} · {entry.heldTitle[l]}</p>
         : <button type="button" className="secondary-button" onClick={() => onOpen(entry.pack, entry.action)}>{t("Към решението", "Open decision")}</button>}
     </section>)}
-    {!life.finished && <button type="button" className="primary-button" disabled={paused} data-testid="agenda-advance" onClick={onAdvance}>
-      {t("До следващото важно събитие", "Until the next important event")}
-    </button>}
   </section>;
 }

@@ -25,10 +25,9 @@ import { healthCareActivities, healthCareIds } from "./lifeCare.ts";
 import { recordContactDeath, settlePeople } from "./lifeLoss.ts";
 import { applyPremium, premiumAgenda, premiumView, savedPremiumRules, settlePremiumYear, type PremiumState } from "./premiumGameplay.ts";
 import { isPremiumProduct, type PremiumProduct, type PremiumRules } from "./premiumModel.ts";
-import { isAgendaUrgent } from "./premiumAgenda.ts";
 import { advancePoliticalCircle, type PoliticalCircle } from "./politicalConnections.ts";
 import { advancePoliticalOversight, choosePoliticalOfficeDecision, politicalOfficeDecision, startPoliticalOversight, type PoliticalOfficeState } from "./politicalOffice.ts";
-import { isAwakenedVampire, vampireDeath, vampireDeathText, vampireImportantEvent } from "./premiumVampire.ts";
+import { isAwakenedVampire, vampireDeath, vampireDeathText } from "./premiumVampire.ts";
 import { deathCauses, MAX_AGE, rollDeath, type Death } from "./mortality.ts";
 import { applySuccessionOrigin, parseSuccessionOrigin, type SuccessionOrigin } from "./successionOrigin.ts";
 import { actions, hasPendingStoryDecision, scenes } from "./story.ts";
@@ -41,7 +40,6 @@ import { billText, settleFinances } from "./lifeEconomy.ts";
 import { settleAssets } from "./lifeAssets.ts";
 import { settleWellbeing, storyStats } from "./lifeWellbeing.ts";
 import { closePathYear, pathBudget, relocatePath, resolvePathAction, startPath, type LifePath } from "./lifePath.ts";
-import { calendarBoundary } from "./lifeGuidance.ts";
 import { pathText } from "./pathCatalog.ts";
 import { getSpecialDecision, openSpecialYear } from "./specialCareers.ts";
 import { serviceMonths } from "./employment.ts";
@@ -324,22 +322,6 @@ export function playYear(s: GameState, expectedAge = s.age): GameState {
   if (!hasPendingStoryDecision(s)) return advance(s, expectedAge);
   const option = defaultPlayChoice(s);
   return option ? advance(choose(s, option.id, expectedAge), expectedAge) : s;
-}
-
-export function advanceToNextEvent(life: GameState, maximumYears = 10): GameState {
-  const stopAge = life.age + Math.max(0, Math.min(10, Math.floor(maximumYears)));
-  let next = life;
-  while (!next.finished && next.age < stopAge && !calendarBoundary(next)
-    && !premiumAgenda(next).some(event => !event.heldBy && isAgendaUrgent(event, next.age))) {
-    const year = advance(next, next.age);
-    if (year === next) break;
-    const discovered = inCustody(next) || hasCourtDecision(year)
-      || year.history.slice(next.history.length).some(entry => vampireImportantEvent(entry.id)
-        || entry.id.startsWith("family-drama-") || entry.id.startsWith("childhood."));
-    next = year;
-    if (discovered) break;
-  }
-  return next;
 }
 
 export function yearRecap(s: GameState, age: number) {

@@ -45,10 +45,6 @@ export function orderAgenda(events: readonly PremiumAgendaEvent[], age: number) 
   });
 }
 
-export function isAgendaUrgent(event: PremiumAgendaEvent, age: number): boolean {
-  return event.priority === "family" || event.priority === "immediate" || (event.priority === "deadline" && event.dueAge <= age);
-}
-
 export function agendaExpiries(life: GameState, events: readonly PremiumAgendaEvent[]): Memory[] {
   return orderAgenda(events, life.age).filter(row => row.pack && row.priority !== "optional" && row.dueAge === life.age).map(row => ({
     id: "agenda-expired-" + row.id, age: life.age, city: life.city, kind: "event", title: row.title, witnesses: [], cashDelta: 0,
