@@ -193,5 +193,6 @@ test("the calendar opens a VIP origin decision at its deadline and records the r
   await page.getByRole("button", { name: "Потвърди", exact: true }).tap();
   await expect(page.getByRole("status")).toContainText("Предаде поръчката навреме");
   await page.getByRole("button", { name: "Назад", exact: true }).tap();
-  await expect(agenda.getByText("Нямаш предстоящи решения.")).toBeVisible();
+  await expect(agenda.getByRole("heading", { name: "Поръчка от ателието" })).toHaveCount(0);
+  await expect(agenda.getByRole("button", { name: "Към бюджета" })).toBeVisible();
 });

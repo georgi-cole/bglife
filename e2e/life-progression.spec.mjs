@@ -50,9 +50,11 @@ test("the Bulgarian pet offer enrols your named dog and the next birthday confir
   await expect(offer.getByRole("heading", { name: "Още години с " + dog.name.bg })).toBeVisible();
   await offer.getByRole("button", { name: "Запиши " + dog.name.bg + " в програмата" }).tap();
   expect((await readLife(page)).lifeSystems.pets.companions[0].program).toBe("enrolled");
-  await expect(offer.getByRole("heading", { name: "Как ще покрия разходите?" })).toBeVisible();
-  await offer.getByRole("button", { name: "Уговори временни смени" }).tap();
   await expect(offer).toHaveCount(0);
+  await page.getByRole("button", { name: "Към бюджета", exact: true }).tap();
+  await page.getByRole("button", { name: "Уговори временни смени", exact: true }).tap();
+  await page.locator('[data-asset-confirm="budget.shifts"]').tap();
+  await page.getByRole("button", { name: "Към дневника", exact: true }).tap();
   await page.getByTestId("advance").tap();
   await expect(page.getByTestId("chapter-age")).toHaveText(/^28(?!\d)/);
   await expect(page.locator('[data-event-id="pets-extended-1"]')).toBeVisible();
