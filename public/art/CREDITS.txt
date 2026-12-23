@@ -19,3 +19,32 @@ An original Bulgarian classroom illustration created for Bulgarity using OpenAI 
 
 health-clinic.webp
 An original Bulgarian outpatient clinic illustration created for Bulgarity using OpenAI image generation, December 2026. Bundled locally in WebP format.
+
+BG History
+Map outline, provinces and hydrography from Natural Earth (public domain), https://www.naturalearthdata.com/. Cartographic styling for Bulgarity. Shaded relief from the Basemap data package, adapted with a new palette. Markers use a representative point for each entry.
+Ancient places: Pleiades contributors, Pleiades: A Gazetteer of Past Places, https://pleiades.stoa.org/, https://creativecommons.org/licenses/by/3.0/. Bulgarian and English summaries adapt feature types, place names and locations and link to the original records.
+Karst: Ognian Stoyanov, Cave Zoning in Bulgaria, https://ogistoyanov.com/projects/detailed-gis-on-caves-zoning-in-bulgaria-2, https://creativecommons.org/licenses/by/4.0/. Selected statistics from the Bulgarian Federation of Speleology cave register were ranked, summarised and linked to representative locations.
+Protected areas: Executive Environment Agency, https://pdbase.government.bg/zpo/bg/index.jsp, via the 2025 spatial snapshot at https://github.com/jordangis/Protected_areas_BG. Measured map areas are approximate. Natura 2000 records link to the European Environment Agency's site forms.
+
+Basemap relief licence
+
+Copyright (c) 2011 Jeffrey Whitaker
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

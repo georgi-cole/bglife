@@ -5,7 +5,7 @@ import { getPeopleActivityDefinitions, personVisitDefinition, remoteBranchLabels
 import { applyNewbornNames, familyPlayEnabled, settleReproductionYear, updateReproduction, type SurnameSource } from "./reproduction.ts";
 import { partnerAccountsYear, payPropertySettlement } from "./maritalFinances.ts";
 import { advanceFamilyDrama, familyDramaPrompt, startFamilyDrama } from "./familyDrama.ts";
-import { backgroundPregnancy } from "./lifeReproduction.ts";
+import { backgroundPregnancy, isIntimacyAction } from "./lifeReproduction.ts";
 import { advancePregnancy, dismissPregnancyNotice, resolvePregnancyCheck, startPregnancyPlay, terminatePregnancy } from "./pregnancyTimeline.ts";
 import { markAnniversaries, trackRelationship } from "./relationships.ts";
 import { markMaternityYear, maternityPay, onMaternityLeave, returnFromMaternity } from "./maternity.ts";
@@ -21,6 +21,7 @@ import { birthEntry, retirementEligible, yearlyMoment } from "./lifeEvents.ts";
 import { everydayEvents } from "./everydayEvents.ts";
 import { childhoodMoment, openChildhoodMoment } from "./childhoodEvents.ts";
 import { mortalityCondition, treatHealth } from "./lifeHealth.ts";
+import { heirPickerActivities } from "./inheritanceActivities.ts";
 import { healthCareActivities, healthCareIds } from "./lifeCare.ts";
 import { recordContactDeath, settlePeople } from "./lifeLoss.ts";
 import { applyPremium, premiumAgenda, premiumView, savedPremiumRules, settlePremiumYear, type PremiumState } from "./premiumGameplay.ts";
@@ -28,7 +29,7 @@ import { isPremiumProduct, type PremiumProduct, type PremiumRules } from "./prem
 import { isAgendaUrgent } from "./premiumAgenda.ts";
 import { advancePoliticalCircle, type PoliticalCircle } from "./politicalConnections.ts";
 import { advancePoliticalOversight, choosePoliticalOfficeDecision, politicalOfficeDecision, startPoliticalOversight, type PoliticalOfficeState } from "./politicalOffice.ts";
-import { isAwakenedVampire, vampireDeath, vampireDeathText, vampireImportantEvent } from "./premiumVampire.ts";
+import { isAwakenedVampire, vampireDeath, vampireDeathText, vampireImportantEvent, vampireYearImpact } from "./premiumVampire.ts";
 import { deathCauses, MAX_AGE, rollDeath, type Death } from "./mortality.ts";
 import { applySuccessionOrigin, parseSuccessionOrigin, type SuccessionOrigin } from "./successionOrigin.ts";
 import { actions, hasPendingStoryDecision, scenes } from "./story.ts";
@@ -99,11 +100,12 @@ const pregnancyActions = {
   "pregnancy-end": terminatePregnancy,
 };
 export type PregnancyAction = keyof typeof pregnancyActions;
+type LifeActionRules = { care?: 1; encounter?: 1 };
 export type Command =
   | { age: number; kind: "choice" | "skip-decision"; id: string }
-  | { age: number; kind: "action"; id: string; care?: 1 }
+  | ({ age: number; kind: "action"; id: string } & LifeActionRules)
   | { age: number; kind: "path"; id: string; criminalReview?: 1 }
-  | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; contactLives?: ContactRules; childhood?: 1; contentEvent?: ResolvedContentEvent | null; care?: 1 }
+  | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; contactLives?: ContactRules; childhood?: 1; contentEvent?: ResolvedContentEvent | null; care?: 1; nightLife?: 1 }
   | { age: number; kind: "end" | "maternity-return" | PregnancyAction }
   | { age: number; kind: "premium"; rules: PremiumRules; pack: PremiumProduct; id: string; input?: string }
   | { age: number; kind: "name-children"; names: string[]; surname: SurnameSource }
@@ -507,7 +509,7 @@ function applyEffect(s: GameState, effect?: Effect): GameState {
   };
 }
 
-function applyOption(s: GameState, kind: "choice" | "action", option: Option, title: Text, situation?: Text, medicalCare?: true): GameState {
+function applyOption(s: GameState, kind: "choice" | "action", option: Option, title: Text, situation?: Text, rules: LifeActionRules = {}): GameState {
   const result = applyEffect(s, option.effect);
   const stats = kind === "action" && isRepeatedOuting(s, option.id) ? s.stats
     : applyStats(storyStats(s, result, option, kind), talentBonus(s.profile?.talent, option.id));
@@ -516,7 +518,7 @@ function applyOption(s: GameState, kind: "choice" | "action", option: Option, ti
     age: s.age, city: result.city, kind, id: option.id, title, text: option.result,
     person: option.effect?.person, witnesses, cashDelta: result.cash - s.cash, statsDelta: statsChange(s.stats, stats),
     ...(situation && { decision: { choice: option.label, situation } }),
-    ...(medicalCare && { medicalCare }),
+    ...(rules.care && { medicalCare: true }),
   };
   if (result.city !== s.city) memory.movedTo = result.city;
   if (result.career !== s.career && !option.id.startsWith("move.") && !option.id.startsWith("life.work.")) memory.startedCareer = result.career;
@@ -525,7 +527,7 @@ function applyOption(s: GameState, kind: "choice" | "action", option: Option, ti
     choiceId: kind === "choice" ? option.id : s.choiceId,
     usedActions: kind === "action" ? [...s.usedActions, option.id] : s.usedActions,
     history: [...s.history, memory],
-    commands: [...s.commands, { age: s.age, kind, id: option.id, ...(medicalCare && { care: 1 }) }],
+    commands: [...s.commands, { age: s.age, kind, id: option.id, ...rules }],
   };
 }
 
@@ -573,7 +575,7 @@ export function doAction(s: GameState, actionId: string, expectedAge = s.age): G
   return applyAction(s, actionId, expectedAge);
 }
 
-function applyAction(s: GameState, actionId: string, expectedAge: number, replaying = false, care?: 1): GameState {
+function applyAction(s: GameState, actionId: string, expectedAge: number, replaying = false, rules: LifeActionRules = {}): GameState {
   if (s.age !== expectedAge || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
   if (actionId.startsWith("remote-content.")) return chooseRemoteContent(s, actionId);
   if (actionId.startsWith("childhood.")) {
@@ -598,7 +600,7 @@ function applyAction(s: GameState, actionId: string, expectedAge: number, replay
     return isCity(city) ? moveTo(s, city) : s;
   }
   const action = getActions(s).find((a) => a.id === actionId);
-  if (!action) return applyLifeActivity(s, actionId, expectedAge, replaying, care);
+  if (!action) return applyLifeActivity(s, actionId, expectedAge, replaying, rules);
   const result = applyOption(s, "action", action, action.label);
   if (action.id === retire.id) return { ...result, retirement: { age: s.age, payment: Math.round(baseBudget(s).pay * 0.67) } };
   if (action.id.startsWith("life.work.")) return { ...result, localJob: action.id.slice(10) as JobId };
@@ -616,7 +618,7 @@ export function getLifeActivities(s: GameState): LifeActivityOption[] {
     : [...healthCareActivities(s), ...activityDefinitions.filter(definition => !healthCareIds.has(definition.id))];
   const visible = definitions.filter(definition => !definition.contact && !definition.replayOnly && (definition.visible?.(s) ?? true));
   const resourceApplication = visible.some(definition => definition.id === "adoption.apply-resources");
-  return visible.filter(definition => definition.id !== "adoption.apply" || !resourceApplication)
+  return [...heirPickerActivities(s), ...visible].filter(definition => definition.id !== "adoption.apply" || !resourceApplication)
     .map(definition => lifeActivityOption(s, definition));
 }
 
@@ -649,10 +651,10 @@ export function doJusticeAction(s: GameState, id: string, expectedAge = s.age): 
   return { ...result, commands: [...s.commands, { age: s.age, kind: "justice", rules: 1, id }] };
 }
 
-function applyLifeActivity(s: GameState, id: string, expectedAge: number, replaying = false, care?: 1): GameState {
+function applyLifeActivity(s: GameState, id: string, expectedAge: number, replaying = false, rules: LifeActionRules = {}): GameState {
   if (s.age !== expectedAge) return s;
-  const useCareRules = s.lifespanStart !== null && healthCareIds.has(id) && (!replaying || care === 1);
-  if (care && !useCareRules) return s;
+  const useCareRules = s.lifespanStart !== null && healthCareIds.has(id) && (!replaying || rules.care === 1);
+  if (rules.care && !useCareRules) return s;
   const definition = useCareRules ? healthCareActivities(s).find(action => action.id === id)
     : getLifeActivityDefinition(id) ?? kinActivityById(s, id);
   if (!definition || (definition.replayOnly && !replaying)) return s;
@@ -662,7 +664,10 @@ function applyLifeActivity(s: GameState, id: string, expectedAge: number, replay
   const activity = lifeActivityOption(s, definition);
   if (activity.blocked) return s;
 
-  const resolution=definition.resolve?.(s);
+  // Only new encounters can introduce new consequences into a recorded life.
+  const encounter = replaying ? rules.encounter
+    : isIntimacyAction(id) && s.lifespanStart !== null && familyPlayEnabled(s) ? 1 : undefined;
+  const resolution=definition.resolve?.(s, encounter);
   const label=definition.historyTitle ?? (definition.branch ? {
     bg: definition.branch.label.bg+" · "+definition.label.bg,
     en: definition.branch.label.en+" · "+definition.label.en,
@@ -677,7 +682,8 @@ function applyLifeActivity(s: GameState, id: string, expectedAge: number, replay
       trust: resolution?.trust ?? definition.trust, person: definition.person,
     },
   };
-  const result = applyOption(s, "action", option, label, undefined, definition.medicalCare);
+  const result = applyOption(s, "action", option, label, undefined,
+    { ...(definition.medicalCare && { care: 1 }), ...(encounter && { encounter }) });
   const changedSystems = resolution?.lifeSystems ?? definition.update?.(s) ?? s.lifeSystems;
   const lifeSystems = trackRelationship(s, changedSystems, id);
   return { ...result, lifeSystems: definition.resolvesMedicalIssue ? treatHealth(lifeSystems, s.age) : lifeSystems };
@@ -793,14 +799,16 @@ function currency(amount: number, locale: keyof typeof formatters): string {
 export function advance(s: GameState, expectedAge = s.age): GameState {
   return advanceYear(s, expectedAge, s.path ? "draw" : undefined, s.path ? "draw" : undefined,
     s.lifespanStart !== null ? 2 : undefined, { childhood: true, care: s.lifespanStart !== null ? 1 : undefined,
-      contentEvent: s.lifespanStart !== null ? "draw" : undefined });
+      contentEvent: s.lifespanStart !== null ? "draw" : undefined, nightLife: isAwakenedVampire(s.premium?.vampire) ? 1 : undefined });
 }
+
+type YearFeatures = { childhood?: boolean; contentEvent?: ResolvedContentEvent | null | "draw"; care?: 1; nightLife?: 1 };
 
 function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRoll | null | "draw" | undefined,
   workResult?: string, contactLives?: ContactRules,
-  features: { childhood?: boolean; contentEvent?: ResolvedContentEvent | null | "draw"; care?: 1 } = {}): GameState {
-  const { childhood = false, contentEvent: contentResult, care } = features;
-  const next = advanceYearCore(s, expectedAge, cityResult, workResult, contactLives, childhood, care);
+  features: YearFeatures = {}): GameState {
+  const { contentEvent: contentResult } = features;
+  const next = advanceYearCore(s, expectedAge, cityResult, workResult, contactLives, features);
   if (next === s || contentResult === undefined) return next;
   const command = next.commands.at(-1);
   if (command?.kind !== "year" || next.commands.length !== s.commands.length + 1) return s;
@@ -822,7 +830,8 @@ function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRol
 }
 
 function advanceYearCore(s: GameState, expectedAge: number, cityResult: CityEventRoll | null | "draw" | undefined,
-  workResult?: string, contactLives?: ContactRules, withChildhood = false, care?: 1): GameState {
+  workResult: string | undefined, contactLives: ContactRules | undefined,
+  { childhood: withChildhood, care, nightLife }: YearFeatures): GameState {
   const { pregnancy, naming, notice } = s.lifeSystems.reproduction;
   if (s.finished || s.age !== expectedAge || hasCourtDecision(s) || hasPendingStoryDecision(s)
     || naming || notice || pregnancy?.gestation || politicalOfficeDecision(s)) return s;
@@ -845,7 +854,10 @@ function advanceYearCore(s: GameState, expectedAge: number, cityResult: CityEven
   if (drama) assetsYear.lifeSystems = { ...assetsYear.lifeSystems,
     familyDrama: { ...drama, settlementDue: finances.settlementDue,
       ...(finances.supportArrears || drama.supportArrears ? { supportArrears: finances.supportArrears } : {}) } };
-  const stats = pathFinances?.shortfall ? applyStats(wellbeing.stats, { joy: -3 }) : wellbeing.stats;
+  const daytimeStats = pathFinances?.shortfall ? applyStats(wellbeing.stats, { joy: -3 }) : wellbeing.stats;
+  const nightImpact = nightLife && !finished && isAwakenedVampire(vampire) ? vampireYearImpact(s, vampire) : null;
+  const stats = nightImpact ? applyStats(daytimeStats, nightImpact.stats) : daytimeStats;
+  if (nightImpact) notes.push(...nightImpact.notes);
   if (budget.obligations > 0) notes.unshift(billText(budget.obligations));
   const summary: Text = !confined && s.age < 19 && (!pathFinances || pathFinances.pay === pathFinances.pocket)
     ? budget.pay === 0
@@ -888,7 +900,7 @@ function advanceYearCore(s: GameState, expectedAge: number, cityResult: CityEven
     },
     cashDelta: budget.net, statsDelta: statsChange(s.stats, stats),
   };
-  const yearCommand: Extract<Command, { kind: "year" }> = { age: s.age, kind: "year", ...(care && { care }) };
+  const yearCommand: Extract<Command, { kind: "year" }> = { age: s.age, kind: "year", ...(care && { care }), ...(nightLife && { nightLife }) };
   let closed: GameState = {
     ...s, cash: s.cash + budget.net, stats, lifeSystems: assetsYear.lifeSystems, death, finished,
     serviceYears: pathYear ? Math.floor(serviceMonths(pathYear.path.work) / 12)
@@ -1081,6 +1093,9 @@ export function decodeSave(raw: string): GameState | null {
     for (const [index, c] of saved.commands.entries()) {
       if (!checkpoints(index) || !object(c) || c.age !== s.age || s.finished) return null;
       if ("care" in c && (c.care !== 1 || s.lifespanStart === null || (c.kind !== "year" && (c.kind !== "action" || typeof c.id !== "string" || !healthCareIds.has(c.id))))) return null;
+      if ("encounter" in c && (c.encounter !== 1 || c.kind !== "action" || typeof c.id !== "string" || !isIntimacyAction(c.id)
+        || s.lifespanStart === null || !familyPlayEnabled(s))) return null;
+      if ("nightLife" in c && (c.nightLife !== 1 || c.kind !== "year" || !isAwakenedVampire(s.premium?.vampire))) return null;
       const care = c.care === 1 ? 1 : undefined;
       let next: GameState;
       if (c.kind === "year") {
@@ -1103,7 +1118,7 @@ export function decodeSave(raw: string): GameState | null {
         }
         // Replay each feature only when recorded; old years must never draw either new kind of scene.
         next = advanceYear(s, s.age, cityResult, typeof c.workEvent === "string" ? c.workEvent : undefined,
-          contactRules, { childhood: c.childhood === 1, contentEvent: contentResult, care });
+          contactRules, { childhood: c.childhood === 1, contentEvent: contentResult, care, nightLife: c.nightLife === 1 ? 1 : undefined });
         const recorded = next.commands.at(-1);
         if (recorded?.kind !== "year" || (contactRules && recorded.contactLives !== contactRules)
           || (c.childhood === 1 && recorded.childhood !== 1)) return null;
@@ -1131,7 +1146,8 @@ export function decodeSave(raw: string): GameState | null {
         if (typeof c.id !== "string" || c.id.length > 100) return null;
         if (c.kind === "choice") next = choose(s, c.id, s.age);
         else if (c.kind === "skip-decision") next = skipDecision(s, c.id, s.age);
-        else if (c.kind === "action") next = applyAction(s, c.id, s.age, true, care);
+        else if (c.kind === "action") next = applyAction(s, c.id, s.age, true,
+          { ...(care && { care }), ...(c.encounter === 1 && { encounter: 1 }) });
         else if (c.kind === "path") {
           if ("criminalReview" in c && (c.criminalReview !== 1 || !/^public-office\.(bribe|procurement)\.accept$/.test(c.id))) return null;
           next = applyPathAction(s, c.id, s.age, c.criminalReview === 1, true);

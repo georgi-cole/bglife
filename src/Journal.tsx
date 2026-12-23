@@ -1,17 +1,23 @@
 import React from "react";
 import {healthCareStatus} from "./lifeHealth.ts";
-import {getActions, getEstate, lifeHeirLabel, type GameState, type LifeActivityCategory} from "./engine.ts";
+import {sexualHealthFollowUp} from "./lifeCare.ts";
+import {getActions, type GameState, type LifeActivityCategory} from "./engine.ts";
+import {LifeEpilogue} from "./LifeEpilogue.tsx";
 import {LifeTimeline} from "./LifeTimeline.tsx";
 import {guidanceAction, yearGuidance, type GuidanceDestination} from "./lifeGuidance.ts";
-import {lifeRecap} from "./lifeRecap.ts";
 import {justiceShortcut} from "./justice.ts";
 import {justiceTitle} from "./justiceState.ts";
 import {maternityStatus} from "./maternity.ts";
-import {endingCopy} from "./story.ts";
 import {adoptionStatus, pregnancyStatus} from "./reproduction.ts";
 import {canEndPregnancy} from "./pregnancyTimeline.ts";
+import {vampireFamilyLetter} from "./premiumVampire.ts";
+import {NightJournal} from "./NightLifeScreen.tsx";
+import {PremiumCareerJournal} from "./PremiumCareer.tsx";
+import type {PremiumCareerId} from "./premiumCareers.ts";
+import type {PremiumProduct} from "./premiumModel.ts";
+import type {NightSection} from "./nightLife.ts";
 import type {Language} from "./session.ts";
-import {Icon,ageLabel,copy,money,town} from "./ui.tsx";
+import {Icon,copy} from "./ui.tsx";
 
 type Props = {
   s: GameState;
@@ -23,18 +29,24 @@ type Props = {
   onAction: (id: string) => void;
   onReplay: () => void;
   onAlbum: () => void;
+  onMemorial: () => void;
+  onFamilyLetter: (action: string) => void;
+  onNight?: (section?: NightSection) => void;
+  onNightAction: (id: string) => void;
+  premiumOwned: readonly PremiumProduct[];
+  onOpenCareer: (pack: PremiumCareerId, id?: string) => void;
   onMore: (category?: LifeActivityCategory) => void;
   onEndPregnancy: () => void;
   onCareer: () => void;
   onJustice: () => void;
   onGuidance: (destination: GuidanceDestination) => void;
 };
-export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision, onAction, onReplay, onAlbum, onMore, onEndPregnancy, onCareer, onJustice, onGuidance}: Props) {
+export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision, onAction, onReplay, onAlbum, onMemorial, onFamilyLetter, onNight, onNightAction,
+  premiumOwned, onOpenCareer, onMore, onEndPregnancy, onCareer, onJustice, onGuidance}: Props) {
   const actions = getActions(s);
-  const ending = s.endReason === "chapter" ? endingCopy(s) : null;
   const health = healthCareStatus(s);
-  const estate = s.finished ? getEstate(s) : null;
-  const recap = s.finished ? lifeRecap(s) : null;
+  const sexualHealth = sexualHealthFollowUp(s);
+  const letter = vampireFamilyLetter(s);
   const pregnancy = s.finished ? null : pregnancyStatus(s);
   const maternity = maternityStatus(s);
   const adoptionOffer = !s.finished && s.lifeSystems.reproduction.adoption?.stage === "offer" ? adoptionStatus(s) : null;
@@ -67,42 +79,29 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDec
       <button className="secondary-button" onClick={()=>onMore("adoption")}>{copy(l,"Виж","View")}<Icon name="next" size={15}/></button>
     </div>}
     <LifeTimeline s={s} l={l} onCityDecision={onCityDecision} onWeddingDecision={onWeddingDecision} onChildhoodDecision={onChildhoodDecision} onFamilyDecision={onFamilyDecision}
-      currentNotice={yearGuidance(s).map(entry => <div className="journal-health-alert journal-family-alert" key={entry.id} data-guidance={entry.id}>
-        <span><strong>{entry.title[l]}</strong><small>{entry.detail[l]}</small></span>
-        <button className="secondary-button" onClick={() => onGuidance(entry.destination)}>{guidanceAction(entry.destination)[l]}<Icon name="next" size={15}/></button>
-      </div>)}>
-      {recap ? (
-        <section className="story-card ending-card" data-testid="life-recap">
-          <p className="section-kicker"><Icon name="album"/>{copy(l, "Епилог", "Epilogue")}</p>
-          <h4>{recap.name[l]}</h4>
-          <p className="story-body">{recap.summary[l]}</p>
-          {ending && <p className="story-body">{ending.body[l]}</p>}
-          {s.death && recap.end && <p className="story-body">{recap.end.text[l]}</p>}
-          {recap.moments.length > 0 && <ul className="ending-moments" role="list">
-            {recap.moments.map(moment => <li key={moment.age + "." + moment.id}>
-              <small>{ageLabel(moment.age, l)} · {town(moment.city, l)}</small>
-              <strong>{moment.title[l]}</strong>
-              <span>{moment.text[l]}</span>
-            </li>)}
-          </ul>}
-          {estate && estate.shares.length > 0 && <div className="estate-summary">
-            <h5>{copy(l, "Наследство", "Estate")}</h5>
-            {estate.shares.map(({heir, amount}) => <div className="stat-row" key={heir}><span>{lifeHeirLabel(s,heir)[l]}</span><b>{money(amount,l)}</b></div>)}
-          </div>}
-          {estate?.literaryRights && <div className="estate-summary">
-            <h5>{copy(l, "Наследени авторски права", "Inherited literary rights")}</h5>
-            {estate.literaryRights.map(work => <div className="stat-row" key={work.workId}>
-              <b>{work.title}</b>
-              <span>{work.shares.map(share => (share.heir === "estate" ? copy(l, "Наследство", "Estate")
-                : lifeHeirLabel(s, share.heir)[l]) + " " + Math.round(share.fraction * 100) + "%").join(" · ")}</span>
-            </div>)}
-          </div>}
-          <div className="ending-actions">
-            <button className="primary-button" onClick={onAlbum}>{copy(l, "Отвори албума", "Open your album")}<Icon name="right"/></button>
-            <button className="secondary-button" data-testid="replay" onClick={onReplay}>{copy(l, "Изживей друга история", "Play another life")}</button>
-          </div>
-        </section>
-      ) : actions.length > 0 && <details className="journal-actions" open={actions.some(action => action.id.startsWith("life.")) || undefined}>
+      currentNotice={<>
+        {onNight && <NightJournal life={s} l={l} onOpen={onNight} onSelect={onNightAction}/>}
+        <PremiumCareerJournal life={s} l={l} owned={premiumOwned} onOpen={onOpenCareer}/>
+        {sexualHealth && <div className="journal-health-alert journal-family-alert" data-guidance="sexual-health">
+          <span><strong>{sexualHealth.title[l]}</strong><small>{sexualHealth.detail[l]}</small></span>
+          <button type="button" className="secondary-button" onClick={() => onMore("hospital")}>
+            {copy(l, "Към болницата", "Open Hospital")}<Icon name="next" size={15}/>
+          </button>
+        </div>}
+        {letter && <div className="journal-health-alert journal-family-alert" data-guidance="family-letter" data-testid="family-letter">
+          <span><strong>{letter.title[l]}</strong><small>{letter.detail[l]}</small></span>
+          <button type="button" className="secondary-button" onClick={() => onFamilyLetter(letter.action)}>
+            {letter.button[l]}<Icon name="next" size={15}/>
+          </button>
+        </div>}
+        {yearGuidance(s).map(entry => <div className="journal-health-alert journal-family-alert" key={entry.id} data-guidance={entry.id}>
+          <span><strong>{entry.title[l]}</strong><small>{entry.detail[l]}</small></span>
+          <button className="secondary-button" onClick={() => onGuidance(entry.destination)}>{guidanceAction(entry.destination)[l]}<Icon name="next" size={15}/></button>
+        </div>)}
+      </>}>
+      {s.finished ? <LifeEpilogue life={s} l={l} onAlbum={onAlbum} onReplay={onReplay}
+        onMemorial={s.death ? onMemorial : undefined}/>
+      : actions.length > 0 && <details className="journal-actions" open={actions.some(action => action.id.startsWith("life.")) || undefined}>
         <summary><Icon name="journal" size={17}/>{copy(l, "Действия", "Activities")}<Icon name="down" size={15}/></summary>
         <div className="journal-action-list">
           {actions.map(action => <button type="button" key={action.id} data-action={action.id} onClick={() => onAction(action.id)}>{action.label[l]}<Icon name="next" size={14}/></button>)}

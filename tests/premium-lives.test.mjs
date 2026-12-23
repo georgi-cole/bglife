@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
 import { advance, doPremiumAction, encodeSave, giveUp, newLife, startCareerLife } from "../src/engine.ts";
-import { archiveLifeSlot, createLifeInSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, vipSlots } from "../src/premiumLives.ts";
+import { archiveLifeSlot, createLifeInSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, rewindLife, vipSlots } from "../src/premiumLives.ts";
 import { deserialize, restoreSession, serialize } from "../src/sessionCodec.ts";
 import { premiumView } from "../src/premiumGameplay.ts";
 
@@ -64,6 +64,39 @@ test("the oldest fork can return to birth without losing the established base co
   const branch = forkLifeAtBirthday(old, 0);
   assert.equal(branch.life.age, 0);
   assert.deepEqual(branch.life.avatar, old.life.avatar);
+});
+
+test("VIP rewind restores the previous birthday while keeping parked lives and the album", () => {
+  const birthday = onBirthday(35, 5);
+  const after = advance(doPremiumAction(birthday, "vip", "studio", ["vip"]));
+  assert.equal(after.age, 6);
+  assert.equal(after.premium.vip.origin, "studio");
+  const legacy = JSON.parse(encodeSave(after));
+  delete legacy.familyDramaFrom;
+  const loaded = deserialize(JSON.stringify({ version: 1, life: JSON.stringify(legacy), album: [] }));
+  assert.equal(loaded.life.lifeSystems.familyDrama.from, after.commands.length);
+  const session = { ...loaded, album: [start(10)], vip: { active: 0, parked: [null, start(11), start(12)] } };
+  assert.equal(rewindLife(session, ["vampire"]), session);
+  const rewound = rewindLife(session, ["vip"]);
+  assert.equal(rewound.life.age, 5);
+  assert.deepEqual(rewound.life.commands, birthday.commands);
+  assert.deepEqual(rewound.life.history, birthday.history);
+  assert.deepEqual(rewound.life.stats, birthday.stats);
+  assert.equal(rewound.life.cash, birthday.cash);
+  assert.equal(rewound.life.premium?.vip, undefined);
+  assert.equal(rewound.vip, session.vip);
+  assert.equal(rewound.album, session.album);
+  assert.equal(encodeSave(deserialize(serialize(rewound)).life), encodeSave(rewound.life));
+});
+
+test("VIP rewind can restore a life that ended in its first year", () => {
+  const birth = start(733, "sofia");
+  const death = advance(birth);
+  assert.equal(death.death?.age, 0);
+  const rewound = rewindLife({ life: death, album: [] }, ["vip"]);
+  assert.equal(rewound.life.finished, false);
+  assert.deepEqual(rewound.life.history, birth.history);
+  assert.equal(rewindLife(rewound, ["vip"]), rewound);
 });
 
 test("v1 imports still work, v2 round-trips both parked branches and rejects an invalid active slot", () => {

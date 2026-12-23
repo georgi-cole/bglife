@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseContentManifest } from "../src/content/manifest.ts";
 import { parseContentPack } from "../src/content/schema.ts";
+import { parseHistoryCatalogue } from "../src/content/historySchema.ts";
 import { parseModuleBundle } from "../src/content/moduleSchema.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -27,12 +28,17 @@ for (const descriptor of manifest.packs) {
     eventIds.add(event.id);
   }
 }
-if (manifest.modules) {
-  const raw = await readFile(path.join(output, manifest.modules.path));
+const catalogues = [
+  ["modules", manifest.modules, parseModuleBundle],
+  ["history", manifest.history, parseHistoryCatalogue],
+];
+for (const [directory, descriptor, parse] of catalogues) {
+  if (!descriptor) continue;
+  const raw = await readFile(path.join(output, descriptor.path));
   const text = raw.toString("utf8");
-  if (raw.length !== manifest.modules.bytes || !Buffer.from(text, "utf8").equals(raw)
-    || createHash("sha256").update(raw).digest("hex") !== manifest.modules.sha256 || !parseModuleBundle(JSON.parse(text))) {
-    throw new Error("Publication integrity check failed for module catalogues");
+  if (raw.length !== descriptor.bytes || !Buffer.from(text, "utf8").equals(raw)
+    || createHash("sha256").update(raw).digest("hex") !== descriptor.sha256 || !parse(JSON.parse(text))) {
+    throw new Error("Publication integrity check failed for " + directory);
   }
 }
 const git = (args, cwd = root) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
@@ -55,15 +61,16 @@ try {
   await mkdir(path.join(checkout, "packs"), { recursive: true });
   // Ignore obsolete local build files: only a previously published branch may supply historical packs.
   for (const descriptor of manifest.packs) await cp(path.join(output, descriptor.path), path.join(checkout, descriptor.path));
-  if (manifest.modules) {
-    await mkdir(path.join(checkout, "modules"), { recursive: true });
-    await cp(path.join(output, manifest.modules.path), path.join(checkout, manifest.modules.path));
+  for (const [directory, descriptor] of catalogues) {
+    if (!descriptor) continue;
+    await mkdir(path.join(checkout, directory), { recursive: true });
+    await cp(path.join(output, descriptor.path), path.join(checkout, descriptor.path));
   }
   await cp(path.join(output, "manifest.json"), path.join(checkout, "manifest.json"));
   await writeFile(path.join(checkout, "README.md"),
     `# Bulgarity published game content\n\nCatalogue: ${manifest.catalogVersion}\n\nSource: ${source}\n\n` +
     "Generated from reviewed content/ sources. Edit those on main and run Publish story content. " +
-    "The manifest points to story packs and module catalogues. Saved event snapshots preserve existing decisions. " +
+    "The manifest points to story packs, module catalogues and the BG History atlas. Saved event snapshots preserve existing decisions. " +
     "These files are never bundled in the mobile app.\n");
   git(["add", "--all"], checkout);
   if (!git(["diff", "--cached", "--name-only"], checkout)) console.log("Published catalogue is already current.");

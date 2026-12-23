@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
 import { cities, cityIds } from "../src/cities.ts";
-import { cityChoices, cityEvents, cityPlaces, cityWeatherDate, getCityEvent } from "../src/cityLife.ts";
+import { cityChoices, cityEventDate, cityEventMemory, cityEvents, cityPlaces, getCityEvent } from "../src/cityLife.ts";
 import { cityLifeData } from "../src/cityLifeData/index.ts";
+import { cityDecision } from "../src/journalDecisions.ts";
 import {
   decodeSave, doAction, encodeSave, getCityOpportunity, newLife, newProfileLife,
   playYear, skipDecision, startCareerLife,
@@ -168,10 +169,16 @@ test("passive journal entries create no city opportunity and replay exactly", ()
   assert.deepEqual(decodeSave(encodeSave(life)), life);
 });
 
-test("a snow day changes the route's choice and a fixed date displays with its day", () => {
+test("the journal keeps fixed dates and decisions show weather when it changes the route", () => {
   const dayTrip = getCityEvent("smolyan", "day-trip");
   assert.equal(cityChoices(dayTrip, { id: dayTrip.id, month: 1, weather: "clear" })[0].stats.health, 1);
-  assert.equal(cityChoices(dayTrip, { id: dayTrip.id, month: 1, weather: "snow" })[0].stats.health, undefined);
+  const snow = { id: dayTrip.id, month: 1, weather: "snow" };
+  assert.equal(cityChoices(dayTrip, snow)[0].stats.health, undefined);
+  const life = { ...startCareerLife(newLife(12, null, "smolyan")), age: 10 };
+  const prompt = cityDecision({ ...life, history: [cityEventMemory(life, snow)] });
+  assert.equal(prompt?.context?.bg, "Сняг");
+  assert.equal(prompt?.date, undefined);
   const fixed = { id: "occasion", month: 12, day: 6, weather: "rain" };
-  assert.match(cityWeatherDate(fixed, "bg"), /6 декември/);
+  assert.equal(cityEventDate(fixed)?.bg, "6 декември");
+  assert.equal(cityEventDate({ id: "life-preschool-puzzle", month: 9, weather: "clear" }), undefined);
 });

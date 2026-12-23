@@ -2,7 +2,7 @@ import { activityMoment } from "./activityMoments.ts";
 import { healthCareStatus } from "./lifeHealth.ts";
 import React, { useLayoutEffect, useRef, useState } from "react";
 import {
-  annualBudget, getEstate, getLifeActivities, hasPendingStoryDecision, lifeHeirLabel, lifePartnerLabel,
+  annualBudget, getEstate, getLifeActivities, hasPendingStoryDecision, lifePartnerLabel,
   type GameState, type LifeActivityCategory, type LifeActivityOption, type LifeStat, type Memory,
 } from "./engine.ts";
 import { marriageSummary } from "./maritalFinances.ts";
@@ -14,6 +14,9 @@ import type { Language } from "./session.ts";
 import { avatarTreatments, getAvatarStage, getAvatarTreatments } from "./avatar.ts";
 import { LifePortrait } from "./AvatarPortrait.tsx";
 import { Icon, MenuTitle, copy, lifeStatLabels, money, type IconName } from "./ui.tsx";
+import { ChoiceSheet } from "./ChoiceSheet.tsx";
+import { adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, showActivityInDirectory, singleDirectoryAction } from "./activityNavigation.ts";
+import { willStatus } from "./inheritanceActivities.ts";
 import "./more.css";
 
 const categories = [
@@ -32,8 +35,7 @@ const categories = [
 ] as const satisfies ReadonlyArray<{id: LifeActivityCategory; title: Record<Language, string>; clue: Record<Language, string>; path: string}>;
 
 type Category = typeof categories[number];
-const nestedParents = { fertility: "hospital", adoption: "family" } as const;
-const directory = categories.filter(item => !(item.id in nestedParents));
+const directory = categories.filter(item => item.id !== "fertility" && item.id !== "adoption");
 const statOrder = ["health", "looks", "joy", "brains", "influence"] as const satisfies readonly LifeStat[];
 
 export function StatsBars({ life, l }: { life: GameState; l: Language }) {
@@ -59,13 +61,15 @@ type MoreProps = {
   closeLabel: string;
   life: GameState;
   l: Language;
-  onActivity: (id: string) => void;
+  onActivity: (id: string) => Memory | undefined;
   onGiveUp: () => void;
   initialCategory?: LifeActivityCategory | null;
   animateEntry?: boolean;
   onJournal?: () => void;
+  onHospital?: () => void;
   onAlbum?: () => void;
   onPlaces?: () => void;
+  onNight?: () => void;
   onJustice: () => void;
   onCategoryBack?: () => void;
   categoryBackLabel: string;
@@ -77,7 +81,7 @@ function CategoryIcon({ category, size = 20 }: { category: Category; size?: numb
 }
 
 function CategoryStatus({ life, category, l }: { life: GameState; category: LifeActivityCategory; l: Language }) {
-  const { bank, family, legacy, pets, social } = life.lifeSystems;
+  const { bank, family, pets, social } = life.lifeSystems;
   const t = (bg: string, en: string) => copy(l, bg, en);
   let fields: { label: string; value: string | number }[];
 
@@ -124,11 +128,6 @@ function CategoryStatus({ life, category, l }: { life: GameState; category: Life
       if (pregnancy) fields.push({ label: t("Бременност","Pregnancy"), value: pregnancy[l] });
       break;
     }
-    case "adoption": {
-      const pending = adoptionStatus(life);
-      fields = [{ label: t("Кандидатура","Application"), value: pending?.[l] ?? t("Няма подадено заявление","No application submitted") }];
-      break;
-    }
     case "bank":
       fields = [
         { label: t("Сметка","Bank account"), value: bank.accountOpen ? money(bank.balance, l) : t("Няма сметка","No account") },
@@ -156,14 +155,8 @@ function CategoryStatus({ life, category, l }: { life: GameState; category: Life
       const estate = getEstate(life);
       fields = [
         { label: t("Нетно наследство","Net estate"), value: money(estate.net, l) },
-        { label: t("Завещание","Affairs"), value: legacy.prepared ? t("Уредено","Prepared") : t("Неуредено","Unprepared") },
+        { label: t("Завещание","Will"), value: willStatus(life)[l] },
       ];
-      if (estate.shares.length) fields.push(...estate.shares.map(({ heir, amount }) =>
-        ({ label: lifeHeirLabel(life, heir)[l], value: money(amount, l) })));
-      else if (legacy.heirs.length) fields.push({
-        label: t("Избрани наследници","Selected heirs"),
-        value: legacy.heirs.map(heir => lifeHeirLabel(life, heir)[l]).join(", "),
-      });
       break;
     }
     default:
@@ -174,17 +167,41 @@ function CategoryStatus({ life, category, l }: { life: GameState; category: Life
     <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
 }
 
-function ActivityFeedback({ feedback, seed, onJournal, l }: { feedback: Memory; seed: number; onJournal?: () => void; l: Language }) {
-  return <div className="activity-feedback">
-    <div role="status"><strong>{feedback.title[l]}</strong><p>{activityMoment(feedback, seed)?.[l] ?? feedback.text[l]}</p></div>
-    {onJournal && <button type="button" onClick={onJournal}>{copy(l, "Към дневника", "View in journal")}<Icon name="right" size={15} /></button>}
+function ActivityFeedback({ feedback, life, onJournal, onHospital, l }: {
+  feedback: Memory; life: GameState; onJournal?: () => void; onHospital?: () => void; l: Language;
+}) {
+  const t = (bg: string, en: string) => copy(l, bg, en);
+  const text = activityMoment(feedback, life.seed)?.[l] ?? feedback.text[l];
+  const statLabels = lifeStatLabels(l);
+  const deltas = statOrder.filter(stat => feedback.statsDelta?.[stat]);
+  const casual = feedback.id.startsWith("family.casual.");
+  const pregnancy = casual && life.lifeSystems.reproduction.notice?.kind === "test";
+  const clinic = casual && !pregnancy && life.lifeSystems.sexualHealth === "test";
+  const followUp = clinic && onHospital ? onHospital : onJournal;
+  return <div className="activity-feedback" data-testid="activity-outcome">
+    <div role="status" className="activity-outcome-copy">
+      {text.split("\n\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      {(feedback.cashDelta !== 0 || deltas.length > 0) && <div className="activity-outcome-changes">
+        {feedback.cashDelta !== 0 && <span data-positive={feedback.cashDelta > 0}>
+          <Icon name="wallet" size={14}/>{feedback.cashDelta > 0 ? "+" : "−"}{money(Math.abs(feedback.cashDelta), l)}
+        </span>}
+        {deltas.map(stat => {
+          const value = feedback.statsDelta?.[stat] ?? 0;
+          return <span key={stat} data-positive={value > 0}>{statLabels[stat]} {value > 0 ? "+" : "−"}{Math.abs(value)}</span>;
+        })}
+      </div>}
+    </div>
+    {followUp && <button type="button" onClick={followUp}>
+      {pregnancy ? t("Към теста за бременност", "Open the pregnancy test") : clinic && onHospital ? t("Към болницата", "Open Hospital")
+        : t("Към дневника", "View in journal")}<Icon name="right" size={15}/>
+    </button>}
   </div>;
 }
 
 const activityIcons: Record<string, IconName> = {
   "hospital.gp":"phone", "hospital.grandma":"home", "hospital.clinic":"plus", "hospital.emergency":"bolt",
   "hospital.therapy":"people", "hospital.psychiatrist":"journal", "hospital.eyes":"eye",
-  "hospital.treatment":"heart", "hospital.follow-up":"calendar",
+  "hospital.treatment":"heart", "hospital.follow-up":"calendar", "hospital.sti-test":"plus", "hospital.sti-treatment":"journal",
   "gym.run":"shoes", "gym.hiit":"bolt", "gym.crossfit":"people",
   "holidays.weekend":"bag", "holidays.picnic":"food", "holidays.local":"pin", "holidays.abroad":"flight",
   "aesthetics.hair":"scissors", "aesthetics.massage":"leaf", "aesthetics.facial":"sparkle",
@@ -193,7 +210,7 @@ const activityIcons: Record<string, IconName> = {
   "fun.club":"music", "fun.bar":"people", "fun.dinner":"food", "fun.cinema":"video",
   "fun.theatre":"sparkle", "fun.concert":"music", "fun.escape-room":"key", "fun.mall":"bag",
   "pets.adopt":"home", "pets.rescue":"heart", "pets.vet":"plus", "pets.play":"sun",
-  "family.tinder":"phone", "family.dating-service":"people", "family.casual":"sparkle", "family.date-eli":"heart",
+  "family.tinder":"phone", "family.dating-service":"people", "family.casual.protected":"check", "family.casual.unprotected":"sparkle", "family.date-eli":"heart",
   "family.time-together":"clock", "family.commit":"check", "family.engage":"ring", "family.marry":"home",
   "family.call-off-engagement":"back", "family.separate":"back", "family.divorce":"back", "fertility.checkup":"plus", "fertility.treatment":"heart",
   "fertility.iui":"plus", "fertility.ivf":"heart", "fertility.donor-ivf":"heart",
@@ -202,7 +219,7 @@ const activityIcons: Record<string, IconName> = {
   "adoption.apply":"journal", "adoption.accept":"people", "adoption.decline":"clock", "adoption.withdraw":"close",
   "bank.open":"wallet", "bank.deposit":"plus", "bank.withdraw":"down", "bank.loan":"bag",
   "bank.pay-loan":"check", "bank.mortgage":"home", "bank.pay-mortgage":"key",
-  "legacy.add":"plus", "legacy.remove":"close", "legacy.prepare":"journal",
+  "legacy.designate":"people", "legacy.equal":"wallet",
 };
 const platformIcons: Record<string, IconName> = {
   Instagram:"photo", Facebook:"people", TikTok:"music", YouTube:"video", Vbox7:"video", OnlyFans:"sparkle",
@@ -222,7 +239,7 @@ function ActivityRow({ category, option, tone, ageLock, onOpen, l }: {
   const icon = domain === "social" ? socialActionIcons[action] : activityIcons[option.id] ?? activityIcons[domain + "." + group];
   const cost = option.cashDelta;
   return <li className="activity-entry">
-    <button type="button" className="activity-card" data-activity-id={option.id} data-locked={Boolean(option.blocked)} onClick={onOpen}>
+    <button type="button" className="activity-card" aria-haspopup="dialog" data-activity-id={option.id} data-locked={Boolean(option.blocked)} onClick={onOpen}>
       <span className="activity-row-icon" data-tone={tone}>{icon ? <Icon name={icon} size={16}/> : <CategoryIcon category={category} size={16}/>}</span>
       <strong>{option.label[l]}</strong>
       <span className="activity-row-tail">
@@ -243,9 +260,9 @@ function ActivityDetails({ option, onChoose, l }: { option: LifeActivityOption; 
   const cost = option.cashDelta;
   return <div className="activity-detail">
     <p className="activity-description">{option.description[l]}</p>
-    <div className="activity-meta">
-      <span><Icon name="wallet" size={15}/>{cost === 0 ? t("Безплатно", "Free") : (cost > 0 ? "+" : "−") + money(Math.abs(cost), l)}</span>
-    </div>
+    {cost !== 0 && <div className="activity-meta">
+      <span><Icon name="wallet" size={15}/>{(cost > 0 ? "+" : "−") + money(Math.abs(cost), l)}</span>
+    </div>}
     {treatment && <p className="avatar-treatment-note">
       {treatment.label[l]} · {treatment.years === 1 ? t("тази година", "this year") : t("тази и следващата година", "this year and next")}
     </p>}
@@ -255,91 +272,145 @@ function ActivityDetails({ option, onChoose, l }: { option: LifeActivityOption; 
         return <span key={stat} className={"activity-delta stat-" + stat}>{labels[stat]} {delta > 0 ? "+" : "−"}{Math.abs(delta)}</span>;
       })}
     </div>}
-    {option.blocked ? <p className="activity-blocked"><Icon name="key" size={16}/>{option.blocked[l]}</p>
-      : <button type="button" className="primary-button activity-confirm" data-activity-confirm={option.id} onClick={() => onChoose(option.id)}>
-        {t("Потвърди", "Confirm")}<Icon name="right" size={17}/>
-      </button>}
+    <button type="button" className="primary-button activity-confirm" data-activity-confirm={option.id} onClick={() => onChoose(option.id)}>
+      {t("Потвърди", "Confirm")}<Icon name="right" size={17}/>
+    </button>
   </div>;
 }
 
-export function More({ life, l, onActivity, onGiveUp, initialCategory = null, animateEntry = false, onJournal, onAlbum, onPlaces, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
-  const [selected, setSelected] = useState(initialCategory);
+export function More({ life, l, onActivity, onGiveUp, initialCategory = null, animateEntry = false, onJournal, onHospital, onAlbum, onPlaces, onNight, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
+  const [selected, setSelected] = useState(initialCategory === "adoption" ? "family" : initialCategory);
   const [platform, setPlatform] = useState<string | null>(null);
-  const [activityId, setActivityId] = useState<string | null>(null);
-  const returnToActivity = useRef<string | null>(null);
-  const [lastAction, setLastAction] = useState<{ id: string; category: LifeActivityCategory | null; index: number } | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(initialCategory === "adoption" ? "adoption" : null);
+  const [panel, setPanel] = useState<{ option: LifeActivityOption; feedback?: Memory; message?: string }>();
+  const [picker, setPicker] = useState<LifeActivityOption[]>([]);
   const focusHeading = useRef(initialCategory !== null);
   const animateDirectory = useRef(animateEntry);
   const heading = useRef<HTMLHeadingElement>(null);
   const screen = useRef<HTMLElement>(null);
   const t = (bg: string, en: string) => copy(l, bg, en);
   const category = categories.find(item => item.id === selected);
-  const parent = selected === "fertility" || selected === "adoption" ? nestedParents[selected] : null;
-  const child = categories.find(item =>
-    (selected === "hospital" && item.id === "fertility" && canAccessFertility(life)) ||
+  const allOptions = getLifeActivities(life).filter(option => showActivityInDirectory(life, option) &&
+    option.id !== "bank.mortgage" && !["aesthetics.filler", "aesthetics.botox"].includes(option.id));
+  const availableByAge = allOptions.filter(option => (option.minAge ?? 0) <= life.age);
+  const nested = categories.find(item => (selected === "hospital" && item.id === "fertility" && canAccessFertility(life)) ||
     (selected === "family" && item.id === "adoption" && canAccessAdoption(life)));
-  const parentTitle = categories.find(item => item.id === parent)?.title[l];
-  const memory = life.history.at(-1);
-  const feedback = lastAction && lastAction.category === selected && lastAction.index === life.commands.length && lastAction.id === memory?.id ? memory : undefined;
+  const nestedOptions = nested?.id === "adoption" ? adoptionOptions(allOptions) : availableByAge.filter(option => option.category === nested?.id);
+  const inlineNested = nested?.id === "adoption" || nestedOptions.length <= 1 || expanded === nested?.id;
 
   useLayoutEffect(() => {
     if (!focusHeading.current) return;
     focusHeading.current = false;
-    if (!activityId && returnToActivity.current) {
-      const id = returnToActivity.current;
-      const row = screen.current?.querySelector<HTMLButtonElement>("[data-activity-id=" + CSS.escape(id) + "]");
-      returnToActivity.current = null;
-      if (row) {
-        row.scrollIntoView({ block: "nearest" });
-        row.focus({ preventScroll: true });
-        return;
-      }
-    }
     const viewport = screen.current?.closest(".game-layout");
     if (viewport) viewport.scrollTop = 0;
     heading.current?.focus({ preventScroll: true });
-  }, [selected, platform, activityId]);
+  }, [selected, platform]);
 
   function changeCategory(next: LifeActivityCategory | null) {
     animateDirectory.current = false;
     focusHeading.current = true;
-    setActivityId(null);
-    returnToActivity.current = null;
-    setSelected(next);
+    setPanel(undefined);
+    setPicker([]);
+    setExpanded(next === "adoption" ? "adoption" : null);
+    setPlatform(null);
+    setSelected(next === "adoption" ? "family" : next);
   }
 
   function openPlatform(next: string | null) {
     focusHeading.current = true;
-    setActivityId(null);
+    setExpanded(null);
     setPlatform(next);
   }
 
-  function openActivity(id: string | null) {
-    focusHeading.current = true;
-    returnToActivity.current = id === null ? activityId : null;
-    setActivityId(id);
+  function chooseActivity(option: LifeActivityOption) {
+    const feedback = onActivity(option.id);
+    setPanel(feedback ? { option, feedback } : { option, message: t("Действието вече не е достъпно.", "This activity is no longer available.") });
   }
 
-  function chooseActivity(id: string) {
-    setLastAction({id, category: selected, index: life.commands.length + 1});
-    onActivity(id);
+  function openActivity(option: LifeActivityOption, direct = false) {
+    if (option.blocked) setPanel({ option, message: option.blocked[l] });
+    else if (direct) chooseActivity(option);
+    else setPanel({ option });
   }
+
+  function closePanel() {
+    const id = picker[0]?.branch?.id ?? panel?.option.id;
+    setPicker([]);
+    setPanel(undefined);
+    if (!id) return;
+    requestAnimationFrame(() => {
+      const row = screen.current?.querySelector<HTMLButtonElement>("[data-activity-id=" + CSS.escape(id) + "]");
+      (row ?? screen.current?.querySelector<HTMLButtonElement>("button[aria-expanded=true]"))?.focus({ preventScroll: true });
+    });
+  }
+
+  function rows(item: Category, options: LifeActivityOption[], inline = false) {
+    return <ul className={"activity-list" + (inline ? " activity-inline-list" : "")} role="list">
+      {groupActivityOptions(options).map(([first, ...others], index) => {
+        const branch = first.branch;
+        const option = branch ? {
+          ...first, id: branch.id, label: branch.label,
+          blocked: others.every(candidate => candidate.blocked) ? first.blocked : null,
+        } : first;
+        return <ActivityRow category={item} option={option} tone={rowTones[index % rowTones.length]}
+          ageLock={!life.finished && option.minAge !== undefined && life.age < option.minAge ? option.minAge : undefined}
+          key={option.id} onOpen={() => branch && !option.blocked ? setPicker([first, ...others]) : openActivity(option,
+            isAdoptionApplication(option.id) || (inline && options.length === 1 && canRunInline(option)))} l={l}/>;
+      })}
+    </ul>;
+  }
+
+  const branch = picker[0]?.branch;
+  const modal = (panel || branch) && <ChoiceSheet className="activity-sheet" title={
+    panel?.feedback?.title[l] ?? panel?.option.label[l] ?? branch?.label[l] ?? ""
+  }
+    closeLabel={t("Затвори", "Close")} onClose={closePanel}>
+    {panel ? (panel.feedback ? <ActivityFeedback feedback={panel.feedback} {...{life, onJournal, onHospital, l}}/>
+      : panel.message ? <p className="activity-blocked" role="status">{panel.message}</p>
+      : <ActivityDetails option={panel.option} onChoose={() => chooseActivity(panel.option)} l={l}/>)
+      : branch && <>
+        <p className="activity-description">{branch.description[l]}</p>
+        <ul className="activity-list heir-picker" role="list">
+          {picker.map(option => <li className="activity-entry" key={option.id}>
+            <button type="button" className="activity-card" data-activity-person={option.id}
+              disabled={Boolean(option.blocked)} onClick={() => chooseActivity(option)}>
+              <span className="activity-row-icon" data-tone="sage"><Icon name="people" size={16}/></span>
+              <span className="heir-picker-name"><strong>{option.label[l]}</strong><small>{option.description[l]}</small></span>
+              <Icon name="next" size={14}/>
+            </button>
+          </li>)}
+        </ul>
+      </>}
+  </ChoiceSheet>;
 
   if (!category) return <section key="directory" ref={screen} className={animateDirectory.current ? "more-screen menu-enter" : "more-screen"} aria-labelledby="more-heading">
     <header className="more-heading">
       <MenuTitle onClose={onClose} closeLabel={closeLabel}><h1 ref={heading} id="more-heading" tabIndex={-1}>{t("Още", "More")}</h1></MenuTitle>
     </header>
     <div className="activity-directory more-directory">
-      {directory.map(item => <button type="button" key={item.id} data-category={item.id}
+      {onNight && <button type="button" className="activity-category activity-night night-entry" data-testid="more-open-night" onClick={onNight}>
+        <span className="activity-category-icon"><Icon name="moon"/></span>
+        <span className="activity-category-copy"><strong>{t("След полунощ", "After Midnight")}</strong><small>{t("Дажби, убежище и Обет", "Rations, refuge and the oath")}</small></span>
+        <Icon name="next" size={15}/>
+      </button>}
+      {directory.map(item => {
+        const single = singleDirectoryAction(item.id, availableByAge);
+        const open = expanded === item.id;
+        const inline = Boolean(single || open);
+        const control = <button type="button" key={item.id} data-category={item.id} aria-expanded={inline ? open : undefined}
         aria-labelledby={"directory-title-" + item.id} aria-describedby={"directory-clue-" + item.id}
-        className={`activity-category activity-${item.id}`} onClick={() => changeCategory(item.id)}>
+        className={`activity-category activity-${item.id}`} onClick={() => inline ? setExpanded(open ? null : item.id) : changeCategory(item.id)}>
         <span className="activity-category-icon"><CategoryIcon category={item} /></span>
         <span className="activity-category-copy">
           <strong id={"directory-title-" + item.id}>{item.title[l]}</strong>
           <small id={"directory-clue-" + item.id}>{item.clue[l]}</small>
         </span>
-        <Icon name="next" size={15} />
-      </button>)}
+        <Icon name={inline ? "down" : "next"} size={15} />
+      </button>;
+      return inline ? <div key={item.id} className="activity-disclosure">{control}
+        {open && rows(item, availableByAge.filter(option => option.category === item.id), true)}
+      </div> : control;
+      })}
       {!life.finished && life.age >= 10 && <button type="button" className="activity-category activity-justice"
         data-category="crime" onClick={onJustice}>
         <span className="activity-category-icon"><Icon name="justice"/></span>
@@ -354,10 +425,11 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
         <Icon name="close" size={17} />{t("Откажи се", "Give up")}<Icon name="next" size={15}/>
       </button>}
     </div>
+    {modal}
   </section>;
 
   const groups = new Map<string, LifeActivityOption[]>();
-  const optionsForCategory = getLifeActivities(life).filter(option => option.category === category.id && option.id !== "bank.mortgage" && !["aesthetics.filler", "aesthetics.botox"].includes(option.id));
+  const optionsForCategory = allOptions.filter(option => option.category === category.id);
   for (const option of optionsForCategory) {
     const key = option.group?.[l] ?? "";
     const list = groups.get(key);
@@ -365,36 +437,34 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
     else groups.set(key, [option]);
   }
 
-  const active = optionsForCategory.find(option => option.id === activityId);
-  const result = feedback?.id === activityId ? feedback : undefined;
-  const activityTitle = active?.label[l] ?? result?.title[l];
-  const detail = Boolean(activityTitle);
-
   return <section key={platform ?? category.id} ref={screen} className={"more-screen activity-" + category.id} aria-labelledby="more-heading">
     <header className="more-heading">
-      <MenuTitle back onClose={detail ? () => openActivity(null) : platform ? () => openPlatform(null) : parent ? () => changeCategory(parent) : onCategoryBack ?? (() => changeCategory(null))}
-        closeLabel={detail ? t("Към дейностите", "Back to activities") : platform ? t("Назад към Социални мрежи","Back to Social media") : parentTitle ? t("Назад към " + parentTitle, "Back to " + parentTitle) : onCategoryBack ? categoryBackLabel : t("Назад към Още","Back to More")}>
-        <h1 ref={heading} id="more-heading" tabIndex={-1}>{activityTitle ?? platform ?? category.title[l]}</h1>
+      <MenuTitle back onClose={platform ? () => openPlatform(null) : selected === "fertility" ? () => changeCategory("hospital") : onCategoryBack ?? (() => changeCategory(null))}
+        closeLabel={platform ? t("Назад към Социални мрежи","Back to Social media") : selected === "fertility" ? t("Към болницата", "Back to Hospital") : onCategoryBack ? categoryBackLabel : t("Назад към Още","Back to More")}>
+        <h1 ref={heading} id="more-heading" tabIndex={-1}>{platform ?? category.title[l]}</h1>
       </MenuTitle>
     </header>
-    {detail ? result ? <ActivityFeedback feedback={result} seed={life.seed} onJournal={onJournal} l={l}/>
-      : active && <ActivityDetails option={active} onChoose={chooseActivity} l={l}/> : <>
     {!platform && <CategoryStatus life={life} category={category.id} l={l}/>}
     {category.id === "aesthetics" && onAesthetics && <button type="button" className="activity-category" onClick={onAesthetics} data-testid="open-aesthetics">
       <span className="activity-category-icon"><Icon name="sparkle"/></span>
       <span className="activity-category-copy"><strong>{t("Премиум процедури", "Premium treatments")}</strong></span>
       <Icon name="next" size={16}/>
     </button>}
-    {child && <button type="button" data-category={child.id} className={`activity-category activity-${child.id}`} onClick={()=>changeCategory(child.id)}>
-      <span className="activity-category-icon"><CategoryIcon category={child}/></span>
-      <span className="activity-category-copy"><strong>{child.title[l]}</strong><small>{child.id === "adoption" ? adoptionStatus(life)?.[l] ?? child.clue[l] : child.clue[l]}</small></span>
-      <Icon name="next" size={16}/>
-    </button>}
-    {!life.finished && hasPendingStoryDecision(life) && onJournal && category.id !== "hospital" && <div className="activity-unlock">
+    {nested && <div className="activity-disclosure">
+      <button type="button" data-category={nested.id} className={`activity-category activity-${nested.id}`}
+        aria-expanded={inlineNested ? expanded === nested.id : undefined}
+        onClick={() => inlineNested ? setExpanded(expanded === nested.id ? null : nested.id) : changeCategory(nested.id)}>
+        <span className="activity-category-icon"><CategoryIcon category={nested}/></span>
+        <span className="activity-category-copy"><strong>{nested.title[l]}</strong>
+          <small>{nested.id === "adoption" ? adoptionStatus(life)?.[l] ?? nested.clue[l] : nested.clue[l]}</small></span>
+        <Icon name={inlineNested ? "down" : "next"} size={16}/>
+      </button>
+      {expanded === nested.id && rows(nested, nestedOptions, true)}
+    </div>}
+    {!life.finished && hasPendingStoryDecision(life) && onJournal && category.id !== "hospital" && category.id !== "legacy" && <div className="activity-unlock">
       <span>{t("Първо вземи решението за тази година.", "Make this year’s story decision to unlock activities.")}</span>
       <button type="button" onClick={onJournal}>{t("Към решението", "Go to decision")}<Icon name="right" size={15} /></button>
     </div>}
-    {feedback && !optionsForCategory.some(option => option.id === feedback.id) && <ActivityFeedback feedback={feedback} seed={life.seed} onJournal={onJournal} l={l}/>}
     {category.id === "social" && !platform ? <div className="activity-directory">
       {[...groups].map(([group, options]) => {
         const key = options[0].id.split(".")[1] as keyof typeof life.lifeSystems.social;
@@ -403,18 +473,17 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
           ? profile.followers + " " + (profile.followers === 1 ? t("последовател", "follower") : t("последователи", "followers"))
             + " · " + profile.posts + " " + (profile.posts === 1 ? t("публикация", "post") : t("публикации", "posts"))
           : t("Нямаш профил", "No account");
-        return <button key={group} type="button" className="activity-category" onClick={() => openPlatform(group)}>
+        const open = expanded === group;
+        const inline = options.length === 1 || open;
+        const control = <button key={group} type="button" className="activity-category" aria-expanded={inline ? open : undefined}
+          onClick={() => inline ? setExpanded(open ? null : group) : openPlatform(group)}>
           <span className="activity-category-icon"><Icon name={platformIcons[group] ?? "more"}/></span>
           <span className="activity-category-copy"><strong>{group}</strong><small>{profileStatus}</small></span>
-          <Icon name="next" size={17}/>
+          <Icon name={inline ? "down" : "next"} size={17}/>
         </button>;
+        return inline ? <div className="activity-disclosure" key={group}>{control}{open && rows(category, options, true)}</div> : control;
       })}
-    </div> : <ul className="activity-list" role="list">
-      {(platform ? groups.get(platform) ?? [] : optionsForCategory).map((option, index) =>
-        <ActivityRow category={category} option={option} tone={rowTones[index % rowTones.length]}
-          ageLock={!life.finished && option.minAge !== undefined && life.age < option.minAge ? option.minAge : undefined}
-          key={option.id} onOpen={() => openActivity(option.id)} l={l}/>)}
-    </ul>}
-    </>}
+    </div> : rows(category, platform ? groups.get(platform) ?? [] : optionsForCategory)}
+    {modal}
   </section>;
 }

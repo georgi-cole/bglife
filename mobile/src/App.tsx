@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ActivityIndicator, Alert, AppState, Platform, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -23,7 +23,7 @@ import { JusticeScreen } from "./JusticeScreen";
 import { NewLifeScreen } from "./NewLifeScreen";
 import { OccupationScreen } from "./OccupationScreen";
 import { AlbumScreen, HomeScreen, SettingsScreen } from "./Screens";
-import { StoreProductScreen, StoreScreen } from "./StoreScreen";
+import { storePalette, StoreProductScreen, StoreScreen } from "./StoreScreen";
 import { openSaveStore, type SaveStore } from "./saveStore";
 import { base, Button, darkGame, gameColor as color, labels, translation } from "./ui";
 import { CONTENT_REFRESH_INTERVAL, createContentClient } from "../../src/content/remoteClient.ts";
@@ -32,6 +32,8 @@ import { installContentPacks, setContentHistory } from "../../src/content/runtim
 import { nativeContentStore } from "./contentStore";
 import { contentContextForLife } from "../../src/content/context.ts";
 import { guideCopy } from "../../src/howToPlayCopy.ts";
+import { installHistoryCatalogue } from "../../src/bgHistory.ts";
+import { BgHistoryScreen } from "./BgHistoryScreen";
 import { HowToPlayScreen } from "./HowToPlayScreen";
 import { AccountScreen } from "./AccountScreen";
 import { useAccount } from "./account";
@@ -45,6 +47,13 @@ const theme = {
     ...DefaultTheme.colors, background: color.paper, card: color.paper, text: color.ink,
     border: color.line, primary: color.green,
   },
+};
+const storeHeader = {
+  headerStyle: { backgroundColor: storePalette.paper },
+  headerTintColor: storePalette.brass,
+  headerTitleStyle: { color: storePalette.ink, fontSize: 19, fontWeight: "800" as const },
+  statusBarStyle: "light" as const,
+  contentStyle: { backgroundColor: storePalette.paper },
 };
 
 function BackButton({ language, onPress, testID, tint = color.green }: {
@@ -62,7 +71,8 @@ function GameApp({ storage }: { storage: SaveStore }) {
   const accountUser = useAccount();
   const [session, setSession] = useState(storage.session);
   const [contentLibrary] = useState(() => createContentClient({ store: nativeContentStore(), activate: installContentPacks,
-    activateModules: installContentModules, sourceUrl: process.env.EXPO_PUBLIC_CONTENT_URL || undefined }));
+    activateModules: installContentModules, activateHistory: installHistoryCatalogue,
+    sourceUrl: process.env.EXPO_PUBLIC_CONTENT_URL || undefined }));
   useSyncExternalStore(subscribeContentModules, contentModuleSnapshot);
   const [language, setLanguage] = useState(storage.language);
   const [notice, setNotice] = useState(storage.notice);
@@ -78,6 +88,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   const writing = useRef(false);
   const wording = labels(language);
 
+  const refreshContent = useCallback((force = false) => contentLibrary.refresh(contentContextForLife(current.current.life), force), [contentLibrary]);
   useEffect(() => { setContentHistory(session); }, [session]);
   useEffect(() => { void contentLibrary.refresh(contentContextForLife(session.life)); }, [contentLibrary, session.life.age, session.life.city, session.life.seed]);
   useEffect(() => {
@@ -171,7 +182,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   }
 
   return (
-    <Game.Provider value={{ accountUser, session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision }}>
+    <Game.Provider value={{ accountUser, session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision, refreshContent }}>
       <NavigationContainer theme={theme} onStateChange={state => setOnHome(state?.routes[state.index]?.name === "Home")}>
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",
@@ -179,16 +190,17 @@ function GameApp({ storage }: { storage: SaveStore }) {
           ...(darkGame ? { ...darkHeader, contentStyle: { backgroundColor: color.paper } } : {}),
         }}>
           <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
-          {Platform.OS === "ios" && <>
-            <Stack.Screen name="Guide" component={HowToPlayScreen} options={({ navigation }) => ({
-              title: guideCopy.title[language], ...darkHeader,
-              headerLeft: () => <BackButton language={language} testID="guide-go-back" tint={journalColor.ink} onPress={() => navigation.goBack()} />,
-            })} />
+          <Stack.Screen name="Guide" component={HowToPlayScreen} options={({ navigation }) => ({
+            title: guideCopy.title[language], ...darkHeader,
+            headerLeft: () => <BackButton language={language} testID="guide-go-back" tint={journalColor.ink} onPress={() => navigation.goBack()} />,
+          })} />
+          <Stack.Screen name="History" component={BgHistoryScreen} options={{ headerShown: false }} />
+          {Platform.OS === "ios" &&
             <Stack.Screen name="Account" component={AccountScreen} options={({ navigation }) => ({
               title: translation(language, "Акаунт", "Account"),
               headerLeft: () => <BackButton language={language} testID="account-go-back" onPress={() => navigation.goBack()} />,
             })} />
-          </>}
+          }
           <Stack.Screen name="NewLife" component={NewLifeScreen} options={{ title: wording.newLife }} />
           <Stack.Screen name="Journal" component={JournalScreen} options={({ route }) => ({
             headerShown: route.params?.archive !== undefined, title: wording.journal,
@@ -210,15 +222,17 @@ function GameApp({ storage }: { storage: SaveStore }) {
           <Stack.Screen name="Album" component={AlbumScreen} options={{ title: wording.album }} />
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: wording.settings }} />
           <Stack.Screen name="Store" component={StoreScreen} options={({ navigation }) => ({
+            ...storeHeader,
             title: storeCopy.title[language],
-            headerLeft: () => <BackButton language={language} testID="store-go-back" onPress={() => navigation.goBack()} />,
+            headerLeft: () => <BackButton language={language} tint={storePalette.brass} testID="store-go-back" onPress={() => navigation.goBack()} />,
           })} />
-          <Stack.Screen name="Premium" component={PremiumScreen} options={({ route }) => ({
+          <Stack.Screen name="Premium" component={PremiumScreen} options={({ route }) => route.params.id === "vip" ? {headerShown: false} : ({
             title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
           })} />
           <Stack.Screen name="StoreProduct" component={StoreProductScreen} options={({ route, navigation }) => ({
+            ...storeHeader,
             title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
-            headerLeft: () => <BackButton language={language} testID="store-go-back" onPress={() => navigation.goBack()} />,
+            headerLeft: () => <BackButton language={language} tint={storePalette.brass} testID="store-go-back" onPress={() => navigation.goBack()} />,
           })} />
         </Stack.Navigator>
       </NavigationContainer>

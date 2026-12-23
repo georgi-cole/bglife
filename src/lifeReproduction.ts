@@ -5,6 +5,7 @@ import type { GameState, Text } from "./engine.ts";
 import { clinicChance, familyRoll, menopauseAge, naturalChance, type ConceptionMethod } from "./fertilityModel.ts";
 import type { ActivityBranch, ActivityResolution, LifeActivityDefinition, PartnerId } from "./lifeActivities.ts";
 import { isChild, personAge, personGender, type ContactId } from "./peopleIdentity.ts";
+import { romanticEncounter, type IntimacyChoice } from "./romanticEncounters.ts";
 import {
   acceptAdoption, adoptionAges, adoptionSpouse, casualParent, conception, contactParent, familyEvent, familyPlayEnabled, hasAdoptionResources, isExpecting,
   naturalParents, playerParent, updateReproduction, type Parent, type Parents,
@@ -17,7 +18,6 @@ const expecting = (s: GameState): Text | null => isExpecting(s)
 const menopauseFor = (s: GameState, person: Parent) => menopauseAge(s.seed, person.id + "." + person.name.bg);
 const treated = (s: GameState) => s.lifeSystems.reproduction.treatmentUntil >= s.age;
 
-type IntimacyChoice = "protected" | "unprotected" | "try";
 const modes = {
   protected: { label: t("С предпазване", "Use protection"), description: t("И двамата сте съгласни да използвате презерватив.",
     "You both agree to use a condom.") },
@@ -64,13 +64,34 @@ export function backgroundPregnancy(s: GameState): GameState {
     t("Неочаквана новина", "Unexpected news"), check.result) : s;
 }
 
-function resolveIntimacy(s: GameState, partner: Parent, mode: IntimacyChoice): ActivityResolution {
+export function isIntimacyAction(id: string): boolean {
+  return /^(family\.casual\.(protected|unprotected)|people\.[^.]+\.intimacy\.(protected|unprotected|try))$/u.test(id);
+}
+
+function resolveIntimacy(s: GameState, partner: Parent, mode: IntimacyChoice, encounter?: 1): ActivityResolution {
   const parents = naturalParents(playerParent(s), partner);
   if (familyPlayEnabled(s)) {
     const count = encounterCount(s, partner.id);
-    const check = parents && !isExpecting(s)
-      ? naturalPregnancyCheck(s, parents, mode, partner.id + ".encounter." + count) : null;
-    return { result: ordinaryNight, stats: count === 0 ? { joy: 3 } : {}, ...check };
+    const key = partner.id + ".encounter." + count;
+    const check = parents && !isExpecting(s) ? naturalPregnancyCheck(s, parents, mode, key) : null;
+    const stats = count === 0 ? { joy: 3 } : {};
+    if (!encounter) return { result: ordinaryNight, stats, ...check };
+
+    const story = romanticEncounter(s, partner, mode, count);
+    const infection = partner.id === "casual" && mode === "unprotected" && !s.lifeSystems.sexualHealth
+      && familyRoll(s.seed, s.age, key + ".sexual-health") < .07;
+    const followUp = infection ? t(
+      "След време получи съобщение от срещата, че е добре да се изследваш за полово предавана инфекция. Тестът е в „Болница“.",
+      "Later, your date messaged to suggest getting tested for a sexually transmitted infection. The test is available in Hospital.",
+    ) : null;
+    const pregnancy = check?.result ?? (mode === "try"
+      ? t("Този път опитът не доведе до бременност.", "This attempt did not result in a pregnancy.") : null);
+    const lines = [story, pregnancy, followUp].filter(line => line !== null);
+    return {
+      result: t(lines.map(line => line.bg).join("\n\n"), lines.map(line => line.en).join("\n\n")),
+      stats,
+      lifeSystems: infection ? { ...(check?.lifeSystems ?? s.lifeSystems), sexualHealth: "test" } : check?.lifeSystems,
+    };
   }
   if (mode === "protected" || !parents || isExpecting(s)) return { result: ordinaryNight, stats: { joy: 3 } };
   const { mother } = parents;
@@ -107,9 +128,9 @@ export function partnerIntimacy(contact: ContactId): LifeActivityDefinition[] {
       }
       return expecting(s);
     },
-    resolve: s => {
+    resolve: (s, encounter) => {
       const other = contactParent(s, contact);
-      const outcome = resolveIntimacy(s, other, mode);
+      const outcome = resolveIntimacy(s, other, mode, encounter);
       const systems = outcome.lifeSystems ?? s.lifeSystems;
       const gain = familyPlayEnabled(s) && encounterCount(s, contact) > 0 ? 0 : 3;
       return { ...outcome, lifeSystems: { ...systems, family: { ...systems.family, bond: Math.min(100, systems.family.bond + gain) } } };
@@ -118,7 +139,7 @@ export function partnerIntimacy(contact: ContactId): LifeActivityDefinition[] {
 }
 
 const casualActivities: LifeActivityDefinition[] = (["protected", "unprotected"] as const).map(mode => ({
-  id: "family.casual." + mode, category: "family", minAge: 18, exclusive: "casual-encounter", cost: 2400,
+  id: "family.casual." + mode, category: "family", minAge: 18, exclusive: "casual-encounter", cost: 2400, repeatable: true,
   label: mode === "protected" ? t("Среща за една вечер · с предпазване", "One-night encounter · use protection")
     : t("Среща за една вечер · без предпазване", "One-night encounter · without protection"),
   description: mode === "protected"
@@ -126,7 +147,7 @@ const casualActivities: LifeActivityDefinition[] = (["protected", "unprotected"]
     : t("Запознай се с друг пълнолетен човек и се уговорете да продължите без предпазване.", "Meet another adult and agree to go ahead without protection."),
   result: ordinaryNight,
   visible: s => s.age >= 18 && s.lifeSystems.family.stage === "single",
-  resolve: s => resolveIntimacy(s, casualParent(s, playerParent(s).gender === "female" ? "male" : "female"), mode),
+  resolve: (s, encounter) => resolveIntimacy(s, casualParent(s, playerParent(s).gender === "female" ? "male" : "female"), mode, encounter),
 }));
 
 export const canAccessFertility = (s: GameState): boolean => s.age >= 18 && s.avatar?.presentation !== "male";
@@ -241,6 +262,9 @@ const fertilityActivities: LifeActivityDefinition[] = [
 ];
 
 export const canAccessAdoption = (s: GameState): boolean => s.age >= 18;
+const adoptionAgeNotice = (s: GameState) => adoptionAges(s, adoptionSpouse(s)).length ? null
+  : t("В тази процедура няма дете, с което възрастовата разлика да е между 15 и 50 години.",
+    "There is no child in this route with an age gap of 15 to 50 years.");
 function adoptionHouseholdChanged(s: GameState): Text | null {
   return s.lifeSystems.reproduction.adoption?.spouse === adoptionSpouse(s) ? null
     : t("Семейното ти положение се промени. Можеш да оттеглиш кандидатурата.", "Your household changed. You can withdraw the application.");
@@ -254,10 +278,8 @@ const adoptionActions: LifeActivityDefinition[] = [
     result: t("Документите са подадени. Социален работник ще направи проучване през следващата година.",
       "You submitted your documents. A social worker will assess your application next year."),
     visible: s => canAccessAdoption(s) && !s.lifeSystems.reproduction.adoption,
-    requires: s => !hasSteadyIncome(s) ? t("За кандидатурата ти е нужен постоянен доход или достатъчен резерв за издръжка.",
-      "Your application needs steady income or sufficient reserves to cover living and childcare costs.")
-      : adoptionAges(s, adoptionSpouse(s)).length ? null
-      : t("Няма подходяща възрастова разлика за процедурата.", "You’re outside the age-gap range for this route."),
+    requires: s => adoptionAgeNotice(s) ?? (!hasSteadyIncome(s) ? t("За кандидатурата ти е нужен постоянен доход или достатъчен резерв за издръжка.",
+      "Your application needs steady income or sufficient reserves to cover living and childcare costs.") : null),
     update: s => updateReproduction(s, { adoption: { stage: "review", spouse: adoptionSpouse(s), nextAge: s.age + 1 } }),
   }, {
     id: "adoption.apply-resources", category: "adoption", minAge: 18,
@@ -267,8 +289,7 @@ const adoptionActions: LifeActivityDefinition[] = [
     result: t("Подаде документи за осиновяване и представи финансовия си резерв за издръжка. Следва социално проучване.",
       "You applied to adopt and presented your financial reserves. A social assessment will follow."),
     visible: s => canAccessAdoption(s) && !s.lifeSystems.reproduction.adoption && hasAdoptionResources(s),
-    requires: s => adoptionAges(s, adoptionSpouse(s)).length ? null
-      : t("Няма подходяща възрастова разлика за процедурата.", "You’re outside the age-gap range for this route."),
+    requires: adoptionAgeNotice,
     update: s => updateReproduction(s, {
       adoption: { stage: "review", spouse: adoptionSpouse(s), nextAge: s.age + 1, resourceReview: true },
     }),

@@ -1,5 +1,5 @@
 import type { GameState, Text } from "./engine.ts";
-import type { Heir } from "./lifeActivities.ts";
+import { lifeHeirLabel, type EstateHeir } from "./lifeActivities.ts";
 import { getEstate } from "./lifeEconomy.ts";
 import { onMaternityLeave } from "./maternity.ts";
 import { limit, pathRoll } from "./pathActions.ts";
@@ -28,7 +28,7 @@ const options = Object.keys(territories) as Territory[];
 const paidOffice = t("Платената сделка е недостъпна по време на този мандат.","This paid deal is unavailable while you hold this office.");
 const yearFull = t("Нужна е следващата година.","This requires another year.");
 const begun = t("Необходими са първи отзиви и по-завършено произведение.","Requires first reviews and a stronger work.");
-const heirs: Record<Heir,Text> = {partner:t("Партньор","Partner"),children:t("Деца","Children"),
+const heirs: Partial<Record<EstateHeir,Text>> = {partner:t("Партньор","Partner"),children:t("Деца","Children"),
   rumi:t("Руми","Rumi"),friend:t("Приятел","Friend")};
 const defaultTerms = (genre: Genre): PublishingTerms =>
   ({advance:genres[genre].advance,royalty:genre==="article"?0:10,adaptationRights:"author"});
@@ -163,8 +163,10 @@ export function writerViewV2(life: GameState, previous: WriterState = initialWri
           horizon[territory]+"-year term · separate advance and revenue share."));
       }
     }
-    for (const heir of readyHeirs) if (work.beneficiary!==heir) add("estate-"+heir,
-      t("Предвиди авторските права за "+heirs[heir].bg,"Assign copyright to "+heirs[heir].en));
+    for (const heir of readyHeirs) if (work.beneficiary!==heir) {
+      const name = heirs[heir] ?? lifeHeirLabel(life, heir);
+      add("estate-"+heir,t("Предвиди авторските права за "+name.bg,"Assign copyright to "+name.en));
+    }
   }
   return {facts,actions};
 }
@@ -261,7 +263,7 @@ export function applyWriterV2(life: GameState, previous: WriterState | undefined
     return update({licenses:[...work.licenses,{format,territory,projectId,until,age:life.age,premiereAt:life.age+2,fee}]},
       t("Подписа лиценз за „"+work.title+"“ до "+until+" г.","You licensed “"+work.title+"” through age "+until+"."),fee);
   }
-  if (command.startsWith("estate-")) return update({beneficiary:command.slice(7) as Heir},
+  if (command.startsWith("estate-")) return update({beneficiary:command.slice(7) as EstateHeir},
     t("Отбеляза получателя на авторските права в наследството.","You recorded the copyright beneficiary in your estate."));
   return applyWriterV1(life,state,id,input);
 }
@@ -367,7 +369,7 @@ export function closeWriterV2(life: GameState, previous: WriterState, ended: boo
       return completion.license;
     });
     if (ended&&genre!=="article") {
-      const holders: (Heir|"estate")[]=work.beneficiary&&eligible.includes(work.beneficiary)?[work.beneficiary]
+      const holders: (EstateHeir|"estate")[]=work.beneficiary&&eligible.includes(work.beneficiary)?[work.beneficiary]
         :eligible.length?eligible:["estate"];
       estate.push({workId:work.id,title:work.title,shares:holders.map(heir=>({heir,fraction:1/holders.length})),
         licenses:licenses.filter(license=>license.until>=life.age).map(({format,territory,until})=>({format,territory:territory??"bg",until}))});
@@ -407,9 +409,9 @@ export function writerAgenda(life: GameState, state?: WriterState): PremiumAgend
 
 export function settleWriterContactDeath(life: GameState, state: WriterState, person: PeopleId): WriterState {
   if (!state.works.some(work=>work.beneficiary)) return state;
-  const heir: Heir | undefined = person===life.lifeSystems.family.partner ? "partner" : person==="rumi"||person==="friend" ? person
+  const heir: EstateHeir | undefined = person===life.lifeSystems.family.partner ? "partner" : person==="rumi"||person==="friend" ? person
     :isChild(person)&&life.lifeSystems.family.childProfiles.every((_,index)=>Boolean(life.deceased[`child-${index}`]))?"children":undefined;
-  if (!heir) return state;
-  return {...state,works:state.works.map(work=>work.beneficiary===heir?{...work,beneficiary:undefined}:work)};
+  return {...state,works:state.works.map(work=>work.beneficiary &&
+    (work.beneficiary===person || work.beneficiary===heir)?{...work,beneficiary:undefined}:work)};
 }
 export {settleWriterContactDeath as onWriterContactDeath};

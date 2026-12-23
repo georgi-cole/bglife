@@ -4,7 +4,8 @@ import { getLifeActivityDefinition, lifeActivityOption } from "./lifeActivities.
 import { separationOutcome } from "./separation.ts";
 import { familyDramaPrompt } from "./familyDrama.ts";
 import { weddingActivities } from "./peopleActivities.ts";
-import { cityWeatherDate } from "./cityLife.ts";
+import { cityEventDate } from "./cityLife.ts";
+import { cityWeatherLabels } from "./cityLifeModel.ts";
 import { guestSceneLabel } from "./guestEvents.ts";
 import { openChildhoodMoment } from "./childhoodEvents.ts";
 import { hasCourtDecision, inCustody } from "./justiceState.ts";
@@ -46,6 +47,7 @@ export function cityDecision(life: GameState): JournalDecision | null {
   const { entry, options } = opportunity;
   const roll = entry.cityEvent;
   const editorial = roll && roll.id !== "day-trip";
+  const weather = roll?.id === "day-trip" && roll.weather !== "clear" ? cityWeatherLabels[roll.weather] : undefined;
   const copy = (key: string, fallback: Text) => moduleText("city-situations", `${entry.city}.${key}`,
     moduleText("shared-situations", key, fallback));
   return {
@@ -58,8 +60,8 @@ export function cityDecision(life: GameState): JournalDecision | null {
     } : option, ...(row.blocked && { blockedReason: {
       bg: "Нямаш достатъчно средства.", en: "You don’t have enough money.",
     } }) })),
-    date: roll ? { bg: cityWeatherDate(roll, "bg"), en: cityWeatherDate(roll, "en") } : undefined,
-    context: roll?.id.startsWith("guest-") ? guestSceneLabel : undefined,
+    date: roll && cityEventDate(roll),
+    context: roll?.id.startsWith("guest-") ? guestSceneLabel : weather,
   };
 }
 

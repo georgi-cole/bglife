@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import { Canvas, LinearGradient, Path, vec } from "@shopify/react-native-skia";
-import { ImageBackground, StyleSheet, Text, View } from "react-native";
+import { AccessibilityInfo, Animated, ImageBackground, StyleSheet, Text, View } from "react-native";
 import type { Death } from "../../src/mortality.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import type { Text as Copy } from "../../src/engine.ts";
@@ -30,21 +31,35 @@ function Headstone() {
 export function DeathMemorial({ name, death, place, cause, language }: {
   name: Copy; death: Death; place: Copy; cause: Copy; language: Language;
 }) {
+  const [reveal] = useState(() => new Animated.Value(1));
+  useEffect(() => {
+    let active = true;
+    void AccessibilityInfo.isReduceMotionEnabled().then(reduced => {
+      if (!active || reduced) return;
+      reveal.setValue(0);
+      Animated.timing(reveal, { toValue: 1, duration: 720, useNativeDriver: true }).start();
+    }).catch(() => {});
+    return () => { active = false; reveal.stopAnimation(); };
+  }, [reveal]);
   return <View style={styles.memorial} testID="death-memorial">
     <ImageBackground source={hillside} resizeMode="cover" accessible={false} style={StyleSheet.absoluteFill}>
       <View style={[StyleSheet.absoluteFill, styles.shade]} />
     </ImageBackground>
-    <Headstone />
-    <Text style={styles.label}>{translation(language, "В памет на", "In memory of")}</Text>
-    <Text style={styles.name} accessibilityRole="header">{name[language]}</Text>
-    <Text style={styles.detail}>{ageLabel(death.age, language)} · {place[language]}</Text>
-    <Text style={styles.cause} testID="death-cause">{cause[language]}</Text>
+    <Animated.View style={[styles.inscription,
+      { opacity: reveal, transform: [{ translateY: reveal.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) }] }]}>
+      <Headstone />
+      <Text style={styles.label}>{translation(language, "В памет на", "In memory of")}</Text>
+      <Text style={styles.name} accessibilityRole="header">{name[language]}</Text>
+      <Text style={styles.detail}>{ageLabel(death.age, language)} · {place[language]}</Text>
+      <Text style={styles.cause} testID="death-cause">{cause[language]}</Text>
+    </Animated.View>
   </View>;
 }
 
 const styles = StyleSheet.create({
-  memorial: { alignItems: "center", gap: 5, overflow: "hidden", borderWidth: 1, borderRadius: 18,
+  memorial: { overflow: "hidden", borderWidth: 1, borderRadius: 18,
     borderColor: memorialColor.rule, backgroundColor: memorialColor.panel, paddingHorizontal: 18, paddingTop: 4, paddingBottom: 18 },
+  inscription: { alignItems: "center", gap: 5 },
   shade: { backgroundColor: "#4D141EDB" },
   art: { width: 144, height: 132, marginBottom: 2 },
   label: { color: memorialColor.accent, fontSize: 14, fontWeight: "700" },
