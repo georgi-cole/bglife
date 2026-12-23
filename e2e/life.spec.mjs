@@ -35,6 +35,15 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://raw.githubusercontent.com/georgi-cole/bglife/content-live/**", route => route.abort("internetdisconnected"));
 });
 
+async function changeLanguage(page, language) {
+  await expect(page.getByTestId("language")).toHaveCount(0);
+  await page.getByTestId("settings").tap();
+  await page.getByTestId("language").tap();
+  await expect(page.locator("html")).toHaveAttribute("lang", language);
+  const back = language === "bg" ? /^(Затвори|Назад към менюто)$/u : /^(Close|Back to main menu)$/u;
+  await page.getByRole("dialog").getByRole("button", { name: back }).tap();
+}
+
 test("crime leads to a court hearing, prison actions, and a sentence that resumes after reload", async ({ page }) => {
   let life = startCareerLife(newLife(5, null, "sofia"));
   while (life.age < 19 && !life.finished) life = playYear(life);
@@ -132,7 +141,7 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
   await expect(page.locator("html")).toHaveAttribute("lang", "bg");
   await expect(page.getByRole("heading", { name: "Булгарити", exact: true })).toBeVisible();
   await expect(page).toHaveTitle("Булгарити");
-  await page.getByRole("button", { name: "Switch to English" }).tap();
+  await changeLanguage(page, "en");
   await expect(page.getByRole("heading", { name: "Bulgarity", exact: true })).toBeVisible();
   await expect(page).toHaveTitle("Bulgarity");
   await page.getByRole("button", { name: /^New life/ }).tap();
@@ -182,7 +191,7 @@ test("a new life advances, keeps its journal after reload, and recovers the prev
 test("the standalone playtest can open without network access", async ({ page, context }) => {
   await context.route(/^https?:\/\//, route => route.abort());
   await page.goto(pathToFileURL(resolve("release/BgLife-Playable.html")).href);
-  await page.getByRole("button", { name: "Switch to English" }).tap();
+  await changeLanguage(page, "en");
   await page.getByRole("button", { name: /^New life/ }).tap();
   await expect(page.getByLabel("Birth city")).toBeVisible();
 });
@@ -276,8 +285,7 @@ test("four Career tabs keep whole words visible at 320 pixels in both languages"
     expect(box.every(tab => !tab.splitsWord && !tab.clipped)).toBe(true);
   };
   await checkLabels();
-  await page.getByTestId("language").tap();
-  await expect(page.locator("html")).toHaveAttribute("lang", "bg");
+  await changeLanguage(page, "bg");
   await checkLabels();
 });
 
@@ -792,6 +800,14 @@ test("the playtest can turn back time from the journal or the first memorial act
 
   await page.goto("./?premium=playtest");
   await resume.tap();
+  const buttons = page.locator(".journal-banner button");
+  await expect(buttons).toHaveCount(4);
+  const bounds = await buttons.evaluateAll(items => items.map(button => {
+    const { left, right, top, height } = button.getBoundingClientRect();
+    return { left, right, center: top + height / 2 };
+  }));
+  expect(new Set(bounds.map(button => button.center)).size).toBe(1);
+  expect(bounds.every((button, index) => button.left >= (bounds[index - 1]?.right ?? 0) && button.right <= 320)).toBe(true);
   await rewind.tap();
   await page.getByRole("dialog", { name: "Върни времето" }).getByRole("button", { name: "Отказ" }).tap();
   await expect(age).toHaveText("3 г.");

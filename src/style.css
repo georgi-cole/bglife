@@ -43,9 +43,8 @@ img { display: block; max-width: 100%; }
 .wordmark { background: transparent; border: 0; padding: .2rem 0; font: 900 1.7rem/1 var(--sans); letter-spacing: -.08em; }
 .wordmark i { color: var(--coral); font-style: normal; }
 .masthead-actions { display: flex; gap: .35rem; }
-.icon-button, .lang-button { min-width: 2.65rem; min-height: 2.65rem; display: inline-grid; place-items: center; border-radius: .73rem; border: 1px solid var(--rule); background: #2f2628; color: var(--ink); }
-.lang-button { padding: 0 .53rem; font-weight: 800; font-size: .76rem; }
-.icon-button:hover, .lang-button:hover { background: #463539; }
+.icon-button { min-width: 2.65rem; min-height: 2.65rem; display: inline-grid; place-items: center; border-radius: .73rem; border: 1px solid var(--rule); background: #2f2628; color: var(--ink); }
+.icon-button:hover { background: #463539; }
 
 .game-layout { grid-row: 3; min-width: 0; overflow: hidden auto; scrollbar-gutter: stable; overscroll-behavior-y: contain; padding: 1.25rem max(var(--gutter), env(safe-area-inset-right, 0px)) 1.85rem max(var(--gutter), env(safe-area-inset-left, 0px)); }
 .main-column { display: grid; gap: .75rem; min-width: 0; max-width: var(--measure); margin: 0 auto; }

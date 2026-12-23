@@ -4,14 +4,15 @@
   gap: .48rem; min-height: 3rem; max-width: var(--measure); margin-inline: auto;
   border-bottom: 1px solid #523d43;
 }
-.journal-banner .icon-button, .journal-banner .lang-button {
+.journal-banner .icon-button {
   min-width: 2.15rem; min-height: 2.15rem; border-radius: .49rem; padding: 0;
   background: #392a2d; border-color: #5d4549;
 }
 .journal-banner .masthead-actions { gap: .26rem; }
 .banner-identity { display: flex; align-items: center; gap: .52rem; min-width: 0; }
-.banner-identity .game-brand { font-size: 1.19rem; flex: none; }
-.city-token { display: inline-flex; align-items: center; gap: .3rem; min-width: 0; overflow: hidden; white-space: nowrap; color: #d5dbc9; font-size: .71rem; }
+.banner-identity .game-brand { font-size: 1.19rem; min-width: 0; }
+.banner-identity .game-brand > span { overflow: hidden; text-overflow: ellipsis; }
+.city-token { display: inline-flex; flex: none; }
 .city-insignia {
   display: inline-flex; align-items: center; gap: .22rem; flex: none; padding: .19rem .32rem;
   border: 1px solid #536553; border-radius: .35rem; background: #26392f; color: #c8e1bd;
@@ -25,8 +26,8 @@
 @media (max-width: 355px) {
   .banner-identity { gap: .39rem; }
   .banner-identity .game-brand { font-size: .96rem; }
-  .city-insignia { gap: .14rem; padding-inline: .21rem; }
-  .city-token { font-size: .67rem; }
+  .city-insignia { padding-inline: .15rem; }
+  .city-code { display: none; }
 }
 
 .character-header {

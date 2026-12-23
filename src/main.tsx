@@ -568,20 +568,21 @@ function App(){
     journal:t("Назад към дневника","Back to journal"),
   }[moreMenu.parent];
   const toolbar = <div className="masthead-actions">
+    {showJournal && !s.finished && <button type="button" className="icon-button" data-testid="open-agenda"
+      aria-label={t("Предстоящи","Upcoming")} title={t("Предстоящи","Upcoming")} onClick={()=>setScreen("agenda")}>
+      <Icon name="calendar" size={18}/>
+    </button>}
     {showJournal&&!s.finished&&rewindAge!==undefined&&<button type="button" className="icon-button rewind-control"
       data-testid="rewind-year" aria-label={rewindLabel[l]} title={rewindLabel[l]} aria-haspopup="dialog" onClick={requestRewind}>
       <Icon name="rewind" size={18}/>
     </button>}
-    <button className="lang-button" data-testid="language" onClick={setLocale} aria-label={t("Switch to English","Премини на български")}>{l==="bg"?"EN":"БГ"}</button>
-    <button className="icon-button" data-testid="settings" onClick={openSettings} aria-label={t("Настройки","Settings")}><Icon name="settings"/></button>
+    <button type="button" className="icon-button" data-testid="settings" onClick={openSettings} aria-label={t("Настройки","Settings")}><Icon name="settings"/></button>
   </div>;
   return <div className={screen==="home"?"app-shell app-shell--home":"app-shell"} data-night={awakened || undefined} data-vip-theme={s.premium?.vip?.theme || undefined} data-vip-frame={s.premium?.vip?.frame || undefined}>
     {!showMemorial&&(screen==="game"||screen==="album")&&<header className={"masthead"+(showNav?" journal-masthead":"")}>
       {showNav&&<div className="journal-banner">
         <button type="button" className="icon-button" aria-label={t("Главно меню","Main menu")} onClick={()=>openMenuScreen("home")}><Icon name="menu" size={18}/></button>
         <div className="banner-identity"><GameMark l={l}/><CityBadge city={s.city} l={l}/></div>
-        {showJournal && !s.finished && <button type="button" className="icon-button" data-testid="open-agenda"
-          aria-label={t("Предстоящи","Upcoming")} title={t("Предстоящи","Upcoming")} onClick={()=>setScreen("agenda")}><Icon name="calendar" size={18}/></button>}
         {toolbar}
       </div>}
       <CharacterHeader life={s} l={l} onProfile={showNav?()=>setDialog("profile"):undefined}
@@ -700,7 +701,7 @@ function App(){
           "Choose a birthplace or leave it to chance. This life stays in your album.")}</p>
         <div className="dialog-actions"><button className="secondary-button" onClick={close}>{t("Назад","Back")}</button><button className="primary-button" data-testid="confirm-replay" onClick={openAvatarCreator}>{t("Към новия живот","Set up a new life")}</button></div>
       </>:
-      <div className="settings-list"><button onClick={setLocale}>{t("Език","Language")}<strong>{l==="bg"?"Български → English":"English → Български"}</strong></button>
+      <div className="settings-list"><button type="button" data-testid="language" onClick={setLocale}>{t("Език","Language")}<strong>{l==="bg"?"Български → English":"English → Български"}</strong></button>
       <button type="button" data-testid="audio-music" aria-pressed={audioPreferences.music} onClick={()=>toggleAudio("music")}>{t("Музика","Music")}<strong>{audioPreferences.music?t("Включена","On"):t("Изключена","Off")}</strong></button>
       <button type="button" data-testid="audio-effects" aria-pressed={audioPreferences.effects} onClick={()=>toggleAudio("effects")}>{t("Звукови ефекти","Sound effects")}<strong>{audioPreferences.effects?t("Включени","On"):t("Изключени","Off")}</strong></button>
       <button type="button" aria-pressed={analyticsConsent} onClick={()=>updateAnalyticsConsent(!analyticsConsent)}>{t("Анонимни анализи на играта","Anonymous game analytics")}<strong>{analyticsConsent?t("Включени","On"):t("Изключени","Off")}</strong></button>
