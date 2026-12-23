@@ -31,8 +31,8 @@ const test = base.extend({
 });
 
 // Keep baseline fixtures independent of the live editorial release.
-test.beforeEach(async ({ page }) => {
-  await page.route("https://raw.githubusercontent.com/georgi-cole/bglife/content-live/**", route => route.abort("internetdisconnected"));
+test.beforeEach(async ({ context }) => {
+  await context.route("https://raw.githubusercontent.com/georgi-cole/bglife/content-live/**", route => route.abort("internetdisconnected"));
 });
 
 async function changeLanguage(page, language) {
@@ -377,7 +377,7 @@ test("intimacy can repeat and a confirmed pregnancy changes Play until the birth
   await expect(age).toHaveText(/^22(?!\d)/);
 });
 
-test("the shopping directory is separate from possessions and a purchase survives reload", async ({ page }) => {
+test("the shopping directory is separate from possessions and a purchase survives reopening the game", async ({ context, page }) => {
   let life = startCareerLife(newProfileLife({ seed: 108, city: "plovdiv", presentation: "female", avatar: defaultAvatar,
     profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null } }));
   for (let year = 0; year < 18; year++) life = playYear(life);
@@ -421,28 +421,34 @@ test("the shopping directory is separate from possessions and a purchase survive
   await expect(page.locator('[data-event-id="asset.buy.laptop"]')).toBeFocused();
   await expect(page.locator('[data-event-id="asset.buy.laptop"]')).toContainText("Купих лаптоп.");
   await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^19(?!\d)/);
 
-  await page.reload();
-  await page.getByRole("button", { name: /^Продължи/ }).tap();
-  await assets.tap();
-  await menu.getByRole("button", { name: /^Други/ }).tap();
-  await page.getByRole("button", { name: "Техника", exact: true }).tap();
-  await page.getByRole("button", { name: /^Лаптоп/ }).tap();
-  await expect(page.getByRole("meter", { name: "Състояние на притежанието" })).toHaveAttribute("aria-valuenow", "93");
-  await page.getByRole("button", { name: /^Заложи/ }).tap();
-  await page.locator('[data-asset-confirm="asset.pawn.laptop"]').tap();
-  await expect(page.getByText("Залог · Откупи преди 21 г.")).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Продай/ })).toHaveCount(0);
-  await page.getByRole("button", { name: /^Откупи/ }).tap();
-  await page.locator('[data-asset-confirm="asset.release.laptop"]').tap();
-  await expect(page.getByRole("button", { name: /^Продай/ })).toBeVisible();
-  for (let level = 0; level < 3; level++) await page.getByRole("button", { name: "Назад", exact: true }).tap();
-  await menu.getByRole("button", { name: /^Финанси/ }).tap();
-  await expect(page.getByRole("button", { name: /^Средства/ })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Инвестиции/ })).toHaveCount(0);
-  await page.getByRole("button", { name: "Придобивки", exact: true }).tap();
-  await page.getByRole("button", { name: /^Лаптоп/ }).tap();
-  await expect(page.locator('[data-event-id="asset.buy.laptop"]')).toBeFocused();
+  await page.close();
+  const reopened = await context.newPage();
+  await reopened.emulateMedia({ reducedMotion: "reduce" });
+  await reopened.goto("./");
+  await reopened.getByRole("button", { name: /^Продължи/ }).tap();
+  await expect(reopened.getByTestId("chapter-age")).toHaveText(/^19(?!\d)/);
+  await reopened.getByRole("navigation").getByRole("button", { name: "Състояние", exact: true }).tap();
+  const reopenedMenu = reopened.getByRole("region", { name: "Състояние", exact: true });
+  await reopenedMenu.getByRole("button", { name: /^Други/ }).tap();
+  await reopened.getByRole("button", { name: "Техника", exact: true }).tap();
+  await reopened.getByRole("button", { name: /^Лаптоп/ }).tap();
+  await expect(reopened.getByRole("meter", { name: "Състояние на притежанието" })).toHaveAttribute("aria-valuenow", "93");
+  await reopened.getByRole("button", { name: /^Заложи/ }).tap();
+  await reopened.locator('[data-asset-confirm="asset.pawn.laptop"]').tap();
+  await expect(reopened.getByText("Залог · Откупи преди 21 г.")).toBeVisible();
+  await expect(reopened.getByRole("button", { name: /^Продай/ })).toHaveCount(0);
+  await reopened.getByRole("button", { name: /^Откупи/ }).tap();
+  await reopened.locator('[data-asset-confirm="asset.release.laptop"]').tap();
+  await expect(reopened.getByRole("button", { name: /^Продай/ })).toBeVisible();
+  for (let level = 0; level < 3; level++) await reopened.getByRole("button", { name: "Назад", exact: true }).tap();
+  await reopenedMenu.getByRole("button", { name: /^Финанси/ }).tap();
+  await expect(reopened.getByRole("button", { name: /^Средства/ })).toBeVisible();
+  await expect(reopened.getByRole("button", { name: /^Инвестиции/ })).toHaveCount(0);
+  await reopened.getByRole("button", { name: "Придобивки", exact: true }).tap();
+  await reopened.getByRole("button", { name: /^Лаптоп/ }).tap();
+  await expect(reopened.locator('[data-event-id="asset.buy.laptop"]')).toBeFocused();
 });
 
 function beforeWorkDecision() {

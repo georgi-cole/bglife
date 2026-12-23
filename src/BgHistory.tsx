@@ -1,3 +1,4 @@
+import { useEffect, useState, useSyncExternalStore } from "react";
 import map from "../public/art/bg-history-map.webp";
 import { historyFactCopy, historyLocation, historyTitle, historyUnavailableCopy } from "./bgHistory.ts";
 import { useHistoryFact } from "./useHistoryFact.ts";
@@ -6,7 +7,7 @@ import type { Language } from "./sessionCodec.ts";
 import "./bg-history.css";
 
 export function BgHistory({ l, onBack, refresh }: { l: Language; onBack: () => void; refresh: (force?: boolean) => Promise<void> }) {
-  const { fact, availability, hasMore, next, retry } = useHistoryFact(refresh);
+  const { fact, availability, hasMore, next, retry } = useHistoryFact({ useEffect, useState, useSyncExternalStore }, refresh);
   const t = (bg: string, en: string) => copy(l, bg, en);
   const item = fact && historyFactCopy(fact, l);
   const location = fact && historyLocation(fact);

@@ -1,7 +1,15 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
 import { drawHistoryFact, historyCatalogueSnapshot, subscribeHistoryCatalogue, type historyUnavailableCopy } from "./bgHistory.ts";
 
-export function useHistoryFact(refresh: (force?: boolean) => Promise<void>) {
+type HistoryReactHooks = {
+  useState: <Value>(initial: Value | (() => Value)) => [Value, (value: Value) => void];
+  useEffect: (effect: () => void | (() => void), dependencies: readonly unknown[]) => void;
+  useSyncExternalStore: <Value>(subscribe: (listener: () => void) => () => void, getSnapshot: () => Value) => Value;
+};
+
+export function useHistoryFact(
+  { useEffect, useState, useSyncExternalStore }: HistoryReactHooks,
+  refresh: (force?: boolean) => Promise<void>,
+) {
   const catalogue = useSyncExternalStore(subscribeHistoryCatalogue, historyCatalogueSnapshot);
   const [id, setId] = useState(() => drawHistoryFact(catalogue)?.id);
   const [waiting, setWaiting] = useState(true);

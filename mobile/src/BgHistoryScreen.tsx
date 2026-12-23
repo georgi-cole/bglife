@@ -1,3 +1,4 @@
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Image, Linking, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useIsFocused } from "@react-navigation/native";
@@ -13,7 +14,7 @@ const map = require("../../public/art/bg-history-map.webp");
 export function BgHistoryScreen({ navigation }: NativeStackScreenProps<Screens, "History">) {
   const { language, refreshContent } = useGame();
   const focused = useIsFocused();
-  const { fact, availability, hasMore, next, retry } = useHistoryFact(refreshContent);
+  const { fact, availability, hasMore, next, retry } = useHistoryFact({ useEffect, useState, useSyncExternalStore }, refreshContent);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const item = fact && historyFactCopy(fact, language);
   const location = fact && historyLocation(fact);
