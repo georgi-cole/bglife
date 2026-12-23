@@ -34,6 +34,8 @@ import { type Screens, useGame } from "./game";
 import { ageLabel, base, Button, Chip, color, labels, money, translation } from "./ui";
 import { guidanceAction, yearGuidance } from "../../src/lifeGuidance.ts";
 import { healthCareStatus } from "../../src/lifeHealth.ts";
+import { sexualHealthFollowUp } from "../../src/lifeCare.ts";
+import { vampireFamilyLetter } from "../../src/premiumVampire.ts";
 import type { PeopleId } from "../../src/peopleIdentity.ts";
 import { continueAsHeir } from "../../src/succession.ts";
 import { openGuidance } from "./guidanceNavigation";
@@ -303,6 +305,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const showEpilogue = darkJournal && life.finished && readingFinishedLife !== life;
   const showMemorial = showEpilogue && Boolean(life.death);
   const health = !archived && !life.finished ? healthCareStatus(life) : null;
+  const sexualHealth = archived ? undefined : sexualHealthFollowUp(life);
+  const letter = archived ? undefined : vampireFamilyLetter(life);
   const { naming: birth, notice } = life.lifeSystems.reproduction;
   const turn = pregnancyTurnLabel(life);
   const pregnancy = pregnancyStatus(life);
@@ -429,6 +433,17 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
               <Text style={journal.section}>{health.title[language]}</Text>
               <Text style={journal.body}>{health.detail[language]}</Text>
               <JournalButton secondary label={t("Болница", "Hospital")} onPress={() => openGuidance(navigation, "hospital")} />
+            </View>}
+            {sexualHealth && <View style={journal.card} testID="sexual-health-follow-up">
+              <Text style={journal.section}>{sexualHealth.title[language]}</Text>
+              <Text style={journal.body}>{sexualHealth.detail[language]}</Text>
+              <JournalButton secondary label={t("Към болницата", "Open Hospital")} onPress={() => openGuidance(navigation, "hospital")} />
+            </View>}
+            {letter && <View style={journal.card} testID="family-letter">
+              <Text style={journal.section}>{letter.title[language]}</Text>
+              <Text style={journal.body}>{letter.detail[language]}</Text>
+              <JournalButton secondary label={letter.button[language]}
+                onPress={() => navigation.navigate("Premium", { id: letter.pack, action: letter.action })} />
             </View>}
             {!darkJournal && epilogue}
             {!archived && pregnancy && <View style={journal.card}>

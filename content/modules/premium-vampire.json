@@ -4,8 +4,8 @@
   "kind": "copy",
   "strings": {
     "action.vampire.awaken.legacy.label": {
-      "bg": "Отвори семейното писмо",
-      "en": "Open the family letter"
+      "bg": "Приеми семейния обет",
+      "en": "Accept the family oath"
     },
     "action.vampire.awaken.stranger.label": {
       "bg": "Приеми нощната покана",

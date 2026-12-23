@@ -49,6 +49,12 @@
   background: #4b3a41;
 }
 .people-family-icon { display: grid; place-items: center; background: #473345; color: #f8aeca; }
+.people-tree-link {
+  border: 1px solid #6c4e60;
+  border-radius: .8rem;
+  background: linear-gradient(110deg, #423042, #30252e);
+}
+.people-tree-link .people-family-icon { color: #eec4e6; }
 .people-meter { display: block; width: min(100%, 9rem); height: .55rem; margin-top: .18rem; --bond-color: #80c5a9; accent-color: var(--bond-color); }
 .people-meter[data-level="neutral"] { --bond-color: #e3c465; }
 .people-meter[data-level="strained"] { --bond-color: #e6a064; }

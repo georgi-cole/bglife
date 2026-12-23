@@ -22,6 +22,8 @@ const icons: Partial<Record<string, LifeIconName>> = {
   "hospital.gp": "phone",
   "hospital.clinic": "stethoscope",
   "hospital.physical-check": "stethoscope",
+  "hospital.sti-test": "science",
+  "hospital.sti-treatment": "journal",
   "hospital.emergency": "heart",
   "hospital.therapy": "people",
   "hospital.psychology": "people",
@@ -70,8 +72,10 @@ export function HospitalCare({ life, language, options, onOpen, onCosmetic }: Pr
   const caseIds = new Set(healthCaseActions(life).map(option => option.id));
   const active = options.filter(option => caseIds.has(option.id));
   const available = options.filter(option => !caseIds.has(option.id));
+  const sexualHealth = available.filter(option => option.id.startsWith("hospital.sti-"));
   const reception = available.filter(option => primaryCare.has(option.id));
-  const clinics = available.filter(option => !primaryCare.has(option.id) && !wellness.has(option.id) && option.id !== "hospital.cosmetic");
+  const clinics = available.filter(option => !primaryCare.has(option.id) && !wellness.has(option.id)
+    && option.id !== "hospital.cosmetic" && !option.id.startsWith("hospital.sti-"));
   const recovery = available.filter(option => wellness.has(option.id));
   const cosmetic = available.find(option => option.id === "hospital.cosmetic");
   const reviews = scheduledHealthReviews(life);
@@ -118,6 +122,7 @@ export function HospitalCare({ life, language, options, onOpen, onCosmetic }: Pr
     </View>
 
     {tab === "visits" ? <>
+      {sexualHealth.length > 0 && <Section title={t("Сексуално здраве", "Sexual health")}>{sexualHealth.map(row)}</Section>}
       {reception.length > 0 && <Section title={t("Личен лекар и профилактика", "Primary care and screening")}>{reception.map(row)}</Section>}
       {clinics.length > 0 && <Section title={t("Специалисти", "Specialists")}>{clinics.map(row)}</Section>}
       {recovery.length > 0 && <Section title={t("Подкрепа и почивка", "Support and wellbeing")}>{recovery.map(row)}</Section>}

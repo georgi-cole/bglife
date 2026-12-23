@@ -11,6 +11,7 @@ const dist = path.join(root, 'dist');
 const release = path.join(root, 'release');
 const iconName = 'bulgarity-icon.png';
 const serve = process.argv.includes('--serve');
+const playtest = process.argv.includes('--playtest');
 const template = await readFile(path.join(root, 'index.html'), 'utf8');
 const [artCredits, ...licenseTexts] = await Promise.all([
   readFile(path.join(root, 'public/art/CREDITS.txt'), 'utf8'),
@@ -85,6 +86,16 @@ if (serve) {
   const css = packed.outputFiles.find(f => f.path.endsWith('.css')).text.replace(/<\/style/gi, '<\\/style');
   const js = packed.outputFiles.find(f => f.path.endsWith('.js')).text.replace(/<\/script/gi, '<\\/script');
   await mkdir(release, { recursive: true });
-  await writeFile(path.join(release, 'BgLife-Playable.html'), page('<style>' + css + '</style>', '<script>' + js + '</script>'));
+  const standalone = page('<style>' + css + '</style>', '<script>' + js + '</script>');
+  await writeFile(path.join(release, 'BgLife-Playable.html'), standalone);
   console.log('Built dist/ and release/BgLife-Playable.html');
+  if (playtest) {
+    const files = await Promise.all(['national-news', 'journal', 'premium-vampire'].map(async name =>
+      JSON.parse(await readFile(path.join(root, 'content', 'modules', name + '.json'), 'utf8'))));
+    const modules = JSON.stringify({ schemaVersion: 1, files }).replaceAll('<', '\\u003c');
+    const metadata = '<meta name="bglife-premium-playtest" content="1">\n'
+      + '<script type="application/json" id="bglife-playtest-modules">' + modules + '</script>';
+    await writeFile(path.join(release, 'Bulgarity-Playtest.html'), standalone.replace('</head>', () => metadata + '\n</head>'));
+    console.log('Built release/Bulgarity-Playtest.html');
+  }
 }

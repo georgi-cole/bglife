@@ -5,7 +5,7 @@ import { getPeopleActivityDefinitions, personVisitDefinition, remoteBranchLabels
 import { applyNewbornNames, familyPlayEnabled, settleReproductionYear, updateReproduction, type SurnameSource } from "./reproduction.ts";
 import { partnerAccountsYear, payPropertySettlement } from "./maritalFinances.ts";
 import { advanceFamilyDrama, familyDramaPrompt, startFamilyDrama } from "./familyDrama.ts";
-import { backgroundPregnancy } from "./lifeReproduction.ts";
+import { backgroundPregnancy, isIntimacyAction } from "./lifeReproduction.ts";
 import { advancePregnancy, dismissPregnancyNotice, resolvePregnancyCheck, startPregnancyPlay, terminatePregnancy } from "./pregnancyTimeline.ts";
 import { markAnniversaries, trackRelationship } from "./relationships.ts";
 import { markMaternityYear, maternityPay, onMaternityLeave, returnFromMaternity } from "./maternity.ts";
@@ -99,9 +99,10 @@ const pregnancyActions = {
   "pregnancy-end": terminatePregnancy,
 };
 export type PregnancyAction = keyof typeof pregnancyActions;
+type LifeActionRules = { care?: 1; encounter?: 1 };
 export type Command =
   | { age: number; kind: "choice" | "skip-decision"; id: string }
-  | { age: number; kind: "action"; id: string; care?: 1 }
+  | ({ age: number; kind: "action"; id: string } & LifeActionRules)
   | { age: number; kind: "path"; id: string; criminalReview?: 1 }
   | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; contactLives?: ContactRules; childhood?: 1; contentEvent?: ResolvedContentEvent | null; care?: 1 }
   | { age: number; kind: "end" | "maternity-return" | PregnancyAction }
@@ -507,7 +508,7 @@ function applyEffect(s: GameState, effect?: Effect): GameState {
   };
 }
 
-function applyOption(s: GameState, kind: "choice" | "action", option: Option, title: Text, situation?: Text, medicalCare?: true): GameState {
+function applyOption(s: GameState, kind: "choice" | "action", option: Option, title: Text, situation?: Text, rules: LifeActionRules = {}): GameState {
   const result = applyEffect(s, option.effect);
   const stats = kind === "action" && isRepeatedOuting(s, option.id) ? s.stats
     : applyStats(storyStats(s, result, option, kind), talentBonus(s.profile?.talent, option.id));
@@ -516,7 +517,7 @@ function applyOption(s: GameState, kind: "choice" | "action", option: Option, ti
     age: s.age, city: result.city, kind, id: option.id, title, text: option.result,
     person: option.effect?.person, witnesses, cashDelta: result.cash - s.cash, statsDelta: statsChange(s.stats, stats),
     ...(situation && { decision: { choice: option.label, situation } }),
-    ...(medicalCare && { medicalCare }),
+    ...(rules.care && { medicalCare: true }),
   };
   if (result.city !== s.city) memory.movedTo = result.city;
   if (result.career !== s.career && !option.id.startsWith("move.") && !option.id.startsWith("life.work.")) memory.startedCareer = result.career;
@@ -525,7 +526,7 @@ function applyOption(s: GameState, kind: "choice" | "action", option: Option, ti
     choiceId: kind === "choice" ? option.id : s.choiceId,
     usedActions: kind === "action" ? [...s.usedActions, option.id] : s.usedActions,
     history: [...s.history, memory],
-    commands: [...s.commands, { age: s.age, kind, id: option.id, ...(medicalCare && { care: 1 }) }],
+    commands: [...s.commands, { age: s.age, kind, id: option.id, ...rules }],
   };
 }
 
@@ -573,7 +574,7 @@ export function doAction(s: GameState, actionId: string, expectedAge = s.age): G
   return applyAction(s, actionId, expectedAge);
 }
 
-function applyAction(s: GameState, actionId: string, expectedAge: number, replaying = false, care?: 1): GameState {
+function applyAction(s: GameState, actionId: string, expectedAge: number, replaying = false, rules: LifeActionRules = {}): GameState {
   if (s.age !== expectedAge || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
   if (actionId.startsWith("remote-content.")) return chooseRemoteContent(s, actionId);
   if (actionId.startsWith("childhood.")) {
@@ -598,7 +599,7 @@ function applyAction(s: GameState, actionId: string, expectedAge: number, replay
     return isCity(city) ? moveTo(s, city) : s;
   }
   const action = getActions(s).find((a) => a.id === actionId);
-  if (!action) return applyLifeActivity(s, actionId, expectedAge, replaying, care);
+  if (!action) return applyLifeActivity(s, actionId, expectedAge, replaying, rules);
   const result = applyOption(s, "action", action, action.label);
   if (action.id === retire.id) return { ...result, retirement: { age: s.age, payment: Math.round(baseBudget(s).pay * 0.67) } };
   if (action.id.startsWith("life.work.")) return { ...result, localJob: action.id.slice(10) as JobId };
@@ -649,10 +650,10 @@ export function doJusticeAction(s: GameState, id: string, expectedAge = s.age): 
   return { ...result, commands: [...s.commands, { age: s.age, kind: "justice", rules: 1, id }] };
 }
 
-function applyLifeActivity(s: GameState, id: string, expectedAge: number, replaying = false, care?: 1): GameState {
+function applyLifeActivity(s: GameState, id: string, expectedAge: number, replaying = false, rules: LifeActionRules = {}): GameState {
   if (s.age !== expectedAge) return s;
-  const useCareRules = s.lifespanStart !== null && healthCareIds.has(id) && (!replaying || care === 1);
-  if (care && !useCareRules) return s;
+  const useCareRules = s.lifespanStart !== null && healthCareIds.has(id) && (!replaying || rules.care === 1);
+  if (rules.care && !useCareRules) return s;
   const definition = useCareRules ? healthCareActivities(s).find(action => action.id === id)
     : getLifeActivityDefinition(id) ?? kinActivityById(s, id);
   if (!definition || (definition.replayOnly && !replaying)) return s;
@@ -662,7 +663,10 @@ function applyLifeActivity(s: GameState, id: string, expectedAge: number, replay
   const activity = lifeActivityOption(s, definition);
   if (activity.blocked) return s;
 
-  const resolution=definition.resolve?.(s);
+  // Only new encounters can introduce new consequences into a recorded life.
+  const encounter = replaying ? rules.encounter
+    : isIntimacyAction(id) && s.lifespanStart !== null && familyPlayEnabled(s) ? 1 : undefined;
+  const resolution=definition.resolve?.(s, encounter);
   const label=definition.historyTitle ?? (definition.branch ? {
     bg: definition.branch.label.bg+" · "+definition.label.bg,
     en: definition.branch.label.en+" · "+definition.label.en,
@@ -677,7 +681,8 @@ function applyLifeActivity(s: GameState, id: string, expectedAge: number, replay
       trust: resolution?.trust ?? definition.trust, person: definition.person,
     },
   };
-  const result = applyOption(s, "action", option, label, undefined, definition.medicalCare);
+  const result = applyOption(s, "action", option, label, undefined,
+    { ...(definition.medicalCare && { care: 1 }), ...(encounter && { encounter }) });
   const changedSystems = resolution?.lifeSystems ?? definition.update?.(s) ?? s.lifeSystems;
   const lifeSystems = trackRelationship(s, changedSystems, id);
   return { ...result, lifeSystems: definition.resolvesMedicalIssue ? treatHealth(lifeSystems, s.age) : lifeSystems };
@@ -1081,6 +1086,8 @@ export function decodeSave(raw: string): GameState | null {
     for (const [index, c] of saved.commands.entries()) {
       if (!checkpoints(index) || !object(c) || c.age !== s.age || s.finished) return null;
       if ("care" in c && (c.care !== 1 || s.lifespanStart === null || (c.kind !== "year" && (c.kind !== "action" || typeof c.id !== "string" || !healthCareIds.has(c.id))))) return null;
+      if ("encounter" in c && (c.encounter !== 1 || c.kind !== "action" || typeof c.id !== "string" || !isIntimacyAction(c.id)
+        || s.lifespanStart === null || !familyPlayEnabled(s))) return null;
       const care = c.care === 1 ? 1 : undefined;
       let next: GameState;
       if (c.kind === "year") {
@@ -1131,7 +1138,8 @@ export function decodeSave(raw: string): GameState | null {
         if (typeof c.id !== "string" || c.id.length > 100) return null;
         if (c.kind === "choice") next = choose(s, c.id, s.age);
         else if (c.kind === "skip-decision") next = skipDecision(s, c.id, s.age);
-        else if (c.kind === "action") next = applyAction(s, c.id, s.age, true, care);
+        else if (c.kind === "action") next = applyAction(s, c.id, s.age, true,
+          { ...(care && { care }), ...(c.encounter === 1 && { encounter: 1 }) });
         else if (c.kind === "path") {
           if ("criminalReview" in c && (c.criminalReview !== 1 || !/^public-office\.(bribe|procurement)\.accept$/.test(c.id))) return null;
           next = applyPathAction(s, c.id, s.age, c.criminalReview === 1, true);

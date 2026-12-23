@@ -2,10 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   advance, choose, continueLife, decodeSave, doLifeActivity, doPregnancyAction, encodeSave, getChoices,
-  getPersonActivities, nameNewborns, newChapterLife, playYear,
+  getPersonActivities, nameNewborns, newChapterLife, newProfileLife, playYear, startCareerLife,
 } from "../src/engine.ts";
+import { defaultAvatar } from "../src/avatar.ts";
 import { activeContraceptive, annualFailure, conceptionWithProtection } from "../src/contraception.ts";
 import { birthCount, familyRoll } from "../src/fertilityModel.ts";
+import { healthCareStatus } from "../src/lifeHealth.ts";
 import { canEndPregnancy, pregnancyTurnLabel, startPregnancyPlay } from "../src/pregnancyTimeline.ts";
 import { deserialize } from "../src/session.ts";
 
@@ -96,6 +98,50 @@ test("multiple encounters in one year get independent draws and a test precedes 
   assert.equal(second.commands.filter(command => command.id === unprotected).length, 2);
   replay(second);
   replay(confirmed(second));
+});
+
+test("casual encounters can be uneventful, prompt a pregnancy test or lead to a separate clinic visit", () => {
+  function adult(seed) {
+    let life = startCareerLife(newProfileLife({
+      seed, city: "vratsa", avatar: defaultAvatar, presentation: "female",
+      profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null },
+    }));
+    for (let year = 0; year < 18; year++) {
+      if (healthCareStatus(life)?.urgent) life = act(life, "hospital.emergency");
+      life = playYear(life);
+    }
+    assert.equal(life.age, 18);
+    return life;
+  }
+  const encounter = "family.casual.unprotected";
+  const clear = act(adult(0), encounter);
+  assert.equal(clear.lifeSystems.reproduction.notice, null);
+  assert.equal(clear.lifeSystems.sexualHealth, undefined);
+  const repeated = act(clear, encounter);
+  assert.notEqual(repeated.history.at(-1).text.bg, clear.history.at(-1).text.bg);
+  const pregnancy = act(adult(35), encounter);
+  assert.ok(pregnancy.lifeSystems.reproduction.notice?.candidate);
+  assert.match(pregnancy.history.at(-1).text.bg, /дюнер.*\n\n.*тест за бременност/u);
+  replay(pregnancy);
+
+  const initial = adult(10);
+  const protectedLife = act(initial, "family.casual.protected");
+  assert.equal(protectedLife.lifeSystems.sexualHealth, undefined);
+  const infection = act(initial, encounter);
+  assert.equal(infection.lifeSystems.sexualHealth, "test");
+  assert.equal(infection.lifeSystems.reproduction.notice, null);
+  const tested = act(infection, "hospital.sti-test");
+  assert.equal(tested.lifeSystems.sexualHealth, "treatment");
+  assert.deepEqual(tested.lifeSystems.healthCondition, initial.lifeSystems.healthCondition);
+  const recovered = act(tested, "hospital.sti-treatment");
+  assert.equal(recovered.lifeSystems.sexualHealth, undefined);
+  replay(recovered);
+
+  const oldTranscript = JSON.parse(encodeSave(infection));
+  delete oldTranscript.commands.at(-1).encounter;
+  const oldLife = decodeSave(JSON.stringify(oldTranscript));
+  assert.equal(oldLife.lifeSystems.sexualHealth, undefined);
+  assert.equal(oldLife.history.at(-1).text.bg, "Прекарахте вечерта заедно.");
 });
 
 test("a missed period can lead to a negative test and the next Play advances a year", () => {

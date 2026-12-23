@@ -37,7 +37,7 @@ function VipLives({ session, l, onSession, onNewSlot }: Pick<Props, "session" | 
   const t = (bg: string, en: string) => l === "bg" ? bg : en;
   return <section className="store-panel premium-actions">
     <h2>{t("Твоите животи", "Your lives")}</h2>
-    {slots.map(slot => <div className="premium-slot" key={slot.id}>
+    {slots.map(slot => <div className="premium-slot" data-active={slot.active} key={slot.id}>
       <strong>{slot.id + 1}. {slot.life?.profile?.name ?? (slot.life ? t("Дневник", "Journal") : t("Свободно място", "Empty slot"))}</strong>
       {slot.life && <span>{slot.life.age} {t("г.", "yr")}</span>}
       {slot.active ? <><span>{t("Текущ", "Current")}</span>
@@ -98,7 +98,8 @@ function ActionDetail({ action, life, l, product, owned, onAction, onStore, onAp
       : !life.finished && <button className="primary-button" type="button"
           disabled={Boolean(action.disabled || action.input && !input.trim())}
           onClick={() => { const entry = onAction(action.id, action.input ? input : undefined); setResult(entry); setBlocked(!entry); }}>
-          {comparison ? (l === "bg" ? "Приложи" : "Apply") : (l === "bg" ? "Потвърди" : "Confirm")}
+          {action.id === "vampire.awaken.legacy" ? (l === "bg" ? "Приеми обета" : "Accept the oath")
+            : comparison ? (l === "bg" ? "Приложи" : "Apply") : (l === "bg" ? "Потвърди" : "Confirm")}
         </button>}
     {action.disabled && <p>{action.disabled[l]}</p>}
     {result && <p role="status" className="store-outcome">{result.text[l]}</p>}

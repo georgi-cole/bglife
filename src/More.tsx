@@ -64,6 +64,7 @@ type MoreProps = {
   initialCategory?: LifeActivityCategory | null;
   animateEntry?: boolean;
   onJournal?: () => void;
+  onHospital?: () => void;
   onAlbum?: () => void;
   onPlaces?: () => void;
   onJustice: () => void;
@@ -174,17 +175,41 @@ function CategoryStatus({ life, category, l }: { life: GameState; category: Life
     <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
 }
 
-function ActivityFeedback({ feedback, seed, onJournal, l }: { feedback: Memory; seed: number; onJournal?: () => void; l: Language }) {
-  return <div className="activity-feedback">
-    <div role="status"><strong>{feedback.title[l]}</strong><p>{activityMoment(feedback, seed)?.[l] ?? feedback.text[l]}</p></div>
-    {onJournal && <button type="button" onClick={onJournal}>{copy(l, "Към дневника", "View in journal")}<Icon name="right" size={15} /></button>}
+function ActivityFeedback({ feedback, life, onJournal, onHospital, l }: {
+  feedback: Memory; life: GameState; onJournal?: () => void; onHospital?: () => void; l: Language;
+}) {
+  const t = (bg: string, en: string) => copy(l, bg, en);
+  const text = activityMoment(feedback, life.seed)?.[l] ?? feedback.text[l];
+  const statLabels = lifeStatLabels(l);
+  const deltas = statOrder.filter(stat => feedback.statsDelta?.[stat]);
+  const casual = feedback.id.startsWith("family.casual.");
+  const pregnancy = casual && life.lifeSystems.reproduction.notice?.kind === "test";
+  const clinic = casual && !pregnancy && life.lifeSystems.sexualHealth === "test";
+  const followUp = clinic && onHospital ? onHospital : onJournal;
+  return <div className="activity-feedback" data-testid="activity-outcome">
+    <div role="status" className="activity-outcome-copy">
+      {text.split("\n\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      {(feedback.cashDelta !== 0 || deltas.length > 0) && <div className="activity-outcome-changes">
+        {feedback.cashDelta !== 0 && <span data-positive={feedback.cashDelta > 0}>
+          <Icon name="wallet" size={14}/>{feedback.cashDelta > 0 ? "+" : "−"}{money(Math.abs(feedback.cashDelta), l)}
+        </span>}
+        {deltas.map(stat => {
+          const value = feedback.statsDelta?.[stat] ?? 0;
+          return <span key={stat} data-positive={value > 0}>{statLabels[stat]} {value > 0 ? "+" : "−"}{Math.abs(value)}</span>;
+        })}
+      </div>}
+    </div>
+    {followUp && <button type="button" onClick={followUp}>
+      {pregnancy ? t("Към теста за бременност", "Open the pregnancy test") : clinic && onHospital ? t("Към болницата", "Open Hospital")
+        : t("Към дневника", "View in journal")}<Icon name="right" size={15}/>
+    </button>}
   </div>;
 }
 
 const activityIcons: Record<string, IconName> = {
   "hospital.gp":"phone", "hospital.grandma":"home", "hospital.clinic":"plus", "hospital.emergency":"bolt",
   "hospital.therapy":"people", "hospital.psychiatrist":"journal", "hospital.eyes":"eye",
-  "hospital.treatment":"heart", "hospital.follow-up":"calendar",
+  "hospital.treatment":"heart", "hospital.follow-up":"calendar", "hospital.sti-test":"plus", "hospital.sti-treatment":"journal",
   "gym.run":"shoes", "gym.hiit":"bolt", "gym.crossfit":"people",
   "holidays.weekend":"bag", "holidays.picnic":"food", "holidays.local":"pin", "holidays.abroad":"flight",
   "aesthetics.hair":"scissors", "aesthetics.massage":"leaf", "aesthetics.facial":"sparkle",
@@ -193,7 +218,7 @@ const activityIcons: Record<string, IconName> = {
   "fun.club":"music", "fun.bar":"people", "fun.dinner":"food", "fun.cinema":"video",
   "fun.theatre":"sparkle", "fun.concert":"music", "fun.escape-room":"key", "fun.mall":"bag",
   "pets.adopt":"home", "pets.rescue":"heart", "pets.vet":"plus", "pets.play":"sun",
-  "family.tinder":"phone", "family.dating-service":"people", "family.casual":"sparkle", "family.date-eli":"heart",
+  "family.tinder":"phone", "family.dating-service":"people", "family.casual.protected":"check", "family.casual.unprotected":"sparkle", "family.date-eli":"heart",
   "family.time-together":"clock", "family.commit":"check", "family.engage":"ring", "family.marry":"home",
   "family.call-off-engagement":"back", "family.separate":"back", "family.divorce":"back", "fertility.checkup":"plus", "fertility.treatment":"heart",
   "fertility.iui":"plus", "fertility.ivf":"heart", "fertility.donor-ivf":"heart",
@@ -262,7 +287,7 @@ function ActivityDetails({ option, onChoose, l }: { option: LifeActivityOption; 
   </div>;
 }
 
-export function More({ life, l, onActivity, onGiveUp, initialCategory = null, animateEntry = false, onJournal, onAlbum, onPlaces, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
+export function More({ life, l, onActivity, onGiveUp, initialCategory = null, animateEntry = false, onJournal, onHospital, onAlbum, onPlaces, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
   const [selected, setSelected] = useState(initialCategory);
   const [platform, setPlatform] = useState<string | null>(null);
   const [activityId, setActivityId] = useState<string | null>(null);
@@ -377,7 +402,7 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
         <h1 ref={heading} id="more-heading" tabIndex={-1}>{activityTitle ?? platform ?? category.title[l]}</h1>
       </MenuTitle>
     </header>
-    {detail ? result ? <ActivityFeedback feedback={result} seed={life.seed} onJournal={onJournal} l={l}/>
+    {detail ? result ? <ActivityFeedback feedback={result} {...{life, onJournal, onHospital, l}}/>
       : active && <ActivityDetails option={active} onChoose={chooseActivity} l={l}/> : <>
     {!platform && <CategoryStatus life={life} category={category.id} l={l}/>}
     {category.id === "aesthetics" && onAesthetics && <button type="button" className="activity-category" onClick={onAesthetics} data-testid="open-aesthetics">
@@ -394,7 +419,7 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
       <span>{t("Първо вземи решението за тази година.", "Make this year’s story decision to unlock activities.")}</span>
       <button type="button" onClick={onJournal}>{t("Към решението", "Go to decision")}<Icon name="right" size={15} /></button>
     </div>}
-    {feedback && !optionsForCategory.some(option => option.id === feedback.id) && <ActivityFeedback feedback={feedback} seed={life.seed} onJournal={onJournal} l={l}/>}
+    {feedback && !optionsForCategory.some(option => option.id === feedback.id) && <ActivityFeedback {...{feedback, life, onJournal, onHospital, l}}/>}
     {category.id === "social" && !platform ? <div className="activity-directory">
       {[...groups].map(([group, options]) => {
         const key = options[0].id.split(".")[1] as keyof typeof life.lifeSystems.social;

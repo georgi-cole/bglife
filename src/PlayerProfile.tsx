@@ -80,7 +80,7 @@ function MemberCard({ life, member, l, compact = false }: { life: GameState; mem
   </div>;
 }
 
-function FamilyTree({ life, l, tree }: { life: GameState; l: Language; tree: ReturnType<typeof familyTree> }) {
+export function FamilyTree({ life, l, tree = familyTree(life) }: { life: GameState; l: Language; tree?: ReturnType<typeof familyTree> }) {
   const { branches, partner, descendantGroups, unlinkedGrandchildren, extended } = tree;
   const chronicle = familyChronicle(life);
   const card = (member: FamilyMember) => <MemberCard key={member.id} life={life} l={l} member={member}/>;

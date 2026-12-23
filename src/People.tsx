@@ -54,8 +54,8 @@ function ActionRow({options,l,onClick}: {options:LifeActivityOption[];l:Language
   </button>;
 }
 
-export function People({s,l,onFamily,onClose,closeLabel,onActivity,onNight}: {
-  s:GameState;l:Language;onFamily:()=>void;onClose:()=>void;closeLabel:string;onActivity:(contact:PeopleId,options:LifeActivityOption[])=>void; onNight?:(action:string)=>void;
+export function People({s,l,onFamily,onTree,onClose,closeLabel,onActivity,onNight}: {
+  s:GameState;l:Language;onFamily:()=>void;onTree:()=>void;onClose:()=>void;closeLabel:string;onActivity:(contact:PeopleId,options:LifeActivityOption[])=>void; onNight?:(action:string)=>void;
 }) {
   const [selected,setSelected]=useState<PeopleId|null>(null);
   const heading=useRef<HTMLHeadingElement>(null);
@@ -132,6 +132,12 @@ export function People({s,l,onFamily,onClose,closeLabel,onActivity,onNight}: {
         </div>)}
       </section>}
     </> : <div className="people-directory">
+      <button type="button" className="people-row people-tree-link" data-testid="open-family-tree"
+        aria-haspopup="dialog" onClick={onTree}>
+        <span className="people-family-icon"><Icon name="people" size={21}/></span>
+        <span className="people-row-copy"><strong>{t("Родословно дърво","Family tree")}</strong></span>
+        <Icon name="next" size={16}/>
+      </button>
       {s.birthFamily && s.age < 18 && !currentCaregiver(s) && <p className="people-care-note">
         {t("За теб се грижи приемно семейство.","A foster family is looking after you.")}
       </p>}

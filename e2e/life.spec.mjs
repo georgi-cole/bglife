@@ -7,13 +7,15 @@ import { builtGameServer, sitePath } from "./serve-built-game.mjs";
 import { choose, doAction, doLifeActivity, doPathAction, getChoices, hasPendingStoryDecision, newChapterLife, newLife, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
 import { weddingDecision } from "../src/journalDecisions.ts";
 import { healthCareActivities } from "../src/lifeCare.ts";
+import { healthCareStatus } from "../src/lifeHealth.ts";
 import { familyRoll } from "../src/fertilityModel.ts";
 import { startPregnancyPlay } from "../src/pregnancyTimeline.ts";
 import { getWorkDecision } from "../src/workplace.ts";
 import { nextElectionAge } from "../src/politicalCareer.ts";
 import { getRelative } from "../src/birthFamily.ts";
 import { personRelationship } from "../src/peopleIdentity.ts";
-import { serialize } from "../src/sessionCodec.ts";
+import { deserialize, serialize } from "../src/sessionCodec.ts";
+import { heirsForSuccession } from "../src/succession.ts";
 
 const test = base.extend({
   baseURL: async ({}, use) => {
@@ -681,6 +683,86 @@ test("grandparents appear on the same row above their child in the family tree",
   expect(grandmother.y).toBe(grandfather.y);
   expect(grandmother.x + grandmother.width).toBeLessThan(grandfather.x);
   expect(mother.y).toBeGreaterThan(grandfather.y + grandfather.height);
+  await page.getByRole("dialog").getByRole("button", { name: "Затвори" }).tap();
+  await page.locator('[data-tab="people"]').tap();
+  await page.getByTestId("open-family-tree").tap();
+  await expect(page.getByRole("dialog", { name: "Родословно дърво" })).toContainText("Яна Костова");
+});
+
+test("More keeps one row per activity and shows a casual encounter and its clinic follow-up", async ({ page }) => {
+  let life = startCareerLife(newProfileLife({
+    seed: 10, city: "vratsa", presentation: "female", avatar: defaultAvatar,
+    profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null },
+  }));
+  for (let year = 0; year < 18; year++) {
+    if (healthCareStatus(life)?.urgent) life = doLifeActivity(life, "hospital.emergency");
+    life = playYear(life);
+  }
+  expect(life.age).toBe(18);
+  await page.setViewportSize({ width: 900, height: 800 });
+  await resumeFixture(page, life);
+  await page.locator('[data-tab="more"]').tap();
+  const rows = page.locator(".more-directory > button");
+  const first = await rows.nth(0).boundingBox();
+  const second = await rows.nth(1).boundingBox();
+  expect(first.x).toBe(second.x);
+  expect(first.y + first.height).toBeLessThan(second.y);
+  await page.locator('.more-directory [data-category="family"]').tap();
+  await page.locator('[data-activity-id="family.casual.unprotected"]').tap();
+  await page.locator('[data-activity-confirm="family.casual.unprotected"]').tap();
+  const outcome = page.getByTestId("activity-outcome");
+  await expect(outcome).toContainText("хамали");
+  await expect(outcome).toContainText("полово предавана инфекция");
+  await expect(outcome.locator(".activity-outcome-changes > span")).toHaveCount(2);
+  await outcome.getByRole("button", { name: "Към болницата" }).tap();
+  await page.locator('[data-activity-id="hospital.sti-test"]').tap();
+  await page.locator('[data-activity-confirm="hospital.sti-test"]').tap();
+  await expect(outcome).toContainText("Изследването установи полово предавана инфекция");
+  await page.getByRole("button", { name: "Към дейностите" }).tap();
+  await page.locator('[data-activity-id="hospital.sti-treatment"]').tap();
+  await page.locator('[data-activity-confirm="hospital.sti-treatment"]').tap();
+  await expect(outcome).toContainText("Лечението приключи");
+});
+
+test("a death opens the animated memorial and a named heir can continue after reading the journal", async ({ page }) => {
+  let life = startCareerLife(newProfileLife({
+    seed: 2, city: "sofia", avatar: defaultAvatar, presentation: "female",
+    profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null },
+  }));
+  for (let year = 0; year < 60; year++) {
+    if (life.age === 20) life = doLifeActivity(doLifeActivity(life, "legacy.add.friend"), "legacy.prepare");
+    if (healthCareStatus(life)?.urgent) life = doLifeActivity(life, "hospital.emergency");
+    life = playYear(life);
+  }
+  if (healthCareStatus(life)?.urgent) life = doLifeActivity(life, "hospital.emergency");
+  const ended = playYear(life);
+  const [heir] = heirsForSuccession(ended);
+  expect(heir?.id).toBe("friend");
+  await page.addInitScript(() => {
+    window.deathCues = 0;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.src.endsWith("/bglife_death.wav")) window.deathCues++;
+      return Promise.resolve();
+    };
+  });
+  await resumeFixture(page, life);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.getByTestId("advance").tap();
+  const memorial = page.getByTestId("death-memorial");
+  await expect(memorial).toContainText("Лора Иванова");
+  await expect(memorial.getByTestId("death-cause")).toContainText(/\S/u);
+  await expect(memorial.locator(".memorial-stone")).toHaveCSS("animation-name", "memorial-reveal");
+  expect(await page.evaluate(() => window.deathCues)).toBe(1);
+  await page.getByRole("button", { name: "Прочети дневника" }).tap();
+  await expect(page.locator('[data-event-id="death"]')).toContainText("Животът ми приключи");
+  await page.getByRole("button", { name: "Към епилога" }).tap();
+  await page.getByTestId("epilogue-continue-heir").tap();
+  await page.getByTestId("succession-heir-friend").tap();
+  await page.getByTestId("succession-confirm").tap();
+  await expect(page.getByTestId("chapter-age")).toContainText(String(heir.age));
+  const saved = deserialize(await page.evaluate(() => localStorage.getItem("bglife.journal.v1")));
+  expect(saved.life.profile.name).toBe(heir.name.bg);
+  expect(saved.album.at(-1)?.death).toEqual(ended.death);
 });
 
 test("an out-of-town family profile offers contact by phone and a visit in the right city", async ({ page }) => {

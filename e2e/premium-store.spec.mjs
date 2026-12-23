@@ -166,6 +166,34 @@ test("test access keeps purchases separate and reopens a real premium action fro
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("bglife.journal.v1")).life.includes('"kind":"premium"'))).toBe(false);
 });
 
+test("the family letter opens from the journal after the eighteenth birthday and stays until answered", async ({ page }) => {
+  let life = doPremiumAction(startCareerLife(newLife(41, null, "sofia")), "vampire", "vampire.origin.legacy", ["vampire"]);
+  for (let year = 0; year < 17; year++) life = playYear(life);
+  expect(life.age).toBe(17);
+  await page.addInitScript(saved => {
+    const key = "bglife.premium.playtest.v1";
+    if (!localStorage.getItem(key)) localStorage.setItem(key, saved);
+  }, serialize({ life, album: [] }));
+  await page.goto("./?premium=playtest");
+  await page.getByRole("button", { name: /^Продължи/ }).tap();
+  const letter = page.getByTestId("family-letter");
+  await expect(letter).toHaveCount(0);
+  await page.getByTestId("advance").tap();
+  await expect(page.locator('[data-life-year="18"]')).toContainText("подадоха запечатано семейно писмо");
+  await expect(letter).toBeVisible();
+  await page.getByTestId("advance").tap();
+  await expect(page.locator('[data-life-year="19"]')).toContainText("Отвори семейното писмо");
+  await letter.getByRole("button", { name: "Отвори семейното писмо" }).tap();
+  const mode = page.getByTestId("premium-gameplay-vampire");
+  await expect(mode.getByText(/ключът за убежището е в плика/)).toBeVisible();
+  await expect(mode.getByTestId("premium-action-vampire.awaken.legacy")).toHaveAttribute("aria-expanded", "true");
+  await mode.getByTestId("premium-action-vampire.origin.decline").tap();
+  await mode.getByRole("button", { name: "Потвърди", exact: true }).tap();
+  await expect(mode.getByRole("status")).toContainText("Прибра писмото");
+  await mode.getByRole("button", { name: "Назад", exact: true }).tap();
+  await expect(letter).toHaveCount(0);
+});
+
 test("the calendar opens a VIP origin decision at its deadline and records the result", async ({ page }) => {
   let life = startCareerLife(newLife(41, null, "sofia"));
   life = doPremiumAction(life, "vip", "studio", ["vip"]);

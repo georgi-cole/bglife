@@ -1,0 +1,91 @@
+.game-layout.memorial-layout {
+  grid-row: 1 / -1;
+  background: radial-gradient(ellipse at 50% 9rem, #50242d 0%, #2d141b 54%, #1d1016 100%);
+  padding-top: max(1.25rem, env(safe-area-inset-top, 0px));
+}
+.memorial-layout .main-column { max-width: 39rem; }
+.life-memorial {
+  display: grid;
+  gap: .85rem;
+  color: #ffe9dd;
+}
+.memorial-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: .8rem;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(1.6rem, 6vw, 3.1rem) 1rem 1.5rem;
+  border: 1px solid #925760;
+  border-radius: 1.1rem;
+  background: #4a222b;
+}
+.memorial-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #48141bbf 0%, #32141ad6 60%, #29131bf5 100%),
+    url("../public/art/home-stara-planina.webp") center 48% / cover;
+}
+.memorial-stone {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  position: relative;
+  width: 5.2rem;
+  height: 6rem;
+  margin-bottom: .42rem;
+  border: 1px solid #e5a89a;
+  border-radius: 2.5rem 2.5rem .25rem .25rem;
+  background: linear-gradient(148deg, #a0676d, #61393f 60%, #3b242d);
+  box-shadow: inset 0 0 0 .27rem #3217204d, 0 0 1.6rem #ed8e774d;
+}
+.memorial-stone::after {
+  content: "";
+  position: absolute;
+  inset: auto -.65rem -.48rem;
+  height: .6rem;
+  border: 1px solid #ad6d6c;
+  border-radius: .2rem;
+  background: linear-gradient(#684047, #33202a);
+}
+.memorial-stone span {
+  width: 2.1rem;
+  height: 2.7rem;
+  background:
+    linear-gradient(#f2c5ad, #f2c5ad) center .1rem / 1px 1.28rem no-repeat,
+    linear-gradient(#f2c5ad, #f2c5ad) center .55rem / .9rem 1px no-repeat,
+    linear-gradient(#efb8aa, #efb8aa) center 1.9rem / 1.85rem 1px no-repeat,
+    linear-gradient(#efb8aa, #efb8aa) center 2.25rem / 1.2rem 1px no-repeat;
+}
+.memorial-inscription { display: grid; gap: .36rem; }
+.memorial-inscription p { margin: 0; color: #ecc4b9; }
+.memorial-inscription p:first-child { color: #ffbaaa; font-weight: 720; font-size: .88rem; }
+.memorial-inscription h1 {
+  margin: 0;
+  color: #ffe9dd;
+  font: 700 clamp(1.8rem, 7vw, 2.85rem) / 1.1 var(--serif);
+  overflow-wrap: anywhere;
+}
+.memorial-inscription .memorial-cause { margin-top: .22rem; color: #ffe9dd; }
+.life-memorial .secondary-button { background: #44242e; border-color: #89525c; }
+.life-memorial .secondary-button:hover { background: #5a303d; }
+.life-memorial .estate-summary { background: #3a2028; border-color: #865259; }
+.memorial-heir { display: grid; gap: .32rem; text-align: start; }
+.memorial-heir small { color: var(--secondary); }
+.choice-sheet-options { display: grid; gap: .5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .memorial-scene::before { animation: memorial-landscape 1.35s ease-out both; }
+  .memorial-stone { animation: memorial-reveal .72s .1s ease-out both; }
+  .memorial-inscription { animation: memorial-reveal .62s .36s ease-out both; }
+}
+@keyframes memorial-landscape {
+  from { transform: scale(1.1); filter: brightness(.6); }
+}
+@keyframes memorial-reveal {
+  from { opacity: 0; transform: translateY(.65rem); }
+}

@@ -409,8 +409,9 @@ function initialActions(life: GameState, state: VampireState | undefined, rules:
       "Choose a background for this life. At 18 you can accept the family oath or remain human."))];
   if (!canAwaken(life) || state?.night?.declined) return [];
   const actions = [
-    action("awaken.legacy", t("Отвори семейното писмо", "Open the family letter"),
-      t("Нощният обет ти дава убежище. Започва живот на кръволак.", "The night oath brings a refuge. Your life as a Kravolak begins.")),
+    action("awaken.legacy", t("Приеми семейния обет", "Accept the family oath"),
+      t("„Ако искаш да поемеш по нашия път, ключът за убежището е в плика. Ако не искаш, просто прибери писмото.“ С приемането на обета започва животът ти като кръволак.",
+        "“If you want to follow our path, the key to the refuge is in this envelope. If you don’t, simply put the letter away.” Accepting the oath begins your life as a Kravolak.")),
     action("awaken.stranger", t("Приеми нощната покана", "Accept the night invitation"),
       t("Чуждият обет носи повече начална сила и повече следи.", "A stranger’s oath brings more initial power and a longer trail.")),
   ];
@@ -760,14 +761,24 @@ function resolveDecade(life: GameState, state: VampireState, accepted: boolean):
   return { state: next, ...(accepted && era === "supply" && { cashDelta: -6_000 }), text: nightEras[era][accepted ? "done" : "skipped"] };
 }
 
+export function vampireFamilyLetter(life: GameState, state = life.premium?.vampire) {
+  if (!state?.night?.dormant || state.night.declined || !canAwaken(life)) return;
+  return {
+    id: "vampire-inheritance-18", pack: "vampire", action: "vampire.awaken.legacy",
+    title: t("Семейното писмо", "The family letter"),
+    button: t("Отвори семейното писмо", "Open the family letter"),
+    detail: t("Писмото за пълнолетието ти е тук. Отвори го, за да решиш дали да приемеш Обета или да останеш човек.",
+      "Your coming-of-age letter has arrived. Open it to decide whether to take the oath or remain human."),
+    cause: t("Избра Нощно наследство за този живот.", "You chose the Night Inheritance for this life."),
+    dueAge: life.age, priority: "optional",
+  } as const;
+}
+
 export function vampireAgenda(life: GameState, state: VampireState | undefined): readonly PremiumAgendaEvent[] {
   if (!state?.night || life.finished) return [];
   if (state.night.dormant) {
-    return life.age >= 18 && !state.night.declined ? [{ id: "vampire-inheritance-18", pack: "vampire",
-      action: "vampire.awaken.legacy", title: t("Семейното писмо", "The family letter"),
-      detail: t("Днес можеш да приемеш Обета или да продължиш човешкия си живот.", "Today you can take the oath or continue your human life."),
-      cause: t("Избра Нощно наследство за този живот.", "You chose the Night Inheritance for this life."),
-      dueAge: 18, priority: "optional" }] : [];
+    const letter = vampireFamilyLetter(life, state);
+    return letter ? [letter] : [];
   }
   const agenda: PremiumAgendaEvent[] = [];
   if (state.ritual) agenda.push({ id: "vampire-oath-" + state.ritual.person + "-" + state.ritual.age, pack: "vampire",
@@ -817,8 +828,8 @@ export function closeVampire(life: GameState, state: VampireState, ended: boolea
   const events: { id: string; text: Text }[] = [];
   if (state.night?.dormant) {
     if (life.age === 17 && !state.night.declined) events.push({ id: "vampire.inheritance",
-      text: t("Утре отваряш семейното писмо. Обетът ще стане твой само ако го приемеш.",
-        "Tomorrow the family letter is yours to open. The oath will be yours only if you accept it.") });
+      text: t("За пълнолетието ми подадоха запечатано семейно писмо. Мога да го отворя от Дневника и да реша дали да приема Обета.",
+        "I was handed a sealed family letter on my eighteenth birthday. I can open it in the journal and decide whether to take the oath.") });
     return { state, events };
   }
   const ration = willUseReserve(state);

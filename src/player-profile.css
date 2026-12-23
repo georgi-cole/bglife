@@ -76,6 +76,7 @@ button.character-summary:hover, button.character-money:hover { background: #ffff
 .journal-finances > .life-year-budget { margin-block: .34rem; }
 
 .player-profile-dialog.modal-card { width: min(29rem, calc(100% - 1.3rem)); max-height: calc(100dvh - 1.4rem); padding: .78rem; }
+.family-tree-dialog.modal-card { width: min(41rem, calc(100% - 1.3rem)); }
 .player-profile-dialog .dialog-head { margin-bottom: .43rem; }
 .player-profile-dialog .dialog-head h2 { font: 700 1.25rem/1.15 var(--serif); color: #f0d2ab; }
 .profile-heading { display: flex; align-items: center; gap: .68rem; padding: .6rem; border-radius: .64rem; background: linear-gradient(110deg, #45382b, #33282d 80%); }

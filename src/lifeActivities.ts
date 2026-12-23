@@ -42,6 +42,7 @@ export type LifeSystems = {
   medicalIssue: "routine" | "urgent" | null;
   healthCondition?: HealthCondition | null;
   healthFollowUps?: HealthCareCase[];
+  sexualHealth?: "test" | "treatment";
   kinBonds?: Partial<Record<KinId, number>>;
   contacts?: ContactWorld;
   familyDrama?: FamilyDrama;
@@ -93,7 +94,7 @@ export type LifeActivityDefinition = {
   exclusive?: string;
   repeatable?: boolean;
   replayOnly?: true;
-  resolve?: (s: GameState) => ActivityResolution;
+  resolve?: (s: GameState, encounter?: 1) => ActivityResolution;
 };
 
 export type LifeActivityOption = Pick<LifeActivityDefinition, "id" | "category" | "label" | "minAge" | "branch" | "confirm"> & {

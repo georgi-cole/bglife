@@ -27,7 +27,7 @@ export function PremiumAgendaScreen({ life, l, onBack, onAdvance, onOpen, onGuid
       <h2>{entry.title[l]}</h2>
       <p>{entry.detail[l]}</p>
       <p>{entry.cause[l]}</p>
-      <p>{t("Срок", "Due")} · {entry.dueAge} {t("г.", "yr")}</p>
+      {entry.priority !== "optional" && <p>{t("Срок", "Due")} · {entry.dueAge} {t("г.", "yr")}</p>}
       {entry.heldTitle ? <p>{t("Изчаква", "Waiting for")} · {entry.heldTitle[l]}</p>
         : <button type="button" className="secondary-button" onClick={() => onOpen(entry.pack, entry.action)}>{t("Към решението", "Open decision")}</button>}
     </section>)}
