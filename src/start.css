@@ -185,6 +185,7 @@
   padding-inline: .62rem 1rem;
   border: 1px solid #f5dfad;
   border-radius: .58rem 1.18rem 1.18rem .58rem;
+  color: #253021;
   background: linear-gradient(110deg, #f8e9c2, #ebc785);
   box-shadow: inset 0 0 0 3px #8f683d29, 0 .28rem .7rem #080c09a6;
 }
@@ -206,6 +207,8 @@
 }
 
 .start-actions .start-new-life--compact { min-height: 3.15rem; }
+.start-new-life--compact > svg { margin-inline-start: auto; color: #604526; }
+.start-new-life--compact .start-play svg { color: #fff0ce; }
 .start-new-life--compact .start-play { flex-basis: 1.95rem; height: 1.95rem; }
 
 .start-destinations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }

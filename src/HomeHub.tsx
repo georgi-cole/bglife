@@ -77,7 +77,7 @@ export function HomeHub({ life, l, onContinue, onNewLife, onStore, onLives, onHi
           <Icon name="next" size={19} />
         </button>
 
-        {hasLife && <button className="start-primary start-new-life start-new-life--compact" onClick={onNewLife}>
+        {hasLife && <button className="start-option start-new-life start-new-life--compact" onClick={onNewLife}>
           <span className="start-play"><Icon name="plus" size={20}/></span>
           <span className="start-primary-text"><strong>{t("Нов живот", "New life")}</strong></span>
           <Icon name="next" size={17} />
