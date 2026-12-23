@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { getAvatarStage, type AvatarLook } from "../../src/avatar.ts";
 import type { GameState } from "../../src/engine.ts";
 import type { Language } from "../../src/sessionCodec.ts";
+import { rewindLabel } from "../../src/premiumLives.ts";
 import { isAwakenedVampire } from "../../src/premiumVampire.ts";
 import { Avatar } from "./Avatar";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
@@ -16,12 +17,14 @@ const meters = [
   ["influence", "Влияние", "Influence", "#C6AEED", "#CBAAFB"],
 ] as const;
 
-export function JournalProfile({ life, language, look, archived, onAppearance }: {
+export function JournalProfile({ life, language, look, archived, onAppearance, onRewind, saving }: {
   life: GameState;
   language: Language;
   look: AvatarLook;
   archived: boolean;
   onAppearance?: () => void;
+  onRewind?: () => void;
+  saving?: boolean;
 }) {
   const name = lifeName(life, language);
   const city = town(life.city, language);
@@ -50,6 +53,11 @@ export function JournalProfile({ life, language, look, archived, onAppearance }:
         <Text style={styles.wallet} accessibilityLabel={translation(language, "Наличност", "Balance") + " " + money(life.cash, language)}>
           {money(life.cash, language)}
         </Text>
+        {onRewind && <Pressable testID="rewind-year" accessibilityRole="button" accessibilityLabel={rewindLabel[language]}
+          accessibilityState={{ disabled: saving }} disabled={saving} onPress={onRewind}
+          style={({ pressed }) => [styles.rewind, pressed && styles.pressed, saving && styles.disabled]}>
+          <LifeIcon name="rewind" size={21} tint="#BCD0FB" />
+        </Pressable>}
       </View>
       {!darkJournal && <JournalStats stats={life.stats} language={language} />}
     </View>
@@ -114,6 +122,8 @@ const styles = StyleSheet.create({
   profileDetail: { color: darkJournal ? journalColor.muted : "#D7E4D9", fontSize: darkJournal ? 12 : 13, lineHeight: 16 },
   wallet: { color: darkJournal ? journalColor.gain : color.gold, maxWidth: "32%", fontSize: 15, fontWeight: "800",
     textAlign: "right", fontVariant: ["tabular-nums"] },
+  rewind: { width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth, borderColor: "#586986", backgroundColor: "#31394D" },
   meters: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   footerMeters: { width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 11, paddingVertical: 8, gap: 2,
     borderTopWidth: StyleSheet.hairlineWidth, borderColor: journalColor.rule },

@@ -765,6 +765,51 @@ test("a death opens the animated memorial and a named heir can continue after re
   expect(saved.album.at(-1)?.death).toEqual(ended.death);
 });
 
+test("the playtest can turn back time from the journal or the first memorial action", async ({ page }) => {
+  let life = startCareerLife(newLife(331, defaultAvatar, "sofia"));
+  while (life.age < 3 && !life.finished) life = playYear(life);
+  expect(playYear(life).death?.age).toBe(3);
+  await page.addInitScript(saved => {
+    localStorage.setItem("bglife.language", "bg");
+    for (const key of ["bglife.journal.v1", "bglife.premium.playtest.v1"]) {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, saved);
+    }
+  }, serialize({ life, album: [] }));
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const resume = page.getByRole("button", { name: /^Продължи/ });
+  const rewind = page.getByTestId("rewind-year");
+  const memorialRewind = page.getByTestId("epilogue-rewind");
+  const confirm = page.getByTestId("confirm-rewind");
+  const age = page.getByTestId("chapter-age");
+
+  await page.goto("./");
+  await resume.tap();
+  await expect(rewind).toHaveCount(0);
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("death-memorial")).toBeVisible();
+  await expect(memorialRewind).toHaveCount(0);
+
+  await page.goto("./?premium=playtest");
+  await resume.tap();
+  await rewind.tap();
+  await page.getByRole("dialog", { name: "Върни времето" }).getByRole("button", { name: "Отказ" }).tap();
+  await expect(age).toHaveText("3 г.");
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("life-recap").locator(".ending-actions button").first()).toHaveText("Върни времето");
+  await expect(memorialRewind).toHaveCSS("background-color", "rgb(185, 209, 246)");
+  await memorialRewind.tap();
+  await confirm.tap();
+  await expect(age).toHaveText("2 г.");
+  await expect(page.getByTestId("death-memorial")).toHaveCount(0);
+  await rewind.tap();
+  await confirm.tap();
+  await expect(age).toHaveText("1 г.");
+  await page.reload();
+  await resume.tap();
+  await expect(age).toHaveText("1 г.");
+});
+
 test("an out-of-town family profile offers contact by phone and a visit in the right city", async ({ page }) => {
   let life = startCareerLife(newProfileLife({
     seed: 108, city: "tryavna", presentation: "female", avatar: defaultAvatar,

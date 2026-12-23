@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentProps, type ReactEl
 import { FlatList, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
 import { wardrobeProductFor } from "../../src/premiumStore.ts";
+import { rewindBirthday, rewindLabel, rewindLife, rewindNotice } from "../../src/premiumLives.ts";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { selectionAsync } from "expo-haptics";
@@ -285,7 +286,7 @@ function BirthNames({ life, birth }: { life: GameState; birth: BirthNaming }) {
 }
 
 export function JournalScreen({ navigation, route }: NativeStackScreenProps<Screens, "Journal">) {
-  const { session, language, saving, updateSession } = useGame();
+  const { session, language, premiumOwned, saving, updateSession } = useGame();
   const nightActivity = useNightActivity();
   const focused = useIsFocused();
   const archive = route.params?.archive;
@@ -296,6 +297,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const list = useRef<FlatList<Year>>(null);
   const [explicitPrompt, setExplicitPrompt] = useState<string | null>(null);
   const [readingFinishedLife, setReadingFinishedLife] = useState<GameState | null>(null);
+  const [rewindTarget, setRewindTarget] = useState<GameState | null>(null);
   const [confirmPregnancyEnd, setConfirmPregnancyEnd] = useState(false);
   const [decisionReceipt, setDecisionReceipt] = useState<{ decision: JournalDecision; entry: Memory } | null>(null);
   const [submittedDecision, setSubmittedDecision] = useState<JournalDecision | null>(null);
@@ -307,6 +309,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const age = life.age;
   const showEpilogue = darkJournal && life.finished && readingFinishedLife !== life;
   const showMemorial = showEpilogue && Boolean(life.death);
+  const rewindAge = archived ? undefined : rewindBirthday(life, premiumOwned);
+  const showRewind = focused && rewindTarget === life && rewindAge !== undefined;
   const health = !archived && !life.finished ? healthCareStatus(life) : null;
   const sexualHealth = archived ? undefined : sexualHealthFollowUp(life);
   const letter = archived ? undefined : vampireFamilyLetter(life);
@@ -318,7 +322,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const maternity = maternityStatus(life);
   const court = hasCourtDecision(life);
   const confined = inCustody(life);
-  const showDecision = !archived && focused && !life.finished && !birth && !notice && !court && !confined && !decisionReceipt && !submittedDecision;
+  const showDecision = !archived && focused && !life.finished && !birth && !notice && !court && !confined && !decisionReceipt && !submittedDecision && !showRewind;
   const { workDecision, decision, explicit } = showDecision
     ? journalPrompt(life, explicitPrompt)
     : { workDecision: null, decision: null, explicit: false };
@@ -344,7 +348,24 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
     onJournal={darkJournal ? () => setReadingFinishedLife(life) : undefined}
     onTree={() => navigation.navigate("FamilyTree", { archive })}
     onContinue={archived ? undefined : id => { void startAsHeir(id); }}
+    onRewind={rewindAge !== undefined ? () => setRewindTarget(life) : undefined}
     onAlbum={archived ? undefined : () => navigation.navigate("Album")} /> : null;
+
+  async function confirmRewind() {
+    let rewound = false;
+    const saved = await updateSession(current => {
+      if (archived || current.life !== rewindTarget) return current;
+      const next = rewindLife(current, premiumOwned);
+      rewound = next !== current;
+      return next;
+    }, false);
+    if (!saved || !rewound) return;
+    setRewindTarget(null);
+    setReadingFinishedLife(null);
+    setExplicitPrompt(null);
+    setDecisionReceipt(null);
+    list.current?.scrollToOffset({ offset: 0, animated: false });
+  }
 
   async function startAsHeir(id: PeopleId) {
     let started = false;
@@ -404,7 +425,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
         style={showMemorial ? styles.memorialBackground : life.premium?.vip?.theme ? styles.vipBanner : styles.banner}>
         {!showEpilogue && <JournalProfile life={life} language={language} look={look} archived={archived}
           onAppearance={archived || life.finished ? undefined
-            : () => navigation.navigate("Premium", { id: wardrobeProductFor(life.avatar?.presentation) })} />}
+            : () => navigation.navigate("Premium", { id: wardrobeProductFor(life.avatar?.presentation) })}
+          onRewind={!life.finished && rewindAge !== undefined ? () => setRewindTarget(life) : undefined} saving={saving} />}
       </SafeAreaView>
       {showEpilogue ? <ScrollView contentContainerStyle={base.scroll}>{epilogue}</ScrollView> : <>
       {darkJournal && (!archived || life.finished) && <View style={styles.timelineHeader}>
@@ -489,6 +511,12 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
           ]} />)}
         {darkJournal && !showEpilogue && <JournalStats stats={life.stats} language={language} />}
       </SafeAreaView>
+      {showRewind && <GameSheet title={rewindLabel[language]} icon="rewind" tone="blue" saving={saving}
+        closeLabel={text.cancel} onClose={() => setRewindTarget(null)} testID="rewind-sheet">
+        <SheetText>{rewindNotice(rewindAge)[language]}</SheetText>
+        <SheetOption tone="blue" primary label={t("Потвърди", "Confirm")} disabled={saving} testID="confirm-rewind"
+          onPress={() => { void confirmRewind(); }} />
+      </GameSheet>}
       {pregnancyPrompt && <GameSheet title={pregnancyPrompt.title[language]} icon="heart" tone="plum"
         saving={saving} closeLabel={t("Затвори", "Close")} onClose={notice?.kind === "test" ? undefined : proceedWithPregnancyNotice}>
         <SheetText>{pregnancyPrompt.text[language]}</SheetText>

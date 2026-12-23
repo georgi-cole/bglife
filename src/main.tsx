@@ -37,7 +37,7 @@ import {HomeHub} from "./HomeHub.tsx";
 import {HowToPlay} from "./HowToPlay.tsx";
 import { PremiumStore } from "./PremiumStore.tsx";
 import { PremiumGameplayScreen } from "./PremiumGameplayScreen.tsx";
-import { createLifeInSlot, type VipSlot } from "./premiumLives.ts";
+import { createLifeInSlot, rewindBirthday, rewindLabel, rewindLife, rewindNotice, type VipSlot } from "./premiumLives.ts";
 import { isWebPremiumPlaytest, previewPremiumProducts } from "./premiumAccess.ts";
 import type { PremiumProduct } from "./premiumModel.ts";
 import { storeCopy, wardrobeProductFor, type StoreProductId } from "./premiumStore.ts";
@@ -56,7 +56,7 @@ import { NightActionDialog, NightLifeScreen } from "./NightLifeScreen.tsx";
 import type { NightAct, NightSection } from "./nightLife.ts";
 import { isAwakenedVampire } from "./premiumVampire.ts";
 
-type Dialog="profile"|"family-tree"|"settings"|"replay"|"guide"|"give-up"|"pregnancy-end"|null;
+type Dialog="profile"|"family-tree"|"settings"|"replay"|"rewind"|"guide"|"give-up"|"pregnancy-end"|null;
 type Screen = "home" | "game" | "album" | "avatar" | "store" | "premium" | "agenda" | "justice";
 const premiumPlaytest = isWebPremiumPlaytest();
 const premiumOwned = premiumPlaytest ? previewPremiumProducts : [];
@@ -114,6 +114,7 @@ function App(){
   const justiceOrigin=useRef<"journal"|"more">("journal");
   const endTarget=useRef<GameState|null>(null);
   const pregnancyEndTarget=useRef<GameState|null>(null);
+  const rewindTarget=useRef<GameState|null>(null);
   const nextLogPosition=useRef<LogPosition|null>(null);
   const s=session.life,t=(bg:string,en:string)=>copy(l,bg,en);
   const awakened=isAwakenedVampire(s.premium?.vampire);
@@ -134,12 +135,13 @@ function App(){
   const menuDialog=dialog==="settings"||dialog==="guide";
   const showJournal=screen==="game"&&tab==="journal";
   const showMemorial=showJournal&&Boolean(s.death)&&readingFinishedLife!==s;
+  const rewindAge=showJournal?rewindBirthday(s,premiumOwned):undefined;
   const showNav=screen==="game"&&!showMemorial&&(tab==="journal"||tab==="career"||tab==="workplace");
   const showDecision=showJournal&&!s.finished&&!dialog&&!personAction&&!nightAction&&!pregnancyNotice&&!s.lifeSystems.reproduction.naming
     && !hasCourtDecision(s) && !inCustody(s);
   const {workDecision, decision:pendingDecision, explicit:optional}=showDecision
     ? journalPrompt(s,cityPrompt) : {workDecision:null,decision:null,explicit:false};
-  const dialogTitle=dialog==="profile"?t("Профил","Profile"):dialog==="family-tree"?t("Родословно дърво","Family tree"):dialog==="settings"?t("Настройки","Settings"):dialog==="give-up"?t("Приключване на живота","End this life"):dialog==="pregnancy-end"?t("Прекъсване на бременността","End the pregnancy"):t("Нов живот","New life");
+  const dialogTitle=dialog==="profile"?t("Профил","Profile"):dialog==="family-tree"?t("Родословно дърво","Family tree"):dialog==="settings"?t("Настройки","Settings"):dialog==="give-up"?t("Приключване на живота","End this life"):dialog==="pregnancy-end"?t("Прекъсване на бременността","End the pregnancy"):dialog==="rewind"?rewindLabel[l]:t("Нов живот","New life");
   function commit(next:Session,sound?:GameCue|false){
     const previous=live.current.life;
     if(next.life!==previous){
@@ -276,6 +278,23 @@ function App(){
   function readFinishedJournal(){
     setReadingFinishedLife(s);
     openJournal(s,true);
+  }
+  function requestRewind(){
+    if(rewindAge===undefined||live.current.life!==s)return;
+    rewindTarget.current=s;
+    setDialog("rewind");
+  }
+  function confirmRewind(){
+    const current=live.current;
+    if(rewindTarget.current!==current.life)return;
+    const next=rewindLife(current,premiumOwned);
+    if(next===current)return;
+    close();
+    setReadingFinishedLife(null);
+    setCityPrompt(null);
+    lastDecisionSound.current=null;
+    commit(next,false);
+    openJournal(next.life,true);
   }
   function startHeir(id:PeopleId){
     const current=live.current;
@@ -521,6 +540,7 @@ function App(){
     importRef.current=null;
     endTarget.current=null;
     pregnancyEndTarget.current=null;
+    rewindTarget.current=null;
   }
   function importBackup(){
     if(!importRef.current)return;
@@ -548,6 +568,10 @@ function App(){
     journal:t("Назад към дневника","Back to journal"),
   }[moreMenu.parent];
   const toolbar = <div className="masthead-actions">
+    {showJournal&&!s.finished&&rewindAge!==undefined&&<button type="button" className="icon-button rewind-control"
+      data-testid="rewind-year" aria-label={rewindLabel[l]} title={rewindLabel[l]} aria-haspopup="dialog" onClick={requestRewind}>
+      <Icon name="rewind" size={18}/>
+    </button>}
     <button className="lang-button" data-testid="language" onClick={setLocale} aria-label={t("Switch to English","Премини на български")}>{l==="bg"?"EN":"БГ"}</button>
     <button className="icon-button" data-testid="settings" onClick={openSettings} aria-label={t("Настройки","Settings")}><Icon name="settings"/></button>
   </div>;
@@ -591,7 +615,8 @@ function App(){
        screen==="avatar"?<AvatarCreator l={l} vip={vip || newVipSlot.current !== undefined} onVip={toggleTrialVip} nightAvailable={premiumOwned.includes("vampire")} onClose={cancelAvatarCreator} onStart={startWithAvatar}/>:
        screen==="album"?<Album {...menuProps} back s={s} archive={session.album} l={l}/>:
        showMemorial?<LifeEpilogue life={s} l={l} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")}
-         onTree={()=>setDialog("family-tree")} onJournal={readFinishedJournal} onContinue={startHeir}/>:
+         onTree={()=>setDialog("family-tree")} onJournal={readFinishedJournal} onContinue={startHeir}
+         onRewind={rewindAge!==undefined?requestRewind:undefined}/>:
        tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onChildhoodDecision={()=>setCityPrompt(childhoodDecision(s)?.key??null)} onFamilyDecision={()=>setCityPrompt(familyDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMemorial={()=>setReadingFinishedLife(null)} onFamilyLetter={id=>openPremium("vampire","game",id)} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")} onJustice={()=>openJustice()} onGuidance={openGuidance}
          onNight={nightAvailable?openNight:undefined} onNightAction={setNightAction}/>:
        tab==="career"?<Career key={careerStart} initialPanel={careerStart} s={s} l={l} onClose={closeMenu} onMaternityReturn={()=>act(v=>doMaternityReturn(v,s.age))} onWorkplace={()=>route("workplace")} onPlaces={()=>{setPlacesFromCareer(true);route("places");}} onPremium={openPremium} onAction={requestCareerAction}/>:
@@ -646,6 +671,14 @@ function App(){
       {menuDialog?<MenuTitle onClose={close} back={screen==="home"} closeLabel={screen==="home"?t("Назад към менюто","Back to main menu"):t("Затвори","Close")}><h2 id="dialog-heading">{dialogTitle}</h2></MenuTitle>:<div className="dialog-head"><h2 id="dialog-heading">{dialogTitle}</h2><NavigationButton label={t("Затвори","Close")} onClick={close}/></div>}
       {dialog==="profile"?<PlayerProfile life={s} l={l} onAesthetics={()=>{close();openMore("aesthetics");}} onWardrobe={()=>premiumPlaytest ? (close(), openPremium(wardrobeProductFor(s.avatar?.presentation))) : openStore("profile")}/>:
       dialog==="family-tree"?<FamilyTree life={s} l={l}/>:
+      dialog==="rewind"?(rewindAge!==undefined&&<>
+        <p>{rewindNotice(rewindAge)[l]}</p>
+        <div className="dialog-actions">
+          <button type="button" className="secondary-button" autoFocus onClick={close}>{t("Отказ","Cancel")}</button>
+          <button type="button" className="primary-button rewind-button" data-testid="confirm-rewind"
+            disabled={rewindTarget.current!==s} onClick={confirmRewind}>{t("Потвърди","Confirm")}</button>
+        </div>
+      </>):
       dialog==="pregnancy-end"?<>
         <p>{t("Потвърди, че избираш да прекъснеш бременността. След това Play се връща към годишния цикъл.",
           "Confirm your decision to end the pregnancy. Play returns to the yearly cycle afterwards.")}</p>

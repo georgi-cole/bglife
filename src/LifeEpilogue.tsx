@@ -7,6 +7,7 @@ import type { PeopleId } from "./peopleIdentity.ts";
 import type { Language } from "./sessionCodec.ts";
 import { endingCopy } from "./story.ts";
 import { heirsForSuccession } from "./succession.ts";
+import { rewindLabel } from "./premiumLives.ts";
 import { Icon, ageLabel, copy, money, town } from "./ui.tsx";
 import "./memorial.css";
 
@@ -19,9 +20,10 @@ type Props = {
   onJournal?: () => void;
   onMemorial?: () => void;
   onContinue?: (heir: PeopleId) => void;
+  onRewind?: () => void;
 };
 
-export function LifeEpilogue({ life, l, onAlbum, onReplay, onTree, onJournal, onMemorial, onContinue }: Props) {
+export function LifeEpilogue({ life, l, onAlbum, onReplay, onTree, onJournal, onMemorial, onContinue, onRewind }: Props) {
   const [choosing, setChoosing] = useState(false);
   const [selection, setSelection] = useState<PeopleId>();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -65,6 +67,10 @@ export function LifeEpilogue({ life, l, onAlbum, onReplay, onTree, onJournal, on
       {cause && <p className="story-body">{cause}</p>}
     </>}
     <div className="ending-actions">
+      {memorial && onRewind && <button className="primary-button rewind-button" type="button" aria-haspopup="dialog"
+        data-testid="epilogue-rewind" onClick={onRewind}>
+        <Icon name="rewind" size={18}/>{rewindLabel[l]}
+      </button>}
       {heirs.length > 0 && <button className="primary-button" type="button" aria-haspopup="dialog"
         data-testid="epilogue-continue-heir" onClick={() => setChoosing(true)}>
         <Icon name="people" size={17}/>{continueLabel}

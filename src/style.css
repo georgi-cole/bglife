@@ -148,6 +148,10 @@ summary::-webkit-details-marker { display: none; }
 .primary-button { color: #311d1c; background: var(--coral); border-color: var(--coral); }
 .primary-button:hover { background: var(--coral-strong); }
 .secondary-button:hover { background: #4b383c; }
+.journal-banner .rewind-control { color: #b7d5fc; border-color: #586986; background: #31394d; }
+.journal-banner .rewind-control:hover { background: #424e68; }
+.primary-button.rewind-button { color: #222c40; background: #b9d1f6; border-color: #b9d1f6; }
+.primary-button.rewind-button:hover { background: #d3e2fc; }
 .ending-actions, .dialog-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
 .ending-moments { list-style: none; margin: .8rem 0 1rem; padding: 0; display: grid; gap: .65rem; }
 .ending-moments li { display: grid; gap: .18rem; padding-left: .6rem; border-left: 2px solid var(--rule); }

@@ -5,6 +5,7 @@ import type { GameState } from "../../src/engine.ts";
 import { lifeRecap, nextLifeAmbition } from "../../src/lifeRecap.ts";
 import { deathCauses } from "../../src/mortality.ts";
 import type { PeopleId } from "../../src/peopleIdentity.ts";
+import { rewindLabel } from "../../src/premiumLives.ts";
 import { endingCopy } from "../../src/story.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { heirsForSuccession } from "../../src/succession.ts";
@@ -14,7 +15,7 @@ import { GameSheet, SheetOption, SheetText } from "./GameSheet";
 import { LifeBanner, LifeMenuRow } from "./LifeMenuRow";
 import { ageLabel, base, darkGame, gameColor as color, money, town, translation } from "./ui";
 
-export function LifeEpilogue({ life, language, saving, onJournal, onTree, onAlbum, onContinue }: {
+export function LifeEpilogue({ life, language, saving, onJournal, onTree, onAlbum, onContinue, onRewind }: {
   life: GameState;
   language: Language;
   saving: boolean;
@@ -22,6 +23,7 @@ export function LifeEpilogue({ life, language, saving, onJournal, onTree, onAlbu
   onTree: () => void;
   onAlbum?: () => void;
   onContinue?: (heir: PeopleId) => void;
+  onRewind?: () => void;
 }) {
   const [choosing, setChoosing] = useState(false);
   const [selected, setSelected] = useState<PeopleId | null>(null);
@@ -41,6 +43,8 @@ export function LifeEpilogue({ life, language, saving, onJournal, onTree, onAlbu
       ? <LifeBanner title={recap.name[language]} detail={label} tone="plum" icon="journal" scene="hills" />
       : <View style={base.card}><Text style={base.muted}>{label}</Text><Text style={base.section}>{recap.name[language]}</Text></View>}
     {!life.death && (ending || recap.end) && <Text style={styles.ending}>{(ending?.body ?? recap.end?.text)?.[language]}</Text>}
+    {life.death && onRewind && <SheetOption label={rewindLabel[language]} icon="rewind" tone="blue" primary disabled={saving}
+      testID="epilogue-rewind" onPress={onRewind} />}
     <EstateSummary life={life} language={language} />
     <View style={styles.actions}>
       {heirs.length > 0 && <LifeMenuRow title={continueLabel} icon="people" tone="gold"
