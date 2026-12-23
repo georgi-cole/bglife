@@ -8,6 +8,10 @@ import type { Language } from "./session.ts";
 import { isSchoolAge, pathOccupation } from "./lifePath.ts";
 
 const paths = {
+  book: "M12 5C8 3 5 3 2 4v15c4-1 7-1 10 1 4-2 7-2 10-1V4c-4-1-7-1-10 1Zm0 0v15",
+  bug: "M8 8V7a4 4 0 0 1 8 0v1M6 9h12v6a6 6 0 0 1-12 0V9Zm6 1v11M3 9l3 2m12 0 3-2M3 15h3m12 0h3m-1 6-3-3M4 21l3-3",
+  share: "M18 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm12 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM8.1 10.7l7.8-4.9m-7.8 7.5 7.8 4.9",
+  musicOff: "M3 3l18 18M9 10V6l12-3v12M9 16v2c0 1.4-1.6 2.5-3.5 2.5S2 19.4 2 18s1.6-2.5 3.5-2.5H7m10-2a5 5 0 0 1 2.4-.2",
   justice:"M3 21h18m-9-3V4m-7 3h14M5 7l-3 7h6L5 7Zm14 0-3 7h6l-3-7Z",
   school:"m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 4 9 4 12 0v-5m4-2v7",
   journal:"M4 4h13a2 2 0 0 1 2 2v14H6a3 3 0 0 1-3-3V6a2 2 0 0 1 1-2Zm0 12h15M7 8h8m-8 3h6",

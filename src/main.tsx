@@ -34,6 +34,8 @@ import { lifeCue, type AudioPreferences, type GameCue } from "./gameAudio.ts";
 import { readAudioPreferences, saveAudioPreferences, useWebGameAudio } from "./webGameAudio.ts";
 import { beginWebAnalyticsSession, readAnalyticsConsent, trackWebGameEvent, writeAnalyticsConsent } from "./gameAnalytics.ts";
 import {HomeHub} from "./HomeHub.tsx";
+import {BgHistory} from "./BgHistory.tsx";
+import {historyTitle} from "./bgHistory.ts";
 import {HowToPlay} from "./HowToPlay.tsx";
 import { PremiumStore } from "./PremiumStore.tsx";
 import { PremiumGameplayScreen } from "./PremiumGameplayScreen.tsx";
@@ -60,7 +62,7 @@ import type { NightAct, NightSection } from "./nightLife.ts";
 import { isAwakenedVampire } from "./premiumVampire.ts";
 
 type Dialog="profile"|"family-tree"|"settings"|"replay"|"rewind"|"guide"|"give-up"|"pregnancy-end"|null;
-type Screen = "home" | "game" | "album" | "avatar" | "store" | "premium" | "agenda" | "justice";
+type Screen = "home" | "history" | "game" | "album" | "avatar" | "store" | "premium" | "agenda" | "justice";
 const premiumPlaytest = isWebPremiumPlaytest();
 const premiumOwned = premiumPlaytest ? previewPremiumProducts : [];
 type MoreParent = "journal" | "people" | "places";
@@ -189,6 +191,7 @@ function App(){
     else if(screen==="album")document.title=gameName[l]+" · "+t("Албум","Album");
     else if(screen==="avatar")document.title=gameName[l]+" · "+t("Създай аватар","Create avatar");
     else if(screen==="store")document.title=gameName[l]+" · "+storeCopy.title[l];
+    else if(screen==="history")document.title=gameName[l]+" · "+historyTitle[l];
     else if(screen==="justice")document.title=gameName[l]+" · "+justiceTitle(s)[l];
     else document.title=gameName[l];
   },[l,screen,s]);
@@ -288,7 +291,7 @@ function App(){
     if(premiumOrigin.current==="game"&&tab==="journal"){openJournal(live.current.life,true);return;}
     setScreen(premiumOrigin.current);
   }
-  function openMenuScreen(which:"home"|"album"){
+  function openMenuScreen(which:"home"|"album"|"history"){
     if(screen===which)return;
     nextLogPosition.current=null;
     focusScreen.current=true;
@@ -622,10 +625,13 @@ function App(){
         onWallet={showNav?()=>openAssets("funds"):undefined}/>
     </header>}
     {notice&&<div className="save-notice" role="status"><span>{notice==="temporary"?t("Браузърът не запази играта. Можеш да изтеглиш копие от Настройки.","This browser couldn’t save your game. Download a backup in Settings."):notice==="recovered"?t("Дневникът е възстановен от предишния запис.","Your journal was restored from its previous save."):t("Предишният запис е повреден. Започваш нова глава.","The previous save was damaged. A new chapter has begun.")}</span><NavigationButton label={t("Затвори","Dismiss")} onClick={()=>setNotice(null)}/></div>}
-    <div className={showMemorial?"game-layout memorial-layout":screen==="premium"&&premiumProduct==="vampire"?"game-layout night-layout":screen==="premium"&&premiumProduct==="vip"?"game-layout vip-layout":screen==="store"?"game-layout store-layout store-shop":screen==="premium"||screen==="agenda"?"game-layout store-layout":screen==="avatar"?"game-layout avatar-layout":screen==="game"?(tab==="journal"?"game-layout journal-layout":tab==="more"||tab==="people"||tab==="assets"?"game-layout more-layout":"game-layout"):"game-layout start-layout"} ref={viewportRef}>
+    <div className={showMemorial?"game-layout memorial-layout":screen==="premium"&&premiumProduct==="vampire"?"game-layout night-layout":screen==="premium"&&premiumProduct==="vip"?"game-layout vip-layout":screen==="store"?"game-layout store-layout store-shop":screen==="premium"||screen==="agenda"?"game-layout store-layout":screen==="avatar"?"game-layout avatar-layout":screen==="game"?(tab==="journal"?"game-layout journal-layout":tab==="more"||tab==="people"||tab==="assets"?"game-layout more-layout":"game-layout"):screen==="history"?"game-layout history-layout":"game-layout start-layout"} ref={viewportRef}>
       <main className={screen==="home"?"main-column start-column":((tab==="people"||tab==="assets")&&screen==="game"&&slideMenu)?"main-column menu-enter":"main-column"} id="main" ref={mainRef} tabIndex={-1}>
       {screen==="home"?<HomeHub life={s} l={l} intro={homeIntro} onIntroEnd={finishHomeIntro} onContinue={()=>openJournal(live.current.life)} onNewLife={startLife}
-        onStore={()=>openStore("home")} onLives={premiumPlaytest ? () => openPremium("vip", "home") : undefined} onGuide={()=>setDialog("guide")}>{toolbar}</HomeHub>:
+        onStore={()=>openStore("home")} onLives={()=>premiumPlaytest ? openPremium("vip", "home") : openMenuScreen("album")}
+        onGuide={()=>setDialog("guide")} onHistory={()=>openMenuScreen("history")} onSettings={openSettings}
+        music={audioPreferences.music} onMusic={()=>toggleAudio("music")}/>:
+       screen==="history"?<BgHistory l={l} onBack={()=>openMenuScreen("home")}/> :
        screen==="store"?<PremiumStore l={l} avatar={s.avatar} age={s.age} initialProduct={storeProduct} owned={premiumOwned} onPlay={id => openPremium(id, "store")} onClose={closeStore}/>:
        screen==="agenda"?<PremiumAgendaScreen life={s} l={l} onBack={()=>openJournal(live.current.life)}
         onAdvance={()=>{const current=live.current; if(current.life!==s)return; const life=advanceToNextEvent(s); if(life===s)return;

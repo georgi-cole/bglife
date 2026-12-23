@@ -32,6 +32,7 @@ import { installContentPacks, setContentHistory } from "../../src/content/runtim
 import { nativeContentStore } from "./contentStore";
 import { contentContextForLife } from "../../src/content/context.ts";
 import { guideCopy } from "../../src/howToPlayCopy.ts";
+import { BgHistoryScreen } from "./BgHistoryScreen";
 import { HowToPlayScreen } from "./HowToPlayScreen";
 import { AccountScreen } from "./AccountScreen";
 import { useAccount } from "./account";
@@ -186,16 +187,17 @@ function GameApp({ storage }: { storage: SaveStore }) {
           ...(darkGame ? { ...darkHeader, contentStyle: { backgroundColor: color.paper } } : {}),
         }}>
           <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
-          {Platform.OS === "ios" && <>
-            <Stack.Screen name="Guide" component={HowToPlayScreen} options={({ navigation }) => ({
-              title: guideCopy.title[language], ...darkHeader,
-              headerLeft: () => <BackButton language={language} testID="guide-go-back" tint={journalColor.ink} onPress={() => navigation.goBack()} />,
-            })} />
+          <Stack.Screen name="Guide" component={HowToPlayScreen} options={({ navigation }) => ({
+            title: guideCopy.title[language], ...darkHeader,
+            headerLeft: () => <BackButton language={language} testID="guide-go-back" tint={journalColor.ink} onPress={() => navigation.goBack()} />,
+          })} />
+          <Stack.Screen name="History" component={BgHistoryScreen} options={{ headerShown: false }} />
+          {Platform.OS === "ios" &&
             <Stack.Screen name="Account" component={AccountScreen} options={({ navigation }) => ({
               title: translation(language, "Акаунт", "Account"),
               headerLeft: () => <BackButton language={language} testID="account-go-back" onPress={() => navigation.goBack()} />,
             })} />
-          </>}
+          }
           <Stack.Screen name="NewLife" component={NewLifeScreen} options={{ title: wording.newLife }} />
           <Stack.Screen name="Journal" component={JournalScreen} options={({ route }) => ({
             headerShown: route.params?.archive !== undefined, title: wording.journal,

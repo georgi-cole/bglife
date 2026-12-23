@@ -16,6 +16,7 @@ import type { User } from "@supabase/supabase-js";
 export type Screens = {
   Home: undefined;
   Guide: undefined;
+  History: undefined;
   Account: undefined;
   NewLife: { vipSlot?: VipSlot } | undefined;
   Journal: { archive: number } | undefined;

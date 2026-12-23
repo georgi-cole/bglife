@@ -78,23 +78,6 @@
   background: linear-gradient(to bottom, transparent 76%, #17241d6b 88%, #17241d 100%);
 }
 
-.start-cover-actions {
-  justify-self: end;
-  padding: max(.7rem, calc(.25rem + env(safe-area-inset-top, 0px)))
-    max(var(--home-gutter), env(safe-area-inset-right, 0px)) 0 0;
-}
-
-.start-cover-actions button {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  color: #292b22;
-  border-color: #4b422d5e;
-  border-radius: .5rem;
-  background: #f9eccee3;
-}
-
-.start-cover-actions button:hover { background: #fff2d3; }
-
 .start-caption {
   grid-row: 3;
   justify-self: center;
@@ -198,7 +181,41 @@
 .start-option:hover { background: #354635; }
 .start-option svg { color: #e8c78b; flex-shrink: 0; }
 .start-option-wide svg:last-child { margin-left: auto; }
-.start-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .46rem; }
+.start-destinations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .46rem; }
+.start-destinations .start-option { justify-content: center; }
+.start-history { background: #39402a; border-color: #b89858; }
+.start-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-items: center;
+  margin-top: .32rem;
+  padding-top: .38rem;
+  border-top: 1px solid #d5bd8438;
+}
+.start-icon {
+  display: grid;
+  place-items: center;
+  width: min(100%, 3.1rem);
+  min-height: 2.8rem;
+  border: 0;
+  border-radius: .6rem;
+  background: transparent;
+  color: #e7cc95;
+}
+.start-icon:hover, .start-icon:focus-visible { background: #304435; color: #fff3d4; }
+.start-icon[aria-pressed=false] { color: #b2b4a1; }
+.home-share-sheet { --home-ivory: #fff3d7; }
+.home-share-sheet .start-option { margin-top: .7rem; }
+.home-share-url { display: grid; gap: .35rem; }
+.home-share-url input {
+  min-width: 0;
+  padding: .6rem;
+  border: 1px solid #7f6a58;
+  border-radius: .35rem;
+  background: #211b1e;
+  color: #fff3d7;
+}
+
 
 @media (min-width: 37rem) {
   .start-screen { border-inline: 1px solid #eed9a048; }

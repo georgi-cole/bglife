@@ -2,11 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import { pickHomeScene, rememberHomeScene } from "./homeScenes.ts";
 import { hasStartedLife, type GameState } from "./engine.ts";
 import type { Language } from "./session.ts";
-import { Icon, PlaySymbol, ageLabel, copy, lifeName, town } from "./ui.tsx";
+import { Icon, PlaySymbol, ageLabel, copy, lifeName, town, type IconName } from "./ui.tsx";
 import { KolequantSplash } from "./KolequantSplash.tsx";
 import { AvatarPortrait } from "./AvatarPortrait.tsx";
 import { getLifeAvatarLook } from "./premiumLooks.ts";
-import { gameName } from "./brand.ts";
+import { bugReportUrl, gameName, gamePublicUrl } from "./brand.ts";
+import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import "./start.css";
 
 type Props = {
@@ -15,16 +16,21 @@ type Props = {
   onContinue: () => void;
   onNewLife: () => void;
   onStore: () => void;
-  onLives?: () => void;
+  onLives: () => void;
+  onHistory: () => void;
   onGuide: () => void;
+  onSettings: () => void;
+  music: boolean;
+  onMusic: () => void;
   intro: boolean;
   onIntroEnd: () => void;
-  children: React.ReactNode;
 };
 
-export function HomeHub({ life, l, onContinue, onNewLife, onStore, onLives, onGuide, intro, onIntroEnd, children }: Props) {
+export function HomeHub({ life, l, onContinue, onNewLife, onStore, onLives, onHistory, onGuide, onSettings, music, onMusic, intro, onIntroEnd }: Props) {
   const t = (bg: string, en: string) => copy(l, bg, en);
   const [scene] = useState(pickHomeScene);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const artwork = useRef<HTMLImageElement>(null);
   const flag = useRef<HTMLSpanElement>(null);
   useEffect(() => rememberHomeScene(scene), [scene]);
@@ -34,11 +40,22 @@ export function HomeHub({ life, l, onContinue, onNewLife, onStore, onLives, onGu
   else if (life.death) progress.push(t("Край на живота", "Life ended"));
   else if (life.finished) progress.push(t("Завършена история", "Story complete"));
 
+  async function share() {
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: gameName[l], url: gamePublicUrl });
+        return;
+      }
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+    }
+    setShareOpen(true);
+  }
+
   return <>
     <div className="start-screen" data-home-scene={scene.id} inert={intro}>
       <figure className="start-cover">
         <img ref={artwork} className="start-cover-art" src={scene.art} alt="" fetchPriority="high" />
-        <div className="start-cover-actions">{children}</div>
         <figcaption className="start-caption">{scene[l]}</figcaption>
       </figure>
 
@@ -65,16 +82,41 @@ export function HomeHub({ life, l, onContinue, onNewLife, onStore, onLives, onGu
           <Icon name="next" size={17} />
         </button>}
 
-        {onLives && <button className="start-option start-option-wide" onClick={onLives}>
-          <Icon name="sparkle" size={20}/><span>{t("Животи", "Lives")}</span><Icon name="next" size={17}/>
-        </button>}
+        <div className="start-destinations">
+          <button type="button" className="start-option" data-testid="home-lives" onClick={onLives}><Icon name="album" size={19}/>{t("Животи", "Lives")}</button>
+          <button type="button" className="start-option start-history" data-testid="open-history" onClick={onHistory}><Icon name="places" size={19}/>{t("BG История", "BG History")}</button>
+        </div>
 
-        <div className="start-shortcuts">
-          <button className="start-option" data-testid="open-store" onClick={onStore}><Icon name="bag" size={20} />{t("Магазин", "Store")}</button>
-          <button className="start-option" onClick={onGuide}><Icon name="help" size={20} />{t("Как се играе", "How to play")}</button>
+        <div className="start-shortcuts" aria-label={t("Преки пътища", "Shortcuts")} role="group">
+          <HomeIcon icon="bag" label={t("Магазин", "Store")} testId="open-store" onClick={onStore}/>
+          <HomeIcon icon="help" label={t("Как се играе", "How to play")} testId="open-guide" onClick={onGuide}/>
+          <HomeIcon icon="settings" label={t("Настройки", "Settings")} testId="settings" onClick={onSettings}/>
+          <HomeIcon icon={music ? "music" : "musicOff"} label={t("Музика", "Music")} testId="home-music" pressed={music} onClick={onMusic}/>
+          <a className="start-icon" href={bugReportUrl} target="_blank" rel="noopener noreferrer"
+            aria-label={t("Докладвай бъг", "Report a bug")} title={t("Докладвай бъг", "Report a bug")}><Icon name="bug"/></a>
+          <HomeIcon icon="share" label={t("Сподели", "Share")} testId="home-share" onClick={() => { void share(); }}/>
         </div>
       </nav>
     </div>
+    {shareOpen && <ChoiceSheet className="home-share-sheet" title={t("Сподели Булгарити", "Share Bulgarity")}
+      closeLabel={t("Затвори", "Close")} onClose={() => { setShareOpen(false); setCopied(false); }}>
+      <label className="home-share-url">{t("Връзка към играта", "Game link")}
+        <input readOnly value={gamePublicUrl} onFocus={event => event.currentTarget.select()}/>
+      </label>
+      <button type="button" className="start-option" onClick={async event => {
+        const input = event.currentTarget.parentElement?.querySelector("input");
+        try { await navigator.clipboard.writeText(gamePublicUrl); setCopied(true); }
+        catch { input?.focus(); input?.select(); }
+      }}><Icon name={copied ? "check" : "share"}/>{copied ? t("Копирано", "Copied") : t("Копирай връзката", "Copy link")}</button>
+    </ChoiceSheet>}
     {intro && <KolequantSplash artwork={artwork} flag={flag} onFinish={onIntroEnd} />}
   </>;
+}
+
+
+function HomeIcon({ icon, label, onClick, testId, pressed }: {
+  icon: IconName; label: string; onClick: () => void; testId?: string; pressed?: boolean;
+}) {
+  return <button type="button" className="start-icon" aria-label={label} title={label} data-testid={testId}
+    aria-pressed={pressed} onClick={onClick}><Icon name={icon}/></button>;
 }

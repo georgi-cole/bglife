@@ -2,9 +2,9 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { useFocusEffect, useIsFocused } from "@react-navigation/native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { Canvas, Fill, LinearGradient, vec } from "@shopify/react-native-skia";
-import { Image, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
+import { Alert, Image, Linking, Platform, Pressable, ScrollView, Share, StatusBar, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { gameName } from "../../src/brand.ts";
+import { bugReportUrl, gameName, gamePublicUrl } from "../../src/brand.ts";
 import { hasStartedLife } from "../../src/engine.ts";
 import { getLifeAvatarLook } from "../../src/premiumLooks.ts";
 import { guideCopy } from "../../src/howToPlayCopy.ts";
@@ -22,7 +22,7 @@ const scenes = [
 ];
 
 export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home">) {
-  const { accountUser, session, language, notice, dismissNotice, premiumOwned } = useGame();
+  const { accountUser, session, language, notice, dismissNotice, premiumOwned, audioPreferences, updateAudioPreference, saving } = useGame();
   const life = session.life;
   const hasLife = hasStartedLife(life);
   const look = useMemo(() => getLifeAvatarLook(life), [life]);
@@ -54,6 +54,11 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
       )}
       <SafeAreaView style={styles.safe}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+          {compact && <Pressable testID="open-account" accessibilityRole="button"
+            accessibilityLabel={accountUser ? t("Акаунт", "Account") : t("Вход", "Sign in")}
+            style={styles.account} onPress={() => navigation.navigate("Account")}>
+            <LifeIcon name="account" tint="#F3DBAA" size={21} />
+          </Pressable>}
           <View style={styles.title}>
             <View style={styles.wordmark}>
               <Flag />
@@ -94,18 +99,31 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
             <Text style={hasLife ? styles.secondaryLabel : styles.primaryLabel}>{text.newLife}</Text>
             <Text accessible={false} style={[styles.arrow, hasLife && styles.secondaryArrow]}>›</Text>
           </Pressable>
-          <View testID="home-shortcuts" style={[styles.shortcuts, compact && styles.compactShortcuts]}>
-            <HomeShortcut testID="open-store" icon={compact ? "store" : undefined}
-              label={t("Магазин", "Store")} onPress={() => navigation.navigate("Store")} />
-            <HomeShortcut testID="open-settings" icon={compact ? "settings" : undefined}
-              label={text.settings} onPress={() => navigation.navigate("Settings")} />
-            {compact && <>
-              <HomeShortcut testID="open-guide" icon="help" label={guideCopy.title[language]} onPress={() => navigation.navigate("Guide")} />
-              <HomeShortcut testID="open-account" icon="account" label={accountUser ? t("Акаунт", "Account") : t("Вход", "Sign in")}
-                onPress={() => navigation.navigate("Account")} />
-            </>}
-            {premiumOwned.includes("vip") && <HomeShortcut icon={compact ? "journal" : undefined}
-              label={t("Животи", "Lives")} onPress={() => navigation.navigate("Premium", { id: "vip" })} />}
+          <View style={styles.destinations}>
+            <Pressable testID="home-lives" accessibilityRole="button" style={styles.destination}
+              onPress={() => premiumOwned.includes("vip") ? navigation.navigate("Premium", { id: "vip" }) : navigation.navigate("Album")}>
+              <LifeIcon name="journal" tint="#E8C78B" size={19}/>
+              <Text style={styles.destinationLabel}>{t("Животи", "Lives")}</Text>
+            </Pressable>
+            <Pressable testID="open-history" accessibilityRole="button" style={[styles.destination, styles.history]}
+              onPress={() => navigation.navigate("History")}>
+              <LifeIcon name="place" tint="#F5D393" size={19}/>
+              <Text style={styles.destinationLabel}>{t("BG История", "BG History")}</Text>
+            </Pressable>
+          </View>
+          <View testID="home-shortcuts" style={styles.shortcuts}>
+            <HomeShortcut testID="open-store" icon="store" label={t("Магазин", "Store")} onPress={() => navigation.navigate("Store")} />
+            <HomeShortcut testID="open-guide" icon="help" label={guideCopy.title[language]} onPress={() => navigation.navigate("Guide")} />
+            <HomeShortcut testID="open-settings" icon="settings" label={text.settings} onPress={() => navigation.navigate("Settings")} />
+            <HomeShortcut testID="home-music" icon={audioPreferences.music ? "music" : "musicOff"}
+              label={t("Музика", "Music")} selected={audioPreferences.music} disabled={saving}
+              onPress={() => { void updateAudioPreference("music", !audioPreferences.music); }} />
+            <HomeShortcut testID="home-report" icon="bug" label={t("Докладвай бъг", "Report a bug")} onPress={() => {
+              void Linking.openURL(bugReportUrl).catch(() => Alert.alert(t("Докладвай бъг", "Report a bug"), bugReportUrl));
+            }} />
+            <HomeShortcut testID="home-share" icon="share" label={t("Сподели", "Share")} onPress={() => {
+              void Share.share({ message: gameName[language] + " · " + gamePublicUrl }).catch(() => Alert.alert(gameName[language], gamePublicUrl));
+            }} />
           </View>
         </ScrollView>
       </SafeAreaView>
@@ -113,14 +131,14 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
   );
 }
 
-function HomeShortcut({ label, onPress, testID, icon }: { label: string; onPress: () => void; testID?: string; icon?: LifeIconName }) {
-  return (
-    <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
-      style={({ pressed }) => [icon ? styles.compactShortcut : styles.shortcut, pressed && styles.pressed]}>
-      {icon && <View style={styles.shortcutIcon}><LifeIcon name={icon} tint="#F3DBAA" size={19} /></View>}
-      <Text style={[styles.shortcutLabel, icon && styles.compactShortcutLabel]}>{label}</Text>
-    </Pressable>
-  );
+function HomeShortcut({ label, onPress, testID, icon, selected, disabled }: {
+  label: string; onPress: () => void; testID: string; icon: LifeIconName; selected?: boolean; disabled?: boolean;
+}) {
+  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label}
+    accessibilityState={{ selected, disabled }} disabled={disabled} onPress={onPress}
+    style={({ pressed }) => [styles.shortcut, pressed && styles.pressed]}>
+    <LifeIcon name={icon} tint={selected === false ? "#B2B4A1" : "#E8C78B"} size={22} />
+  </Pressable>;
 }
 
 const styles = StyleSheet.create({
@@ -154,21 +172,19 @@ const styles = StyleSheet.create({
   },
   secondaryLabel: { color: "#FFF2D6", fontSize: 16, fontWeight: "800", flexShrink: 1 },
   secondaryArrow: { color: "#E7D7B3" },
-  shortcuts: { flexDirection: "row", flexWrap: "wrap", alignItems: "stretch", gap: 8 },
-  compactShortcuts: { gap: 4 },
-  compactShortcut: {
-    flex: 1, flexBasis: "17%", minWidth: 49, minHeight: 55, alignItems: "center", gap: 5, paddingVertical: 3, paddingHorizontal: 2,
+  account: {
+    position: "absolute", right: 20, top: 8, minWidth: 44, minHeight: 44, alignItems: "center",
+    justifyContent: "center", borderRadius: 12, backgroundColor: "#21372CD9",
   },
-  shortcutIcon: {
-    width: 35, height: 35, alignItems: "center", justifyContent: "center", borderRadius: 12,
-    borderWidth: StyleSheet.hairlineWidth, borderColor: "#E9DAB16B", backgroundColor: "#273A2DAA",
+  destinations: { flexDirection: "row", gap: 8 },
+  destination: {
+    flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 45,
+    borderRadius: 12, borderWidth: 1, borderColor: "#E9DAB165", backgroundColor: "#21372CD9", paddingHorizontal: 8,
   },
-  shortcut: {
-    minWidth: 72, minHeight: 48, flexGrow: 1, alignItems: "center", justifyContent: "center",
-    borderWidth: 1, borderColor: "#E9DAB13E", borderRadius: 14, paddingVertical: 8, paddingHorizontal: 10, backgroundColor: "#182C22D9",
-  },
-  shortcutLabel: { color: "#F1E7CD", textAlign: "center", fontSize: 14, fontWeight: "700" },
-  compactShortcutLabel: { fontSize: 11, fontWeight: "600" },
+  destinationLabel: { color: "#FFF2D6", fontSize: 14, fontWeight: "800", flexShrink: 1 },
+  history: { backgroundColor: "#3B432F", borderColor: "#B89858" },
+  shortcuts: { flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "#D5BD8461", paddingTop: 4 },
+  shortcut: { flex: 1, minHeight: 45, alignItems: "center", justifyContent: "center", borderRadius: 8 },
   notice: { backgroundColor: "#FFF2D6", padding: 12, borderRadius: 13 },
   noticeText: { color: color.ink, fontSize: 14, lineHeight: 19 },
   pressed: { opacity: 0.8 },
