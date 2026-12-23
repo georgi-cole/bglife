@@ -99,9 +99,11 @@ export function parseModuleBundle(value: unknown): ModuleBundle | null {
   return { schemaVersion: 1, files };
 }
 
-export function parseModuleDescriptor(value: unknown): ModuleDescriptor | null {
+export function parseJsonDescriptor(value: unknown, directory: string, limit: number): ModuleDescriptor | null {
   if (!isRecord(value) || !matchesKeys(value, ["path", "sha256", "bytes"]) || typeof value.sha256 !== "string"
-    || !/^[a-f0-9]{64}$/.test(value.sha256) || value.path !== `modules/${value.sha256}.json`
-    || typeof value.bytes !== "number" || !Number.isSafeInteger(value.bytes) || value.bytes < 1 || value.bytes > MAX_MODULE_BYTES) return null;
+    || !/^[a-f0-9]{64}$/.test(value.sha256) || value.path !== `${directory}/${value.sha256}.json`
+    || typeof value.bytes !== "number" || !Number.isSafeInteger(value.bytes) || value.bytes < 1 || value.bytes > limit) return null;
   return value as ModuleDescriptor;
 }
+
+export const parseModuleDescriptor = (value: unknown) => parseJsonDescriptor(value, "modules", MAX_MODULE_BYTES);

@@ -7,6 +7,7 @@ import { KolequantSplash } from "./KolequantSplash.tsx";
 import { AvatarPortrait } from "./AvatarPortrait.tsx";
 import { getLifeAvatarLook } from "./premiumLooks.ts";
 import { bugReportUrl, gameName, gamePublicUrl } from "./brand.ts";
+import historyMap from "../public/art/bg-history-map.webp";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import "./start.css";
 
@@ -65,7 +66,7 @@ export function HomeHub({ life, l, onContinue, onNewLife, onStore, onLives, onHi
       </h1>
 
       <nav className="start-actions" aria-label={t("Начално меню", "Main menu")}>
-        <button className="start-primary" onClick={hasLife ? onContinue : onNewLife}>
+        <button className={hasLife ? "start-primary" : "start-primary start-new-life"} onClick={hasLife ? onContinue : onNewLife}>
           {hasLife
             ? <AvatarPortrait look={getLifeAvatarLook(life)} className="start-life-portrait" region="badge"/>
             : <span className="start-play"><PlaySymbol /></span>}
@@ -76,15 +77,20 @@ export function HomeHub({ life, l, onContinue, onNewLife, onStore, onLives, onHi
           <Icon name="next" size={19} />
         </button>
 
-        {hasLife && <button className="start-option start-option-wide" onClick={onNewLife}>
-          <Icon name="plus" size={20} />
-          <span>{t("Нов живот", "New life")}</span>
+        {hasLife && <button className="start-primary start-new-life start-new-life--compact" onClick={onNewLife}>
+          <span className="start-play"><Icon name="plus" size={20}/></span>
+          <span className="start-primary-text"><strong>{t("Нов живот", "New life")}</strong></span>
           <Icon name="next" size={17} />
         </button>}
 
         <div className="start-destinations">
-          <button type="button" className="start-option" data-testid="home-lives" onClick={onLives}><Icon name="album" size={19}/>{t("Животи", "Lives")}</button>
-          <button type="button" className="start-option start-history" data-testid="open-history" onClick={onHistory}><Icon name="places" size={19}/>{t("BG История", "BG History")}</button>
+          <button type="button" className="start-destination start-lives" data-testid="home-lives" onClick={onLives}>
+            <Icon name="journal" size={20}/><span>{t("Животи", "Lives")}</span>
+          </button>
+          <button type="button" className="start-destination start-history" data-testid="open-history" onClick={onHistory}>
+            <img className="start-history-map" src={historyMap} alt=""/>
+            <Icon name="places" size={20}/><span>{t("BG История", "BG History")}</span>
+          </button>
         </div>
 
         <div className="start-shortcuts" aria-label={t("Преки пътища", "Shortcuts")} role="group">
@@ -92,7 +98,7 @@ export function HomeHub({ life, l, onContinue, onNewLife, onStore, onLives, onHi
           <HomeIcon icon="help" label={t("Как се играе", "How to play")} testId="open-guide" onClick={onGuide}/>
           <HomeIcon icon="settings" label={t("Настройки", "Settings")} testId="settings" onClick={onSettings}/>
           <HomeIcon icon={music ? "music" : "musicOff"} label={t("Музика", "Music")} testId="home-music" pressed={music} onClick={onMusic}/>
-          <a className="start-icon" href={bugReportUrl} target="_blank" rel="noopener noreferrer"
+          <a className="start-icon" href={bugReportUrl}
             aria-label={t("Докладвай бъг", "Report a bug")} title={t("Докладвай бъг", "Report a bug")}><Icon name="bug"/></a>
           <HomeIcon icon="share" label={t("Сподели", "Share")} testId="home-share" onClick={() => { void share(); }}/>
         </div>

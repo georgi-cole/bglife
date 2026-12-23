@@ -1,26 +1,23 @@
-import { editorialFacts } from "./bgHistoryEditorial.ts";
-import { catalogueFacts } from "./bgHistoryCatalogue.ts";
+import { historyBounds, historyTopics, type HistoryCatalogue, type HistoryFact } from "./content/historySchema.ts";
 import type { Language } from "./sessionCodec.ts";
 
 export const historyTitle = { bg: "BG История", en: "BG History" } as const;
 
-export const historyTopics = {
-  history: { bg: "История", en: "History" },
-  geography: { bg: "География", en: "Geography" },
-  relief: { bg: "Релеф и карст", en: "Terrain and karst" },
-  archaeology: { bg: "Археология", en: "Archaeology" },
-  culture: { bg: "Култура", en: "Culture" },
-  unesco: { bg: "ЮНЕСКО", en: "UNESCO" },
-  nature: { bg: "Природа", en: "Nature" },
-} as const;
+let currentCatalogue: HistoryCatalogue | null = null;
+const listeners = new Set<() => void>();
 
-type Topic = keyof typeof historyTopics;
-export type HistoryFact = readonly [
-  id: string, topic: Topic, titleBg: string, titleEn: string, textBg: string, textEn: string,
-  source: string, latitude: number, longitude: number,
-];
+export function installHistoryCatalogue(catalogue: HistoryCatalogue | null) {
+  if (currentCatalogue === catalogue) return;
+  currentCatalogue = catalogue;
+  listeners.forEach(listener => listener());
+}
 
-export const totalHistoryFacts = editorialFacts.length + catalogueFacts.length;
+export const historyCatalogueSnapshot = () => currentCatalogue;
+
+export function subscribeHistoryCatalogue(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
 
 function shuffle<T>(values: readonly T[], random: () => number) {
   const shuffled = values.slice();
@@ -32,20 +29,36 @@ function shuffle<T>(values: readonly T[], random: () => number) {
 }
 
 export function createHistoryDeck(random = Math.random) {
+  let active: HistoryCatalogue | null = null;
   let deck: HistoryFact[] = [];
-  let previous: HistoryFact | undefined;
+  let previous: string | undefined;
+  const seen = new Set<string>();
 
-  return () => {
+  return (catalogue: HistoryCatalogue | null) => {
+    if (catalogue !== active) {
+      active = catalogue;
+      deck = [];
+      const availableIds = new Set(catalogue?.facts.map(fact => fact.id));
+      for (const id of seen) if (!availableIds.has(id)) seen.delete(id);
+    }
+    if (!catalogue?.facts.length) return;
     if (!deck.length) {
-      const stories = shuffle(editorialFacts, random);
-      if (stories[0] === previous) [stories[0], stories[1]] = [stories[1], stories[0]];
-      const places = shuffle(catalogueFacts, random);
-      // Alternate authored stories and mapped discoveries at the start of each cycle.
-      const opening = stories.splice(0, 24).flatMap(story => [story, places.pop()!]);
-      deck = [...shuffle([...stories, ...places], random), ...opening.reverse()];
+      let available = catalogue.facts.filter(fact => !seen.has(fact.id));
+      if (!available.length) {
+        seen.clear();
+        available = [...catalogue.facts];
+      }
+      const stories = shuffle(available.filter(fact => fact.featured), random);
+      const places = shuffle(available.filter(fact => !fact.featured), random);
+      // Start a cycle with a mix of authored stories and mapped discoveries.
+      const opening = stories.splice(0, Math.min(24, places.length)).flatMap(story => [story, places.pop()!]);
+      const next = [...opening, ...shuffle([...stories, ...places], random)];
+      if (next.length > 1 && next[0].id === previous) [next[0], next[1]] = [next[1], next[0]];
+      deck = next.reverse();
     }
     const next = deck.pop()!;
-    previous = next;
+    seen.add(next.id);
+    previous = next.id;
     return next;
   };
 }
@@ -53,12 +66,16 @@ export function createHistoryDeck(random = Math.random) {
 export const drawHistoryFact = createHistoryDeck();
 
 export function historyFactCopy(fact: HistoryFact, language: Language) {
-  const [, topic, bgTitle, enTitle, bgText, enText, source] = fact;
-  return { topic: historyTopics[topic][language], title: language === "bg" ? bgTitle : enTitle,
-    text: language === "bg" ? bgText : enText, source };
+  return { topic: historyTopics[fact.topic][language], title: fact.title[language], text: fact.text[language], source: fact.source };
 }
 
 export function historyLocation(fact: HistoryFact) {
-  const [, , , , , , , latitude, longitude] = fact;
-  return { x: (longitude - 21.45) / 7.7, y: (44.45 - latitude) / 3.5 };
+  const { south, north, west, east } = historyBounds;
+  return { x: (fact.longitude - west) / (east - west), y: (north - fact.latitude) / (north - south) };
 }
+
+export const historyUnavailableCopy = {
+  empty: { bg: "В момента няма публикувани факти.", en: "There are no published facts at the moment." },
+  loading: { bg: "Зареждаме фактите…", en: "Loading facts…" },
+  offline: { bg: "Свържи се с интернет за първото зареждане на фактите.", en: "Connect to the internet to download the facts for the first time." },
+} as const;

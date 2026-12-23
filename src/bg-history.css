@@ -105,3 +105,5 @@
 .history-footer a { color: #e8cf9b; text-underline-offset: .21em; text-decoration-color: #e8cf9b7a; }
 .history-next { padding: .3rem .73rem; border: 0; border-radius: .4rem; background: #e7c786; color: #202c24; }
 .history-next:hover { background: #f9dfa5; }
+
+.history-retry { margin-top: 1rem; }

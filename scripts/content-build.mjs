@@ -4,6 +4,7 @@ import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MAX_PACK_BYTES, MAX_PACK_EVENTS, contentId, parseContentPack, validRemoteEvent } from '../src/content/schema.ts';
 import { MAX_MANIFEST_BYTES, parseContentManifest } from '../src/content/manifest.ts';
+import { MAX_HISTORY_BYTES, parseHistoryCatalogue } from '../src/content/historySchema.ts';
 import { MAX_MODULE_BYTES, parseModuleBundle, parseModuleFile } from '../src/content/moduleSchema.ts';
 
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -156,16 +157,39 @@ async function buildModules(modulesDir, outputDir, write) {
   const bundle = parseModuleBundle({ schemaVersion: 1, files });
   const raw = json(bundle), bytes = Buffer.byteLength(raw);
   if (!bundle || bytes > MAX_MODULE_BYTES) throw new Error('Invalid, duplicate or oversized module catalogues');
-  const sha256 = hash(raw), path = `modules/${sha256}.json`;
+  return buildJsonAsset('modules', raw, bytes, outputDir, write);
+}
+
+async function buildJsonAsset(directory, raw, bytes, outputDir, write) {
+  const sha256 = hash(raw), path = `${directory}/${sha256}.json`;
   if (write) {
-    await mkdir(join(outputDir, 'modules'), { recursive: true });
+    await mkdir(join(outputDir, directory), { recursive: true });
     await writeFile(join(outputDir, path), raw);
   }
   return { path, sha256, bytes };
 }
 
+async function buildHistory(file, outputDir, write) {
+  if (!file) return;
+  let raw;
+  try { raw = await readFile(file, 'utf8'); }
+  catch (failure) {
+    if (failure.code === 'ENOENT') return;
+    throw failure;
+  }
+  if (Buffer.byteLength(raw) > MAX_HISTORY_BYTES) error(file, 'history source exceeds its size limit');
+  let value;
+  try { value = JSON.parse(raw); }
+  catch { error(file, 'invalid history JSON'); }
+  const parsed = parseHistoryCatalogue(value);
+  if (!parsed) error(file, 'invalid history catalogue');
+  const output = json(parsed);
+  return buildJsonAsset('history', output, Buffer.byteLength(output), outputDir, write);
+}
+
 export async function buildContentCatalog({ sourceDir = defaultSourceDir, outputDir = join(REPO_ROOT, 'content-dist'),
   controlFile = join(REPO_ROOT, 'content/control.json'), modulesDir = sourceDir === defaultSourceDir ? join(REPO_ROOT, 'content/modules') : undefined,
+  historyFile = sourceDir === defaultSourceDir ? join(REPO_ROOT, 'content/bg-history.json') : undefined,
   write = true } = {}) {
   const control = validateControl(JSON.parse(await readFile(controlFile, 'utf8')));
   const files = await sourceFiles(sourceDir);
@@ -229,13 +253,13 @@ export async function buildContentCatalog({ sourceDir = defaultSourceDir, output
     if (write) await writeFile(join(outputDir, path), raw);
   }
   counts.families = families.size; counts.topics = topics.size; counts.theoreticalRenderedBodies = theoretical.toString();
-  const modules = await buildModules(modulesDir, outputDir, write);
-  const manifest = { ...manifestBase, minEngineVersion, packs: descriptors, counts, ...(modules && { modules }) };
+  const [modules, history] = await Promise.all([buildModules(modulesDir, outputDir, write), buildHistory(historyFile, outputDir, write)]);
+  const manifest = { ...manifestBase, minEngineVersion, packs: descriptors, counts, ...(modules && { modules }), ...(history && { history }) };
   const manifestRaw = json(manifest);
   if (!parseContentManifest(manifest) || Buffer.byteLength(manifestRaw) > MAX_MANIFEST_BYTES) throw new Error('Generated manifest exceeds protocol limits');
   // Retired IDs may remain disabled after their source is removed; keep them, but report potential typos.
   const report = { counts, sourceFiles: files.length, sourceBytes, publishedBytes: descriptors.reduce((n, descriptor) => n + descriptor.bytes, 0), manifestBytes: Buffer.byteLength(manifestRaw), packCount: descriptors.length,
-    largestPackBytes: Math.max(...descriptors.map(pack => pack.bytes)), largestSnapshotEstimate, ...(modules && { moduleBytes: modules.bytes }),
+    largestPackBytes: Math.max(...descriptors.map(pack => pack.bytes)), largestSnapshotEstimate, ...(modules && { moduleBytes: modules.bytes }), ...(history && { historyBytes: history.bytes }),
     repeatedFamilies: [...families].filter(([, values]) => values.length > 1).map(([family, eventIds]) => ({ family, eventIds })),
     unknownDisabledIds: control.disabledEventIds.filter(id => !ids.has(id)), unknownDisabledFamilies: control.disabledFamilies.filter(id => !families.has(id)),
     lexicalReview: lexical.report(), limits: { eventsPerPack: MAX_PACK_EVENTS, packBytes: MAX_PACK_BYTES, manifestBytes: MAX_MANIFEST_BYTES, sourceFileBytes: MAX_SOURCE_BYTES, runtimeActivePacks: 8 },

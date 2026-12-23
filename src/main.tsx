@@ -128,6 +128,7 @@ function App(){
   const s=session.life,t=(bg:string,en:string)=>copy(l,bg,en);
   const awakened=isAwakenedVampire(s.premium?.vampire);
   const nightAvailable=awakened&&!s.finished&&premiumOwned.includes("vampire");
+  const refreshContent=useCallback((force=false)=>contentLibrary.refresh(contentContextForLife(live.current.life),force),[contentLibrary]);
   useEffect(()=>{setContentHistory(session);},[session]);
   useEffect(()=>{void contentLibrary.refresh(contentContextForLife(s));},[contentLibrary,s.age,s.city,s.seed]);
   useEffect(()=>{
@@ -631,7 +632,7 @@ function App(){
         onStore={()=>openStore("home")} onLives={()=>premiumPlaytest ? openPremium("vip", "home") : openMenuScreen("album")}
         onGuide={()=>setDialog("guide")} onHistory={()=>openMenuScreen("history")} onSettings={openSettings}
         music={audioPreferences.music} onMusic={()=>toggleAudio("music")}/>:
-       screen==="history"?<BgHistory l={l} onBack={()=>openMenuScreen("home")}/> :
+       screen==="history"?<BgHistory l={l} onBack={()=>openMenuScreen("home")} refresh={refreshContent}/> :
        screen==="store"?<PremiumStore l={l} avatar={s.avatar} age={s.age} initialProduct={storeProduct} owned={premiumOwned} onPlay={id => openPremium(id, "store")} onClose={closeStore}/>:
        screen==="agenda"?<PremiumAgendaScreen life={s} l={l} onBack={()=>openJournal(live.current.life)}
         onAdvance={()=>{const current=live.current; if(current.life!==s)return; const life=advanceToNextEvent(s); if(life===s)return;

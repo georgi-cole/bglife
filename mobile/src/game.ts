@@ -47,6 +47,7 @@ export const Game = createContext<{
   updateSession: (update: (session: Session) => Session, sound?: GameCue | false) => Promise<boolean>;
   audioPreferences: AudioPreferences;
   updateAudioPreference: (key: keyof AudioPreferences, enabled: boolean) => Promise<boolean>;
+  refreshContent: (force?: boolean) => Promise<void>;
   revealDecision: (key: string, life: GameState, explicit: boolean) => void;
   updateLanguage: (language: Language) => Promise<boolean>;
   analyticsConsent: boolean;

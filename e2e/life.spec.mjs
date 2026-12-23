@@ -1226,7 +1226,7 @@ test("inheritance shows two actions and lists eligible people inside the heir pi
   expect(saved.life.lifeSystems.legacy.plan).toEqual({ mode: "equal" });
 });
 
-test("the home shortcuts fit on one row and BG History opens a different sourced fact on each visit", async ({ page }) => {
+test("the home shortcuts fit on one row and open the guide, mail composer and history", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
   const home = page.getByRole("navigation", { name: "Начално меню" });
@@ -1235,7 +1235,7 @@ test("the home shortcuts fit on one row and BG History opens a different sourced
   await expect(controls).toHaveCount(6);
   const tops = await controls.evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
   expect(new Set(tops).size).toBe(1);
-  await expect(shortcuts.getByRole("link", { name: "Докладвай бъг" })).toHaveAttribute("href", /\/issues\/new/);
+  await expect(shortcuts.getByRole("link", { name: "Докладвай бъг" })).toHaveAttribute("href", "mailto:support@kolequant.com");
   const music = shortcuts.getByRole("button", { name: "Музика" });
   await music.tap();
   await expect(music).toHaveAttribute("aria-pressed", "false");
@@ -1250,14 +1250,7 @@ test("the home shortcuts fit on one row and BG History opens a different sourced
   await history.tap();
   const region = page.getByRole("region", { name: "BG История" });
   await expect(region.locator("img")).toBeVisible();
-  const entry = region.locator("[data-history-id]");
-  const first = await entry.getAttribute("data-history-id");
-  await expect(region.getByRole("link", { name: "Източник" })).toHaveAttribute("href", /^https:/);
-  await region.getByRole("button", { name: "Още един факт" }).tap();
-  await expect(entry).not.toHaveAttribute("data-history-id", first);
-  const second = await entry.getAttribute("data-history-id");
+  await expect(region.getByRole("status")).toContainText("Свържи се с интернет");
   await region.getByRole("button", { name: "Назад към менюто" }).tap();
-  await history.tap();
-  await expect(entry).not.toHaveAttribute("data-history-id", first);
-  await expect(entry).not.toHaveAttribute("data-history-id", second);
+  await expect(history).toBeVisible();
 });

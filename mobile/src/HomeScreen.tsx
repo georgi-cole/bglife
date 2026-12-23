@@ -4,7 +4,7 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { Canvas, Fill, LinearGradient, vec } from "@shopify/react-native-skia";
 import { Alert, Image, Linking, Platform, Pressable, ScrollView, Share, StatusBar, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { bugReportUrl, gameName, gamePublicUrl } from "../../src/brand.ts";
+import { bugReportUrl, gameName, gamePublicUrl, supportEmail } from "../../src/brand.ts";
 import { hasStartedLife } from "../../src/engine.ts";
 import { getLifeAvatarLook } from "../../src/premiumLooks.ts";
 import { guideCopy } from "../../src/howToPlayCopy.ts";
@@ -12,6 +12,9 @@ import { Avatar } from "./Avatar";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
 import { type Screens, useGame } from "./game";
 import { ageLabel, color, Flag, labels, lifeName, town, translation } from "./ui";
+
+const atlasArt = require("../../public/art/bg-history-map.webp");
+const serif = Platform.OS === "ios" ? "Georgia" : "serif";
 
 const scenes = [
   { image: require("../../public/art/home-stara-planina.webp"), bg: "Стара планина", en: "Balkan Mountains" },
@@ -95,19 +98,29 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
             </View>
           )}
           <Pressable testID="new-life" accessibilityRole="button" onPress={() => navigation.navigate("NewLife")}
-            style={({ pressed }) => [hasLife ? styles.secondary : styles.primary, pressed && styles.pressed]}>
-            <Text style={hasLife ? styles.secondaryLabel : styles.primaryLabel}>{text.newLife}</Text>
-            <Text accessible={false} style={[styles.arrow, hasLife && styles.secondaryArrow]}>›</Text>
+            style={({ pressed }) => [styles.newLife, hasLife && styles.newLifeCompact, pressed && styles.pressed]}>
+            <View style={[styles.startSeal, hasLife && styles.startSealCompact]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              <LifeIcon name={hasLife ? "plus" : "play"} tint="#F9E4B7" size={18}/>
+            </View>
+            <View style={styles.actionCopy}>
+              <Text style={styles.newLifeLabel}>{text.newLife}</Text>
+              {!hasLife && <Text style={styles.newLifeDetail}>{t("Избери име, град и талант", "Choose a name, city and talent")}</Text>}
+            </View>
+            <LifeIcon name="chevron" tint="#604526" size={17} />
           </Pressable>
           <View style={styles.destinations}>
-            <Pressable testID="home-lives" accessibilityRole="button" style={styles.destination}
+            <Pressable testID="home-lives" accessibilityRole="button"
+              style={({ pressed }) => [styles.destination, styles.lives, pressed && styles.pressed]}
               onPress={() => premiumOwned.includes("vip") ? navigation.navigate("Premium", { id: "vip" }) : navigation.navigate("Album")}>
-              <LifeIcon name="journal" tint="#E8C78B" size={19}/>
+              <LifeIcon name="journal" tint="#F0C992" size={20}/>
               <Text style={styles.destinationLabel}>{t("Животи", "Lives")}</Text>
             </Pressable>
-            <Pressable testID="open-history" accessibilityRole="button" style={[styles.destination, styles.history]}
+            <Pressable testID="open-history" accessibilityRole="button"
+              style={({ pressed }) => [styles.destination, styles.history, pressed && styles.pressed]}
               onPress={() => navigation.navigate("History")}>
-              <LifeIcon name="place" tint="#F5D393" size={19}/>
+              <Image source={atlasArt} accessible={false} style={styles.historyArt} resizeMode="cover"/>
+              <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.historyTint]}/>
+              <LifeIcon name="place" tint="#F0C992" size={20}/>
               <Text style={styles.destinationLabel}>{t("BG История", "BG History")}</Text>
             </Pressable>
           </View>
@@ -119,7 +132,7 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
               label={t("Музика", "Music")} selected={audioPreferences.music} disabled={saving}
               onPress={() => { void updateAudioPreference("music", !audioPreferences.music); }} />
             <HomeShortcut testID="home-report" icon="bug" label={t("Докладвай бъг", "Report a bug")} onPress={() => {
-              void Linking.openURL(bugReportUrl).catch(() => Alert.alert(t("Докладвай бъг", "Report a bug"), bugReportUrl));
+              void Linking.openURL(bugReportUrl).catch(() => Alert.alert(t("Докладвай бъг", "Report a bug"), supportEmail));
             }} />
             <HomeShortcut testID="home-share" icon="share" label={t("Сподели", "Share")} onPress={() => {
               void Share.share({ message: gameName[language] + " · " + gamePublicUrl }).catch(() => Alert.alert(gameName[language], gamePublicUrl));
@@ -166,23 +179,34 @@ const styles = StyleSheet.create({
   actionCopy: { flex: 1, minWidth: 0, gap: 1 },
   portrait: { overflow: "hidden", borderRadius: 13, backgroundColor: color.green },
   arrow: { fontSize: 27, color: color.deep, lineHeight: 29 },
-  secondary: {
-    minHeight: 51, borderRadius: 16, borderWidth: 1, borderColor: "#EDDBA967", backgroundColor: "#21372CD9",
-    paddingHorizontal: 16, paddingVertical: 9, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10,
+  newLife: {
+    minHeight: 65, borderTopLeftRadius: 9, borderBottomLeftRadius: 9, borderTopRightRadius: 18, borderBottomRightRadius: 18,
+    borderWidth: 1, borderColor: "#F5DFAD", backgroundColor: "#EED19A", paddingHorizontal: 10, paddingVertical: 8,
+    flexDirection: "row", alignItems: "center", gap: 10,
   },
-  secondaryLabel: { color: "#FFF2D6", fontSize: 16, fontWeight: "800", flexShrink: 1 },
-  secondaryArrow: { color: "#E7D7B3" },
+  newLifeCompact: { minHeight: 49 },
+  newLifeLabel: { color: "#283324", fontFamily: serif, fontWeight: "700", fontSize: 22 },
+  newLifeDetail: { color: "#494B36", fontSize: 12, fontWeight: "600" },
+  startSeal: {
+    alignItems: "center", justifyContent: "center", width: 42, height: 42,
+    borderRadius: 21, borderWidth: 1, borderColor: "#947B4B", backgroundColor: "#334537",
+  },
+  startSealCompact: { width: 32, height: 32, borderRadius: 16 },
   account: {
     position: "absolute", right: 20, top: 8, minWidth: 44, minHeight: 44, alignItems: "center",
     justifyContent: "center", borderRadius: 12, backgroundColor: "#21372CD9",
   },
   destinations: { flexDirection: "row", gap: 8 },
   destination: {
-    flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 45,
-    borderRadius: 12, borderWidth: 1, borderColor: "#E9DAB165", backgroundColor: "#21372CD9", paddingHorizontal: 8,
+    flex: 1, flexDirection: "row", alignItems: "center", gap: 8, minHeight: 49,
+    borderTopLeftRadius: 6, borderBottomLeftRadius: 6, borderTopRightRadius: 14, borderBottomRightRadius: 14,
+    borderWidth: 1, paddingHorizontal: 10, overflow: "hidden",
   },
-  destinationLabel: { color: "#FFF2D6", fontSize: 14, fontWeight: "800", flexShrink: 1 },
-  history: { backgroundColor: "#3B432F", borderColor: "#B89858" },
+  destinationLabel: { color: "#FFF2D6", fontFamily: serif, fontSize: 16, fontWeight: "700", flexShrink: 1 },
+  lives: { backgroundColor: "#412D33", borderColor: "#936C57", borderLeftWidth: 3 },
+  history: { backgroundColor: "#294036", borderColor: "#8D9A74" },
+  historyArt: { position: "absolute", right: 0, top: 0, width: "80%", height: "100%", opacity: 0.75 },
+  historyTint: { backgroundColor: "#1E382EC2" },
   shortcuts: { flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "#D5BD8461", paddingTop: 4 },
   shortcut: { flex: 1, minHeight: 45, alignItems: "center", justifyContent: "center", borderRadius: 8 },
   notice: { backgroundColor: "#FFF2D6", padding: 12, borderRadius: 13 },

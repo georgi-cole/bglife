@@ -9,6 +9,7 @@ const paths = {
   assets: "M3 7h17q1 0 1 1v11H3q-1 0-1-1V8q0-1 1-1Zm0 0V5l14-2v4m4 5h-6v4h6m-4-2h1",
   more: "M4 12h1m6 0h1m6 0h1",
   play: "M8 5l11 7-11 7V5Z",
+  plus: "M12 5v14M5 12h14",
   rewind: "M3 4v5h5m-5 0 3-3a8 8 0 1 1-2 9m8-7v4l3 2",
   journal: "M5 3h13a1 1 0 0 1 1 1v16H6q-2 0-2-2V4q0-1 1-1Zm3 1v13m3-8h5m-5 4h4m-9 4h13",
   wardrobe: "M10 7a2 2 0 1 1 3 2l-1 1v2m0 0 9 5q1 1 0 2H3q-1-1 0-2l9-5Z",

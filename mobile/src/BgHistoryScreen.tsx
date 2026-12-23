@@ -1,9 +1,9 @@
-import { useState } from "react";
 import { Image, Linking, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useIsFocused } from "@react-navigation/native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { drawHistoryFact, historyFactCopy, historyLocation, historyTitle } from "../../src/bgHistory.ts";
+import { historyFactCopy, historyLocation, historyTitle, historyUnavailableCopy } from "../../src/bgHistory.ts";
+import { useHistoryFact } from "../../src/useHistoryFact.ts";
 import { useGame, type Screens } from "./game";
 import { LifeIcon } from "./LifeIcon";
 import { translation } from "./ui";
@@ -11,12 +11,12 @@ import { translation } from "./ui";
 const map = require("../../public/art/bg-history-map.webp");
 
 export function BgHistoryScreen({ navigation }: NativeStackScreenProps<Screens, "History">) {
-  const { language } = useGame();
+  const { language, refreshContent } = useGame();
   const focused = useIsFocused();
-  const [fact, setFact] = useState(drawHistoryFact);
+  const { fact, availability, hasMore, next, retry } = useHistoryFact(refreshContent);
   const t = (bg: string, en: string) => translation(language, bg, en);
-  const item = historyFactCopy(fact, language);
-  const { x, y } = historyLocation(fact);
+  const item = fact && historyFactCopy(fact, language);
+  const location = fact && historyLocation(fact);
 
   return <SafeAreaView style={styles.page} testID="bg-history-screen">
     {focused && <StatusBar barStyle="light-content" />}
@@ -30,22 +30,30 @@ export function BgHistoryScreen({ navigation }: NativeStackScreenProps<Screens, 
     <ScrollView contentContainerStyle={styles.content}>
       <View style={styles.map} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <Image source={map} style={styles.image} resizeMode="stretch"/>
-        <View style={[styles.marker, { left: `${x * 100}%`, top: `${y * 100}%` }]}/>
+        {location && <View style={[styles.marker, { left: `${location.x * 100}%`, top: `${location.y * 100}%` }]}/>}
       </View>
       <View style={styles.reading} accessibilityLiveRegion="polite">
-        <Text style={styles.topic}>{item.topic}</Text>
-        <Text style={styles.title} accessibilityRole="header" testID="history-fact-title">{item.title}</Text>
-        <Text style={styles.text}>{item.text}</Text>
-        <View style={styles.footer}>
-          <Pressable accessibilityRole="link" style={styles.action} onPress={() => { void Linking.openURL(item.source).catch(() => undefined); }}>
-            <LifeIcon name="book" tint={gold} size={17}/>
-            <Text style={styles.source}>{t("Източник", "Source")}</Text>
-          </Pressable>
-          <Pressable accessibilityRole="button" style={[styles.action, styles.next]} testID="history-next" onPress={() => setFact(drawHistoryFact())}>
-            <Text style={styles.nextLabel}>{t("Още един факт", "Another fact")}</Text>
-            <LifeIcon name="chevron" tint={background} size={16}/>
-          </Pressable>
-        </View>
+        {item ? <>
+          <Text style={styles.topic}>{item.topic}</Text>
+          <Text style={styles.title} accessibilityRole="header" testID="history-fact-title">{item.title}</Text>
+          <Text style={styles.text}>{item.text}</Text>
+          <View style={styles.footer}>
+            <Pressable accessibilityRole="link" style={styles.action} onPress={() => { void Linking.openURL(item.source).catch(() => undefined); }}>
+              <LifeIcon name="book" tint={gold} size={17}/>
+              <Text style={styles.source}>{t("Източник", "Source")}</Text>
+            </Pressable>
+            {hasMore && <Pressable accessibilityRole="button" style={[styles.action, styles.next]} testID="history-next" onPress={next}>
+              <Text style={styles.nextLabel}>{t("Още един факт", "Another fact")}</Text>
+              <LifeIcon name="chevron" tint={background} size={16}/>
+            </Pressable>}
+          </View>
+        </> : <>
+          <Text style={styles.text}>{historyUnavailableCopy[availability][language]}</Text>
+          {availability === "offline" && <Pressable accessibilityRole="button" style={[styles.action, styles.next, styles.retry]}
+            onPress={() => { void retry(); }}>
+            <Text style={styles.nextLabel}>{t("Опитай пак", "Try again")}</Text>
+          </Pressable>}
+        </>}
       </View>
     </ScrollView>
   </SafeAreaView>;
@@ -74,5 +82,6 @@ const styles = StyleSheet.create({
   action: { flexDirection: "row", minHeight: 44, alignItems: "center", gap: 7 },
   source: { color: gold, fontSize: 14, fontWeight: "700", textDecorationLine: "underline" },
   next: { backgroundColor: gold, paddingHorizontal: 13, borderRadius: 7 },
+  retry: { alignSelf: "flex-start", marginTop: 16 },
   nextLabel: { color: background, fontSize: 14, fontWeight: "800" },
 });

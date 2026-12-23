@@ -33,6 +33,8 @@ For news or module copy, edit just the relevant file in [`content/modules/`](../
 
 For editing instructions and the national bulletin format, see the [content guide](../content/README.md). Deleting a module copy key restores built-in wording. Emptying the `latest` array restores ordinary news rotation in the active journal. A module download is validated before it replaces the previous catalogue. The story disable switch controls story draws independently of module wording and news.
 
+For BG History, edit [content/bg-history.json](../content/bg-history.json). Add an object to `facts`, edit its bilingual copy without changing its ID, or delete it from the array. Each fact needs an HTTPS source, a supported topic, and coordinates inside the atlas map. Set `featured` to `true` for facts that should take priority at the start of a new cycle. To withdraw every fact, publish an empty `facts` array. The same content workflow publishes this file as an independent, hash-verified JSON catalogue. The atlas checks for updates on the normal content schedule and retains the most recent verified copy offline. Changes to the catalogue require no app build after a compatible client is installed.
+
 For a controlled first publication from an already reviewed checkout, `npm run content:publish` publishes the previously built `content-dist/`. It uses ordinary non-forced Git pushes and preserves previous immutable packs. The normal workflow is a reviewed merge to `main`.
 
 Publication requires Git write credentials for this repository. The GitHub workflow supplies its scoped `contents: write` token. An unauthenticated local checkout can validate and build public content but cannot push a release.

@@ -93,8 +93,10 @@ if (serve) {
     const files = await Promise.all(['national-news', 'journal', 'premium-vampire'].map(async name =>
       JSON.parse(await readFile(path.join(root, 'content', 'modules', name + '.json'), 'utf8'))));
     const modules = JSON.stringify({ schemaVersion: 1, files }).replaceAll('<', '\\u003c');
+    const atlas = JSON.stringify(JSON.parse(await readFile(path.join(root, 'content', 'bg-history.json'), 'utf8'))).replaceAll('<', '\\u003c');
     const metadata = '<meta name="bglife-premium-playtest" content="1">\n'
-      + '<script type="application/json" id="bglife-playtest-modules">' + modules + '</script>';
+      + '<script type="application/json" id="bglife-playtest-modules">' + modules + '</script>\n'
+      + '<script type="application/json" id="bglife-playtest-history">' + atlas + '</script>';
     await writeFile(path.join(release, 'Bulgarity-Playtest.html'), standalone.replace('</head>', () => metadata + '\n</head>'));
     console.log('Built release/Bulgarity-Playtest.html');
   }

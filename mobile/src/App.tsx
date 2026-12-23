@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ActivityIndicator, Alert, AppState, Platform, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -32,6 +32,7 @@ import { installContentPacks, setContentHistory } from "../../src/content/runtim
 import { nativeContentStore } from "./contentStore";
 import { contentContextForLife } from "../../src/content/context.ts";
 import { guideCopy } from "../../src/howToPlayCopy.ts";
+import { installHistoryCatalogue } from "../../src/bgHistory.ts";
 import { BgHistoryScreen } from "./BgHistoryScreen";
 import { HowToPlayScreen } from "./HowToPlayScreen";
 import { AccountScreen } from "./AccountScreen";
@@ -70,7 +71,8 @@ function GameApp({ storage }: { storage: SaveStore }) {
   const accountUser = useAccount();
   const [session, setSession] = useState(storage.session);
   const [contentLibrary] = useState(() => createContentClient({ store: nativeContentStore(), activate: installContentPacks,
-    activateModules: installContentModules, sourceUrl: process.env.EXPO_PUBLIC_CONTENT_URL || undefined }));
+    activateModules: installContentModules, activateHistory: installHistoryCatalogue,
+    sourceUrl: process.env.EXPO_PUBLIC_CONTENT_URL || undefined }));
   useSyncExternalStore(subscribeContentModules, contentModuleSnapshot);
   const [language, setLanguage] = useState(storage.language);
   const [notice, setNotice] = useState(storage.notice);
@@ -86,6 +88,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   const writing = useRef(false);
   const wording = labels(language);
 
+  const refreshContent = useCallback((force = false) => contentLibrary.refresh(contentContextForLife(current.current.life), force), [contentLibrary]);
   useEffect(() => { setContentHistory(session); }, [session]);
   useEffect(() => { void contentLibrary.refresh(contentContextForLife(session.life)); }, [contentLibrary, session.life.age, session.life.city, session.life.seed]);
   useEffect(() => {
@@ -179,7 +182,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   }
 
   return (
-    <Game.Provider value={{ accountUser, session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision }}>
+    <Game.Provider value={{ accountUser, session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision, refreshContent }}>
       <NavigationContainer theme={theme} onStateChange={state => setOnHome(state?.routes[state.index]?.name === "Home")}>
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",
