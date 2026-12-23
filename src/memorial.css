@@ -71,9 +71,28 @@
   overflow-wrap: anywhere;
 }
 .memorial-inscription .memorial-cause { margin-top: .22rem; color: #ffe9dd; }
-.life-memorial .secondary-button { background: #44242e; border-color: #89525c; }
+.life-memorial .ending-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .42rem;
+}
+.life-memorial .secondary-button {
+  justify-content: flex-start;
+  min-height: 2.75rem;
+  padding: .45rem .75rem;
+  text-align: start;
+  font-size: .88rem;
+  background: #44242e;
+  border-color: #89525c;
+}
 .life-memorial .secondary-button:hover { background: #5a303d; }
-.life-memorial .estate-summary { background: #3a2028; border-color: #865259; }
+.life-memorial .estate-summary {
+  margin: 0;
+  padding: .7rem .8rem;
+  border: 1px solid #865259;
+  border-radius: .8rem;
+  background: #3a2028;
+}
 .memorial-heir { display: grid; gap: .32rem; text-align: start; }
 .memorial-heir small { color: var(--secondary); }
 .choice-sheet-options { display: grid; gap: .5rem; }
