@@ -1,10 +1,10 @@
 import React, { type ReactNode } from "react";
 import { getCityOpportunity, type GameState, type Memory } from "./engine.ts";
-import { cityWeatherDate } from "./cityLife.ts";
+import { cityEventDate } from "./cityLife.ts";
 import { guestSceneLabel } from "./guestEvents.ts";
 import { familyActivityLine, isJournalMilestone, journalLine } from "./journalCopy.ts";
 import { childhoodDecision, familyDecision, weddingDecision } from "./journalDecisions.ts";
-import { presentJournalYear } from "./journalPresentation.ts";
+import { journalSceneHeading, presentJournalYear } from "./journalPresentation.ts";
 import { contactNewsCopy } from "./contactNewsCopy.ts";
 import { nationalBulletins } from "./nationalNews.ts";
 import { quietYear } from "./everydayEvents.ts";
@@ -31,18 +31,20 @@ function StatChanges({ delta, l }: { delta: Memory["statsDelta"]; l: Language })
 
 const hasStatChanges = (delta: Memory["statsDelta"]) => Object.values(delta ?? {}).some(Boolean);
 
-function LifeEvent({ event, l, life, latestWithId, featured, children }: {
+function LifeEvent({ event, l, life, latestWithId, featured = false, children }: {
   event: Memory; l: Language; life: GameState; latestWithId: boolean; featured?: boolean; children?: ReactNode;
 }) {
   const personEvent = event.kind === "action" && event.id.startsWith("people.");
   const cityResult = event.kind === "action" && event.id.startsWith("city-life.");
-  const guest = event.cityEvent?.id.startsWith("guest-") || (cityResult && event.id.includes(".guest-"));
+  const guestScene = event.cityEvent?.id.startsWith("guest-");
+  const guestResult = cityResult && event.id.includes(".guest-");
   const decisionResult = event.kind === "choice" || cityResult;
   const pregnancyEvent = event.kind === "event" && (event.id.startsWith("pregnancy-") || (event.id === "birth" && event.age > 0));
   const familyEvent = pregnancyEvent || event.id === "relationship-anniversary" || event.id === "wedding-anniversary" || event.id.startsWith("maternity-");
   const focusable = latestWithId && (event.decision || personEvent || decisionResult || familyEvent
     || (event.kind === "action" && /^(city-life|asset|bank)\./.test(event.id)));
-  const eventDate = event.cityEvent && cityWeatherDate(event.cityEvent, l);
+  const sceneHeading = journalSceneHeading(event, featured)?.[l];
+  const eventDate = event.cityEvent && cityEventDate(event.cityEvent)?.[l];
   const detail = contactNewsCopy(life, event)?.[l] ?? familyActivityLine(event, l, life) ?? activityMoment(event, life.seed)?.[l];
   const line = detail ?? journalLine(event, l, life.birthFamily);
   const original = event.text[l];
@@ -56,15 +58,19 @@ function LifeEvent({ event, l, life, latestWithId, featured, children }: {
   return <li className={"life-event" + (featured ? " life-event-featured" : "")} data-decision-result={decisionResult || undefined}
     id={focusable ? "life-event-" + event.age + "-" + event.id : undefined}
     tabIndex={focusable ? -1 : undefined} data-person-event={personEvent || undefined} data-event-id={event.id}>
-    {(familyEvent || (guest && event.cityEvent)) && <span className="family-event-title">{event.title[l]}</span>}
-    {showTitle || showOriginal || eventDate || hasChanges ? <details className="life-event-disclosure">
+    {sceneHeading && <div className="life-event-heading">
+      <h3>{sceneHeading}</h3>
+      {eventDate && <small>{eventDate}</small>}
+      {guestScene && <small>{guestSceneLabel[l]}</small>}
+    </div>}
+    {familyEvent && <span className="family-event-title">{event.title[l]}</span>}
+    {showTitle || showOriginal || hasChanges ? <details className="life-event-disclosure">
       <summary className={"life-event-line" + (event.decision ? " work-decision-line" : "")}>
-        {event.decision && <Icon name={guest ? "sparkle" : "bag"} size={14}/>}
+        {event.decision && <Icon name={guestScene || guestResult ? "sparkle" : "bag"} size={14}/>}
         {content}<Icon name="down" size={12}/>
       </summary>
       <div className="life-event-detail">
-        {eventDate && <small className="city-event-date">{eventDate}</small>}
-        {guest && <small className="city-event-date">{guestSceneLabel[l]}</small>}
+        {guestResult && <p>{guestSceneLabel[l]}</p>}
         {showTitle && <p className="life-event-title">{event.title[l]}</p>}
         {event.decision && <>
           <p>{event.decision.situation[l]}</p>

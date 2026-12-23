@@ -594,6 +594,26 @@ test("city invitations show options only after opening the dialog", async ({ pag
   await expect(page.locator('[data-decision-result][data-event-id="' + choice + '"]')).toBeFocused();
 });
 
+test("a preschool memory reads directly in the journal and keeps its heading as the life advances", async ({ page }) => {
+  let life = startCareerLife(newLife(11, defaultAvatar, "sofia"));
+  for (let year = 0; year < 4; year++) life = playYear(life);
+  await page.setViewportSize({ width: 320, height: 760 });
+  await resumeFixture(page, life);
+
+  const entry = page.locator('[data-life-year="4"] [data-event-id="city-life.sofia.life-preschool-puzzle"]');
+  const heading = entry.getByRole("heading", { name: "Предучилищна група" });
+  await expect(entry).toHaveClass(/life-event-featured/);
+  await expect(heading).toBeVisible();
+  await expect(entry).toContainText("две парчета от един пъзел");
+  await expect(entry).not.toContainText(/септември|ясно/iu);
+  await expect(entry.locator("details")).toHaveCount(0);
+  await expect(entry).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(entry).toHaveCSS("border-left-width", "0px");
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText("5 г.");
+  await expect(heading).toBeVisible();
+});
+
 test("a partner activity after a skipped decision uses the same local detail in its result and journal", async ({ page }) => {
   let life = newChapterLife(107);
   while (life.age < 18) {

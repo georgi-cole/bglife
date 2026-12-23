@@ -33,8 +33,9 @@ export function occasionDate({ months, day }: Pick<CityOccasion, "months" | "day
   return months.map(month => monthName(month, language, day)).join(" / ");
 }
 
-export function cityWeatherDate(roll: CityEventRoll, language: keyof Text) {
-  return monthName(roll.month, language, roll.day) + " · " + cityWeatherLabels[roll.weather][language].toLocaleLowerCase(language);
+export function cityEventDate({ month, day }: CityEventRoll): Text | undefined {
+  if (day === undefined) return;
+  return t(monthName(month, "bg", day), monthName(month, "en", day));
 }
 
 export function cityPlaces(city: City): readonly Text[] {

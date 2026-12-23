@@ -90,11 +90,11 @@ img { display: block; max-width: 100%; }
 }
 .life-year-title:focus-visible, .life-event:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .life-quiet { margin: 0; padding-block: .16rem; color: var(--secondary); font-size: .84rem; line-height: 1.38; }
-.life-national-news { margin-block: .5rem; display: grid; gap: .22rem; padding: .5rem .7rem;
-  background: color-mix(in srgb, var(--gold) 9%, transparent); border-inline-start: 2px solid var(--gold); border-radius: .45rem; }
-.life-national-news strong { display: flex; align-items: center; gap: .32rem; color: var(--gold); font-size: .72rem; }
-.life-national-news p { margin: 0; font-size: .85rem; line-height: 1.4; }
-.life-national-news small { color: var(--secondary); font-size: .7rem; }
+.life-national-news { margin-block: .58rem .38rem; display: grid; gap: .24rem; padding-block: .42rem .22rem;
+  border-block-start: 3px double #83654f; }
+.life-national-news strong { display: flex; align-items: center; gap: .38rem; color: var(--gold); font: 700 .88rem/1.26 var(--serif); }
+.life-national-news p { margin: 0; color: #e7d5c7; font-size: .85rem; line-height: 1.4; }
+.life-national-news small { color: var(--secondary); font: italic .78rem/1.3 var(--serif); }
 .life-event-line { margin: 0; padding-block: .12rem; min-height: 1.4rem; }
 .life-event-line strong { color: var(--ink); font-weight: 750; }
 .life-event-disclosure > summary {
@@ -105,7 +105,8 @@ img { display: block; max-width: 100%; }
 .life-event-disclosure > summary:hover, .life-event-disclosure[open] > summary { color: var(--ink); }
 .life-event-disclosure[open] > summary > svg, .life-year-budget[open] > summary > svg:last-child { transform: rotate(180deg); }
 .life-event-detail {
-  margin: .2rem 0 .38rem; padding: .13rem .55rem; border-inline-start: 1px solid #715659;
+  margin: .24rem 0 .46rem; padding-block-start: .33rem;
+  background: linear-gradient(#8d685e, #8d685e) top left / 1.25rem 1px no-repeat;
   color: var(--secondary); font-size: .8rem; line-height: 1.42;
 }
 .life-event-detail > p { margin: 0; }
@@ -123,7 +124,6 @@ img { display: block; max-width: 100%; }
 .life-year-budget > summary:hover { color: var(--ink); }
 .life-year-budget > summary > svg:first-child, .life-year-balance strong { color: var(--gold); }
 .life-year-budget > summary > span:nth-of-type(2), .life-year-balance strong { font-variant-numeric: tabular-nums; }
-.city-event-date { display: block; margin-top: .12rem; color: var(--secondary); font-size: .75rem; }
 .city-event-actions { display: grid; gap: .36rem; margin-top: .54rem; }
 .city-event-actions .secondary-button { min-height: 2.6rem; justify-content: space-between; text-align: start; white-space: normal; }
 .city-event-actions .secondary-button span:last-child:not(:first-child) { flex-shrink: 0; }
@@ -337,15 +337,25 @@ dialog.game-menu-dialog[open] { display: grid; grid-template-rows: auto minmax(0
   padding: .8rem max(var(--gutter), env(safe-area-inset-right, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px));
 }
 
-.life-event-featured {
-  padding: .62rem .7rem;
-  margin: .2rem 0;
-  background: #d3b88a14;
-  border: 1px solid #d3b88a47;
-  border-inline-start: .2rem solid var(--coral-strong);
-  border-radius: .65rem;
-  color: var(--ink);
+.life-event-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; margin-top: .24rem; }
+.life-event-heading h3 { margin: 0; color: #ecc5a1; font: 700 .95rem/1.26 var(--serif); }
+.life-event-heading small { color: var(--secondary); font: italic .82rem/1.3 var(--serif); }
+.life-event-featured { position: relative; margin: .45rem 0 .56rem; padding-inline-start: 1.55rem; color: var(--ink); }
+.life-event-featured::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: .36rem;
+  inset-block-start: .45rem;
+  width: .44rem;
+  height: .44rem;
+  background: #ecc5a1;
+  transform: rotate(45deg);
+  box-shadow: .34rem 0 0 -.08rem #bf7a6e, -.34rem 0 0 -.08rem #bf7a6e,
+    0 .34rem 0 -.08rem #bf7a6e, 0 -.34rem 0 -.08rem #bf7a6e;
 }
+.life-event-featured .life-event-heading { margin-top: 0; }
+.life-event-featured .life-event-heading h3 { font-size: 1.08rem; }
+.life-event-featured .life-event-line { font: 400 clamp(1.02rem, .98rem + .2vw, 1.1rem)/1.44 var(--serif); }
 .life-routine { margin-top: .32rem; }
 .life-routine > summary {
   list-style: none; display: flex; align-items: center; gap: .42rem; min-height: 2.75rem;

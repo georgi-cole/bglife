@@ -10,7 +10,7 @@ import { assetTitle } from "../../src/assetMenu.ts";
 import { getLifeAvatarLook } from "../../src/premiumLooks.ts";
 import { activityMoment } from "../../src/activityMoments.ts";
 import { cleanFirstName } from "../../src/babyNames.ts";
-import { cityWeatherDate } from "../../src/cityLife.ts";
+import { cityEventDate } from "../../src/cityLife.ts";
 import {
   choose, doAction, doLifeActivity, doMaternityReturn, doPathAction, doPregnancyAction, hasPendingStoryDecision,
   nameNewborns, playYear, skipDecision, type GameState, type Memory,
@@ -21,7 +21,8 @@ import { newbornName, newbornSurname, pregnancyStatus, type BirthNaming } from "
 import { hasCourtDecision, inCustody } from "../../src/justiceState.ts";
 import { careerJournalDecision, childhoodDecision, cityDecision, familyDecision, journalPrompt, weddingDecision, type JournalDecision } from "../../src/journalDecisions.ts";
 import { familyActivityLine, isJournalMilestone, journalLine } from "../../src/journalCopy.ts";
-import { presentJournalYear } from "../../src/journalPresentation.ts";
+import { journalSceneHeading, presentJournalYear } from "../../src/journalPresentation.ts";
+import { guestSceneLabel } from "../../src/guestEvents.ts";
 import { contactNewsCopy } from "../../src/contactNewsCopy.ts";
 import { nationalBulletins } from "../../src/nationalNews.ts";
 import { quietYear } from "../../src/everydayEvents.ts";
@@ -84,8 +85,9 @@ function YearCard({ life, year, language, current, opportunities, onDecision, on
 
   function renderEntry(entry: Memory, index: number) {
     const key = entry.id + "-" + index;
-    const highlighted = current && entry === featured;
-    if (entry.decision) return <View key={key} style={!darkJournal && highlighted && styles.featured}>
+    const highlighted = current && entry === featured && year.age > 0;
+    if (entry.decision) return <View key={key} style={highlighted && styles.timelineFeatured}>
+      {highlighted && <JournalStitch />}
       <WorkJournalEntry entry={entry} language={language} />
     </View>;
 
@@ -96,13 +98,14 @@ function YearCard({ life, year, language, current, opportunities, onDecision, on
           secondary testID="journal-adoption-offer" onPress={onAdoption} />
       : opportunity && <JournalButton label={opportunity.label} secondary testID={opportunity.testID}
           onPress={() => onDecision(opportunity.key)} />;
-    if (darkJournal) return <TimelineEntry key={key} entry={entry} language={language} life={life}
-      highlighted={highlighted && (isJournalMilestone(entry) || result) && year.age > 0} action={action} />;
+    if (darkJournal) return <TimelineEntry key={key} entry={entry} language={language} life={life} highlighted={highlighted} action={action} />;
 
-    return <View key={key} style={[styles.entry, result && styles.outcome, highlighted && styles.featured]}>
+    const date = entry.cityEvent && cityEventDate(entry.cityEvent)?.[language];
+    return <View key={key} style={highlighted ? styles.timelineFeatured : [styles.entry, result && styles.outcome]}>
+      {highlighted && <JournalStitch />}
       {!result && <Text style={styles.entryTitle}>{entry.title[language]}</Text>}
-      {entry.cityEvent && <Text style={journal.muted}>{cityWeatherDate(entry.cityEvent, language)}</Text>}
-      <Text style={[journal.body, (result || highlighted) && styles.outcomeText]}>{contactNewsCopy(life, entry)?.[language]
+      {date && <Text style={styles.timelineCaption}>{date}</Text>}
+      <Text style={[journal.body, highlighted && styles.timelineFeaturedText, result && styles.outcomeText]}>{contactNewsCopy(life, entry)?.[language]
         ?? familyActivityLine(entry, language, life)
         ?? activityMoment(entry, life.seed)?.[language]
         ?? (result ? journalLine(entry, language, life.birthFamily) : entry.text[language])}</Text>
@@ -165,6 +168,16 @@ function DisclosureMark({ open }: { open: boolean }) {
   </View>;
 }
 
+function JournalStitch() {
+  return <View style={styles.stitch} pointerEvents="none" accessible={false}>
+    <View style={[styles.stitchThread, { top: 0, left: 0 }]} />
+    <View style={[styles.stitchThread, { top: 0, right: 0 }]} />
+    <View style={[styles.stitchThread, { bottom: 0, left: 0 }]} />
+    <View style={[styles.stitchThread, { bottom: 0, right: 0 }]} />
+    <View style={styles.stitchCenter} />
+  </View>;
+}
+
 function TimelineEntry({ entry, language, life, highlighted, action }: {
   entry: Memory;
   language: Language;
@@ -178,13 +191,21 @@ function TimelineEntry({ entry, language, life, highlighted, action }: {
   const line = qualified ?? familyActivityLine(entry, language, life)
     ?? activityMoment(entry, life.seed)?.[language]
     ?? journalLine(entry, language, life.birthFamily);
-  const date = entry.cityEvent && cityWeatherDate(entry.cityEvent, language);
+  const heading = journalSceneHeading(entry, highlighted)?.[language];
+  const date = entry.cityEvent && cityEventDate(entry.cityEvent)?.[language];
+  const guest = entry.cityEvent?.id.startsWith("guest-");
   const milestone = isJournalMilestone(entry);
-  const showTitle = entry.kind === "choice" || Boolean(date) || line !== original;
-  const expandable = showTitle || entry.cashDelta !== 0;
-  const content = <Text style={[styles.timelineText, milestone && styles.timelineMilestone]}>{line}</Text>;
+  const showTitle = !heading && (entry.kind === "choice" || line !== original);
+  const expandable = showTitle || line !== original || entry.cashDelta !== 0;
+  const content = <Text style={[styles.timelineText, highlighted && styles.timelineFeaturedText, milestone && styles.timelineMilestone]}>{line}</Text>;
 
   return <View style={[styles.timelineEntry, highlighted && styles.timelineFeatured]}>
+    {highlighted && <JournalStitch />}
+    {heading && <View style={styles.timelineScene}>
+      <Text accessibilityRole="header" style={styles.timelineSceneTitle}>{heading}</Text>
+      {date && <Text style={styles.timelineCaption}>{date}</Text>}
+      {guest && <Text style={styles.timelineCaption}>{guestSceneLabel[language]}</Text>}
+    </View>}
     {expandable ? <Pressable style={({ pressed }) => [styles.timelineEntryButton, pressed && styles.pressed]}
       onPress={() => setOpen(value => !value)}
       testID={"journal-entry-" + entry.age + "-" + entry.id} accessibilityRole="button" accessibilityState={{ expanded: open }}>
@@ -192,8 +213,8 @@ function TimelineEntry({ entry, language, life, highlighted, action }: {
       <DisclosureMark open={open} />
     </Pressable> : content}
     {expandable && open && <View style={styles.timelineEntryDetails}>
+      <View style={styles.timelineNoteRule} />
       {showTitle && <Text style={styles.timelineDetailTitle}>{entry.title[language]}</Text>}
-      {date && <Text style={styles.timelineDetail}>{date}</Text>}
       {line !== original && <Text style={styles.timelineDetail}>{original}</Text>}
       {entry.cashDelta !== 0 && <Text style={[styles.delta, entry.cashDelta < 0 && styles.negative]}>
         {entry.cashDelta > 0 ? "+" : ""}{money(entry.cashDelta, language)}
@@ -587,18 +608,27 @@ const styles = StyleSheet.create({
   timelineRule: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: journalColor.rule },
   timelineCurrentRule: { backgroundColor: "#A26F59" },
   timelineEntry: { gap: 5 },
-  bulletin: { backgroundColor: darkJournal ? "#3B2E30" : "#F2E9DA", borderLeftWidth: 2,
-    borderColor: darkJournal ? "#AD7F65" : "#A36B43", borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, gap: 3 },
+  bulletin: { marginTop: 4, paddingVertical: 5, gap: 3, borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: darkJournal ? "#83654F" : "#A36B43" },
   bulletinTop: { flexDirection: "row", alignItems: "center", gap: 5 },
-  bulletinLabel: { color: darkJournal ? "#E3B18D" : "#75482E", fontSize: 11, fontWeight: "800", flexShrink: 1 },
+  bulletinLabel: { color: darkJournal ? "#E3B18D" : "#75482E", fontFamily: darkJournal ? "Georgia" : "serif",
+    fontSize: 14, fontWeight: "700", flexShrink: 1 },
   bulletinHeadline: { color: journalColor.ink, fontSize: 13, lineHeight: 18 },
-  bulletinCategory: { color: journalColor.muted, fontSize: 11 },
+  bulletinCategory: { color: journalColor.muted, fontSize: 11, fontStyle: "italic" },
   timelineEntryButton: { flexDirection: "row", alignItems: "flex-start", gap: 8, minHeight: 24, paddingVertical: 2 },
   timelineText: { flexShrink: 1, flexGrow: 1, color: "#DDD0C8", fontSize: 14, lineHeight: 19 },
   timelineMilestone: { color: journalColor.ink, fontWeight: "700" },
-  timelineFeatured: { backgroundColor: "#D3B88A14", borderLeftColor: "#A26F59", borderLeftWidth: 2,
-    paddingHorizontal: 7, paddingVertical: 4, borderRadius: 4 },
-  timelineEntryDetails: { borderLeftWidth: StyleSheet.hairlineWidth, borderColor: journalColor.rule, paddingLeft: 8, gap: 3 },
+  timelineFeatured: { position: "relative", paddingStart: 23, marginTop: 4, marginBottom: 5, gap: 3 },
+  timelineFeaturedText: { color: journalColor.ink, fontFamily: darkJournal ? "Georgia" : "serif", fontSize: 16, lineHeight: 23 },
+  timelineScene: { flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", columnGap: 8, rowGap: 2 },
+  timelineSceneTitle: { color: "#ECC5A1", fontFamily: "Georgia", fontSize: 16, lineHeight: 20, fontWeight: "700" },
+  timelineCaption: { color: journalColor.muted, fontSize: 12, lineHeight: 17, fontStyle: "italic" },
+  stitch: { position: "absolute", start: 3, top: 5, width: 14, height: 14 },
+  stitchThread: { position: "absolute", width: 4, height: 4, backgroundColor: darkJournal ? "#BF7A6E" : "#A05A55", transform: [{ rotate: "45deg" }] },
+  stitchCenter: { position: "absolute", start: 4, top: 4, width: 6, height: 6,
+    backgroundColor: darkJournal ? "#ECC5A1" : "#B17C52", transform: [{ rotate: "45deg" }] },
+  timelineEntryDetails: { gap: 3 },
+  timelineNoteRule: { width: 20, height: StyleSheet.hairlineWidth, backgroundColor: "#8D685E" },
   timelineDetailTitle: { color: journalColor.ink, fontSize: 13, lineHeight: 18, fontWeight: "600" },
   timelineDetail: { color: journalColor.muted, fontSize: 12, lineHeight: 17 },
   timelineDisclosure: { minHeight: 30, paddingVertical: 4 },
@@ -606,8 +636,6 @@ const styles = StyleSheet.create({
   upChevron: { transform: [{ rotate: "-90deg" }], marginTop: 2 },
   entry: { borderLeftWidth: 2, borderLeftColor: journalColor.raised, paddingLeft: 9, gap: 3 },
   entryTitle: { fontSize: 15, fontWeight: "800", color: journalColor.ink },
-  featured: { borderLeftWidth: 3, borderLeftColor: darkJournal ? journalColor.accent : "#C99C59",
-    backgroundColor: darkJournal ? "#433035" : "#F4EAD6", borderRadius: 9, padding: 10 },
   workJournalLine: { minHeight: 44, justifyContent: "center" },
   workJournalDetail: { padding: 9, backgroundColor: journalColor.raised, borderRadius: 8, gap: 4 },
   outcome: { borderLeftColor: darkJournal ? journalColor.gain : "#5A947F" },
