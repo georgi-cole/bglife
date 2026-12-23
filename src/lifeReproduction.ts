@@ -262,6 +262,9 @@ const fertilityActivities: LifeActivityDefinition[] = [
 ];
 
 export const canAccessAdoption = (s: GameState): boolean => s.age >= 18;
+const adoptionAgeNotice = (s: GameState) => adoptionAges(s, adoptionSpouse(s)).length ? null
+  : t("В тази процедура няма дете, с което възрастовата разлика да е между 15 и 50 години.",
+    "There is no child in this route with an age gap of 15 to 50 years.");
 function adoptionHouseholdChanged(s: GameState): Text | null {
   return s.lifeSystems.reproduction.adoption?.spouse === adoptionSpouse(s) ? null
     : t("Семейното ти положение се промени. Можеш да оттеглиш кандидатурата.", "Your household changed. You can withdraw the application.");
@@ -275,10 +278,8 @@ const adoptionActions: LifeActivityDefinition[] = [
     result: t("Документите са подадени. Социален работник ще направи проучване през следващата година.",
       "You submitted your documents. A social worker will assess your application next year."),
     visible: s => canAccessAdoption(s) && !s.lifeSystems.reproduction.adoption,
-    requires: s => !hasSteadyIncome(s) ? t("За кандидатурата ти е нужен постоянен доход или достатъчен резерв за издръжка.",
-      "Your application needs steady income or sufficient reserves to cover living and childcare costs.")
-      : adoptionAges(s, adoptionSpouse(s)).length ? null
-      : t("Няма подходяща възрастова разлика за процедурата.", "You’re outside the age-gap range for this route."),
+    requires: s => adoptionAgeNotice(s) ?? (!hasSteadyIncome(s) ? t("За кандидатурата ти е нужен постоянен доход или достатъчен резерв за издръжка.",
+      "Your application needs steady income or sufficient reserves to cover living and childcare costs.") : null),
     update: s => updateReproduction(s, { adoption: { stage: "review", spouse: adoptionSpouse(s), nextAge: s.age + 1 } }),
   }, {
     id: "adoption.apply-resources", category: "adoption", minAge: 18,
@@ -288,8 +289,7 @@ const adoptionActions: LifeActivityDefinition[] = [
     result: t("Подаде документи за осиновяване и представи финансовия си резерв за издръжка. Следва социално проучване.",
       "You applied to adopt and presented your financial reserves. A social assessment will follow."),
     visible: s => canAccessAdoption(s) && !s.lifeSystems.reproduction.adoption && hasAdoptionResources(s),
-    requires: s => adoptionAges(s, adoptionSpouse(s)).length ? null
-      : t("Няма подходяща възрастова разлика за процедурата.", "You’re outside the age-gap range for this route."),
+    requires: adoptionAgeNotice,
     update: s => updateReproduction(s, {
       adoption: { stage: "review", spouse: adoptionSpouse(s), nextAge: s.age + 1, resourceReview: true },
     }),

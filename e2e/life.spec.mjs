@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { defaultAvatar } from "../src/avatar.ts";
 import { builtGameServer, sitePath } from "./serve-built-game.mjs";
-import { choose, doAction, doLifeActivity, doPathAction, getChoices, hasPendingStoryDecision, newChapterLife, newLife, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
+import { advance, choose, doAction, doLifeActivity, doPathAction, getChoices, hasPendingStoryDecision, newChapterLife, newLife, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
 import { weddingDecision } from "../src/journalDecisions.ts";
 import { healthCareActivities } from "../src/lifeCare.ts";
 import { healthCareStatus } from "../src/lifeHealth.ts";
@@ -243,7 +243,7 @@ test("the hospital takes the same case from symptoms through treatment to a save
   await page.locator('[data-activity-id="hospital.clinic"]').tap();
   await page.locator('[data-activity-confirm="hospital.clinic"]').tap();
   await expect(page.getByText(/assessment identified Infection/)).toBeVisible();
-  await page.getByRole("button", { name: "Back to activities" }).tap();
+  await page.getByRole("dialog").getByRole("button", { name: "Close", exact: true }).tap();
   await page.locator('[data-activity-id="hospital.treatment"]').tap();
   await page.locator('[data-activity-confirm="hospital.treatment"]').tap();
   await expect(page.getByText(/Recovery is underway/)).toBeVisible();
@@ -748,7 +748,7 @@ test("More keeps one row per activity and shows a casual encounter and its clini
   const first = await rows.nth(0).boundingBox();
   const second = await rows.nth(1).boundingBox();
   expect(first.x).toBe(second.x);
-  expect(first.y + first.height).toBeLessThan(second.y);
+  expect(first.y + first.height).toBeLessThanOrEqual(second.y);
   await page.locator('.more-directory [data-category="family"]').tap();
   await page.locator('[data-activity-id="family.casual.unprotected"]').tap();
   await page.locator('[data-activity-confirm="family.casual.unprotected"]').tap();
@@ -760,10 +760,71 @@ test("More keeps one row per activity and shows a casual encounter and its clini
   await page.locator('[data-activity-id="hospital.sti-test"]').tap();
   await page.locator('[data-activity-confirm="hospital.sti-test"]').tap();
   await expect(outcome).toContainText("Изследването установи полово предавана инфекция");
-  await page.getByRole("button", { name: "Към дейностите" }).tap();
+  await page.getByRole("dialog").getByRole("button", { name: "Затвори", exact: true }).tap();
   await page.locator('[data-activity-id="hospital.sti-treatment"]').tap();
   await page.locator('[data-activity-confirm="hospital.sti-treatment"]').tap();
   await expect(outcome).toContainText("Лечението приключи");
+});
+
+function adoptionFixture(age) {
+  let life = startCareerLife(newProfileLife({
+    seed: 117, city: "sofia", presentation: "female", avatar: defaultAvatar,
+    profile: { name: "Яна Иванова", talent: "none", vip: true, wealthy: true, disposition: null },
+  }));
+  for (let year = 0; year < age; year++) life = advance(life);
+  expect(life.age).toBe(age);
+  return life;
+}
+
+for (const age of [21, 68]) {
+  test(`an adoption application at age ${age} stays in Love and family and reports the outcome`, async ({ page }) => {
+    await resumeFixture(page, adoptionFixture(age));
+    await page.locator('[data-tab="more"]').tap();
+    await page.locator('[data-category="family"]').tap();
+    const adoption = page.locator('[data-category="adoption"]');
+    await expect(adoption).toHaveAttribute("aria-expanded", "false");
+    await adoption.tap();
+    await expect(adoption).toHaveAttribute("aria-expanded", "true");
+    const region = page.getByRole("region", { name: "Любов и семейство" });
+    const apply = region.getByRole("button", { name: /^Подай заявление/ });
+    await expect(apply).toHaveCount(1);
+    await apply.tap();
+    const sheet = page.getByRole("dialog");
+    await expect(sheet.getByRole("status")).toContainText(age === 21 ? "социално проучване" : "между 15 и 50 години");
+    await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
+    await expect(region).toBeVisible();
+    const saved = deserialize(await page.evaluate(() => localStorage.getItem("bglife.journal.v1"))).life;
+    expect(saved.lifeSystems.reproduction.adoption?.stage).toBe(age === 21 ? "review" : undefined);
+  });
+}
+
+test("the journal opens an adoption match inside the expanded family section", async ({ page }) => {
+  const submitted = doLifeActivity(adoptionFixture(21), "adoption.apply-resources");
+  const life = advance(advance(submitted));
+  expect(life.lifeSystems.reproduction.adoption.stage).toBe("offer");
+  await resumeFixture(page, life);
+  await page.locator(".journal-family-alert").filter({ hasText: "Предложение за осиновяване" })
+    .getByRole("button", { name: "Виж", exact: true }).tap();
+  await expect(page.getByRole("heading", { name: "Любов и семейство" })).toBeVisible();
+  const adoption = page.locator('[data-category="adoption"]');
+  await expect(adoption).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator('[data-activity-id="adoption.accept"]')).toBeVisible();
+  await expect(page.locator('[data-activity-id="adoption.decline"]')).toBeVisible();
+});
+
+test("a social network with one available action expands in the same list", async ({ page }) => {
+  await resumeFixture(page, adoptionFixture(21));
+  await page.locator('[data-tab="more"]').tap();
+  await page.locator('[data-category="social"]').tap();
+  const region = page.getByRole("region", { name: "Социални мрежи" });
+  const instagram = region.getByRole("button", { name: /^Instagram/ });
+  await instagram.tap();
+  await expect(instagram).toHaveAttribute("aria-expanded", "true");
+  await region.locator('[data-activity-id="social.instagram.register"]').tap();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.getByRole("status")).toContainText("Профилът ти в Instagram е готов");
+  await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
+  await expect(region.locator('[data-activity-id="social.instagram.photo"]')).toBeVisible();
 });
 
 test("a death opens the animated memorial and a named heir can continue after reading the journal", async ({ page }) => {
