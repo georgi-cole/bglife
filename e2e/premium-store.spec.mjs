@@ -1,7 +1,8 @@
 import { expect, test as base } from "@playwright/test";
 import { once } from "node:events";
-import { advance, doPremiumAction, newLife, playYear, startCareerLife } from "../src/engine.ts";
-import { serialize } from "../src/sessionCodec.ts";
+import { advance, doPremiumAction, newLife, newProfileLife, playYear, startCareerLife } from "../src/engine.ts";
+import { defaultAvatar } from "../src/avatar.ts";
+import { deserialize, serialize } from "../src/sessionCodec.ts";
 import { builtGameServer, sitePath } from "./serve-built-game.mjs";
 
 const test = base.extend({
@@ -246,4 +247,75 @@ test("the calendar opens a VIP origin decision at its deadline and records the r
   await expect(page.getByRole("status")).toContainText("Предаде поръчката навреме");
   await page.getByRole("button", { name: "Назад", exact: true }).tap();
   await expect(agenda.getByText("Нямаш предстоящи решения.")).toBeVisible();
+});
+
+test("the journal shop returns to the current life and VIP can branch, switch and archive a save", async ({ page }) => {
+  let life = startCareerLife(newProfileLife({
+    seed: 41, city: "sofia", presentation: "female", avatar: defaultAvatar,
+    profile: { name: "Яна Костова", talent: "none", vip: true, wealthy: false, disposition: null },
+  }));
+  for (let year = 0; year < 4; year++) life = advance(life);
+  await page.addInitScript(save => {
+    const key = "bglife.premium.playtest.v1";
+    if (!localStorage.getItem(key)) localStorage.setItem(key, save);
+  }, serialize({ life, album: [] }));
+  await page.setViewportSize({ width: 320, height: 675 });
+  await page.goto("./?premium=playtest");
+  await page.locator(".start-primary").tap();
+  const age = page.getByTestId("chapter-age");
+  await expect(age).toHaveText("4 г.");
+  const journal = page.locator(".journal-layout");
+  const position = await journal.evaluate(node => { node.scrollTop = 90; return node.scrollTop; });
+  expect(position).toBeGreaterThan(0);
+  const shop = page.getByTestId("journal-store");
+  await expect(shop).toHaveAccessibleName("Магазин");
+  await shop.tap();
+  const store = page.getByTestId("premium-store");
+  await expect(store.getByRole("heading", { name: "Магазин" })).toBeVisible();
+  await store.getByRole("button", { name: "Назад", exact: true }).tap();
+  await expect(age).toHaveText("4 г.");
+  expect(await journal.evaluate(node => node.scrollTop)).toBe(position);
+  async function openVip() {
+    await shop.tap();
+    await store.getByTestId("store-product-vip").tap();
+    await store.getByRole("button", { name: "Отвори в играта" }).tap();
+  }
+  await openVip();
+  const vip = page.getByTestId("premium-gameplay-vip");
+  await expect(vip.getByTestId("vip-slot-0")).toContainText("Яна Костова");
+  await expect(vip.getByTestId("vip-slot-1")).toContainText("Свободно място");
+  expect(await vip.evaluate(node => node.scrollWidth)).toBe(await vip.evaluate(node => node.clientWidth));
+  await vip.getByTestId("vip-section-family").tap();
+  await vip.getByTestId("premium-action-studio").tap();
+  await page.getByRole("dialog").getByRole("button", { name: "Потвърди" }).tap();
+  await expect(vip.getByRole("status")).toBeVisible();
+  await expect(vip.locator(".vip-origin-summary")).toContainText("Семейно ателие");
+  await vip.getByTestId("vip-section-style").tap();
+  const theme = vip.getByRole("switch", { name: "Тема на дневника" });
+  await expect(theme).toHaveAttribute("aria-checked", "false");
+  await theme.tap();
+  await expect(theme).toHaveAttribute("aria-checked", "true");
+  await vip.getByTestId("vip-section-lives").tap();
+  await vip.getByTestId("vip-current-0").tap();
+  await expect(page.locator(".app-shell")).toHaveAttribute("data-vip-theme", "true");
+  await expect(journal).toHaveCSS("background-image", /radial-gradient/);
+  await openVip();
+  await vip.getByTestId("vip-branch").tap();
+  const branch = page.getByRole("dialog", { name: "Ами ако?" });
+  await expect(branch.getByTestId("vip-confirm-fork")).toBeDisabled();
+  await branch.getByTestId("vip-fork-2").tap();
+  await branch.getByRole("button", { name: "Място 3" }).tap();
+  await branch.getByTestId("vip-confirm-fork").tap();
+  await expect(age).toHaveText("2 г.");
+  const saved = async () => deserialize(await page.evaluate(() => localStorage.getItem("bglife.premium.playtest.v1")));
+  expect((await saved()).vip.parked[0].age).toBe(4);
+  await openVip();
+  await vip.getByTestId("vip-switch-0").tap();
+  await expect(age).toHaveText("4 г.");
+  await openVip();
+  await vip.getByTestId("vip-archive-2").tap();
+  await page.getByTestId("vip-confirm-archive-2").tap();
+  await expect(vip.getByRole("status")).toContainText("Дневникът е преместен в албума.");
+  await expect(vip.getByTestId("vip-slot-2")).toContainText("Свободно място");
+  expect((await saved()).album.map(entry => entry.age)).toEqual([2]);
 });

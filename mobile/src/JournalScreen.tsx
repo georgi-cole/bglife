@@ -437,13 +437,15 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   }
 
   return (
-    <SafeAreaView style={[journal.page, showMemorial && styles.memorialBackground]} edges={darkJournal ? [] : ["bottom"]} testID="journal-screen">
+    <SafeAreaView style={[journal.page, darkJournal && life.premium?.vip?.theme && styles.vipJournal,
+      showMemorial && styles.memorialBackground]} edges={darkJournal ? [] : ["bottom"]} testID="journal-screen">
       {focused && (darkJournal || !archived) && <StatusBar barStyle="light-content" />}
       <SafeAreaView edges={archived ? [] : ["top"]}
         style={showMemorial ? styles.memorialBackground : life.premium?.vip?.theme ? styles.vipBanner : styles.banner}>
         {!showEpilogue && <JournalProfile life={life} language={language} look={look} archived={archived}
           onAppearance={archived || life.finished ? undefined
             : () => navigation.navigate("Premium", { id: wardrobeProductFor(life.avatar?.presentation) })}
+          onStore={!archived && !life.finished ? () => navigation.navigate("Store") : undefined}
           onRewind={!life.finished && rewindAge !== undefined ? () => setRewindTarget(life) : undefined} saving={saving} />}
       </SafeAreaView>
       {showEpilogue ? <ScrollView contentContainerStyle={base.scroll}>{epilogue}</ScrollView> : <>
@@ -583,6 +585,7 @@ const styles = StyleSheet.create({
   secondaryButton: { backgroundColor: journalColor.raised, borderColor: journalColor.rule },
   secondaryLabel: { color: journalColor.ink },
   vipBanner: { backgroundColor: "#352E49" },
+  vipJournal: { backgroundColor: "#302640" },
   feed: { paddingHorizontal: 13, paddingTop: 13, paddingBottom: darkJournal ? 10 : 28, gap: 12 },
   chronological: { flexGrow: 1, justifyContent: "flex-end" },
   journalHeader: { gap: 12 },

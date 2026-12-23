@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { getAvatarStage, type AvatarLook } from "../../src/avatar.ts";
 import type { GameState } from "../../src/engine.ts";
 import type { Language } from "../../src/sessionCodec.ts";
@@ -17,18 +17,25 @@ const meters = [
   ["influence", "Влияние", "Influence", "#C6AEED", "#CBAAFB"],
 ] as const;
 
-export function JournalProfile({ life, language, look, archived, onAppearance, onRewind, saving }: {
+export function JournalProfile({ life, language, look, archived, onAppearance, onRewind, onStore, saving }: {
   life: GameState;
   language: Language;
   look: AvatarLook;
   archived: boolean;
   onAppearance?: () => void;
   onRewind?: () => void;
+  onStore?: () => void;
   saving?: boolean;
 }) {
   const name = lifeName(life, language);
   const city = town(life.city, language);
   const stage = getAvatarStage(life.age).label[language];
+  const { width } = useWindowDimensions();
+  const compact = Boolean(onStore && width < (onRewind ? 390 : 345));
+  const wallet = <Text style={[styles.wallet, compact && styles.compactWallet]}
+    accessibilityLabel={translation(language, "Наличност", "Balance") + " " + money(life.cash, language)}>
+    {money(life.cash, language)}
+  </Text>;
   const portrait = <View style={[styles.portrait, life.premium?.vip?.frame && styles.vipFrame]}>
     <Avatar look={look} size={darkJournal ? 37 : 48} />
   </View>;
@@ -47,17 +54,22 @@ export function JournalProfile({ life, language, look, archived, onAppearance, o
             <Text testID="current-age" accessibilityLiveRegion="polite" style={styles.profileDetail}>{ageLabel(life.age, language)}</Text>
             <Text style={styles.profileDetail}>· {city}</Text>
           </View>
+          {compact && wallet}
           {night && <Text style={styles.nightIdentity}>{translation(language, "Кръволак", "Kravolak")}</Text>}
           {archived && <Text style={styles.profileDetail}>{translation(language, "От албума", "From the album")} · {stage}</Text>}
         </View>
-        <Text style={styles.wallet} accessibilityLabel={translation(language, "Наличност", "Balance") + " " + money(life.cash, language)}>
-          {money(life.cash, language)}
-        </Text>
-        {onRewind && <Pressable testID="rewind-year" accessibilityRole="button" accessibilityLabel={rewindLabel[language]}
-          accessibilityState={{ disabled: saving }} disabled={saving} onPress={onRewind}
-          style={({ pressed }) => [styles.rewind, pressed && styles.pressed, saving && styles.disabled]}>
-          <LifeIcon name="rewind" size={21} tint="#BCD0FB" />
-        </Pressable>}
+        {!compact && wallet}
+        {(onRewind || onStore) && <View style={styles.profileActions}>
+          {onRewind && <Pressable testID="rewind-year" accessibilityRole="button" accessibilityLabel={rewindLabel[language]}
+            accessibilityState={{ disabled: saving }} disabled={saving} onPress={onRewind}
+            style={({ pressed }) => [styles.profileButton, styles.rewind, pressed && styles.pressed, saving && styles.disabled]}>
+            <LifeIcon name="rewind" size={21} tint="#BCD0FB" />
+          </Pressable>}
+          {onStore && <Pressable testID="journal-store" accessibilityRole="button" accessibilityLabel={translation(language, "Магазин", "Store")}
+            onPress={onStore} style={({ pressed }) => [styles.profileButton, styles.store, pressed && styles.pressed]}>
+            <LifeIcon name="store" size={21} tint="#F3CF92" />
+          </Pressable>}
+        </View>}
       </View>
       {!darkJournal && <JournalStats stats={life.stats} language={language} />}
     </View>
@@ -122,8 +134,11 @@ const styles = StyleSheet.create({
   profileDetail: { color: darkJournal ? journalColor.muted : "#D7E4D9", fontSize: darkJournal ? 12 : 13, lineHeight: 16 },
   wallet: { color: darkJournal ? journalColor.gain : color.gold, maxWidth: "32%", fontSize: 15, fontWeight: "800",
     textAlign: "right", fontVariant: ["tabular-nums"] },
-  rewind: { width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: 12,
-    borderWidth: StyleSheet.hairlineWidth, borderColor: "#586986", backgroundColor: "#31394D" },
+  compactWallet: { maxWidth: "100%", textAlign: "left", fontSize: 13 },
+  profileActions: { flexDirection: "row", gap: 4 },
+  profileButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: 12, borderWidth: StyleSheet.hairlineWidth },
+  rewind: { borderColor: "#586986", backgroundColor: "#31394D" },
+  store: { borderColor: "#856749", backgroundColor: "#403127" },
   meters: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   footerMeters: { width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 11, paddingVertical: 8, gap: 2,
     borderTopWidth: StyleSheet.hairlineWidth, borderColor: journalColor.rule },

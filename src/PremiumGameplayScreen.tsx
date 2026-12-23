@@ -8,7 +8,6 @@ import { wardrobeItemsFor, type HairLengthFilter, type WardrobeSlot } from "./pr
 import { WardrobeFilters } from "./WardrobeFilters.tsx";
 import { premiumDisplayView } from "./premiumGameplay.ts";
 import { politicalActionSections } from "./politicalConnections.ts";
-import { archiveLifeSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, vipSlots, type VipSlot } from "./premiumLives.ts";
 import { findStoreProduct } from "./premiumStore.ts";
 import type { PremiumAction, PremiumProduct } from "./premiumModel.ts";
 import type { Language, Session } from "./sessionCodec.ts";
@@ -22,53 +21,8 @@ type Props = {
   onClose: () => void;
   onStore: () => void;
   onAction: (id: string, input?: string) => Memory | undefined;
-  onSession: (update: (session: Session) => Session) => void;
-  onNewSlot: (slot: VipSlot) => void;
   onAppearanceApproval?: () => void;
 };
-
-function VipLives({ session, l, onSession, onNewSlot }: Pick<Props, "session" | "l" | "onSession" | "onNewSlot">) {
-  const [forkAge, setForkAge] = useState<number>();
-  const [archive, setArchive] = useState<VipSlot>();
-  const slots = vipSlots(session);
-  const open = slots.find(slot => !slot.active && !slot.life);
-  const ages = forkBirthdayChoices(session);
-  const pending = forkDecisionChoices(session);
-  const t = (bg: string, en: string) => l === "bg" ? bg : en;
-  return <section className="store-panel premium-actions">
-    <h2>{t("Твоите животи", "Your lives")}</h2>
-    {slots.map(slot => <div className="premium-slot" data-active={slot.active} key={slot.id}>
-      <strong>{slot.id + 1}. {slot.life?.profile?.name ?? (slot.life ? t("Дневник", "Journal") : t("Свободно място", "Empty slot"))}</strong>
-      {slot.life && <span>{slot.life.age} {t("г.", "yr")}</span>}
-      {slot.active ? <><span>{t("Текущ", "Current")}</span>
-        {slot.life?.finished && <button type="button" className="store-chip" onClick={() => setArchive(slot.id)}>{t("Към албума", "Archive")}</button>}
-      </> : slot.life ? <>
-        <button type="button" className="store-chip" onClick={() => { setForkAge(undefined); onSession(s => moveLifeSlot(s, slot.id)); }}>{t("Отвори", "Open")}</button>
-        <button type="button" className="store-chip" onClick={() => setArchive(slot.id)}>{t("Към албума", "Archive")}</button>
-      </> : <button type="button" className="store-chip" onClick={() => onNewSlot(slot.id)}>{t("Нов живот", "New life")}</button>}
-      {archive === slot.id && <button type="button" className="store-chip" onClick={() => { onSession(s => archiveLifeSlot(s, slot.id)); setArchive(undefined); }}>
-        {t("Потвърди преместването в албума", "Confirm move to album")}
-      </button>}
-      {archive === slot.id && <button className="store-chip" type="button" onClick={() => setArchive(undefined)}>{t("Отказ","Cancel")}</button>}
-    </div>)}
-    {open && ages.length > 0 && <label className="premium-input">{t("Разклони от рожден ден", "Branch from a birthday")}
-      <select value={forkAge ?? ""} onChange={event => setForkAge(event.target.value === "" ? undefined : Number(event.target.value))}>
-        <option value="">{t("Избери възраст", "Choose an age")}</option>
-        {ages.map(age => <option value={age} key={age}>{age}</option>)}
-      </select>
-      <button type="button" className="store-chip" disabled={forkAge === undefined || !ages.includes(forkAge)}
-        onClick={() => { if (forkAge !== undefined) onSession(s => forkLifeAtBirthday(s, forkAge, open.id)); setForkAge(undefined); }}>
-        {t("Започни разклонение", "Start a branch")}
-      </button>
-    </label>}
-    {open && pending.map(item => <button key={item.index + "-" + item.kind} type="button" className="store-chip"
-      onClick={() => onSession(s => forkLifeAtCheckpoint(s, item.index, open.id))}>
-      {item.age} {t("г.", "yr")} · {item.kind === "ritual" ? t("Предстоящ обет", "Pending oath")
-        : item.kind === "runoff" ? t("Предстоящ балотаж", "Pending runoff")
-          : item.kind === "spare-key" ? t("Резервният ключ", "The spare key") : t("Предстоящ договор", "Pending contract")}
-    </button>)}
-  </section>;
-}
 
 function ActionDetail({ action, life, l, product, owned, onAction, onStore, onAppearanceApproval }: {
   action: PremiumAction; life: GameState; l: Language; product: PremiumProduct; owned: boolean;
@@ -107,7 +61,7 @@ function ActionDetail({ action, life, l, product, owned, onAction, onStore, onAp
   </div>;
 }
 
-export function PremiumGameplayScreen({ product, initialAction, session, l, playtest, onClose, onStore, onAction, onSession, onNewSlot, onAppearanceApproval }: Props) {
+export function PremiumGameplayScreen({ product, initialAction, session, l, playtest, onClose, onStore, onAction, onAppearanceApproval }: Props) {
   const life = session.life;
   const definition = findStoreProduct(product);
   const wardrobe = definition?.category === "wardrobe" ? definition : undefined;
@@ -151,7 +105,6 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
     </MenuTitle>
     {playtest ? <p className="store-preview-note">{t("Тестов режим · отделен запис", "Playtest · separate save")}</p>
       : product !== "aesthetics" && <button type="button" className="primary-button" onClick={onStore}>{t("Към магазина", "View in Store")}</button>}
-    {playtest && product === "vip" && <VipLives {...{session, l, onSession, onNewSlot}} />}
     {facts.length > 0 && <section className="store-panel premium-facts">
       {facts.map((fact, i) => <p key={i}>{fact[l]}</p>)}
     </section>}

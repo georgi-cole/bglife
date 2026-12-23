@@ -835,7 +835,7 @@ test("the playtest can turn back time from the journal or the first memorial act
   await page.goto("./?premium=playtest");
   await resume.tap();
   const buttons = page.locator(".journal-banner button");
-  await expect(buttons).toHaveCount(4);
+  await expect(buttons).toHaveCount(5);
   const bounds = await buttons.evaluateAll(items => items.map(button => {
     const { left, right, top, height } = button.getBoundingClientRect();
     return { left, right, center: top + height / 2 };

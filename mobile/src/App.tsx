@@ -213,7 +213,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
             title: storeCopy.title[language],
             headerLeft: () => <BackButton language={language} testID="store-go-back" onPress={() => navigation.goBack()} />,
           })} />
-          <Stack.Screen name="Premium" component={PremiumScreen} options={({ route }) => ({
+          <Stack.Screen name="Premium" component={PremiumScreen} options={({ route }) => route.params.id === "vip" ? {headerShown: false} : ({
             title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
           })} />
           <Stack.Screen name="StoreProduct" component={StoreProductScreen} options={({ route, navigation }) => ({

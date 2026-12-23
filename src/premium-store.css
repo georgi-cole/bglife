@@ -140,24 +140,10 @@
 .premium-input input, .premium-input select { min-width: 0; min-height: 44px; padding: 8px; border-radius: 9px; font: inherit; }
 .premium-portrait { display: grid; place-items: center; border-radius: 10px; background: #323945; }
 .premium-portrait canvas { width: 140px; height: auto; }
-.premium-slot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px;
-  padding: 9px;
-  border: 1px solid var(--store-rule);
-  border-radius: 10px;
-  background: var(--store-paper);
-  color: var(--store-ink);
-}
-.premium-slot[data-active="true"] { background: #e7ede3; border-color: #9baa9a; }
-.premium-slot strong { flex-basis: 100%; overflow-wrap: anywhere; }
-.premium-slot span { color: var(--store-muted); }
 .career-premium { padding: 12px 0; display: flex; flex-wrap: wrap; }
 
 .app-shell[data-vip-theme="true"] .journal-banner { background: #32284b; }
-.app-shell[data-vip-theme="true"] .journal-layout { background: #ece4f4; }
+.app-shell[data-vip-theme="true"] .journal-layout { background: radial-gradient(ellipse at 50% 0, #3b2d49, #241e31 42rem); }
 .app-shell[data-vip-frame="true"] .character-avatar,
 .app-shell[data-vip-frame="true"] .profile-portrait { outline: 2px solid #dbb47d; outline-offset: 2px; }
 

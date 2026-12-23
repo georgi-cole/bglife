@@ -37,6 +37,7 @@ import {HomeHub} from "./HomeHub.tsx";
 import {HowToPlay} from "./HowToPlay.tsx";
 import { PremiumStore } from "./PremiumStore.tsx";
 import { PremiumGameplayScreen } from "./PremiumGameplayScreen.tsx";
+import { VipScreen } from "./VipScreen.tsx";
 import { createLifeInSlot, rewindBirthday, rewindLabel, rewindLife, rewindNotice, type VipSlot } from "./premiumLives.ts";
 import { isWebPremiumPlaytest, previewPremiumProducts } from "./premiumAccess.ts";
 import type { PremiumProduct } from "./premiumModel.ts";
@@ -110,7 +111,8 @@ function App(){
   const mainRef=useRef<HTMLElement>(null);
   const focusScreen=useRef(false);
   const avatarOrigin=useRef<"home"|"game">("home");
-  const storeOrigin=useRef<"home"|"profile"|"premium">("home");
+  const storeOrigin=useRef<{screen:"home"|"profile"|"premium"}|{screen:"game";scroll:number}>({screen:"home"});
+  const returnScroll=useRef<number|null>(null);
   const justiceOrigin=useRef<"journal"|"more">("journal");
   const endTarget=useRef<GameState|null>(null);
   const pregnancyEndTarget=useRef<GameState|null>(null);
@@ -190,7 +192,8 @@ function App(){
     if(focusScreen.current){
       focusScreen.current=false;
       const viewport=viewportRef.current;
-      if(viewport)viewport.scrollTop=0;
+      if(viewport)viewport.scrollTop=returnScroll.current??0;
+      returnScroll.current=null;
       if(!position?.focus&&tab!=="assets"&&!showMemorial)mainRef.current?.focus({preventScroll:true});
     }
     if(screen==="game"&&tab==="journal"&&position){
@@ -207,17 +210,19 @@ function App(){
     const next=l==="bg"?"en":"bg";setLanguage(next);
     try{localStorage.setItem(LANGUAGE_KEY,next)}catch{/* In-memory language still works. */}
   }
-  function openStore(from: "home" | "profile") {
-    storeOrigin.current = from;
+  function openStore(from: "home" | "profile" | "game") {
+    storeOrigin.current = from === "game" ? { screen: from, scroll: viewportRef.current?.scrollTop ?? 0 } : { screen: from };
     setStoreProduct(from === "profile" ? wardrobeProductFor(s.avatar?.presentation) : undefined);
     setDialog(null);
+    focusScreen.current = true;
     setScreen("store");
   }
   function closeStore() {
     const from = storeOrigin.current;
     focusScreen.current = true;
-    setScreen(from === "premium" ? "premium" : from === "profile" ? "game" : "home");
-    if (from === "profile") setDialog("profile");
+    if (from.screen === "game") returnScroll.current = from.scroll;
+    setScreen(from.screen === "profile" ? "game" : from.screen);
+    if (from.screen === "profile") setDialog("profile");
   }
   function openPremium(product: PremiumProduct, from: "store" | "game" | "home" | "agenda" = "game", action?: string) {
     if(product==="vampire"){
@@ -249,7 +254,7 @@ function App(){
     return { entry, before, after };
   };
   function openPremiumStore() {
-    if (premiumOrigin.current !== "store") storeOrigin.current = "premium";
+    if (premiumOrigin.current !== "store") storeOrigin.current = {screen:"premium"};
     setStoreProduct(premiumProduct);
     setScreen("store");
   }
@@ -576,6 +581,8 @@ function App(){
       data-testid="rewind-year" aria-label={rewindLabel[l]} title={rewindLabel[l]} aria-haspopup="dialog" onClick={requestRewind}>
       <Icon name="rewind" size={18}/>
     </button>}
+    {showNav&&<button type="button" className="icon-button store-control" data-testid="journal-store"
+      aria-label={t("Магазин","Store")} title={t("Магазин","Store")} onClick={()=>openStore("game")}><Icon name="bag" size={18}/></button>}
     <button type="button" className="icon-button" data-testid="settings" onClick={openSettings} aria-label={t("Настройки","Settings")}><Icon name="settings"/></button>
   </div>;
   return <div className={screen==="home"?"app-shell app-shell--home":"app-shell"} data-night={awakened || undefined} data-vip-theme={s.premium?.vip?.theme || undefined} data-vip-frame={s.premium?.vip?.frame || undefined}>
@@ -589,7 +596,7 @@ function App(){
         onWallet={showNav?()=>openAssets("funds"):undefined}/>
     </header>}
     {notice&&<div className="save-notice" role="status"><span>{notice==="temporary"?t("Браузърът не запази играта. Можеш да изтеглиш копие от Настройки.","This browser couldn’t save your game. Download a backup in Settings."):notice==="recovered"?t("Дневникът е възстановен от предишния запис.","Your journal was restored from its previous save."):t("Предишният запис е повреден. Започваш нова глава.","The previous save was damaged. A new chapter has begun.")}</span><NavigationButton label={t("Затвори","Dismiss")} onClick={()=>setNotice(null)}/></div>}
-    <div className={showMemorial?"game-layout memorial-layout":screen==="premium"&&premiumProduct==="vampire"?"game-layout night-layout":screen==="store"||screen==="premium"||screen==="agenda"?"game-layout store-layout":screen==="avatar"?"game-layout avatar-layout":screen==="game"?(tab==="journal"?"game-layout journal-layout":tab==="more"||tab==="people"||tab==="assets"?"game-layout more-layout":"game-layout"):"game-layout start-layout"} ref={viewportRef}>
+    <div className={showMemorial?"game-layout memorial-layout":screen==="premium"&&premiumProduct==="vampire"?"game-layout night-layout":screen==="premium"&&premiumProduct==="vip"?"game-layout vip-layout":screen==="store"||screen==="premium"||screen==="agenda"?"game-layout store-layout":screen==="avatar"?"game-layout avatar-layout":screen==="game"?(tab==="journal"?"game-layout journal-layout":tab==="more"||tab==="people"||tab==="assets"?"game-layout more-layout":"game-layout"):"game-layout start-layout"} ref={viewportRef}>
       <main className={screen==="home"?"main-column start-column":((tab==="people"||tab==="assets")&&screen==="game"&&slideMenu)?"main-column menu-enter":"main-column"} id="main" ref={mainRef} tabIndex={-1}>
       {screen==="home"?<HomeHub life={s} l={l} intro={homeIntro} onIntroEnd={finishHomeIntro} onContinue={()=>openJournal(live.current.life)} onNewLife={startLife}
         onStore={()=>openStore("home")} onLives={premiumPlaytest ? () => openPremium("vip", "home") : undefined} onGuide={()=>setDialog("guide")}>{toolbar}</HomeHub>:
@@ -603,9 +610,19 @@ function App(){
        screen==="premium"&&premiumProduct==="vampire"?<NightLifeScreen life={s} l={l} initialSection={nightSection} initialAction={premiumAction}
         owned={premiumOwned.includes("vampire")} onClose={closePremium} onStore={openPremiumStore}
         onPeople={()=>{setScreen("game");route("people");}} onSelect={setNightAction} onAct={runNight}/>:
-       screen==="premium"?<PremiumGameplayScreen key={premiumProduct + "-" + s.seed + "-" + (session.vip?.active ?? 0)} product={premiumProduct} initialAction={premiumAction} session={session} l={l} playtest={premiumPlaytest}
-        onStore={openPremiumStore} onClose={closePremium} onAppearanceApproval={()=>openPremium("actor", "game", "negotiate-look")} onNewSlot={openVipDraft}
-        onSession={update => { const next = update(live.current); if (next !== live.current) commit(next); }}
+       screen==="premium"&&premiumProduct==="vip"?<VipScreen session={session} l={l} owned={premiumOwned.includes("vip")} playtest={premiumPlaytest}
+        initialAction={premiumAction} initialSection={premiumOrigin.current==="agenda"?"family":undefined}
+        onClose={closePremium} onStore={openPremiumStore} onNewSlot={openVipDraft} onJournal={()=>openJournal(live.current.life,true)}
+        onSession={update => {
+          if (live.current !== session) return false;
+          const next = update(session);
+          if (next === session) return false;
+          commit(next, false);
+          return true;
+        }}
+        onAction={id => act(v => doPremiumAction(v, "vip", id, premiumOwned, undefined, s.age))}/>:
+       screen==="premium"?<PremiumGameplayScreen key={premiumProduct + "-" + s.seed} product={premiumProduct} initialAction={premiumAction} session={session} l={l} playtest={premiumPlaytest}
+        onStore={openPremiumStore} onClose={closePremium} onAppearanceApproval={()=>openPremium("actor", "game", "negotiate-look")}
         onAction={(id, input) => {
           const count = s.history.length;
           act(v => doPremiumAction(v, premiumProduct, id, premiumOwned, input, s.age));
