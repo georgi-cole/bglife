@@ -12,6 +12,9 @@ import {adoptionStatus, pregnancyStatus} from "./reproduction.ts";
 import {canEndPregnancy} from "./pregnancyTimeline.ts";
 import {vampireFamilyLetter} from "./premiumVampire.ts";
 import {NightJournal} from "./NightLifeScreen.tsx";
+import {PremiumCareerJournal} from "./PremiumCareer.tsx";
+import type {PremiumCareerId} from "./premiumCareers.ts";
+import type {PremiumProduct} from "./premiumModel.ts";
 import type {NightSection} from "./nightLife.ts";
 import type {Language} from "./session.ts";
 import {Icon,copy} from "./ui.tsx";
@@ -30,13 +33,16 @@ type Props = {
   onFamilyLetter: (action: string) => void;
   onNight?: (section?: NightSection) => void;
   onNightAction: (id: string) => void;
+  premiumOwned: readonly PremiumProduct[];
+  onOpenCareer: (pack: PremiumCareerId, id?: string) => void;
   onMore: (category?: LifeActivityCategory) => void;
   onEndPregnancy: () => void;
   onCareer: () => void;
   onJustice: () => void;
   onGuidance: (destination: GuidanceDestination) => void;
 };
-export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision, onAction, onReplay, onAlbum, onMemorial, onFamilyLetter, onNight, onNightAction, onMore, onEndPregnancy, onCareer, onJustice, onGuidance}: Props) {
+export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision, onAction, onReplay, onAlbum, onMemorial, onFamilyLetter, onNight, onNightAction,
+  premiumOwned, onOpenCareer, onMore, onEndPregnancy, onCareer, onJustice, onGuidance}: Props) {
   const actions = getActions(s);
   const health = healthCareStatus(s);
   const sexualHealth = sexualHealthFollowUp(s);
@@ -75,6 +81,7 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDec
     <LifeTimeline s={s} l={l} onCityDecision={onCityDecision} onWeddingDecision={onWeddingDecision} onChildhoodDecision={onChildhoodDecision} onFamilyDecision={onFamilyDecision}
       currentNotice={<>
         {onNight && <NightJournal life={s} l={l} onOpen={onNight} onSelect={onNightAction}/>}
+        <PremiumCareerJournal life={s} l={l} owned={premiumOwned} onOpen={onOpenCareer}/>
         {sexualHealth && <div className="journal-health-alert journal-family-alert" data-guidance="sexual-health">
           <span><strong>{sexualHealth.title[l]}</strong><small>{sexualHealth.detail[l]}</small></span>
           <button type="button" className="secondary-button" onClick={() => onMore("hospital")}>

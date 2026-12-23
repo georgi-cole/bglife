@@ -33,6 +33,7 @@ test("the shop shows each pack and its interactive scene without updating the cu
   await page.getByTestId("open-store").tap();
   const store = page.getByTestId("premium-store");
   await expect(store.getByRole("heading", { name: "Магазин" })).toBeVisible();
+  await expect(store.getByTestId("store-product-actor")).toHaveCSS("background-color", "rgb(32, 47, 41)");
   await expect(store.locator('[data-testid^="store-product-"]')).toHaveCount(10);
   await store.getByRole("button", { name: "Кариери", exact: true }).tap();
   await expect(store.locator('[data-testid^="store-product-"]')).toHaveCount(4);
@@ -318,4 +319,129 @@ test("the journal shop returns to the current life and VIP can branch, switch an
   await expect(vip.getByRole("status")).toContainText("Дневникът е преместен в албума.");
   await expect(vip.getByTestId("vip-slot-2")).toContainText("Свободно място");
   expect((await saved()).album.map(entry => entry.age)).toEqual([2]);
+});
+
+test("creator, acting and writing packs lead into Career and share the regular Work screen and save", async ({ page }) => {
+  let life = startCareerLife(newLife(1, null, "sofia"));
+  while (life.age < 22) life = advance(life);
+  for (const id of ["train.stage", "train.camera", "train.voice", "showreel", "audition.theatre-22"])
+    life = doPremiumAction(life, "actor", id, ["actor"]);
+  expect(life.premium.actor.offer).toBeDefined();
+  await page.addInitScript(saved => {
+    const key = "bglife.premium.playtest.v1";
+    if (!localStorage.getItem(key)) localStorage.setItem(key, saved);
+  }, serialize({ life, album: [] }));
+  await page.goto("./?premium=playtest");
+  await page.locator(".start-primary").tap();
+  const career = page.locator('.career-view[data-panel="special"]');
+  const work = page.getByTestId("workplace");
+  const openPack = async pack => {
+    await page.getByTestId("journal-store").tap();
+    await page.getByTestId("store-product-" + pack).tap();
+    await page.getByTestId("premium-play").tap();
+    await expect(career.getByTestId("career-pack-" + pack)).toBeVisible();
+    await expect(page.getByTestId("premium-gameplay-" + pack)).toHaveCount(0);
+    return career.getByTestId("career-pack-" + pack);
+  };
+  const perform = async (container, id, fields) => {
+    await container.getByTestId("premium-action-" + id).tap();
+    const sheet = page.getByRole("dialog");
+    if (fields) await sheet.getByRole("textbox").fill(fields);
+    await sheet.getByRole("button", { name: "Потвърди", exact: true }).tap();
+    await expect(sheet.getByRole("status")).toBeVisible();
+    await sheet.getByRole("button", { name: "Продължи", exact: true }).tap();
+  };
+  const openJournal = () => page.getByRole("button", { name: "Към дневника", exact: true }).tap();
+  const actor = await openPack("actor");
+  await perform(actor, "sign.fixed");
+  await actor.getByRole("button", { name: "Към работа" }).tap();
+  await perform(work.getByTestId("career-pack-actor"), "rehearse");
+  await openJournal();
+  await expect(page.getByTestId("journal-career-actor")).toContainText(life.premium.actor.offer.project.title.bg);
+
+  const creator = await openPack("creator");
+  await perform(creator, "open.short");
+  await perform(creator, "post.story", "Зад кулисите в София");
+  await creator.getByRole("button", { name: "Към работа" }).tap();
+  await expect(work.getByTestId("career-pack-creator")).toBeVisible();
+  await openJournal();
+  await expect(page.getByTestId("journal-career-creator")).toContainText("последователи");
+
+  const writer = await openPack("writer");
+  await perform(writer, "start.poetry", "Градът след дъжда");
+  await writer.getByTestId("premium-action-draft.w1").tap();
+  const conflict = page.getByRole("dialog");
+  await expect(conflict).toContainText("Първо приключи „" + life.premium.actor.offer.project.title.bg + "“.");
+  await expect(conflict.getByRole("button", { name: "Потвърди", exact: true })).toBeDisabled();
+  await conflict.getByRole("button", { name: "Затвори", exact: true }).tap();
+  await writer.getByRole("button", { name: "Към работа" }).tap();
+  await expect(work.getByTestId("career-pack-writer")).toContainText("Градът след дъжда");
+  await openJournal();
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText("23 г.");
+  await page.getByTestId("journal-career-writer").tap();
+  await perform(work.getByTestId("career-pack-writer"), "draft.w1");
+  await openJournal();
+  await page.reload();
+  await page.locator(".start-primary").tap();
+  await expect(page.getByTestId("journal-career-writer")).toContainText("Градът след дъжда");
+  const saved = deserialize(await page.evaluate(() => localStorage.getItem("bglife.premium.playtest.v1"))).life;
+  expect(saved.premium.actor.credits[0].title.bg).toBe(life.premium.actor.offer.project.title.bg);
+  expect(saved.premium.creator.last.title.bg).toBe("Зад кулисите в София");
+  expect(saved.premium.writer.works[0].pages).toBeGreaterThan(0);
+  expect(saved.history.map(item => item.id)).toEqual(expect.arrayContaining([
+    "premium-actor-rehearse", "premium-creator-post.story", "premium-writer-draft.w1",
+  ]));
+});
+
+test("the election can be resolved from the journal and the elected mandate continues in Work", async ({ page }) => {
+  let life = startCareerLife(newLife(1, null, "sofia"));
+  while (life.age < 16) life = advance(life);
+  const act = id => { life = doPremiumAction(life, "politics", id, ["politics"]); };
+  while (life.age < 22) {
+    act("community");
+    life = advance(life);
+  }
+  act("candidate.council");
+  const election = life.premium.politics.campaign.election;
+  while (life.age < election) {
+    for (const id of ["community", "canvass", "debate"]) act(id);
+    life = advance(life);
+  }
+  await page.addInitScript(saved => {
+    const key = "bglife.premium.playtest.v1";
+    if (!localStorage.getItem(key)) localStorage.setItem(key, saved);
+  }, serialize({ life, album: [] }));
+  await page.goto("./?premium=playtest");
+  await page.locator(".start-primary").tap();
+  await page.getByTestId("journal-store").tap();
+  await page.getByTestId("store-product-politics").tap();
+  await page.getByTestId("premium-play").tap();
+  await expect(page.locator('.career-view[data-panel="special"]').getByTestId("career-pack-politics")).toBeVisible();
+  await page.getByRole("button", { name: "Към дневника", exact: true }).tap();
+  const note = page.getByTestId("journal-career-politics");
+  const decide = async title => {
+    await note.tap();
+    const sheet = page.getByRole("dialog", { name: title });
+    await sheet.getByRole("button", { name: "Потвърди", exact: true }).tap();
+    await expect(sheet.getByRole("status")).toBeVisible();
+    await sheet.getByRole("button", { name: "Продължи", exact: true }).tap();
+  };
+  await expect(note).toContainText("Регистрация за избори");
+  await decide("Регистрирай кандидатурата");
+  await expect(note).toContainText("Изборен ден");
+  await decide("Премини към изборния ден");
+  await page.getByTestId("advance").tap();
+  await expect(page.locator(".character-status")).toContainText("Общински съветник");
+  const press = page.getByTestId("work-decision");
+  await expect(press).toContainText("Въпроси от медиите");
+  await press.getByRole("button", { name: "Отговори с конкретни факти", exact: true }).tap();
+  await note.tap();
+  const work = page.getByTestId("workplace").getByTestId("career-pack-politics");
+  await expect(work).toBeVisible();
+  await work.getByTestId("premium-action-local.education").tap();
+  await page.getByRole("dialog").getByRole("button", { name: "Потвърди", exact: true }).tap();
+  await expect(page.getByRole("dialog").getByRole("status")).toBeVisible();
+  const saved = deserialize(await page.evaluate(() => localStorage.getItem("bglife.premium.playtest.v1"))).life;
+  expect(saved.history.some(entry => entry.id === "premium-politics-local.education")).toBe(true);
 });

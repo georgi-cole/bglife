@@ -965,7 +965,7 @@ test("special careers keep casting, the current role and side projects on distin
   };
   await openSpecial();
   await expect(page.getByTestId("special-careers")).toBeVisible();
-  await expect(page.locator("[data-special-career]")).toHaveCount(4);
+  await expect(page.locator("[data-special-career]")).toHaveCount(5);
   await page.locator('[data-special-career="actor"]').tap();
   await page.locator("summary").filter({ hasText: "Under the Last Bridge" }).tap();
   const action = id => page.locator('[data-career-action="' + id + '"]');

@@ -6,6 +6,7 @@ import { custodyTitle, inCustody, justiceRestriction } from "./justiceState.ts";
 import { pathCities, pathMoney, pathText as t } from "./pathCatalog.ts";
 import { politicalEmploymentBlock } from "./politicalOffice.ts";
 import { activePoliticalOffice } from "./premiumPolitics.ts";
+import { creatorReach } from "./premiumCreator.ts";
 import { closeSchoolYear, moveSchool, schoolView, startSchool, type SchoolState } from "./school.ts";
 import { closeUniversityYear, startUniversity, universityCosts, universityView, type UniversityState } from "./university.ts";
 import { resolveWorkplaceAction } from "./workplace.ts";
@@ -39,14 +40,30 @@ export function hasSteadyIncome(s: GameState) {
   return Boolean(s.path.work.pension || (job && (job.monthsLeft ?? 12) >= 12));
 }
 
+export function premiumOccupation(s: GameState): Text | null {
+  const path = s.path;
+  if (!path || s.age < 7 || s.finished || inCustody(s) || onMaternityLeave(s)) return null;
+  const mandate = activePoliticalOffice(s);
+  if (mandate && (politicalEmploymentBlock(s) || !path.work.job)) return mandate;
+  if (path.work.job || path.work.pension || studying(s)) return null;
+  const male = s.avatar?.presentation === "male";
+  if (s.premium?.actor?.contract) return t(male ? "Актьор" : "Актриса", "Actor");
+  const creator = s.premium?.creator;
+  if (s.age >= 18 && creator && (creator.ads || creatorReach(creator) >= 1500))
+    return t("Създател на съдържание", "Content creator");
+  if (s.age >= 18 && s.premium?.writer?.works.some(work => work.stage === "published"))
+    return t(male ? "Писател" : "Писателка", "Writer");
+  return null;
+}
+
 export function pathOccupation(s: GameState): Text | null {
   if (inCustody(s)) return custodyTitle(s);
   if (onMaternityLeave(s)) return t("В майчинство", "On maternity leave");
   const path = s.path;
   if (!path || s.age < 7) return null;
   const masculine = s.avatar?.presentation === "male";
-  const mandate = politicalEmploymentBlock(s) && activePoliticalOffice(s);
-  if (mandate) return mandate;
+  const premium = premiumOccupation(s);
+  if (premium) return premium;
   if (path.work.job) {
     const contract = path.work.job;
     const job = findJob(contract.city, contract.job);

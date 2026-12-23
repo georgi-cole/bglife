@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import type { PremiumProduct } from "../../src/premiumModel.ts";
+import type { PremiumCareerId } from "../../src/premiumCareers.ts";
 import type { VipSlot } from "../../src/premiumLives.ts";
 import type { AssetPage } from "../../src/assetMenu.ts";
 import type { StoreProductId } from "../../src/premiumStore.ts";
@@ -24,12 +25,12 @@ export type Screens = {
   FamilyTree: { archive?: number } | undefined;
   More: undefined;
   Activities: { category: ActivityCategory };
-  Occupation: { section: "career" | "work"; panel?: "education" | "vacancies" };
+  Occupation: { section: "career" | "work"; panel?: "education" | "vacancies" | "special"; track?: PremiumCareerId; action?: string };
   Album: undefined;
   Settings: undefined;
   Store: undefined;
   StoreProduct: { id: StoreProductId; action?: string; fromPremium?: boolean };
-  Premium: { id: PremiumProduct; action?: string };
+  Premium: { id: Exclude<PremiumProduct, PremiumCareerId>; action?: string };
   Justice: undefined;
 };
 

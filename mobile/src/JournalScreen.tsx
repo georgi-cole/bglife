@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ComponentProps, type ReactEl
 import { FlatList, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
 import { wardrobeProductFor } from "../../src/premiumStore.ts";
+import { premiumWork } from "../../src/premiumCareers.ts";
+import { PremiumCareerJournal, usePremiumCareerAction } from "./PremiumCareer";
 import { rewindBirthday, rewindLabel, rewindLife, rewindNotice } from "../../src/premiumLives.ts";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -307,6 +309,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const { session, language, premiumOwned, saving, updateSession } = useGame();
   const nightActivity = useNightActivity();
   const focused = useIsFocused();
+  const premiumAction = usePremiumCareerAction();
   const archive = route.params?.archive;
   const archived = archive !== undefined;
   const life = archived ? session.album[archive] : session.life;
@@ -340,7 +343,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const maternity = maternityStatus(life);
   const court = hasCourtDecision(life);
   const confined = inCustody(life);
-  const showDecision = !archived && focused && !life.finished && !birth && !notice && !court && !confined && !decisionReceipt && !submittedDecision && !showRewind;
+  const showDecision = !archived && focused && !life.finished && !birth && !notice && !court && !confined && !decisionReceipt && !submittedDecision && !showRewind && !premiumAction.active;
   const { workDecision, decision, explicit } = showDecision
     ? journalPrompt(life, explicitPrompt)
     : { workDecision: null, decision: null, explicit: false };
@@ -498,6 +501,12 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
               {night.urgent.map(entry => <NightRow key={entry.id} label={entry.title[language]} detail={entry.detail[language]}
                 onPress={() => entry.action ? nightActivity.open(entry.action) : navigation.navigate("Premium", { id: "vampire" })} />)}
             </>}
+            {!archived && <PremiumCareerJournal life={life} language={language} owned={premiumOwned} onOpen={(pack, id) => {
+              if (id) premiumAction.open({ pack, id });
+              else if (premiumWork(life, premiumOwned).includes(pack))
+                navigation.navigate("Occupation", { section: "work", panel: "special", track: pack });
+              else navigation.navigate("Occupation", { section: "career", panel: "special", track: pack });
+            }}/>}
             {!darkJournal && epilogue}
             {!archived && pregnancy && <View style={journal.card}>
               <Text style={journal.section}>{pregnancy[language]}</Text>
@@ -517,6 +526,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
       </>}
       {decisionSoundKey && <DecisionSound decisionKey={decisionSoundKey} life={life} explicit={explicit} />}
       {focused && !archived && nightActivity.sheet}
+      {focused && !archived && premiumAction.sheet}
       <SafeAreaView style={showMemorial ? styles.memorialBackground : darkJournal && styles.footerBackground} edges={darkJournal ? ["bottom"] : []}>
         {!archived && (life.finished
           ? <View style={styles.finishedDock}><JournalButton label={text.newLife} onPress={() => navigation.replace("NewLife")} /></View>

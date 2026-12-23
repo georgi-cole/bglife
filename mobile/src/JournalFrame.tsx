@@ -4,6 +4,7 @@ import type { GameState } from "../../src/engine.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { rewindLabel } from "../../src/premiumLives.ts";
 import { isAwakenedVampire } from "../../src/premiumVampire.ts";
+import { premiumOccupation } from "../../src/lifePath.ts";
 import { Avatar } from "./Avatar";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
 import { ageLabel, color, lifeName, money, town, translation } from "./ui";
@@ -40,6 +41,7 @@ export function JournalProfile({ life, language, look, archived, onAppearance, o
     <Avatar look={look} size={darkJournal ? 37 : 48} />
   </View>;
   const night = isAwakenedVampire(life.premium?.vampire);
+  const profession = premiumOccupation(life);
   return <View style={[styles.banner, life.premium?.vip?.theme && styles.vipTheme, night && styles.nightBanner]}>
     <View style={styles.bannerInner}>
       <View style={styles.identity}>
@@ -56,6 +58,7 @@ export function JournalProfile({ life, language, look, archived, onAppearance, o
           </View>
           {compact && wallet}
           {night && <Text style={styles.nightIdentity}>{translation(language, "Кръволак", "Kravolak")}</Text>}
+          {profession && <Text style={styles.profileDetail}>{profession[language]}</Text>}
           {archived && <Text style={styles.profileDetail}>{translation(language, "От албума", "From the album")} · {stage}</Text>}
         </View>
         {!compact && wallet}

@@ -23,7 +23,7 @@ import { JusticeScreen } from "./JusticeScreen";
 import { NewLifeScreen } from "./NewLifeScreen";
 import { OccupationScreen } from "./OccupationScreen";
 import { AlbumScreen, HomeScreen, SettingsScreen } from "./Screens";
-import { StoreProductScreen, StoreScreen } from "./StoreScreen";
+import { storePalette, StoreProductScreen, StoreScreen } from "./StoreScreen";
 import { openSaveStore, type SaveStore } from "./saveStore";
 import { base, Button, darkGame, gameColor as color, labels, translation } from "./ui";
 import { CONTENT_REFRESH_INTERVAL, createContentClient } from "../../src/content/remoteClient.ts";
@@ -45,6 +45,13 @@ const theme = {
     ...DefaultTheme.colors, background: color.paper, card: color.paper, text: color.ink,
     border: color.line, primary: color.green,
   },
+};
+const storeHeader = {
+  headerStyle: { backgroundColor: storePalette.paper },
+  headerTintColor: storePalette.brass,
+  headerTitleStyle: { color: storePalette.ink, fontSize: 19, fontWeight: "800" as const },
+  statusBarStyle: "light" as const,
+  contentStyle: { backgroundColor: storePalette.paper },
 };
 
 function BackButton({ language, onPress, testID, tint = color.green }: {
@@ -210,15 +217,17 @@ function GameApp({ storage }: { storage: SaveStore }) {
           <Stack.Screen name="Album" component={AlbumScreen} options={{ title: wording.album }} />
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: wording.settings }} />
           <Stack.Screen name="Store" component={StoreScreen} options={({ navigation }) => ({
+            ...storeHeader,
             title: storeCopy.title[language],
-            headerLeft: () => <BackButton language={language} testID="store-go-back" onPress={() => navigation.goBack()} />,
+            headerLeft: () => <BackButton language={language} tint={storePalette.brass} testID="store-go-back" onPress={() => navigation.goBack()} />,
           })} />
           <Stack.Screen name="Premium" component={PremiumScreen} options={({ route }) => route.params.id === "vip" ? {headerShown: false} : ({
             title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
           })} />
           <Stack.Screen name="StoreProduct" component={StoreProductScreen} options={({ route, navigation }) => ({
+            ...storeHeader,
             title: findStoreProduct(route.params.id)?.name[language] ?? storeCopy.title[language],
-            headerLeft: () => <BackButton language={language} testID="store-go-back" onPress={() => navigation.goBack()} />,
+            headerLeft: () => <BackButton language={language} tint={storePalette.brass} testID="store-go-back" onPress={() => navigation.goBack()} />,
           })} />
         </Stack.Navigator>
       </NavigationContainer>

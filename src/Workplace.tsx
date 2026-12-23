@@ -12,16 +12,21 @@ import { SpecialCards } from "./SpecialCareer.tsx";
 import { specialCareerView } from "./specialCareers.ts";
 import { politicalEmploymentBlock, politicalMediaSummary } from "./politicalOffice.ts";
 import { activePoliticalOffice } from "./premiumPolitics.ts";
+import { PremiumCareerPanel } from "./PremiumCareer.tsx";
+import { premiumWork, type PremiumCareerAction, type PremiumCareerId } from "./premiumCareers.ts";
+import type { PremiumProduct } from "./premiumModel.ts";
 import { NightWorkNotice } from "./NightLifeScreen.tsx";
 import "./workplace.css";
 
-export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics, onNight }: {
+export function Workplace({ s, l, onAction, onClose, onCareer, initialTrack, owned, onPremiumAction, onNight }: {
   s: GameState;
   l: Language;
   onAction: (id: string) => void;
   onClose: () => void;
   onCareer: () => void;
-  onPolitics: () => void;
+  owned: readonly PremiumProduct[];
+  initialTrack?: PremiumCareerId;
+  onPremiumAction: (action: PremiumCareerAction) => void;
   onNight?: (id: string) => void;
 }) {
   const t = (bg: string, en: string) => copy(l, bg, en);
@@ -31,6 +36,9 @@ export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics, onNig
   const blocked = politicalEmploymentBlock(s);
   const media = politicalMediaSummary(s);
   const publicRole = activePoliticalOffice(s);
+  const premium = premiumWork(s, owned);
+  const firstPack = initialTrack && premium.includes(initialTrack) ? initialTrack : undefined;
+  const careerPanel = (pack: PremiumCareerId) => <PremiumCareerPanel key={pack} life={s} l={l} pack={pack} owned atWork onSelect={onPremiumAction}/>;
   const [openPerson, setOpenPerson] = useState<string | null>(null);
   const last = s.history.at(-1);
   const feedback = last?.age === s.age && (!last.decision || last.id.includes(".growth."))
@@ -49,11 +57,11 @@ export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics, onNig
     {feedback && <div className="career-feedback" role="status">
       <Icon name="check" size={17}/><p>{feedback.text[l]}</p>
     </div>}
+    {firstPack && careerPanel(firstPack)}
     {blocked && special?.kind !== "politics" ? <section className="career-card workplace-contract">
       <h2>{publicRole?.[l] ?? t("Предстоящ мандат", "Incoming term")}</h2>
       <p>{blocked[l]}</p>
       {media && <p>{media[l]}</p>}
-      <button type="button" className="secondary-button" onClick={onPolitics}>{t("Политически действия", "Political actions")}</button>
     </section> : special ? <SpecialCards cards={specialCareerView(s, special.kind).work} l={l} renderActions={items => <Actions {...track} items={items}/>}/> : work ? <>
       <section className="career-card workplace-contract">
         <div className="workplace-role">
@@ -118,9 +126,10 @@ export function Workplace({ s, l, onAction, onClose, onCareer, onPolitics, onNig
           <Actions {...track} items={work.contractActions}/>
         </div>
       </details>
-    </> : <section className="career-card">
+    </> : !premium.length && <section className="career-card">
       <h2>{leave?.[l] ?? t("Нямаш текуща работа", "No current job")}</h2>
       <button className="secondary-button" type="button" onClick={onCareer}>{leave ? t("Към кариерата", "Go to Career") : t("Към обявите", "Browse vacancies")}<Icon name="next" size={15}/></button>
     </section>}
+    {premium.filter(pack => pack !== firstPack).map(careerPanel)}
   </section>;
 }

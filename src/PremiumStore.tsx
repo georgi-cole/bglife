@@ -123,7 +123,7 @@ export function PremiumStore({ l, avatar, age, initialProduct, owned = [], onPla
     heading.current?.closest(".game-layout")?.scrollTo(0, 0);
   }, [selected]);
 
-  return <section className="premium-store" aria-labelledby="premium-store-title" data-testid="premium-store">
+  return <section className="premium-store store-catalog" aria-labelledby="premium-store-title" data-testid="premium-store">
     <div className="store-top">
       <MenuTitle back closeLabel={product ? (l === "bg" ? "Към магазина" : "Back to Store") : (l === "bg" ? "Назад" : "Back")}
         onClose={product ? () => setSelected(undefined) : onClose}>

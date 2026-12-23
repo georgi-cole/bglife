@@ -106,7 +106,7 @@ function PlayPack({ product, navigation, initialAction }: {
       openSalon={() => {
         if (product.id !== "aesthetics") navigation.replace("Premium", { id: "aesthetics" });
       }}
-      requestApproval={() => navigation.push("Premium", { id: "actor", action: "negotiate-look" })} />;
+      requestApproval={() => navigation.push("Occupation", { section: "career", panel: "special", track: "actor", action: "negotiate-look" })} />;
   }
 
   const view = premiumDisplayView(life, product.id);
