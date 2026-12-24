@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   testflight:
-    name: Archive BgLife for iPhone and upload to TestFlight
+    name: Archive Bulgarity for App Store Connect
     runs-on: xcode-27
     timeout-minutes: 55
     environment: testflight
@@ -34,13 +34,15 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: cc3bbc86d4c48311450c98ccb54f6e406c834ece
+          ref: 95b6b2568ddfd398002a68bd1f8bf6db842e63c4
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: mobile/package-lock.json
+      - name: Verify the release source
+        run: test "$(git rev-parse HEAD)" = 95b6b2568ddfd398002a68bd1f8bf6db842e63c4
       - run: npm ci
       - run: npm run typecheck
       - name: Configure the iPhone archive
@@ -88,7 +90,7 @@ jobs:
           "$plistbuddy" -c 'Print :CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName' "$plist"
           printf '## BgLife iPhone archive validated\n\nBuild %s from %s.\n' \
             "$IOS_BUILD_NUMBER" "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
-      - name: Sign and upload for TestFlight internal testing
+      - name: Sign and upload the App Store candidate
         env:
           IOS_DISTRIBUTION_P12_BASE64: ${{ secrets.IOS_DISTRIBUTION_P12_BASE64 }}
           IOS_DISTRIBUTION_P12_PASSWORD: ${{ secrets.IOS_DISTRIBUTION_P12_PASSWORD }}
@@ -169,7 +171,7 @@ jobs:
             <key>provisioningProfiles</key>
             <dict><key>$IOS_BUNDLE_ID</key><string>$profile_uuid</string></dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
-            <key>testFlightInternalTestingOnly</key><true/>
+            <key>testFlightInternalTestingOnly</key><false/>
           </dict>
           </plist>
           EOF
@@ -177,7 +179,7 @@ jobs:
             -exportPath "$RUNNER_TEMP/BgLifeTestFlight" -exportOptionsPlist "$signing/export.plist" \
             -authenticationKeyPath "$api_key" -authenticationKeyID "$ASC_API_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_API_ISSUER_ID"
-          printf '\nApple accepted the internal TestFlight upload.\n' >> "$GITHUB_STEP_SUMMARY"
+          printf '\nApple accepted the App Store candidate upload.\n' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify Build Processing in App Store Connect
         timeout-minutes: 20
