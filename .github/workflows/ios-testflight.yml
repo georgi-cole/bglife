@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 95b6b2568ddfd398002a68bd1f8bf6db842e63c4
+          ref: 4840eda53934ad02c1b7a7c63145cbe2af24f493
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -42,7 +42,7 @@ jobs:
           cache: npm
           cache-dependency-path: mobile/package-lock.json
       - name: Verify the release source
-        run: test "$(git rev-parse HEAD)" = 95b6b2568ddfd398002a68bd1f8bf6db842e63c4
+        run: test "$(git rev-parse HEAD)" = 4840eda53934ad02c1b7a7c63145cbe2af24f493
       - run: npm ci
       - run: npm run typecheck
       - name: Configure the iPhone archive
