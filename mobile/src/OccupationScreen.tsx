@@ -29,7 +29,7 @@ import { LifeIcon, type LifeIconName } from "./LifeIcon";
 import { SchoolCampus } from "./SchoolCampus";
 import { LifeMenuRow, type LifeTone } from "./LifeMenuRow";
 import { PremiumCareerPanel, usePremiumCareerAction } from "./PremiumCareer";
-import { base, Button, darkGame, gameColor as color, money, town, translation } from "./ui";
+import { editorialSerif, base, Button, darkGame, gameColor as color, money, town, translation } from "./ui";
 
 type ActionsProps = { actions: Pick<PathAction<unknown>, "id" | "label" | "blocked" | "repeatable">[]; onAct: (id: string) => void };
 type Track = { life: GameState; language: Language; onAct: ActionsProps["onAct"] };
@@ -505,7 +505,7 @@ const styles = StyleSheet.create({
   cover: { overflow: "hidden", minHeight: 159, borderWidth: 1, borderRadius: 19, padding: 16, gap: 6, justifyContent: "flex-end" },
   coverSeal: { width: 42, height: 42, borderRadius: 13, borderWidth: StyleSheet.hairlineWidth, alignItems: "center",
     justifyContent: "center", marginBottom: 2 },
-  coverTitle: { color: "#FBF2E6", fontFamily: "Georgia", fontSize: 27, lineHeight: 34, fontWeight: "700" },
+  coverTitle: { color: "#FBF2E6", fontFamily: editorialSerif, fontSize: 27, lineHeight: 34, fontWeight: "700" },
   coverDetail: { fontSize: 14, lineHeight: 19 },
   workStats: { marginTop: 9, flexDirection: "row", alignItems: "flex-start", gap: 9,
     backgroundColor: "#142420D9", borderColor: "#496859", borderWidth: StyleSheet.hairlineWidth, padding: 10, borderRadius: 11 },
@@ -514,7 +514,7 @@ const styles = StyleSheet.create({
   section: { backgroundColor: color.surface, borderRadius: 15, borderWidth: StyleSheet.hairlineWidth,
     borderColor: color.line, padding: 12, gap: 8 },
   sectionHeading: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 3 },
-  sectionTitle: { color: color.ink, fontSize: 18, fontWeight: "700", fontFamily: "Georgia" },
+  sectionTitle: { color: color.ink, fontSize: 18, fontWeight: "700", fontFamily: editorialSerif },
   action: { gap: 9, minHeight: 45, paddingVertical: 7, flexDirection: "row", alignItems: "center",
     borderTopColor: color.line, borderTopWidth: StyleSheet.hairlineWidth },
   actionTitle: { color: color.ink, fontSize: 14, fontWeight: "700", lineHeight: 19, flexShrink: 1 },

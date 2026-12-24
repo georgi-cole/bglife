@@ -5,7 +5,7 @@ import { healthCaseActions } from "../../src/lifeCare.ts";
 import { conditionLabel, healthCareStatus, scheduledHealthReviews } from "../../src/lifeHealth.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
-import { ageLabel, base, darkGame, gameColor as color, lifeName, money, town, translation } from "./ui";
+import { editorialSerif, ageLabel, base, darkGame, gameColor as color, lifeName, money, town, translation } from "./ui";
 
 type Props = {
   life: GameState;
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
   shade: { backgroundColor: "#122A21AB" },
   heroIcon: { width: 41, height: 41, alignItems: "center", justifyContent: "center",
     borderRadius: 13, backgroundColor: "#193A2FDD", borderWidth: StyleSheet.hairlineWidth, borderColor: "#C7EDCF80", marginBottom: 5 },
-  heroTitle: { color: "#FFF7EA", fontFamily: "Georgia", fontSize: 24, fontWeight: "700" },
+  heroTitle: { color: "#FFF7EA", fontFamily: editorialSerif, fontSize: 24, fontWeight: "700" },
   heroMeta: { color: "#DCEEE1", fontSize: 13, fontWeight: "600" },
   case: { borderColor: darkGame ? "#527366" : "#B9D2C0", borderWidth: 1, borderRadius: 13,
     backgroundColor: color.lightGreen, padding: 12, gap: 5 },
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   activeTab: { backgroundColor: color.lightGreen },
   tabText: { color: color.muted, fontSize: 13, fontWeight: "800" },
   section: { gap: 6 },
-  sectionTitle: { color: color.ink, fontFamily: "Georgia", fontSize: 17, fontWeight: "700", paddingLeft: 2 },
+  sectionTitle: { color: color.ink, fontFamily: editorialSerif, fontSize: 17, fontWeight: "700", paddingLeft: 2 },
   panel: { backgroundColor: color.surface, borderRadius: 13, borderWidth: StyleSheet.hairlineWidth, borderColor: color.line, overflow: "hidden" },
   room: { flexDirection: "row", alignItems: "center", minHeight: 57, paddingVertical: 8, paddingHorizontal: 11,
     gap: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.line },

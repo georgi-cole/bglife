@@ -9,7 +9,7 @@ import { isAwakenedVampire } from "../../src/premiumVampire.ts";
 import { GameSheet, SheetOption, SheetText } from "./GameSheet";
 import { LifeIcon } from "./LifeIcon";
 import { type Screens, useGame } from "./game";
-import { ageLabel, lifeName, money, translation } from "./ui";
+import { editorialSerif, ageLabel, lifeName, money, translation } from "./ui";
 
 const nightArt = require("../../public/art/store/vampire.webp");
 const nightColor = { paper: "#19121D", ink: "#FFEFE6", muted: "#DCC8D3", gold: "#F1CDA2", edge: "#835972", panel: "#342436" };
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   heroImage: { borderRadius: 16 },
   shade: { backgroundColor: "#19101AC7" },
   heroCopy: { gap: 5, padding: 15 },
-  title: { color: nightColor.ink, fontFamily: "Georgia", fontSize: 31, fontWeight: "700" },
+  title: { color: nightColor.ink, fontFamily: editorialSerif, fontSize: 31, fontWeight: "700" },
   detail: { color: nightColor.muted, fontSize: 14, lineHeight: 19 },
   summary: { backgroundColor: nightColor.panel, borderRadius: 12, borderWidth: 1, borderColor: nightColor.edge, padding: 12, gap: 4 },
   row: { flexDirection: "row", alignItems: "center", gap: 9, backgroundColor: nightColor.panel,

@@ -10,7 +10,7 @@ import { OutcomeDetails } from "./ActionOutcomeSheet";
 import { GameSheet, SheetOption, SheetText, sheetTones, type SheetTone } from "./GameSheet";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
 import { useGame } from "./game";
-import { translation } from "./ui";
+import { editorialSerif, translation } from "./ui";
 
 export const careerIcons: Record<PremiumCareerId, LifeIconName> = {
   creator: "chat", actor: "appearance", politics: "bank", writer: "book",
@@ -141,7 +141,7 @@ export function PremiumCareerJournal({ life, language, owned, onOpen }: {
 const styles = StyleSheet.create({
   panel: { borderWidth: 1, borderRadius: 13, overflow: "hidden" },
   header: { flexDirection: "row", alignItems: "center", gap: 9, padding: 11 },
-  heading: { fontFamily: "Georgia", fontSize: 19, fontWeight: "700" },
+  heading: { fontFamily: editorialSerif, fontSize: 19, fontWeight: "700" },
   flex: { flex: 1, minWidth: 0 },
   detail: { color: "#DCCEC4", fontSize: 13, lineHeight: 18 },
   store: { padding: 8 },

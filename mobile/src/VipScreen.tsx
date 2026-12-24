@@ -15,7 +15,7 @@ import { Avatar } from "./Avatar";
 import { GameSheet, SheetOption, SheetText } from "./GameSheet";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
 import { useGame, type Screens } from "./game";
-import { ageLabel, Button, lifeName, money, town, translation } from "./ui";
+import { editorialSerif, ageLabel, Button, lifeName, money, town, translation } from "./ui";
 
 const ink = "#F5E8CD";
 const muted = "#BFCCBE";
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#162C23", borderWidth: 1, borderColor: "#9E895E" },
   backArrow: { transform: [{rotate:"180deg"}] },
   heroCopy: { gap: 5, alignItems: "flex-start" },
-  title: { color: ink, fontFamily: "Georgia", fontSize: 41, fontWeight: "700", letterSpacing: -1.5 },
+  title: { color: ink, fontFamily: editorialSerif, fontSize: 41, fontWeight: "700", letterSpacing: -1.5 },
   heroText: { maxWidth: 265, color: "#F0E3CA", fontSize: 14, lineHeight: 20 },
   brass: { color: brass },
   tabs: { flexDirection: "row", borderBottomWidth: 1, borderColor: "#506D5A" },
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
   tabLabel: { color: muted, fontSize: 12, fontWeight: "700", flexShrink: 1 },
   section: { gap: 8 },
   sectionHead: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: 8 },
-  heading: { color: ink, fontFamily: "Georgia", fontSize: 24, fontWeight: "700", flexShrink: 1 },
+  heading: { color: ink, fontFamily: editorialSerif, fontSize: 24, fontWeight: "700", flexShrink: 1 },
   hint: { color: muted, fontSize: 12, lineHeight: 17 },
   detail: { color: muted, fontSize: 14, lineHeight: 20 },
   slots: { flexDirection: "row", gap: 8 },
@@ -309,7 +309,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: "#B19761" },
   emptyPortrait: { borderStyle: "dashed" },
   plus: { color: brass, fontSize: 25, lineHeight: 30 },
-  currentName: { color: ink, fontFamily: "Georgia", fontSize: 21, fontWeight: "700" },
+  currentName: { color: ink, fontFamily: editorialSerif, fontSize: 21, fontWeight: "700" },
   slotName: { color: ink, fontSize: 14, fontWeight: "800", lineHeight: 19 },
   primary: { backgroundColor: "#E8C389", borderColor: "#F3D4A0", alignSelf: "flex-start", marginTop: 3, minHeight: 44 },
   primaryLabel: { color: "#281F13", fontSize: 14 },
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
   branch: { backgroundColor: "#1B3327", flexDirection: "row", alignItems: "center", gap: 9, padding: 10, marginTop: 4,
     borderColor: "#577157", borderTopWidth: 1, borderBottomWidth: 1 },
   branchIcon: { alignItems: "center", justifyContent: "center", width: 38, height: 38, borderRadius: 19, borderColor: "#A38D60", borderWidth: 1 },
-  branchTitle: { color: brass, fontFamily: "Georgia", fontSize: 20, fontWeight: "700", marginBottom: 2 },
+  branchTitle: { color: brass, fontFamily: editorialSerif, fontSize: 20, fontWeight: "700", marginBottom: 2 },
   origin: { flexDirection: "row", alignItems: "center", gap: 11, padding: 11, borderLeftWidth: 2, borderColor: "#A48F65", backgroundColor: "#243D2E" },
   event: { gap: 4, padding: 11, backgroundColor: "#1A3329", borderLeftWidth: 2, borderColor: "#8DB39A" },
   familyAction: { padding: 11, gap: 8, flexDirection: "row", alignItems: "center", minHeight: 47, backgroundColor: "#21382D",

@@ -1,6 +1,6 @@
 import { ImageBackground, Pressable, StyleSheet, Text, View } from "react-native";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
-import { base, darkGame, gameColor as color } from "./ui";
+import { editorialSerif, base, darkGame, gameColor as color } from "./ui";
 
 const tones = {
   gold: { ink: "#F4CE93", icon: "#4A3828", surface: "#392D25", line: "#644C37" },
@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   disabled: { opacity: 0.55 },
   banner: { flexDirection: "row", alignItems: "center", gap: 11, minHeight: 83, padding: 14, borderRadius: 16,
     borderWidth: StyleSheet.hairlineWidth, overflow: "hidden" },
-  bannerTitle: { color: color.ink, fontFamily: "Georgia", fontSize: 22, fontWeight: "700" },
+  bannerTitle: { color: color.ink, fontFamily: editorialSerif, fontSize: 22, fontWeight: "700" },
   bannerDetail: { color: color.muted, fontSize: 13, lineHeight: 18 },
   scene: { opacity: .8 },
   icon: { width: 40, height: 40, borderRadius: 10, backgroundColor: color.lightGreen, alignItems: "center", justifyContent: "center" },

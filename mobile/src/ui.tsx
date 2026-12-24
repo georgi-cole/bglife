@@ -18,7 +18,8 @@ export const color = {
   red: "#8B3F33",
 } as const;
 
-export const darkGame = Platform.OS === "ios";
+export const darkGame = Platform.OS === "ios" || Platform.OS === "android";
+export const editorialSerif = Platform.OS === "ios" ? "Georgia" : "serif";
 export const gameColor = darkGame ? {
   paper: "#211A1E",
   surface: "#2E2529",
