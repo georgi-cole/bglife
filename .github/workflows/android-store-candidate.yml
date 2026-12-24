@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 95b6b2568ddfd398002a68bd1f8bf6db842e63c4
+          ref: 4840eda53934ad02c1b7a7c63145cbe2af24f493
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -29,7 +29,7 @@ jobs:
         working-directory: mobile
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '95b6b2568ddfd398002a68bd1f8bf6db842e63c4'
+          test "$(git rev-parse HEAD)" = '4840eda53934ad02c1b7a7c63145cbe2af24f493'
           npm ci
           npx expo prebuild --platform android --no-install
           node --input-type=module - <<'NODE'
@@ -46,12 +46,30 @@ jobs:
           test -s "$aab"
           if unzip -Z1 "$aab" | grep -Ei '^META-INF/[^/]+\.(RSA|DSA|EC|SF)$'; then exit 1; fi
           mkdir -p "$RUNNER_TEMP/bulgarity-store"
-          cp "$aab" "$RUNNER_TEMP/bulgarity-store/Bulgarity-0.1.0-95b6b25-unsigned.aab"
+          cp "$aab" "$RUNNER_TEMP/bulgarity-store/Bulgarity-0.1.0-4840eda-unsigned.aab"
           cd "$RUNNER_TEMP/bulgarity-store"
-          sha256sum ./*.aab > SHA256SUMS
+          aab=$(find . -name '*.aab' -print -quit)
+          sha256sum "$aab" > SHA256SUMS
+          split -b 24M -d -a 2 "$aab" bundle.part-
+          sha256sum bundle.part-* > PARTS.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: Bulgarity-Android-store-95b6b25
-          path: ${{ runner.temp }}/bulgarity-store
+          name: Bulgarity-Android-store-4840eda-part-00
+          path: |
+            ${{ runner.temp }}/bulgarity-store/bundle.part-00
+            ${{ runner.temp }}/bulgarity-store/SHA256SUMS
+            ${{ runner.temp }}/bulgarity-store/PARTS.sha256
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bulgarity-Android-store-4840eda-part-01
+          path: ${{ runner.temp }}/bulgarity-store/bundle.part-01
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bulgarity-Android-store-4840eda-part-02
+          path: ${{ runner.temp }}/bulgarity-store/bundle.part-02
           if-no-files-found: error
           retention-days: 7
