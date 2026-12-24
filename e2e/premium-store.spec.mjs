@@ -28,6 +28,7 @@ test.beforeEach(async ({ page }) => {
 test("the shop shows each pack and its interactive scene without updating the current life", async ({ page }) => {
   await page.goto("./");
   const savedLife = () => page.evaluate(() => localStorage.getItem("bglife.journal.v1"));
+  await expect.poll(savedLife).not.toBeNull();
   const before = await savedLife();
   await expect(page.getByRole("navigation", { name: "Начално меню" }).getByRole("button", { name: "Албум", exact: true })).toHaveCount(0);
   await page.getByTestId("open-store").tap();
@@ -96,6 +97,7 @@ test("women’s and men’s wardrobes each allow age changes and independent try
 test("try-on layers color, eyeliner, lashes and jewelry over a long hairstyle without saving", async ({ page }) => {
   await page.goto("./");
   const savedLife = () => page.evaluate(() => localStorage.getItem("bglife.journal.v1"));
+  await expect.poll(savedLife).not.toBeNull();
   const before = await savedLife();
   await page.getByTestId("open-store").tap();
   const store = page.getByTestId("premium-store");
@@ -241,13 +243,20 @@ test("the calendar opens a VIP origin decision at its deadline and records the r
   await page.getByTestId("open-agenda").tap();
   const agenda = page.getByTestId("premium-agenda");
   await expect(agenda.getByRole("heading", { name: "Поръчка от ателието" })).toBeVisible();
-  await page.getByTestId("agenda-advance").tap();
+  await expect(agenda.getByRole("button", { name: "До следващото важно събитие" })).toHaveCount(0);
+  await agenda.getByRole("button", { name: "Назад", exact: true }).tap();
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^20(?!\d)/);
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^21(?!\d)/);
+  await page.getByTestId("open-agenda").tap();
   await agenda.getByRole("button", { name: "Към решението" }).tap();
   await page.getByTestId("premium-action-vip.studio.first-order.accept").tap();
   await page.getByRole("button", { name: "Потвърди", exact: true }).tap();
   await expect(page.getByRole("status")).toContainText("Предаде поръчката навреме");
   await page.getByRole("button", { name: "Назад", exact: true }).tap();
-  await expect(agenda.getByText("Нямаш предстоящи решения.")).toBeVisible();
+  await expect(agenda.getByRole("heading", { name: "Поръчка от ателието" })).toHaveCount(0);
+  await expect(agenda.getByRole("button", { name: "Към бюджета" })).toBeVisible();
 });
 
 test("the journal shop returns to the current life and VIP can branch, switch and archive a save", async ({ page }) => {

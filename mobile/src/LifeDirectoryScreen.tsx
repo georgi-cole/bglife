@@ -4,6 +4,7 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getEstate, getLifeActivities, type LifeActivityCategory } from "../../src/engine.ts";
 import { adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, showActivityInDirectory, singleDirectoryAction } from "../../src/activityNavigation.ts";
+import { companionDetail } from "../../src/companions.ts";
 import { adoptionStatus } from "../../src/reproduction.ts";
 import { canAccessAdoption } from "../../src/lifeReproduction.ts";
 import { justiceShortcut } from "../../src/justice.ts";
@@ -122,10 +123,15 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
           </View>}
         </View>}
         {summary && <Text style={styles.receipt}>{summary[language]}</Text>}
+        {category === "pets" && life.lifeSystems.pets.companions?.map(pet => <View key={pet.id} style={base.card}>
+          <Text style={base.section}>{pet.name[language]}</Text>
+          <Text style={base.body}>{companionDetail(pet)[language]}</Text>
+        </View>)}
         {category === "legacy" && <View style={styles.estate} testID="estate-summary">
           <Text style={base.muted}>{t("Нетно наследство", "Net estate")} <Text style={styles.estateValue}>{money(getEstate(life).net, language)}</Text></Text>
           <Text style={base.muted}>{t("Завещание", "Will")} <Text style={styles.estateValue}>{willStatus(life)[language]}</Text></Text>
         </View>}
+        {activity.result && <Text style={styles.receipt} accessibilityLiveRegion="polite">{activity.result}</Text>}
         {rows.map(row => {
           const first = row[0];
           const title = first.branch?.label ?? first.label;

@@ -3,7 +3,7 @@ import { getCityEvent } from "./cityLife.ts";
 import { isJournalMilestone } from "./journalCopy.ts";
 
 const routineContact = /^contact-(work|study|relationship|retire)-/;
-const priorityEvents = /^(tuition-|school-resit-|work-end-|adoption-offer$|health-)/;
+const priorityEvents = /^(tuition-|school-resit-|work-end-|adoption-offer$|health-|pets-(offer|community-enrolment|extended|departure|postcard|inherited)-|budget-(recovery|emergency-lodging)$)/;
 
 export function journalSceneHeading(entry: Memory, featured: boolean) {
   const event = entry.cityEvent;

@@ -88,4 +88,4 @@ export type CityLifeProfile = {
   events?: readonly CityEvent[];
 };
 
-export type CityEventRoll = { id: string; month: Month; day?: number; weather: CityWeather };
+export type CityEventRoll = { id: string; month: Month; day?: number; weather: CityWeather; outing?: number };

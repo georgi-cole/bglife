@@ -147,6 +147,7 @@ function replayPrefix(life: GameState, index: number) {
     lifespanStart: keep(life.lifespanStart),
     careerFrom: keep(life.careerFrom),
     politicalOffice: life.politicalOffice && life.politicalOffice.from <= index ? life.politicalOffice : undefined,
+      progressionFrom: life.progressionFrom !== undefined && life.progressionFrom <= index ? life.progressionFrom : undefined,
     commands: life.commands.slice(0, index),
     lifeSystems: { ...life.lifeSystems, familyDrama: drama && drama.from <= index ? drama : undefined,
       reproduction: { ...life.lifeSystems.reproduction, familyEventsFrom: keep(familyEventsFrom), familyPlayFrom: keep(familyPlayFrom) } },

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
+import { companionsAtHome, restoreCompanions } from "./companions.ts";
 import { getEstate, lifeHeirLabel, type GameState } from "./engine.ts";
 import { lifeRecap } from "./lifeRecap.ts";
 import { deathCauses } from "./mortality.ts";
@@ -35,6 +36,7 @@ export function LifeEpilogue({ life, l, onAlbum, onReplay, onTree, onJournal, on
   const memorial = Boolean(life.death && onJournal);
   const heirs = onContinue ? heirsForSuccession(life) : [];
   const selected = heirs.find(heir => heir.id === selection);
+  const pets = life.death ? companionsAtHome(restoreCompanions(life)).map(pet => pet.name[l]).join(", ") : "";
   const continueLabel = t("Продължи като наследник", "Continue as an heir");
   const heirDetails = (heir: (typeof heirs)[number]) =>
     [heir.relation[l], ageLabel(heir.age, l), money(heir.amount, l)].join(" · ");
@@ -87,6 +89,9 @@ export function LifeEpilogue({ life, l, onAlbum, onReplay, onTree, onJournal, on
       </button>
       <button className="secondary-button" type="button" data-testid="replay" onClick={onReplay}>{t("Изживей друга история", "Play another life")}</button>
     </div>
+    {memorial && heirs.length === 0 && pets && <p className="story-body">
+      {t("Ветеринарният екип намери сигурен дом за", "The veterinary team found a safe home for")} {pets}.
+    </p>}
     {(estate.shares.length > 0 || heirs.length > 0) && <div className="estate-summary">
       <h5>{t("Наследство", "Estate")}</h5>
       {heirs.length > 0
@@ -114,6 +119,7 @@ export function LifeEpilogue({ life, l, onAlbum, onReplay, onTree, onJournal, on
       {selected ? <div className="memorial-heir">
         <strong>{selected.name[l]}</strong>
         <small>{heirDetails(selected)}</small>
+        {pets && <p>{t("Ще се грижиш за", "You’ll take care of")} {pets}.</p>}
         <button className="secondary-button" type="button" onClick={() => setSelection(undefined)}>{t("Избери друг наследник", "Choose another heir")}</button>
       </div> : <div className="choice-sheet-options">
         {heirs.map(heir => <button className="choice" type="button" key={heir.id} data-testid={"succession-heir-" + heir.id}

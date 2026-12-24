@@ -3,10 +3,15 @@ import type { BirthFamily, KinId, Relative } from "./birthFamily.ts";
 import { isCity, type City } from "./cities.ts";
 import type { GameState, Text } from "./engine.ts";
 import { deathCauses, MAX_AGE, type Death } from "./mortality.ts";
+import { companionState, parseHomeCompanions, type Companion } from "./companions.ts";
+import { jobTypes, type JobId } from "./cityPaths.ts";
+import type { ContactLife } from "./contactLives.ts";
 
 type PersonAtSuccession = { name: Text; gender: AvatarPresentation; city: City; avatar: AvatarTraits; death?: Death };
 export type SuccessionRelative = PersonAtSuccession & Pick<Relative, "id" | "role" | "ageAtBirth" | "household" | "bond" | "halfSibling">;
-export type SuccessionChild = PersonAtSuccession & { age: number };
+export type SuccessionChild = PersonAtSuccession & { age: number; withPartner?: true };
+export type SuccessionCareer = { education?: ContactLife["education"]; job?: JobId; tenure: number; retired: boolean };
+type SuccessionPartner = SuccessionChild & { yearsTogether: number; married: boolean };
 
 export type SuccessionOrigin = {
   age: number;
@@ -15,6 +20,9 @@ export type SuccessionOrigin = {
   from: { key: string; name: Text; child: boolean };
   relatives: SuccessionRelative[];
   children: SuccessionChild[];
+  companions?: Companion[];
+  career?: SuccessionCareer;
+  partner?: SuccessionPartner;
 };
 
 const roles = ["mother", "father", "grandmother", "grandfather", "sibling", "aunt", "uncle", "contact-partner"] as const;
@@ -45,6 +53,22 @@ function person(row: Record<string, unknown>): PersonAtSuccession | null {
   return { name: row.name, gender: row.gender, city: row.city, avatar, ...(death(row.death) && { death: row.death }) };
 }
 
+function careerAtSuccession(value: unknown): SuccessionCareer | null {
+  if (!record(value) || typeof value.retired !== "boolean" || !integer(value.tenure, 0, MAX_AGE)) return null;
+  const { education, job } = value;
+  if (education !== undefined && education !== "school" && education !== "secondary"
+    && education !== "university" && education !== "higher") return null;
+  if (job !== undefined && (typeof job !== "string" || !Object.hasOwn(jobTypes, job))) return null;
+  return { ...(education && { education }), ...(job && { job: job as JobId }), tenure: value.tenure, retired: value.retired };
+}
+
+function partnerAtSuccession(value: unknown, age: number): SuccessionPartner | null {
+  if (!record(value) || !integer(value.age, 18, MAX_AGE) || !integer(value.yearsTogether, 0, Math.max(0, age - 18))
+    || typeof value.married !== "boolean") return null;
+  const profile = person(value);
+  return profile && !profile.death ? { ...profile, age: value.age, yearsTogether: value.yearsTogether, married: value.married } : null;
+}
+
 export function parseSuccessionOrigin(value: unknown): SuccessionOrigin | null {
   if (!record(value) || !integer(value.age, 0, MAX_AGE - 1) || !isCity(value.city)
     || !integer(value.amount, 0, Number.MAX_SAFE_INTEGER)
@@ -72,11 +96,16 @@ export function parseSuccessionOrigin(value: unknown): SuccessionOrigin | null {
   for (const row of value.children) {
     if (!record(row)) return null;
     const entry = person(row);
-    if (!entry || !integer(row.age, 0, value.age)) return null;
-    children.push({ ...entry, age: row.age });
+    if (!entry || !integer(row.age, 0, value.age) || ("withPartner" in row && row.withPartner !== true)) return null;
+    children.push({ ...entry, age: row.age, ...(row.withPartner === true && { withPartner: true }) });
   }
+  const companions = "companions" in value ? parseHomeCompanions(value.companions) : undefined;
+  const career = "career" in value ? careerAtSuccession(value.career) : undefined;
+  const partner = "partner" in value ? partnerAtSuccession(value.partner, value.age) : undefined;
+  if (companions === null || career === null || partner === null || (!partner && children.some(child => child.withPartner))) return null;
   return { age: value.age, city: value.city, amount: value.amount,
-    from: { key: value.from.key, name: value.from.name, child: value.from.child }, relatives, children };
+    from: { key: value.from.key, name: value.from.name, child: value.from.child }, relatives, children,
+    ...(companions && { companions }), ...(career && { career }), ...(partner && { partner }) };
 }
 
 export function applySuccessionOrigin(life: GameState, origin: SuccessionOrigin): GameState {
@@ -88,23 +117,30 @@ export function applySuccessionOrigin(life: GameState, origin: SuccessionOrigin)
     lives[relative.id] = { city };
     if (death) deceased[relative.id] = death;
   }
-  const childProfiles = origin.children.map(({ name, gender, age, city, death }, index) => {
+  const childProfiles = origin.children.map(({ name, gender, age, city, death, withPartner }, index) => {
     const id = `child-${index}` as const;
     lives[id] = { city };
     if (death) deceased[id] = death;
-    return { name, gender, joinedAt: origin.age - age, ageAtJoin: 0, bond: 60 };
+    return { name, gender, joinedAt: origin.age - age, ageAtJoin: 0, bond: 60,
+      ...(withPartner && { otherParent: "match-0" as const }) };
   });
   const caregiver = relatives.find(person => person.household && !deceased[person.id]);
   const upbringing: BirthFamily["upbringing"] = caregiver?.role === "mother" ? "mother"
     : caregiver?.role === "father" ? "father" : caregiver ? "relatives" : "foster";
-  const { amount, age, city, from } = origin;
+  const { amount, age, city, from, partner } = origin;
+  const togetherAt = partner ? age - partner.yearsTogether : age;
   return {
     ...life, succession: origin, age, city, cash: amount, deceased, storyRoute: false, sceneId: "",
     birthFamily: { upbringing, orphan: !relatives.some(person =>
       (person.role === "mother" || person.role === "father") && !deceased[person.id]), relatives },
     stats: { ...life.stats, brains: Math.min(60, 12 + age * 2) },
     lifeSystems: { ...life.lifeSystems,
-      family: { ...life.lifeSystems.family, children: childProfiles.length, childProfiles },
+      ...(origin.companions && { pets: companionState(origin.companions) }),
+      family: { ...life.lifeSystems.family, children: childProfiles.length, childProfiles,
+        ...(partner && { partner: "match-0", stage: partner.married ? "married" : "committed", bond: 65,
+          relationship: { startedAt: togetherAt, marriedAt: partner.married ? togetherAt : null, firstKissAt: null, usesCondom: null },
+          individuals: { "match-0": { name: partner.name, gender: partner.gender, ageOffset: partner.age - age, city: partner.city, avatar: partner.avatar } },
+          partnerHomes: { "match-0": partner.city } }) },
       contacts: { relatives: [], lives },
     },
     history: [{
@@ -112,6 +148,10 @@ export function applySuccessionOrigin(life: GameState, origin: SuccessionOrigin)
       title: t("Наследство", "Inheritance"),
       text: t("Получих своя дял от наследството на " + from.name.bg + ".",
         "I received my share of " + from.name.en + "’s estate."),
-    }],
+    }, ...(origin.companions ?? []).map((pet): GameState["history"][number] => ({
+      age, city, id: "pets-inherited-" + pet.id, kind: "event", witnesses: [], cashDelta: 0,
+      title: t(`${pet.name.bg} остава в семейството`, `${pet.name.en} stays in the family`),
+      text: t(`От днес аз се грижа за ${pet.name.bg}.`, `From today I’m taking care of ${pet.name.en}.`),
+    }))],
   };
 }

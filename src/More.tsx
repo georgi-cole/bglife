@@ -93,6 +93,10 @@ function CategoryStatus({ life, category, l }: { life: GameState; category: Life
       break;
     }
     case "pets": {
+      if (pets.companions) {
+        fields = pets.companions.map(pet => ({ label: pet.name[l], value: companionDetail(pet)[l] }));
+        break;
+      }
       const count = Number(pets.adopted) + Number(pets.rescued);
       fields = [{ label: t("Любимци","Pets at home"), value: count }];
       if (count) fields.push({ label: t("Привързаност","Bond"), value: pets.bond + "%" });
@@ -487,3 +491,4 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
     {modal}
   </section>;
 }
+import { companionDetail } from "./companions.ts";

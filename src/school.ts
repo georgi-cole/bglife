@@ -49,7 +49,8 @@ export function startSchool(s: GameState): SchoolState {
   return {
     grade, zone: recordedSchool?.zone ?? zone, schoolId: recordedSchool?.id ?? fallbackSchool(city, grade ?? 1, zone).id,
     enrolled: Boolean(recordedSchool && grade !== 1) || (grade !== 1 && grade !== 8), enrollment: {}, left: false, used: [], effort: 0, prep: {}, assessments: {},
-    report: null, transcript: [], nvo: null, finals: [], finalSubject: null, diploma: legacyDiploma,
+    report: null, transcript: [], nvo: null, finals: [], finalSubject: null,
+    diploma: s.succession?.career?.education === "school" ? null : legacyDiploma,
   };
 }
 

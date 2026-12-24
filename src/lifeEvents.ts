@@ -141,6 +141,20 @@ export function yearlyMoment(s: GameState, cityEntry?: Memory | null): Memory | 
   }
   if (s.age <= 26 && s.sceneId) return null;
   const { landmark } = cities[s.city];
+  if (s.progressionFrom !== undefined) {
+    const stage = s.age < 30 ? "explore" : s.age < 60 ? "return" : "memory";
+    const id = "local-walk-" + stage;
+    if (s.history.some(event => event.id === id && event.city === s.city)) return null;
+    const text = stage === "explore"
+      ? t(`Отбих се до ${landmark.bg} и намерих маршрут, по който бих завел приятел.`,
+        `I stopped by ${landmark.en} and found a route I’d take a friend along.`)
+      : stage === "return"
+        ? t(`Върнах се до ${landmark.bg}. Забелязах колко различно изглежда мястото, когато имам цял свободен следобед.`,
+          `I went back to ${landmark.en}. It looked different with a whole afternoon to myself.`)
+        : t(`До ${landmark.bg} срещнах човек, който ме попита как е изглеждал градът, когато бях млад.`,
+          `Near ${landmark.en}, someone asked me what the town was like when I was young.`);
+    return entry(s, { id, title: t("Свободен ден в града", "A day in town"), text });
+  }
   const moment = s.age >= 80
     ? {
       id: "old-photographs", title: t("Старите снимки", "Old photographs"),

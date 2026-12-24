@@ -2,7 +2,7 @@ import { markMarriage } from "./maritalFinances.ts";
 import { divorcePayout, separationOutcome, settleSeparation } from "./separation.ts";
 import type { GameState, Text } from "./engine.ts";
 import type { LifeActivityDefinition, LifeSystems } from "./lifeActivities.ts";
-import { isChild, personAge, personName, type ContactId } from "./peopleIdentity.ts";
+import { isChild, isMatchId, personAge, personCity, personName, type ContactId } from "./peopleIdentity.ts";
 import { familyEvent, familyPlayEnabled } from "./reproduction.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
@@ -10,6 +10,7 @@ const t = (bg: string, en: string): Text => ({ bg, en });
 export type RelationshipProgress = {
   startedAt: number;
   firstKissAt: number | null;
+  engagedAt?: number;
   marriedAt: number | null;
   usesCondom: boolean | null;
 };
@@ -34,6 +35,9 @@ export function trackRelationship(s: GameState, systems: LifeSystems, action: st
   if (family.stage === "married" && previous.stage !== "married") {
     relationship = { ...relationship, marriedAt: s.age };
     systems = markMarriage(s, systems);
+  }
+  if (isMatchId(family.partner) && family.stage === "engaged" && previous.stage !== "engaged") {
+    relationship = { ...relationship, engagedAt: s.age };
   }
   const prefix = "people." + family.partner + ".intimacy.";
   if (action.startsWith(prefix)) {
@@ -124,6 +128,33 @@ export function relationshipChangeActivities(contact?: ContactId): LifeActivityD
 
 const significant = (years: number) => years > 0 && years % 5 === 0;
 
+const celebrations = [
+  t("Върнахме се на място, което и двамата отдавна искахме да видим отново.", "We went back somewhere we had both wanted to see again."),
+  t("Приготвихме ястието, което никога не успяваме да направим по една и съща рецепта.", "We made the meal we can never agree on a recipe for."),
+  t("Написахме си по една бележка за нещо, което ценим един в друг.", "We each wrote a note about something we appreciate in the other person."),
+  t("Запазихме деня заедно и оставихме обичайните задачи за утре.", "We set the day aside for each other and left the chores for tomorrow."),
+  t("Всеки избра по една песен. Накрая се получи цял плейлист.", "We each picked a song and ended up with an entire playlist."),
+  t("Поканихме близки да донесат по един спомен вместо подарък.", "We asked the people close to us to bring a memory instead of a gift."),
+];
+const reflections = [
+  t("Сравнихме какво сме си представяли в началото с живота, който построихме.", "We compared what we imagined at the start with the life we built."),
+  t("Оставихме една снимка за следващия път, когато някой попита как сме живели.", "We kept a photograph for the next person who asks what our life was like."),
+  t("Оказа се, че за всеки от нас най-хубавият общ спомен е от различна година.", "It turned out our favourite memories together came from different years."),
+  t("Всеки си избра нещо, което иска да направим през следващата година.", "We each picked something to do together over the next year."),
+  t("Записахме кое от всекидневието си искаме да запазим и догодина.", "We wrote down which part of our everyday life we want to keep next year."),
+];
+
+function anniversaryStory(life: GameState, name: Text, years: number, wedding: boolean): Text {
+  const index = years / 5 - 1 + Number(wedding) * 2;
+  const partner = life.lifeSystems.family.partner!;
+  const celebration = personCity(life, partner) !== life.city
+    ? t("Срещнахме се между двата града и си оставихме целия ден.", "We met between the two cities and saved the whole day for each other.")
+    : celebrations[index % celebrations.length];
+  const reflection = reflections[Math.floor(index / celebrations.length) % reflections.length];
+  return t(`Отбелязах ${years} години ${wedding ? "от сватбата" : "заедно"} с ${name.bg}. ${celebration.bg} ${reflection.bg}`,
+    `I marked ${years} ${wedding ? "years of marriage" : "years together"} with ${name.en}. ${celebration.en} ${reflection.en}`);
+}
+
 export function markAnniversaries(s: GameState): GameState {
   const { partner, relationship, stage } = s.lifeSystems.family;
   if (!partner || !relationship || s.deceased[partner]) return s;
@@ -133,12 +164,14 @@ export function markAnniversaries(s: GameState): GameState {
   let life = s;
   if (significant(together)) {
     life = familyEvent(life, "relationship-anniversary", t(together + " години заедно", together + " years together"),
-      t("С " + name.bg + " си припомнихте първата среща. Оказа се, че помните съвсем различни подробности.",
+      s.progressionFrom !== undefined ? anniversaryStory(s, name, together, false)
+      : t("С " + name.bg + " си припомнихте първата среща. Оказа се, че помните съвсем различни подробности.",
         "You and " + name.en + " remembered your first date. It turns out you each remember completely different details."));
   }
   if (significant(married)) {
     life = familyEvent(life, "wedding-anniversary", t(married + " години от сватбата", married + "-year wedding anniversary"),
-      t("С " + name.bg + " отбелязахте годишнината. Сред старите снимки намерихте една, която никой не помнеше.",
+      s.progressionFrom !== undefined ? anniversaryStory(s, name, married, true)
+      : t("С " + name.bg + " отбелязахте годишнината. Сред старите снимки намерихте една, която никой не помнеше.",
         "You and " + name.en + " celebrated your wedding anniversary. You found a photo neither of you remembered."));
   }
   return life;

@@ -11,7 +11,7 @@ import { personCity, personName, personRelationship, type PeopleId } from "./peo
 import type { SpecialJob } from "./specialCareerTypes.ts";
 import type { WorkplaceProgress } from "./workplace.ts";
 import { workTrack, type TrackId } from "./workplaceContent.ts";
-import { hasWorkSample } from "./workplaceGrowth.ts";
+import { hasWorkSample, workplaceTitle } from "./workplaceGrowth.ts";
 
 export type Contract = {
   job: string;
@@ -24,6 +24,7 @@ export type Contract = {
   startedAt: number;
   workplace?: WorkplaceProgress;
   special?: SpecialJob;
+  inheritedTitle?: Text;
 };
 type Application = "interview" | "offer" | "no-callback" | "interview-failed" | "declined" | "accepted";
 type Separation = { age: number; reason: "leave" | "expiry" | "dismissal" };
@@ -93,6 +94,27 @@ function legacyWorkHistory(s: GameState) {
 }
 
 export function startEmployment(s: GameState): EmploymentState {
+  const inherited = s.succession?.career;
+  if (inherited && (inherited.retired || inherited.job)) {
+    const occupation = inherited.job && (findJob(s.city, legacyLocalJobId(s.city, inherited.job)) ?? legacyGenericJob);
+    const gross = inherited.job ? legacyGross(s.city, "local-job", inherited.job) : pathCities[s.city].benchmark;
+    const standard = s.avatar?.presentation === "male" ? policy.men : policy.women;
+    const estimatedYears = inherited.retired ? Math.max(inherited.tenure, Math.min(42, s.age - 23)) : inherited.tenure;
+    const insuredMonths = Math.max(0, estimatedYears * 12);
+    const insuredGross = Math.min(gross, policy.insuranceCeiling);
+    const kind = insuredMonths >= standard.service ? "full" as const : "reduced" as const;
+    const floor = kind === "full" ? policy.pensionMin : Math.round(policy.pensionMin * .85);
+    const pension = inherited.retired ? { kind, monthly: Math.round(limit(insuredGross * estimatedYears * .0135, floor, policy.pensionCeiling)) } : null;
+    return {
+      job: occupation && !inherited.retired ? { job: occupation.id, city: s.city, gross, hours: 8, monthsLeft: null,
+        tenure: inherited.tenure * 12, performance: 70, startedAt: s.age - inherited.tenure,
+        inheritedTitle: jobTypes[inherited.job!].label } : null,
+      applications: {}, prepared: false, worked: false, serviceCredits: insuredMonths * SERVICE_PER_MONTH,
+      recentGross: inherited.retired ? [] : Array<number>(Math.min(24, insuredMonths)).fill(insuredGross),
+      incomeTotal: insuredGross * insuredMonths, insuredMonths, benefit: null, separation: null, pension,
+      healthDebt: 0, registrations: [], ...(occupation && insuredMonths && { experience: { [workTrack(occupation).id]: insuredMonths } }),
+    };
+  }
   const id = s.localJob ? legacyLocalJobId(s.city, s.localJob)
     : s.career === "qa" && s.city === "sofia" ? "sofia-qa"
     : s.career === "woodcarver" && s.city === "tryavna" ? "tryavna-workshop" : legacyGenericJob.id;
@@ -255,9 +277,13 @@ export function currentJobActions(s: GameState, work: EmploymentState): PathActi
       },
     });
     actions.push({
-      id: "work.leave", label: t("Напусни", "Resign"),
+      id: "work.leave", label: s.progressionFrom !== undefined && work.pension
+        ? t("Приключи работа и се пенсионирай", "Finish work and retire") : t("Напусни", "Resign"),
       run: () => ({ state: { ...work, job: null, separation: { age: s.age, reason: "leave" } },
-        note: t("Напусна по собствено желание. Правото на обезщетение зависи от осигуряването ти.",
+        note: s.progressionFrom !== undefined && work.pension
+          ? t("Предадох задачите си и се сбогувах с колегите. От следващата равносметка разчитам на пенсията си.",
+            "I handed over my work and said goodbye to my coworkers. My pension now supports me.")
+          : t("Напусна по собствено желание. Правото на обезщетение зависи от осигуряването ти.",
           "You resigned voluntarily. Any benefit depends on your insurance record.") }),
     });
   }
@@ -475,8 +501,14 @@ export function closeEmploymentYear(s: GameState, work: EmploymentState) {
       const track = workTrack(position).id;
       next.experience = { ...work.experience, [track]: (work.experience?.[track] ?? 0) + months };
     }
-    const title = position?.title ?? t("Трудов договор", "Employment contract");
-    if (!onLeave && !current.special) events.push({ id: "work-year-" + s.age, title,
+    const modern = s.progressionFrom !== undefined;
+    const yearTitle = position && (modern || current.inheritedTitle) ? workplaceTitle(position, current)
+      : position?.title ?? t("Трудов договор", "Employment contract");
+    const previousRecap = modern ? s.history.filter(entry => entry.id.startsWith("work-year-")).at(-1) : undefined;
+    const termsChanged = !previousRecap || current.tenure === 0 || previousRecap.title.bg !== yearTitle.bg
+      || s.commands.some(command => command.age === s.age && command.kind === "path"
+        && (command.id === "work.raise" || command.id.includes(".growth.") || command.id.includes(".event.long-service-direction.")));
+    if (!onLeave && !current.special && (!modern || termsChanged || current.monthsLeft !== null)) events.push({ id: "work-year-" + s.age, title: yearTitle,
       note: t(months + " месеца с трудов договор. Отчетени са заплатата и осигуровките.", months + " months on contract. Pay and contributions have been recorded.") });
     if (expired || dismissed) {
       next.separation = { age: s.age + 1, reason: expired ? "expiry" : "dismissal" };

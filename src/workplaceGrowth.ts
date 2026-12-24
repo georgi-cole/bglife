@@ -109,9 +109,11 @@ const promotedTitles: Partial<Record<string, Text>> = {
 
 export function workplaceTitle(job: Job, contract: Contract): Text {
   const growth = contract.workplace?.growth;
-  if (!growth) return job.title;
-  const base = promotedTitles[job.id] ?? job.title;
-  const level = workGrowthTitle(growth);
+  const longRole = contract.workplace?.longRole;
+  if (!growth && !longRole) return contract.inheritedTitle ?? job.title;
+  const base = promotedTitles[job.id] ?? contract.inheritedTitle ?? job.title;
+  const level = longRole === "lead" ? t("Координация на екипа", "Team coordination")
+    : longRole === "mentor" ? t("Обучение на екипа", "Team training") : workGrowthTitle(growth!);
   return t(base.bg + " · " + level.bg, base.en + " · " + level.en);
 }
 

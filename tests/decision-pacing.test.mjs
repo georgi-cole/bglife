@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
-import { advance, advanceToNextEvent, decodeSave, doAction, doLifeActivity, encodeSave, newChapterLife, newProfileLife, skipDecision, startCareerLife } from "../src/engine.ts";
+import { advance, decodeSave, doAction, encodeSave, newChapterLife, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
 import { childhoodDecision, familyDecision, journalPrompt } from "../src/journalDecisions.ts";
-import { healthCareActivities } from "../src/lifeCare.ts";
 
 function newborn(seed, city = "tryavna") {
   return startCareerLife(newProfileLife({
@@ -12,17 +11,20 @@ function newborn(seed, city = "tryavna") {
   }));
 }
 
+function firstChildhoodChoice(child) {
+  while (child.age < 5 && !child.finished && !childhoodDecision(child)) {
+    const next = playYear(child);
+    assert.notEqual(next, child);
+    child = next;
+  }
+  return child;
+}
+
 test("a childhood choice appears once by the fifth birthday and survives a restart", () => {
   const openingAges = new Set();
   const openingTitles = new Set();
   for (let seed = 0; seed < 40; seed += 1) {
-    let child = advanceToNextEvent(newborn(seed, seed % 2 === 0 ? "tryavna" : "sofia"), 5);
-    while (child.lifeSystems.medicalIssue && !childhoodDecision(child) && child.age < 5 && !child.finished) {
-      assert.strictEqual(advanceToNextEvent(child), child);
-      const afterCare = doLifeActivity(child, healthCareActivities(child)[0].id);
-      assert.notEqual(afterCare, child);
-      child = advanceToNextEvent(afterCare, 5 - child.age);
-    }
+    const child = firstChildhoodChoice(newborn(seed, seed % 2 === 0 ? "tryavna" : "sofia"));
     if (child.finished) continue;
     const prompt = childhoodDecision(child);
     assert.ok(prompt, "childhood decision for seed " + seed);
@@ -53,7 +55,7 @@ test("a childhood choice appears once by the fifth birthday and survives a resta
 });
 
 test("dismissing a childhood scene persists, and old annual transcripts replay their original years", () => {
-  const child = advanceToNextEvent(newborn(0), 5);
+  const child = firstChildhoodChoice(newborn(0));
   const prompt = childhoodDecision(child);
   assert.ok(prompt);
   const dismissed = skipDecision(child, prompt.id);

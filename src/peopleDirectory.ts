@@ -2,7 +2,7 @@ import { currentCaregiver, relativeLabel, relativesOf, type KinRole, type Relati
 import { familyConnection } from "./contactLives.ts";
 import type { GameState, PersonId } from "./engine.ts";
 import type { Death } from "./mortality.ts";
-import { isKnownPerson, personAge, personName, personRelationship, type PeopleId } from "./peopleIdentity.ts";
+import { isKnownPerson, isMatchId, personAge, personName, personRelationship, type PeopleId } from "./peopleIdentity.ts";
 import { relationshipDuration } from "./relationships.ts";
 import { personProfiles } from "./story.ts";
 import type { Language } from "./sessionCodec.ts";
@@ -37,7 +37,7 @@ export function getPeople(s: GameState, l: Language): Group[] {
     };
   }
   function knownPartner(id: Partner, status: string): Person {
-    const profile = id==="appMatch" || id==="serviceMatch" ? null : contact(id);
+    const profile = id==="appMatch" || id==="serviceMatch" || isMatchId(id) ? null : contact(id);
     return {...profile,id,name:personName(s,id)[l],status,portraitAge:personAge(s,id)??0,score:undefined};
   }
 

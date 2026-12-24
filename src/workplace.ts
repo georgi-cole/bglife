@@ -5,7 +5,7 @@ import { onMaternityLeave } from "./maternity.ts";
 import { limit, pathRoll, type PathAction, type PathResult } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
 import { politicalEmploymentBlock } from "./politicalOffice.ts";
-import { promotionScenarios, workScenarios, workTrack, type WorkContactId, type WorkEffect } from "./workplaceContent.ts";
+import { laterWorkScenarios, promotionScenarios, workScenarios, workTrack, type WorkContactId, type WorkEffect } from "./workplaceContent.ts";
 import { moduleText } from "./content/modules.ts";
 import { hasWorkSample, workplaceTitle, workGrowthFor, workGrowthTitle, type WorkGrowth } from "./workplaceGrowth.ts";
 
@@ -13,6 +13,7 @@ export type WorkplaceProgress = {
   bonds: Partial<Record<WorkContactId, number>>;
   event?: { id: string; age: number; handled?: true };
   growth?: WorkGrowth;
+  longRole?: WorkEffect["longRole"];
 };
 export type WorkImpact = {
   performance: number;
@@ -62,9 +63,11 @@ function applyWorkEffect(place: Workplace, effect: WorkEffect, note: Text): Path
     if (next !== contact.bond) relationship = { name: contact.name, delta: next - contact.bond };
   }
   const performance = limit(contract.performance + (effect.performance ?? 0), 0, 100);
+  const longRole = effect.longRole ?? progress.longRole;
+  const gross = effect.longRole && !progress.longRole ? Math.round(contract.gross * (effect.longRole === "lead" ? 1.09 : 1.05)) : contract.gross;
   return {
     state: { ...work, worked: work.worked || Boolean(effect.performance && effect.performance > 0),
-      job: { ...contract, performance, workplace: { ...progress, bonds } } },
+      job: { ...contract, performance, gross, workplace: { ...progress, bonds, ...(longRole && { longRole }) } } },
     note, cash: effect.cash, stats: effect.stats,
     workImpact: { performance: performance - contract.performance, ...(relationship && { relationship }) },
   };
@@ -207,7 +210,8 @@ export function workplaceView(s: GameState) {
 
 function scenarioPool(place: Workplace) {
   const promotion = place.contract.workplace?.growth;
-  return [place.track.scenario, ...workScenarios, ...(promotion?.level === 2 ? [promotionScenarios[promotion.route]] : [])];
+  return [place.track.scenario, ...workScenarios, ...Object.values(laterWorkScenarios),
+    ...(promotion?.level === 2 ? [promotionScenarios[promotion.route]] : [])];
 }
 
 export function drawWorkEvent(s: GameState): string | undefined {
@@ -216,6 +220,14 @@ export function drawWorkEvent(s: GameState): string | undefined {
   const previous = place.contract.workplace?.event;
   const gap = previous ? s.age - previous.age : Math.floor(place.contract.tenure / 12);
   if (previous && gap < 2) return;
+  const modern = s.progressionFrom !== undefined;
+  if (modern && place.contract.monthsLeft === null) {
+    const opportunities = [[120, laterWorkScenarios.direction], [300, laterWorkScenarios.legacy]] as const;
+    for (const [tenure, opportunity] of opportunities) {
+      if (place.contract.tenure >= tenure && !s.commands.some(command => command.kind === "year"
+        && command.age + 1 >= place.contract.startedAt && command.workEvent === opportunity.id)) return opportunity.id;
+    }
+  }
   const promotion = place.contract.workplace?.growth;
   if (promotion?.level === 2 && s.age > promotion.startedAt) {
     const id = promotionScenarios[promotion.route].id;
@@ -225,7 +237,7 @@ export function drawWorkEvent(s: GameState): string | undefined {
   if (gap < 4 && pathRoll(s, "work-event." + place.key) >= .32) return;
   if (!previous) return place.track.scenario.id;
   const recent = new Set(s.commands.flatMap(command => command.kind === "year" && command.workEvent
-    && command.age + 1 >= place.contract.startedAt && s.age - command.age <= 8 ? [command.workEvent] : []));
+    && command.age + 1 >= place.contract.startedAt && (modern || s.age - command.age <= 8) ? [command.workEvent] : []));
   const pool = [place.track.scenario, ...workScenarios].filter(scenario => scenario.id !== previous.id && !recent.has(scenario.id));
   return pool[Math.floor(pathRoll(s, "work-event-choice." + place.key) * pool.length)]?.id;
 }

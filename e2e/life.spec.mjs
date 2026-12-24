@@ -196,7 +196,7 @@ test("the standalone playtest can open without network access", async ({ page, c
   await expect(page.getByLabel("Birth city")).toBeVisible();
 });
 
-test("Upcoming stops at first-grade enrollment and opens the right panel", async ({ page }) => {
+test("Upcoming leaves birthdays to the journal and opens first-grade enrollment when due", async ({ page }) => {
   let life = startCareerLife(newLife(108, null, "varna"));
   while (life.age < 6) life = playYear(life);
   for (let step = 0; step < 2 && life.lifeSystems.medicalIssue; step++) life = doLifeActivity(life, healthCareActivities(life)[0].id);
@@ -207,10 +207,17 @@ test("Upcoming stops at first-grade enrollment and opens the right panel", async
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
   await page.getByRole("button", { name: /^Continue/ }).tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^6(?!\d)/);
   await page.getByTestId("open-agenda").tap();
-  await page.getByTestId("agenda-advance").tap();
+  const agenda = page.getByTestId("premium-agenda");
+  await expect(agenda.getByRole("heading", { name: "First-grade enrollment" })).toHaveCount(0);
+  await expect(agenda.getByRole("button", { name: "Until the next important event" })).toHaveCount(0);
+  await agenda.getByRole("button", { name: "Back", exact: true }).tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^6(?!\d)/);
+  await page.getByTestId("advance").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^7(?!\d)/);
+  await page.getByTestId("open-agenda").tap();
   await expect(page.getByRole("heading", { name: "First-grade enrollment" })).toBeVisible();
-  await expect(page.getByTestId("agenda-advance")).toBeDisabled();
   await page.getByRole("button", { name: "Open education", exact: true }).tap();
   await expect(page.getByTestId("chapter-age")).toHaveText(/^7(?!\d)/);
   const school = page.locator('.career-view[data-panel="education"]');

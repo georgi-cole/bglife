@@ -9,6 +9,7 @@ import { rewindLabel } from "../../src/premiumLives.ts";
 import { endingCopy } from "../../src/story.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { heirsForSuccession } from "../../src/succession.ts";
+import { companionsAtHome, restoreCompanions } from "../../src/companions.ts";
 import { EstateSummary } from "./EstateSummary";
 import { DeathMemorial } from "./DeathMemorial";
 import { GameSheet, SheetOption, SheetText } from "./GameSheet";
@@ -34,6 +35,7 @@ export function LifeEpilogue({ life, language, saving, onJournal, onTree, onAlbu
   const label = t("Епилог", "Epilogue") + " · " + recap.summary[language];
   const heirs = onContinue ? heirsForSuccession(life) : [];
   const heir = heirs.find(person => person.id === selected);
+  const pets = life.death ? companionsAtHome(restoreCompanions(life)).map(pet => pet.name[language]).join(", ") : "";
   const detail = (person: (typeof heirs)[number]) =>
     [person.relation[language], ageLabel(person.age, language), money(person.amount, language)].join(" · ");
   const continueLabel = t("Продължи като наследник", "Continue as an heir");
@@ -46,6 +48,9 @@ export function LifeEpilogue({ life, language, saving, onJournal, onTree, onAlbu
     {life.death && onRewind && <SheetOption label={rewindLabel[language]} icon="rewind" tone="blue" primary disabled={saving}
       testID="epilogue-rewind" onPress={onRewind} />}
     <EstateSummary life={life} language={language} />
+    {heirs.length === 0 && !!onContinue && !!pets && <Text style={styles.ending}>
+      {t("Ветеринарният екип намери сигурен дом за", "The veterinary team found a safe home for")} {pets}.
+    </Text>}
     <View style={styles.actions}>
       {heirs.length > 0 && <LifeMenuRow title={continueLabel} icon="people" tone="gold"
         testID="epilogue-continue-heir" disabled={saving} onPress={() => setChoosing(true)} />}
@@ -70,6 +75,7 @@ export function LifeEpilogue({ life, language, saving, onJournal, onTree, onAlbu
       onClose={() => { setSelected(null); setChoosing(false); }} closeLabel={t("Затвори", "Close")} testID="succession-picker">
       {heir ? <>
         <SheetText>{heir.name[language]} · {detail(heir)}</SheetText>
+        {!!pets && <SheetText>{t("Ще се грижиш за", "You’ll take care of")} {pets}.</SheetText>}
         <SheetOption tone="gold" primary label={t("Продължи", "Continue")} disabled={saving} testID="succession-confirm"
           onPress={() => onContinue?.(heir.id)} />
         <SheetOption tone="gold" label={t("Избери друг наследник", "Choose another heir")} disabled={saving}

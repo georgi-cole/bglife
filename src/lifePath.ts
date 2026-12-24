@@ -13,6 +13,7 @@ import { resolveWorkplaceAction } from "./workplace.ts";
 import { workplaceTitle } from "./workplaceGrowth.ts";
 import { resolveSpecialAction, settleSpecialYear, specialOccupation } from "./specialCareers.ts";
 import type { SpecialProgress } from "./specialCareerTypes.ts";
+import { householdCosts } from "./householdBudget.ts";
 
 export type LifePath = {
   school: SchoolState;
@@ -124,14 +125,15 @@ export function pathBudget(s: GameState, path: LifePath) {
   const pocket = confined ? 0 : pocketMoney(s);
   const special = confined ? undefined : settleSpecialYear(s, path);
   const specialPay = special ? special.independent.net + special.prize : 0;
-  const pay = pocket + employment.wage + employment.maternity + employment.benefit + employment.pension + study.scholarship + specialPay;
   const dependent = s.age < 18 || (s.age < 20 && path.school.grade !== null && !path.school.left && s.housing === "home");
   const student = path.university.student && !path.university.student.paused;
   const retired = path.work.pension !== null && !path.work.job;
-  const essentialsDue = confined || dependent ? 0 : Math.round(pathCities[s.city].essentials * 12 * (student ? .48 : retired ? .78 : 1));
+  const basicCosts = confined || dependent ? 0 : Math.round(pathCities[s.city].essentials * 12 * (student ? .48 : retired ? .78 : 1));
   const ownsLocalHome = s.lifeSystems.bank.ownsHome && (s.lifeSystems.bank.homeCity ?? "tryavna") === s.city;
-  const housingDue = dependent || (s.housing === "home" && (ownsLocalHome || confined)) ? 0
+  const regularHousing = dependent || (s.housing === "home" && (ownsLocalHome || confined)) ? 0
     : Math.round({ home: student ? 0 : pathMoney(1500), rumi: pathMoney(1800), shared: pathMoney(3600) }[s.housing] * (retired ? .80 : 1));
+  const { housing: housingDue, essentials: essentialsDue, casualPay } = householdCosts(s, regularHousing, basicCosts);
+  const pay = pocket + employment.wage + employment.maternity + employment.benefit + employment.pension + study.scholarship + specialPay + casualPay;
   const available = Math.max(0, s.cash + pay);
   const tuitionPaid = study.due <= available;
   const tuitionShortfall = Math.max(0, study.due - available);
@@ -143,7 +145,7 @@ export function pathBudget(s: GameState, path: LifePath) {
   const net = pay - essentials - housing - tuition - health;
   return {
     ...employment, health, healthDue, special,
-    pocket, scholarship: study.scholarship, pay, tuition, tuitionPaid, tuitionShortfall, housing, essentials, net,
+    pocket, scholarship: study.scholarship, casualPay, pay, tuition, tuitionPaid, tuitionShortfall, housing, essentials, housingDue, essentialsDue, net,
     shortfall: limit(essentialsDue + housingDue - essentials - housing, 0, essentialsDue + housingDue),
   };
 }
@@ -155,7 +157,7 @@ export function closePathYear(s: GameState, path: LifePath, budget: ReturnType<t
   const employment = closeEmploymentYear(s, path.work);
   const special = budget.special;
   const events: PathEvent[] = [...school.events, ...university.events, ...employment.events, ...(special?.events ?? [])];
-  if (budget.shortfall) events.push({
+  if (budget.shortfall && (s.progressionFrom === undefined || !s.lifeSystems.householdBudget?.shortYears)) events.push({
     id: "living-costs-" + s.age, title: t("Тесен бюджет", "A tight budget"),
     note: t("Намали разходите, за да се вместиш в бюджета.", "You cut back to stay within your budget."),
   });

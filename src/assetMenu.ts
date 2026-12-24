@@ -10,6 +10,7 @@ import { pathBudget } from "./lifePath.ts";
 import { maternityPay } from "./maternity.ts";
 import { personName } from "./peopleIdentity.ts";
 import { moduleText } from "./content/modules.ts";
+import { activeLodging, budgetActivities } from "./householdBudget.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 
@@ -89,6 +90,7 @@ function walletGroups(s: GameState): AssetPageData["groups"] {
   const incomeParts: Field[] = path ? [
     { label: t("Джобни", "Pocket money"), value: path.pocket },
     { label: t("Нетна заплата", "Take-home pay"), value: path.wage },
+      { label: t("Временни смени", "Temporary shifts"), value: path.casualPay },
     { label: t("Стипендия", "Scholarship"), value: path.scholarship },
     { label: t("Обезщетение за безработица", "Unemployment benefit"), value: path.benefit },
     { label: t("Пенсия", "Pension"), value: path.pension },
@@ -107,6 +109,8 @@ function walletGroups(s: GameState): AssetPageData["groups"] {
     { title: t("Годишен бюджет", "Annual budget"), fields: [
       { label: t("Доход", "Income"), value: budget.pay },
       ...incomeParts, ...expenses.filter(field => field.value !== 0),
+        ...(s.progressionFrom !== undefined && path?.shortfall
+          ? [{ label: t("Непокрити основни разходи", "Uncovered basic expenses"), value: -path.shortfall, change: true }] : []),
       { label: t("Остатък за годината", "Net for the year"), value: budget.net, change: true },
     ] },
   ];
@@ -197,8 +201,14 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
         ...(fundIds.some(id => assets.funds[id]) ? [menuRow("investments", "trend", { value: assetValues(s).investments })] : []),
         ...(bank.ownsHome || ownedGoodIds.length ? [menuRow("acquisitions", "journal")] : []),
       ] };
-    case "funds":
-      return { title: sections.funds, groups: walletGroups(s), rows: [menuRow("bank", "bank")] };
+    case "funds": {
+      const lodging = activeLodging(s);
+      return { title: sections.funds, groups: walletGroups(s), rows: [menuRow("bank", "bank")],
+        actions: budgetActivities(s).map(definition => lifeActivityOption(s, definition)),
+        status: lodging && (lodging.kind === "family"
+          ? t(`Живееш при близък до ${lodging.until} г.`, `Staying with family until age ${lodging.until}.`)
+          : t(`Временна стая до ${lodging.until} г.`, `Temporary lodging until age ${lodging.until}.`)) };
+    }
     case "bank":
       return { title: sections.bank, summary: bank.accountOpen ? { label: savings, value: bank.balance } : undefined,
         actions: actions(s, [

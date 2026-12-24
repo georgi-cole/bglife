@@ -104,6 +104,7 @@ const milestoneIds = new Set([
 const milestonePrefixes = [
   "loss-", "caregiver-", "health-", "pregnancy-", "life.study.", "life.work.", "bank.mortgage.",
   "school.enroll.", "school-diploma-", "school-resit-", "university.enroll.", "degree-", "work.accept.", "work.switch.", "work-end-", "scholarship-", "tuition-",
+  "pets-extended-", "pets-departure-", "pets-postcard-", "pets-inherited-", "budget-emergency-lodging",
 ];
 
 export function isJournalMilestone(event: Memory): boolean {
