@@ -10,6 +10,7 @@ import type { Language, Session } from "../../src/sessionCodec.ts";
 import type { PeopleId } from "../../src/peopleIdentity.ts";
 import type { ActivityCategory } from "./LifeDirectoryScreen";
 import type { PremiumBilling } from "./premiumBilling";
+import type { useNativeAds } from "./nativeAds";
 import type { SaveNotice } from "./saveStore";
 import type { User } from "@supabase/supabase-js";
 
@@ -39,6 +40,7 @@ export const Game = createContext<{
   accountUser: User | null;
   session: Session;
   billing: PremiumBilling;
+  ads: ReturnType<typeof useNativeAds>;
   premiumOwned: readonly PremiumProduct[];
   language: Language;
   saving: boolean;

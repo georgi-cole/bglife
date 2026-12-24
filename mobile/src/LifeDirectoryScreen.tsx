@@ -19,6 +19,7 @@ import { adoptionOfferFor } from "./adoptionOffer";
 import { willStatus } from "../../src/inheritanceActivities.ts";
 import type { LifeIconName } from "./LifeIcon";
 import { LifeBanner, LifeMenuRow, type LifeTone } from "./LifeMenuRow";
+import { RewardedRestRow } from "./RewardedRestRow";
 import { ageLabel, base, gameColor as color, labels, lifeName, money, town, translation } from "./ui";
 
 const categories = {
@@ -65,6 +66,7 @@ export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Scree
       </>}
       {!life.finished && <View style={styles.list}>
         <Text style={styles.section} accessibilityRole="header">{t("Дейности", "Activities")}</Text>
+        <RewardedRestRow />
         {openCategories.map(category => {
           const option = singleDirectoryAction(category, options);
           const open = expanded === category;

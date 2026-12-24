@@ -32,6 +32,7 @@ import { isAwakenedVampire, vampireDeath, vampireDeathText, vampireYearImpact } 
 import { deathCauses, MAX_AGE, rollDeath, type Death } from "./mortality.ts";
 import { applySuccessionOrigin, parseSuccessionOrigin, type SuccessionOrigin } from "./successionOrigin.ts";
 import { actions, hasPendingStoryDecision, scenes } from "./story.ts";
+import { canTakeSponsoredRest, sponsoredRest } from "./rewardedRest.ts";
 import { parseAvatar, type AvatarTraits } from "./avatar.ts";
 import {
   activityDefinitions, applyStats, getLifeActivityDefinition, isRepeatedOuting, lifeActivityOption, startingLifeSystems,
@@ -567,6 +568,8 @@ export function doAction(s: GameState, actionId: string, expectedAge = s.age): G
 
 function applyAction(s: GameState, actionId: string, expectedAge: number, replaying = false, rules: LifeActionRules = {}): GameState {
   if (s.age !== expectedAge || s.lifeSystems.reproduction.naming || s.lifeSystems.reproduction.notice) return s;
+  if (actionId === sponsoredRest.id) return canTakeSponsoredRest(s)
+    ? applyOption(s, "action", sponsoredRest, sponsoredRest.label) : s;
   if (actionId.startsWith("remote-content.")) return chooseRemoteContent(s, actionId);
   if (actionId.startsWith("childhood.")) {
     const scene = openChildhoodMoment(s);
