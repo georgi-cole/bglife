@@ -29,6 +29,7 @@ appId: ${APP_ID}
     id: vip-preview
 - tapOn:
     id: avatar-preview-teen
+- takeScreenshot: smoke-results/appearance-design
 - scrollUntilVisible:
     element:
       id: avatar-hair-crop

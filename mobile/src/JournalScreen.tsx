@@ -35,7 +35,7 @@ import { JournalDock, JournalProfile, JournalStats } from "./JournalFrame";
 import { LifeIcon } from "./LifeIcon";
 import { darkJournal, journalColor } from "./journalTheme";
 import { type Screens, useGame } from "./game";
-import { ageLabel, base, Button, Chip, color, labels, money, translation } from "./ui";
+import { editorialSerif, ageLabel, base, Button, Chip, color, labels, money, translation } from "./ui";
 import { guidanceAction, yearGuidance } from "../../src/lifeGuidance.ts";
 import { healthCareStatus } from "../../src/lifeHealth.ts";
 import { sexualHealthFollowUp } from "../../src/lifeCare.ts";
@@ -613,7 +613,7 @@ const styles = StyleSheet.create({
   current: { color: darkJournal ? journalColor.accent : "#725023", fontSize: 12, fontWeight: "800" },
   timelineYear: { gap: 5 },
   timelineYearTitle: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 3 },
-  timelineYearLabel: { color: "#ECC8A5", fontFamily: "Georgia", fontSize: 16, fontWeight: "700", flexShrink: 1 },
+  timelineYearLabel: { color: "#ECC8A5", fontFamily: editorialSerif, fontSize: 16, fontWeight: "700", flexShrink: 1 },
   timelineCurrent: { color: journalColor.play },
   timelineRule: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: journalColor.rule },
   timelineCurrentRule: { backgroundColor: "#A26F59" },
@@ -630,7 +630,7 @@ const styles = StyleSheet.create({
   timelineMilestone: { color: journalColor.ink, fontWeight: "700" },
   timelineFeaturedText: { color: journalColor.ink },
   timelineScene: { flexDirection: "row", flexWrap: "wrap", alignItems: "baseline", columnGap: 8, rowGap: 2 },
-  timelineSceneTitle: { color: "#ECC5A1", fontFamily: "Georgia", fontSize: 14, lineHeight: 19, fontWeight: "700" },
+  timelineSceneTitle: { color: "#ECC5A1", fontFamily: editorialSerif, fontSize: 14, lineHeight: 19, fontWeight: "700" },
   timelineCaption: { color: journalColor.muted, fontSize: 12, lineHeight: 17, fontStyle: "italic" },
   stitch: { width: 10, height: 10, marginEnd: 3 },
   stitchThread: { position: "absolute", width: 3, height: 3, backgroundColor: "#BF7A6E", transform: [{ rotate: "45deg" }] },

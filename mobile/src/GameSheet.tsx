@@ -3,6 +3,7 @@ import { ImageBackground, KeyboardAvoidingView, Modal, Platform, Pressable, Scro
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Canvas, Fill, LinearGradient, vec } from "@shopify/react-native-skia";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
+import { editorialSerif } from "./ui";
 
 const art = {
   classroom: require("../../public/art/school-classroom.webp"),
@@ -128,7 +129,7 @@ const styles = StyleSheet.create({
   heroRow: { flexDirection: "row", alignItems: "center", gap: 9, paddingRight: 47 },
   seal: { alignItems: "center", justifyContent: "center", width: 39, height: 39, borderRadius: 13, borderWidth: 1 },
   meta: { flex: 1, fontSize: 12, fontWeight: "700", lineHeight: 16 },
-  title: { color: ink, fontFamily: "Georgia", fontSize: 26, lineHeight: 31, fontWeight: "700" },
+  title: { color: ink, fontFamily: editorialSerif, fontSize: 26, lineHeight: 31, fontWeight: "700" },
   body: { padding: 17, paddingTop: 14, gap: 9 },
   copy: { color: ink, fontSize: 15, lineHeight: 23, marginBottom: 4 },
   close: { position: "absolute", right: 12, top: 12, width: 44, height: 44, borderRadius: 15,

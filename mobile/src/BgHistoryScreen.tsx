@@ -7,7 +7,7 @@ import { historyFactCopy, historyLocation, historyTitle, historyUnavailableCopy 
 import { useHistoryFact } from "../../src/useHistoryFact.ts";
 import { useGame, type Screens } from "./game";
 import { LifeIcon } from "./LifeIcon";
-import { translation } from "./ui";
+import { editorialSerif, translation } from "./ui";
 
 const map = require("../../public/art/bg-history-map.webp");
 
@@ -22,7 +22,7 @@ export function BgHistoryScreen({ navigation }: NativeStackScreenProps<Screens, 
   return <SafeAreaView style={styles.page} testID="bg-history-screen">
     {focused && <StatusBar barStyle="light-content" />}
     <View style={styles.header}>
-      <Pressable style={styles.back} accessibilityRole="button" accessibilityLabel={t("Назад към менюто", "Back to main menu")}
+      <Pressable testID="history-go-back" style={styles.back} accessibilityRole="button" accessibilityLabel={t("Назад към менюто", "Back to main menu")}
         onPress={() => navigation.goBack()}>
         <LifeIcon name="chevron" tint={ink} size={19} />
       </Pressable>
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   },
   reading: { padding: 20, borderTopWidth: StyleSheet.hairlineWidth, borderColor: "#C0A26691" },
   topic: { color: gold, fontSize: 12, fontWeight: "800", letterSpacing: 1.8, textTransform: "uppercase" },
-  title: { color: ink, fontFamily: "Georgia", fontSize: 34, fontWeight: "700", marginTop: 6, marginBottom: 10 },
+  title: { color: ink, fontFamily: editorialSerif, fontSize: 34, fontWeight: "700", marginTop: 6, marginBottom: 10 },
   text: { color: "#EEE8D7", fontSize: 17, lineHeight: 26 },
   footer: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 8, marginTop: 18, paddingTop: 13,
     borderTopWidth: StyleSheet.hairlineWidth, borderColor: "#C0A26671" },

@@ -10,7 +10,7 @@ import { gradeName, schoolAdmissionTitle, schoolView, SCHOOL_EFFORT, type School
 import type { Language } from "../../src/sessionCodec.ts";
 import { GameSheet, SceneArt, SheetOption, SheetText, sheetTones } from "./GameSheet";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
-import { town, translation } from "./ui";
+import { editorialSerif, town, translation } from "./ui";
 
 type CampusProps = { life: GameState; language: Language; onAct: (id: string) => void; saving: boolean };
 type SchoolView = ReturnType<typeof schoolView>;
@@ -305,12 +305,12 @@ const styles = StyleSheet.create({
     borderWidth: 1, padding: 16, justifyContent: "flex-end", gap: 5 },
   heroMark: { width: 40, height: 40, borderRadius: 13, borderColor: "#B6925880", borderWidth: 1, backgroundColor: "#20312DBB",
     justifyContent: "center", alignItems: "center", marginBottom: 8 },
-  heroTitle: { color: ink, fontFamily: "Georgia", fontSize: 24, lineHeight: 30, fontWeight: "700" },
+  heroTitle: { color: ink, fontFamily: editorialSerif, fontSize: 24, lineHeight: 30, fontWeight: "700" },
   heroMeta: { color: gold, fontSize: 12, fontWeight: "800" },
   heroDetail: { color: sub, fontSize: 14, lineHeight: 20 },
   section: { backgroundColor: paint.paper, borderWidth: 1, borderColor: paint.edge, borderRadius: 15, overflow: "hidden" },
   sectionTitle: { color: gold, backgroundColor: "#1E3430", paddingHorizontal: 13, paddingVertical: 10,
-    fontSize: 16, fontWeight: "700", fontFamily: "Georgia" },
+    fontSize: 16, fontWeight: "700", fontFamily: editorialSerif },
   rows: { paddingHorizontal: 9, paddingBottom: 4 },
   row: { minHeight: 53, flexDirection: "row", alignItems: "center", gap: 9, paddingVertical: 8, paddingHorizontal: 5,
     borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: paint.edge, backgroundColor: paint.paper },
