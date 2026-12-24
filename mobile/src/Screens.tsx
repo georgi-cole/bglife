@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getDocumentAsync } from "expo-document-picker";
 import { File, Paths } from "expo-file-system";
 import { isAvailableAsync, shareAsync } from "expo-sharing";
-import { backupFilename } from "../../src/brand.ts";
+import { backupFilename, privacyPolicyUrl } from "../../src/brand.ts";
 import { hasStartedLife } from "../../src/engine.ts";
 import { deserialize, restoreSession, serialize, type Session } from "../../src/sessionCodec.ts";
 import { type Screens, useGame } from "./game";
@@ -130,6 +130,10 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
               trackColor={{ false: color.line, true: color.green }} />
           </View>
         </View>
+        <LifeMenuRow title={t("Политика за поверителност", "Privacy policy")} icon="journal" tone="gold"
+          testID="settings-privacy" onPress={() => {
+            void Linking.openURL(privacyPolicyUrl).catch(() => Alert.alert(t("Политика за поверителност", "Privacy policy"), privacyPolicyUrl));
+          }} />
         <View style={base.card}>
           <Text style={base.section} accessibilityRole="header">{t("Запазени животи", "Saved lives")}</Text>
           <Button label={t("Албум", "Album")} secondary onPress={() => navigation.navigate("Album")} testID="open-album" />
