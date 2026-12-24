@@ -11,6 +11,7 @@ import { hasStartedLife, type GameState } from "../../src/engine.ts";
 import { findStoreProduct, storeCopy } from "../../src/premiumStore.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
 import { usePremiumBilling } from "./premiumBilling";
+import { useNativeAds } from "./nativeAds";
 import { beginMobileAnalyticsSession, trackMobileGameEvent } from "./gameAnalytics";
 import { PremiumScreen } from "./PremiumScreen";
 import { AssetsScreen } from "./AssetsScreen";
@@ -68,6 +69,7 @@ function BackButton({ language, onPress, testID, tint = color.green }: {
 
 function GameApp({ storage }: { storage: SaveStore }) {
   const billing = usePremiumBilling();
+  const ads = useNativeAds(billing.owned.includes("vip"));
   const accountUser = useAccount();
   const [session, setSession] = useState(storage.session);
   const [contentLibrary] = useState(() => createContentClient({ store: nativeContentStore(), activate: installContentPacks,
@@ -182,7 +184,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   }
 
   return (
-    <Game.Provider value={{ accountUser, session, billing, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision, refreshContent }}>
+    <Game.Provider value={{ accountUser, session, billing, ads, premiumOwned: billing.owned, language, saving, notice, dismissNotice: () => setNotice(null), updateSession, updateLanguage, analyticsConsent, updateAnalyticsConsent, audioPreferences, updateAudioPreference, revealDecision, refreshContent }}>
       <NavigationContainer theme={theme} onStateChange={state => setOnHome(state?.routes[state.index]?.name === "Home")}>
         <Stack.Navigator screenOptions={{
           headerShadowVisible: false, headerTintColor: color.green, headerBackButtonDisplayMode: "minimal",

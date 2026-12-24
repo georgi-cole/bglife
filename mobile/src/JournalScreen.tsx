@@ -47,6 +47,7 @@ import { continueAsHeir } from "../../src/succession.ts";
 import { openGuidance } from "./guidanceNavigation";
 import { adoptionOfferFor } from "./adoptionOffer";
 import { LifeEpilogue } from "./LifeEpilogue";
+import { RewardedRestRow } from "./RewardedRestRow";
 import { memorialColor } from "./DeathMemorial";
 
 type Year = { age: number; entries: Memory[]; balance: number };
@@ -306,7 +307,7 @@ function BirthNames({ life, birth }: { life: GameState; birth: BirthNaming }) {
 }
 
 export function JournalScreen({ navigation, route }: NativeStackScreenProps<Screens, "Journal">) {
-  const { session, language, premiumOwned, saving, updateSession } = useGame();
+  const { ads, session, language, premiumOwned, saving, updateSession } = useGame();
   const nightActivity = useNightActivity();
   const focused = useIsFocused();
   const premiumAction = usePremiumCareerAction();
@@ -427,12 +428,17 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
     }
     const next = playYear(life, age);
     if (next === life) return;
-    const changed = await changeLife(() => next);
-    if (!changed || next.finished) return;
+    let committed = false;
+    const saved = await changeLife(() => {
+      committed = true;
+      return next;
+    });
+    if (!saved || !committed || next.finished) return;
     void selectionAsync().catch(() => {});
     list.current?.scrollToOffset({ offset: 0, animated: false });
     const { naming, notice, pregnancy } = next.lifeSystems.reproduction;
     if (hasCourtDecision(next) && !naming && !notice && !pregnancy?.gestation) navigation.navigate("Justice");
+    else if (navigation.isFocused()) ads.afterBirthday(life, next);
   }
 
   function proceedWithPregnancyNotice() {
@@ -473,6 +479,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
             {!darkJournal && !archived && <View style={styles.yearTitle}>
               <Text style={styles.journalTitle} accessibilityRole="header">{text.journal}</Text>
             </View>}
+            {showDecision && !openDecision && !health?.urgent && <RewardedRestRow />}
             {!archived && yearGuidance(life).map(entry => <View key={entry.id} style={journal.card} testID={"guidance-" + entry.id}>
               <Text style={journal.section}>{entry.title[language]}</Text>
               <Text style={journal.body}>{entry.detail[language]}</Text>
@@ -535,7 +542,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
               disabled: !life.path || age < 7 || confined || court, onPress: () => navigation.navigate("Occupation", { section: "career" }) },
             { label: t("Хора", "People"), icon: "people", testID: "open-people", onPress: () => navigation.navigate("People") },
             { label: turn?.[language] ?? (court ? t("Виж делото", "Open case") : text.ageUp), icon: "play", featured: true,
-              testID: "advance-year", disabled: saving || blocked, onPress: () => { void advance(); } },
+              testID: "advance-year", disabled: saving || blocked || ads.fullscreen, onPress: () => { void advance(); } },
             { label: assetTitle[language], icon: "assets", testID: "assets", onPress: () => navigation.navigate("Assets") },
             { label: t("Още", "More"), icon: "more", testID: "open-more", onPress: () => navigation.navigate("More") },
           ]} />)}

@@ -36,7 +36,7 @@ export function AlbumScreen({ navigation }: NativeStackScreenProps<Screens, "Alb
 }
 
 export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "Settings">) {
-  const { accountUser, language, session, saving, updateLanguage, updateSession, analyticsConsent, updateAnalyticsConsent,
+  const { accountUser, ads, language, session, saving, updateLanguage, updateSession, analyticsConsent, updateAnalyticsConsent,
     audioPreferences, updateAudioPreference } = useGame();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const [working, setWorking] = useState(false);
@@ -134,6 +134,11 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
           testID="settings-privacy" onPress={() => {
             void Linking.openURL(privacyPolicyUrl).catch(() => Alert.alert(t("Политика за поверителност", "Privacy policy"), privacyPolicyUrl));
           }} />
+        {ads.privacyOptionsRequired && <LifeMenuRow title={t("Поверителност на рекламите", "Ad privacy choices")}
+          icon="settings" tone="gold" testID="settings-ad-privacy" disabled={ads.fullscreen}
+          onPress={() => { void ads.showPrivacyOptions().then(opened => {
+            if (!opened) Alert.alert(t("Настройките са недостъпни", "Ad settings unavailable"), t("Опитай отново по-късно.", "Try again later."));
+          }); }} />}
         <View style={base.card}>
           <Text style={base.section} accessibilityRole="header">{t("Запазени животи", "Saved lives")}</Text>
           <Button label={t("Албум", "Album")} secondary onPress={() => navigation.navigate("Album")} testID="open-album" />
