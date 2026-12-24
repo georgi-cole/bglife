@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getDocumentAsync } from "expo-document-picker";
@@ -92,7 +92,7 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
   return (
     <SafeAreaView style={base.page} edges={["bottom"]} testID="settings-screen">
       <ScrollView contentContainerStyle={base.scroll} keyboardShouldPersistTaps="handled">
-        {darkGame && <LifeMenuRow testID="settings-account" title={t("Акаунт", "Account")}
+        {Platform.OS === "ios" && <LifeMenuRow testID="settings-account" title={t("Акаунт", "Account")}
           detail={accountUser?.email ?? t("Вход", "Sign in")} icon="account" tone="gold"
           onPress={() => navigation.navigate("Account")} />}
         <View style={base.card}>

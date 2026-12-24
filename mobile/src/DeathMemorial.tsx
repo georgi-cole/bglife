@@ -4,7 +4,7 @@ import { AccessibilityInfo, Animated, ImageBackground, StyleSheet, Text, View } 
 import type { Death } from "../../src/mortality.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import type { Text as Copy } from "../../src/engine.ts";
-import { ageLabel, translation } from "./ui";
+import { editorialSerif, ageLabel, translation } from "./ui";
 
 const hillside = require("../../public/art/home-stara-planina.webp");
 
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   shade: { backgroundColor: "#4D141EDB" },
   art: { width: 144, height: 132, marginBottom: 2 },
   label: { color: memorialColor.accent, fontSize: 14, fontWeight: "700" },
-  name: { color: memorialColor.title, fontFamily: "Georgia", fontSize: 30, lineHeight: 36, fontWeight: "700", textAlign: "center" },
+  name: { color: memorialColor.title, fontFamily: editorialSerif, fontSize: 30, lineHeight: 36, fontWeight: "700", textAlign: "center" },
   detail: { color: memorialColor.muted, fontSize: 15, lineHeight: 21, textAlign: "center" },
   cause: { color: memorialColor.title, fontSize: 15, lineHeight: 21, textAlign: "center", marginTop: 5 },
 });

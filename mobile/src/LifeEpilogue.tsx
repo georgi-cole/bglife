@@ -14,7 +14,7 @@ import { EstateSummary } from "./EstateSummary";
 import { DeathMemorial } from "./DeathMemorial";
 import { GameSheet, SheetOption, SheetText } from "./GameSheet";
 import { LifeBanner, LifeMenuRow } from "./LifeMenuRow";
-import { ageLabel, base, darkGame, gameColor as color, money, town, translation } from "./ui";
+import { editorialSerif, ageLabel, base, darkGame, gameColor as color, money, town, translation } from "./ui";
 
 export function LifeEpilogue({ life, language, saving, onJournal, onTree, onAlbum, onContinue, onRewind }: {
   life: GameState;
@@ -89,7 +89,7 @@ export function LifeEpilogue({ life, language, saving, onJournal, onTree, onAlbu
 
 const styles = StyleSheet.create({
   epilogue: { gap: 12 },
-  ending: { ...base.body, color: color.ink, fontFamily: darkGame ? "Georgia" : undefined, paddingHorizontal: 3 },
+  ending: { ...base.body, color: color.ink, fontFamily: darkGame ? editorialSerif : undefined, paddingHorizontal: 3 },
   actions: { gap: 6 },
   moment: { gap: 3, borderLeftWidth: 2, borderColor: darkGame ? "#8F6946" : color.line, paddingLeft: 9 },
 });
