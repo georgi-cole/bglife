@@ -1,9 +1,11 @@
+import { relativesOf } from "./birthFamily.ts";
 import type { GameState, Memory, Text } from "./engine.ts";
 import type { LifeActivityDefinition, LifeSystems } from "./lifeActivities.ts";
+import { isKnownPerson, personAge, personCity, personName, personRelationship, type PeopleId } from "./peopleIdentity.ts";
 
 type Species = "dog" | "cat";
 type Program = "unoffered" | "offered" | "enrolled" | "extended";
-export type Companion = { id: number; species: Species; name: Text; age: number; bond: number; program: Program; journeyYears?: number };
+export type Companion = { id: number; species: Species; name: Text; age: number; bond: number; program: Program; offeredAt?: number; journeyYears?: number };
 export type Pets = { adopted: boolean; rescued: boolean; bond: number; companions?: Companion[] };
 export type LifePrompt = { id: string; title: Text; body: Text; choices: string[] };
 
@@ -15,6 +17,7 @@ const names = {
 const speciesName = { dog: t("куче", "dog"), cat: t("котка", "cat") };
 const seniorAge = { dog: 10, cat: 12 };
 const departureAge = 99;
+const offerGraceYears = 3;
 
 export function companionsAtHome(pets: Pets): Companion[] {
   return pets.companions?.filter(pet => pet.journeyYears === undefined) ?? [];
@@ -72,12 +75,28 @@ const postcards = [
   t("В Пиренеите има цяла пътека с отпечатъци от лапи. Някои са мои.", "There is a whole trail of pawprints in the Pyrenees. Some of them are mine."),
 ];
 
-export function advanceCompanions(life: GameState, previous: GameState): GameState {
+function enrolmentHelper(life: GameState): PeopleId | undefined {
+  const { family } = life.lifeSystems;
+  const relatives: PeopleId[] = relativesOf(life)
+    .filter(relative => relative.role !== "contact-partner" && relative.role !== "contact-child")
+    .map(relative => relative.id);
+  if (family.partner) relatives.unshift(family.partner);
+  const children = family.childProfiles.map((_, index) => `child-${index}` as const);
+  relatives.push(...children);
+  const adults = relatives.filter(id => !life.deceased[id] && (personAge(life, id) ?? 0) >= 18);
+  const familyHelper = adults.find(id => personCity(life, id) === life.city) ?? adults[0];
+  const friendAvailable = isKnownPerson(life, "friend") && !life.deceased.friend
+    && (personAge(life, "friend") ?? 0) >= 18 && (personRelationship(life, "friend") ?? 0) >= 50;
+  return familyHelper ?? (friendAvailable ? "friend" : undefined);
+}
+
+export function advanceCompanions(life: GameState, previous: GameState, arrangeCare: boolean): GameState {
   const { pets } = life.lifeSystems;
   if (life.finished || !pets.companions?.length) return life;
   const entries: Memory[] = [];
   function record(pet: Companion, id: string, title: Text, body: Text) {
-    entries.push({ id: `pets-${id}-${pet.id}`, age: life.age, city: life.city, kind: "event", title, text: body, witnesses: [], cashDelta: 0 });
+    entries.push({ id: `pets-${id}-${pet.id}`, age: life.age, city: life.city, kind: "event", title, text: body,
+      witnesses: [], cashDelta: 0 });
   }
   const companions = pets.companions.map(pet => {
     if (pet.journeyYears !== undefined) {
@@ -95,19 +114,26 @@ export function advanceCompanions(life: GameState, previous: GameState): GameSta
       record(pet, "extended", t(`${pet.name.bg} получи още години`, `${pet.name.en} has more years ahead`),
         t("Ветеринарният екип потвърди успеха на програмата. Пред вас има още много години заедно.",
           "The veterinary team confirmed the programme worked. You have many more years together."));
-    } else if (pet.program === "unoffered" && age >= seniorAge[pet.species] && age < departureAge) {
-      updated = { ...updated, program: "offered" };
+    } else if (arrangeCare && pet.program === "offered" && age >= (pet.offeredAt ?? seniorAge[pet.species]) + offerGraceYears) {
+      const helper = enrolmentHelper(life);
+      const who = helper ? personName(life, helper) : t("Съсед от квартала", "A neighbour");
+      updated = { ...updated, program: "enrolled" };
+      record(pet, "community-enrolment", t(`Грижа за ${pet.name.bg}`, `Care for ${pet.name.en}`),
+        t(`${who.bg} уреди записването на ${pet.name.bg} в програмата за по-дълъг живот. Ветеринарят ще съобщи резултата догодина.`,
+          `${who.en} arranged for ${pet.name.en} to join the longevity programme. The vet will share the result next year.`));
+    } else if (pet.program === "unoffered" && age >= seniorAge[pet.species] && (arrangeCare || age < departureAge)) {
+      updated = { ...updated, program: "offered", offeredAt: age };
       const offer = companionOffer(updated);
       record(pet, "offer", offer.title, offer.body);
     }
-    if (age < departureAge) return updated;
+    if (age < departureAge || (arrangeCare && updated.program !== "extended")) return updated;
     record(pet, "departure", t(`${pet.name.bg} тръгна по света`, `${pet.name.en} set out into the world`),
       pet.species === "dog"
-        ? t("На 99 г. усети призванието си. Със спасителна раница и бандана се присъедини към пътуващ отряд. Обеща да праща картички.",
-          "At 99, your dog felt the call. With a rescue pack and bandana, your companion joined a travelling team and promised to send postcards.")
-        : t("На 99 г. усети призванието си. Тръгна със спасителен отряд, който има нужда от някого за тесните проходи. Обеща да праща картички.",
-          "At 99, your cat felt the call and joined a rescue crew that needed someone for the tight spaces. Your companion promised to send postcards."));
-    return { ...updated, age: departureAge, journeyYears: 0 };
+        ? t(`На ${age} г. усети призванието си. Със спасителна раница и бандана се присъедини към пътуващ отряд. Обеща да праща картички.`,
+          `At ${age}, your dog felt the call. With a rescue pack and bandana, your companion joined a travelling team and promised to send postcards.`)
+        : t(`На ${age} г. усети призванието си. Тръгна със спасителен отряд, който има нужда от някого за тесните проходи. Обеща да праща картички.`,
+          `At ${age}, your cat felt the call and joined a rescue crew that needed someone for the tight spaces. Your companion promised to send postcards.`));
+    return { ...updated, journeyYears: 0 };
   });
   return { ...life, lifeSystems: { ...life.lifeSystems, pets: companionState(companions) }, history: [...life.history, ...entries] };
 }
@@ -115,8 +141,8 @@ export function advanceCompanions(life: GameState, previous: GameState): GameSta
 function companionOffer(pet: Companion): LifePrompt {
   return {
     id: `pets-offer-${pet.id}`, title: t(`Още години с ${pet.name.bg}`, `More years with ${pet.name.en}`),
-    body: t("Ветеринарят предлага място в експериментална програма за по-дълъг живот. Ако се съгласиш, догодина ще получите резултата. Можеш да решиш и по-късно.",
-      "The vet offers a place in an experimental programme for a longer life. If you enrol, you’ll hear the result next year. You can decide later."),
+    body: t("Ветеринарят предлага място в експериментална програма за по-дълъг живот. Ако запишеш любимеца си сега, догодина ще научиш резултата. Ако оставиш предложението без отговор, след три години близък човек или съсед ще уреди записването.",
+      "The vet offers a place in an experimental programme for a longer life. If you enrol now, you’ll hear the result next year. If you leave the offer open, someone close to you or a neighbour will arrange enrolment after three years."),
     choices: [`pets.enrol.${pet.id}`, `pets.wait.${pet.id}`],
   };
 }
@@ -167,15 +193,18 @@ export function parseHomeCompanions(value: unknown): Companion[] | null {
   const result: Companion[] = [];
   for (const entry of value) {
     if (typeof entry !== "object" || entry === null) return null;
-    const { id, species, name, age, bond, program } = entry as Record<string, unknown>;
+    const { id, species, name, age, bond, program, offeredAt } = entry as Record<string, unknown>;
     if (typeof id !== "number" || !Number.isSafeInteger(id) || id < 1 || (species !== "dog" && species !== "cat")
       || typeof name !== "object" || name === null || !("bg" in name) || !("en" in name)
       || !names[species].some(item => item.bg === name.bg && item.en === name.en)
-      || typeof age !== "number" || !Number.isInteger(age) || age < 1 || age >= departureAge
+      || typeof age !== "number" || !Number.isInteger(age) || age < 1 || age > departureAge + offerGraceYears
+      || (age >= departureAge && program !== "offered" && program !== "enrolled")
+      || (offeredAt !== undefined && (typeof offeredAt !== "number" || !Number.isInteger(offeredAt)
+        || offeredAt < seniorAge[species] || offeredAt > Math.min(age, departureAge) || program === "unoffered"))
       || typeof bond !== "number" || !Number.isInteger(bond) || bond < 0 || bond > 100
       || (program !== "unoffered" && program !== "offered" && program !== "enrolled" && program !== "extended")
       || result.some(item => item.species === species || item.id >= id)) return null;
-    result.push({ id, species, name: name as Text, age, bond, program });
+    result.push({ id, species, name: name as Text, age, bond, program, ...(offeredAt !== undefined && { offeredAt }) });
   }
   return result;
 }

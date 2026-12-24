@@ -1,7 +1,7 @@
 import { expect, test as base } from "@playwright/test";
 import { once } from "node:events";
 import { automaticAppearance } from "../src/lifeProfile.ts";
-import { doLifeActivity, newProfileLife, playYear, startCareerLife } from "../src/engine.ts";
+import { doLifeActivity, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
 import { contactDetails } from "../src/contactLives.ts";
 import { continueAsHeir, heirsForSuccession } from "../src/succession.ts";
 import { deserialize, serialize } from "../src/sessionCodec.ts";
@@ -60,6 +60,29 @@ test("the Bulgarian pet offer enrols your named dog and the next birthday confir
   await expect(page.locator('[data-event-id="pets-extended-1"]')).toBeVisible();
   await page.reload();
   await page.getByRole("button", { name: /^Продължи/ }).tap();
+  expect((await readLife(page)).lifeSystems.pets.companions[0].program).toBe("extended");
+});
+
+test("an unanswered pet offer leads to automatic enrolment and a result in the journal", async ({ page }) => {
+  let life = born(108, "sofia");
+  while (life.age < 18) life = playYear(life);
+  life = doLifeActivity(life, "pets.adopt");
+  while (life.age < 27) life = playYear(life);
+  life = skipDecision(life, "pets-offer-1");
+  while (life.age < 29) life = playYear(life);
+  const dog = life.lifeSystems.pets.companions[0];
+  expect(dog.program).toBe("offered");
+  await open(page, life);
+
+  await page.getByTestId("advance").tap();
+  await expect(page.locator('[data-event-id="pets-community-enrolment-1"]')).toContainText(dog.name.bg);
+  expect((await readLife(page)).lifeSystems.pets.companions[0].program).toBe("enrolled");
+  await expect(page.locator('[data-event-id="pets-extended-1"]')).toHaveCount(0);
+
+  await page.reload();
+  await page.getByRole("button", { name: /^Продължи/ }).tap();
+  await page.getByTestId("advance").tap();
+  await expect(page.locator('[data-event-id="pets-extended-1"]')).toBeVisible();
   expect((await readLife(page)).lifeSystems.pets.companions[0].program).toBe("extended");
 });
 

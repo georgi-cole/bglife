@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   annualBudget, decodeSave, doAction, doLifeActivity, doPathAction, doPremiumAction, encodeSave, getLifeActivities,
-  newLife, newProfileLife, playYear, startCareerLife,
+  newLife, newProfileLife, playYear, skipDecision, startCareerLife,
 } from "../src/engine.ts";
 import { automaticAppearance } from "../src/lifeProfile.ts";
-import { companionsAtHome } from "../src/companions.ts";
+import { advanceCompanions, companionsAtHome, parseHomeCompanions } from "../src/companions.ts";
 import { activeLodging } from "../src/householdBudget.ts";
 import { journalPrompt } from "../src/journalDecisions.ts";
 import { personCity, personName } from "../src/peopleIdentity.ts";
@@ -73,11 +73,25 @@ test("senior companions can enrol later, leave alive at 99, and send their own p
   assert.equal(life.history.filter(row => row.id === "pets-extended-1").length, 1);
   assert.equal(life.lifeSystems.pets.companions[0].program, "extended");
   assert.equal(life.lifeSystems.pets.companions[1].program, "offered");
+  life = act(life, "pets-offer-2", skipDecision);
+  life = toAge(life, 31, keepAlive);
+  assert.equal(life.lifeSystems.pets.companions[1].program, "offered");
+  life = toAge(life, 32, keepAlive);
+  assert.equal(life.lifeSystems.pets.companions[1].program, "enrolled");
+  assert.equal(life.history.filter(row => row.id === "pets-community-enrolment-2").length, 1);
+  assert.equal(life.history.some(row => row.id === "pets-community-enrolment-1"), false);
+  assert.equal(life.history.some(row => row.id === "pets-extended-2"), false);
+  assert.ok(!getLifeActivities(life).some(row => row.id === "pets.enrol.2"));
+  replay(life);
+
+  life = toAge(life, 33, keepAlive);
+  assert.equal(life.lifeSystems.pets.companions[1].program, "extended");
+  assert.equal(life.history.find(row => row.id === "pets-extended-2").age, 33);
   replay(life);
 
   life = toAge(life, 116, keepAlive);
   assert.equal(companionsAtHome(life.lifeSystems.pets).length, 0);
-  assert.ok(life.lifeSystems.pets.companions.every(pet => pet.age === 99 && pet.journeyYears === 0));
+  assert.ok(life.lifeSystems.pets.companions.every(pet => pet.age === 99 && pet.journeyYears === 0 && pet.program === "extended"));
   assert.equal(life.history.filter(row => row.id.startsWith("pets-departure-")).length, 2);
   assert.equal(doLifeActivity(life, "pets.play.1"), life);
   assert.equal(getLifeActivities(life).some(row => row.id === "pets.vet.2"), false);
@@ -89,6 +103,59 @@ test("senior companions can enrol later, leave alive at 99, and send their own p
     assert.notEqual(cards[0].text.en, cards[1].text.en);
   }
   replay(life);
+});
+
+test("the pet programme chooses a living adult relative, then a friend, then a neighbour", () => {
+  const life = toAge(act(toAge(born(108), 18), "pets.adopt"), 29);
+  const relatives = life.birthFamily.relatives;
+  const relative = relatives.find(person => life.age + person.ageAtBirth >= 18 && !life.deceased[person.id]);
+  assert.ok(relative);
+  function enrolledBy(previous) {
+    const next = advanceCompanions({ ...previous, age: previous.age + 1 }, previous, true);
+    assert.equal(next.lifeSystems.pets.companions[0].program, "enrolled");
+    return next.history.at(-1).text.bg;
+  }
+  const withRelative = { ...life, birthFamily: { ...life.birthFamily, relatives: [relative] } };
+  assert.ok(enrolledBy(withRelative).startsWith(relative.name.bg));
+
+  const deceased = { ...life.deceased, ...Object.fromEntries(relatives.map(person => [person.id, { age: 70, cause: "natural" }])) };
+  const withoutRelatives = { ...life, deceased };
+  assert.ok(enrolledBy(withoutRelatives).startsWith(personName(life, "friend").bg));
+  const alone = { ...withoutRelatives, deceased: { ...deceased, friend: { age: 29, cause: "natural" } } };
+  assert.match(enrolledBy(alone), /^Съсед от квартала/);
+});
+
+test("old pet journals can replay voluntary enrolment more than three years after the offer", () => {
+  const life = toAge(act(toAge(born(108), 18), "pets.adopt"), 31);
+  assert.equal(life.lifeSystems.pets.companions[0].program, "extended");
+  const oldSave = JSON.parse(encodeSave(life));
+  for (const command of oldSave.commands) delete command.companionCare;
+  oldSave.commands.push({ age: 31, kind: "action", id: "pets.enrol.1" });
+  const restored = decodeSave(JSON.stringify(oldSave));
+  assert.equal(restored?.lifeSystems.pets.companions[0].program, "enrolled");
+  assert.equal(restored.history.some(row => row.id === "pets-community-enrolment-1"), false);
+  const next = playYear(restored);
+  assert.equal(next.lifeSystems.pets.companions[0].program, "extended");
+  replay(next);
+});
+
+test("a legacy pet that first receives the offer at 99 stays for the result", () => {
+  let life = act(toAge(born(108), 18), "pets.adopt");
+  const pets = life.lifeSystems.pets;
+  life = { ...life, lifeSystems: { ...life.lifeSystems,
+    pets: { ...pets, companions: [{ ...pets.companions[0], age: 98 }] },
+  } };
+  for (let year = 1; year <= 5; year++) {
+    life = advanceCompanions({ ...life, age: life.age + 1 }, life, true);
+    const pet = life.lifeSystems.pets.companions[0];
+    if (year < 5) assert.deepEqual(parseHomeCompanions([pet]), [pet]);
+    if (year === 4) assert.equal(pet.program, "enrolled");
+    if (year === 5) {
+      assert.equal(pet.program, "extended");
+      assert.equal(pet.journeyYears, 0);
+      assert.deepEqual(life.history.slice(-2).map(row => row.id), ["pets-extended-1", "pets-departure-1"]);
+    }
+  }
 });
 
 test("players with sustained shortfalls can earn money or accept lodging, and inaction changes where they stay", () => {
