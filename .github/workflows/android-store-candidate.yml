@@ -1,0 +1,57 @@
+name: Bulgarity Android store candidate
+on:
+  push:
+    branches: [release/bulgarity-android-95b6b25]
+    paths: ['.github/workflows/android-store-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    env:
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 95b6b2568ddfd398002a68bd1f8bf6db842e63c4
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build unsigned production AAB
+        working-directory: mobile
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '95b6b2568ddfd398002a68bd1f8bf6db842e63c4'
+          npm ci
+          npx expo prebuild --platform android --no-install
+          node --input-type=module - <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const file = 'android/app/build.gradle';
+          const original = readFileSync(file, 'utf8');
+          const pattern = /(buildTypes\s*\{[\s\S]*?release\s*\{[\s\S]*?)^\s*signingConfig\s*=\s*signingConfigs\.debug\s*$/m;
+          if (!pattern.test(original)) throw new Error('Generated Android release signing block changed');
+          writeFileSync(file, original.replace(pattern, '$1'));
+          NODE
+          cd android
+          bash gradlew :app:bundleRelease -PreactNativeArchitectures=arm64-v8a,x86_64
+          aab=app/build/outputs/bundle/release/app-release.aab
+          test -s "$aab"
+          if unzip -Z1 "$aab" | grep -Ei '^META-INF/[^/]+\.(RSA|DSA|EC|SF)$'; then exit 1; fi
+          mkdir -p "$RUNNER_TEMP/bulgarity-store"
+          cp "$aab" "$RUNNER_TEMP/bulgarity-store/Bulgarity-0.1.0-95b6b25-unsigned.aab"
+          cd "$RUNNER_TEMP/bulgarity-store"
+          sha256sum ./*.aab > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bulgarity-Android-store-95b6b25
+          path: ${{ runner.temp }}/bulgarity-store
+          if-no-files-found: error
+          retention-days: 7
