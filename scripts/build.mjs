@@ -70,6 +70,7 @@ async function writeWebEntry() {
 
 await mkdir(dist, { recursive: true });
 await copyFile(path.join(root, 'public', iconName), path.join(dist, iconName));
+await copyFile(path.join(root, 'public', 'privacy.html'), path.join(dist, 'privacy.html'));
 await writeFile(path.join(dist, 'CREDITS.txt'), notices);
 if (serve) {
   await writeWebEntry();
