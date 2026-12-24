@@ -1,0 +1,55 @@
+name: Build Bulgarity Play candidate
+on:
+  push:
+    branches: [codex/bulgarity-play-candidate-2]
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CI: 'true'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_PUBLIC_ADMOB_ENABLE: '0'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Validate source and set the next Play version code
+        working-directory: mobile
+        run: |
+          test "$(git rev-parse HEAD~1^{tree})" = '50e4640c49a89ddb3a6ae2ca9a83e9327e2a59ac'
+          npm ci
+          npm run typecheck
+          node -e 'const fs = require("node:fs"); const file = "./app.json"; const app = JSON.parse(fs.readFileSync(file, "utf8")); app.expo.android.versionCode += 1; fs.writeFileSync(file, JSON.stringify(app, null, 2) + "\n");'
+          npx expo prebuild --platform android --no-install
+      - name: Generate the Android App Bundle
+        working-directory: mobile/android
+        run: |
+          bash gradlew :app:bundleRelease
+          test -f app/build/outputs/bundle/release/app-release.aab
+      - name: Package the bundle and source fingerprint
+        run: |
+          mkdir -p "$RUNNER_TEMP/play-candidate"
+          target="$RUNNER_TEMP/play-candidate"
+          cp mobile/android/app/build/outputs/bundle/release/app-release.aab "$target/Bulgarity-Play-2.aab"
+          printf '%s\n' '50e4640c49a89ddb3a6ae2ca9a83e9327e2a59ac' > "$target/SOURCE-TREE.txt"
+          git rev-parse HEAD^ > "$target/SOURCE-COMMIT.txt"
+          cd "$target"
+          sha256sum Bulgarity-Play-2.aab > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bulgarity-Play-2
+          path: ${{ runner.temp }}/play-candidate
+          if-no-files-found: error
+          retention-days: 7
