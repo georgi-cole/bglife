@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 23159ea42c9874085b3074757ddd2fdf2cb89d8a
+          ref: 8c2333907217125e219a213f92a9a0aa5d3c1afb
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -42,7 +42,7 @@ jobs:
           cache: npm
           cache-dependency-path: mobile/package-lock.json
       - name: Verify the release source
-        run: test "$(git rev-parse HEAD)" = 23159ea42c9874085b3074757ddd2fdf2cb89d8a
+        run: test "$(git rev-parse HEAD)" = 8c2333907217125e219a213f92a9a0aa5d3c1afb
       - run: npm ci
       - run: npm run typecheck
       - name: Configure the iPhone archive
@@ -214,6 +214,7 @@ jobs:
             return response.json();
           }
           let app;
+          let releaseBuild;
           const deadline = Date.now() + 18 * 60 * 1000;
           while (Date.now() < deadline) {
             if (!app) {
@@ -226,6 +227,7 @@ jobs:
             const state = build?.attributes?.processingState ?? 'not yet listed';
             console.log('TestFlight build ' + env.IOS_BUILD_NUMBER + ' processing state: ' + state);
             if (state === 'VALID') {
+              releaseBuild = build;
               try {
                 const detail = await read('builds/' + build.id + '/buildBetaDetail', {});
                 const internal = detail?.data?.attributes?.internalBuildState;
@@ -241,5 +243,54 @@ jobs:
             if (state === 'FAILED' || state === 'INVALID') throw new Error('Apple processing ended in state ' + state);
             await setTimeout(30000);
           }
-          if (Date.now() >= deadline) console.log('::warning::Apple accepted the upload. The processing state remained pending at the check deadline.');
+          if (!releaseBuild) throw new Error('Apple has not marked the uploaded build valid yet.');
+          const appId = '6840066412';
+          const submissionId = '47c992e3-7dba-48ed-994c-7246e7da3ed0';
+          const review = await read('reviewSubmissions/' + submissionId, {
+            include: 'app,appStoreVersionForReview,items',
+            'fields[reviewSubmissions]': 'state,platform,app,appStoreVersionForReview,items',
+            'fields[appStoreVersions]': 'platform,versionString',
+            'fields[reviewSubmissionItems]': 'appStoreVersion,state',
+          });
+          const submission = review?.data;
+          const appVersionId = submission?.relationships?.appStoreVersionForReview?.data?.id;
+          const appVersion = review?.included?.find(item => item.type === 'appStoreVersions' && item.id === appVersionId);
+          if (app !== appId || submission?.relationships?.app?.data?.id !== appId
+            || submission?.attributes?.platform !== 'IOS' || appVersion?.attributes?.versionString !== '0.1.0'
+            || !appVersionId || !releaseBuild) throw new Error('Production review target or build could not be verified.');
+          async function patch(path, data) {
+            const response = await fetch('https://api.appstoreconnect.apple.com/v1/' + path, {
+              method: 'PATCH',
+              headers: { Authorization: 'Bearer ' + token(), 'Content-Type': 'application/json' },
+              body: JSON.stringify({ data }),
+              signal: AbortSignal.timeout(20000),
+            });
+            if (!response.ok) {
+              const problem = await response.json().catch(() => null);
+              throw new Error('App Store Connect HTTP ' + response.status + ' on ' + path.split('/')[0]
+                + ' (' + (problem?.errors?.[0]?.code ?? 'unknown') + ')');
+            }
+            return response.status === 204 ? null : response.json();
+          }
+          const buildLink = 'appStoreVersions/' + appVersionId + '/relationships/build';
+          const currentBuild = await read(buildLink, {});
+          if (!['WAITING_FOR_REVIEW', 'IN_REVIEW'].includes(submission.attributes.state)) {
+            if (!['UNRESOLVED_ISSUES', 'READY_FOR_REVIEW'].includes(submission.attributes.state))
+              throw new Error('Existing App Review submission is in state ' + submission.attributes.state + '.');
+            if (currentBuild?.data?.id !== releaseBuild.id) {
+              await patch(buildLink, { type: 'builds', id: releaseBuild.id });
+            }
+            const attached = await read(buildLink, {});
+            if (attached?.data?.id !== releaseBuild.id) throw new Error('New build could not be verified on the App Store version.');
+            await patch('reviewSubmissions/' + submissionId, {
+              type: 'reviewSubmissions', id: submissionId, attributes: { submitted: true },
+            });
+          }
+          const confirmed = await read('reviewSubmissions/' + submissionId, { 'fields[reviewSubmissions]': 'state' });
+          const linked = await read(buildLink, {});
+          const state = confirmed?.data?.attributes?.state;
+          if (!['WAITING_FOR_REVIEW', 'IN_REVIEW'].includes(state) || linked?.data?.id !== releaseBuild.id)
+            throw new Error('Could not confirm App Review submission for build ' + env.IOS_BUILD_NUMBER + '. State: ' + state);
+          console.log('Bulgarity 0.1.0 (' + env.IOS_BUILD_NUMBER + ') App Review state: ' + state);
+          appendFileSync(env.GITHUB_STEP_SUMMARY, '\nBulgarity 0.1.0 (' + env.IOS_BUILD_NUMBER + ') submitted to App Review: ' + state + '.\n');
           NODE
