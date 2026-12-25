@@ -129,14 +129,15 @@ export function yearlyMoment(s: GameState, cityEntry?: Memory | null): Memory | 
       text:t("През септември те посрещнаха в " + school.name.bg + ".", "In September, " + school.name.en + " welcomed you into first grade.") });
   }
   const milestone = milestones[s.age];
-  if (milestone && (s.age !== 27 || s.storyRoute) && (!s.path || s.age !== 14)) return entry(s, milestone);
+  if (milestone && (s.age !== 27 || s.storyRoute) && (!s.path || (s.age !== 7 && s.age !== 14))) return entry(s, milestone);
   const local = cityEntry === undefined ? cityMoment(s) : cityEntry;
   if (local) return local;
 
   const roll = lifeDraw(s.seed, s.age, 0x6c8e9cf5);
   if (s.age < 3 || roll >= (s.age < 16 ? 0.46 : 0.23)) return null;
   if (s.age < 16) {
-    const pool = s.age >= 7 ? schoolYears : childhood;
+    const attendingSchool = s.age >= 7 && (!s.path || (s.path.school.enrolled && s.path.school.grade !== null && !s.path.school.left));
+    const pool = attendingSchool ? schoolYears : childhood;
     return entry(s, pool[Math.floor(lifeDraw(s.seed, s.age, 0x72b5fac1) * pool.length)]);
   }
   if (s.age <= 26 && s.sceneId) return null;

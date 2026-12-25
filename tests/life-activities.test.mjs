@@ -10,6 +10,32 @@ import { getPeople } from "../src/peopleDirectory.ts";
 import { customGiftId, giftAmount } from "../src/peopleMoney.ts";
 import { relationshipDuration } from "../src/relationships.ts";
 
+test("In memory shows the relationship and death age for relatives in both languages", () => {
+  const original = newProfileLife({
+    seed: 1, city: "sofia", avatar: defaultAvatar, presentation: "female",
+    profile: { name: "Ива Иванова", talent: "none", vip: false, wealthy: false, disposition: null },
+  });
+  const daughter = { gender: "female", joinedAt: 27, ageAtJoin: 0, bond: 60, origin: "adoption" };
+  const halfSister = { id: "kin-test-sister", role: "sibling", gender: "female", halfSibling: true,
+    name: { bg: "Мария", en: "Maria" }, ageAtBirth: -2, household: true, bond: 60 };
+  const death = age => ({ age, cause: "stroke" });
+  const life = { ...original, age: 68,
+    birthFamily: { ...original.birthFamily, relatives: [...original.birthFamily.relatives, halfSister] },
+    lifeSystems: { ...original.lifeSystems, family: { ...original.lifeSystems.family, children: 1, childProfiles: [daughter] } },
+    deceased: { "kin-test-sister": death(60), "child-0": death(38), friend: death(67) } };
+  const statuses = language => Object.fromEntries(getPeople(life, language).at(-1).people.map(person => [person.id, person.status]));
+  assert.deepEqual(statuses("bg"), {
+    "kin-test-sister": "Полусестра · Почина на 60 г.",
+    "child-0": "Дъщеря · Почина на 38 г.",
+    friend: "Почина на 67 г.",
+  });
+  assert.deepEqual(statuses("en"), {
+    "kin-test-sister": "Half-sister · Died at age 60",
+    "child-0": "Daughter · Died at age 38",
+    friend: "Died at age 67",
+  });
+});
+
 const option = (s, id) => getLifeActivities(s).find(activity => activity.id === id);
 function pick(s) {
   const choices = getChoices(s);
@@ -64,7 +90,7 @@ test("distinct activities, story actions and longer outings can share a year", (
   roundTrip(next);
 
   const grown = pick(toAge(23));
-  const trip = doActivity(grown, "holidays.abroad");
+  const trip = doActivity(grown, "holidays.abroad.rome");
   roundTrip(trip);
 });
 

@@ -154,14 +154,13 @@ export function LifeTimeline({ s, l, children, currentNotice, onCityDecision, on
       const { entries: events, featured, routine } = presentJournalYear(memories);
       const bulletins = nationalBulletins(s.seed, age, latest && !s.finished);
       const lastById = new Map(events.map(event => [event.id, event]));
-      const ordered = featured ? [featured, ...events.filter(event => event !== featured)] : events;
       return <section className={"life-year" + (latest ? " life-year-latest" : "")} key={age} data-life-year={age} aria-labelledby={"life-year-" + age}>
         <h2 className="life-year-title" id={"life-year-" + age} tabIndex={-1} aria-current={latest && !s.finished ? "step" : undefined}>
           {ageTitle(age, l)}
         </h2>
         {latest && currentNotice}
-        {ordered.length > 0 ? <ul className="life-entries" role="list">
-          {ordered.map((event, index) => <LifeEvent key={event.kind + event.id + index} event={event} l={l} life={s} featured={latest && event === featured} latestWithId={lastById.get(event.id)===event}>
+        {events.length > 0 ? <ul className="life-entries" role="list">
+          {events.map((event, index) => <LifeEvent key={event.kind + event.id + index} event={event} l={l} life={s} featured={latest && event === featured} latestWithId={lastById.get(event.id)===event}>
             {latest && opportunity?.id === event.id && <button type="button" className="decision-trigger city-decision-trigger"
               data-city-opportunity aria-haspopup="dialog" onClick={onCityDecision}>
               <Icon name="pin" size={15}/><span>{copy(l, "Виж вариантите", "See options")}</span><Icon name="next" size={14}/>

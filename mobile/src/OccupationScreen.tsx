@@ -296,7 +296,8 @@ function Vacancies({ life, language, onAct, onEducation }: Track & { onEducation
       </Pressable>
       {open && <View style={styles.vacancyDetail}>
         <Text style={base.muted}>{requirementName(job)[language]}</Text>
-        {job.termMonths && <Text style={base.muted}>{t("Срок · ", "Term · ")}{job.termMonths}{t(" месеца", " months")}</Text>}
+        <Text style={base.muted}>{job.termMonths ? t(`Срочен договор · ${job.termMonths} месеца`, `Fixed term · ${job.termMonths} months`)
+          : t("Безсрочен договор", "Permanent contract")}</Text>
         <ActionList actions={apply} onAct={onAct}/>
       </View>}
     </View>;
@@ -319,12 +320,20 @@ function Vacancies({ life, language, onAct, onEducation }: Track & { onEducation
 }
 
 function UniversityEducation({ life, language, onAct }: Track) {
+  const { saving } = useGame();
   const { school, university } = life.path!;
   const study = universityView(life, university, school.diploma);
   const active = study.active && describeProgram(study.active);
   const [city, setCity] = useState(life.city);
   const [cityPicker, setCityPicker] = useState(false);
+  const [pendingId, setPendingId] = useState<string | null>(null);
   const t = (bg: string, en: string) => translation(language, bg, en);
+  const pending = study.actions.find(action => action.id === pendingId);
+  const confirmation = pending?.confirmation?.();
+  function chooseAction(id: string) {
+    if (study.actions.find(action => action.id === id)?.confirmation) setPendingId(id);
+    else onAct(id);
+  }
   const current = university.student;
   const tuitionShortfall = current && !current.paused ? pathBudget(life, life.path!).tuitionShortfall : 0;
   return <>
@@ -340,7 +349,7 @@ function UniversityEducation({ life, language, onAct }: Track) {
       <Text style={base.muted}>{active.institution[language]} · {fundingName[current.funding][language]}</Text>
       <Text style={base.body}>{t("Курс", "Year of study")} {current.yearsPassed + 1} / {active.years} · {money(universityCosts(university).due, language)} {t("/ год.", "/ yr")}</Text>
       {tuitionShortfall > 0 && <Text style={base.muted}>{t("Не достигат ", "You’re short by ")}{money(tuitionShortfall, language)}{t(". Без платена такса курсът се повтаря.", ". You’ll repeat the year if tuition goes unpaid.")}</Text>}
-      <ActionList actions={study.actions} onAct={onAct}/>
+      <ActionList actions={study.actions} onAct={chooseAction}/>
     </View> : school.diploma && life.age >= 18 && <>
       <View style={base.card}>
         <Text style={base.section}>{t("Университет", "University")}</Text>
@@ -361,10 +370,17 @@ function UniversityEducation({ life, language, onAct }: Track) {
           <Text style={base.muted}>{fees.join(" · ")} {t("/ год.", "/ yr")}</Text>
           {application && <Text style={base.body}>{application.outcome === "refused" ? t("Извън класирането", "No place offered") : fundingName[application.outcome][language]}
             {" · "}{t("Бал", "Score")} {mark(application.score, language)}</Text>}
-          <ActionList actions={study.actions.filter(action => action.id.endsWith("." + program.id))} onAct={onAct}/>
+          <ActionList actions={study.actions.filter(action => action.id.endsWith("." + program.id))} onAct={chooseAction}/>
         </View>;
       })}
     </>}
+    {pending && confirmation && <GameSheet title={pending.label[language]} icon="career" tone="blue"
+      testID="university-action-confirmation" closeLabel={t("Отказ", "Cancel")} saving={saving} onClose={() => setPendingId(null)}>
+      <SheetText>{confirmation[language]}</SheetText>
+      <SheetOption label={t("Потвърди", "Confirm")} testID="confirm-university-action" tone="blue" primary
+        disabled={saving || Boolean(pathActionBlock(life, pending))}
+        onPress={() => { setPendingId(null); onAct(pending.id); }}/>
+    </GameSheet>}
   </>;
 }
 

@@ -12,7 +12,8 @@ const preschool = t("Предучилищна група", "Preschool");
 const firstGrade = t("Първи учебен ден", "First day of school");
 const siblingAtHome = (s: GameState) => s.birthFamily?.relatives.some(relative =>
   relative.role === "sibling" && relative.household && !s.deceased[relative.id]) ?? false;
-const atSchool = (s: GameState) => !!s.path?.school && s.path.school.grade !== null && !s.path.school.left;
+const atSchool = (s: GameState) => !!s.path?.school && s.path.school.grade !== null && s.path.school.enrolled && !s.path.school.left;
+const legacyFirstGrade = (s: GameState) => !s.path;
 
 export const lifeVignettes: readonly CityEvent[] = [
   vignette("birthday-paper", [1, 1], birthday, t(
@@ -48,15 +49,19 @@ export const lifeVignettes: readonly CityEvent[] = [
   vignette("first-class-flowers", [7, 7], firstGrade, t(
     "Влезе в първи клас с цветя. Докато намериш на кого да ги дадеш, цялата раница беше пълна с листенца.",
     "You arrived in first grade with flowers. By the time you found who to give them to, your backpack was full of petals."),
-    { milestone: true, months: [9] }),
+    { milestone: true, months: [9], when: legacyFirstGrade }),
   vignette("first-class-neighbour", [7, 7], firstGrade, t(
     "В първи клас седна до човек, който познаваше същата пряка улица до училище. На връщане вече бяхте трима по този път.",
     "In first grade you sat next to someone who knew the same shortcut to school. On the way back there were three of you taking it."),
-    { milestone: true, months: [9] }),
+    { milestone: true, months: [9], when: legacyFirstGrade }),
   vignette("first-class-desk", [7, 7], firstGrade, t(
     "На първия чин намери забравен молив. Учителката те остави да попиташ на кого е, така че се запозна с половината клас наведнъж.",
     "You found a pencil someone had left on your first desk. The teacher let you ask whose it was, so you met half the class in one go."),
-    { milestone: true, months: [9] }),
+    { milestone: true, months: [9], when: legacyFirstGrade }),
+  vignette("school-enrollment-preparation", [7, 7], t("Подготовка за първи клас", "Getting ready for first grade"), t(
+    "У дома подредихме тетрадките и моливите. Още не знаех в кое училище ще ги занеса.",
+    "At home we sorted out my notebooks and pencils. I still didn't know which school I'd take them to."),
+    { milestone: true, when: s => s.path?.school.grade === 1 && !s.path.school.enrolled }),
 
   vignette("lid-orchestra", [2, 3], t("Оркестър с капаци", "The lid orchestra"), t(
     "Откри, че всеки капак звучи различно върху пода. Вкъщи научиха всички звуци по-бързо, отколкото им се искаше.",

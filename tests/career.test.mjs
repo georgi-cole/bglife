@@ -9,6 +9,8 @@ import {
   getLifeActivities, movingCost, nameNewborns, newChapterLife, newLife, newProfileLife, playYear, startCareerLife,
 } from "../src/engine.ts";
 import { healthCoverage, pensionRequirements, recentInsuredMonths, serviceMonths, workView } from "../src/employment.ts";
+import { familyActivityLine } from "../src/journalCopy.ts";
+import { presentJournalYear } from "../src/journalPresentation.ts";
 import { birthCount, familyRoll } from "../src/fertilityModel.ts";
 import { pathBudget } from "../src/lifePath.ts";
 import { yearGuidance } from "../src/lifeGuidance.ts";
@@ -16,6 +18,7 @@ import { pathCities } from "../src/pathCatalog.ts";
 import { policy } from "../src/pathPolicy.ts";
 import { schoolView } from "../src/school.ts";
 import { deserialize, serialize } from "../src/session.ts";
+import { universityView } from "../src/university.ts";
 
 const profile = { name: "Лора Иванова", talent: "none", vip: false, wealthy: false, disposition: null };
 const legacyProfileLife = (seed, city = "sofia") => newProfileLife({ seed, city, profile, presentation: "female", avatar: defaultAvatar });
@@ -92,6 +95,7 @@ test("a newborn enters school at seven with pocket money, then goes through NVO,
   assert.equal(doPathAction(life, "work.apply.sofia-bookshop"), life);
   assert.equal(doPathAction(life, "school.leave"), life);
   function beforeEnrollment() {
+    assert.ok(!life.history.some(event => event.id === "first-grade" || event.cityEvent?.id.startsWith("life-first-class-")));
     assert.deepEqual(schoolView(life, life.path.school).subjects, []);
     for (const id of ["school.study.math", "school.homework.bulgarian", "school.test.math", "school.test.bulgarian"]) {
       assert.equal(doPathAction(life, id), life, id);
@@ -102,10 +106,20 @@ test("a newborn enters school at seven with pocket money, then goes through NVO,
   assert.equal(life.path.school.enrollment["107-ou"], "offer");
   beforeEnrollment();
   life = act(life, "school.enroll.107-ou");
+  assert.deepEqual(life.history.slice(-2).map(event => event.id), ["school.enroll.107-ou", "first-grade"]);
+  assert.ok(life.history.at(-1).text.bg.includes("107"));
+  const { entries } = presentJournalYear(life.history.filter(event => event.age === 7));
+  assert.deepEqual(entries.filter(event => /^school\.(apply|enroll)\.|^first-grade$/.test(event.id)).map(event => event.id),
+    ["school.apply.107-ou", "school.enroll.107-ou", "first-grade"]);
   for (let grade = 1; grade <= 12; grade++) {
     assert.equal(life.path.school.grade, grade);
     if (grade === 8) {
       assert.equal(life.path.school.nvo.grade, 7);
+      const school = life.path.school;
+      const lowScores = { ...life, path: { ...life.path, school: { ...school, nvo: { grade: 7, bulgarian: 0, math: 0 } } } };
+      const refused = act(lowScores, "school.apply.smg");
+      assert.equal(refused.path.school.enrollment.smg, "refused");
+      assert.match(refused.history.at(-1).text.en, /score below the minimum.*score: \d+\/100\. Minimum: \d+\/100\./);
       life = act(life, "school.apply.smg", "school.enroll.smg");
       assert.equal(life.path.school.schoolId, "smg");
     }
@@ -116,12 +130,37 @@ test("a newborn enters school at seven with pocket money, then goes through NVO,
       assert.equal(doPathAction(life, "school.test.math"), life);
     }
     if (grade === 7) life = act(life, "school.nvo");
-    if (grade === 12) life = act(life, "school.final.bulgarian", "school.final.second");
+    if (grade === 12) {
+      const second = schoolView(life, life.path.school).actions.find(action => action.id === "school.final.second");
+      assert.match(second.label.en, /Mathematics/);
+      life = act(life, "school.final.bulgarian", "school.final.second");
+      assert.equal(life.path.school.finals.find(exam => exam.kind === "second").subject, "math");
+    }
     life = playYear(life);
   }
   assert.equal(life.path.school.grade, null);
   assert.equal(life.path.school.transcript.length, 12);
+  assert.equal(life.history.filter(event => event.id === "first-grade").length, 1);
   assert.ok(life.path.school.diploma.bulgarian > 5);
+  replay(life);
+});
+
+test("asking a relative for a family story shows the anecdote and replays it", () => {
+  const life = toAge(born(87), 7);
+  const next = doLifeActivity(life, "people.kin-mother.family-story");
+  assert.notEqual(next, life);
+  const event = next.history.at(-1);
+  assert.match(familyActivityLine(event, "en", next), /candlelight|sledged|outdoor cinema/);
+  assert.match(familyActivityLine(event, "bg", next), /свещи|шейни|лятното кино/);
+  replay(next);
+});
+
+test("automatic first-grade enrollment records the first day before annual results", () => {
+  const life = playYear(toAge(born(87), 7));
+  const firstDay = life.history.findIndex(event => event.id === "first-grade");
+  const report = life.history.findIndex(event => event.id === "school-report-7");
+  assert.ok(firstDay >= 0 && report > firstDay);
+  assert.equal(life.history[firstDay].age, 7);
   replay(life);
 });
 
@@ -170,13 +209,21 @@ test("state-funded university enrollment outside your city shares the move ledge
 
 test("a fixed-term job can cover tuition and qualify for unemployment when the contract expires", () => {
   let life = toAge(born(12), 19);
-  life = act(life, "university.apply.unwe-econ", "university.enroll.unwe-econ");
+  life = act(life, "university.apply.unwe-econ");
+  const enroll = universityView(life, life.path.university, life.path.school.diploma).actions.find(action => action.id === "university.enroll.unwe-econ");
+  assert.match(enroll.confirmation().en, /Annual tuition:.*budget is .* short/);
+  assert.equal(life.path.university.student, null);
+  life = act(life, enroll.id);
+  const withdraw = universityView(life, life.path.university, life.path.school.diploma).actions.find(action => action.id === "university.withdraw");
+  assert.match(withdraw.confirmation().en, /lose your progress.*pausing keeps/);
   assert.equal(life.path.university.student.funding, "paid");
   assert.equal(pathBudget(life, life.path).tuitionPaid, false);
   assert.ok(yearGuidance(life).some(entry => entry.id === "tuition-shortfall"));
   const unableToPay = playYear(life);
   assert.equal(unableToPay.path.university.student.yearsPassed, 0);
-  assert.ok(yearGuidance(unableToPay).some(entry => entry.id === "unpaid-tuition"));
+  const tuitionAlerts = yearGuidance(unableToPay).filter(entry => entry.id.includes("tuition"));
+  assert.deepEqual(tuitionAlerts.map(entry => entry.id), ["unpaid-tuition"]);
+  assert.match(tuitionAlerts[0].detail.en, /short for this year/);
   life = hire(life, "sofia-warehouse");
   assert.equal(life.path.work.job.monthsLeft, 12);
   assert.equal(doAction(life, "move.tryavna"), life);

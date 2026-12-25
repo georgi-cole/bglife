@@ -422,6 +422,8 @@ test("the shopping directory is separate from possessions and a purchase survive
   }
   await page.getByRole("button", { name: "Магазин за техника", exact: true }).tap();
   await page.getByRole("button", { name: /^Лаптоп/ }).tap();
+  await expect(page.getByText("Оценка при препродажба днес", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /^Купи/ }).tap();
   await page.locator('[data-asset-confirm="asset.buy.laptop"]').tap();
   await expect(page.getByRole("status")).toContainText("Лаптоп");
   await page.getByRole("button", { name: "Към дневника", exact: true }).tap();
@@ -505,7 +507,7 @@ test("Career and Work have separate screens and workplace decisions go to the jo
   await expect(work.locator("[data-work-contact]")).toHaveCount(3);
   await work.locator('[data-work-contact="boss"] button').first().tap();
   await work.getByRole("button", { name: "Ask for feedback" }).tap();
-  await expect(work.getByRole("status")).toContainText("how to improve my work");
+  await expect(work.getByRole("status")).toContainText("suggested agreeing on a deadline at the start");
   await page.getByTestId("advance").tap();
 
   const prompt = page.getByTestId("work-decision");
@@ -713,7 +715,9 @@ test("a brother's family activities take one tap and use first names and kinship
 
   const storyId = "people." + id + ".family-story";
   await page.getByRole("button", { name: "Попитай за семейна история", exact: true }).tap();
-  const text = "Поговорих с брат ми " + brotherFirst + " за живота в Трявна преди години. Остана ми в главата едно „Туй тука ли е?“";
+  const [, anecdote] = doLifeActivity(life, storyId).history.at(-1).text.bg.split(" · ");
+  expect(anecdote).toBeTruthy();
+  const text = "История от брат ми " + brotherFirst + ": " + anecdote;
   await expect(outcome.locator(".person-dialog-result")).toHaveText(text);
   await outcome.getByRole("button", { name: "Затвори" }).tap();
   await page.getByRole("button", { name: "Назад към Хора" }).tap();
@@ -821,7 +825,7 @@ test("the journal opens an adoption match inside the expanded family section", a
   await expect(page.getByRole("heading", { name: "Любов и семейство" })).toBeVisible();
   const adoption = page.locator('[data-category="adoption"]');
   await expect(adoption).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator('[data-activity-id="adoption.accept"]')).toBeVisible();
+  await expect(page.locator('[data-activity-id="adoption.start-placement"]')).toBeVisible();
   await expect(page.locator('[data-activity-id="adoption.decline"]')).toBeVisible();
 });
 
@@ -974,7 +978,7 @@ test("an out-of-town family profile offers contact by phone and a visit in the r
   await expect(page.locator('[data-event-id="people.kin-mother.visit.tryavna"]')).toContainText(visitText);
 });
 
-test("an independent wedding appears in the journal and its optional decision can be skipped", async ({page}) => {
+test("closing a wedding invitation preserves the option to respond later", async ({page}) => {
   let life = startCareerLife(newProfileLife({
     seed: 5, city: "tryavna", presentation: "female", avatar: defaultAvatar,
     profile: {name: "Яна Костова", talent: "none", vip: true, wealthy: true, disposition: null},
@@ -996,11 +1000,14 @@ test("an independent wedding appears in the journal and its optional decision ca
   const dialog = page.getByRole("dialog", {name: "Покана за сватба"});
   await expect(dialog.getByRole("button", {name: /^Отиди на сватбата/})).toBeVisible();
   await expect(dialog.getByRole("button", {name: "Изпрати поздравления", exact: true})).toBeVisible();
-  await dialog.getByRole("button", {name: "Пропусни събитието"}).tap();
-  await expect(page.getByRole("button", {name: "Покана за сватба", exact: true})).toHaveCount(0);
+  await dialog.getByRole("button", {name: "Затвори", exact: true}).tap();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole("button", {name: "Покана за сватба", exact: true})).toBeVisible();
   await expect(page.locator('[data-event-id="' + wedding.id + '"]')).toContainText("сключи брак");
   await page.reload();
   await page.getByRole("button", {name: /^Продължи/}).tap();
+  await page.getByRole("button", {name: "Покана за сватба", exact: true}).tap();
+  await dialog.getByRole("button", {name: "Изпрати поздравления", exact: true}).tap();
   await expect(page.getByRole("button", {name: "Покана за сватба", exact: true})).toHaveCount(0);
   await expect(page.locator('[data-event-id="' + wedding.id + '"]')).toContainText("сключи брак");
 });

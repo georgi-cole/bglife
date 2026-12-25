@@ -1,5 +1,6 @@
 import { marriageActivities } from "./maritalFinances.ts";
-import { acquireCompanion } from "./companions.ts";
+import { acquireCompanion, ANNUAL_PET_CARE, nextCompanionName } from "./companions.ts";
+import { pathAmount } from "./pathActions.ts";
 import { relationshipPace } from "./matchmaking.ts";
 import { reconciliationActivities } from "./reconciliation.ts";
 import { familyDramaActivities } from "./familyDrama.ts";
@@ -81,6 +82,7 @@ const familyActivities: LifeActivityDefinition[] = [
     cost: 2400, stats: { joy: 5 },
   }, {
     id: "family.date-eli", category: "family", minAge: 18,
+    visible: s => !s.lifeSystems.family.partner,
     requires: s => {
       const relationship = s.lifeSystems.contacts?.lives.friend?.relationship;
       if (relationship && !s.deceased[relationship.partner]) return t("Ели вече има партньор.", "Eli already has a partner.");
@@ -123,6 +125,7 @@ const familyActivities: LifeActivityDefinition[] = [
     },
   }, {
     id: "family.commit", category: "family", minAge: 18,
+    visible: s => ["single", "dating"].includes(s.lifeSystems.family.stage),
     requires: stageRequired("dating", 48, t("Първо започни да се срещаш с някого.", "Start seeing someone first."), "commit"),
     label: t("Обвържи се", "Make it official"),
     description: t("Поговорете за това какво искате от връзката си.", "Talk about what you both want from the relationship."),
@@ -131,6 +134,7 @@ const familyActivities: LifeActivityDefinition[] = [
     update: s => updateFamily(s, { stage: "committed", bond: Math.min(100, s.lifeSystems.family.bond + 9) }),
   }, {
     id: "family.engage", category: "family", minAge: 18,
+    visible: s => ["single", "dating", "committed"].includes(s.lifeSystems.family.stage),
     requires: stageRequired("committed", 64, t("Първо направете връзката си официална.", "Make your relationship official first."), "engage"),
     label: t("Сгоди се", "Get engaged"),
     description: t("Предложи брак, след като вече сте говорили за общо бъдеще.", "Propose after you have talked about building a future together."),
@@ -139,6 +143,7 @@ const familyActivities: LifeActivityDefinition[] = [
     update: s => updateFamily(s, { stage: "engaged", bond: Math.min(100, s.lifeSystems.family.bond + 7) }),
   }, {
     id: "family.marry", category: "family", minAge: 18,
+    visible: s => s.lifeSystems.family.stage !== "married",
     requires: stageRequired("engaged", 68, t("Първо се сгодете.", "Get engaged first."), "marry"),
     label: t("Вдигни сватба", "Get married"),
     description: t("Съберете близките си и отпразнувайте решението да сте семейство.", "Gather those close to you and celebrate becoming a family."),
@@ -194,7 +199,11 @@ const petActivities: LifeActivityDefinition[] = [
       return null;
     },
     label: t("Осинови любимец от приют", "Adopt a shelter pet"),
-    description: t("Подготви дома и бюджета си за нов любимец. Грижата за него влиза в годишните разходи.", "Prepare your home and budget for a pet. Its care becomes an annual expense."),
+    description: s => {
+      const name = s.lifeSystems.pets.companions ? nextCompanionName(s, "dog") : null;
+      return t(`Осиновяваш куче${name ? " на име " + name.bg : ""}. Годишната грижа струва ${pathAmount(ANNUAL_PET_CARE, "bg")}.`,
+        `Adopt a dog${name ? " named " + name.en : ""}. Annual care costs ${pathAmount(ANNUAL_PET_CARE, "en")}.`);
+    },
     result: t("Връщаш се от приюта с куче, което още на втората вечер заспива спокойно.", "You come home from the shelter with a dog that sleeps soundly by its second night."),
     cost: 13_000, stats: { joy: 9, influence: 2 },
     update: s => acquireCompanion(s, "dog", 24),

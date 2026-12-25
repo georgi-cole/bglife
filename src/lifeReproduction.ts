@@ -295,7 +295,7 @@ const adoptionActions: LifeActivityDefinition[] = [
       adoption: { stage: "review", spouse: adoptionSpouse(s), nextAge: s.age + 1, resourceReview: true },
     }),
   }, {
-    id: "adoption.accept", category: "adoption", minAge: 18, beforeChoice: true,
+    id: "adoption.accept", category: "adoption", minAge: 18, beforeChoice: true, replayOnly: true,
     label: t("Продължи с предложението", "Accept the match"),
     description: t("В рамките на годината следват запознанство, срещи и решение на съда.", "Introductions, visits and a court decision follow within the year."),
     result: t("Осиновяването приключи.", "The adoption is complete."),
@@ -305,6 +305,22 @@ const adoptionActions: LifeActivityDefinition[] = [
       const { adoption } = s.lifeSystems.reproduction;
       return adoption?.stage === "offer" ? acceptAdoption(s, adoption)
         : { result: t("Предложението е изтекло.", "The match is no longer available.") };
+    },
+  }, {
+    id: "adoption.start-placement", category: "adoption", minAge: 18, beforeChoice: true,
+    label: t("Продължи с предложението", "Proceed with the match"),
+    description: t("Започват опознавателни срещи. Решението на съда ще дойде след края на тази година.",
+      "Begin introductions and visits. The placement decision comes at the end of this year."),
+    result: t("Уговорихте първите срещи със социалния работник. Детето още не е настанено при теб.",
+      "You arranged the first visits with the social worker. The child has not yet joined your household."),
+    visible: s => s.lifeSystems.reproduction.adoption?.stage === "offer",
+    requires: s => s.lifeSystems.reproduction.adoption?.stage === "offer" ? adoptionHouseholdChanged(s)
+      : t("Няма активно предложение.", "There is no active match."),
+    update: s => {
+      const { adoption } = s.lifeSystems.reproduction;
+      return adoption?.stage === "offer" ? updateReproduction(s, {
+        adoption: { ...adoption, stage: "placement", nextAge: s.age + 1 },
+      }) : s.lifeSystems;
     },
   }, {
     id: "adoption.decline", category: "adoption", minAge: 18, beforeChoice: true,

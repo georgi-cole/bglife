@@ -3,7 +3,7 @@ import { once } from "node:events";
 import { automaticAppearance } from "../src/lifeProfile.ts";
 import { doLifeActivity, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
 import { contactDetails } from "../src/contactLives.ts";
-import { continueAsHeir, heirsForSuccession } from "../src/succession.ts";
+import { continueAsHeir, heirsForSuccession, livingHeirs } from "../src/succession.ts";
 import { deserialize, serialize } from "../src/sessionCodec.ts";
 import { applyContentPlayPolicy, createPolicyProgress } from "../scripts/content-play-policies.mjs";
 import { builtGameServer, sitePath } from "./serve-built-game.mjs";
@@ -37,6 +37,56 @@ async function open(page, life) {
 async function readLife(page) {
   return deserialize(await page.evaluate(() => localStorage.getItem("bglife.journal.v1"))).life;
 }
+
+function lifeWithLivingChild() {
+  let life = born(42, "varna");
+  const progress = createPolicyProgress();
+  for (let turn = 0; turn < 160 && !life.finished; turn++) {
+    life = applyContentPlayPolicy(life, "parenthood", 0, progress);
+    if (livingHeirs(life).length && !life.lifeSystems.reproduction.naming && !life.lifeSystems.reproduction.notice) break;
+    life = playYear(life);
+  }
+  return life;
+}
+
+test("Legacy switches to a living child only after confirmation and saves the previous life", async ({ page }) => {
+  const life = lifeWithLivingChild();
+  const heir = livingHeirs(life)[0];
+  expect(heir).toBeDefined();
+  await open(page, life);
+  await page.locator('[data-tab="more"]').tap();
+  await page.locator('[data-category="legacy"]').tap();
+  await page.getByTestId("open-living-succession").tap();
+  await page.getByTestId("succession-heir-" + heir.id).tap();
+  expect((await readLife(page)).age).toBe(life.age);
+  await page.getByTestId("succession-confirm").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(new RegExp("^" + heir.age + "(?!\\d)"));
+  await page.reload();
+  await page.getByRole("button", { name: /^Продължи/ }).tap();
+  const saved = deserialize(await page.evaluate(() => localStorage.getItem("bglife.journal.v1")));
+  expect(saved.life.profile.name).toBe(heir.name.bg);
+  expect(saved.life.succession.from.living).toBe(true);
+  expect(saved.album).toEqual([life]);
+});
+
+test("the child profile opens confirmation for that child directly", async ({ page }) => {
+  const life = lifeWithLivingChild();
+  const heir = livingHeirs(life)[0];
+  await open(page, life);
+  await page.locator('[data-tab="people"]').tap();
+  await page.locator(`[data-person="${heir.id}"]`).tap();
+  const action = page.getByTestId("person-switch-to-child");
+  await action.tap();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByText(heir.name.bg, { exact: true })).toBeVisible();
+  await expect(dialog.getByTestId("succession-heir-" + heir.id)).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Затвори", exact: true }).tap();
+  expect((await readLife(page)).age).toBe(life.age);
+  await action.tap();
+  await dialog.getByTestId("succession-confirm").tap();
+  await expect(page.getByTestId("chapter-age")).toHaveText(new RegExp("^" + heir.age + "(?!\\d)"));
+  expect((await readLife(page)).profile.name).toBe(heir.name.bg);
+});
 
 test("the Bulgarian pet offer enrols your named dog and the next birthday confirms the result", async ({ page }) => {
   let life = born(108, "sofia");

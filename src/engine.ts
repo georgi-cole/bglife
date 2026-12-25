@@ -18,6 +18,7 @@ import { isKnownPerson, personCity, personName, storyPeople, type PeopleId } fro
 import { cityChoices, cityEventMemory, getCityEvent, openCityEvent, parseCityEvent, rollCityEvent } from "./cityLife.ts";
 import type { CityEventRoll } from "./cityLifeModel.ts";
 import { birthEntry, retirementEligible, yearlyMoment } from "./lifeEvents.ts";
+import { firstSchoolDay } from "./school.ts";
 import { everydayEvents } from "./everydayEvents.ts";
 import { childhoodMoment, openChildhoodMoment } from "./childhoodEvents.ts";
 import { mortalityCondition, treatHealth } from "./lifeHealth.ts";
@@ -714,7 +715,10 @@ function applyPathAction(s: GameState, id: string, expectedAge: number, criminal
     witnesses: [], cashDelta, statsDelta: statsChange(base.stats, stats),
     ...(result.decision && { decision: { choice: result.label, situation: result.decision.situation } }),
     ...(result.workImpact && { workImpact: result.workImpact }) };
-  return { ...base, path, cash: base.cash + cashDelta, stats, history: [...base.history, memory], commands,
+  const firstDay: Memory[] = id.startsWith("school.enroll.") ? firstSchoolDay(base, path.school).map(event => ({
+    ...memory, id: event.id, title: event.title, text: event.note,
+  })) : [];
+  return { ...base, path, cash: base.cash + cashDelta, stats, history: [...base.history, memory, ...firstDay], commands,
     ...(result.politicalCircle && { politicalCircle: result.politicalCircle }) };
 }
 

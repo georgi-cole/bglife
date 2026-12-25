@@ -15,6 +15,9 @@ import { avatarTreatments, getAvatarStage, getAvatarTreatments } from "./avatar.
 import { LifePortrait } from "./AvatarPortrait.tsx";
 import { Icon, MenuTitle, copy, lifeStatLabels, money, type IconName } from "./ui.tsx";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
+import { SuccessionDialog } from "./LifeEpilogue.tsx";
+import type { PeopleId } from "./peopleIdentity.ts";
+import { livingHeirs, livingSuccessionLabel } from "./succession.ts";
 import { adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, showActivityInDirectory, singleDirectoryAction } from "./activityNavigation.ts";
 import { willStatus } from "./inheritanceActivities.ts";
 import "./more.css";
@@ -63,6 +66,7 @@ type MoreProps = {
   l: Language;
   onActivity: (id: string) => Memory | undefined;
   onGiveUp: () => void;
+  onSwitchHeir: (heir: PeopleId) => void;
   initialCategory?: LifeActivityCategory | null;
   animateEntry?: boolean;
   onJournal?: () => void;
@@ -282,12 +286,14 @@ function ActivityDetails({ option, onChoose, l }: { option: LifeActivityOption; 
   </div>;
 }
 
-export function More({ life, l, onActivity, onGiveUp, initialCategory = null, animateEntry = false, onJournal, onHospital, onAlbum, onPlaces, onNight, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
+export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCategory = null, animateEntry = false, onJournal, onHospital, onAlbum, onPlaces, onNight, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
   const [selected, setSelected] = useState(initialCategory === "adoption" ? "family" : initialCategory);
   const [platform, setPlatform] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(initialCategory === "adoption" ? "adoption" : null);
   const [panel, setPanel] = useState<{ option: LifeActivityOption; feedback?: Memory; message?: string }>();
   const [picker, setPicker] = useState<LifeActivityOption[]>([]);
+  const [choosingHeir, setChoosingHeir] = useState(false);
+  const heirs = selected === "legacy" ? livingHeirs(life) : [];
   const focusHeading = useRef(initialCategory !== null);
   const animateDirectory = useRef(animateEntry);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -449,6 +455,12 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
       </MenuTitle>
     </header>
     {!platform && <CategoryStatus life={life} category={category.id} l={l}/>}
+    {heirs.length > 0 && <button type="button" className="activity-category activity-legacy" aria-haspopup="dialog"
+      data-testid="open-living-succession" onClick={() => setChoosingHeir(true)}>
+      <span className="activity-category-icon"><Icon name="people"/></span>
+      <span className="activity-category-copy"><strong>{livingSuccessionLabel[l]}</strong></span>
+      <Icon name="next" size={16}/>
+    </button>}
     {category.id === "aesthetics" && onAesthetics && <button type="button" className="activity-category" onClick={onAesthetics} data-testid="open-aesthetics">
       <span className="activity-category-icon"><Icon name="sparkle"/></span>
       <span className="activity-category-copy"><strong>{t("Премиум процедури", "Premium treatments")}</strong></span>
@@ -489,6 +501,8 @@ export function More({ life, l, onActivity, onGiveUp, initialCategory = null, an
       })}
     </div> : rows(category, platform ? groups.get(platform) ?? [] : optionsForCategory)}
     {modal}
+    {choosingHeir && heirs.length > 0 && <SuccessionDialog l={l} heirs={heirs} living
+      onClose={() => setChoosingHeir(false)} onContinue={onSwitchHeir} />}
   </section>;
 }
 import { companionDetail } from "./companions.ts";

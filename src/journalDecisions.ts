@@ -1,5 +1,6 @@
 import { cities, inCityBg } from "./cities.ts";
 import { weddingInvitation } from "./contactLives.ts";
+import { personName } from "./peopleIdentity.ts";
 import { getLifeActivityDefinition, lifeActivityOption } from "./lifeActivities.ts";
 import { separationOutcome } from "./separation.ts";
 import { familyDramaPrompt } from "./familyDrama.ts";
@@ -85,6 +86,9 @@ export function familyDecision(life: GameState): JournalDecision | null {
 export function weddingDecision(life: GameState): JournalDecision | null {
   const wedding = weddingInvitation(life);
   if (!wedding) return null;
+  const guestOf = personName(life, wedding.contact);
+  const marriage = life.lifeSystems.contacts?.lives[wedding.contact]?.relationship;
+  const spouse = marriage && personName(life, marriage.partner);
   const options = weddingActivities(wedding.contact).map(definition => {
     const action = lifeActivityOption(life, definition);
     return { option: { id: action.id, label: action.label, effect: {cash: action.cashDelta} },
@@ -95,8 +99,8 @@ export function weddingDecision(life: GameState): JournalDecision | null {
     id: wedding.id, key: [life.seed, life.age, wedding.id].join("-"), kind: "wedding",
     context: cities[wedding.city].name,
     title: { bg: "Покана за сватба", en: "Wedding invitation" },
-    body: { bg: "Поканен си на сватбата " + inCityBg(wedding.city) + ".",
-      en: "You were invited to the wedding in " + cities[wedding.city].name.en + "." },
+    body: { bg: "Покана за сватбата на " + guestOf.bg + (spouse ? " и " + spouse.bg : "") + " " + inCityBg(wedding.city) + ".",
+      en: "You were invited to the wedding of " + guestOf.en + (spouse ? " and " + spouse.en : "") + " in " + cities[wedding.city].name.en + "." },
     options,
   };
 }

@@ -106,6 +106,15 @@
 .people-action-cost, .people-action-cost span { display: flex; align-items: center; gap: .3rem; }
 .people-action-cost { gap: .65rem; color: #ceb6b8; font-size: .68rem; }
 .people-action-copy .people-action-blocked { color: #e8c39b; }
+.people-action-handoff {
+  background: #392d25;
+  border-block: 1px solid #644c37;
+}
+.people-action-handoff:hover:not([aria-disabled="true"]) { background: #4a3828; }
+.people-action-handoff .people-action-icon { background: #4a3828; }
+.people-action-handoff .people-action-icon,
+.people-action-handoff .people-action-copy strong,
+.people-action-handoff > svg { color: #f4ce93; }
 .people-transfers ul { list-style: none; margin: 0; padding: 0; }
 .people-transfers li {
   display: flex;

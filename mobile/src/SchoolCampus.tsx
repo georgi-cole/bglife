@@ -6,7 +6,7 @@ import { techCareerRoute } from "../../src/employment.ts";
 import { pathActionBlock } from "../../src/lifePath.ts";
 import { mark } from "../../src/pathActions.ts";
 import { pathCities, subjects, type Subject } from "../../src/pathCatalog.ts";
-import { gradeName, schoolAdmissionTitle, schoolView, SCHOOL_EFFORT, type SchoolState } from "../../src/school.ts";
+import { gradeName, highSchoolAdmissionDetail, schoolAdmissionTitle, schoolView, SCHOOL_EFFORT, type SchoolState } from "../../src/school.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { GameSheet, SceneArt, SheetOption, SheetText, sheetTones } from "./GameSheet";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
@@ -115,7 +115,8 @@ function Admission({ life, language, onAct, saving, school, view, grade }: Campu
         const status = resultFor(candidate.id);
         const area = city.zones[candidate.zone]?.[language];
         const description = status === "offer" ? t("Има място за записване", "A place is available")
-          : status === "refused" ? t("Няма свободно място", "No place offered")
+          : status === "refused" ? grade === 8 ? t("Балът е под минимума", "Score below the minimum")
+            : t("Няма свободно място", "No place offered")
           : [area, candidate.profile?.[language]].filter(Boolean).join(" · ");
         return <CampusRow key={candidate.id} title={candidate.name[language]} detail={description}
           icon={status === "offer" ? "check" : "career"} tint={status === "offer" ? paint.accent : gold}
@@ -137,10 +138,14 @@ function Admission({ life, language, onAct, saving, school, view, grade }: Campu
       {selected.profile && <SheetText>{selected.profile[language]}</SheetText>}
       {selected.id === "tues" && <SheetText>{techCareerRoute[language]}</SheetText>}
       <SheetText>{result === "offer" ? t("Има свободно място. Потвърди записването, за да започнеш занятия.", "A place is available. Enroll to start classes.")
-        : result === "refused" ? t("Няма свободно място. Можеш да подадеш заявление в друго училище.", "No place was offered. You can apply to another school.")
+        : result === "refused" ? grade === 8
+          ? t("Балът ти е под минимума за тази гимназия. Можеш да кандидатстваш в друго училище.",
+            "Your score is below this school's minimum. You can apply to another school.")
+          : t("Няма свободно място. Можеш да подадеш заявление в друго училище.", "No place was offered. You can apply to another school.")
         : grade === 1 && selected.zone === school.zone ? t("Адресът ти е в района на това училище.", "Your address is in this school’s catchment.")
         : grade === 1 ? t("Приемат извън района при свободни места.", "Pupils from other areas can apply if places are available.")
         : t("За приема се зачитат резултатите от НВО и оценките ти.", "Your national assessment results and grades count towards admission.")}</SheetText>
+      {grade === 8 && <SheetText>{highSchoolAdmissionDetail(life, school, selected)[language]}</SheetText>}
       {selectedAction && <SheetOption label={selectedAction.label[language]} testID={selectedAction.id} tone="jade"
         icon={result === "offer" ? "check" : "pencil"} primary disabled={saving || Boolean(pathActionBlock(life, selectedAction))}
         note={pathActionBlock(life, selectedAction)?.[language]} onPress={() => onAct(selectedAction.id)} />}

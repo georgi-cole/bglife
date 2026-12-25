@@ -211,6 +211,10 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
     }
     case "bank":
       return { title: sections.bank, summary: bank.accountOpen ? { label: savings, value: bank.balance } : undefined,
+        groups: bank.loan || bank.mortgage ? [{ fields: [
+          ...(bank.loan ? [{ label: t("Остатък по личния заем", "Personal loan balance"), value: bank.loan }] : []),
+          ...(bank.mortgage ? [{ label: mortgage, value: bank.mortgage }] : []),
+        ] }] : undefined,
         actions: actions(s, [
           bank.accountOpen ? "bank.deposit" : "bank.open",
           ...(bank.accountOpen ? ["bank.withdraw", "bank.loan"] : []),
@@ -311,6 +315,8 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
       return {
         title, note: moduleText("property", `goods.${page.good}.description`, good.description), condition: good.condition ?? 100,
         summary: { label: priceLabel, value: good.price },
+        groups: !owned ? [{ fields: [{ label: t("Оценка при препродажба днес", "Estimated resale value today"),
+          value: Math.round(good.price * Math.max(.2, good.resale)) }] }] : undefined,
         rows: owned ? [{
           label: t("Виж в притежанията", "View in your belongings"), icon: shopIcons[good.shop], page: assetOwnedPage(page.good),
         }] : undefined,

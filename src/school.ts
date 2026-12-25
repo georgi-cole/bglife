@@ -110,7 +110,8 @@ function finalLabel(s: GameState, school: SchoolState, kind: FinalExam["kind"]):
   if (kind === "bulgarian") return t("Матура по БЕЛ", "Bulgarian matriculation exam");
   return currentSchool(s, school).vocational
     ? t("Държавен изпит за професионална квалификация", "State vocational qualification exam")
-    : t("Втора матура", "Second matriculation exam");
+    : t("Втора матура · " + subjects[finalSubject(s, school)].bg,
+      "Second matriculation exam · " + subjects[finalSubject(s, school)].en);
 }
 
 function formatMarks(title: Text, score: number): Text {
@@ -129,6 +130,13 @@ function highSchoolScore(s: GameState, state: SchoolState, school: School) {
   }
   const mathWeight = school.admission?.focus === "math" ? .55 : school.admission?.focus === "bulgarian" ? .25 : .4;
   return exam.math * mathWeight + exam.bulgarian * (.8 - mathWeight) + gradePoints * .2;
+}
+
+export function highSchoolAdmissionDetail(s: GameState, state: SchoolState, school: School): Text {
+  const score = Math.floor(highSchoolScore(s, state, school));
+  const cutoff = school.admission!.cutoff;
+  return t(`Игрови бал: ${score}/100. Минимум: ${cutoff}/100.`,
+    `Game admission score: ${score}/100. Minimum: ${cutoff}/100.`);
 }
 
 export function schoolView(s: GameState, school: SchoolState, replay = false) {
@@ -177,11 +185,14 @@ export function schoolView(s: GameState, school: SchoolState, replay = false) {
               ? t("Адресът е в района на училището.", "Your address is in the school’s catchment.")
               : t(admitted ? "Имаше свободно място извън района." : "Местата се запълниха с деца от района.",
                 admitted ? "There was a place outside your catchment." : "Places filled with pupils from the catchment."))
-            : t("Игрови бал " + Math.round(score) + "/100.", "Game admission score " + Math.round(score) + "/100.");
+            : highSchoolAdmissionDetail(s, school, candidate);
+          const outcome = admitted ? t("има място.", "place offered.")
+            : grade === 8 ? t("балът е под минимума.", "score below the minimum.")
+            : t("няма място.", "no place.");
           return {
             state: { ...school, enrollment: { ...school.enrollment, [candidate.id]: admitted ? "offer" : "refused" } },
-            note: t(candidate.name.bg + " · " + (admitted ? "има място. " : "няма място. ") + reason.bg,
-              candidate.name.en + " · " + (admitted ? "place offered. " : "no place. ") + reason.en),
+            note: t(candidate.name.bg + " · " + outcome.bg + " " + reason.bg,
+              candidate.name.en + " · " + outcome.en + " " + reason.en),
           };
         },
       });
@@ -262,6 +273,16 @@ export function schoolView(s: GameState, school: SchoolState, replay = false) {
   return { active, actions, subjects: curriculum, admissions };
 }
 
+export function firstSchoolDay(s: GameState, school: SchoolState): PathEvent[] {
+  if (school.grade !== 1 || s.history.some(event => event.id === "first-grade" || event.cityEvent?.id.startsWith("life-first-class-"))) return [];
+  const { name } = currentSchool(s, school);
+  return [{
+    id: "first-grade",
+    title: t("Първи учебен ден", "First day of school"),
+    note: t("Започнах първи клас в " + name.bg + ".", "I started first grade at " + name.en + "."),
+  }];
+}
+
 export function closeSchoolYear(s: GameState, school: SchoolState): { school: SchoolState; events: PathEvent[] } {
   const grade = school.grade;
   if (grade === null || school.left) return { school, events: [] };
@@ -270,12 +291,13 @@ export function closeSchoolYear(s: GameState, school: SchoolState): { school: Sc
   const gradeMarks = Object.values(marks);
   const weak = (Object.keys(marks) as Subject[]).filter(subject => (marks[subject] ?? 0) < 3);
   const report: GradeReport = { grade, marks, average: roundMark(average(gradeMarks)), passed: weak.length === 0 };
-  const events: PathEvent[] = [{
+  const events: PathEvent[] = school.enrolled ? [] : firstSchoolDay(s, school);
+  events.push({
     id: "school-report-" + s.age, title: t("Годишен успех · " + gradeName(grade).bg, "Annual results · " + gradeName(grade).en),
     note: report.passed ? formatMarks(t("Среден успех", "Average grade"), report.average)
       : t("Оставаш в класа. Поправка по " + weak.map(id => subjects[id].bg).join(", ") + ".",
         "You repeat this grade. Resits: " + weak.map(id => subjects[id].en).join(", ") + "."),
-  }];
+  });
   let nvo = !report.passed && school.nvo?.grade === grade ? null : school.nvo;
   if ([4, 7, 10].includes(grade) && report.passed && nvo?.grade !== grade) {
     nvo = nationalExam(s, school);
