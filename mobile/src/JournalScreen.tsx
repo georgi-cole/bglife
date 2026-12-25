@@ -43,10 +43,10 @@ import { vampireFamilyLetter } from "../../src/premiumVampire.ts";
 import { nightStatus } from "../../src/nightLife.ts";
 import { NightRow, useNightActivity } from "./NightLifeScreen";
 import type { PeopleId } from "../../src/peopleIdentity.ts";
-import { continueAsHeir } from "../../src/succession.ts";
+import { continueAsHeir, heirsForSuccession } from "../../src/succession.ts";
 import { openGuidance } from "./guidanceNavigation";
 import { adoptionOfferFor } from "./adoptionOffer";
-import { LifeEpilogue } from "./LifeEpilogue";
+import { LifeEpilogue, SuccessionPicker, successionLabel } from "./LifeEpilogue";
 import { RewardedRestRow } from "./RewardedRestRow";
 import { memorialColor } from "./DeathMemorial";
 
@@ -126,8 +126,7 @@ function YearCard({ life, year, language, current, opportunities, onDecision, on
         {current && <JournalStitch />}
       </> : current && <Text style={styles.current}>{t("Тази година", "This year")}</Text>}
     </View>
-    {featured && renderEntry(featured, -1)}
-    {entries.map((entry, index) => entry === featured ? null : renderEntry(entry, index))}
+    {entries.map(renderEntry)}
     {darkJournal && entries.length === 0 && <Text style={[styles.timelineText, styles.timelineDetail]}>{quietYear(life.seed, year.age)[language]}</Text>}
     {bulletins.length > 0 && <View style={styles.bulletin} testID={"national-news-" + year.age}>
       <View style={styles.bulletinTop}>
@@ -316,9 +315,11 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const life = archived ? session.album[archive] : session.life;
   const years = useMemo(() => life ? journalYears(life) : [], [life]);
   const look = useMemo(() => life ? getLifeAvatarLook(life) : null, [life]);
+  const heirs = useMemo(() => life && !archived ? heirsForSuccession(life) : [], [life, archived]);
   const list = useRef<FlatList<Year>>(null);
   const [explicitPrompt, setExplicitPrompt] = useState<string | null>(null);
   const [readingFinishedLife, setReadingFinishedLife] = useState<GameState | null>(null);
+  const [successionTarget, setSuccessionTarget] = useState<GameState | null>(null);
   const [rewindTarget, setRewindTarget] = useState<GameState | null>(null);
   const [confirmPregnancyEnd, setConfirmPregnancyEnd] = useState(false);
   const [decisionReceipt, setDecisionReceipt] = useState<{ decision: JournalDecision; entry: Memory } | null>(null);
@@ -369,7 +370,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const epilogue = life.finished ? <LifeEpilogue life={life} language={language} saving={saving}
     onJournal={darkJournal ? () => setReadingFinishedLife(life) : undefined}
     onTree={() => navigation.navigate("FamilyTree", { archive })}
-    onContinue={archived ? undefined : id => { void startAsHeir(id); }}
+    hasEligibleHeir={heirs.length > 0}
     onRewind={rewindAge !== undefined ? () => setRewindTarget(life) : undefined}
     onAlbum={archived ? undefined : () => navigation.navigate("Album")} /> : null;
 
@@ -397,7 +398,10 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
       started = next !== current;
       return next;
     }, false);
-    if (saved && started) navigation.replace("Journal");
+    if (saved && started) {
+      setSuccessionTarget(null);
+      navigation.replace("Journal");
+    }
   }
 
   function changeLife(change: (state: GameState) => GameState) {
@@ -536,7 +540,12 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
       {focused && !archived && premiumAction.sheet}
       <SafeAreaView style={showMemorial ? styles.memorialBackground : darkJournal && styles.footerBackground} edges={darkJournal ? ["bottom"] : []}>
         {!archived && (life.finished
-          ? <View style={styles.finishedDock}><JournalButton label={text.newLife} onPress={() => navigation.replace("NewLife")} /></View>
+          ? <View style={styles.finishedDock}>
+            {heirs.length > 0 && <JournalButton label={successionLabel[language]} testID="epilogue-continue-heir"
+              disabled={saving} onPress={() => setSuccessionTarget(life)} />}
+            <JournalButton label={text.newLife} testID="epilogue-new-life" secondary={heirs.length > 0}
+              disabled={saving} onPress={() => navigation.replace("NewLife")} />
+          </View>
           : <JournalDock items={[
             { label: age < 18 ? t("Даскало", "Education") : t("Кариера", "Career"), icon: "career", testID: "open-career",
               disabled: !life.path || age < 7 || confined || court, onPress: () => navigation.navigate("Occupation", { section: "career" }) },
@@ -548,6 +557,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
           ]} />)}
         {darkJournal && !showEpilogue && <JournalStats stats={life.stats} language={language} />}
       </SafeAreaView>
+      {focused && heirs.length > 0 && successionTarget === life && <SuccessionPicker life={life} language={language}
+        heirs={heirs} saving={saving} onClose={() => setSuccessionTarget(null)} onContinue={id => { void startAsHeir(id); }} />}
       {showRewind && <GameSheet title={rewindLabel[language]} icon="rewind" tone="blue" saving={saving}
         closeLabel={text.cancel} onClose={() => setRewindTarget(null)} testID="rewind-sheet">
         <SheetText>{rewindNotice(rewindAge)[language]}</SheetText>
@@ -573,6 +584,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
         outcome={decisionReceipt?.entry}
         onClose={decisionReceipt ? () => setDecisionReceipt(null) : workDecision
           ? (dismissWork ? () => { void resolveDecision(openDecision, dismissWork, false); } : undefined)
+          : openDecision.kind === "wedding" ? () => setExplicitPrompt(null)
           : () => { void changeLife(current => skipDecision(current, openDecision.id, age)); }}
         onChoose={id => { void resolveDecision(openDecision, id, true); }}/>}
     </SafeAreaView>
@@ -662,5 +674,5 @@ const styles = StyleSheet.create({
   disclosureLabel: { ...base.muted, color: journalColor.muted, fontWeight: "700", flex: 1 },
   disclosureMark: { color: journalColor.accent, fontSize: 20, fontWeight: "600", paddingHorizontal: 4 },
   routine: { gap: 8 },
-  finishedDock: { width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 14, paddingVertical: 8 },
+  finishedDock: { width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 14, paddingVertical: 8, gap: 6 },
 });

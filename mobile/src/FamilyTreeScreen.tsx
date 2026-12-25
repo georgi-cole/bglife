@@ -139,7 +139,8 @@ function FamilyChart({ life, language, onPrevious }: FamilyView & { onPrevious?:
   return <>
     <ScrollView contentContainerStyle={styles.scroll}>
       {onPrevious && life.succession && <LifeMenuRow
-        title={life.succession.from.child ? t("Предишно поколение", "Previous generation") : t("Животът, от който наследи", "Life you inherited from")}
+        title={life.succession.from.child || life.succession.from.living
+          ? t("Предишно поколение", "Previous generation") : t("Животът, от който наследи", "Life you inherited from")}
         detail={life.succession.from.name[language]} icon="journal" tone="gold"
         testID="family-previous-generation" onPress={onPrevious} />}
       <View style={styles.chart} testID="family-pedigree">

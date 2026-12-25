@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getEstate, getLifeActivities, type LifeActivityCategory } from "../../src/engine.ts";
+import { livingHeirs, livingSuccessionLabel } from "../../src/succession.ts";
 import { adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, showActivityInDirectory, singleDirectoryAction } from "../../src/activityNavigation.ts";
 import { companionDetail } from "../../src/companions.ts";
 import { adoptionStatus } from "../../src/reproduction.ts";
@@ -19,6 +20,7 @@ import { adoptionOfferFor } from "./adoptionOffer";
 import { willStatus } from "../../src/inheritanceActivities.ts";
 import type { LifeIconName } from "./LifeIcon";
 import { LifeBanner, LifeMenuRow, type LifeTone } from "./LifeMenuRow";
+import { LivingSuccessionPicker } from "./LifeEpilogue";
 import { RewardedRestRow } from "./RewardedRestRow";
 import { ageLabel, base, gameColor as color, labels, lifeName, money, town, translation } from "./ui";
 
@@ -95,10 +97,11 @@ export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Scree
 }
 
 export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<Screens, "Activities">) {
-  const { session: { life }, language } = useGame();
+  const { session: { life }, language, saving } = useGame();
   const activity = useLifeActivity();
   const category = route.params.category === "adoption" ? "family" : route.params.category;
   const [adoptionOpen, setAdoptionOpen] = useState(route.params.category === "adoption");
+  const [choosingHeir, setChoosingHeir] = useState(false);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const allOptions = getLifeActivities(life);
   const showAdoption = category === "family" && canAccessAdoption(life) && !life.finished;
@@ -108,6 +111,8 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
   const rows = groupActivityOptions(options);
   const summary = category === "family" ? marriageSummary(life) : null;
   const duration = category === "family" ? relationshipDuration(life) : null;
+  const heirs = category === "legacy" ? livingHeirs(life) : [];
+
   return <SafeAreaView style={base.page} edges={["bottom"]} testID={"activities-" + category}>
     <ScrollView contentContainerStyle={[base.scroll, styles.directory]}>
       {category === "hospital" ? <HospitalCare {...{ life, language, options }} onOpen={activity.open}
@@ -133,6 +138,8 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
           <Text style={base.muted}>{t("Нетно наследство", "Net estate")} <Text style={styles.estateValue}>{money(getEstate(life).net, language)}</Text></Text>
           <Text style={base.muted}>{t("Завещание", "Will")} <Text style={styles.estateValue}>{willStatus(life)[language]}</Text></Text>
         </View>}
+        {heirs.length > 0 && <LifeMenuRow title={livingSuccessionLabel[language]} tone="gold" icon="people"
+          testID="open-living-succession" disabled={saving} onPress={() => setChoosingHeir(true)} />}
         {activity.result && <Text style={styles.receipt} accessibilityLiveRegion="polite">{activity.result}</Text>}
         {rows.map(row => {
           const first = row[0];
@@ -145,6 +152,8 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
       </>}
     </ScrollView>
     {activity.sheet}
+    {choosingHeir && heirs.length > 0 && <LivingSuccessionPicker heirs={heirs}
+      onClose={() => setChoosingHeir(false)} onSwitched={() => navigation.popTo("Journal")} />}
   </SafeAreaView>;
 }
 

@@ -2,10 +2,10 @@ appId: ${APP_ID}
 ---
 - tapOn:
     id: continue-life
-- scrollUntilVisible:
-    element:
-      id: epilogue-continue-heir
-    direction: DOWN
+- assertVisible:
+    id: epilogue-continue-heir
+- assertVisible:
+    id: epilogue-new-life
 - tapOn:
     id: epilogue-continue-heir
 - assertVisible:

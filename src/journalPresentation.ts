@@ -33,5 +33,7 @@ export function presentJournalYear(yearEntries: readonly Memory[]) {
       priority = rank;
     }
   }
-  return { featured, entries, routine };
+  const schoolMilestone = featured?.id === "first-grade" || featured?.id.startsWith("school.enroll.");
+  const ordered = featured && !schoolMilestone ? [featured, ...entries.filter(entry => entry !== featured)] : entries;
+  return { featured, entries: ordered, routine };
 }

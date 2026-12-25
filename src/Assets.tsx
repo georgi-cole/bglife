@@ -25,19 +25,12 @@ function AssetsRow({ row, l, onOpen, banner }: {
   </button>;
 }
 
-function Transaction({ option, active, direct, l, onOpen, onConfirm }: {
-  option: LifeActivityOption; active: boolean; direct: boolean; l: Language;
+function Transaction({ option, active, l, onOpen, onConfirm }: {
+  option: LifeActivityOption; active: boolean; l: Language;
   onOpen: () => void; onConfirm: () => void;
 }) {
   const value = option.cashDelta;
   const price = value ? signed(value, l) : null;
-  if (direct) return <div className="asset-transaction">
-    {option.blocked && <p className="asset-blocked">{option.blocked[l]}</p>}
-    <button type="button" className="primary-button asset-confirm" data-asset-confirm={option.id}
-      disabled={Boolean(option.blocked)} onClick={onConfirm}>
-      {option.label[l]}<Icon name="next" size={16}/>
-    </button>
-  </div>;
 
   return <div className="asset-transaction">
     <button type="button" className="asset-row" onClick={onOpen} aria-haspopup="dialog">
@@ -142,7 +135,7 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
     </div>}
     {data.banner && <AssetsRow row={data.banner} l={l} onOpen={open} banner/>}
     {Boolean(data.actions?.length) && <div className="asset-list">
-      {data.actions?.map(option => <Transaction key={option.id} option={option} l={l} direct={page.kind === "good" && page.offer}
+        {data.actions?.map(option => <Transaction key={option.id} option={option} l={l}
         active={selected === option.id} onOpen={() => setSelected(selected === option.id ? null : option.id)}
         onConfirm={() => transact(option.id)}/>)}
     </div>}

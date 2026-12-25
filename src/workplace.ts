@@ -97,7 +97,11 @@ function teamActions(place: Workplace, person: Workplace["staff"][number], used:
   });
   if (person.id === "boss") return [
     action("feedback", t("Поискай обратна връзка", "Ask for feedback"), { performance: 5, relationship: 6 },
-      t("Обсъдих с " + first.bg + " какво да подобря в работата си.", "I talked with " + first.en + " about how to improve my work.")),
+      place.track.id === "service"
+        ? t(first.bg + " ме посъветва да казвам на чакащите колко време ще отнеме обслужването и да викам колега, преди да се натрупа опашка.",
+          first.en + " suggested telling customers how long the wait will be and calling a colleague before the queue builds up.")
+        : t(first.bg + " ме посъветва да уточнявам срока в началото и да казвам навреме, ако нещо бави задачата.",
+          first.en + " suggested agreeing on a deadline at the start and speaking up early if anything delays the work.")),
     place.contract.performance >= 72 && person.bond >= 62
       ? action("own-assignment", t("Предложи да водиш задача", "Pitch taking the lead on an assignment"), { performance: 6, relationship: 5, stats: { influence: 2, joy: -1 } },
         t(first.bg + " ми повери задачата. Уточнихме срока и кой от екипа ще помага.",

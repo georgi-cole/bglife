@@ -70,6 +70,13 @@ export function familyChronicle(life: GameState): FamilyChronicleEntry[] {
   for (const [index] of life.lifeSystems.family.childProfiles.entries()) closeFamily.add(`child-${index}` as const);
   const keys = new Set(recorded.map(event => event.id));
   for (const memory of life.history) {
+    if (memory.id.startsWith("loss-")) {
+      const owner = memory.id.slice("loss-".length) as PeopleId;
+      if (closeFamily.has(owner) || (isKin(owner) && isKnownPerson(life, owner))) {
+        entries.push({ id: memory.id, age: memory.age, title: memory.title, text: memory.text, people: [owner] });
+      }
+      continue;
+    }
     const match = /^contact-(relationship|wedding|split|birth)-(.+)$/u.exec(memory.id);
     if (!match) continue;
     const owner = match[2] as PeopleId;

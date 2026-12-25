@@ -98,7 +98,7 @@ const diaryLines: Readonly<Partial<Record<string, Text>>> = {
 const milestoneIds = new Set([
   "birth", "first-grade", "after-seventh", "adulthood", "local-graduation", "centenary", "131st-birthday",
   "life.work", "life.retire", "family.commit", "family.engage", "family.marry", "family.break-up", "family.baby",
-  "child-birth", "family.adopt", "adoption.accept", "adoption-offer", "pets.adopt", "hospital.emergency",
+  "child-birth", "family.adopt", "adoption.accept", "adoption-completed", "adoption-offer", "pets.adopt", "hospital.emergency",
   "bank.mortgage", "asset.home.buy", "asset.home.sell", "insurance.pension",
 ]);
 const milestonePrefixes = [
@@ -168,16 +168,13 @@ export function familyActivityLine(event: Memory, l: Language, life: GameState):
   if (!role || !event.text.bg.includes(" · ") || !event.text.en.includes(" · ")) return;
   const firstName = (lang: Language) => event.text[lang].split(/\s+/u)[0];
   const contact = t(role.bg.toLocaleLowerCase("bg") + " ми " + firstName("bg"), "my " + role.en.toLowerCase() + " " + firstName("en"));
+  if (activity === "family-story") {
+    const anecdote = event.text[l].slice(event.text[l].indexOf(" · ") + 3);
+    return l === "bg" ? "История от " + contact.bg + ": " + anecdote
+      : "A story from " + contact.en + ": " + anecdote;
+  }
   const moment = activityMoment(event, life.seed, true, contact);
   if (moment) return moment[l];
-  if (activity === "family-story") {
-    const city = life.birthCity;
-    const withContact = (/^[сз]/iu.test(contact.bg) ? "със " : "с ") + contact.bg;
-    const quote = l === "bg" ? event.text.bg.match(/„[^“]+“$/u)?.[0] : event.text.en.match(/“[^”]+”$/u)?.[0];
-    const story = l === "bg" ? "Поговорих " + withContact + " за живота " + inCityBg(city) + " преди години."
-      : "I talked with " + contact.en + " about what " + cities[city].name.en + " was like years ago.";
-    return quote ? story + " " + sentence((l === "bg" ? "Остана ми в главата едно " : "I can still hear ") + quote) : story;
-  }
   return personLine(event, l, contact[l]);
 }
 

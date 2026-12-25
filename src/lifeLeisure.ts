@@ -1,8 +1,36 @@
 import type { LifeActivityDefinition } from "./lifeActivities.ts";
-import type { GameState } from "./engine.ts";
+import type { City, GameState } from "./engine.ts";
+import { cities, inCityBg } from "./cities.ts";
 import { relativesOf } from "./birthFamily.ts";
 
 const text = (bg: string, en: string) => ({ bg, en });
+
+const domesticTrip = { id: "local-trip", label: text("Разходка из България", "Trip around Bulgaria"),
+  description: text("Избери град за еднодневна разходка.", "Choose a town for a day trip.") };
+const foreignTrip = { id: "foreign-trip", label: text("Пътуване в чужбина", "Trip abroad"),
+  description: text("Избери дестинация. Цената включва полет и нощувки.", "Choose a destination. The price includes flights and accommodation.") };
+const domesticDestinations: City[] = ["sofia", "plovdiv", "varna", "veliko-tarnovo", "tryavna"];
+const trips: LifeActivityDefinition[] = [
+  ...domesticDestinations.map((city): LifeActivityDefinition => ({
+    id: "holidays.local." + city, category: "holidays", branch: domesticTrip, label: cities[city].name,
+    description: text("Еднодневна разходка и посещение на музей.", "A day trip with time to visit a museum."),
+    result: text("Разходих се " + inCityBg(city) + " и си взех картичка от музея.",
+      "I explored " + cities[city].name.en + " and took home a postcard from the museum."),
+    cost: 6500, stats: { joy: 5, brains: 4 }, visible: s => s.city !== city,
+    requires: s => s.city === city ? text("Избери друг град.", "Choose another town.")
+      : s.usedActions.includes("holidays.local") ? text("Вече пътува тази година.", "You already took this trip this year.") : null,
+  })),
+  ...([["rome", text("Рим", "Rome"), text("Разгледах малките площади и намерих книжарница до пазара.", "I explored the small piazzas and found a bookshop by the market.")],
+    ["lisbon", text("Лисабон", "Lisbon"), text("Качих се на трамвая и слязох при гледката към реката.", "I took the tram up the hill and got off at the river lookout.")],
+    ["tokyo", text("Токио", "Tokyo"), text("Слязох на непозната спирка и намерих малко заведение с меню на стената.", "I got off at an unfamiliar station and found a small restaurant with its menu on the wall.")]] as const)
+    .map(([id, label, scene]): LifeActivityDefinition => ({
+      id: "holidays.abroad." + id, category: "holidays", branch: foreignTrip, label, minAge: 18,
+      description: text("Полет и нощувки.", "Flights and accommodation."),
+      result: text("Пътуване до " + label.bg + ". " + scene.bg, "Trip to " + label.en + ". " + scene.en),
+      cost: 180_000, stats: { joy: 11, brains: 6, health: -2 },
+      requires: s => s.usedActions.includes("holidays.abroad") ? text("Вече пътува тази година.", "You already took this trip this year.") : null,
+    })),
+];
 
 function supportRelative(s: GameState) {
   const available = relativesOf(s).filter(person => !s.deceased[person.id] && s.age + person.ageAtBirth >= 16);
@@ -200,19 +228,20 @@ export const lifeLeisure: LifeActivityDefinition[] = [
     cost: 1_800, stats: { joy: 5, health: 2 }, trust: { friend: 4 },
   },
   {
-    id: "holidays.local", category: "holidays",
+    id: "holidays.local", category: "holidays", replayOnly: true,
     label: text("Разходи се из България", "Take a trip around Bulgaria"),
     description: text("Избери близък град и прекарай деня в разглеждане.", "Pick a nearby town and spend the day exploring."),
     result: text("Разходи се из непознати улици и си набеляза още едно място за следващия път.", "You explored unfamiliar streets and found another place to visit next time."),
     cost: 6_500, stats: { joy: 5, brains: 4 },
   },
   {
-    id: "holidays.abroad", category: "holidays",
+    id: "holidays.abroad", category: "holidays", replayOnly: true,
     label: text("Замини за далечна дестинация", "Visit a faraway destination"),
     description: text("Планирай по-дълго пътуване с полет и нощувки.", "Plan a longer trip with flights and accommodation."),
     result: text("След дългия полет най-сетне излезе на улицата и чу език, който досега познаваше само от записи.", "After the long flight you finally stepped outside and heard a language you had only known from recordings."),
     cost: 180_000, stats: { joy: 11, brains: 6, health: -2 }, minAge: 18,
   },
+  ...trips,
 
   {
     id: "aesthetics.hair", category: "aesthetics",

@@ -102,21 +102,20 @@ export function AssetsScreen({ navigation, route }: NativeStackScreenProps<Scree
       {page.kind !== "funds" && data.rows?.map(row => renderRow(row))}
       {data.banner && renderRow(data.banner, true)}
       {data.actions?.map(option => {
-        const direct = page.kind === "good" && page.offer;
         const expanded = selected === option.id;
         const value = option.cashDelta;
         return <View key={option.id} style={styles.action}>
-          {!direct && <Pressable accessibilityRole="button" accessibilityState={{ expanded, disabled: saving }}
+          <Pressable accessibilityRole="button" accessibilityState={{ expanded, disabled: saving }}
             disabled={saving} onPress={() => setSelected(expanded ? null : option.id)}
             style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
             <Text style={[styles.label, styles.rowText]}>{option.label[language]}</Text>
             {!!value && <Text style={styles.value}>{format(value, true)}</Text>}
             <Text importantForAccessibility="no" accessibilityElementsHidden style={styles.arrow}>{expanded ? "⌄" : "›"}</Text>
-          </Pressable>}
-          {(direct || expanded) && <View style={direct ? styles.action : base.card}>
-            {!direct && <Text style={base.muted}>{option.description[language]}</Text>}
+          </Pressable>
+          {expanded && <View style={base.card}>
+            <Text style={base.muted}>{option.description[language]}</Text>
             {option.blocked && <Text style={styles.loss}>{option.blocked[language]}</Text>}
-            {(direct || !option.blocked) && <Button testID={option.id} label={direct ? option.label[language] : t("Потвърди", "Confirm")}
+            {!option.blocked && <Button testID={option.id} label={t("Потвърди", "Confirm")}
               disabled={saving || Boolean(option.blocked)} onPress={() => { void transact(option.id); }}/>}
           </View>}
         </View>;

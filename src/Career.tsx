@@ -11,7 +11,7 @@ import { maternityPay, maternityStatus, maternityYear, onMaternityLeave } from "
 import { mark, type PathAction } from "./pathActions.ts";
 import { fields, pathCities, pathMoney, subjects, type Subject } from "./pathCatalog.ts";
 import { netMonthly, PATH_POLICY_YEAR, policy } from "./pathPolicy.ts";
-import { gradeName, schoolAdmissionTitle, SCHOOL_EFFORT, schoolView } from "./school.ts";
+import { gradeName, highSchoolAdmissionDetail, schoolAdmissionTitle, SCHOOL_EFFORT, schoolView } from "./school.ts";
 import type { Language } from "./session.ts";
 import { Icon, MenuTitle, copy, money, type IconName } from "./ui.tsx";
 import { allPrograms, findProgram, fundingName, scholarshipAmount, universityCosts, universityCoursework, universityView } from "./university.ts";
@@ -167,10 +167,13 @@ function SchoolCatalog({ track, actions }: { track: TrackProps; actions: Control
         const current = school.enrolled && item.id === school.schoolId;
         const district = zones.length > 1 ? city.zones[item.zone][l] : null;
         return { id: item.id, title: item.name[l], subtitle: [district, item.profile?.[l]].filter(Boolean).join(" · "),
-          details: item.id === "tues" ? <p>{techCareerRoute[l]}</p> : item.vocational ? <p>{fields[item.vocational][l]}</p> : undefined,
+          details: (admissionOpen && grade === 8) || item.id === "tues" || item.vocational ? <>
+            {admissionOpen && grade === 8 && <p>{highSchoolAdmissionDetail(s, school, item)[l]}</p>}
+            {item.id === "tues" ? <p>{techCareerRoute[l]}</p> : item.vocational && <p>{fields[item.vocational][l]}</p>}
+          </> : undefined,
           badge: current ? <span className="career-badge">{t("Твоето училище", "Your school")}</span>
             : admissionOpen && result ? <span className={"career-badge " + (result === "refused" ? "career-badge--closed" : "")}>
-              {result === "offer" ? t("Прием с място", "Place offered") : t("Няма място", "No place")}</span> : undefined,
+              {result === "offer" ? t("Прием с място", "Place offered") : grade === 8 ? t("Балът е под минимума", "Score below the minimum") : t("Няма място", "No place")}</span> : undefined,
           actions: actions.filter(action => action.id === "school.apply." + item.id || action.id === "school.enroll." + item.id),
         };
       })}/>
@@ -296,8 +299,14 @@ function University({ s, l, onAction }: TrackProps) {
   const view = universityView(s, university, school.diploma);
   const active = view.active && describeProgram(view.active);
   const t = (bg: string, en: string) => copy(l, bg, en);
-  const track = { s, l, onAction };
   const [city, setCity] = useState(s.city);
+  const [pendingId, setPendingId] = useState<string | null>(null);
+  const pending = view.actions.find(action => action.id === pendingId);
+  const confirmation = pending?.confirmation?.();
+  const track = { s, l, onAction: (id: string) => {
+    if (view.actions.find(action => action.id === id)?.confirmation) setPendingId(id);
+    else onAction(id);
+  } };
   const fundingFees = universityCosts(university);
   const tuitionShortfall = student && !student.paused ? pathBudget(s, s.path!).tuitionShortfall : 0;
   return <>
@@ -366,6 +375,11 @@ function University({ s, l, onAction }: TrackProps) {
       <h2>{t("Университет", "University")}</h2>
       <p>{t("За кандидатстване ти трябва диплома за средно образование.", "You need a secondary school diploma to apply.")}</p>
     </section>}
+    {pending && confirmation && <ChoiceSheet title={pending.label[l]} closeLabel={t("Отказ", "Cancel")} onClose={() => setPendingId(null)}>
+      <p>{confirmation[l]}</p>
+      <button type="button" className="career-action-row" disabled={Boolean(pathActionBlock(s, pending))}
+        onClick={() => { setPendingId(null); onAction(pending.id); }}>{t("Потвърди", "Confirm")}</button>
+    </ChoiceSheet>}
   </>;
 }
 
@@ -431,7 +445,8 @@ function Vacancies({ s, l, onAction, onEducation, onPlaces }: TrackProps & { onE
               details: <>
                 {qualified && <p>{requirementName(vacancy)[l]}</p>}
                 {matches.length > 0 && <p>{matches.map(match => match[l]).join(" · ")}</p>}
-                {vacancy.termMonths && <Row label={t("Срок на договора", "Contract term")}>{duration(vacancy.termMonths, l)}</Row>}
+                <Row label={t("Срок на договора", "Contract term")}>{vacancy.termMonths ? duration(vacancy.termMonths, l)
+                  : t("Безсрочен", "Permanent")}</Row>
                 <Row label={t("Брутно / месец", "Gross / month")}>{money(gross, l)}</Row>
               </>,
               actions: view.actions.filter(action => action.id.endsWith("." + vacancy.id) || action.id.startsWith("work.interview." + vacancy.id + ".")),

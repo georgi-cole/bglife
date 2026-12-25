@@ -278,7 +278,7 @@ export function applyContentPlayPolicy(initial, policyId, index, progress, { rot
       // Both routes contain men and women: natural,natural,adoption,adoption.
       const adopt = index % 4 >= 2;
       if (adopt && family().stage === 'married') {
-        if (life.lifeSystems.reproduction.adoption?.stage === 'offer') activity('adoption.accept');
+        if (life.lifeSystems.reproduction.adoption?.stage === 'offer') activity('adoption.start-placement');
         else if (!life.lifeSystems.reproduction.adoption) activity('adoption.apply');
       } else if (!adopt && family().partner && family().stage === 'married') {
         activity('people.' + family().partner + '.intimacy.try');

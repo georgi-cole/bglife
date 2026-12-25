@@ -4,6 +4,7 @@ import type { LifeActivityDefinition, LifeSystems } from "./lifeActivities.ts";
 import { isKnownPerson, personAge, personCity, personName, personRelationship, type PeopleId } from "./peopleIdentity.ts";
 
 type Species = "dog" | "cat";
+export const ANNUAL_PET_CARE = 24_000;
 type Program = "unoffered" | "offered" | "enrolled" | "extended";
 export type Companion = { id: number; species: Species; name: Text; age: number; bond: number; program: Program; offeredAt?: number; journeyYears?: number };
 export type Pets = { adopted: boolean; rescued: boolean; bond: number; companions?: Companion[] };
@@ -34,6 +35,11 @@ export function companionState(companions: Companion[]): Pets {
 function newCompanion(life: GameState, id: number, species: Species, age: number, bond: number): Companion {
   const candidates = names[species];
   return { id, species, name: candidates[(life.seed + id) % candidates.length], age, bond, program: "unoffered" };
+}
+
+export function nextCompanionName(life: GameState, species: Species): Text {
+  const id = (life.lifeSystems.pets.companions?.at(-1)?.id ?? 0) + 1;
+  return newCompanion(life, id, species, 1, 0).name;
 }
 
 export function restoreCompanions(life: GameState): Pets {

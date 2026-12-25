@@ -56,7 +56,7 @@ import { setContentHistory } from "./content/runtime.ts";
 import { CONTENT_REFRESH_INTERVAL } from "./content/remoteClient.ts";
 import { contentContextForLife } from "./content/context.ts";
 import { contentModuleSnapshot, subscribeContentModules } from "./content/modules.ts";
-import { continueAsHeir } from "./succession.ts";
+import { continueAsHeir, switchToHeir } from "./succession.ts";
 import { NightActionDialog, NightLifeScreen } from "./NightLifeScreen.tsx";
 import type { NightAct, NightSection } from "./nightLife.ts";
 import { isAwakenedVampire } from "./premiumVampire.ts";
@@ -327,10 +327,10 @@ function App(){
     commit(next,false);
     openJournal(next.life,true);
   }
-  function startHeir(id:PeopleId){
+  function startHeir(id:PeopleId, living=false){
     const current=live.current;
     if(current.life!==s)return;
-    const next=continueAsHeir(current,id);
+    const next=living?switchToHeir(current,id):continueAsHeir(current,id);
     if(next===current)return;
     setReadingFinishedLife(null);
     commit(next,false);
@@ -675,14 +675,15 @@ function App(){
          onPremiumStore={pack=>{setCareerStart("special");setCareerTrack(pack);openStore("game",pack);}} onAction={requestCareerAction}/>:
        tab==="workplace"?<Workplace s={s} l={l} onClose={closeMenu} onCareer={()=>route("career")} initialTrack={workTrack} owned={premiumOwned}
          onPremiumAction={setCareerAction} onAction={requestCareerAction} onNight={nightAvailable?setNightAction:undefined}/>:
-       tab==="people"?<People {...menuProps} s={s} l={l} onFamily={()=>openMore("family","people")} onTree={()=>setDialog("family-tree")} onActivity={openPersonAction} onNight={nightAvailable?setNightAction:undefined}/>:
+       tab==="people"?<People {...menuProps} s={s} l={l} onFamily={()=>openMore("family","people")} onTree={()=>setDialog("family-tree")} onActivity={openPersonAction}
+        onSwitchHeir={id=>startHeir(id,true)} onNight={nightAvailable?setNightAction:undefined}/>:
        tab==="assets"?<Assets life={s} l={l} initialPage={assetStart} onClose={closeMenu} onRentals={()=>{setAssetStart("property");openPremium("rentals");}}
         onAction={id=>act(v=>doLifeActivity(v,id,s.age))} onJournal={entry=>openJournal(live.current.life,true,entry)}/>:
        tab==="places"?<Places back focusJobs={placesFromCareer} onClose={placesFromCareer?()=>route("career","vacancies"):()=>openMore()}
         closeLabel={placesFromCareer?t("Назад към обявите","Back to vacancies"):t("Назад към Още","Back to More")}
         s={s} l={l} onVampire={()=>openPremium("vampire")} onNightAction={nightAvailable?setNightAction:undefined} onHolidays={()=>openMore("holidays","places")} onMove={relocate}/>:
        tab==="more"?<More {...menuProps} key={moreMenu.version} life={s} l={l} initialCategory={moreMenu.category} animateEntry={slideMenu&&moreMenu.category===null}
-        onActivity={id=>act(v=>doLifeActivity(v,id,s.age))} onGiveUp={requestGiveUp} onJournal={()=>openJournal(live.current.life,true)} onHospital={()=>openMore("hospital")} onAlbum={()=>openAlbum(true)} onPlaces={()=>{setPlacesFromCareer(false);route("places");}} onJustice={()=>openJustice("more")}
+        onActivity={id=>act(v=>doLifeActivity(v,id,s.age))} onGiveUp={requestGiveUp} onSwitchHeir={id=>startHeir(id,true)} onJournal={()=>openJournal(live.current.life,true)} onHospital={()=>openMore("hospital")} onAlbum={()=>openAlbum(true)} onPlaces={()=>{setPlacesFromCareer(false);route("places");}} onJustice={()=>openJustice("more")}
         onNight={nightAvailable?()=>openNight():undefined}
         onAesthetics={()=>{setMoreMenu({...moreMenu,category:"aesthetics"});openPremium("aesthetics");}} onCategoryBack={moreMenu.category?backFromCategory:undefined} categoryBackLabel={categoryBackLabel}/>:
        <Album {...albumMenu} s={s} archive={session.album} l={l}/>}
@@ -708,7 +709,7 @@ function App(){
       <p>{actionReview.detail[l]}</p>
     </ChoiceSheet>}
     {pendingDecision&&<DecisionDialog key={pendingDecision.key} decision={pendingDecision} age={s.age} l={l}
-      onClose={()=>act(v=>skipDecision(v,pendingDecision.id,s.age))}
+      onClose={()=>pendingDecision.kind==="wedding"?setCityPrompt(null):act(v=>skipDecision(v,pendingDecision.id,s.age))}
       onChoose={id=>act(v=>pendingDecision.kind==="story"?choose(v,id,s.age):doAction(v,id,s.age))}/>}
     {personAction&&<PersonActionDialog flow={personAction} life={s} l={l} onClose={()=>setPersonAction(null)}
       onChoose={id=>takePersonAction(personAction,id)}/>}

@@ -1,5 +1,5 @@
 import { defaultAvatar, getAvatarName } from "./avatar.ts";
-import { getRelative, relativesOf, type KinId } from "./birthFamily.ts";
+import { relativesOf, type KinId } from "./birthFamily.ts";
 import { encodeSave, getEstate, newProfileLife, type GameState } from "./engine.ts";
 import { inheritanceAmounts, inheritanceRelation } from "./inheritance.ts";
 import { bilingualName, validName } from "./lifeProfile.ts";
@@ -10,8 +10,29 @@ import type { Session } from "./sessionCodec.ts";
 import { applySuccessionOrigin, type SuccessionChild, type SuccessionOrigin, type SuccessionRelative } from "./successionOrigin.ts";
 import { companionsAtHome, restoreCompanions } from "./companions.ts";
 
+export const livingSuccessionLabel = { bg: "Продължи с някое от децата си", en: "Switch to a child" };
+export const childSuccessionLabel = { bg: "Продължи с това дете", en: "Switch to this child" };
+export const livingSuccessionNotice = {
+  bg: "Ще продължиш на сегашната възраст на детето. Този живот ще се запази в албума, а имуществото остава при сегашния герой.",
+  en: "You'll play at the child's current age. This life goes into the album, and the current character keeps their estate.",
+};
+
 function childIds(life: GameState) {
   return life.lifeSystems.family.childProfiles.map((_, index) => `child-${index}` as const);
+}
+
+function successionCandidate(life: GameState, id: PeopleId, amount: number) {
+  const age = personAge(life, id);
+  const name = personName(life, id);
+  if (life.deceased[id] || age === null || age < 0 || age >= MAX_AGE || validName(name.bg) !== name.bg) return [];
+  return [{ id, amount, age, name, gender: personGender(life, id), relation: inheritanceRelation(life, id) }];
+}
+
+export function livingHeirs(life: GameState) {
+  if (life.finished) return [];
+  return childIds(life)
+    .flatMap(id => successionCandidate(life, id, 0))
+    .sort((a, b) => a.age - b.age);
 }
 
 export function heirsForSuccession(life: GameState) {
@@ -27,13 +48,7 @@ export function heirsForSuccession(life: GameState) {
   }) : estate.beneficiaries;
   const amounts = new Map<PeopleId, number>();
   for (const { id, amount } of shares) amounts.set(id, (amounts.get(id) ?? 0) + amount);
-  return [...amounts].flatMap(([id, amount]) => {
-    const age = personAge(life, id);
-    const name = personName(life, id);
-    if (age === null || age < 0 || age >= MAX_AGE || validName(name.bg) !== name.bg) return [];
-    const gender = personGender(life, id);
-    return [{ id, amount, age, name, gender, relation: inheritanceRelation(life, id) }];
-  });
+  return [...amounts].flatMap(([id, amount]) => successionCandidate(life, id, amount));
 }
 
 // Backups retain the previous life in the album. This key links the chart to that exact transcript.
@@ -48,7 +63,7 @@ export function previousGeneration(life: GameState, album: readonly GameState[])
   if (!key) return;
   for (let index = album.length - 1; index >= 0; index--) {
     const past = album[index];
-    if (past.finished && lineageKey(past) === key) return index;
+    if ((life.succession?.from.living ? !past.finished : past.finished) && lineageKey(past) === key) return index;
   }
 }
 
@@ -69,6 +84,10 @@ function rebaseFamily(life: GameState, id: PeopleId, age: number, from: Successi
   const partner = contactPartner && contactRelationship && partnerAge !== null && partnerAge >= 18 && partnerAge <= MAX_AGE
     ? { ...relativeSnapshot(life, contactPartner), age: partnerAge,
       yearsTogether: Math.max(0, Math.min(age - 18, life.age - contactRelationship.since)), married: Boolean(contactRelationship.married) } : undefined;
+  const avatar = life.avatar ?? defaultAvatar;
+  const gender = avatar.presentation ?? "female";
+  const source = { name: from.name, gender, avatar: { ...avatar, presentation: gender }, city: life.city,
+    ageAtBirth: life.age - age, ...(life.death && { death: life.death }) };
   function add(relative: PeopleId, key: KinId, role: SuccessionRelative["role"], household = false, halfSibling?: true) {
     const relativeAge = personAge(life, relative);
     if (relativeAge === null || relativeAge < 0) return;
@@ -83,12 +102,10 @@ function rebaseFamily(life: GameState, id: PeopleId, age: number, from: Successi
   }
   if (isChild(id)) {
     const child = family.childProfiles[childIndex(id)];
-    const avatar = life.avatar ?? defaultAvatar;
-    const gender = avatar.presentation ?? "female";
     const role = gender === "male" ? "father" : "mother";
     const side = gender === "male" ? "paternal" : "maternal";
-    relatives.push({ id: `kin-${role}`, role, gender, name: from.name, avatar: { ...avatar, presentation: gender },
-      ageAtBirth: life.age - age, household: false, bond: child.bond, death: life.death!, city: life.city });
+    relatives.push({ ...source, id: `kin-${role}`, role, bond: child.bond,
+      household: Boolean(from.living && age < 18 && personCity(life, id) === life.city) });
     if (child.otherParent) {
       const parentRole = personGender(life, child.otherParent) === "male" ? "father" : "mother";
       const otherKey = parentRole === role ? `kin-${role === "mother" ? "father" : "mother"}` as const : `kin-${parentRole}` as const;
@@ -107,11 +124,7 @@ function rebaseFamily(life: GameState, id: PeopleId, age: number, from: Successi
   } else if (family.partner === id || family.formerPartners.some(person => person.id === id)) {
     for (const child of childIds(life)) if (family.childProfiles[childIndex(child)].otherParent === id) addChild(child);
     if (family.partner === id) {
-      const avatar = life.avatar ?? defaultAvatar;
-      const gender = avatar.presentation ?? "female";
-      relatives.push({ id: "kin-late-spouse", role: "contact-partner", name: from.name, city: life.city,
-        gender, avatar: { ...avatar, presentation: gender }, ageAtBirth: life.age - age, household: false,
-        bond: family.bond, death: life.death! });
+      relatives.push({ ...source, id: "kin-late-spouse", role: "contact-partner", household: false, bond: family.bond });
     }
   }
   for (const relative of relativesOf(life)) {
@@ -124,10 +137,19 @@ function rebaseFamily(life: GameState, id: PeopleId, age: number, from: Successi
 }
 
 export function continueAsHeir(session: Session, id: PeopleId): Session {
+  return transferLife(session, id, false);
+}
+
+export function switchToHeir(session: Session, id: PeopleId): Session {
+  return transferLife(session, id, true);
+}
+
+function transferLife(session: Session, id: PeopleId, living: boolean): Session {
   const old = session.life;
-  const heir = heirsForSuccession(old).find(candidate => candidate.id === id);
+  const heir = (living ? livingHeirs(old) : heirsForSuccession(old)).find(candidate => candidate.id === id);
   if (!heir) return session;
-  const from = { key: lineageKey(old), name: old.profile ? bilingualName(old.profile.name) : getAvatarName(old.avatar), child: isChild(id) };
+  const from = { key: lineageKey(old), name: old.profile ? bilingualName(old.profile.name) : getAvatarName(old.avatar),
+    child: isChild(id), ...(living && { living: true as const }) };
   const city = personCity(old, id);
   const child = isChild(id) ? old.lifeSystems.family.childProfiles[childIndex(id)] : undefined;
   const birth = child && child.origin !== "adoption" && child.ageAtJoin === 0
@@ -145,8 +167,10 @@ export function continueAsHeir(session: Session, id: PeopleId): Session {
       tenure: employment && employment !== "retired" ? Math.max(0, Math.min(heir.age - 18, old.age - employment.since)) : 0,
       retired };
   }
-  const companions = companionsAtHome(restoreCompanions(old));
-  if (companions.length) origin.companions = companions;
+  if (!living) {
+    const companions = companionsAtHome(restoreCompanions(old));
+    if (companions.length) origin.companions = companions;
+  }
   const seed = (old.seed ^ Math.imul(parseInt(from.key.split("-")[1], 36), 0x9e3779b1)
     ^ Array.from(id).reduce((value, char) => Math.imul(value ^ char.charCodeAt(0), 31), 0)) >>> 0;
   const avatar = personAvatarTraits(old, id);

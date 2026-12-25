@@ -17,7 +17,7 @@ export type SuccessionOrigin = {
   age: number;
   city: City;
   amount: number;
-  from: { key: string; name: Text; child: boolean };
+  from: { key: string; name: Text; child: boolean; living?: true };
   relatives: SuccessionRelative[];
   children: SuccessionChild[];
   companions?: Companion[];
@@ -73,6 +73,7 @@ export function parseSuccessionOrigin(value: unknown): SuccessionOrigin | null {
   if (!record(value) || !integer(value.age, 0, MAX_AGE - 1) || !isCity(value.city)
     || !integer(value.amount, 0, Number.MAX_SAFE_INTEGER)
     || !record(value.from) || !copy(value.from.name) || typeof value.from.child !== "boolean"
+    || ("living" in value.from && (value.from.living !== true || value.amount !== 0 || "companions" in value))
     || typeof value.from.key !== "string" || !/^\d{1,10}-[a-z0-9]{1,14}$/.test(value.from.key)
     || !Array.isArray(value.relatives) || value.relatives.length > 512
     || !Array.isArray(value.children) || value.children.length > 512) return null;
@@ -104,7 +105,8 @@ export function parseSuccessionOrigin(value: unknown): SuccessionOrigin | null {
   const partner = "partner" in value ? partnerAtSuccession(value.partner, value.age) : undefined;
   if (companions === null || career === null || partner === null || (!partner && children.some(child => child.withPartner))) return null;
   return { age: value.age, city: value.city, amount: value.amount,
-    from: { key: value.from.key, name: value.from.name, child: value.from.child }, relatives, children,
+    from: { key: value.from.key, name: value.from.name, child: value.from.child,
+      ...(value.from.living === true && { living: true as const }) }, relatives, children,
     ...(companions && { companions }), ...(career && { career }), ...(partner && { partner }) };
 }
 
@@ -144,10 +146,12 @@ export function applySuccessionOrigin(life: GameState, origin: SuccessionOrigin)
       contacts: { relatives: [], lives },
     },
     history: [{
-      age, city, id: "inheritance-received", kind: "event", witnesses: [], cashDelta: amount,
-      title: t("Наследство", "Inheritance"),
-      text: t("Получих своя дял от наследството на " + from.name.bg + ".",
-        "I received my share of " + from.name.en + "’s estate."),
+      age, city, id: from.living ? "generation-handoff" : "inheritance-received", kind: "event", witnesses: [], cashDelta: amount,
+      title: from.living ? t("Смяна на поколението", "Generation handoff") : t("Наследство", "Inheritance"),
+      text: from.living ? t("Играта продължава с мен, докато " + from.name.bg + " е още сред семейството.",
+        "Play passed to me while " + from.name.en + " was still alive.")
+        : t("Получих своя дял от наследството на " + from.name.bg + ".",
+          "I received my share of " + from.name.en + "'s estate."),
     }, ...(origin.companions ?? []).map((pet): GameState["history"][number] => ({
       age, city, id: "pets-inherited-" + pet.id, kind: "event", witnesses: [], cashDelta: 0,
       title: t(`${pet.name.bg} остава в семейството`, `${pet.name.en} stays in the family`),

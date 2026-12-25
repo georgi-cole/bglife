@@ -6,17 +6,18 @@ import {
   newProfileLife, playYear, startCareerLife,
 } from "../src/engine.ts";
 import { familyTree } from "../src/familyTree.ts";
+import { relativesOf } from "../src/birthFamily.ts";
 import { healthCareStatus } from "../src/lifeHealth.ts";
 import { personAvatarTraits, personName } from "../src/peopleIdentity.ts";
 import { deserialize, serialize } from "../src/sessionCodec.ts";
-import { continueAsHeir, heirsForSuccession, previousGeneration } from "../src/succession.ts";
+import { continueAsHeir, heirsForSuccession, livingHeirs, previousGeneration, switchToHeir } from "../src/succession.ts";
 
-function finishedParent() {
+function playParent(stop = life => life.finished) {
   let life = startCareerLife(newProfileLife({
     seed: 1, city: "sofia", avatar: defaultAvatar, presentation: "female",
     profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null },
   }));
-  for (let turn = 0; turn < 150 && !life.finished; turn++) {
+  for (let turn = 0; turn < 150 && !life.finished && !stop(life); turn++) {
     if (healthCareStatus(life)?.urgent) life = doLifeActivity(life, "hospital.emergency");
     const { naming, notice, pregnancy } = life.lifeSystems.reproduction;
     if (naming) {
@@ -34,9 +35,51 @@ function finishedParent() {
       if (!life.lifeSystems.reproduction.notice) life = playYear(life);
     }
   }
+  return life;
+}
+
+function finishedParent() {
+  const life = playParent();
   assert.ok(life.death);
   return life;
 }
+
+test("a living parent can hand off to a child without a death or estate transfer", () => {
+  const life = playParent(current => current.lifeSystems.family.children > 0 && !current.lifeSystems.reproduction.naming);
+  const session = { life, album: [] };
+  assert.equal(life.finished, false);
+  assert.ok(life.cash > 0);
+  assert.equal(continueAsHeir(session, "child-0"), session);
+  assert.equal(switchToHeir(session, "friend"), session);
+  const heir = livingHeirs(life).find(person => person.id === "child-0");
+  assert.ok(heir);
+  const next = switchToHeir(session, heir.id);
+  assert.equal(next.life.age, heir.age);
+  assert.equal(next.life.profile.name, heir.name.bg);
+  assert.equal(next.life.cash, 0);
+  assert.equal(next.life.deceased["kin-mother"], undefined);
+  assert.equal(next.life.birthFamily.orphan, false);
+  assert.equal(next.life.history[0].id, "generation-handoff");
+  assert.deepEqual(next.album, [life]);
+  const restored = deserialize(serialize(next));
+  assert.deepEqual(restored, next);
+  assert.equal(previousGeneration(restored.life, restored.album), 0);
+  const followingYear = playYear(restored.life);
+  assert.equal(followingYear.age, heir.age + 1);
+  assert.deepEqual(decodeSave(encodeSave(followingYear)), followingYear);
+});
+
+test("the voluntary handoff lists living children and rejects grandchildren", () => {
+  const livingGrandchild = life => relativesOf(life).find(person => person.role === "grandchild" && !life.deceased[person.id]);
+  const life = playParent(current => Boolean(livingGrandchild(current)) && livingHeirs(current).length > 0);
+  const grandchild = livingGrandchild(life);
+  assert.ok(grandchild);
+  const heirs = livingHeirs(life);
+  assert.ok(heirs.length > 0);
+  assert.ok(heirs.every(person => person.id.startsWith("child-") && !life.deceased[person.id]));
+  const session = { life, album: [] };
+  assert.equal(switchToHeir(session, grandchild.id), session);
+});
 
 test("continuing as a child keeps their identity, inheritance, living family and previous generation on reload", () => {
   const life = finishedParent();

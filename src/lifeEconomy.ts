@@ -8,6 +8,7 @@ import { hasLivingChildren } from "./peopleIdentity.ts";
 import { assetValues } from "./lifeAssets.ts";
 import { playerJointShare } from "./maritalFinances.ts";
 import { childCareBudget } from "./separation.ts";
+import { ANNUAL_PET_CARE } from "./companions.ts";
 import { inheritanceAmounts, plannedInheritance } from "./inheritance.ts";
 import type { EstateHeir, LifeActivityDefinition, LifeSystems } from "./lifeActivities.ts";
 
@@ -16,6 +17,7 @@ export { HOME_VALUE } from "./assetCatalog.ts";
 const HOME_DOWN_PAYMENT = 300_000;
 const LOAN_PRINCIPAL = 60_000;
 const LOAN_INSTALLMENT = 23_000;
+const LOAN_RATE = .05;
 const MORTGAGE_INSTALLMENT = 150_000;
 const MORTGAGE_RATE = .027;
 
@@ -112,7 +114,8 @@ export const lifeBank: LifeActivityDefinition[] = [
   {
     id: "bank.loan", category: "bank", minAge: 19,
     label: txt("Вземи личен заем", "Take a personal loan"),
-    description: txt("Получаваш 600 €. Вноските и лихвата влизат в годишния бюджет.", "Receive €600. Instalments and interest go into the annual budget."),
+    description: txt(`Получаваш ${LOAN_PRINCIPAL / 100} €. В края на годината се начислява ${LOAN_RATE * 100}% лихва върху остатъка и се плаща вноска до ${LOAN_INSTALLMENT / 100} € според наличните средства.`,
+      `Receive €${LOAN_PRINCIPAL / 100}. At year-end, ${LOAN_RATE * 100}% interest is added to the balance and up to €${LOAN_INSTALLMENT / 100} is repaid if funds are available.`),
     result: txt("Получи 600 € срещу годишни вноски. Остатъкът по заема е в „Банка“.", "You received €600 in exchange for annual repayments. The remaining loan appears in Bank."),
     requires: s => accountRequired(s) ?? (!hasSteadyIncome(s)
       ? txt("Нужна е работа със заплата.", "You need a salaried job.")
@@ -193,10 +196,10 @@ export function settleFinances(s: GameState, baseNet: number) {
   const { adopted, rescued } = s.lifeSystems.pets;
   const { family } = s.lifeSystems;
   const child = s.lifespanStart === null ? { care: family.children * 84_000, support: 0, contribution: 0 } : childCareBudget(s);
-  const careDue = (Number(adopted) + Number(rescued)) * 24_000 + child.care - child.contribution;
+  const careDue = (Number(adopted) + Number(rescued)) * ANNUAL_PET_CARE + child.care - child.contribution;
   const supportDue = child.support + (s.lifeSystems.familyDrama?.supportArrears ?? 0);
   const settlement = s.lifeSystems.familyDrama?.settlementDue ?? 0;
-  const loan = bank.loan + Math.ceil(bank.loan * 0.05);
+  const loan = bank.loan + Math.ceil(bank.loan * LOAN_RATE);
   const { withInterest: mortgage, due: mortgageDue } = mortgageYear(s);
   const loanDue = Math.min(LOAN_INSTALLMENT, loan);
 

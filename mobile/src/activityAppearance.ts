@@ -72,6 +72,7 @@ const subjects: Readonly<Record<string, Appearance>> = {
   "adoption.apply": { icon: "pencil", tone: "gold" },
   "adoption.apply-resources": { icon: "pencil", tone: "gold" },
   "adoption.accept": { icon: "home", tone: "jade" },
+  "adoption.start-placement": { icon: "home", tone: "jade" },
   "adoption.decline": { icon: "agenda", tone: "blue" },
   "adoption.withdraw": { icon: "close", tone: "coral" },
 };

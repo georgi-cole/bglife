@@ -269,6 +269,7 @@ export function currentJobActions(s: GameState, work: EmploymentState): PathActi
         const increase = gross - current.gross;
         return { state: { ...work, job: { ...current, gross,
           performance: accepted ? current.performance - 10 : current.performance } },
+          ...(accepted && { workImpact: { performance: -10 } }),
           note: increase > 0 ? t("Договори +" + pathAmount(increase, "bg") + " брутно на месец. Новата заплата е "
             + pathAmount(gross, "bg") + " брутно (" + pathAmount(netMonthly(gross), "bg") + " нетно).",
           "You negotiated +" + pathAmount(increase, "en") + " gross per month. Your new monthly pay is "
@@ -386,7 +387,7 @@ export function workView(s: GameState, work: EmploymentState, replay = false) {
         note: t("Отказа предложението за „" + job.title.bg + "“.", "You declined the offer for " + job.title.en + ".") }),
     });
   }
-  return { actions, vacancies };
+  return { actions, vacancies: vacancies.filter(job => current?.job !== job.id) };
 }
 
 export function pensionRequirements(s: GameState, work: EmploymentState) {
