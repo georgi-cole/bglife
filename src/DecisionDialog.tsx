@@ -12,7 +12,8 @@ export function DecisionDialog({ decision, age, l, onClose, onChoose }: {
   const local = decision.kind === "city" || decision.kind === "childhood";
   const work = decision.kind === "work";
   const testId = work ? "work-decision" : "decision-dialog";
-  const skipLabel = work ? copy(l, "Пропусни", "Skip") : copy(l, "Пропусни събитието", "Skip event");
+  const skipLabel = decision.kind === "wedding" ? copy(l, "Затвори", "Close")
+    : work ? copy(l, "Пропусни", "Skip") : copy(l, "Пропусни събитието", "Skip event");
 
   useLayoutEffect(() => {
     const panel = dialog.current;
