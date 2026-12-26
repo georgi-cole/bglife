@@ -831,7 +831,7 @@ function adoptionFixture(age) {
     seed: 117, city: "sofia", presentation: "female", avatar: defaultAvatar,
     profile: { name: "Яна Иванова", talent: "none", vip: true, wealthy: true, disposition: null },
   }));
-  for (let year = 0; year < age; year++) life = advance(life);
+  for (let year = 0; year < age; year++) life = playYear(life);
   expect(life.age).toBe(age);
   return life;
 }
