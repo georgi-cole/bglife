@@ -1,7 +1,8 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { decodeSave, doPathAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doPathAction, encodeSave, newLife, startCareerLife } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { cityIds } from "../src/cities.ts";
 import { findJob, jobMatch, workView } from "../src/employment.ts";
 import { emptyJustice } from "../src/justiceState.ts";
@@ -10,8 +11,10 @@ import { pathAmount, pathRoll } from "../src/pathActions.ts";
 import { yearGuidance } from "../src/lifeGuidance.ts";
 import { pathCities } from "../src/pathCatalog.ts";
 import { pathReview } from "../src/pathReview.ts";
-import { getWorkDecision, workplaceView } from "../src/workplace.ts";
-import { workTrack } from "../src/workplaceContent.ts";
+import { drawWorkEvent, getWorkDecision, workplaceView } from "../src/workplace.ts";
+import { workTrack, workTrackIds } from "../src/workplaceContent.ts";
+import { additionalWorkScenarios } from "../src/workplaceSituations.ts";
+import { positionScenarios } from "../src/workplace/positionScenarios.ts";
 
 function act(life, id) {
   const next = doPathAction(life, id);
@@ -82,6 +85,109 @@ test("workplace tasks and prompts follow the type of job, including shift-based 
   warehouse = playYear(warehouse);
   assert.equal(workplaceView(warehouse), null);
   assert.equal(getWorkDecision(warehouse), null);
+});
+
+test("each profession has distinct workplace situations with valid saved IDs", () => {
+  const ids = new Set();
+  for (const track of workTrackIds) {
+    assert.ok(additionalWorkScenarios[track].length >= 2, track);
+    for (const situation of additionalWorkScenarios[track]) {
+      assert.match(situation.id, /^[a-z-]{3,40}$/);
+      assert.ok(!ids.has(situation.id), situation.id);
+      ids.add(situation.id);
+    }
+  }
+  const resolved = new Set();
+  for (const city of cityIds) for (const vacancy of pathCities[city].jobs) {
+    const position = positionScenarios(vacancy.id);
+    if (vacancy.id === "sofia-support") continue;
+    assert.ok(position.length >= 2, vacancy.id);
+    for (const situation of position) resolved.add(situation);
+  }
+  assert.ok(resolved.size >= 100);
+  for (const situation of resolved) {
+    assert.match(situation.id, /^[a-z-]{3,40}$/);
+    assert.ok(!ids.has(situation.id), situation.id);
+    ids.add(situation.id);
+  }
+});
+
+test("customer support uses new cases before repeats and retains old generic decisions on replay", () => {
+  let life = newLife(4, null, "sofia");
+  while (life.age < 19) {
+    const next = playYear(life);
+    assert.equal(next.age, life.age + 1);
+    life = next;
+  }
+  life = startCareerLife(life);
+  for (const id of ["work.prepare", "work.apply.sofia-support", "work.interview.sofia-support.learn", "work.accept.sofia-support"]) {
+    life = act(life, id);
+  }
+  const expected = new Set(["service-callback", ...additionalWorkScenarios.service.map(item => item.id)]);
+  const seen = new Map();
+  let latest = 0;
+  let repeated = false;
+  for (let year = 0; year < 65 && !life.finished && !repeated; year++) {
+    const decision = getWorkDecision(life);
+    if (decision) {
+      const { id } = life.path.work.job.workplace.event;
+      assert.ok(life.age - latest >= 2);
+      latest = life.age;
+      if (id === "long-service-direction" || id === "long-service-legacy") {
+        life = act(life, decision.dismiss);
+        life = playYear(life);
+        continue;
+      }
+      assert.ok(expected.has(id), id);
+      if (!seen.size) {
+        const save = JSON.parse(encodeSave(life));
+        save.commands.at(-1).workEvent = "cover-shift";
+        const old = decodeSave(JSON.stringify(save));
+        assert.match(getWorkDecision(old).key, /\.cover-shift$/);
+        const paid = act(old, getWorkDecision(old).choices[0].id);
+        assert.equal(paid.cash - old.cash, 6000);
+        assert.deepEqual(decodeSave(encodeSave(paid)), paid);
+      }
+      if (seen.has(id)) {
+        assert.equal(seen.size, expected.size);
+        assert.ok(life.age - seen.get(id) >= 12);
+        repeated = true;
+      }
+      seen.set(id, life.age);
+      const needsTenure = additionalWorkScenarios.service.find(item => item.id === id)?.minTenure ?? 0;
+      assert.ok(life.path.work.job.tenure >= needsTenure, id);
+      life = act(life, decision.choices[0].id);
+    }
+    life = playYear(act(life, workplaceView(life).tasks[0].id));
+  }
+  assert.deepEqual(new Set(seen.keys()), expected);
+  assert.ok(repeated, JSON.stringify({ age: life.age, death: life.death, pending: life.sceneId, care: life.lifeSystems.medicalIssue, seen: [...seen] }));
+  assert.deepEqual(decodeSave(encodeSave(life)), life);
+});
+
+test("switching jobs does not reset the gap between workplace decisions", () => {
+  const { life } = nextDecision(employed("sofia-shop"));
+  const { path } = life;
+  const changed = { ...life, age: life.age + 1, path: { ...path, work: { ...path.work,
+    job: { ...path.work.job, job: "sofia-cafe", tenure: 48, workplace: undefined },
+  } } };
+  assert.equal(drawWorkEvent(changed), undefined);
+  const eligible = drawWorkEvent({ ...changed, commands: changed.commands.slice(0, -1) });
+  assert.ok(positionScenarios("sofia-cafe").some(situation => situation.id === eligible));
+});
+
+test("a short contract opens a position-specific case and older hires replay without one", () => {
+  const life = employed("sofia-warehouse");
+  const decision = getWorkDecision(life);
+  const record = life.commands.at(-1);
+  assert.equal(record.kind, "path");
+  assert.ok(positionScenarios("sofia-warehouse").some(item => item.id === record.workEvent));
+  assert.ok(decision.key.endsWith(record.workEvent));
+  assert.deepEqual(decodeSave(encodeSave(life)), life);
+  assert.deepEqual(decodeSave(encodeSave(act(life, decision.choices[0].id))), act(life, decision.choices[0].id));
+  const old = JSON.parse(encodeSave(life));
+  delete old.commands.at(-1).workEvent;
+  assert.equal(getWorkDecision(decodeSave(JSON.stringify(old))), null);
 });
 
 test("coworker actions respond to familiarity and coffee can repeat without stacking the first bonus", () => {
@@ -164,9 +270,9 @@ test("a recent criminal record blocks selected contracts without invalidating ol
 
 test("a work decision writes one replayable outcome with context, choice and effects", () => {
   const { life, decision } = nextDecision(employed("sofia-shop"));
-  assert.equal(decision.title.bg, "Опашка до входа");
+  assert.ok(positionScenarios("sofia-shop").some(item => item.title.bg === decision.title.bg));
   assert.deepEqual(decodeSave(encodeSave(life)), life);
-  const chosen = decision.choices[0];
+  const chosen = decision.choices[1];
   const oldPerformance = life.path.work.job.performance;
   const next = act(life, chosen.id);
   assert.equal(next.history.length, life.history.length + 1);
@@ -177,7 +283,7 @@ test("a work decision writes one replayable outcome with context, choice and eff
   assert.ok(record.workImpact.relationship.delta > 0);
   assert.equal(getWorkDecision(next), null);
   assert.equal(doPathAction(next, chosen.id), next);
-  assert.equal(doPathAction(next, decision.choices[1].id), next);
+  assert.equal(doPathAction(next, decision.choices[0].id), next);
   assert.deepEqual(decodeSave(encodeSave(next)), next);
 });
 

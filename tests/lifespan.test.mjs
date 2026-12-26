@@ -3,7 +3,8 @@ import test from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
 import { cities, cityIds } from "../src/cities.ts";
 import { annualBudget, choose, decodeSave, doAction, doLifeActivity, encodeSave, getChoices, getPersonActivities,
-  newChapterLife, newLife, playYear } from "../src/engine.ts";
+  newChapterLife, newLife } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { annualMortality, districtHazardFactor, nationalMortality, PLAYER_MORTALITY_FACTOR } from "../src/mortality.ts";
 import { districtLifeExpectancy } from "../src/mortalityData.ts";
 import { deserialize, serialize } from "../src/session.ts";

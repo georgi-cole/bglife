@@ -1,7 +1,8 @@
 import { pathToFileURL } from "node:url";
 import { defaultAvatar } from "../src/avatar.ts";
-import { doJusticeAction, doPathAction, doPremiumAction, hasPendingStoryDecision, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { doJusticeAction, doLifeActivity, doPathAction, doPremiumAction, hasPendingStoryDecision, newLife, playYear, startCareerLife } from "../src/engine.ts";
 import { hasCourtDecision, justiceRestriction } from "../src/justiceState.ts";
+import { healthCareCase } from "../src/lifeHealth.ts";
 import { politicalOfficeDecision } from "../src/politicalOffice.ts";
 import { premiumAgenda, premiumView } from "../src/premiumGameplay.ts";
 
@@ -356,6 +357,7 @@ function runLife(pack, definition, profile, report) {
     report.actionsApplied += actions;
     if (!actions) report.activityFreeYears++;
     report.years++;
+    if (healthCareCase(life)?.severity === "urgent") life = doLifeActivity(life, "hospital.emergency");
     const next = playYear(life);
     if (next === life || next.age !== life.age + 1 && !next.finished) {
       report.calendarStops++;

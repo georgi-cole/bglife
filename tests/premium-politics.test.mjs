@@ -1,7 +1,8 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
-import { decodeSave, doPremiumAction, encodeSave, newLife, newProfileLife, playYear, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doPremiumAction, encodeSave, newLife, newProfileLife, startCareerLife } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { pathRoll } from "../src/pathActions.ts";
 import { closeEmploymentYear, employmentIncome, workView } from "../src/employment.ts";
 import { politicalEmploymentBlock } from "../src/politicalOffice.ts";

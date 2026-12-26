@@ -15,13 +15,13 @@ export type WorkEffect = {
 
 type Task = WorkEffect & { label: Text; outcome: Text };
 type ScenarioChoice = Task & { id: string };
-export type WorkScenario = { id: string; title: Text; situation: Text; choices: ScenarioChoice[] };
+export type WorkScenario = { id: string; title: Text; situation: Text; choices: ScenarioChoice[]; minTenure?: number };
 type Track = { boss: Text; colleague: Text; tasks: [Task, Task]; scenario: WorkScenario };
 
-const task = (label: Text, outcome: Text, effect: WorkEffect): Task => ({ label, outcome, ...effect });
+export const task = (label: Text, outcome: Text, effect: WorkEffect): Task => ({ label, outcome, ...effect });
 
-function scenario(id: string, title: Text, situation: Text, choices: [Task, Task]): WorkScenario {
-  return { id, title, situation, choices: choices.map((choice, i) => ({ ...choice, id: i === 0 ? "first" : "second" })) };
+export function scenario(id: string, title: Text, situation: Text, choices: [Task, Task], minTenure?: number): WorkScenario {
+  return { id, title, situation, choices: choices.map((choice, i) => ({ ...choice, id: i === 0 ? "first" : "second" })), minTenure };
 }
 
 const workTracks = {

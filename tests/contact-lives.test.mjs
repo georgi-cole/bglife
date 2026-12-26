@@ -7,8 +7,9 @@ import { contactDetails } from "../src/contactLives.ts";
 import { contactNewsCopy } from "../src/contactNewsCopy.ts";
 import {
   choose, decodeSave, doAction, doLifeActivity, encodeSave, getActions, getChoices, getPersonActivities, hasPendingStoryDecision,
-  newProfileLife, playYear, skipDecision, startCareerLife,
+  newProfileLife, skipDecision, startCareerLife,
 } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { weddingDecision } from "../src/journalDecisions.ts";
 import { familyChronicle, familyTree } from "../src/familyTree.ts";
 import { personAge, personCity, personName } from "../src/peopleIdentity.ts";

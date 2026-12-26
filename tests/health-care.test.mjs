@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  decodeSave, doLifeActivity, encodeSave, getLifeActivities, newLife, playYear, startCareerLife,
+  advance,  decodeSave, doLifeActivity, encodeSave, getLifeActivities, newLife, playYear, startCareerLife,
 } from "../src/engine.ts";
 import { healthCareActivities } from "../src/lifeCare.ts";
 import { healthCareStatus } from "../src/lifeHealth.ts";
@@ -59,12 +59,17 @@ test("a delayed chronic case can become urgent and returns for follow-up after s
   const emergency = playYear(playYear(symptoms));
   assert.equal(emergency.lifeSystems.medicalIssue, "urgent");
   assert.equal(conditionOf(emergency).since, symptoms.age);
+  assert.equal(playYear(playYear(emergency)), emergency);
+  assert.equal(advance(emergency), emergency);
   assert.equal(doLifeActivity(emergency, "hospital.clinic"), emergency);
+  const inDebt = { ...emergency, cash: -1_000 };
+  assert.equal(doLifeActivity(inDebt, "hospital.emergency").lifeSystems.medicalIssue, "routine");
   const stable = doCare(emergency, "hospital.emergency");
   assert.equal(stable.lifeSystems.medicalIssue, "routine");
   assert.equal(conditionOf(stable).id, "pressure");
   assert.equal(conditionOf(stable).care.stage, "plan");
   assert.equal(doLifeActivity(stable, "hospital.emergency"), stable);
+  assert.equal(playYear(stable).age, stable.age + 1);
   const monitored = doCare(stable, "hospital.treatment");
   assert.equal(conditionOf(monitored).care.due, monitored.age + 3);
   assert.equal(monitored.lifeSystems.medicalIssue, null);
@@ -165,4 +170,14 @@ test("a recorded legacy hospital visit retains the old outcome, with new care av
   assert.equal(conditionOf(historical).managedUntil, 45);
   assert.equal(historical.commands.at(-1).care, undefined);
   assert.equal(conditionOf(playYear(historical)).care.stage, "managed");
+});
+
+test("saved birthdays that already skipped an emergency still replay", () => {
+  const save = JSON.parse(encodeSave(start(10)));
+  save.commands = Array.from({ length: 44 }, (_, age) => ({ kind: "year", age }));
+  const life = decodeSave(JSON.stringify(save));
+  assert.equal(life.age, 44);
+  assert.equal(healthCareStatus(life).urgent, true);
+  assert.equal(playYear(life), life);
+  assert.equal(playYear(doCare(life, "hospital.emergency")).age, 45);
 });

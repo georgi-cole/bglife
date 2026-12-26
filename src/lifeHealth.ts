@@ -79,7 +79,8 @@ export function healthCareStatus(s: GameState): { title: Text; detail: Text; att
   const profile = careProfile(condition);
   if (urgent) return { urgent, attention: true,
     title: t("Спешен случай в играта", "In-game emergency"),
-    detail: t("В „Болница“ можеш да се обадиш на 112.", "Call 112 from Hospital to get emergency care.") };
+    detail: t("Обади се на 112 от „Болница“, за да продължиш към следващата година.",
+      "Call 112 from Hospital before advancing to the next year.") };
   if (stage === "symptoms") return { urgent, attention: true, title: profile.symptoms, detail: careProviderLabel[profile.provider] };
   if (stage === "plan") return { urgent, attention: true, title: name, detail: profile.treatment };
   if (stage === "review") return { urgent, attention: true, title: name,

@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   annualBudget, decodeSave, doAction, doJusticeAction, doLifeActivity, doPathAction,
-  encodeSave, newLife, playYear, startCareerLife,
+  encodeSave, newLife, startCareerLife,
 } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { justiceView } from "../src/justice.ts";
 import { inCustody, recentConviction } from "../src/justiceState.ts";
 import { healthCareActivities } from "../src/lifeCare.ts";
@@ -55,7 +56,7 @@ test("a lie changes the chosen relationship while crime and contact selections o
 });
 
 test("an investigation can reopen two years later and keeps the victim and case on reload", () => {
-  let offence = apply(atAge(3, 19), "offence.murder:friend");
+  let offence = apply(atAge(46, 19), "offence.murder:friend");
   assert.equal(offence.deceased.friend.cause, "homicide");
   assert.equal(offence.justice.case.stage, "investigation");
   for (let step = 0; step < 2 && offence.lifeSystems.medicalIssue; step++) offence = doLifeActivity(offence, healthCareActivities(offence)[0].id);
@@ -141,7 +142,7 @@ test("a reported guard bribe goes to court, adds to the remaining term, and ordi
 });
 
 test("a minor can receive a diversion measure or enter juvenile detention without advancing school", () => {
-  const life = atAge(3, 14);
+  const life = atAge(14, 14);
   const diversion = apply(life, "offence.shoplift", "defense", "counsel.appointed", "trial", "accept");
   assert.equal(diversion.history.at(-1).title.en, "Juvenile diversion");
   assert.equal(diversion.justice.custody, null);

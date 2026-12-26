@@ -7,8 +7,9 @@ import { cityLifeData } from "../src/cityLifeData/index.ts";
 import { cityDecision } from "../src/journalDecisions.ts";
 import {
   decodeSave, doAction, encodeSave, getCityOpportunity, newLife, newProfileLife,
-  playYear, skipDecision, startCareerLife,
+  skipDecision, startCareerLife,
 } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 
 function advanceTo(life, age) {
   while (life.age < age) {

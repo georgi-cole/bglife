@@ -52,7 +52,7 @@ export type PoliticalProgress = {
 export type SpecialProgress = {
   fame: number; channel: Channel | null; actor: ActorProgress; sport: SportProgress; politics: PoliticalProgress;
   independentGross: number; careerReceipts: number;
-  decision?: { kind: SpecialCareerId; age: number; alternative: boolean; handled?: true };
+  decision?: { kind: SpecialCareerId; age: number; alternative: boolean; scenario?: string; handled?: true };
 };
 
 export function initialSpecialProgress(): SpecialProgress {
