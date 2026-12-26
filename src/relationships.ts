@@ -215,10 +215,12 @@ export function relationshipActivities(contact: ContactId): LifeActivityDefiniti
     return {
       id, category: "family", contact, minAge: 18,
       label: gesture.label, description: gesture.description, result: gesture.result, repeatable: gesture.repeatable,
-      visible: s => {
-        const { partner, bond, relationship } = s.lifeSystems.family;
+      visible: (s, replaying) => {
+        const { partner, bond, relationship, stage } = s.lifeSystems.family;
         if (!familyPlayEnabled(s) || s.age < 18 || partner !== contact || (personAge(s, contact) ?? 0) < 18 || bond < gesture.bond) return false;
-        const kissed = relationship?.firstKissAt != null;
+        const established = stage === "married"
+          || (contact === "match-0" && s.succession?.partner !== undefined && relationship?.startedAt === s.succession.age - s.succession.partner.yearsTogether);
+        const kissed = relationship?.firstKissAt != null || (established && (!replaying || gesture.id === "kiss"));
         return gesture.id === "first-kiss" ? !kissed : gesture.id !== "kiss" || kissed;
       },
       resolve: s => {

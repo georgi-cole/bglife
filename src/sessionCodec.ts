@@ -4,6 +4,7 @@ import { startFamilyEvents } from "./reproduction.ts";
 import { startFamilyDrama } from "./familyDrama.ts";
 import { startPregnancyPlay } from "./pregnancyTimeline.ts";
 import { startPoliticalOversight } from "./politicalOffice.ts";
+import { reconcileSuccession } from "./succession.ts";
 
 export type Session = { life: GameState; album: GameState[]; vip?: LifeSlots };
 export type Language = "bg" | "en";
@@ -44,7 +45,10 @@ export function deserialize(raw: string | null): Session | null {
     if (!life || !album.every((entry: GameState | null) => entry !== null)) return null;
     const vip = value.version === 2 ? decodeSlots(value.vip) : undefined;
     if (vip === null) return null;
-    return { life: startPoliticalOversight(startFamilyDrama(startPregnancyPlay(startFamilyEvents(continueLife(life))))), album, ...(vip && { vip }) };
+    return reconcileSuccession({
+      life: startPoliticalOversight(startFamilyDrama(startPregnancyPlay(startFamilyEvents(continueLife(life))))),
+      album, ...(vip && { vip }),
+    });
   } catch { return null; }
 }
 

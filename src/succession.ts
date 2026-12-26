@@ -9,6 +9,7 @@ import { createLifeInSlot } from "./premiumLives.ts";
 import type { Session } from "./sessionCodec.ts";
 import { applySuccessionOrigin, type SuccessionChild, type SuccessionOrigin, type SuccessionRelative } from "./successionOrigin.ts";
 import { companionsAtHome, restoreCompanions } from "./companions.ts";
+import { applySuccessionAward, homeFromEstate, previousParentId, restoreHeirSavings, startingHeirSavings } from "./successionEstate.ts";
 
 export const livingSuccessionLabel = { bg: "Продължи с някое от децата си", en: "Switch to a child" };
 export const childSuccessionLabel = { bg: "Продължи с това дете", en: "Switch to this child" };
@@ -37,6 +38,10 @@ export function livingHeirs(life: GameState) {
 
 export function heirsForSuccession(life: GameState) {
   if (!life.finished || !life.death) return [];
+  return estateShares(life).flatMap(({ id, amount }) => successionCandidate(life, id, amount));
+}
+
+export function estateShares(life: GameState) {
   const { family } = life.lifeSystems;
   const estate = getEstate(life);
   const livingChildren = childIds(life).filter(id => !life.deceased[id]);
@@ -48,7 +53,7 @@ export function heirsForSuccession(life: GameState) {
   }) : estate.beneficiaries;
   const amounts = new Map<PeopleId, number>();
   for (const { id, amount } of shares) amounts.set(id, (amounts.get(id) ?? 0) + amount);
-  return [...amounts].flatMap(([id, amount]) => successionCandidate(life, id, amount));
+  return [...amounts].map(([id, amount]) => ({ id, amount }));
 }
 
 // Backups retain the previous life in the album. This key links the chart to that exact transcript.
@@ -65,6 +70,43 @@ export function previousGeneration(life: GameState, album: readonly GameState[])
     const past = album[index];
     if ((life.succession?.from.living ? !past.finished : past.finished) && lineageKey(past) === key) return index;
   }
+}
+
+export function reconcileSuccession(session: Session): Session {
+  const life = restoreHeirSavings(session.life);
+  const updated = life === session.life ? session : { ...session, life };
+  return settlePreviousParentEstate(updated);
+}
+
+function settlePreviousParentEstate(session: Session): Session {
+  const { life } = session;
+  const parentId = previousParentId(life);
+  if (!parentId || !life.deceased[parentId] || life.finished
+    || life.commands.some(command => command.kind === "succession-estate")) return session;
+  const index = previousGeneration(life, session.album);
+  if (index === undefined) return session;
+  const parent = session.album[index];
+  const siblings = new Set(life.succession?.relatives.filter(relative => relative.role === "sibling").map(relative => relative.id));
+  const heirId = life.succession?.from.heir ?? childIds(parent).find(id => !siblings.has(`kin-sibling-${id}`)
+    && personName(parent, id).bg === life.profile?.name
+    && personAge(parent, id) === life.succession?.age);
+  if (!heirId) return session;
+  const deceased = { ...parent.deceased };
+  for (const id of childIds(parent)) {
+    const death = life.deceased[`kin-sibling-${id}`];
+    if (death) deceased[id] = death;
+  }
+  const otherParentId = parent.lifeSystems.family.childProfiles[childIndex(heirId)]?.otherParent;
+  const otherParent = life.succession?.relatives.find(relative => relative.id !== parentId
+    && (relative.role === "mother" || relative.role === "father"));
+  if (otherParentId && otherParent && life.deceased[otherParent.id]) deceased[otherParentId] = life.deceased[otherParent.id];
+  const estate = { ...parent, deceased };
+  const share = estateShares(estate).find(beneficiary => beneficiary.id === heirId)?.amount ?? 0;
+  if (share <= 0) return session;
+  const { homeValue } = getEstate(estate);
+  const home = homeFromEstate(estate, life, share, homeValue);
+  const next = applySuccessionAward(life, { cash: share - (home ? homeValue : 0), ...(home && { home }) });
+  return next === life ? session : { ...session, life: next };
 }
 
 function relativeSnapshot(life: GameState, id: PeopleId) {
@@ -148,8 +190,8 @@ function transferLife(session: Session, id: PeopleId, living: boolean): Session 
   const old = session.life;
   const heir = (living ? livingHeirs(old) : heirsForSuccession(old)).find(candidate => candidate.id === id);
   if (!heir) return session;
-  const from = { key: lineageKey(old), name: old.profile ? bilingualName(old.profile.name) : getAvatarName(old.avatar),
-    child: isChild(id), ...(living && { living: true as const }) };
+  const from: SuccessionOrigin["from"] = { key: lineageKey(old), name: old.profile ? bilingualName(old.profile.name) : getAvatarName(old.avatar),
+    child: isChild(id), ...(living && isChild(id) && { living: true as const, heir: id }) };
   const city = personCity(old, id);
   const child = isChild(id) ? old.lifeSystems.family.childProfiles[childIndex(id)] : undefined;
   const birth = child && child.origin !== "adoption" && child.ageAtJoin === 0
@@ -161,11 +203,11 @@ function transferLife(session: Session, id: PeopleId, living: boolean): Session 
   const contact = old.lifeSystems.contacts?.lives[id];
   if (contact?.education || contact?.work) {
     const retired = contact.work === "retired";
-    const employment = retired ? contact.retiredFrom : contact.work || undefined;
+    const employment = contact.work === "retired" ? contact.retiredFrom : contact.work;
+    const tenure = employment ? Math.max(0, Math.min(heir.age - 18, old.age - employment.since)) : 0;
     origin.career = { ...(contact.education && { education: contact.education }),
-      ...(employment && employment !== "retired" && { job: employment.job }),
-      tenure: employment && employment !== "retired" ? Math.max(0, Math.min(heir.age - 18, old.age - employment.since)) : 0,
-      retired };
+      ...(employment && { job: employment.job }), tenure, retired,
+      ...(contact.serviceYears !== undefined && { serviceYears: Math.max(tenure, contact.serviceYears) }) };
   }
   if (!living) {
     const companions = companionsAtHome(restoreCompanions(old));
@@ -178,5 +220,6 @@ function transferLife(session: Session, id: PeopleId, living: boolean): Session 
     seed, city: birth?.city ?? city, avatar, presentation: heir.gender,
     profile: { name: heir.name.bg, talent: "none", disposition: null, vip: false, wealthy: false },
   });
+  origin.savings = startingHeirSavings({ ...life, avatar, succession: origin });
   return createLifeInSlot(session, applySuccessionOrigin({ ...life, avatar }, origin));
 }

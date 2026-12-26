@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { defaultAvatar } from "../src/avatar.ts";
 import {
-  decodeSave, doLifeActivity, doPregnancyAction, encodeSave, getEstate, getLifeActivities, nameNewborns,
+  decodeSave, doLifeActivity, doPregnancyAction, encodeSave, getEstate, getLifeActivities, getPersonActivities, nameNewborns,
   newProfileLife, playYear, startCareerLife,
 } from "../src/engine.ts";
 import { familyTree } from "../src/familyTree.ts";
@@ -10,7 +10,7 @@ import { relativesOf } from "../src/birthFamily.ts";
 import { healthCareStatus } from "../src/lifeHealth.ts";
 import { personAvatarTraits, personName } from "../src/peopleIdentity.ts";
 import { deserialize, serialize } from "../src/sessionCodec.ts";
-import { continueAsHeir, heirsForSuccession, livingHeirs, previousGeneration, switchToHeir } from "../src/succession.ts";
+import { continueAsHeir, heirsForSuccession, livingHeirs, previousGeneration, reconcileSuccession, switchToHeir } from "../src/succession.ts";
 
 function playParent(stop = life => life.finished) {
   let life = startCareerLife(newProfileLife({
@@ -91,7 +91,7 @@ test("continuing as a child keeps their identity, inheritance, living family and
   const continued = continueAsHeir(session, heir.id);
   assert.equal(continued.life.profile.name, heir.name.bg);
   assert.equal(continued.life.age, heir.age);
-  assert.equal(continued.life.cash, heir.amount);
+  assert.equal(continued.life.cash, heir.amount + (continued.life.succession.savings ?? 0));
   assert.deepEqual(continued.life.avatar, personAvatarTraits(life, heir.id));
   assert.deepEqual(continued.album, [life]);
   assert.equal(previousGeneration(continued.life, continued.album), 0);
@@ -181,4 +181,71 @@ test("a grandchild can represent a deceased parent and appear in the succession 
   assert.equal(heir?.relation.bg, "Внучка");
   assert.ok(heir.amount > 0);
   assert.equal(choices.reduce((total, person) => total + person.amount, 0), getEstate(withGrandchild).net);
+});
+
+test("an adult handoff preserves years of work, personal savings and an existing marriage", () => {
+  function employedSpouse(life) {
+    return livingHeirs(life).find(candidate => {
+      const contact = life.lifeSystems.contacts?.lives[candidate.id];
+      return contact?.work && contact.work !== "retired" && contact.relationship?.married;
+    });
+  }
+  const parent = playParent(life => Boolean(employedSpouse(life)));
+  const heir = employedSpouse(parent);
+  assert.ok(heir);
+  const next = switchToHeir({ life: parent, album: [] }, heir.id);
+  const work = next.life.path.work;
+  assert.ok(work.job);
+  assert.ok(work.insuredMonths > 0);
+  assert.ok(work.incomeTotal > 0);
+  assert.ok(next.life.cash > 0);
+  assert.equal(next.life.history[0].cashDelta, 0);
+  assert.equal(next.life.history[1].id, "handoff-savings");
+  assert.equal(next.life.lifeSystems.family.stage, "married");
+  const spouse = next.life.lifeSystems.family.partner;
+  const gestures = getPersonActivities(next.life, spouse);
+  assert.ok(gestures.some(action => action.id === `people.${spouse}.kiss`));
+  assert.ok(!gestures.some(action => action.id === `people.${spouse}.first-kiss`));
+  assert.deepEqual(deserialize(serialize(next)), next);
+  const old = JSON.parse(encodeSave(next.life));
+  delete old.succession.savings;
+  const legacy = { ...next, life: decodeSave(JSON.stringify(old)) };
+  assert.equal(legacy.life.cash, 0);
+  const restored = deserialize(serialize(legacy));
+  assert.equal(restored.life.cash, next.life.cash);
+  assert.equal(restored.life.commands.at(-1).kind, "handoff-savings");
+  assert.deepEqual(deserialize(serialize(restored)), restored);
+});
+
+test("the former player's death pays the heir once and can transfer the parent's home", () => {
+  const base = playParent(life => life.age === 58);
+  const parent = {
+    ...base,
+    cash: 40_000_000,
+    lifeSystems: { ...base.lifeSystems,
+      bank: { ...base.lifeSystems.bank, ownsHome: true, homeCity: base.city, mortgage: 0 },
+      assets: { ...base.lifeSystems.assets, home: { paid: 3_600_000, purchasedAt: 48, listing: "studio" } },
+    },
+  };
+  const heir = livingHeirs(parent)[0];
+  const transferred = switchToHeir({ life: parent, album: [] }, heir.id);
+  assert.equal(transferred.life.lifeSystems.bank.ownsHome, false);
+  assert.strictEqual(reconcileSuccession(transferred), transferred);
+  let life = transferred.life;
+  for (let turn = 0; turn < 125 && !life.finished && !life.deceased["kin-mother"]; turn++) {
+    if (healthCareStatus(life)?.urgent) life = doLifeActivity(life, "hospital.emergency");
+    const { notice, naming } = life.lifeSystems.reproduction;
+    if (notice) life = doPregnancyAction(life, notice.kind === "test" ? "pregnancy-test" : "pregnancy-read");
+    else if (naming) life = nameNewborns(life, naming.newborns.map((_, index) => ["Ива", "Ана", "Мария"][index]), naming.surnames[0]);
+    else life = playYear(life);
+  }
+  assert.ok(life.deceased["kin-mother"]);
+  assert.ok(!life.finished);
+  const paid = reconcileSuccession({ ...transferred, life });
+  assert.equal(paid.life.history.at(-1).id, "parent-estate");
+  assert.ok(paid.life.cash > life.cash);
+  assert.equal(paid.life.lifeSystems.bank.homeCity, parent.city);
+  assert.equal(paid.life.lifeSystems.assets.home.listing, "studio");
+  assert.deepEqual(decodeSave(encodeSave(paid.life)), paid.life);
+  assert.strictEqual(reconcileSuccession(paid), paid);
 });
