@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8c2333907217125e219a213f92a9a0aa5d3c1afb
+          ref: 909355c23e7e6f120bb8273d50a74095a6f8fd1a
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -42,7 +42,9 @@ jobs:
           cache: npm
           cache-dependency-path: mobile/package-lock.json
       - name: Verify the release source
-        run: test "$(git rev-parse HEAD)" = 8c2333907217125e219a213f92a9a0aa5d3c1afb
+        run: |
+          test "$(git rev-parse HEAD)" = 909355c23e7e6f120bb8273d50a74095a6f8fd1a
+          git show --no-patch --format='%H %s' HEAD
       - run: npm ci
       - run: npm run typecheck
       - name: Configure the iPhone archive
@@ -90,7 +92,7 @@ jobs:
           "$plistbuddy" -c 'Print :CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName' "$plist"
           printf '## BgLife iPhone archive validated\n\nBuild %s from %s.\n' \
             "$IOS_BUILD_NUMBER" "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
-      - name: Sign and upload the App Store candidate
+      - name: Sign and upload the TestFlight build
         env:
           IOS_DISTRIBUTION_P12_BASE64: ${{ secrets.IOS_DISTRIBUTION_P12_BASE64 }}
           IOS_DISTRIBUTION_P12_PASSWORD: ${{ secrets.IOS_DISTRIBUTION_P12_PASSWORD }}
@@ -179,9 +181,9 @@ jobs:
             -exportPath "$RUNNER_TEMP/BgLifeTestFlight" -exportOptionsPlist "$signing/export.plist" \
             -authenticationKeyPath "$api_key" -authenticationKeyID "$ASC_API_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_API_ISSUER_ID"
-          printf '\nApple accepted the App Store candidate upload.\n' >> "$GITHUB_STEP_SUMMARY"
+          printf '\nApple accepted the TestFlight upload.\n' >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Verify Build Processing in App Store Connect
+      - name: Verify build availability for internal TestFlight
         timeout-minutes: 20
         env:
           ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
@@ -202,95 +204,79 @@ jobs:
               + encode({ iss: env.ASC_API_ISSUER_ID, iat: now, exp: now + 300, aud: 'appstoreconnect-v1' });
             return input + '.' + sign('sha256', Buffer.from(input), { key, dsaEncoding: 'ieee-p1363' }).toString('base64url');
           }
-          async function read(path, filters) {
+
+          async function request(path, filters = {}, body) {
             const url = new URL('https://api.appstoreconnect.apple.com/v1/' + path);
             url.search = new URLSearchParams(filters);
-            const response = await fetch(url, {
-              headers: { Authorization: 'Bearer ' + token() },
-              signal: AbortSignal.timeout(12000),
-            });
-            if ([429, 500, 502, 503, 504].includes(response.status)) return null;
-            if (!response.ok) throw new Error('App Store Connect HTTP ' + response.status + ' on ' + path.split('/')[0]);
-            return response.json();
+            let response;
+            try {
+              response = await fetch(url, {
+                method: body ? 'POST' : 'GET',
+                headers: { Authorization: 'Bearer ' + token(), 'Content-Type': 'application/json' },
+                body: body && JSON.stringify(body),
+                signal: AbortSignal.timeout(12000),
+              });
+            } catch (error) {
+              if (body) throw error;
+              return null;
+            }
+            if (!body && [429, 500, 502, 503, 504].includes(response.status)) return null;
+            if (!response.ok) throw new Error('App Store Connect HTTP ' + response.status + ' on ' + path);
+            return response.status === 204 ? null : response.json();
           }
+
           let app;
-          let releaseBuild;
+          let lastProcessing;
+          let lastInternal;
+          let checkedGroups = false;
           const deadline = Date.now() + 18 * 60 * 1000;
           while (Date.now() < deadline) {
             if (!app) {
-              const result = await read('apps', { 'filter[bundleId]': env.IOS_BUNDLE_ID });
-              app = result?.data?.[0]?.id;
-              if (result && !app) throw new Error('BgLife app record is unavailable to the release key.');
+              const apps = await request('apps', { 'filter[bundleId]': env.IOS_BUNDLE_ID });
+              app = apps?.data?.find(item => item.attributes.bundleId === env.IOS_BUNDLE_ID);
+              if (apps && app?.id !== '6840066412') throw new Error('The expected Bulgarity app record was not found.');
             }
-            const builds = app && await read('builds', { 'filter[app]': app, 'filter[version]': env.IOS_BUILD_NUMBER });
-            const build = builds?.data?.find(item => item.attributes.version === env.IOS_BUILD_NUMBER);
-            const state = build?.attributes?.processingState ?? 'not yet listed';
-            console.log('TestFlight build ' + env.IOS_BUILD_NUMBER + ' processing state: ' + state);
-            if (state === 'VALID') {
-              releaseBuild = build;
-              try {
-                const detail = await read('builds/' + build.id + '/buildBetaDetail', {});
-                const internal = detail?.data?.attributes?.internalBuildState;
-                if (internal) console.log('TestFlight internal build state: ' + internal);
-                const related = await read('builds/' + build.id + '/betaGroups', {});
-                if (related?.data) console.log('Assigned internal testing groups: ' + related.data.filter(group => group.attributes.isInternalGroup).length);
-              } catch {
-                console.log('Internal group status was not available from the release key.');
+            const result = app && await request('builds', { 'filter[app]': app.id, 'filter[version]': env.IOS_BUILD_NUMBER });
+            const build = result?.data?.find(item => item.attributes.version === env.IOS_BUILD_NUMBER);
+            const processing = build?.attributes.processingState ?? 'not yet listed';
+            if (processing !== lastProcessing) {
+              console.log('TestFlight build ' + env.IOS_BUILD_NUMBER + ' processing state: ' + processing);
+              lastProcessing = processing;
+            }
+            if (processing === 'FAILED' || processing === 'INVALID') throw new Error('Apple ended processing in state ' + processing + '.');
+            if (processing === 'VALID') {
+              const detail = await request('builds/' + build.id + '/buildBetaDetail');
+              const internal = detail?.data?.attributes?.internalBuildState;
+              if (internal && internal !== lastInternal) {
+                console.log('TestFlight internal build state: ' + internal);
+                lastInternal = internal;
               }
-              appendFileSync(env.GITHUB_STEP_SUMMARY, '\nApp Store Connect confirmed build ' + env.IOS_BUILD_NUMBER + ' processed successfully.\n');
-              break;
+              if (internal === 'IN_BETA_TESTING') {
+                try {
+                  const groups = await request('apps/' + app.id + '/betaGroups', { limit: '100' });
+                  const autoGroups = groups?.data?.filter(group => group.attributes.isInternalGroup && group.attributes.hasAccessToAllBuilds);
+                  if (autoGroups) console.log('Internal groups with automatic access: ' + autoGroups.length);
+                } catch {
+                  console.log('The release key cannot list internal groups. The build is in internal testing.');
+                }
+                appendFileSync(env.GITHUB_STEP_SUMMARY, 'Build ' + env.IOS_BUILD_NUMBER + ' from 909355c is available in internal TestFlight.\n');
+                process.exit(0);
+              }
+              if (internal === 'READY_FOR_BETA_TESTING' && !checkedGroups) {
+                const groups = await request('apps/' + app.id + '/betaGroups', { limit: '100' });
+                if (groups) {
+                  const internal = groups.data.filter(group => group.attributes.isInternalGroup);
+                  if (internal.length !== 1 || groups.links?.next) throw new Error('Could not identify one existing internal TestFlight group.');
+                  const [group] = internal;
+                  if (!group.attributes.hasAccessToAllBuilds) {
+                    await request('betaGroups/' + group.id + '/relationships/builds', {}, { data: [{ type: 'builds', id: build.id }] });
+                    console.log('Assigned the build to the existing internal group.');
+                  }
+                  checkedGroups = true;
+                }
+              }
             }
-            if (state === 'FAILED' || state === 'INVALID') throw new Error('Apple processing ended in state ' + state);
-            await setTimeout(30000);
+            await setTimeout(25000);
           }
-          if (!releaseBuild) throw new Error('Apple has not marked the uploaded build valid yet.');
-          const appId = '6840066412';
-          const submissionId = '47c992e3-7dba-48ed-994c-7246e7da3ed0';
-          const review = await read('reviewSubmissions/' + submissionId, {
-            include: 'app,appStoreVersionForReview,items',
-            'fields[reviewSubmissions]': 'state,platform,app,appStoreVersionForReview,items',
-            'fields[appStoreVersions]': 'platform,versionString',
-            'fields[reviewSubmissionItems]': 'appStoreVersion,state',
-          });
-          const submission = review?.data;
-          const appVersionId = submission?.relationships?.appStoreVersionForReview?.data?.id;
-          const appVersion = review?.included?.find(item => item.type === 'appStoreVersions' && item.id === appVersionId);
-          if (app !== appId || submission?.relationships?.app?.data?.id !== appId
-            || submission?.attributes?.platform !== 'IOS' || appVersion?.attributes?.versionString !== '0.1.0'
-            || !appVersionId || !releaseBuild) throw new Error('Production review target or build could not be verified.');
-          async function patch(path, data) {
-            const response = await fetch('https://api.appstoreconnect.apple.com/v1/' + path, {
-              method: 'PATCH',
-              headers: { Authorization: 'Bearer ' + token(), 'Content-Type': 'application/json' },
-              body: JSON.stringify({ data }),
-              signal: AbortSignal.timeout(20000),
-            });
-            if (!response.ok) {
-              const problem = await response.json().catch(() => null);
-              throw new Error('App Store Connect HTTP ' + response.status + ' on ' + path.split('/')[0]
-                + ' (' + (problem?.errors?.[0]?.code ?? 'unknown') + ')');
-            }
-            return response.status === 204 ? null : response.json();
-          }
-          const buildLink = 'appStoreVersions/' + appVersionId + '/relationships/build';
-          const currentBuild = await read(buildLink, {});
-          if (!['WAITING_FOR_REVIEW', 'IN_REVIEW'].includes(submission.attributes.state)) {
-            if (!['UNRESOLVED_ISSUES', 'READY_FOR_REVIEW'].includes(submission.attributes.state))
-              throw new Error('Existing App Review submission is in state ' + submission.attributes.state + '.');
-            if (currentBuild?.data?.id !== releaseBuild.id) {
-              await patch(buildLink, { type: 'builds', id: releaseBuild.id });
-            }
-            const attached = await read(buildLink, {});
-            if (attached?.data?.id !== releaseBuild.id) throw new Error('New build could not be verified on the App Store version.');
-            await patch('reviewSubmissions/' + submissionId, {
-              type: 'reviewSubmissions', id: submissionId, attributes: { submitted: true },
-            });
-          }
-          const confirmed = await read('reviewSubmissions/' + submissionId, { 'fields[reviewSubmissions]': 'state' });
-          const linked = await read(buildLink, {});
-          const state = confirmed?.data?.attributes?.state;
-          if (!['WAITING_FOR_REVIEW', 'IN_REVIEW'].includes(state) || linked?.data?.id !== releaseBuild.id)
-            throw new Error('Could not confirm App Review submission for build ' + env.IOS_BUILD_NUMBER + '. State: ' + state);
-          console.log('Bulgarity 0.1.0 (' + env.IOS_BUILD_NUMBER + ') App Review state: ' + state);
-          appendFileSync(env.GITHUB_STEP_SUMMARY, '\nBulgarity 0.1.0 (' + env.IOS_BUILD_NUMBER + ') submitted to App Review: ' + state + '.\n');
+          throw new Error('Internal TestFlight availability was not confirmed. Processing: ' + lastProcessing + '. Internal: ' + lastInternal + '.');
           NODE
