@@ -15,6 +15,7 @@ export type ContactLife = {
   education?: "school" | "secondary" | "university" | "higher";
   work?: { job: JobId; since: number } | "retired";
   retiredFrom?: { job: JobId; since: number };
+  serviceYears?: number;
   relationship?: { partner: KinId; since: number; married?: true };
 };
 
@@ -190,7 +191,11 @@ export function advanceContactLives(s: GameState, rules: ContactRules = 1): Game
     if (age === null || age < 7) continue;
     const relative = isKin(id) ? getRelative(s, id) : undefined;
     const before = world.lives[id];
-    const life = before ?? initialLife(s, id, age);
+    let life = before ?? initialLife(s, id, age);
+    if (before?.work && before.work !== "retired" && age > 18) {
+      life = { ...before, serviceYears: Math.min(age - 18,
+        Math.max((before.serviceYears ?? 0) + 1, s.age - before.work.since)) };
+    }
     world.lives[id] = life;
     if (youngerSibling && parents?.[0] === id) continue;
 

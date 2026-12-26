@@ -1,3 +1,4 @@
+import { reconcileSuccession } from "./succession.ts";
 import { backupFilename, gameName } from "./brand.ts";
 import { PremiumAgendaScreen } from "./PremiumAgendaScreen.tsx";
 import React,{useCallback,useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from "react";
@@ -156,6 +157,7 @@ function App(){
     ? journalPrompt(s,cityPrompt) : {workDecision:null,decision:null,explicit:false};
   const dialogTitle=dialog==="profile"?t("Профил","Profile"):dialog==="family-tree"?t("Родословно дърво","Family tree"):dialog==="settings"?t("Настройки","Settings"):dialog==="give-up"?t("Приключване на живота","End this life"):dialog==="pregnancy-end"?t("Прекъсване на бременността","End the pregnancy"):dialog==="rewind"?rewindLabel[l]:t("Нов живот","New life");
   function commit(next:Session,sound?:GameCue|false){
+    next=reconcileSuccession(next);
     const previous=live.current.life;
     if(next.life!==previous){
       actionableLife.current=sound===false ? null : next.life;
@@ -673,7 +675,7 @@ function App(){
        showMemorial?<LifeEpilogue life={s} l={l} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")}
          onTree={()=>setDialog("family-tree")} onJournal={readFinishedJournal} onContinue={startHeir}
          onRewind={rewindAge!==undefined?requestRewind:undefined}/>:
-       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onChildhoodDecision={()=>setCityPrompt(childhoodDecision(s)?.key??null)} onFamilyDecision={()=>setCityPrompt(familyDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMemorial={()=>setReadingFinishedLife(null)} onFamilyLetter={id=>openPremium("vampire","game",id)} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onCareer={()=>route("career")} onJustice={()=>openJustice()} onGuidance={openGuidance}
+       tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onChildhoodDecision={()=>setCityPrompt(childhoodDecision(s)?.key??null)} onFamilyDecision={()=>setCityPrompt(familyDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMemorial={()=>setReadingFinishedLife(null)} onFamilyLetter={id=>openPremium("vampire","game",id)} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onPregnancyPlan={choice=>pregnancyAction(choice===0?"pregnancy-plan-first":"pregnancy-plan-second")} onCareer={()=>route("career")} onJustice={()=>openJustice()} onGuidance={openGuidance}
          premiumOwned={premiumOwned} onOpenCareer={openCareerPack}
          onNight={nightAvailable?openNight:undefined} onNightAction={setNightAction}/>:
        tab==="career"?<Career key={(careerStart??"")+":"+(careerTrack??"")} initialPanel={careerStart} initialTrack={careerTrack} s={s} l={l} onClose={closeMenu}

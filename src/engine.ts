@@ -6,7 +6,7 @@ import { applyNewbornNames, familyPlayEnabled, settleReproductionYear, updateRep
 import { partnerAccountsYear, payPropertySettlement } from "./maritalFinances.ts";
 import { advanceFamilyDrama, familyDramaPrompt, startFamilyDrama } from "./familyDrama.ts";
 import { backgroundPregnancy, isIntimacyAction } from "./lifeReproduction.ts";
-import { advancePregnancy, dismissPregnancyNotice, resolvePregnancyCheck, startPregnancyPlay, terminatePregnancy } from "./pregnancyTimeline.ts";
+import { advancePregnancy, dismissPregnancyNotice, planPregnancyStage, resolvePregnancyCheck, startPregnancyPlay, terminatePregnancy } from "./pregnancyTimeline.ts";
 import { markAnniversaries, trackRelationship } from "./relationships.ts";
 import { markMaternityYear, maternityPay, onMaternityLeave, returnFromMaternity } from "./maternity.ts";
 import { cities, inCityBg, isCity, type City } from "./cities.ts";
@@ -31,6 +31,7 @@ import { advancePoliticalCircle, type PoliticalCircle } from "./politicalConnect
 import { advancePoliticalOversight, choosePoliticalOfficeDecision, politicalOfficeDecision, startPoliticalOversight, type PoliticalOfficeState } from "./politicalOffice.ts";
 import { isAwakenedVampire, vampireDeath, vampireDeathText, vampireYearImpact } from "./premiumVampire.ts";
 import { deathCauses, MAX_AGE, rollDeath, type Death } from "./mortality.ts";
+import { applySuccessionAward, parseSuccessionAward, restoreHeirSavings, type SuccessionAward } from "./successionEstate.ts";
 import { applySuccessionOrigin, parseSuccessionOrigin, type SuccessionOrigin } from "./successionOrigin.ts";
 import { actions, hasPendingStoryDecision, scenes } from "./story.ts";
 import { canTakeSponsoredRest, sponsoredRest } from "./rewardedRest.ts";
@@ -102,6 +103,8 @@ const pregnancyActions = {
   "pregnancy-read": dismissPregnancyNotice,
   "pregnancy-turn": advancePregnancy,
   "pregnancy-end": terminatePregnancy,
+  "pregnancy-plan-first": (life: GameState) => planPregnancyStage(life, 0),
+  "pregnancy-plan-second": (life: GameState) => planPregnancyStage(life, 1),
 };
 export type PregnancyAction = keyof typeof pregnancyActions;
 type LifeActionRules = { care?: 1; encounter?: 1 };
@@ -111,6 +114,8 @@ export type Command =
   | { age: number; kind: "path"; id: string; criminalReview?: 1; workEvent?: string; specialEvent?: string }
   | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; specialEvent?: string | null; contactLives?: ContactRules; childhood?: 1; contentEvent?: ResolvedContentEvent | null; care?: 1; nightLife?: 1; companionCare?: 1 }
   | { age: number; kind: "end" | "maternity-return" | PregnancyAction }
+  | { age: number; kind: "succession-estate"; award: SuccessionAward }
+  | { age: number; kind: "handoff-savings" }
   | { age: number; kind: "premium"; rules: PremiumRules; pack: PremiumProduct; id: string; input?: string }
   | { age: number; kind: "name-children"; names: string[]; surname: SurnameSource }
   | { age: number; kind: "justice"; rules: 1; id: string };
@@ -660,7 +665,7 @@ function applyLifeActivity(s: GameState, id: string, expectedAge: number, replay
   // Old journals may contain meetings recorded before contact locations were enforced.
   if (definition.contact && (definition.sameCity === "always" || (definition.sameCity && !replaying))
     && personCity(s, definition.contact) !== s.city) return s;
-  const activity = lifeActivityOption(s, definition);
+  const activity = lifeActivityOption(s, definition, replaying);
   if (activity.blocked) return s;
 
   // Only new encounters can introduce new consequences into a recorded life.
@@ -1197,6 +1202,12 @@ export function decodeSave(raw: string): GameState | null {
       } else if (typeof c.kind === "string" && Object.hasOwn(pregnancyActions, c.kind)) {
         if ("id" in c || "cityEvent" in c) return null;
         next = doPregnancyAction(s, c.kind as PregnancyAction, s.age);
+      } else if (c.kind === "handoff-savings") {
+        next = restoreHeirSavings(s);
+      } else if (c.kind === "succession-estate") {
+        const award = parseSuccessionAward(c.award, s.age);
+        if (!award) return null;
+        next = applySuccessionAward(s, award);
       } else if (c.kind === "name-children") {
         if (!Array.isArray(c.names) || !c.names.every(name => typeof name === "string")
           || (c.surname !== "mother" && c.surname !== "father")) return null;

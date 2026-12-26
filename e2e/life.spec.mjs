@@ -383,6 +383,11 @@ test("intimacy can repeat and a confirmed pregnancy changes Play until the birth
   await expect(play).toHaveAccessibleName("Trimester 1");
   await play.tap();
   await expect(page.locator('[data-event-id="pregnancy-dating-scan"]')).toBeVisible();
+  const pregnancyCard = page.locator(".pregnancy-status");
+  await expect(pregnancyCard).toContainText("First trimester");
+  await expect(pregnancyCard).toContainText("Dating scan");
+  await pregnancyCard.getByRole("button", { name: "Plan questions for the next appointment" }).tap();
+  await expect(pregnancyCard).toContainText("You wrote down what you wanted to discuss");
   await expect(play).toHaveAccessibleName("Trimester 2");
   await play.tap();
   await expect(age).toHaveText(/^21(?!\d)/);
@@ -391,7 +396,11 @@ test("intimacy can repeat and a confirmed pregnancy changes Play until the birth
   await page.reload();
   await resume.tap();
   await expect(play).toHaveAccessibleName("Trimester 3");
+  await expect(pregnancyCard).toContainText("Anatomy scan");
   await play.tap();
+  await expect(pregnancyCard).toContainText("Third trimester");
+  await pregnancyCard.getByRole("button", { name: "Pack the hospital bag" }).tap();
+  await expect(pregnancyCard).toContainText("You packed the bag");
   await expect(play).toHaveAccessibleName("Birth");
   await play.tap();
   const naming = page.locator("dialog.birth-naming");
