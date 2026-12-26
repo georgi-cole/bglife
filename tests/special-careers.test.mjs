@@ -118,6 +118,13 @@ test("a completed acting contract pays salary and service before separate royalt
   assert.equal(life.path.work.job.special.kind, "actor");
   assert.equal(pathOccupation(life).en, "Actor");
   assert.ok(specialCareerView(life, "actor").work.some(card => card.id === "production"));
+  const prompt = getSpecialDecision(life);
+  assert.match(life.commands.at(-1).specialEvent, /^actor-(voice|timing)$/);
+  assert.ok(prompt);
+  replay(act(life, prompt.choices[0].id));
+  const legacy = JSON.parse(encodeSave(life));
+  delete legacy.commands.at(-1).specialEvent;
+  assert.equal(getSpecialDecision(decodeSave(JSON.stringify(legacy))), null);
   life = act(life, "special.actor.work.rehearse");
   const service = serviceMonths(life.path.work);
   const budget = pathBudget(life, life.path);
@@ -214,6 +221,14 @@ test("a special career prompt can be chosen or skipped once and replays cleanly"
   }
   const decision = getSpecialDecision(life);
   assert.ok(decision);
+  const record = life.commands.at(-1);
+  assert.equal(record.kind, "year");
+  assert.match(record.specialEvent, /^sport-/);
+  const saved = JSON.parse(encodeSave(life));
+  saved.commands.at(-1).specialEvent = "invalid-sport-scenario";
+  assert.equal(decodeSave(JSON.stringify(saved)), null);
+  delete saved.commands.at(-1).specialEvent;
+  assert.notEqual(getSpecialDecision(decodeSave(JSON.stringify(saved))).title.en, decision.title.en);
   const skipped = act(life, decision.dismiss);
   assert.deepEqual(skipped.history, life.history);
   assert.equal(getSpecialDecision(skipped), null);

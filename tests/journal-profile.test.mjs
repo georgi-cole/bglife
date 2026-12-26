@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultAvatar, defaultMaleAvatar } from "../src/avatar.ts";
 import { quietYear } from "../src/everydayEvents.ts";
-import { decodeSave, doAction, doLifeActivity, doPathAction, encodeSave, newChapterLife, newProfileLife, playYear, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doAction, doLifeActivity, doPathAction, encodeSave, newChapterLife, newProfileLife, startCareerLife } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { journalLine } from "../src/journalCopy.ts";
 import { playerBirthday, playerEducation, playerStatus, zodiacFor } from "../src/playerProfile.ts";
 

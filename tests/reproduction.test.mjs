@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import { defaultMaleAvatar } from "../src/avatar.ts";
 import {
   choose, continueLife, decodeSave, doAction, doLifeActivity, doPregnancyAction, encodeSave, getActions, getChoices, getLifeActivities, getPersonActivities,
-  nameNewborns, newChapterLife, newProfileLife, playYear,
+  nameNewborns, newChapterLife, newProfileLife,
 } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { birthCount, clinicChance, familyRoll, menopauseAge, miscarriageChance, naturalChance } from "../src/fertilityModel.ts";
 import { personAge, personGender, personName, personSeed } from "../src/peopleIdentity.ts";
 import { rollDeath } from "../src/mortality.ts";

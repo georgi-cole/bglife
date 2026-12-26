@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultAvatar, defaultMaleAvatar } from "../src/avatar.ts";
-import { decodeSave, doAction, doLifeActivity, doPremiumAction, doPregnancyAction, encodeSave, nameNewborns, newLife, newProfileLife, playYear, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doAction, doLifeActivity, doPremiumAction, doPregnancyAction, encodeSave, nameNewborns, newLife, newProfileLife, startCareerLife } from "../src/engine.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { premiumAgenda, premiumView } from "../src/premiumGameplay.ts";
 import { forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint } from "../src/premiumLives.ts";
 import { deserialize, serialize } from "../src/sessionCodec.ts";

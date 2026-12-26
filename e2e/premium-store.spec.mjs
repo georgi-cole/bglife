@@ -1,7 +1,8 @@
 import { expect, test as base } from "@playwright/test";
 import { once } from "node:events";
-import { advance, doPremiumAction, newLife, newProfileLife, playYear, startCareerLife } from "../src/engine.ts";
+import { advance, doPremiumAction, newLife, newProfileLife, startCareerLife } from "../src/engine.ts";
 import { defaultAvatar } from "../src/avatar.ts";
+import { playYearWithEmergencyCare as playYear } from "../tests/play-year.mjs";
 import { deserialize, serialize } from "../src/sessionCodec.ts";
 import { builtGameServer, sitePath } from "./serve-built-game.mjs";
 

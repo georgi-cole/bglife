@@ -1,7 +1,8 @@
+import { advanceWithEmergencyCare as advance } from "./play-year.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
-import { advance, doPremiumAction, encodeSave, giveUp, newLife, startCareerLife } from "../src/engine.ts";
+import { doPremiumAction, encodeSave, giveUp, newLife, startCareerLife } from "../src/engine.ts";
 import { archiveLifeSlot, createLifeInSlot, forkBirthdayChoices, forkDecisionChoices, forkLifeAtBirthday, forkLifeAtCheckpoint, moveLifeSlot, rewindLife, vipSlots } from "../src/premiumLives.ts";
 import { deserialize, restoreSession, serialize } from "../src/sessionCodec.ts";
 import { premiumView } from "../src/premiumGameplay.ts";

@@ -10,6 +10,7 @@ import { pathText as t } from "./pathCatalog.ts";
 import { closePoliticalYear, politicsView } from "./politicalCareer.ts";
 import { politicalOfficeDecision } from "./politicalOffice.ts";
 import { findClub, officeEmployer, offices, platforms, specialCareers } from "./specialCareerCatalog.ts";
+import { actingSituationMedia, specialCareerSituations, type SpecialChoice } from "./specialCareerSituations.ts";
 import {
   action, addPay, change, currentRole, initialSpecialProgress, range,
   type SpecialAction, type SpecialCareerId, type SpecialContext, type SpecialView, type SpecialYear,
@@ -73,23 +74,68 @@ export function settleSpecialYear(life: GameState, path: LifePath): SpecialYear 
   };
 }
 
-function promptKind(life: GameState): SpecialCareerId | undefined {
+function promptKind(life: GameState, newCases = false): SpecialCareerId | undefined {
   const progress = life.path?.special;
   if (!progress || life.finished || onMaternityLeave(life) || life.age < 18
     || progress.decision && life.age - progress.decision.age < 2) return undefined;
   const role = life.path?.work.job;
-  if (role?.special && role.tenure >= 12 && !(life.politicalOffice && role.special.kind === "politics")) return role.special.kind;
+  if (role?.special && role.tenure >= 12) {
+    if (role.special.kind !== "politics" || !life.politicalOffice || (newCases && !politicalOfficeDecision(life))) return role.special.kind;
+  }
   if (progress.channel && !progress.channel.paused && progress.channel.followers >= 1500 && role?.special?.kind !== "politics") return "creator";
   return undefined;
 }
 
-export function openSpecialYear(life: GameState): GameState {
-  const kind = promptKind(life), path = life.path;
-  if (!kind || !path?.special || pathRoll(life, "special.event." + kind) > .4) return life;
-  return { ...life, path: { ...path, special: { ...path.special, decision: { kind, age: life.age, alternative: pathRoll(life, "special.variant." + kind) < .5 } } } };
+function specialCases(life: GameState, kind: SpecialCareerId) {
+  const cases = specialCareerSituations[kind];
+  if (kind !== "actor") return cases;
+  const job = life.path?.work.job;
+  const medium = job?.special?.kind === "actor" && actorProject(job.special.project, job.city)?.medium;
+  return medium ? cases.filter(item => actingSituationMedia[item.id]?.includes(medium)) : [];
 }
 
-type Option = { id: string; label: Text; note: Text; effect: () => Partial<SpecialContext["progress"]>; performance?: number };
+function chooseSpecialCase(life: GameState, kind: SpecialCareerId, recorded: string) {
+  const cases = specialCases(life, kind);
+  if (recorded !== "draw") return cases.find(item => item.id === recorded);
+  const recent = new Map<string, number>();
+  let latest = life.path?.special?.decision?.age ?? -Infinity;
+  for (const command of life.commands) {
+    if ((command.kind !== "year" && command.kind !== "path") || !command.specialEvent) continue;
+    const age = command.kind === "year" ? command.age + 1 : command.age;
+    recent.set(command.specialEvent, age);
+    latest = Math.max(latest, age);
+  }
+  if (life.age - latest < 2) return;
+  const eligible = cases.filter(item => life.age - (recent.get(item.id) ?? -Infinity) >= 12);
+  const unseen = eligible.filter(item => !recent.has(item.id));
+  const pool = unseen.length ? unseen : eligible;
+  return pool[Math.floor(pathRoll(life, "special.variant." + kind) * pool.length)];
+}
+
+function openSpecialCase(life: GameState, kind: SpecialCareerId, recorded: string) {
+  const path = life.path;
+  if (!path?.special) return life;
+  const scenario = chooseSpecialCase(life, kind, recorded);
+  if (!scenario) return life;
+  const decision = { kind, age: life.age, alternative: false, scenario: scenario.id };
+  return { ...life, path: { ...path, special: { ...path.special, decision } } };
+}
+
+export function openSpecialYear(life: GameState, recorded?: string): GameState {
+  const kind = promptKind(life, recorded !== undefined), path = life.path;
+  if (!kind || !path?.special) return life;
+  if ((recorded === undefined || recorded === "draw") && pathRoll(life, "special.event." + kind) > .4) return life;
+  if (recorded !== undefined) return openSpecialCase(life, kind, recorded);
+  const decision = { kind, age: life.age, alternative: pathRoll(life, "special.variant." + kind) < .5 };
+  return { ...life, path: { ...path, special: { ...path.special, decision } } };
+}
+
+export function openShortActingContract(life: GameState, recorded: string): GameState {
+  const job = life.path?.work.job;
+  if (job?.special?.kind !== "actor" || job.monthsLeft === null || job.monthsLeft > 12 || job.tenure !== 0) return life;
+  return openSpecialCase(life, "actor", recorded);
+}
+
 const creatorRule = t("Платено съдържание", "Paid content");
 
 const workplaceDecisionCopy = {
@@ -103,7 +149,7 @@ const workplaceDecisionCopy = {
     situation: t("Партньор предлага кампания, но иска рекламата да се слее с обикновените публикации.", "A partner suggests a campaign that blends the ad into your ordinary posts.") },
 };
 
-function decisionOptions(ctx: SpecialContext, kind: SpecialCareerId): Option[] {
+function decisionOptions(ctx: SpecialContext, kind: SpecialCareerId): SpecialChoice[] {
   const { actor, sport, politics, channel } = ctx.progress;
   switch (kind) {
     case "actor": return currentRole(ctx, "actor") ? [
@@ -152,7 +198,7 @@ const alternativeCopy = {
     situation: t("Публиката забелязва грешка в клип, който тъкмо набира гледания.", "Viewers spot an error in a video that has just started getting traction.") },
 };
 
-function alternativeOptions(ctx: SpecialContext, kind: SpecialCareerId): Option[] {
+function alternativeOptions(ctx: SpecialContext, kind: SpecialCareerId): SpecialChoice[] {
   const { fame, actor, sport, politics, channel } = ctx.progress;
   switch (kind) {
     case "actor": return currentRole(ctx, "actor") ? [{
@@ -218,9 +264,11 @@ function specialDecision(life: GameState): (CareerDecision & { actions: SpecialA
   const ctx = context(life), pending = ctx?.progress.decision;
   if (!ctx || !pending || pending.handled || pending.age !== life.age || life.finished || onMaternityLeave(life)
     || life.lifeSystems.reproduction.naming || life.lifeSystems.reproduction.notice) return null;
-  const { kind, alternative } = pending;
-  const copy = alternative ? alternativeCopy[kind] : workplaceDecisionCopy[kind];
-  const options = alternative ? alternativeOptions(ctx, kind) : decisionOptions(ctx, kind);
+  const { kind, alternative, scenario } = pending;
+  const specific = scenario && specialCases(life, kind).find(item => item.id === scenario);
+  if (scenario && (!specific || (kind === "creator" ? !ctx.progress.channel || ctx.progress.channel.paused : !currentRole(ctx, kind)))) return null;
+  const copy = specific ? { title: specific.title, situation: specific.situation } : alternative ? alternativeCopy[kind] : workplaceDecisionCopy[kind];
+  const options = specific ? specific.options(ctx.progress) : alternative ? alternativeOptions(ctx, kind) : decisionOptions(ctx, kind);
   if (!options.length) return null;
   const key = "event." + life.age;
   const handled = { ...pending, handled: true as const };

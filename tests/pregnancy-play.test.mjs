@@ -2,9 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   advance, choose, continueLife, decodeSave, doLifeActivity, doPregnancyAction, encodeSave, getChoices,
-  getPersonActivities, nameNewborns, newChapterLife, newProfileLife, playYear, startCareerLife,
+  getPersonActivities, nameNewborns, newChapterLife, newProfileLife, startCareerLife,
 } from "../src/engine.ts";
 import { defaultAvatar } from "../src/avatar.ts";
+import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { activeContraceptive, annualFailure, conceptionWithProtection } from "../src/contraception.ts";
 import { birthCount, familyRoll } from "../src/fertilityModel.ts";
 import { healthCareStatus } from "../src/lifeHealth.ts";

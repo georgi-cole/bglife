@@ -1,7 +1,8 @@
+import { advanceWithEmergencyCare as advance, playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultAvatar } from "../src/avatar.ts";
-import { advance, decodeSave, doAction, encodeSave, newChapterLife, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doAction, encodeSave, newChapterLife, newProfileLife, skipDecision, startCareerLife } from "../src/engine.ts";
 import { childhoodDecision, familyDecision, journalPrompt } from "../src/journalDecisions.ts";
 
 function newborn(seed, city = "tryavna") {

@@ -340,6 +340,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const night = !archived && nightActivity.owned ? nightStatus(life) : null;
   const { naming: birth, notice } = life.lifeSystems.reproduction;
   const turn = pregnancyTurnLabel(life);
+  const urgent = health?.urgent === true;
   const pregnancy = pregnancyStatus(life);
   const pregnancyPrompt = !archived && focused && notice && !decisionReceipt && !submittedDecision ? pregnancyNoticeCopy(notice) : null;
   const maternity = maternityStatus(life);
@@ -364,7 +365,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
     ];
     for (const { prompt, label, testID } of options) if (prompt) opportunities.set(prompt.id, { key: prompt.key, label, testID });
   }
-  const blocked = Boolean(birth || notice || (!turn && hasPendingStoryDecision(life)));
+  const blocked = Boolean(birth || notice || (!turn && !urgent && hasPendingStoryDecision(life)));
+  const hospitalTurn = urgent && !turn && !court && !birth && !notice;
   const adoptionOffer = !archived && !life.finished && adoptionOfferFor(life);
   const openAdoption = () => openGuidance(navigation, "adoption");
   const epilogue = life.finished ? <LifeEpilogue life={life} language={language} saving={saving}
@@ -428,6 +430,10 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   async function advance() {
     if (court && !turn) {
       navigation.navigate("Justice");
+      return;
+    }
+    if (hospitalTurn) {
+      openGuidance(navigation, "hospital");
       return;
     }
     const next = playYear(life, age);
@@ -550,7 +556,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
             { label: age < 18 ? t("Даскало", "Education") : t("Кариера", "Career"), icon: "career", testID: "open-career",
               disabled: !life.path || age < 7 || confined || court, onPress: () => navigation.navigate("Occupation", { section: "career" }) },
             { label: t("Хора", "People"), icon: "people", testID: "open-people", onPress: () => navigation.navigate("People") },
-            { label: turn?.[language] ?? (court ? t("Виж делото", "Open case") : text.ageUp), icon: "play", featured: true,
+            { label: turn?.[language] ?? (court ? t("Виж делото", "Open case") : hospitalTurn ? t("Болница", "Hospital") : text.ageUp),
+              icon: hospitalTurn ? "activity" : "play", featured: true,
               testID: "advance-year", disabled: saving || blocked || ads.fullscreen, onPress: () => { void advance(); } },
             { label: assetTitle[language], icon: "assets", testID: "assets", onPress: () => navigation.navigate("Assets") },
             { label: t("Още", "More"), icon: "more", testID: "open-more", onPress: () => navigation.navigate("More") },
