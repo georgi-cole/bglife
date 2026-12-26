@@ -103,7 +103,7 @@ dialog.how-to-play-dialog {
   letter-spacing: -.035em;
 }
 
-.guide-year-copy p, .guide-topics li p, .guide-save p {
+.guide-year-copy p, .guide-topics li p {
   color: var(--guide-muted);
   font-size: .82rem;
   line-height: 1.42;
@@ -213,10 +213,6 @@ dialog.how-to-play-dialog {
   border-top: 1px solid var(--guide-rule);
 }
 
-.guide-save { display: flex; align-items: flex-start; gap: .45rem; }
-.guide-save > svg { color: var(--mint); }
-.guide-save p { margin: 0; }
-.guide-save strong { color: #f4e3bf; }
 .guide-play { width: auto; min-height: 2.85rem; flex-shrink: 0; }
 .guide-play .start-play { flex-basis: 1.65rem; height: 1.65rem; }
 .guide-play .play-symbol { width: .6rem; height: .73rem; }

@@ -1,0 +1,3271 @@
+{
+  "schemaVersion": 1,
+  "id": "city-situations",
+  "kind": "copy",
+  "strings": {
+    "blagoevgrad.childhood.body": {
+      "bg": "На площада броиш колко гълъба ще се вдигнат, ако някой изпусне троха.",
+      "en": "In the square, you count how many pigeons take off when someone drops a crumb."
+    },
+    "blagoevgrad.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "blagoevgrad.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "blagoevgrad.childhood.title": {
+      "bg": "площад „Георги Измирлиев“",
+      "en": "Georgi Izmirliev Square"
+    },
+    "blagoevgrad.community.body": {
+      "bg": "Ученици и студенти искат място за репетиции. Живеещите наоколо предлагат общ график, за да имат спокойни вечери.",
+      "en": "School and university students want a rehearsal room. Nearby residents propose a shared schedule so evenings stay quiet."
+    },
+    "blagoevgrad.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "blagoevgrad.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "blagoevgrad.community.title": {
+      "bg": "Зала за ученически и студентски клубове",
+      "en": "A room for school and university clubs"
+    },
+    "blagoevgrad.continuation.body": {
+      "bg": "Клубът пази твоя запис. Предлага разходка със слушалки покрай старите дворове.",
+      "en": "The club still has your recording. They propose an audio walk past the old courtyards."
+    },
+    "blagoevgrad.continuation.finish.label": {
+      "bg": "Подреди аудиоразходката",
+      "en": "Put the audio walk together"
+    },
+    "blagoevgrad.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "blagoevgrad.continuation.title": {
+      "bg": "Аудиоразходка във Вароша",
+      "en": "An audio walk in Varosha"
+    },
+    "blagoevgrad.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "blagoevgrad.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "blagoevgrad.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "blagoevgrad.occasion-handover.title": {
+      "bg": "Празник на Благоевград · следващото поколение",
+      "en": "Blagoevgrad City Day · the next generation"
+    },
+    "blagoevgrad.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "blagoevgrad.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "blagoevgrad.occasion-organiser.title": {
+      "bg": "Празник на Благоевград · зад програмата",
+      "en": "Blagoevgrad City Day · behind the programme"
+    },
+    "blagoevgrad.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "blagoevgrad.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "blagoevgrad.occasion.body": {
+      "bg": "За шествието на 24 май доброволци правят табели с имената на училищата. Хора от квартала ти питат дали ще помогнеш.",
+      "en": "Volunteers are making school signs for the May 24 parade. People from your neighbourhood ask if you can help."
+    },
+    "blagoevgrad.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "blagoevgrad.occasion.title": {
+      "bg": "Празник на Благоевград",
+      "en": "Blagoevgrad City Day"
+    },
+    "blagoevgrad.story.body": {
+      "bg": "Студентски клуб събира истории от Вароша. Търси човек, който да почука на първата врата.",
+      "en": "A student club is collecting stories in Varosha. Someone has to knock on the first door."
+    },
+    "blagoevgrad.story.join.label": {
+      "bg": "Запиши първото интервю",
+      "en": "Record the first interview"
+    },
+    "blagoevgrad.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "blagoevgrad.story.title": {
+      "bg": "Гласове от Вароша",
+      "en": "Voices from Varosha"
+    },
+    "burgas.childhood.body": {
+      "bg": "На Моста ти показват как да познаеш откъде духа, като гледаш знамената.",
+      "en": "On the pier, someone shows you how to tell where the wind is coming from by looking at the flags."
+    },
+    "burgas.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "burgas.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "burgas.childhood.title": {
+      "bg": "Моста",
+      "en": "the pier"
+    },
+    "burgas.community.body": {
+      "bg": "Край езерото се търси място за веломаршрут. Пътуващите до работа и пешеходците имат различни идеи.",
+      "en": "A lakeside cycle route is up for discussion. Commuters and people out walking have different ideas."
+    },
+    "burgas.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "burgas.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "burgas.community.title": {
+      "bg": "Велосипеди край езерото",
+      "en": "Bikes by the lake"
+    },
+    "burgas.continuation.body": {
+      "bg": "Организаторката от миналото лято се обади. Този път можеш да ръководиш двама нови помощници.",
+      "en": "Last summer’s organizer called. This time you can lead two new helpers."
+    },
+    "burgas.continuation.finish.label": {
+      "bg": "Води подготовката",
+      "en": "Lead the setup"
+    },
+    "burgas.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "burgas.continuation.title": {
+      "bg": "Отново на лятната сцена",
+      "en": "Back at the summer stage"
+    },
+    "burgas.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "burgas.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "burgas.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "burgas.occasion-handover.title": {
+      "bg": "Никулден в Бургас · следващото поколение",
+      "en": "St Nicholas Day in Burgas · the next generation"
+    },
+    "burgas.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "burgas.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "burgas.occasion-organiser.title": {
+      "bg": "Никулден в Бургас · зад програмата",
+      "en": "St Nicholas Day in Burgas · behind the programme"
+    },
+    "burgas.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "burgas.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "burgas.occasion.body": {
+      "bg": "За Никулден се подготвя обща трапеза. Съседката пита дали можете да помогнете преди концертите.",
+      "en": "The neighbours are setting up a communal table for St Nicholas Day. One asks if you can help before the concerts."
+    },
+    "burgas.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "burgas.occasion.title": {
+      "bg": "Никулден в Бургас",
+      "en": "St Nicholas Day in Burgas"
+    },
+    "burgas.story.body": {
+      "bg": "Екипът на крайбрежна сцена има нужда от помощник. Трябва да подредиш реквизита и да отбележиш кое се прибира при силен вятър.",
+      "en": "A seaside stage needs another pair of hands. You’ll sort the props and mark what to move indoors in heavy wind."
+    },
+    "burgas.story.join.label": {
+      "bg": "Поеми смяната",
+      "en": "Take the shift"
+    },
+    "burgas.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "burgas.story.title": {
+      "bg": "Лятна смяна край морето",
+      "en": "A summer shift by the sea"
+    },
+    "dobrich.childhood.body": {
+      "bg": "Дават ти да носиш торбата след пазара. Много сериозно обясняваш защо крушите трябва да са най-отгоре.",
+      "en": "You get to carry the bag after the market. You explain very seriously why the pears must go on top."
+    },
+    "dobrich.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "dobrich.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "dobrich.childhood.title": {
+      "bg": "площад „Свобода“",
+      "en": "Svoboda Square"
+    },
+    "dobrich.community.body": {
+      "bg": "Работещи извън центъра искат по-ранен автобус. Учениците от същия маршрут също имат нужда от място в сутрешния курс.",
+      "en": "Workers outside the centre want an earlier bus. Students on the same route also need room on the morning service."
+    },
+    "dobrich.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "dobrich.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "dobrich.community.title": {
+      "bg": "Спирка за ранните смени",
+      "en": "A stop for early shifts"
+    },
+    "dobrich.continuation.body": {
+      "bg": "Механикът те кани отново. Нов помощник може да подготви инструментите, а ти да покажеш реда.",
+      "en": "The mechanic invites you back. A new helper can get the tools ready while you show them the order."
+    },
+    "dobrich.continuation.finish.label": {
+      "bg": "Обучи новия помощник",
+      "en": "Train the new helper"
+    },
+    "dobrich.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "dobrich.continuation.title": {
+      "bg": "Работа преди сезона",
+      "en": "Work before the season"
+    },
+    "dobrich.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "dobrich.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "dobrich.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "dobrich.occasion-handover.title": {
+      "bg": "Празник на Добрич · следващото поколение",
+      "en": "Dobrich City Day · the next generation"
+    },
+    "dobrich.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "dobrich.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "dobrich.occasion-organiser.title": {
+      "bg": "Празник на Добрич · зад програмата",
+      "en": "Dobrich City Day · behind the programme"
+    },
+    "dobrich.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "dobrich.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "dobrich.occasion.body": {
+      "bg": "В деня на града на площада ще се срещнат ученически състави. Познати разпределят кой ще помага с посрещането.",
+      "en": "School groups will meet in the square on City Day. People you know are deciding who’ll help welcome them."
+    },
+    "dobrich.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "dobrich.occasion.title": {
+      "bg": "Празник на Добрич",
+      "en": "Dobrich City Day"
+    },
+    "dobrich.story.body": {
+      "bg": "Механик от района предлага да покаже как проверява малка машина преди сезона. Пита какво искаш да научиш.",
+      "en": "A local mechanic offers to show how a small machine is checked before the season. They ask what you want to learn."
+    },
+    "dobrich.story.join.label": {
+      "bg": "Помогни с проверката",
+      "en": "Help with the inspection"
+    },
+    "dobrich.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "dobrich.story.title": {
+      "bg": "Ден с агромеханик",
+      "en": "A day with a farm mechanic"
+    },
+    "gabrovo.childhood.body": {
+      "bg": "Прибираш картонена опашка от репетиция и я носиш през площада като главен реквизитор.",
+      "en": "You salvage a cardboard tail after rehearsal and carry it across the square like the head props manager."
+    },
+    "gabrovo.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "gabrovo.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "gabrovo.childhood.title": {
+      "bg": "площад „Възраждане“",
+      "en": "Vazrazhdane Square"
+    },
+    "gabrovo.community.body": {
+      "bg": "Събират се идеи свободно помещение да се ползва за ремонти и занаяти. Съседите питат как ще се ограничи шумът.",
+      "en": "Ideas are being collected for using a vacant room for repairs and crafts. Neighbours ask how noise will be limited."
+    },
+    "gabrovo.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "gabrovo.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "gabrovo.community.title": {
+      "bg": "Място за работилница",
+      "en": "A place for a workshop"
+    },
+    "gabrovo.continuation.body": {
+      "bg": "Екипът готви нов модел. Иска да покажеш на участниците как да повторят сглобяването.",
+      "en": "The team is making a new model. They want you to show participants how to build it again."
+    },
+    "gabrovo.continuation.finish.label": {
+      "bg": "Води сглобяването",
+      "en": "Lead the build"
+    },
+    "gabrovo.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "gabrovo.continuation.title": {
+      "bg": "Механизмът оживява",
+      "en": "The mechanism comes to life"
+    },
+    "gabrovo.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "gabrovo.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "gabrovo.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "gabrovo.occasion-handover.title": {
+      "bg": "Габровският карнавал · следващото поколение",
+      "en": "Gabrovo Carnival · the next generation"
+    },
+    "gabrovo.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "gabrovo.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "gabrovo.occasion-organiser.title": {
+      "bg": "Габровският карнавал · зад програмата",
+      "en": "Gabrovo Carnival · behind the programme"
+    },
+    "gabrovo.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "gabrovo.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "gabrovo.occasion.body": {
+      "bg": "Преди карнавала в квартала боядисват реквизита. Някой току-що е объркал реда на табелите.",
+      "en": "The neighbourhood is painting props before Carnival. Someone has just mixed up the signs."
+    },
+    "gabrovo.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "gabrovo.occasion.title": {
+      "bg": "Габровският карнавал",
+      "en": "Gabrovo Carnival"
+    },
+    "gabrovo.story.body": {
+      "bg": "В карнавалната работилница искат лек реквизит с подвижна част. Имаш остатъци от материали и помощ от човек, който ремонтира машини.",
+      "en": "The Carnival workshop wants a light prop with a moving part. You have leftover materials and help from someone who repairs machinery."
+    },
+    "gabrovo.story.join.label": {
+      "bg": "Сглоби пробен механизъм",
+      "en": "Build a prototype"
+    },
+    "gabrovo.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "gabrovo.story.title": {
+      "bg": "Реквизит, който се движи",
+      "en": "A prop that moves"
+    },
+    "haskovo.childhood.body": {
+      "bg": "От Ямача се опитваш да познаеш кой покрив е на човека, който те чака долу. Всички покриви изведнъж си приличат.",
+      "en": "From Yamacha, you try to pick out the roof of the person waiting below. Suddenly every roof looks alike."
+    },
+    "haskovo.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "haskovo.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "haskovo.childhood.title": {
+      "bg": "парк „Ямача“",
+      "en": "Yamacha Park"
+    },
+    "haskovo.community.body": {
+      "bg": "Спортна група и родители търсят общо място на сянка. Обсъждат и различни часове за ползване.",
+      "en": "A sports group and parents want a shaded space they can share. They also discuss using it at different times."
+    },
+    "haskovo.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "haskovo.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "haskovo.community.title": {
+      "bg": "Място за занимания в жегите",
+      "en": "A place for activities in the heat"
+    },
+    "haskovo.continuation.body": {
+      "bg": "Организаторите искат да направят срещите редовни. Молят те да подготвиш първото занимание, за което поемат разходите.",
+      "en": "The organizers want to meet regularly. They ask you to make the first session and offer to cover expenses."
+    },
+    "haskovo.continuation.finish.label": {
+      "bg": "Организирай първата среща",
+      "en": "Organize the first meet-up"
+    },
+    "haskovo.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "haskovo.continuation.title": {
+      "bg": "Клуб с редовни срещи",
+      "en": "A club with regular meet-ups"
+    },
+    "haskovo.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "haskovo.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "haskovo.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "haskovo.occasion-handover.title": {
+      "bg": "Празник на Хасково · следващото поколение",
+      "en": "Haskovo City Day · the next generation"
+    },
+    "haskovo.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "haskovo.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "haskovo.occasion-organiser.title": {
+      "bg": "Празник на Хасково · зад програмата",
+      "en": "Haskovo City Day · behind the programme"
+    },
+    "haskovo.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "haskovo.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "haskovo.occasion.body": {
+      "bg": "За Деня на Хасково някои семейства се събират след църковния празник. Други се срещат направо на площад „Свобода“ за общата програма.",
+      "en": "On Haskovo City Day, some families gather after the church celebration. Others meet straight at Svoboda Square for the public programme."
+    },
+    "haskovo.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "haskovo.occasion.title": {
+      "bg": "Празник на Хасково",
+      "en": "Haskovo City Day"
+    },
+    "haskovo.story.body": {
+      "bg": "Група приятели планира игри за различни възрасти. Търсят човек да направи правила, които се обясняват за минута.",
+      "en": "Friends are planning games for different ages. They need rules they can explain in a minute."
+    },
+    "haskovo.story.join.label": {
+      "bg": "Направи бързи правила",
+      "en": "Write quick rules"
+    },
+    "haskovo.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "haskovo.story.title": {
+      "bg": "Занимание в Кенана",
+      "en": "An activity in Kenana"
+    },
+    "kardzhali.childhood.body": {
+      "bg": "На пазара се чудиш как да огледаш чушките между толкова хора. Един продавач се усмихва и те пуска отпред.",
+      "en": "At the market you wonder how to see the peppers through the crowd. A vendor smiles and lets you go ahead."
+    },
+    "kardzhali.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "kardzhali.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "kardzhali.childhood.title": {
+      "bg": "централният пазар в Кърджали",
+      "en": "Kardzhali’s central market"
+    },
+    "kardzhali.community.body": {
+      "bg": "Бегачи, родители и възрастни хора обсъждат къде край реката има нужда от пейки и сянка.",
+      "en": "Runners, parents and older residents discuss where benches and shade are needed along the river."
+    },
+    "kardzhali.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "kardzhali.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "kardzhali.community.title": {
+      "bg": "Алея край Арда",
+      "en": "A path along the Arda"
+    },
+    "kardzhali.continuation.body": {
+      "bg": "Уредникът предлага посещение на Перперикон извън града. Пита дали ще подготвиш въпроси за групата.",
+      "en": "The curator suggests a visit to Perperikon outside the city. They ask if you’ll prepare questions for the group."
+    },
+    "kardzhali.continuation.finish.label": {
+      "bg": "Подготви въпросите",
+      "en": "Prepare the questions"
+    },
+    "kardzhali.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "kardzhali.continuation.title": {
+      "bg": "Един ден край Перперикон",
+      "en": "A day near Perperikon"
+    },
+    "kardzhali.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "kardzhali.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "kardzhali.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "kardzhali.occasion-handover.title": {
+      "bg": "Празник на Кърджали · следващото поколение",
+      "en": "Kardzhali City Day · the next generation"
+    },
+    "kardzhali.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "kardzhali.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "kardzhali.occasion-organiser.title": {
+      "bg": "Празник на Кърджали · зад програмата",
+      "en": "Kardzhali City Day · behind the programme"
+    },
+    "kardzhali.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "kardzhali.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "kardzhali.occasion.body": {
+      "bg": "Денят на града събира семейства в центъра. Някой предлага да запишете поздрави на езиците, на които хората сами искат да говорят.",
+      "en": "City Day brings families to the centre. Someone suggests recording greetings in the languages people choose to speak."
+    },
+    "kardzhali.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "kardzhali.occasion.title": {
+      "bg": "Празник на Кърджали",
+      "en": "Kardzhali City Day"
+    },
+    "kardzhali.story.body": {
+      "bg": "Класът подготвя проект в Регионалния исторически музей. Можеш да сравниш семейни разкази с експозицията.",
+      "en": "Your class has a project at the regional history museum. You can compare family stories with the exhibition."
+    },
+    "kardzhali.story.join.label": {
+      "bg": "Запиши два разказа",
+      "en": "Record two stories"
+    },
+    "kardzhali.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "kardzhali.story.title": {
+      "bg": "История от музейния двор",
+      "en": "A story from the museum courtyard"
+    },
+    "kyustendil.childhood.body": {
+      "bg": "Виждаш кошница с череши на площада. Учат те да питаш откъде са, преди да посегнеш към най-лъскавата.",
+      "en": "You see a basket of cherries in the square. Someone teaches you to ask where they came from before reaching for the shiniest one."
+    },
+    "kyustendil.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "kyustendil.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "kyustendil.childhood.title": {
+      "bg": "площад „Велбъжд“",
+      "en": "Velbazhd Square"
+    },
+    "kyustendil.community.body": {
+      "bg": "Производители и купувачи обсъждат къде да има покрит участък в жегите и свободен проход за колички.",
+      "en": "Growers and buyers discuss where to put cover for hot days and keep a clear path for trolleys."
+    },
+    "kyustendil.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "kyustendil.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "kyustendil.community.title": {
+      "bg": "Сянка при пазара",
+      "en": "Shade at the market"
+    },
+    "kyustendil.continuation.body": {
+      "bg": "Производителката предлага поръчки по списък, с час за получаване. Иска да наредиш първия ден.",
+      "en": "The grower suggests pre-orders with collection times. She asks you to lay out the first day."
+    },
+    "kyustendil.continuation.finish.label": {
+      "bg": "Подреди поръчките",
+      "en": "Line up the orders"
+    },
+    "kyustendil.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "kyustendil.continuation.title": {
+      "bg": "Бележки от беритбата",
+      "en": "Notes from harvest"
+    },
+    "kyustendil.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "kyustendil.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "kyustendil.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "kyustendil.occasion-handover.title": {
+      "bg": "Празникът на черешата · следващото поколение",
+      "en": "Cherry Festival · the next generation"
+    },
+    "kyustendil.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "kyustendil.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "kyustendil.occasion-organiser.title": {
+      "bg": "Празникът на черешата · зад програмата",
+      "en": "Cherry Festival · behind the programme"
+    },
+    "kyustendil.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "kyustendil.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "kyustendil.occasion.body": {
+      "bg": "За Празника на черешата производителка подготвя изложение. Пита дали ще подредите табелките със сортовете.",
+      "en": "For the Cherry Festival, a grower is preparing a display. She asks if you’ll arrange the signs naming the varieties."
+    },
+    "kyustendil.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "kyustendil.occasion.title": {
+      "bg": "Празникът на черешата",
+      "en": "Cherry Festival"
+    },
+    "kyustendil.story.body": {
+      "bg": "В овощна градина край Кюстендил искат помощ с три щайги за пазара. Всяка е за различен купувач.",
+      "en": "An orchard near Kyustendil needs help with three crates for the market. Each is for a different buyer."
+    },
+    "kyustendil.story.join.label": {
+      "bg": "Сортирай плодовете",
+      "en": "Sort the fruit"
+    },
+    "kyustendil.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "kyustendil.story.title": {
+      "bg": "Три кошници за пазара",
+      "en": "Three baskets for the market"
+    },
+    "lovech.childhood.body": {
+      "bg": "След разходката по Покрития мост питаш защо магазините имат река под пода. Никой вкъщи не намира кратък отговор.",
+      "en": "After crossing the Covered Bridge, you ask why shops have a river under their floor. No one at home has a short answer."
+    },
+    "lovech.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "lovech.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "lovech.childhood.title": {
+      "bg": "Младежкият дом",
+      "en": "the Youth Centre"
+    },
+    "lovech.community.body": {
+      "bg": "Организаторите искат повече щандове, а хората с колички настояват да остане свободен проход.",
+      "en": "Organizers want more stalls, and people with prams want a route that stays clear."
+    },
+    "lovech.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "lovech.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "lovech.community.title": {
+      "bg": "Място за панаир край Осъм",
+      "en": "Space for a fair by the Osam"
+    },
+    "lovech.continuation.body": {
+      "bg": "Майсторката предлага ъгъл за нещо, което ти си направил. Имаш време да подготвиш само една серия.",
+      "en": "The craftswoman offers a corner for something you made. You have time to prepare only one batch."
+    },
+    "lovech.continuation.finish.label": {
+      "bg": "Представи своята работа",
+      "en": "Present your own work"
+    },
+    "lovech.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "lovech.continuation.title": {
+      "bg": "Твое място на щанда",
+      "en": "Your own place at the stall"
+    },
+    "lovech.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "lovech.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "lovech.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "lovech.occasion-handover.title": {
+      "bg": "Цветница в Ловеч · следващото поколение",
+      "en": "Palm Sunday in Lovech · the next generation"
+    },
+    "lovech.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "lovech.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "lovech.occasion-organiser.title": {
+      "bg": "Цветница в Ловеч · зад програмата",
+      "en": "Palm Sunday in Lovech · behind the programme"
+    },
+    "lovech.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "lovech.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "lovech.occasion.body": {
+      "bg": "За Цветница край реката подготвят занаятчийски щандове. Позната от работилницата предлага да опитате една техника заедно.",
+      "en": "Craft stalls are going up by the river for Palm Sunday. Someone from the workshop offers to try a technique with you."
+    },
+    "lovech.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "lovech.occasion.title": {
+      "bg": "Цветница в Ловеч",
+      "en": "Palm Sunday in Lovech"
+    },
+    "lovech.story.body": {
+      "bg": "Майсторка иска да покани хората да пробват занаята си. Търси прост начин да обясни първата стъпка.",
+      "en": "A craftswoman wants visitors to try her craft. She needs a simple way to explain the first step."
+    },
+    "lovech.story.join.label": {
+      "bg": "Подготви демонстрация",
+      "en": "Prepare a demonstration"
+    },
+    "lovech.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "lovech.story.title": {
+      "bg": "Щанд до Покрития мост",
+      "en": "A stall by the Covered Bridge"
+    },
+    "montana.childhood.body": {
+      "bg": "Отворен прозорец на Младежкия дом пуска няколко ноти навън. Опитваш се да ги повториш като подсвиркване.",
+      "en": "An open window at the Youth Centre lets a few notes out. You try to whistle them back."
+    },
+    "montana.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "montana.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "montana.childhood.title": {
+      "bg": "Младежкият дом в Монтана",
+      "en": "Montana Youth Centre"
+    },
+    "montana.community.body": {
+      "bg": "Музиканти и спортни групи искат да ползват едно помещение. Общият проблем е кой има достъп вечер.",
+      "en": "Musicians and sports groups want to use the same room. Access in the evenings is the sticking point."
+    },
+    "montana.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "montana.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "montana.community.title": {
+      "bg": "Зала за репетиции",
+      "en": "A rehearsal hall"
+    },
+    "montana.continuation.body": {
+      "bg": "Същият състав посреща нови участници. Искат да измислиш по-лесен начин хората да се запознаят.",
+      "en": "The same ensemble is welcoming newcomers. They ask you to find an easier way for people to get to know one another."
+    },
+    "montana.continuation.finish.label": {
+      "bg": "Организирай обща репетиция",
+      "en": "Set up a joint rehearsal"
+    },
+    "montana.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "montana.continuation.title": {
+      "bg": "Ансамбъл с нови хора",
+      "en": "An ensemble with new faces"
+    },
+    "montana.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "montana.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "montana.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "montana.occasion-handover.title": {
+      "bg": "Празниците на духовите оркестри „Дико Илиев“ · следващото поколение",
+      "en": "Diko Iliev Wind Band Festival · the next generation"
+    },
+    "montana.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "montana.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "montana.occasion-organiser.title": {
+      "bg": "Празниците на духовите оркестри „Дико Илиев“ · зад програмата",
+      "en": "Diko Iliev Wind Band Festival · behind the programme"
+    },
+    "montana.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "montana.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "montana.occasion.body": {
+      "bg": "За празниците на духовите оркестри „Дико Илиев“ има репетиция и среща с гостуващи състави.",
+      "en": "The Diko Iliev wind band festival brings a rehearsal and a chance to meet visiting groups."
+    },
+    "montana.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "montana.occasion.title": {
+      "bg": "Празниците на духовите оркестри „Дико Илиев“",
+      "en": "Diko Iliev Wind Band Festival"
+    },
+    "montana.story.body": {
+      "bg": "Младежки състав търси помощ за репетициите. Графикът им се засича с други ангажименти и някой трябва да подреди часовете.",
+      "en": "A youth ensemble needs help scheduling rehearsals. Their times clash with other commitments and someone has to sort it out."
+    },
+    "montana.story.join.label": {
+      "bg": "Подреди репетициите",
+      "en": "Arrange the rehearsals"
+    },
+    "montana.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "montana.story.title": {
+      "bg": "Първата репетиция",
+      "en": "The first rehearsal"
+    },
+    "pazardzhik.childhood.body": {
+      "bg": "При пазара различаваш два продавача само по начина, по който викат цената на доматите.",
+      "en": "At the market you can tell two vendors apart by the way they call out the price of tomatoes."
+    },
+    "pazardzhik.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "pazardzhik.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "pazardzhik.childhood.title": {
+      "bg": "градският пазар в Пазарджик",
+      "en": "Pazardzhik’s city market"
+    },
+    "pazardzhik.community.body": {
+      "bg": "Велообщността и съседите, които се придвижват по-бавно предлагат различно разпределение на пространството по алеята.",
+      "en": "Cyclists and slower walkers suggest different ways to share space on the path."
+    },
+    "pazardzhik.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "pazardzhik.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "pazardzhik.community.title": {
+      "bg": "Безопасен път до Острова",
+      "en": "A safer route to Ostrova"
+    },
+    "pazardzhik.continuation.body": {
+      "bg": "Познат от първата среща предлага второ издание и иска да включите по-малки деца и възрастни.",
+      "en": "Someone from the first meet-up suggests another one, with younger children and older neighbours included."
+    },
+    "pazardzhik.continuation.finish.label": {
+      "bg": "Направи различни маршрути",
+      "en": "Plan different routes"
+    },
+    "pazardzhik.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "pazardzhik.continuation.title": {
+      "bg": "Спортен ден за целия квартал",
+      "en": "Sports day for the neighbourhood"
+    },
+    "pazardzhik.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "pazardzhik.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "pazardzhik.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "pazardzhik.occasion-handover.title": {
+      "bg": "Празник на Пазарджик · следващото поколение",
+      "en": "Pazardzhik City Day · the next generation"
+    },
+    "pazardzhik.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "pazardzhik.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "pazardzhik.occasion-organiser.title": {
+      "bg": "Празник на Пазарджик · зад програмата",
+      "en": "Pazardzhik City Day · behind the programme"
+    },
+    "pazardzhik.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "pazardzhik.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "pazardzhik.occasion.body": {
+      "bg": "За 21 май предстои градски празник. Семейство от квартала кани децата да занесат рисунки за общо табло.",
+      "en": "City Day is coming on May 21. A neighbourhood family invites children to bring drawings for a shared display."
+    },
+    "pazardzhik.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "pazardzhik.occasion.title": {
+      "bg": "Празник на Пазарджик",
+      "en": "Pazardzhik City Day"
+    },
+    "pazardzhik.story.body": {
+      "bg": "Приятели готвят спортен ден в парк „Острова“. Едни искат състезание, други идват за игра без класиране.",
+      "en": "Friends are planning a sports day in Ostrova Park. Some want a competition and others just want to play without rankings."
+    },
+    "pazardzhik.story.join.label": {
+      "bg": "Планирай игрите",
+      "en": "Plan the games"
+    },
+    "pazardzhik.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "pazardzhik.story.title": {
+      "bg": "Събота на Острова",
+      "en": "Saturday on Ostrova Island"
+    },
+    "pernik.childhood.body": {
+      "bg": "На площада виждаш как двама участници придържат огромен калпак, докато третият си връзва обувките.",
+      "en": "In the square, you see two performers holding an enormous headdress while a third ties their shoes."
+    },
+    "pernik.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "pernik.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "pernik.childhood.title": {
+      "bg": "площад „Кракра“",
+      "en": "Krakra Square"
+    },
+    "pernik.community.body": {
+      "bg": "Пътуващи след вечерна смяна и хора, които ходят на събития в София, обсъждат удобни връзки до кварталите.",
+      "en": "Evening shift workers and people going to events in Sofia discuss connections to their neighbourhoods."
+    },
+    "pernik.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "pernik.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "pernik.community.title": {
+      "bg": "Последен влак до вкъщи",
+      "en": "The last train home"
+    },
+    "pernik.continuation.body": {
+      "bg": "Майсторът посреща нов ученик. Поверява ти да разкажеш как се стига от скица до проба.",
+      "en": "The maker welcomes a new learner and asks you to explain how a sketch becomes a fitting."
+    },
+    "pernik.continuation.finish.label": {
+      "bg": "Води първата проба",
+      "en": "Lead the first fitting"
+    },
+    "pernik.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "pernik.continuation.title": {
+      "bg": "Следващата маска",
+      "en": "The next mask"
+    },
+    "pernik.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "pernik.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "pernik.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "pernik.occasion-handover.title": {
+      "bg": "Международният фестивал „Сурва“ · следващото поколение",
+      "en": "Surva International Festival · the next generation"
+    },
+    "pernik.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "pernik.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "pernik.occasion-organiser.title": {
+      "bg": "Международният фестивал „Сурва“ · зад програмата",
+      "en": "Surva International Festival · behind the programme"
+    },
+    "pernik.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "pernik.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "pernik.occasion.body": {
+      "bg": "За международния фестивал „Сурва“ група подготвя маските и чака ред за репетиция на площада.",
+      "en": "For the Surva international festival, a group gets its masks ready and waits for a rehearsal slot in the square."
+    },
+    "pernik.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "pernik.occasion.title": {
+      "bg": "Международният фестивал „Сурва“",
+      "en": "Surva International Festival"
+    },
+    "pernik.story.body": {
+      "bg": "В работилницата остава място за ученик. Има образец за маска, но трябва да я нагласите за конкретен човек.",
+      "en": "There’s room for a learner in the workshop. There’s a pattern for the mask, but it has to fit the person wearing it."
+    },
+    "pernik.story.join.label": {
+      "bg": "Работи с майстора",
+      "en": "Work with the maker"
+    },
+    "pernik.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "pernik.story.title": {
+      "bg": "Маска за първото дефиле",
+      "en": "A mask for the first parade"
+    },
+    "pernik.surova-village.body": {
+      "bg": "На 13 януари познати те канят да видиш сурвакарите в тяхното село в Пернишко. Питат дали искаш да чуеш как се готвят за обреда.",
+      "en": "On 13 January, friends invite you to watch the masked performers in their village in the Pernik region. They ask if you’d like to hear how they prepare for the custom."
+    },
+    "pernik.surova-village.listen.label": {
+      "bg": "Помоли за разказ",
+      "en": "Ask for the story"
+    },
+    "pernik.surova-village.title": {
+      "bg": "Гостуване за Сурова",
+      "en": "A visit for Surova"
+    },
+    "pernik.surova-village.visit.label": {
+      "bg": "Отиди на гости",
+      "en": "Visit"
+    },
+    "pleven.childhood.body": {
+      "bg": "На площада си измисляте задача да минете, без да стъпвате в очертанията на плочките.",
+      "en": "In the square, you invent a game where you can’t step on any paving lines."
+    },
+    "pleven.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "pleven.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "pleven.childhood.title": {
+      "bg": "площад „Възраждане“",
+      "en": "Vazrazhdane Square"
+    },
+    "pleven.community.body": {
+      "bg": "На квартална среща се обсъждат пейки и спирка близо до входа, за да могат повече хора да стигат до парка.",
+      "en": "A neighbourhood meeting discusses benches and a stop near the entrance so more people can reach the park."
+    },
+    "pleven.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "pleven.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "pleven.community.title": {
+      "bg": "Достъп до Кайлъка",
+      "en": "Access to Kaylaka"
+    },
+    "pleven.continuation.body": {
+      "bg": "Същият екип те кани да подготвиш материали за следващата група.",
+      "en": "The same team invites you to prepare materials for the next group."
+    },
+    "pleven.continuation.finish.label": {
+      "bg": "Направи учебните материали",
+      "en": "Make the learning materials"
+    },
+    "pleven.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "pleven.continuation.title": {
+      "bg": "Въпроси за следващия клас",
+      "en": "Questions for the next class"
+    },
+    "pleven.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "pleven.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "pleven.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "pleven.occasion-handover.title": {
+      "bg": "Празник на Плевен · следващото поколение",
+      "en": "Pleven City Day · the next generation"
+    },
+    "pleven.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "pleven.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "pleven.occasion-organiser.title": {
+      "bg": "Празник на Плевен · зад програмата",
+      "en": "Pleven City Day · behind the programme"
+    },
+    "pleven.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "pleven.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "pleven.occasion.body": {
+      "bg": "За 15 май има празнична програма. Ученическият клуб предлага да помогнете да ориентирате хората между събитията.",
+      "en": "There’s a programme of events for May 15. Your school club suggests helping people find their way between them."
+    },
+    "pleven.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "pleven.occasion.title": {
+      "bg": "Празник на Плевен",
+      "en": "Pleven City Day"
+    },
+    "pleven.story.body": {
+      "bg": "Група студенти от Медицинския университет подготвя занимание за ученици. Иска да пробва обясненията пред някого.",
+      "en": "A group from the Medical University is preparing a workshop for pupils. They need someone to try the explanations on."
+    },
+    "pleven.story.join.label": {
+      "bg": "Пробвай заниманието",
+      "en": "Try the activity"
+    },
+    "pleven.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "pleven.story.title": {
+      "bg": "Демонстрация по науки",
+      "en": "A science demonstration"
+    },
+    "plovdiv.childhood.body": {
+      "bg": "В „Тракия“ се договаряте до коя пейка стига кварталът на вашата игра. Картата е нарисувана с тебешир.",
+      "en": "In Trakia you agree which bench is the edge of your game’s territory. The map is drawn in chalk."
+    },
+    "plovdiv.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "plovdiv.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "plovdiv.childhood.title": {
+      "bg": "квартал „Тракия“",
+      "en": "Trakia district"
+    },
+    "plovdiv.community.body": {
+      "bg": "Жители сравняват връзките между квартала, центъра и работните места извън града. Късният курс е най-спорният.",
+      "en": "Residents compare connections between the district, the centre and jobs outside the city. The late service is the most contentious."
+    },
+    "plovdiv.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "plovdiv.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "plovdiv.community.title": {
+      "bg": "Път от „Тракия“ до работа",
+      "en": "Getting to work from Trakia"
+    },
+    "plovdiv.continuation.body": {
+      "bg": "Контакт от ателието предлага да покажеш проекта на технически екип. Срещата съвпада с друга възможност в центъра.",
+      "en": "A contact from the studio offers to show the project to a technical team. The meeting clashes with another opportunity in the centre."
+    },
+    "plovdiv.continuation.finish.label": {
+      "bg": "Представи проекта си",
+      "en": "Present your project"
+    },
+    "plovdiv.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "plovdiv.continuation.title": {
+      "bg": "Портфолио и път до стажа",
+      "en": "A portfolio and a route to an internship"
+    },
+    "plovdiv.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "plovdiv.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "plovdiv.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "plovdiv.occasion-handover.title": {
+      "bg": "Празник на Пловдив и Съединението · следващото поколение",
+      "en": "Plovdiv City Day and Unification Day · the next generation"
+    },
+    "plovdiv.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "plovdiv.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "plovdiv.occasion-organiser.title": {
+      "bg": "Празник на Пловдив и Съединението · зад програмата",
+      "en": "Plovdiv City Day and Unification Day · behind the programme"
+    },
+    "plovdiv.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "plovdiv.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "plovdiv.occasion.body": {
+      "bg": "На 6 септември центърът е пълен. Познати от клуб по история правят малък маршрут между местата за честването.",
+      "en": "The centre fills up on September 6. People from your history club are making a short route between the celebration venues."
+    },
+    "plovdiv.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "plovdiv.occasion.title": {
+      "bg": "Празник на Пловдив и Съединението",
+      "en": "Plovdiv City Day and Unification Day"
+    },
+    "plovdiv.story.body": {
+      "bg": "В ателие в Капана подготвят ученическа изложба. Трябва някой да реши как рисунките и малките конструкции ще се поберат заедно.",
+      "en": "A studio in Kapana is preparing a student exhibition. Someone has to work out how to fit drawings and small constructions together."
+    },
+    "plovdiv.story.join.label": {
+      "bg": "Подреди изложбата",
+      "en": "Arrange the exhibition"
+    },
+    "plovdiv.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "plovdiv.story.title": {
+      "bg": "След час в Капана",
+      "en": "After class in Kapana"
+    },
+    "razgrad.childhood.body": {
+      "bg": "На площада търсите къде в сянката да седнете за закуска. Всеки носи по нещо различно.",
+      "en": "In the square, you look for a shady spot for a snack. Everyone brought something different."
+    },
+    "razgrad.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "razgrad.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "razgrad.childhood.title": {
+      "bg": "площад „Независимост“",
+      "en": "Nezavisimost Square"
+    },
+    "razgrad.community.body": {
+      "bg": "Учители предлагат споделено място за опити и изложби. Търсят график, който работи и за малките училища.",
+      "en": "Teachers propose a shared room for experiments and exhibitions. They need a schedule that can work for small schools too."
+    },
+    "razgrad.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "razgrad.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "razgrad.community.title": {
+      "bg": "Център за ученически проекти",
+      "en": "A centre for school projects"
+    },
+    "razgrad.continuation.body": {
+      "bg": "Ръководителят предлага да обясните метода на посетителите. Иска да направиш дегустацията разбираема и за деца.",
+      "en": "The club leader suggests explaining the method to visitors. They want you to make it clear for children too."
+    },
+    "razgrad.continuation.finish.label": {
+      "bg": "Води дегустацията",
+      "en": "Lead the tasting"
+    },
+    "razgrad.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "razgrad.continuation.title": {
+      "bg": "Демонстрация на панаира",
+      "en": "A demonstration at the fair"
+    },
+    "razgrad.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "razgrad.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "razgrad.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "razgrad.occasion-handover.title": {
+      "bg": "Панаирът на киселото мляко · следващото поколение",
+      "en": "Yogurt Fair · the next generation"
+    },
+    "razgrad.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "razgrad.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "razgrad.occasion-organiser.title": {
+      "bg": "Панаирът на киселото мляко · зад програмата",
+      "en": "Yogurt Fair · behind the programme"
+    },
+    "razgrad.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "razgrad.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "razgrad.occasion.body": {
+      "bg": "На Панаира на киселото мляко отбори подготвят дегустации. Едни искат да обяснят съставките, други разказват откъде е рецептата.",
+      "en": "Teams at the Yogurt Fair prepare tastings. Some want to explain the ingredients, others tell the story of the recipe."
+    },
+    "razgrad.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "razgrad.occasion.title": {
+      "bg": "Панаирът на киселото мляко",
+      "en": "Yogurt Fair"
+    },
+    "razgrad.story.body": {
+      "bg": "Училищен клуб сравнява проби от различни рецепти. Ти записваш наблюденията, без да знаеш коя рецепта е на кого.",
+      "en": "A school club compares samples from different recipes. You record what people notice without knowing whose recipe is whose."
+    },
+    "razgrad.story.join.label": {
+      "bg": "Събери наблюденията",
+      "en": "Collect the observations"
+    },
+    "razgrad.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "razgrad.story.title": {
+      "bg": "Как се описва вкус",
+      "en": "How to describe a taste"
+    },
+    "ruse.childhood.body": {
+      "bg": "От площада се опитвате да стигнете до кея по улица, по която още не сте минавали.",
+      "en": "From the square you try to reach the quay along a street you haven’t taken before."
+    },
+    "ruse.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "ruse.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "ruse.childhood.title": {
+      "bg": "площад „Свобода“ в Русе",
+      "en": "Ruse’s Svoboda Square"
+    },
+    "ruse.community.body": {
+      "bg": "Предлага се пешеходен маршрут за хора, които идват за събития и не познават улиците край реката.",
+      "en": "A walking route is proposed for people coming to events who don’t know the streets near the river."
+    },
+    "ruse.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "ruse.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "ruse.community.title": {
+      "bg": "Връзка от центъра до кея",
+      "en": "A link from the centre to the quay"
+    },
+    "ruse.continuation.body": {
+      "bg": "Наставникът ти праща проект, в който две места по Дунав трябва да обменят материали в един ден.",
+      "en": "The mentor sends you a project where two places along the Danube need to exchange materials in one day."
+    },
+    "ruse.continuation.finish.label": {
+      "bg": "Направи общ график",
+      "en": "Make a shared schedule"
+    },
+    "ruse.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "ruse.continuation.title": {
+      "bg": "Две точки по реката",
+      "en": "Two stops along the river"
+    },
+    "ruse.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "ruse.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "ruse.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "ruse.occasion-handover.title": {
+      "bg": "„Мартенски музикални дни“ · следващото поколение",
+      "en": "March Music Days · the next generation"
+    },
+    "ruse.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "ruse.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "ruse.occasion-organiser.title": {
+      "bg": "„Мартенски музикални дни“ · зад програмата",
+      "en": "March Music Days · behind the programme"
+    },
+    "ruse.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "ruse.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "ruse.occasion.body": {
+      "bg": "За „Мартенски музикални дни“ се събира публика пред Доходното здание. Познат има нужда от помощ да упъти гости.",
+      "en": "For March Music Days, audiences gather by the Revenue Building. Someone you know needs help directing visitors."
+    },
+    "ruse.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "ruse.occasion.title": {
+      "bg": "„Мартенски музикални дни“",
+      "en": "March Music Days"
+    },
+    "ruse.story.body": {
+      "bg": "На среща за транспорт ти дават учебен казус с часове за автобус, склад и доставка. Трябва да намериш връзка, която спестява чакане.",
+      "en": "At a transport workshop you get a case study with bus, warehouse and delivery times. You have to find a connection that cuts waiting."
+    },
+    "ruse.story.join.label": {
+      "bg": "Подреди връзките",
+      "en": "Arrange the connections"
+    },
+    "ruse.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "ruse.story.title": {
+      "bg": "Разписание край Дунав",
+      "en": "A timetable by the Danube"
+    },
+    "samokov.childhood.body": {
+      "bg": "Край Голямата чешма се опитваш да пренесеш вода в чаша, без да полееш обувките си. Пробвате отново.",
+      "en": "By the Great Fountain, you try to carry a cup of water without spilling it on your shoes. You try again."
+    },
+    "samokov.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "samokov.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "samokov.childhood.title": {
+      "bg": "площад „Захарий Зограф“",
+      "en": "Zahari Zograf Square"
+    },
+    "samokov.community.body": {
+      "bg": "Събират се предложения за връзките между Самоков и Боровец през зимата и в по-спокойните месеци.",
+      "en": "Suggestions are being collected for links between Samokov and Borovets in winter and the quieter months."
+    },
+    "samokov.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "samokov.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "samokov.community.title": {
+      "bg": "Пътуване в два сезона",
+      "en": "Getting around in two seasons"
+    },
+    "samokov.continuation.body": {
+      "bg": "Екипът те кани отново. Нов човек започва работа и се чуди как да стига, когато закъснее автобусът.",
+      "en": "The team invites you back. A new starter wonders how to get there when the bus is late."
+    },
+    "samokov.continuation.finish.label": {
+      "bg": "Направи общ план за смените",
+      "en": "Make a shared shift plan"
+    },
+    "samokov.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "samokov.continuation.title": {
+      "bg": "Следващият зимен сезон",
+      "en": "Next winter’s season"
+    },
+    "samokov.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "samokov.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "samokov.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "samokov.occasion-handover.title": {
+      "bg": "Празник на Самоков · следващото поколение",
+      "en": "Samokov City Day · the next generation"
+    },
+    "samokov.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "samokov.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "samokov.occasion-organiser.title": {
+      "bg": "Празник на Самоков · зад програмата",
+      "en": "Samokov City Day · behind the programme"
+    },
+    "samokov.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "samokov.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "samokov.occasion.body": {
+      "bg": "За празника на Самоков на 21 август познати се събират в центъра. Някой предлага да помогнете за детските занимания.",
+      "en": "People you know meet in the centre for Samokov City Day on August 21. Someone suggests helping with children’s activities."
+    },
+    "samokov.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "samokov.occasion.title": {
+      "bg": "Празник на Самоков",
+      "en": "Samokov City Day"
+    },
+    "samokov.story.body": {
+      "bg": "В обект край Боровец търсят помощник за зимата. Трябва да стигаш навреме от града и да знаеш какво да правиш при спрян курс.",
+      "en": "A venue near Borovets needs winter help. You have to get there from town and know what to do if a service is cancelled."
+    },
+    "samokov.story.join.label": {
+      "bg": "Поеми зимната смяна",
+      "en": "Take the winter shift"
+    },
+    "samokov.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "samokov.story.title": {
+      "bg": "Зимна смяна към Боровец",
+      "en": "A winter shift near Borovets"
+    },
+    "shumen.childhood.body": {
+      "bg": "На площада се опитваш да познаеш кой музикант репетира наоколо. След малко звукът идва от друг прозорец.",
+      "en": "In the square you try to guess which musician is practising nearby. A moment later, the sound comes from another window."
+    },
+    "shumen.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "shumen.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "shumen.childhood.title": {
+      "bg": "площад „Кристал“",
+      "en": "Kristal Square"
+    },
+    "shumen.community.body": {
+      "bg": "Обсъжда се пешеходен маршрут между старите сгради и Томбул джамия. Семейства искат обозначения и места за почивка.",
+      "en": "A walking route between historic buildings and Tombul Mosque is being discussed. Families want signs and places to rest."
+    },
+    "shumen.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "shumen.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "shumen.community.title": {
+      "bg": "Достъп до културен маршрут",
+      "en": "Access to a heritage route"
+    },
+    "shumen.continuation.body": {
+      "bg": "От трупата те канят, защото идва нов човек зад кулисите. Питат дали ще покажеш коя част е най-трудна.",
+      "en": "The troupe calls because someone new is joining backstage. They ask you to show what’s hardest."
+    },
+    "shumen.continuation.finish.label": {
+      "bg": "Подготви пробната вечер",
+      "en": "Prepare a practice evening"
+    },
+    "shumen.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "shumen.continuation.title": {
+      "bg": "Въвеждане на нов помощник",
+      "en": "Showing a new helper the ropes"
+    },
+    "shumen.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "shumen.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "shumen.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "shumen.occasion-handover.title": {
+      "bg": "Празник на Шумен · следващото поколение",
+      "en": "Shumen City Day · the next generation"
+    },
+    "shumen.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "shumen.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "shumen.occasion-organiser.title": {
+      "bg": "Празник на Шумен · зад програмата",
+      "en": "Shumen City Day · behind the programme"
+    },
+    "shumen.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "shumen.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "shumen.occasion.body": {
+      "bg": "На 11 май градът има празнична програма. Ученическият театрален клуб подготвя кратък откъс за среща с публиката.",
+      "en": "On May 11 the city has a programme of celebrations. The school theatre club is preparing a short excerpt for an audience."
+    },
+    "shumen.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "shumen.occasion.title": {
+      "bg": "Празник на Шумен",
+      "en": "Shumen City Day"
+    },
+    "shumen.story.body": {
+      "bg": "В театралната група са оставили дълъг списък с реквизит. Трябва да подредиш предметите по реда, в който ще трябват.",
+      "en": "The theatre group has left a long props list. You need to arrange things in the order they’ll be needed."
+    },
+    "shumen.story.join.label": {
+      "bg": "Подреди реквизита",
+      "en": "Set the props in order"
+    },
+    "shumen.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "shumen.story.title": {
+      "bg": "Зад кулисите",
+      "en": "Backstage"
+    },
+    "silistra.childhood.body": {
+      "bg": "Край Дунавския парк възрастен ти показва снимка на същия бряг от преди много години. Търсите кое дърво още е там.",
+      "en": "By Danube Park, an adult shows you a picture of the same bank from years ago. You look for a tree that’s still there."
+    },
+    "silistra.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "silistra.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "silistra.childhood.title": {
+      "bg": "площад „Свобода“ в Силистра",
+      "en": "Silistra’s Svoboda Square"
+    },
+    "silistra.community.body": {
+      "bg": "Възрастни хора и млади семейства предлагат различни места за почивка по пътя към Дунавския парк.",
+      "en": "Older residents and young families propose different places to rest on the way to Danube Park."
+    },
+    "silistra.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "silistra.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "silistra.community.title": {
+      "bg": "Къде да има пейки",
+      "en": "Where to put the benches"
+    },
+    "silistra.continuation.body": {
+      "bg": "В читалището научиха за снимките и предложиха среща, на която други хора да добавят свои.",
+      "en": "The community centre heard about the pictures and suggested a meet-up where others could add their own."
+    },
+    "silistra.continuation.finish.label": {
+      "bg": "Събери снимките на едно място",
+      "en": "Bring the photos together"
+    },
+    "silistra.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "silistra.continuation.title": {
+      "bg": "Албум от два бряга",
+      "en": "An album from two banks"
+    },
+    "silistra.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "silistra.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "silistra.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "silistra.occasion-handover.title": {
+      "bg": "Празник на Силистра · следващото поколение",
+      "en": "Silistra City Day · the next generation"
+    },
+    "silistra.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "silistra.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "silistra.occasion-organiser.title": {
+      "bg": "Празник на Силистра · зад програмата",
+      "en": "Silistra City Day · behind the programme"
+    },
+    "silistra.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "silistra.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "silistra.occasion.body": {
+      "bg": "На Кръстовден има градски празник. Някои семейства се срещат след службата, други отиват направо на общата програма.",
+      "en": "On the Feast of the Cross, there’s a City Day celebration. Some families meet after the service and others go straight to the public events."
+    },
+    "silistra.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "silistra.occasion.title": {
+      "bg": "Празник на Силистра",
+      "en": "Silistra City Day"
+    },
+    "silistra.story.body": {
+      "bg": "Близък предлага да запишете разказ как се е променил брегът, преди снимките да се разпилеят.",
+      "en": "Someone close suggests recording how the riverbank changed before the photographs are scattered."
+    },
+    "silistra.story.join.label": {
+      "bg": "Запиши разказа",
+      "en": "Record the story"
+    },
+    "silistra.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "silistra.story.title": {
+      "bg": "Реката в семейния албум",
+      "en": "The river in the family album"
+    },
+    "sliven.childhood.body": {
+      "bg": "На площада опитвате да отгатнете каква ще е гледката към Сините камъни, като се вдигнат облаците.",
+      "en": "In the square, you try to guess what the Blue Rocks will look like once the clouds lift."
+    },
+    "sliven.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "sliven.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "sliven.childhood.title": {
+      "bg": "площад „Хаджи Димитър“",
+      "en": "Hadzhi Dimitar Square"
+    },
+    "sliven.community.body": {
+      "bg": "Разхождащи се и пътуващи за работа обсъждат дали допълнителен курс през почивните дни ще е полезен.",
+      "en": "Walkers and commuters discuss whether an extra weekend service would help."
+    },
+    "sliven.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "sliven.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "sliven.community.title": {
+      "bg": "Път до планината",
+      "en": "Getting to the mountain"
+    },
+    "sliven.continuation.body": {
+      "bg": "Човек от проекта те кани в ателие. Искат да използват твоите проби, за да обучат новите помощници.",
+      "en": "Someone from the project invites you to a workshop. They want to use your samples to train new helpers."
+    },
+    "sliven.continuation.finish.label": {
+      "bg": "Обясни какво се променя",
+      "en": "Explain what changes"
+    },
+    "sliven.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "sliven.continuation.title": {
+      "bg": "Проби за ателието",
+      "en": "Samples for a workshop"
+    },
+    "sliven.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "sliven.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "sliven.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "sliven.occasion-handover.title": {
+      "bg": "Димитровден в Сливен · следващото поколение",
+      "en": "St Demetrius Day in Sliven · the next generation"
+    },
+    "sliven.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "sliven.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "sliven.occasion-organiser.title": {
+      "bg": "Димитровден в Сливен · зад програмата",
+      "en": "St Demetrius Day in Sliven · behind the programme"
+    },
+    "sliven.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "sliven.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "sliven.occasion.body": {
+      "bg": "За Димитровден се готви градска програма. Познат от училище кани хората да споделят снимки от предишни празници.",
+      "en": "Sliven is preparing its St Demetrius Day programme. Someone you know from school invites people to share photos from past celebrations."
+    },
+    "sliven.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "sliven.occasion.title": {
+      "bg": "Димитровден в Сливен",
+      "en": "St Demetrius Day in Sliven"
+    },
+    "sliven.story.body": {
+      "bg": "В проекта за текстилния музей класът трябва да обясни защо две на вид сходни тъкани се износват различно.",
+      "en": "For a textile museum project, the class has to explain why two similar-looking fabrics wear differently."
+    },
+    "sliven.story.join.label": {
+      "bg": "Подреди пробите",
+      "en": "Arrange the samples"
+    },
+    "sliven.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "sliven.story.title": {
+      "bg": "Плат, който разказва",
+      "en": "A fabric with a story"
+    },
+    "smolyan.childhood.body": {
+      "bg": "В Райково питаш защо следобед слънцето се скрива зад склона, а отсрещните къщи още светят.",
+      "en": "In Raykovo, you ask why the sun disappears behind the slope while the houses opposite are still lit."
+    },
+    "smolyan.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "smolyan.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "smolyan.childhood.title": {
+      "bg": "квартал „Райково“",
+      "en": "Raykovo district"
+    },
+    "smolyan.community.body": {
+      "bg": "Родители и хора след смяна предлагат последният автобус да минава след края на заниманията.",
+      "en": "Parents and shift workers suggest running the last bus after evening activities end."
+    },
+    "smolyan.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "smolyan.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "smolyan.community.title": {
+      "bg": "Вечерен автобус между кварталите",
+      "en": "An evening bus between districts"
+    },
+    "smolyan.continuation.body": {
+      "bg": "От клуба те канят пак. Този път искат да обясниш как се намира първото съзвездие.",
+      "en": "The club invites you back. This time they want you to explain how to find the first constellation."
+    },
+    "smolyan.continuation.finish.label": {
+      "bg": "Покажи откъде се започва",
+      "en": "Show where to start"
+    },
+    "smolyan.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "smolyan.continuation.title": {
+      "bg": "Наблюдение с новата група",
+      "en": "Stargazing with a new group"
+    },
+    "smolyan.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "smolyan.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "smolyan.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "smolyan.occasion-handover.title": {
+      "bg": "Празник на Смолян · следващото поколение",
+      "en": "Smolyan City Day · the next generation"
+    },
+    "smolyan.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "smolyan.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "smolyan.occasion-organiser.title": {
+      "bg": "Празник на Смолян · зад програмата",
+      "en": "Smolyan City Day · behind the programme"
+    },
+    "smolyan.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "smolyan.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "smolyan.occasion.body": {
+      "bg": "На 21 октомври Планетариумът е част от празничната програма в града. Ученици се канят да занесат рисунки за общо табло.",
+      "en": "On October 21 the Planetarium is part of the city’s celebrations. Pupils want to bring drawings for a shared display."
+    },
+    "smolyan.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "smolyan.occasion.title": {
+      "bg": "Празник на Смолян",
+      "en": "Smolyan City Day"
+    },
+    "smolyan.story.body": {
+      "bg": "Клуб в Планетариума подготвя наблюдение. Трябва да има занимание и ако облаците скрият небето.",
+      "en": "A club at the Planetarium plans a stargazing session. They also need something to do if clouds hide the sky."
+    },
+    "smolyan.story.join.label": {
+      "bg": "Приготви резервно занимание",
+      "en": "Prepare a backup activity"
+    },
+    "smolyan.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "smolyan.story.title": {
+      "bg": "Вечер с телескоп",
+      "en": "An evening with a telescope"
+    },
+    "sofia.childhood.body": {
+      "bg": "В „Младост“ още не помниш номера на блока, но можеш да покажеш на другите по коя алея да стигнат.",
+      "en": "In Mladost you still don’t know the block number, but you can tell everyone which path gets them there."
+    },
+    "sofia.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "sofia.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "sofia.childhood.title": {
+      "bg": "квартал „Младост“",
+      "en": "Mladost district"
+    },
+    "sofia.community.body": {
+      "bg": "Съседи сравняват два пешеходни маршрута до станцията в „Младост“. Единият има по-малко пресичания, другият е осветен вечер.",
+      "en": "Neighbours compare two walks to a Metro station in Mladost. One has fewer crossings; the other stays lit at night."
+    },
+    "sofia.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "sofia.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "sofia.community.title": {
+      "bg": "Между блока и метрото",
+      "en": "Between the block and the Metro"
+    },
+    "sofia.continuation.body": {
+      "bg": "В клуба запомниха как си сравнил маршрутите. Молят те да направиш карта за хора, които още не познават района.",
+      "en": "The club remembers how you compared the routes. They ask you to make a map for people new to the area."
+    },
+    "sofia.continuation.finish.label": {
+      "bg": "Направи карта от спирката",
+      "en": "Map the route from the stop"
+    },
+    "sofia.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "sofia.continuation.title": {
+      "bg": "Карта за новите в квартала",
+      "en": "A map for newcomers"
+    },
+    "sofia.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "sofia.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "sofia.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "sofia.occasion-handover.title": {
+      "bg": "Денят на София · следващото поколение",
+      "en": "Sofia City Day · the next generation"
+    },
+    "sofia.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "sofia.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "sofia.occasion-organiser.title": {
+      "bg": "Денят на София · зад програмата",
+      "en": "Sofia City Day · behind the programme"
+    },
+    "sofia.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "sofia.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "sofia.occasion.body": {
+      "bg": "За Деня на София се правят маршрути между градските събития. Група приятели предлага да се придвижите заедно между два квартала.",
+      "en": "Routes are being planned between events for Sofia City Day. Friends suggest travelling between two neighbourhoods together."
+    },
+    "sofia.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "sofia.occasion.title": {
+      "bg": "Денят на София",
+      "en": "Sofia City Day"
+    },
+    "sofia.story.body": {
+      "bg": "След VII клас сравняваш две гимназии и държиш в ръка две разписания. Едното оставя време за клуб, другото за среща с приятел.",
+      "en": "You’re comparing two secondary schools with two timetables in hand. One leaves time for a club, the other for a friend."
+    },
+    "sofia.story.join.label": {
+      "bg": "Сравни маршрутите с метрото",
+      "en": "Compare the Metro routes"
+    },
+    "sofia.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "sofia.story.title": {
+      "bg": "Две гимназии, два маршрута",
+      "en": "Two schools, two routes"
+    },
+    "stara-zagora.childhood.body": {
+      "bg": "В парка наблюдаваш как хората водят кучетата си по различни маршрути. Всяко куче има любимо място за спиране.",
+      "en": "In the park you watch people walk their dogs along different routes. Every dog has a favourite place to stop."
+    },
+    "stara-zagora.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "stara-zagora.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "stara-zagora.childhood.title": {
+      "bg": "парк „Артилерийски“",
+      "en": "Artileriyski Park"
+    },
+    "stara-zagora.community.body": {
+      "bg": "Хора, които тренират, и семейства с малки деца обсъждат къде чешма и сянка ще са най-полезни.",
+      "en": "People exercising and families with young children discuss where a drinking fountain and shade would help most."
+    },
+    "stara-zagora.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "stara-zagora.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "stara-zagora.community.title": {
+      "bg": "Вода и сянка в парка",
+      "en": "Water and shade in the park"
+    },
+    "stara-zagora.continuation.body": {
+      "bg": "Студент от проекта те кани за следващото издание. Иска да направиш упражнение за нови доброволци.",
+      "en": "A student from the project invites you back for the next round. They want you to make an exercise for new volunteers."
+    },
+    "stara-zagora.continuation.finish.label": {
+      "bg": "Подготви задачата за доброволците",
+      "en": "Prepare the volunteer activity"
+    },
+    "stara-zagora.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "stara-zagora.continuation.title": {
+      "bg": "Самостоятелна задача с наставник",
+      "en": "An independent task with a mentor"
+    },
+    "stara-zagora.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "stara-zagora.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "stara-zagora.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "stara-zagora.occasion-handover.title": {
+      "bg": "Празник на Стара Загора · следващото поколение",
+      "en": "Stara Zagora City Day · the next generation"
+    },
+    "stara-zagora.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "stara-zagora.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "stara-zagora.occasion-organiser.title": {
+      "bg": "Празник на Стара Загора · зад програмата",
+      "en": "Stara Zagora City Day · behind the programme"
+    },
+    "stara-zagora.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "stara-zagora.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "stara-zagora.occasion.body": {
+      "bg": "На 5 октомври се подготвя обща програма в центъра. Познат от университета пита дали ще помогнеш на щанда на клуба им.",
+      "en": "There’s a public programme in the centre on October 5. A university contact asks if you can help at their club’s stall."
+    },
+    "stara-zagora.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "stara-zagora.occasion.title": {
+      "bg": "Празник на Стара Загора",
+      "en": "Stara Zagora City Day"
+    },
+    "stara-zagora.story.body": {
+      "bg": "Студенти подготвят образователен проект за грижа за животни. Имат карта и искат да проверят какво действително се случва на всяко място.",
+      "en": "Students are preparing an educational project about animal care. They have a map and want to see what happens at each spot."
+    },
+    "stara-zagora.story.join.label": {
+      "bg": "Запиши наблюденията",
+      "en": "Record the observations"
+    },
+    "stara-zagora.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "stara-zagora.story.title": {
+      "bg": "Наблюдения в парка",
+      "en": "Observations in the park"
+    },
+    "targovishte.childhood.body": {
+      "bg": "Отивате до „Борово око“ и спорите коя пътека е по-кратка. На връщане искате да измерите и другата.",
+      "en": "You go to Borovo Oko and argue about which path is shorter. On the way back you want to measure the other one too."
+    },
+    "targovishte.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "targovishte.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "targovishte.childhood.title": {
+      "bg": "площад „Свобода“ в Търговище",
+      "en": "Targovishte’s Svoboda Square"
+    },
+    "targovishte.community.body": {
+      "bg": "Търговци и посетители обсъждат как да има повече място за разминаване, без да се губят демонстрации.",
+      "en": "Vendors and visitors discuss how to leave more space to pass without losing demonstrations."
+    },
+    "targovishte.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "targovishte.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "targovishte.community.title": {
+      "bg": "Проход между щандовете",
+      "en": "A clear way between stalls"
+    },
+    "targovishte.continuation.body": {
+      "bg": "За следващия панаир семейството предлага самостоятелен час. Трябва да решиш какво ще може да пробва посетителят.",
+      "en": "For the next fair, the family offers you a slot of your own. You decide what visitors can try."
+    },
+    "targovishte.continuation.finish.label": {
+      "bg": "Води своя час",
+      "en": "Run your slot"
+    },
+    "targovishte.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "targovishte.continuation.title": {
+      "bg": "Собствен час на щанда",
+      "en": "Your own slot at the stall"
+    },
+    "targovishte.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "targovishte.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "targovishte.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "targovishte.occasion-handover.title": {
+      "bg": "Пролетният панаир · следващото поколение",
+      "en": "Spring Fair · the next generation"
+    },
+    "targovishte.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "targovishte.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "targovishte.occasion-organiser.title": {
+      "bg": "Пролетният панаир · зад програмата",
+      "en": "Spring Fair · behind the programme"
+    },
+    "targovishte.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "targovishte.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "targovishte.occasion.body": {
+      "bg": "По време на Пролетния панаир майстори отварят щандове. Познат иска помощ да подреди реда на демонстрациите.",
+      "en": "Craftspeople open their stalls during the Spring Fair. Someone you know asks for help scheduling the demonstrations."
+    },
+    "targovishte.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "targovishte.occasion.title": {
+      "bg": "Пролетният панаир",
+      "en": "Spring Fair"
+    },
+    "targovishte.story.body": {
+      "bg": "Семеен щанд предлага да покажете как се прави един предмет. Имате малко място и много хора, които искат да гледат.",
+      "en": "A family stall wants to show how an object is made. There’s little room and lots of people who want to watch."
+    },
+    "targovishte.story.join.label": {
+      "bg": "Подготви демонстрацията",
+      "en": "Prepare the demonstration"
+    },
+    "targovishte.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "targovishte.story.title": {
+      "bg": "Демонстрация на панаира",
+      "en": "A demonstration at the fair"
+    },
+    "tryavna.childhood.body": {
+      "bg": "На каменния мост се спираш да гледаш как водата минава под арката. Оставаш последен, защото все искаш още малко.",
+      "en": "On the stone bridge you stop to watch the water pass under the arch. You’re always last because you want one more minute."
+    },
+    "tryavna.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "tryavna.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "tryavna.childhood.title": {
+      "bg": "каменният мост в Трявна",
+      "en": "Tryavna’s stone bridge"
+    },
+    "tryavna.community.body": {
+      "bg": "Майстори и семейства обсъждат часове, когато младежите могат да пробват занаят след училище.",
+      "en": "Craftspeople and families discuss times when young people could try a craft after school."
+    },
+    "tryavna.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "tryavna.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "tryavna.community.title": {
+      "bg": "Място за ученици в ателиетата",
+      "en": "Room for learners in the workshops"
+    },
+    "tryavna.continuation.body": {
+      "bg": "Майсторът помни първото ти изделие. Кани те да го покажеш редом с едно от новите неща, които правиш.",
+      "en": "The woodcarver remembers your first piece and invites you to show it alongside something newer."
+    },
+    "tryavna.continuation.finish.label": {
+      "bg": "Подготви двете изделия",
+      "en": "Prepare both pieces"
+    },
+    "tryavna.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "tryavna.continuation.title": {
+      "bg": "Изделие за изложба",
+      "en": "A piece for an exhibition"
+    },
+    "tryavna.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "tryavna.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "tryavna.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "tryavna.occasion-handover.title": {
+      "bg": "Славейковите празници · следващото поколение",
+      "en": "Slaveykov Festival · the next generation"
+    },
+    "tryavna.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "tryavna.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "tryavna.occasion-organiser.title": {
+      "bg": "Славейковите празници · зад програмата",
+      "en": "Slaveykov Festival · behind the programme"
+    },
+    "tryavna.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "tryavna.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "tryavna.occasion.body": {
+      "bg": "За Славейковите празници в града се прави четене. Съсед предлага да донесете любимо стихотворение и да разкажете защо сте го избрали.",
+      "en": "There is a reading for the Slaveykov celebrations. A neighbour suggests bringing a favourite poem and saying why you picked it."
+    },
+    "tryavna.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "tryavna.occasion.title": {
+      "bg": "Славейковите празници",
+      "en": "Slaveykov Festival"
+    },
+    "tryavna.story.body": {
+      "bg": "Майстор в Трявна ти показва как една линия ляга по дървото. Дава ти парче за проба и време след училище.",
+      "en": "A woodcarver in Tryavna shows you how a line follows the grain. You get a scrap to practise on and some time after school."
+    },
+    "tryavna.story.join.label": {
+      "bg": "Довърши изделието",
+      "en": "Finish the piece"
+    },
+    "tryavna.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "tryavna.story.title": {
+      "bg": "Първо изделие в Трявна",
+      "en": "A first piece in Tryavna"
+    },
+    "varna.childhood.body": {
+      "bg": "Пред Фестивалния център оглеждаш афишите и се опитваш да познаеш кой концерт ще е най-шумен.",
+      "en": "Outside the Festival Centre, you study the posters and try to guess which concert will be loudest."
+    },
+    "varna.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "varna.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "varna.childhood.title": {
+      "bg": "Фестивалният и конгресен център",
+      "en": "the Festival and Congress Centre"
+    },
+    "varna.community.body": {
+      "bg": "Родители с колички и пешеходци искат по-ясни пресичания между спирките и крайбрежието.",
+      "en": "Parents with prams and people on foot ask for clearer crossings between the stops and the waterfront."
+    },
+    "varna.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "varna.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "varna.community.title": {
+      "bg": "Път до Морска гара",
+      "en": "A route to the Marine Station"
+    },
+    "varna.continuation.body": {
+      "bg": "Клубът те кани да покажеш на новите участници как преценяваш времето за придвижване.",
+      "en": "The club invites you back to show new participants how you estimate travel time."
+    },
+    "varna.continuation.finish.label": {
+      "bg": "Води занятието",
+      "en": "Run the workshop"
+    },
+    "varna.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "varna.continuation.title": {
+      "bg": "Следващият екипаж",
+      "en": "The next crew"
+    },
+    "varna.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "varna.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "varna.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "varna.occasion-handover.title": {
+      "bg": "„Варненско лято“ · следващото поколение",
+      "en": "Varna Summer Festival · the next generation"
+    },
+    "varna.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "varna.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "varna.occasion-organiser.title": {
+      "bg": "„Варненско лято“ · зад програмата",
+      "en": "Varna Summer Festival · behind the programme"
+    },
+    "varna.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "varna.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "varna.occasion.body": {
+      "bg": "По време на „Варненско лято“ доброволци упътват публика между залите. Можеш да се включиш за един концерт.",
+      "en": "During Varna Summer, volunteers guide listeners between venues. You can join them for one concert."
+    },
+    "varna.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "varna.occasion.title": {
+      "bg": "„Варненско лято“",
+      "en": "Varna Summer Festival"
+    },
+    "varna.story.body": {
+      "bg": "Клуб по корабоплаване дава на начинаещите карта и разписание. Пита как екипажът би прекарал свободния си ден на брега.",
+      "en": "A navigation club gives newcomers a map and a timetable. They ask how the crew could spend a day ashore."
+    },
+    "varna.story.join.label": {
+      "bg": "Направи маршрута",
+      "en": "Plot the route"
+    },
+    "varna.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "varna.story.title": {
+      "bg": "План на Морска гара",
+      "en": "A plan for the Marine Station"
+    },
+    "veliko-tarnovo.childhood.body": {
+      "bg": "Показват ти завой, при който една улица се вижда чак от другата страна на Янтра.",
+      "en": "Someone shows you a turn where a street comes into view all the way across the Yantra."
+    },
+    "veliko-tarnovo.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "veliko-tarnovo.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "veliko-tarnovo.childhood.title": {
+      "bg": "площад „Майка България“",
+      "en": "Mayka Bulgaria Square"
+    },
+    "veliko-tarnovo.community.body": {
+      "bg": "Хора от стръмна улица обсъждат осветление и парапет по маршрута до спирката.",
+      "en": "Residents of a steep street discuss lights and a handrail for the route to the bus stop."
+    },
+    "veliko-tarnovo.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "veliko-tarnovo.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "veliko-tarnovo.community.title": {
+      "bg": "Стъпалата към Янтра",
+      "en": "The steps towards the Yantra"
+    },
+    "veliko-tarnovo.continuation.body": {
+      "bg": "Единият занаятчия предлага обиколка с демонстрации и ти поверява началото.",
+      "en": "One craftsperson suggests a short tour with demonstrations and asks you to lead the opening."
+    },
+    "veliko-tarnovo.continuation.finish.label": {
+      "bg": "Води първата група",
+      "en": "Lead the first group"
+    },
+    "veliko-tarnovo.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "veliko-tarnovo.continuation.title": {
+      "bg": "Разходка с въпроси",
+      "en": "A tour full of questions"
+    },
+    "veliko-tarnovo.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "veliko-tarnovo.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "veliko-tarnovo.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "veliko-tarnovo.occasion-handover.title": {
+      "bg": "Празник на Велико Търново · следващото поколение",
+      "en": "Veliko Tarnovo City Day · the next generation"
+    },
+    "veliko-tarnovo.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "veliko-tarnovo.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "veliko-tarnovo.occasion-organiser.title": {
+      "bg": "Празник на Велико Търново · зад програмата",
+      "en": "Veliko Tarnovo City Day · behind the programme"
+    },
+    "veliko-tarnovo.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "veliko-tarnovo.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "veliko-tarnovo.occasion.body": {
+      "bg": "За празника на града предстои шествие. Познат от групата по история събира участници край центъра.",
+      "en": "A procession is coming up for City Day. Someone from your history group is gathering people near the centre."
+    },
+    "veliko-tarnovo.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "veliko-tarnovo.occasion.title": {
+      "bg": "Празник на Велико Търново",
+      "en": "Veliko Tarnovo City Day"
+    },
+    "veliko-tarnovo.story.body": {
+      "bg": "На Самоводската чаршия двама занаятчии се чудят как да обяснят работата си на посетителите в два реда.",
+      "en": "Two craftspeople on Samovodska Charshia wonder how to explain their work to visitors in two lines."
+    },
+    "veliko-tarnovo.story.join.label": {
+      "bg": "Предложи два надписа",
+      "en": "Draft two signs"
+    },
+    "veliko-tarnovo.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "veliko-tarnovo.story.title": {
+      "bg": "Табелки за чаршията",
+      "en": "Signs for the market street"
+    },
+    "vidin.childhood.body": {
+      "bg": "По кея намираш пръчка и мериш докъде е стигнала водата от последната ви разходка.",
+      "en": "On the quay you find a stick and measure how far the water has risen since your last walk."
+    },
+    "vidin.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "vidin.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "vidin.childhood.title": {
+      "bg": "площад „Бдинци“",
+      "en": "Bdintsi Square"
+    },
+    "vidin.community.body": {
+      "bg": "Съседи от две поколения сравняват идеи за достъпна алея и места за сядане по кея.",
+      "en": "Neighbours from two generations compare ideas for an accessible walkway and seats along the quay."
+    },
+    "vidin.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "vidin.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "vidin.community.title": {
+      "bg": "Свободен час край Дунав",
+      "en": "An hour by the Danube"
+    },
+    "vidin.continuation.body": {
+      "bg": "Учителят още пази снимките. Предлага да ги сравните с нови кадри и да поканите хората от тях.",
+      "en": "The teacher still has the photos. They suggest comparing them with new pictures and inviting the people in them."
+    },
+    "vidin.continuation.finish.label": {
+      "bg": "Събери хората от снимките",
+      "en": "Bring the people in the photos together"
+    },
+    "vidin.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "vidin.continuation.title": {
+      "bg": "Съобщение от Видин",
+      "en": "A message from Vidin"
+    },
+    "vidin.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "vidin.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "vidin.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "vidin.occasion-handover.title": {
+      "bg": "Видинският панаир · следващото поколение",
+      "en": "Vidin Fair · the next generation"
+    },
+    "vidin.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "vidin.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "vidin.occasion-organiser.title": {
+      "bg": "Видинският панаир · зад програмата",
+      "en": "Vidin Fair · behind the programme"
+    },
+    "vidin.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "vidin.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "vidin.occasion.body": {
+      "bg": "Панаирът отваря близо до Баба Вида. Семейство от съседната улица помага с щанд и търси още един човек.",
+      "en": "The fair opens near Baba Vida. A family from the next street is helping on a stall and needs another pair of hands."
+    },
+    "vidin.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "vidin.occasion.title": {
+      "bg": "Видинският панаир",
+      "en": "Vidin Fair"
+    },
+    "vidin.story.body": {
+      "bg": "Учител предлага да снимате Баба Вида и кея за училищен проект за всекидневието край Дунав.",
+      "en": "A teacher suggests photographing Baba Vida and the quay for a school project about life by the Danube."
+    },
+    "vidin.story.join.label": {
+      "bg": "Направи поредица снимки",
+      "en": "Shoot a photo series"
+    },
+    "vidin.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "vidin.story.title": {
+      "bg": "Крепостта през обектива",
+      "en": "The fortress through a lens"
+    },
+    "vratsa.childhood.body": {
+      "bg": "От Градската градина гледате къде скалите свършват в облаците. Всеки сочи различен връх.",
+      "en": "From the City Garden you watch the rocks disappear into the clouds. Everyone points at a different peak."
+    },
+    "vratsa.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "vratsa.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "vratsa.childhood.title": {
+      "bg": "Градската градина",
+      "en": "the City Garden"
+    },
+    "vratsa.community.body": {
+      "bg": "Съседи предлагат пешеходната пътека до парка да стане по-видима в сумрак.",
+      "en": "Neighbours suggest making the crossing to the park easier to see at dusk."
+    },
+    "vratsa.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "vratsa.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "vratsa.community.title": {
+      "bg": "Пресичане до парка",
+      "en": "A crossing to the park"
+    },
+    "vratsa.continuation.body": {
+      "bg": "Ръководителката те кани да покажеш на новите ученици как се прави маршрут с резервен вариант.",
+      "en": "The leader asks you to show new students how to make a route with a backup."
+    },
+    "vratsa.continuation.finish.label": {
+      "bg": "Подготви групата",
+      "en": "Prepare the group"
+    },
+    "vratsa.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "vratsa.continuation.title": {
+      "bg": "Следващата група към Вратцата",
+      "en": "The next group at the gorge"
+    },
+    "vratsa.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "vratsa.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "vratsa.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "vratsa.occasion-handover.title": {
+      "bg": "Ботевите дни · следващото поколение",
+      "en": "Botev Days · the next generation"
+    },
+    "vratsa.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "vratsa.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "vratsa.occasion-organiser.title": {
+      "bg": "Ботевите дни · зад програмата",
+      "en": "Botev Days · behind the programme"
+    },
+    "vratsa.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "vratsa.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "vratsa.occasion.body": {
+      "bg": "За Ботевите дни ученическа група подготвя кратко четене и среща със семействата.",
+      "en": "For Botev Days, a school group is preparing a short reading and a get-together with families."
+    },
+    "vratsa.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "vratsa.occasion.title": {
+      "bg": "Ботевите дни",
+      "en": "Botev Days"
+    },
+    "vratsa.story.body": {
+      "bg": "Класът готви излет към Вратцата. Прогнозата се мени и трябва резервна програма.",
+      "en": "Your class is planning an outing to Vratsata Gorge. The forecast keeps changing, so you need a backup."
+    },
+    "vratsa.story.join.label": {
+      "bg": "Направи резервен план",
+      "en": "Make a backup plan"
+    },
+    "vratsa.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "vratsa.story.title": {
+      "bg": "Два плана за поход",
+      "en": "Two plans for a hike"
+    },
+    "yambol.childhood.body": {
+      "bg": "На площада все още има парчета цветна хартия от украса. Познаваш коя е твоята по петното от лепило.",
+      "en": "Pieces of coloured paper from the decorations are still in the square. You recognize yours by a spot of glue."
+    },
+    "yambol.childhood.explore.label": {
+      "bg": "Разгледай с приятел",
+      "en": "Explore with a friend"
+    },
+    "yambol.childhood.remember.label": {
+      "bg": "Запази нещо за спомен",
+      "en": "Keep a souvenir"
+    },
+    "yambol.childhood.title": {
+      "bg": "площад „Освобождение“",
+      "en": "Osvobozhdenie Square"
+    },
+    "yambol.community.body": {
+      "bg": "Бегачи, колоездачи и хора с кучета обсъждат къде има нужда от повече място по алеята.",
+      "en": "Runners, cyclists and dog walkers discuss where the path needs more space."
+    },
+    "yambol.community.proposal.label": {
+      "bg": "Напиши предложение",
+      "en": "Submit a suggestion"
+    },
+    "yambol.community.research.label": {
+      "bg": "Попитай засегнатите",
+      "en": "Talk to the people affected"
+    },
+    "yambol.community.title": {
+      "bg": "Алея за общо ползване",
+      "en": "Sharing the riverside path"
+    },
+    "yambol.continuation.body": {
+      "bg": "Приятел от проекта предлага да покажете записа заедно със снимки на други участници.",
+      "en": "A friend from the project suggests showing the film with photographs from other participants."
+    },
+    "yambol.continuation.finish.label": {
+      "bg": "Подреди общата прожекция",
+      "en": "Arrange the shared screening"
+    },
+    "yambol.continuation.share.label": {
+      "bg": "Предай наученото",
+      "en": "Pass on what you learned"
+    },
+    "yambol.continuation.title": {
+      "bg": "Кино след дефилето",
+      "en": "A screening after the parade"
+    },
+    "yambol.occasion-handover.body": {
+      "bg": "Новите организатори искат да им кажеш кое си струва да запазят. Донесли са старата папка. В нея има три списъка и само един с верните телефони.",
+      "en": "The new organisers ask what’s worth keeping. They’ve brought the old binder. It contains three lists and only one has the right phone numbers."
+    },
+    "yambol.occasion-handover.mentor.label": {
+      "bg": "Предай папката и остани наблизо",
+      "en": "Hand over the binder and stay nearby"
+    },
+    "yambol.occasion-handover.record.label": {
+      "bg": "Събери спомените на присъстващите",
+      "en": "Collect memories from the audience"
+    },
+    "yambol.occasion-handover.title": {
+      "bg": "„Кукерландия“ · следващото поколение",
+      "en": "Kukerlandia Festival · the next generation"
+    },
+    "yambol.occasion-organiser.body": {
+      "bg": "Място в местната програма се освобождава. Читалището може да покани още един участник или да остави време за хората, които обикновено слушат от последния ред.",
+      "en": "A slot opens in the local programme. The chitalishte can invite one more performer or leave time for the people who usually listen from the back row."
+    },
+    "yambol.occasion-organiser.host.label": {
+      "bg": "Дай думата на публиката",
+      "en": "Give the audience a slot"
+    },
+    "yambol.occasion-organiser.title": {
+      "bg": "„Кукерландия“ · зад програмата",
+      "en": "Kukerlandia Festival · behind the programme"
+    },
+    "yambol.occasion-organiser.welcome.label": {
+      "bg": "Покани местен дебютант",
+      "en": "Invite a local first-timer"
+    },
+    "yambol.occasion.attend.label": {
+      "bg": "Идете заедно",
+      "en": "Go together"
+    },
+    "yambol.occasion.body": {
+      "bg": "За „Кукерландия“ участници репетират с костюми. Група приятели иска да документирате как изглежда подготовката.",
+      "en": "Performers rehearse in costume for Kukerlandia. Your friends want to document what goes into the preparations."
+    },
+    "yambol.occasion.help.label": {
+      "bg": "Помогни с подготовката",
+      "en": "Help with preparations"
+    },
+    "yambol.occasion.title": {
+      "bg": "„Кукерландия“",
+      "en": "Kukerlandia Festival"
+    },
+    "yambol.story.body": {
+      "bg": "Групата иска кратко видео за подготовката. Можеш да започнеш от един човек и една репетиция.",
+      "en": "Your group wants a short video about the preparations. You can start with one person and one rehearsal."
+    },
+    "yambol.story.join.label": {
+      "bg": "Снимай репетицията",
+      "en": "Film the rehearsal"
+    },
+    "yambol.story.look.label": {
+      "bg": "Виж как започват",
+      "en": "See how they get started"
+    },
+    "yambol.story.title": {
+      "bg": "Кукерски звън в запис",
+      "en": "Mummers’ bells on tape"
+    }
+  }
+}

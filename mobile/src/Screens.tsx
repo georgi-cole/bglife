@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getDocumentAsync } from "expo-document-picker";
 import { File, Paths } from "expo-file-system";
 import { isAvailableAsync, shareAsync } from "expo-sharing";
-import { backupFilename } from "../../src/brand.ts";
+import { backupFilename, privacyPolicyUrl } from "../../src/brand.ts";
 import { hasStartedLife } from "../../src/engine.ts";
 import { deserialize, restoreSession, serialize, type Session } from "../../src/sessionCodec.ts";
 import { type Screens, useGame } from "./game";
@@ -36,7 +36,7 @@ export function AlbumScreen({ navigation }: NativeStackScreenProps<Screens, "Alb
 }
 
 export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "Settings">) {
-  const { accountUser, language, session, saving, updateLanguage, updateSession, analyticsConsent, updateAnalyticsConsent,
+  const { accountUser, ads, language, session, saving, updateLanguage, updateSession, analyticsConsent, updateAnalyticsConsent,
     audioPreferences, updateAudioPreference } = useGame();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const [working, setWorking] = useState(false);
@@ -92,7 +92,7 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
   return (
     <SafeAreaView style={base.page} edges={["bottom"]} testID="settings-screen">
       <ScrollView contentContainerStyle={base.scroll} keyboardShouldPersistTaps="handled">
-        {darkGame && <LifeMenuRow testID="settings-account" title={t("Акаунт", "Account")}
+        {Platform.OS === "ios" && <LifeMenuRow testID="settings-account" title={t("Акаунт", "Account")}
           detail={accountUser?.email ?? t("Вход", "Sign in")} icon="account" tone="gold"
           onPress={() => navigation.navigate("Account")} />}
         <View style={base.card}>
@@ -130,6 +130,15 @@ export function SettingsScreen({ navigation }: NativeStackScreenProps<Screens, "
               trackColor={{ false: color.line, true: color.green }} />
           </View>
         </View>
+        <LifeMenuRow title={t("Политика за поверителност", "Privacy policy")} icon="journal" tone="gold"
+          testID="settings-privacy" onPress={() => {
+            void Linking.openURL(privacyPolicyUrl).catch(() => Alert.alert(t("Политика за поверителност", "Privacy policy"), privacyPolicyUrl));
+          }} />
+        {ads.privacyOptionsRequired && <LifeMenuRow title={t("Поверителност на рекламите", "Ad privacy choices")}
+          icon="settings" tone="gold" testID="settings-ad-privacy" disabled={ads.fullscreen}
+          onPress={() => { void ads.showPrivacyOptions().then(opened => {
+            if (!opened) Alert.alert(t("Настройките са недостъпни", "Ad settings unavailable"), t("Опитай отново по-късно.", "Try again later."));
+          }); }} />}
         <View style={base.card}>
           <Text style={base.section} accessibilityRole="header">{t("Запазени животи", "Saved lives")}</Text>
           <Button label={t("Албум", "Album")} secondary onPress={() => navigation.navigate("Album")} testID="open-album" />

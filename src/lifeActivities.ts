@@ -1,6 +1,10 @@
 import { cities, inCityBg, isCity } from "./cities.ts";
 import type { City, GameState, PersonId, Text } from "./engine.ts";
+import { designateHeirDefinition, splitInheritance } from "./inheritanceActivities.ts";
+import type { InheritancePlan } from "./inheritance.ts";
 import type { FamilyDrama } from "./familyDrama.ts";
+import type { Pets } from "./companions.ts";
+import type { HouseholdBudget } from "./householdBudget.ts";
 import type { Parenting } from "./separation.ts";
 import type { ContactWorld } from "./contactLives.ts";
 import type { HealthCareCase, HealthCondition } from "./lifeHealth.ts";
@@ -8,7 +12,7 @@ import { isKin, type KinId } from "./birthFamily.ts";
 import { talentBonus } from "./lifeProfile.ts";
 import type { AvatarPresentation } from "./avatar.ts";
 import { customPersonGiftDefinition, getPeopleActivityDefinitions, personVisitDefinition } from "./peopleActivities.ts";
-import { isContactId, type PeopleId } from "./peopleIdentity.ts";
+import { isContactId, isMatchId, personName, type MatchId, type PeopleId, type PersonalContact } from "./peopleIdentity.ts";
 import { lifeBank } from "./lifeEconomy.ts";
 import { assetActivities, assetTransferDefinition, type LifeAssets } from "./lifeAssets.ts";
 import { lifeFamily } from "./lifeFamily.ts";
@@ -20,6 +24,7 @@ import { lifeSocial } from "./lifeSocial.ts";
 import { hasPendingStoryDecision, personProfiles } from "./story.ts";
 import { applyStats, statsChange, type StatDelta } from "./lifeStats.ts";
 import { hasCourtDecision, justiceRestriction } from "./justiceState.ts";
+import { moduleText } from "./content/modules.ts";
 
 export { applyStats, boundStat, lifeStatKeys, startingStats, statsChange } from "./lifeStats.ts";
 
@@ -28,8 +33,9 @@ export type { LifeStat, LifeStats, StatDelta } from "./lifeStats.ts";
 export type LifeActivityCategory = "hospital" | "fertility" | "adoption" | "gym" | "pets" | "holidays" | "family" | "bank" | "aesthetics" | "fun" | "social" | "legacy" | "assets";
 export type Platform = "instagram" | "facebook" | "tiktok" | "youtube" | "vbox7" | "onlyfans";
 export type Heir = "partner" | "children" | "rumi" | "friend";
+export type EstateHeir = Heir | PeopleId;
 
-export type PartnerId = PersonId | "appMatch" | "serviceMatch";
+export type PartnerId = PersonId | "appMatch" | "serviceMatch" | MatchId;
 
 export type ChildProfile = {
   joinedAt: number; ageAtJoin: number; bond: number; gender: AvatarPresentation;
@@ -41,12 +47,17 @@ export type LifeSystems = {
   medicalIssue: "routine" | "urgent" | null;
   healthCondition?: HealthCondition | null;
   healthFollowUps?: HealthCareCase[];
+  sexualHealth?: "test" | "treatment";
   kinBonds?: Partial<Record<KinId, number>>;
   contacts?: ContactWorld;
   familyDrama?: FamilyDrama;
-  pets: { adopted: boolean; rescued: boolean; bond: number };
+  pets: Pets;
+  householdBudget?: HouseholdBudget;
   family: {
     partner: PartnerId | null;
+    individuals?: Partial<Record<MatchId, PersonalContact>>;
+    partnerHomes?: Partial<Record<PartnerId, City>>;
+    relocation?: { partner: PartnerId; at: number };
     formerPartners: { id: PartnerId; endedAt: number }[];
     childProfiles: ChildProfile[];
     stage: "single" | "dating" | "committed" | "engaged" | "married";
@@ -59,7 +70,7 @@ export type LifeSystems = {
   bank: { accountOpen: boolean; balance: number; loan: number; mortgage: number; ownsHome: boolean; homeCity?: City };
   assets: LifeAssets;
   social: Partial<Record<Platform, { followers: number; posts: number }>>;
-  legacy: { heirs: Heir[]; prepared: boolean };
+  legacy: { heirs: Heir[]; prepared: boolean; plan?: InheritancePlan };
 };
 
 export type ActivityBranch = { id: string; label: Text; description: Text };
@@ -92,7 +103,7 @@ export type LifeActivityDefinition = {
   exclusive?: string;
   repeatable?: boolean;
   replayOnly?: true;
-  resolve?: (s: GameState) => ActivityResolution;
+  resolve?: (s: GameState, encounter?: 1) => ActivityResolution;
 };
 
 export type LifeActivityOption = Pick<LifeActivityDefinition, "id" | "category" | "label" | "minAge" | "branch" | "confirm"> & {
@@ -122,7 +133,7 @@ const platformNames = {
   youtube: "YouTube", vbox7: "Vbox7", onlyfans: "OnlyFans",
 };
 export const activityDefinitions: LifeActivityDefinition[] = [
-  ...lifeLeisure, ...lifeFamily, ...lifeBank, ...lifeSocial, ...lifeReproduction, ...assetActivities,
+  ...lifeLeisure, ...lifeFamily, splitInheritance, ...lifeBank, ...lifeSocial, ...lifeReproduction, ...assetActivities,
 ];
 
 const byId = new Map(activityDefinitions.map(definition => [definition.id, definition]));
@@ -132,6 +143,7 @@ const categoryAge: Partial<Record<LifeActivityCategory, number>> = {
 export function getLifeActivityDefinition(id: string): LifeActivityDefinition | undefined {
   const standard = byId.get(id);
   if (standard) return standard;
+  if (id.startsWith("legacy.designate.")) return designateHeirDefinition(id);
   if (id.startsWith("asset.transfer.")) return assetTransferDefinition(id);
   const [scope, contact, action, destination, extra] = id.split(".");
   if (scope !== "people" || !contact || (!isContactId(contact) && !isKin(contact))) return undefined;
@@ -151,7 +163,7 @@ export function isRepeatedOuting(s: GameState, id: string) {
 
 function canRepeatActivity(s: GameState, definition: LifeActivityDefinition): boolean | undefined {
   if (s.lifespanStart !== null && repeatableOutings.has(definition.id)) return true;
-  return definition.repeatable && (definition.medicalCare === true || familyPlayEnabled(s));
+  return definition.repeatable && (definition.medicalCare === true || definition.category === "legacy" || familyPlayEnabled(s));
 }
 
 function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: number): Text | null {
@@ -161,7 +173,7 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
   if (s.lifeSystems.reproduction.notice) return { bg: "Първо виж съобщението за бременността.", en: "Read the pregnancy update first." };
   const restriction = justiceRestriction(s);
   if (restriction && (hasCourtDecision(s) || (definition.category !== "bank" && definition.category !== "hospital"))) return restriction;
-  const earlyActivity = definition.id === "gym.walk" || definition.id === "fun.child-play";
+  const earlyActivity = definition.id === "gym.walk" || definition.id === "fun.child-play" || definition.id.startsWith("pets.play.");
   const care = definition.medicalCare || definition.id === "hospital.clinic" || definition.id === "hospital.emergency";
   const specificAge = earlyActivity || (definition.contact && isKin(definition.contact)) ? 4
     : definition.contact || (definition.category === "hospital" && !care) ? 7
@@ -195,9 +207,12 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
 export function lifeActivityOption(s: GameState, definition: LifeActivityDefinition): LifeActivityOption {
   const cashDelta = definition.walletDelta?.(s) ?? (definition.cost ? -definition.cost : 0);
   const platform = definition.category === "social" ? platformNames[definition.id.split(".")[1] as Platform] : undefined;
+  const moduleId = "actions-" + definition.category;
+  const contentKey = definition.medicalCare ? `care.${definition.id}` : definition.id;
   return {
-    id: definition.id, category: definition.category, label: definition.label,
-    description: typeof definition.description === "function" ? definition.description(s) : definition.description,
+    id: definition.id, category: definition.category, label: moduleText(moduleId, `${contentKey}.label`, definition.label),
+    description: typeof definition.description === "function" ? definition.description(s)
+      : moduleText(moduleId, `${contentKey}.description`, definition.description),
     confirm: definition.confirm,
     minAge: definition.minAge, branch: definition.branch, repeatable: canRepeatActivity(s, definition),
     group: platform ? { bg: platform, en: platform } : undefined,
@@ -212,11 +227,12 @@ export function lifePartnerLabel(s: GameState, partner = s.lifeSystems.family.pa
   if (partner === null) return null;
   if (partner === "appMatch") return { bg: "Алекс", en: "Alex" };
   if (partner === "serviceMatch") return { bg: "Дани", en: "Dani" };
+  if (isMatchId(partner)) return personName(s, partner);
   return personProfiles[partner].name;
 }
 
-export function lifeHeirLabel(s: GameState, heir: Heir): Text {
+export function lifeHeirLabel(s: GameState, heir: EstateHeir): Text {
   if (heir === "children") return { bg: "Децата", en: "Children" };
   if (heir === "partner") return lifePartnerLabel(s) ?? { bg: "Партньор", en: "Partner" };
-  return personProfiles[heir].name;
+  return personName(s, heir);
 }

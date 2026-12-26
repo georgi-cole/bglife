@@ -1,4 +1,4 @@
-import { findStoreProduct } from "../../src/premiumStore.ts";
+import { describeJob, describeProgram, describeSpecialCareer } from "../../src/careerCopy.ts";
 
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -14,11 +14,13 @@ import { netMonthly } from "../../src/pathPolicy.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { findProgram, fundingName, universityCosts, universityView } from "../../src/university.ts";
 import { workplaceView } from "../../src/workplace.ts";
-import { specialCareerIds, specialCareers } from "../../src/specialCareerCatalog.ts";
+import { specialCareerIds } from "../../src/specialCareerCatalog.ts";
 import { specialCareerView, specialOccupation } from "../../src/specialCareers.ts";
 import { politicalEmploymentBlock, politicalMediaSummary } from "../../src/politicalOffice.ts";
 import { activePoliticalOffice } from "../../src/premiumPolitics.ts";
 import type { SpecialCard, SpecialCareerId } from "../../src/specialCareerTypes.ts";
+import { isPremiumCareer, premiumCareers, premiumWork, type PremiumCareerAction, type PremiumCareerId } from "../../src/premiumCareers.ts";
+import type { PremiumProduct } from "../../src/premiumModel.ts";
 import { type Screens, useGame } from "./game";
 import { CityPicker } from "./NewLifeScreen";
 import { OutcomeDetails } from "./ActionOutcomeSheet";
@@ -26,7 +28,8 @@ import { GameSheet, SceneArt, SheetOption, SheetText } from "./GameSheet";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
 import { SchoolCampus } from "./SchoolCampus";
 import { LifeMenuRow, type LifeTone } from "./LifeMenuRow";
-import { base, Button, darkGame, gameColor as color, money, town, translation } from "./ui";
+import { PremiumCareerPanel, usePremiumCareerAction } from "./PremiumCareer";
+import { editorialSerif, base, Button, darkGame, gameColor as color, money, town, translation } from "./ui";
 
 type ActionsProps = { actions: Pick<PathAction<unknown>, "id" | "label" | "blocked" | "repeatable">[]; onAct: (id: string) => void };
 type Track = { life: GameState; language: Language; onAct: ActionsProps["onAct"] };
@@ -122,40 +125,60 @@ function CareerCards({ cards, language, onAct, onEducation }: Pick<Track, "langu
   })}</>;
 }
 
-function SpecialCareers({ life, language, onAct, onEducation }: Track & { onEducation: () => void }) {
-  const [selected, setSelected] = useState<SpecialCareerId | null>(null);
+type CareerChoice = SpecialCareerId | PremiumCareerId;
+const careerChoices: CareerChoice[] = [...specialCareerIds, "writer"];
+const describeCareer = (id: CareerChoice) => id === "writer"
+  ? {title:premiumCareers.writer.title, summary:premiumCareers.writer.intro, minAge:14} : describeSpecialCareer(id);
+
+function SpecialCareers({ life, language, onAct, onEducation, initial, owned, onPremiumAction, onStore, onWork }: Track & {
+  onEducation: () => void; initial?: PremiumCareerId; owned: readonly PremiumProduct[];
+  onPremiumAction: (action: PremiumCareerAction) => void; onStore: (pack: PremiumCareerId) => void;
+  onWork: (pack: PremiumCareerId) => void;
+}) {
+  const [selected, setSelected] = useState<CareerChoice | null>(initial ?? null);
   const [showAway, setShowAway] = useState(false);
+  const [showLocal, setShowLocal] = useState(false);
   const t = (bg: string, en: string) => translation(language, bg, en);
-  const appearance: Record<SpecialCareerId, { icon: LifeIconName; tone: LifeTone }> = {
+  const appearance: Record<CareerChoice, { icon: LifeIconName; tone: LifeTone }> = {
     creator: { icon: "chat", tone: "plum" }, actor: { icon: "appearance", tone: "gold" },
     athlete: { icon: "activity", tone: "jade" }, politics: { icon: "bank", tone: "blue" },
+    writer: { icon: "book", tone: "gold" },
   };
   if (!selected) return <WorkSection title={t("Специални кариери", "Special careers")} icon="appearance" testID="special-careers">
     {!!life.path?.special?.fame && <Meter title={t("Известност", "Fame")} value={life.path.special.fame}/>}
     {!!life.path?.special?.careerReceipts && <Text style={base.muted}>{t("Хонорари и премии общо", "Fees and prizes to date")} · {money(life.path.special.careerReceipts, language)}</Text>}
-    {specialCareerIds.map(id => {
-      const item = specialCareers[id], locked = life.age < item.minAge;
+    {careerChoices.map(id => {
+      const item = describeCareer(id), locked = life.age < item.minAge;
       const description = locked ? t("От " + item.minAge + " г.", "From age " + item.minAge) : item.summary[language];
       return <LifeMenuRow key={id} title={item.title[language]} detail={description} {...appearance[id]}
-        testID={"special-career-" + id} disabled={locked} onPress={() => { setSelected(id); setShowAway(false); }} />;
+        testID={"special-career-" + id} disabled={locked} onPress={() => { setSelected(id); setShowAway(false); setShowLocal(false); }} />;
     })}
   </WorkSection>;
-  const { cards } = specialCareerView(life, selected);
+  const { cards } = selected === "writer" ? { cards: [] } : specialCareerView(life, selected);
   const here = cards.filter(card => !card.city || card.city === life.city || !card.fold);
   const away = cards.filter(card => card.city && card.city !== life.city && card.fold);
+  const hasPack = isPremiumCareer(selected) && owned.includes(selected);
   return <>
     <View style={[base.card, styles.highlight]}>
-      <Text accessibilityRole="header" style={base.heading}>{specialCareers[selected].title[language]}</Text>
+      <Text accessibilityRole="header" style={base.heading}>{describeCareer(selected).title[language]}</Text>
       <Button label={t("Към кариерите", "Back to careers")} secondary onPress={() => setSelected(null)}/>
     </View>
-    <CareerCards key={selected} cards={here} language={language} onAct={onAct} onEducation={life.age >= 18 ? onEducation : undefined}/>
-    {away.length > 0 && <Button label={showAway ? t("Скрий други градове", "Hide other cities") : t("Други градове", "Other cities")}
-      secondary onPress={() => setShowAway(!showAway)}/>}
-    {showAway && <CareerCards cards={away} language={language} onAct={onAct}/>}
+    {isPremiumCareer(selected) && hasPack && <PremiumCareerPanel life={life} language={language} pack={selected} owned onSelect={onPremiumAction}
+      onWork={premiumWork(life, owned).includes(selected) ? () => onWork(selected) : undefined}/>}
+    {hasPack && cards.length > 0 && <Button label={showLocal ? t("Скрий местните възможности", "Hide local opportunities")
+      : t("Местни възможности", "Local opportunities")} secondary onPress={() => setShowLocal(!showLocal)}/>}
+    {(!hasPack || showLocal) && <>
+      <CareerCards key={selected} cards={here} language={language} onAct={onAct} onEducation={life.age >= 18 ? onEducation : undefined}/>
+      {away.length > 0 && <Button label={showAway ? t("Скрий други градове", "Hide other cities") : t("Други градове", "Other cities")}
+        secondary onPress={() => setShowAway(!showAway)}/>}
+      {showAway && <CareerCards cards={away} language={language} onAct={onAct}/>}
+    </>}
+    {isPremiumCareer(selected) && !hasPack && <PremiumCareerPanel life={life} language={language} pack={selected} owned={false} onSelect={onPremiumAction}
+      onStore={() => onStore(selected)}/>}
   </>;
 }
 
-function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { onCareer: () => void; onPolitics: () => void }) {
+function CurrentWork({ life, language, onAct, onCareer, premium }: Track & { onCareer: () => void; premium: boolean }) {
   const work = workplaceView(life);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const [contact, setContact] = useState<string | null>(null);
@@ -168,17 +191,16 @@ function CurrentWork({ life, language, onAct, onCareer, onPolitics }: Track & { 
     <Text accessibilityRole="header" style={base.heading}>{publicRole?.[language] ?? t("Предстоящ мандат", "Incoming term")}</Text>
     <Text style={base.body}>{blocked[language]}</Text>
     {media && <Text style={base.body}>{media[language]}</Text>}
-    <Button label={t("Политически действия", "Political actions")} onPress={onPolitics}/>
   </View>;
   if (special && !life.finished) return <CareerCards cards={specialCareerView(life, special.kind).work} language={language} onAct={onAct}/>;
-  if (!work || life.finished) return <View style={base.card}>
+  if (!work || life.finished) return premium ? null : <View style={base.card}>
     <Text style={base.section}>{t("Нямаш текуща работа", "No current job")}</Text>
     <Button label={t("Към обявите", "Browse vacancies")} secondary onPress={onCareer}/>
   </View>;
   const practice = currentJobActions(life, work.work).find(action => action.id === "work.practice");
   const remaining = [...work.tasks, ...(practice ? [practice] : [])].filter(action => !pathActionBlock(life, action));
   return <>
-    <CareerCover title={work.title[language]} detail={work.job.employer[language]} workplace>
+    <CareerCover title={work.title[language]} detail={work.employer[language]} workplace>
       <View style={styles.workStats}>
         <View style={styles.contactName}>
           <Text style={styles.coverStat}>{money(netMonthly(work.contract.gross), language)}</Text>
@@ -243,7 +265,7 @@ function Vacancies({ life, language, onAct, onEducation }: Track & { onEducation
   const t = (bg: string, en: string) => translation(language, bg, en);
   const block = politicalEmploymentBlock(life);
   if (block) return <View style={base.card}><Text style={base.body}>{block[language]}</Text></View>;
-  const offers = vacancies.map(job => ({ job, reasons: jobMatch(life, work, job) }));
+  const offers = vacancies.map(job => ({ job: describeJob(life.city, job), reasons: jobMatch(life, work, job) }));
   const matches = offers.filter(({ reasons }) => reasons.length);
   const remaining = offers.filter(({ reasons }) => !reasons.length);
   const vacancyIcon = (job: Job): LifeIconName => {
@@ -274,7 +296,8 @@ function Vacancies({ life, language, onAct, onEducation }: Track & { onEducation
       </Pressable>
       {open && <View style={styles.vacancyDetail}>
         <Text style={base.muted}>{requirementName(job)[language]}</Text>
-        {job.termMonths && <Text style={base.muted}>{t("Срок · ", "Term · ")}{job.termMonths}{t(" месеца", " months")}</Text>}
+        <Text style={base.muted}>{job.termMonths ? t(`Срочен договор · ${job.termMonths} месеца`, `Fixed term · ${job.termMonths} months`)
+          : t("Безсрочен договор", "Permanent contract")}</Text>
         <ActionList actions={apply} onAct={onAct}/>
       </View>}
     </View>;
@@ -297,11 +320,20 @@ function Vacancies({ life, language, onAct, onEducation }: Track & { onEducation
 }
 
 function UniversityEducation({ life, language, onAct }: Track) {
+  const { saving } = useGame();
   const { school, university } = life.path!;
   const study = universityView(life, university, school.diploma);
+  const active = study.active && describeProgram(study.active);
   const [city, setCity] = useState(life.city);
   const [cityPicker, setCityPicker] = useState(false);
+  const [pendingId, setPendingId] = useState<string | null>(null);
   const t = (bg: string, en: string) => translation(language, bg, en);
+  const pending = study.actions.find(action => action.id === pendingId);
+  const confirmation = pending?.confirmation?.();
+  function chooseAction(id: string) {
+    if (study.actions.find(action => action.id === id)?.confirmation) setPendingId(id);
+    else onAct(id);
+  }
   const current = university.student;
   const tuitionShortfall = current && !current.paused ? pathBudget(life, life.path!).tuitionShortfall : 0;
   return <>
@@ -309,15 +341,15 @@ function UniversityEducation({ life, language, onAct }: Track) {
       <Text style={base.section}>{t("Диплома за средно образование", "Secondary school diploma")} · {mark(school.diploma.average, language)}</Text>
       {university.degrees.map(degree => {
         const program = findProgram(degree.city, degree.program);
-        return program && <Text key={degree.program} style={base.body}>{program.title[language]} · {mark(degree.mark, language)}</Text>;
+        return program && <Text key={degree.program} style={base.body}>{describeProgram(program).title[language]} · {mark(degree.mark, language)}</Text>;
       })}
     </View>}
-    {current && study.active ? <View style={base.card}>
-      <Text style={base.section}>{study.active.title[language]}</Text>
-      <Text style={base.muted}>{study.active.institution[language]} · {fundingName[current.funding][language]}</Text>
-      <Text style={base.body}>{t("Курс", "Year of study")} {current.yearsPassed + 1} / {study.active.years} · {money(universityCosts(university).due, language)} {t("/ год.", "/ yr")}</Text>
+    {current && active ? <View style={base.card}>
+      <Text style={base.section}>{active.title[language]}</Text>
+      <Text style={base.muted}>{active.institution[language]} · {fundingName[current.funding][language]}</Text>
+      <Text style={base.body}>{t("Курс", "Year of study")} {current.yearsPassed + 1} / {active.years} · {money(universityCosts(university).due, language)} {t("/ год.", "/ yr")}</Text>
       {tuitionShortfall > 0 && <Text style={base.muted}>{t("Не достигат ", "You’re short by ")}{money(tuitionShortfall, language)}{t(". Без платена такса курсът се повтаря.", ". You’ll repeat the year if tuition goes unpaid.")}</Text>}
-      <ActionList actions={study.actions} onAct={onAct}/>
+      <ActionList actions={study.actions} onAct={chooseAction}/>
     </View> : school.diploma && life.age >= 18 && <>
       <View style={base.card}>
         <Text style={base.section}>{t("Университет", "University")}</Text>
@@ -326,7 +358,7 @@ function UniversityEducation({ life, language, onAct }: Track) {
       </View>
       {cityPicker && <CityPicker language={language} selected={city} title={t("Град на университета", "University city")}
         onSelect={next => { setCity(next); setCityPicker(false); }} onClose={() => setCityPicker(false)}/>}
-      {pathCities[city].programs.filter(program => !university.degrees.some(degree => degree.program === program.id)).map(program => {
+      {pathCities[city].programs.filter(program => !university.degrees.some(degree => degree.program === program.id)).map(describeProgram).map(program => {
         const application = university.applications[program.id];
         const fees = [program.fee.state !== undefined && fundingName.state[language] + " " + money(pathMoney(program.fee.state), language),
           program.fee.paid !== undefined && fundingName.paid[language] + " " + money(pathMoney(program.fee.paid), language)].filter(Boolean);
@@ -338,19 +370,34 @@ function UniversityEducation({ life, language, onAct }: Track) {
           <Text style={base.muted}>{fees.join(" · ")} {t("/ год.", "/ yr")}</Text>
           {application && <Text style={base.body}>{application.outcome === "refused" ? t("Извън класирането", "No place offered") : fundingName[application.outcome][language]}
             {" · "}{t("Бал", "Score")} {mark(application.score, language)}</Text>}
-          <ActionList actions={study.actions.filter(action => action.id.endsWith("." + program.id))} onAct={onAct}/>
+          <ActionList actions={study.actions.filter(action => action.id.endsWith("." + program.id))} onAct={chooseAction}/>
         </View>;
       })}
     </>}
+    {pending && confirmation && <GameSheet title={pending.label[language]} icon="career" tone="blue"
+      testID="university-action-confirmation" closeLabel={t("Отказ", "Cancel")} saving={saving} onClose={() => setPendingId(null)}>
+      <SheetText>{confirmation[language]}</SheetText>
+      <SheetOption label={t("Потвърди", "Confirm")} testID="confirm-university-action" tone="blue" primary
+        disabled={saving || Boolean(pathActionBlock(life, pending))}
+        onPress={() => { setPendingId(null); onAct(pending.id); }}/>
+    </GameSheet>}
   </>;
 }
 
 export function OccupationScreen({ route, navigation }: NativeStackScreenProps<Screens, "Occupation">) {
-  const { session, language, saving, updateSession } = useGame();
+  const { session, language, saving, updateSession, premiumOwned } = useGame();
   const life = session.life;
   const t = (bg: string, en: string) => translation(language, bg, en);
   const [panel, setPanel] = useState<"education" | "vacancies" | "insurance" | "special">(route.params.panel ?? (life.age < 18 || life.path?.university.student ? "education" : "vacancies"));
   useEffect(() => { if (route.params.panel) setPanel(route.params.panel); }, [route.params.panel]);
+  const { track: initialTrack, action: initialAction } = route.params;
+  const premiumAction = usePremiumCareerAction();
+  const openPremiumAction = premiumAction.open;
+  useEffect(() => {
+    if (!initialTrack || !initialAction) return;
+    if (premiumOwned.includes(initialTrack)) openPremiumAction({ pack: initialTrack, id: initialAction });
+    navigation.setParams({ action: undefined });
+  }, [initialTrack, initialAction, navigation, openPremiumAction, premiumOwned]);
   const maternity = maternityStatus(life);
   const currentWork = route.params.section === "work" && !maternity;
   const [reviewId, setReviewId] = useState<string | null>(null);
@@ -386,7 +433,11 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
   const work = life.path?.work;
   const currentJob = work?.job;
   const jobTitle = currentJob && (specialOccupation(life, currentJob) ?? findJob(currentJob.city, currentJob.job)?.title);
-  const workAvailable = !maternity && Boolean(currentWork || work?.job || politicalEmploymentBlock(life));
+  const premium = premiumWork(life, premiumOwned);
+  const firstPack = initialTrack && premium.includes(initialTrack) ? initialTrack : undefined;
+  const careerPanel = (pack: PremiumCareerId) => <PremiumCareerPanel key={pack} life={life} language={language}
+    pack={pack} owned atWork onSelect={openPremiumAction}/>;
+  const workAvailable = !maternity && Boolean(currentWork || work?.job || politicalEmploymentBlock(life) || premium.length);
   const links: { label: string; icon: LifeIconName; onPress: () => void; testID?: string }[] = [
     ...(life.age >= 7 ? [{ label: t("Специални", "Special"), icon: "appearance" as const, testID: "special-tab", onPress: () => setPanel("special") }] : []),
     ...(life.age >= 16 ? [{ label: life.age >= 18 ? t("Обяви", "Vacancies") : t("Летни обяви", "Summer jobs"),
@@ -419,8 +470,12 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
         </Pressable>)}
       </View>
     </>}
-    {life.path && !life.finished && (currentWork ? <CurrentWork {...props} onCareer={() => { setPanel("vacancies"); navigation.setParams({ section: "career" }); }}
-      onPolitics={() => navigation.navigate("Premium", { id: "politics" })}/> : <>
+    {life.path && !life.finished && (currentWork ? <>
+      {firstPack && careerPanel(firstPack)}
+      <CurrentWork {...props} premium={premium.length > 0}
+        onCareer={() => { setPanel("vacancies"); navigation.setParams({ section: "career" }); }}/>
+      {premium.filter(pack => pack !== firstPack).map(careerPanel)}
+    </> : <>
       {panel === "education" ? schoolMode
         ? <SchoolCampus {...props} saving={saving} toolbar={links.length > 0 && <View style={styles.schoolLinks}>
           {links.map(({ label, icon, testID, onPress }) => <Pressable key={label} testID={testID}
@@ -433,13 +488,10 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
           <Text accessibilityRole="header" style={base.section}>{maternity[language]}</Text>
           <Text style={base.body}>{t("Обезщетение за годината", "Benefit this year")} · {money(maternityPay(life), language)}</Text>
         </View> : <Vacancies {...props} onEducation={() => setPanel("education")}/>
-      ) : panel === "special" ? <>
-        <View style={base.row}>
-          {(["creator", "actor", "politics", "writer"] as const).map(id => <Button key={id} secondary
-            label={findStoreProduct(id)?.name[language] ?? id} onPress={() => navigation.navigate("Premium", { id })} />)}
-        </View>
-        <SpecialCareers {...props} onEducation={() => setPanel("education")}/>
-      </> : <>
+      ) : panel === "special" ? <SpecialCareers key={initialTrack} {...props} initial={initialTrack} owned={premiumOwned}
+        onEducation={() => setPanel("education")} onPremiumAction={openPremiumAction}
+        onStore={id => navigation.navigate("StoreProduct", { id, fromPremium: true })}
+        onWork={track => navigation.setParams({ section: "work", panel: "special", track })}/> : <>
         {work && <View style={base.card}>
           <Text accessibilityRole="header" style={base.section}>{t("Безработица и пенсия", "Unemployment and pension")}</Text>
           <Text style={base.body}>{t("Осигурителен стаж", "Insurance service")} · {insuranceView(life, work).pension.service} {t("мес.", "mo")}</Text>
@@ -460,6 +512,7 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
           onPress={() => { void apply(reviewId); }} />
       </>}
     </GameSheet>}
+    {premiumAction.sheet}
   </ScrollView>;
 }
 
@@ -468,7 +521,7 @@ const styles = StyleSheet.create({
   cover: { overflow: "hidden", minHeight: 159, borderWidth: 1, borderRadius: 19, padding: 16, gap: 6, justifyContent: "flex-end" },
   coverSeal: { width: 42, height: 42, borderRadius: 13, borderWidth: StyleSheet.hairlineWidth, alignItems: "center",
     justifyContent: "center", marginBottom: 2 },
-  coverTitle: { color: "#FBF2E6", fontFamily: "Georgia", fontSize: 27, lineHeight: 34, fontWeight: "700" },
+  coverTitle: { color: "#FBF2E6", fontFamily: editorialSerif, fontSize: 27, lineHeight: 34, fontWeight: "700" },
   coverDetail: { fontSize: 14, lineHeight: 19 },
   workStats: { marginTop: 9, flexDirection: "row", alignItems: "flex-start", gap: 9,
     backgroundColor: "#142420D9", borderColor: "#496859", borderWidth: StyleSheet.hairlineWidth, padding: 10, borderRadius: 11 },
@@ -477,7 +530,7 @@ const styles = StyleSheet.create({
   section: { backgroundColor: color.surface, borderRadius: 15, borderWidth: StyleSheet.hairlineWidth,
     borderColor: color.line, padding: 12, gap: 8 },
   sectionHeading: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 3 },
-  sectionTitle: { color: color.ink, fontSize: 18, fontWeight: "700", fontFamily: "Georgia" },
+  sectionTitle: { color: color.ink, fontSize: 18, fontWeight: "700", fontFamily: editorialSerif },
   action: { gap: 9, minHeight: 45, paddingVertical: 7, flexDirection: "row", alignItems: "center",
     borderTopColor: color.line, borderTopWidth: StyleSheet.hairlineWidth },
   actionTitle: { color: color.ink, fontSize: 14, fontWeight: "700", lineHeight: 19, flexShrink: 1 },

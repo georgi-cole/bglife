@@ -12,7 +12,7 @@ import { OutcomeDetails } from "./ActionOutcomeSheet";
 import { GameSheet, SceneArt, SheetOption, SheetText, type SheetTone } from "./GameSheet";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
 import { LifeMenuRow } from "./LifeMenuRow";
-import { Button, ageLabel, base, gameColor as color, money, town, translation } from "./ui";
+import { editorialSerif, Button, ageLabel, base, gameColor as color, money, town, translation } from "./ui";
 
 type Option = ReturnType<typeof justiceView>["sections"][number]["actions"][number];
 type Target = NonNullable<Option["targets"]>[number];
@@ -94,7 +94,11 @@ export function JusticeScreen({ navigation }: NativeStackScreenProps<Screens, "J
     });
     if (!saved || !committed) return;
     clearSheet();
-    if (next.finished || next.lifeSystems.reproduction.naming || next.lifeSystems.reproduction.notice) {
+    if (next.finished) {
+      navigation.popTo("Journal");
+      return;
+    }
+    if (next.lifeSystems.reproduction.naming || next.lifeSystems.reproduction.notice) {
       navigation.goBack();
       return;
     }
@@ -195,7 +199,7 @@ const styles = StyleSheet.create({
     borderColor: "#664F47", overflow: "hidden", gap: 7 },
   emblem: { width: 39, height: 39, borderRadius: 11, backgroundColor: "#443024",
     alignItems: "center", justifyContent: "center", marginBottom: 4 },
-  heroTitle: { fontFamily: "Georgia", fontSize: 26, fontWeight: "700", color: "#F9EEDF" },
+  heroTitle: { fontFamily: editorialSerif, fontSize: 26, fontWeight: "700", color: "#F9EEDF" },
   heroMeta: { color: "#F4CE93", fontWeight: "700", fontSize: 12 },
   heroDetail: { fontSize: 14, lineHeight: 20, color: "#F3DDD1" },
   steps: { flexDirection: "row", gap: 7, marginVertical: 5 },
@@ -210,6 +214,6 @@ const styles = StyleSheet.create({
   ledgerLabel: { ...base.body, flex: 1 },
   amount: { color: color.green, fontWeight: "700", fontVariant: ["tabular-nums"] },
   section: { gap: 7 },
-  sectionTitle: { ...base.section, fontFamily: "Georgia", marginTop: 4 },
+  sectionTitle: { ...base.section, fontFamily: editorialSerif, marginTop: 4 },
   record: { borderLeftWidth: 2, borderLeftColor: color.line, paddingLeft: 10, gap: 3 },
 });

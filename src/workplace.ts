@@ -5,7 +5,8 @@ import { onMaternityLeave } from "./maternity.ts";
 import { limit, pathRoll, type PathAction, type PathResult } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
 import { politicalEmploymentBlock } from "./politicalOffice.ts";
-import { promotionScenarios, workScenarios, workTrack, type WorkContactId, type WorkEffect } from "./workplaceContent.ts";
+import { laterWorkScenarios, promotionScenarios, workScenarios, workTrack, type WorkContactId, type WorkEffect } from "./workplaceContent.ts";
+import { moduleText } from "./content/modules.ts";
 import { hasWorkSample, workplaceTitle, workGrowthFor, workGrowthTitle, type WorkGrowth } from "./workplaceGrowth.ts";
 import { additionalWorkScenarios } from "./workplaceSituations.ts";
 import { positionScenarios } from "./workplace/positionScenarios.ts";
@@ -14,6 +15,7 @@ export type WorkplaceProgress = {
   bonds: Partial<Record<WorkContactId, number>>;
   event?: { id: string; age: number; handled?: true };
   growth?: WorkGrowth;
+  longRole?: WorkEffect["longRole"];
 };
 export type WorkImpact = {
   performance: number;
@@ -63,9 +65,11 @@ function applyWorkEffect(place: Workplace, effect: WorkEffect, note: Text): Path
     if (next !== contact.bond) relationship = { name: contact.name, delta: next - contact.bond };
   }
   const performance = limit(contract.performance + (effect.performance ?? 0), 0, 100);
+  const longRole = effect.longRole ?? progress.longRole;
+  const gross = effect.longRole && !progress.longRole ? Math.round(contract.gross * (effect.longRole === "lead" ? 1.09 : 1.05)) : contract.gross;
   return {
     state: { ...work, worked: work.worked || Boolean(effect.performance && effect.performance > 0),
-      job: { ...contract, performance, workplace: { ...progress, bonds } } },
+      job: { ...contract, performance, gross, workplace: { ...progress, bonds, ...(longRole && { longRole }) } } },
     note, cash: effect.cash, stats: effect.stats,
     workImpact: { performance: performance - contract.performance, ...(relationship && { relationship }) },
   };
@@ -95,7 +99,11 @@ function teamActions(place: Workplace, person: Workplace["staff"][number], used:
   });
   if (person.id === "boss") return [
     action("feedback", t("Поискай обратна връзка", "Ask for feedback"), { performance: 5, relationship: 6 },
-      t("Обсъдих с " + first.bg + " какво да подобря в работата си.", "I talked with " + first.en + " about how to improve my work.")),
+      place.track.id === "service"
+        ? t(first.bg + " ме посъветва да казвам на чакащите колко време ще отнеме обслужването и да викам колега, преди да се натрупа опашка.",
+          first.en + " suggested telling customers how long the wait will be and calling a colleague before the queue builds up.")
+        : t(first.bg + " ме посъветва да уточнявам срока в началото и да казвам навреме, ако нещо бави задачата.",
+          first.en + " suggested agreeing on a deadline at the start and speaking up early if anything delays the work.")),
     place.contract.performance >= 72 && person.bond >= 62
       ? action("own-assignment", t("Предложи да водиш задача", "Pitch taking the lead on an assignment"), { performance: 6, relationship: 5, stats: { influence: 2, joy: -1 } },
         t(first.bg + " ми повери задачата. Уточнихме срока и кой от екипа ще помага.",
@@ -189,9 +197,12 @@ export function workplaceView(s: GameState) {
   const place = workplaceContext(s);
   if (!place) return null;
   const contractActions = currentJobActions(s, place.work);
+  const key = `${place.contract.city}.${place.job.id}`;
+  const title = moduleText("work", `${key}.title`, place.job.title);
   return {
     ...place,
-    title: workplaceTitle(place.job, place.contract),
+    title: workplaceTitle({ ...place.job, title }, place.contract),
+    employer: moduleText("work", `${key}.employer`, place.job.employer),
     growth: growthView(s, place),
     tasks: place.track.tasks.map((task, i): PathAction<EmploymentState> => ({
       id: place.key + ".task." + i, label: task.label, run: () => applyWorkEffect(place, task, task.outcome),
@@ -209,7 +220,7 @@ function roleScenarios(place: Workplace) {
 
 function scenarioPool(place: Workplace) {
   const promotion = place.contract.workplace?.growth;
-  return [...positionScenarios(place.job.id), ...roleScenarios(place), ...workScenarios,
+  return [...positionScenarios(place.job.id), ...roleScenarios(place), ...workScenarios, ...Object.values(laterWorkScenarios),
     ...(promotion?.level === 2 ? [promotionScenarios[promotion.route]] : [])];
 }
 
@@ -236,6 +247,12 @@ export function drawWorkEvent(s: GameState): string | undefined {
   const { lastShown, latestAge } = workAppearances(s, place);
   const gap = latestAge === undefined ? Math.floor(place.contract.tenure / 12) : s.age - latestAge;
   if (latestAge !== undefined && gap < 2) return;
+  if (s.progressionFrom !== undefined && place.contract.monthsLeft === null) {
+    const opportunities = [[120, laterWorkScenarios.direction], [300, laterWorkScenarios.legacy]] as const;
+    for (const [tenure, opportunity] of opportunities) {
+      if (place.contract.tenure >= tenure && (lastShown.get(opportunity.id) ?? -1) < place.contract.startedAt) return opportunity.id;
+    }
+  }
   const promotion = place.contract.workplace?.growth;
   if (promotion?.level === 2 && s.age > promotion.startedAt) {
     const id = promotionScenarios[promotion.route].id;
@@ -316,8 +333,11 @@ function decisionFor(s: GameState, place: Workplace) {
       note: t("", ""), silent: true }),
   });
   return {
-    actions, dismiss, key, title: scenario.title, situation: scenario.situation, employer: place.job.employer,
-    choices: scenario.choices.map(choice => ({ id: key + "." + choice.id, label: choice.label })),
+    actions, dismiss, key, employer: moduleText("work", `${place.contract.city}.${place.job.id}.employer`, place.job.employer),
+    title: moduleText("workplace", `${scenario.id}.title`, scenario.title),
+    situation: moduleText("workplace", `${scenario.id}.situation`, scenario.situation),
+    choices: scenario.choices.map(choice => ({ id: key + "." + choice.id,
+      label: moduleText("workplace", `${scenario.id}.${choice.id}.label`, choice.label) })),
   };
 }
 

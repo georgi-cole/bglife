@@ -1,4 +1,5 @@
 import { vampirePersonActions } from "./premiumVampire.ts";
+import { NightOptions } from "./NightLifeScreen.tsx";
 import {useLayoutEffect,useRef,useState} from "react";
 import {currentCaregiver} from "./birthFamily.ts";
 import {AvatarPortrait} from "./AvatarPortrait.tsx";
@@ -9,6 +10,8 @@ import {personAvatarTraits,personCity,personName,type PeopleId} from "./peopleId
 import {getPeople,type Person} from "./peopleDirectory.ts";
 import {deathCauses} from "./mortality.ts";
 import {pregnancyStatus} from "./reproduction.ts";
+import {childSuccessionLabel,livingHeirs} from "./succession.ts";
+import {SuccessionDialog} from "./LifeEpilogue.tsx";
 import type {Language} from "./session.ts";
 import {Icon,MenuTitle,ageLabel,copy,money,town,type IconName} from "./ui.tsx";
 import "./people.css";
@@ -54,18 +57,21 @@ function ActionRow({options,l,onClick}: {options:LifeActivityOption[];l:Language
   </button>;
 }
 
-export function People({s,l,onFamily,onClose,closeLabel,onActivity,onNight}: {
-  s:GameState;l:Language;onFamily:()=>void;onClose:()=>void;closeLabel:string;onActivity:(contact:PeopleId,options:LifeActivityOption[])=>void; onNight?:(action:string)=>void;
+export function People({s,l,onFamily,onTree,onClose,closeLabel,onActivity,onSwitchHeir,onNight}: {
+  s:GameState;l:Language;onFamily:()=>void;onTree:()=>void;onClose:()=>void;closeLabel:string;onActivity:(contact:PeopleId,options:LifeActivityOption[])=>void;onSwitchHeir:(heir:PeopleId)=>void;onNight?:(action:string)=>void;
 }) {
   const [selected,setSelected]=useState<PeopleId|null>(null);
+  const [confirmHandoff,setConfirmHandoff]=useState(false);
   const heading=useRef<HTMLHeadingElement>(null);
   const shouldFocus=useRef(false);
   const t=(bg:string,en:string)=>copy(l,bg,en);
   const groups=getPeople(s,l);
   const person=groups.flatMap(group=>group.people).find(row=>row.id===selected);
+  const heir=person?livingHeirs(s).find(candidate=>candidate.id===person.id):undefined;
   const {partner}=s.lifeSystems.family;
   const pregnancy=pregnancyStatus(s);
   const actions=person?getPersonActivities(s,person.id):[];
+  const nightActions=person&&onNight?vampirePersonActions(s,s.premium?.vampire,person.id):[];
   const details=person&&!person.death?contactDetails(s,person.id):null;
   const partnerId=details?.relationship?.partner;
   const relationship=details?.relationship;
@@ -89,6 +95,7 @@ export function People({s,l,onFamily,onClose,closeLabel,onActivity,onNight}: {
 
   function openPerson(id:PeopleId|null) {
     shouldFocus.current=true;
+    setConfirmHandoff(false);
     setSelected(id);
   }
 
@@ -121,17 +128,31 @@ export function People({s,l,onFamily,onClose,closeLabel,onActivity,onNight}: {
           <span>{item[l]}</span><small>{ageLabel(age,l)}</small>
         </li>)}</ul>
       </section>}
+      {onNight && nightActions.length > 0 && <section className="night-context" aria-labelledby="person-night-heading">
+        <h2 id="person-night-heading">{t("След полунощ","After Midnight")}</h2>
+        <NightOptions actions={nightActions} l={l} onSelect={onNight}/>
+      </section>}
       {!person.death && <section className="people-actions" aria-labelledby="people-actions-title">
         <h2 id="people-actions-title" className="people-group-heading">
           {t("Действия","Activities")}
         </h2>
-        {onNight && vampirePersonActions(s, s.premium?.vampire, person.id).map(action =>
-          <button type="button" key={action.id} className="secondary-button" onClick={() => onNight(action.id)}>{action.label[l]}</button>)}
+        {heir && <button type="button" className="people-action people-action-handoff" aria-haspopup="dialog"
+          data-testid="person-switch-to-child" onClick={()=>setConfirmHandoff(true)}>
+          <span className="people-action-icon"><Icon name="people" size={20}/></span>
+          <span className="people-action-copy"><strong>{childSuccessionLabel[l]}</strong></span>
+          <Icon name="next" size={16}/>
+        </button>}
         {[...actionRows].map(([key,options])=><div className="people-action-entry" key={key}>
           <ActionRow options={options} l={l} onClick={()=>onActivity(person.id,options)}/>
         </div>)}
       </section>}
     </> : <div className="people-directory">
+      <button type="button" className="people-row people-tree-link" data-testid="open-family-tree"
+        aria-haspopup="dialog" onClick={onTree}>
+        <span className="people-family-icon"><Icon name="people" size={21}/></span>
+        <span className="people-row-copy"><strong>{t("Родословно дърво","Family tree")}</strong></span>
+        <Icon name="next" size={16}/>
+      </button>
       {s.birthFamily && s.age < 18 && !currentCaregiver(s) && <p className="people-care-note">
         {t("За теб се грижи приемно семейство.","A foster family is looking after you.")}
       </p>}
@@ -159,5 +180,7 @@ export function People({s,l,onFamily,onClose,closeLabel,onActivity,onNight}: {
         </section>;
       })}
     </div>}
+    {confirmHandoff && heir && <SuccessionDialog l={l} heirs={[heir]} target={heir.id} living
+      onClose={()=>setConfirmHandoff(false)} onContinue={onSwitchHeir}/>}
   </section>;
 }

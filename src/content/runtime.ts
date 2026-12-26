@@ -8,10 +8,11 @@ import { onMaternityLeave } from "../maternity.ts";
 import { lifeDraw } from "../mortality.ts";
 import { legacyGenericJob } from "../pathCatalog.ts";
 import { childIndex, hasLivingChildren, isChild, isContactId, isKnownPerson, personAge, personCity, personName, personRelationship, storyPeople, type PeopleId } from "../peopleIdentity.ts";
+import { gameplayPacks } from "../premiumModel.ts";
 import { workTrack } from "../workplaceContent.ts";
 import {
   contentId, parseContentPack, validContentActor, validContentConditions, validContentEffect, validContentText,
-  type ContentActor, type ContentChoice, type ContentConditions, type ContentControl, type ContentPack, type RemoteEvent,
+  type ContentActor, type ContentChoice, type ContentConditions, type ContentControl, type ContentPack, type RemoteEvent, type StoryModule,
 } from "./schema.ts";
 
 /** At most 131 scenes per ordinary life; this cap keeps snapshots within the existing save budget. */
@@ -88,9 +89,37 @@ const pick = <T>(s: GameState, values: readonly T[], key: string): T => values[M
 const eventKey = (event: Pick<ResolvedContentEvent, "eventId">) => "remote-content." + event.eventId;
 const effectBlocked = (s: GameState, choice: ContentChoice) => (choice.effect?.cash ?? 0) < 0 && s.cash < -(choice.effect?.cash ?? 0);
 
+function moduleActive(s: GameState, module: StoryModule): boolean {
+  const { family, reproduction, bank, assets, pets, social, legacy, medicalIssue, healthCondition } = s.lifeSystems;
+  const progress = s.path?.special;
+  const role = s.path?.work.job?.special?.kind;
+  switch (module) {
+    case "family": return family.partner !== null || hasLivingChildren(s);
+    case "pregnancy": return Boolean(reproduction.pregnancy || reproduction.maternity || family.expecting);
+    case "fertility": return reproduction.evaluationAt !== null || reproduction.treatmentUntil > s.age;
+    case "adoption": return Boolean(reproduction.adoption || family.childProfiles.some(child => child.origin === "adoption"));
+    case "health": return Boolean(medicalIssue || healthCondition);
+    case "bank": return bank.accountOpen || bank.loan > 0 || bank.mortgage > 0;
+    case "assets": return bank.ownsHome || Object.values(assets.goods).some(Boolean) || Object.values(assets.funds).some(Boolean);
+    case "pets": return pets.adopted || pets.rescued;
+    case "social": return Object.values(social).some(Boolean);
+    case "legacy": return legacy.prepared;
+    case "justice": return Boolean(s.justice?.case || s.justice?.convictions.length || s.justice?.supervision.length);
+    case "acting": return Boolean(role === "actor" || progress?.actor.portfolio || progress?.actor.credits);
+    case "athlete": return Boolean(progress?.sport.sport && !progress.sport.retired);
+    case "creator": return Boolean(progress?.channel && !progress.channel.paused);
+    case "politics": return Boolean(role === "politics" || progress?.politics.campaign);
+    default: {
+      const pack = gameplayPacks.find(pack => module === `premium-${pack}`);
+      return Boolean(pack && s.premium?.[pack]);
+    }
+  }
+}
+
 export function contentConditionsMatch(s: GameState, conditions?: ContentConditions): boolean {
   if (!conditions) return true;
   if (conditions.cities && !conditions.cities.includes(s.city)) return false;
+  if (conditions.module && !moduleActive(s, conditions.module)) return false;
   const employed = Boolean(s.path ? s.path.work.job : s.localJob || (s.career !== "student" && !s.retirement));
   const retired = Boolean(s.path ? s.path.work.pension && !s.path.work.job : s.retirement);
   if (conditions.employment === "employed" && (!employed || onMaternityLeave(s))) return false;

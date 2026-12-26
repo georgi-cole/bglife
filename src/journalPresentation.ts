@@ -1,8 +1,16 @@
 import type { Memory } from "./engine.ts";
+import { getCityEvent } from "./cityLife.ts";
 import { isJournalMilestone } from "./journalCopy.ts";
 
 const routineContact = /^contact-(work|study|relationship|retire)-/;
-const priorityEvents = /^(tuition-|school-resit-|work-end-|adoption-offer$|health-)/;
+const priorityEvents = /^(tuition-|school-resit-|work-end-|adoption-offer$|health-|pets-(offer|community-enrolment|extended|departure|postcard|inherited)-|budget-(recovery|emergency-lodging)$)/;
+
+export function journalSceneHeading(entry: Memory, featured: boolean) {
+  const event = entry.cityEvent;
+  if (event && (featured || event.day !== undefined || event.id.startsWith("guest-") || getCityEvent(entry.city, event.id)?.milestone)) {
+    return entry.title;
+  }
+}
 
 export function presentJournalYear(yearEntries: readonly Memory[]) {
   const entries: Memory[] = [];
@@ -25,5 +33,7 @@ export function presentJournalYear(yearEntries: readonly Memory[]) {
       priority = rank;
     }
   }
-  return { featured, entries, routine };
+  const schoolMilestone = featured?.id === "first-grade" || featured?.id.startsWith("school.enroll.");
+  const ordered = featured && !schoolMilestone ? [featured, ...entries.filter(entry => entry !== featured)] : entries;
+  return { featured, entries: ordered, routine };
 }

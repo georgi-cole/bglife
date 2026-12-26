@@ -1,5 +1,6 @@
-import { continueLife, decodeSave, encodeSave, hasPendingStoryDecision, hasStartedLife, newLife, newProfileLife, startCareerLife, type GameState } from "./engine.ts";
+import { continueLife, decodeSave, encodeSave, hasPendingStoryDecision, hasStartedLife, newLife, newProfileLife, startCareerLife, type GameState, type Text } from "./engine.ts";
 import type { NewLifeDraft } from "./lifeProfile.ts";
+import type { PremiumProduct } from "./premiumModel.ts";
 import { startFamilyDrama } from "./familyDrama.ts";
 import { startPregnancyPlay } from "./pregnancyTimeline.ts";
 import { startFamilyEvents } from "./reproduction.ts";
@@ -79,9 +80,35 @@ export function archiveLifeSlot(session: Session, target: VipSlot): Session {
 }
 
 function birthdayIndex(life: GameState, age: number): number | null {
-  if (age === 0 && life.origin === "birth") return 0;
+  const firstAge = life.succession?.age ?? (life.origin === "birth" ? 0 : life.commands[0]?.age ?? life.age);
+  if (age === firstAge) return 0;
   const year = life.commands.findIndex(command => command.kind === "year" && command.age === age - 1);
   return year === -1 ? null : year + 1;
+}
+
+export const rewindLabel: Text = { bg: "Върни времето", en: "Turn back time" };
+
+export function rewindNotice(age: number): Text {
+  return {
+    bg: (age === 0 ? "Ще се върнеш при раждането." : `Ще се върнеш в началото на годината, в която навърши ${age}.`)
+      + " Събитията и решенията след този момент ще отпаднат от този живот.",
+    en: (age === 0 ? "You’ll return to birth." : `You’ll return to the start of the year you turned ${age}.`)
+      + " Events and decisions after that point will be removed from this life.",
+  };
+}
+
+export function rewindBirthday(life: GameState, owned: readonly PremiumProduct[]): number | undefined {
+  if (!owned.includes("vip") || (life.finished && !life.death)) return;
+  if (birthdayIndex(life, life.age - 1) !== null) return life.age - 1;
+  if (life.death && birthdayIndex(life, life.age) !== null) return life.age;
+}
+
+export function rewindLife(session: Session, owned: readonly PremiumProduct[]): Session {
+  const age = rewindBirthday(session.life, owned);
+  if (age === undefined) return session;
+  const index = birthdayIndex(session.life, age);
+  const earlier = index === null ? null : replayPrefix(session.life, index);
+  return earlier && !earlier.finished && earlier.age === age ? { ...session, life: ready(earlier) } : session;
 }
 
 export function forkBirthdayChoices(session: Session): number[] {
@@ -114,14 +141,16 @@ function decisionOpenedBy(command: GameState["commands"][number]): DecisionKind 
 function replayPrefix(life: GameState, index: number) {
   const keep = (checkpoint: number | null) => checkpoint !== null && checkpoint <= index ? checkpoint : null;
   const { familyEventsFrom, familyPlayFrom } = life.lifeSystems.reproduction;
+  const drama = life.lifeSystems.familyDrama;
   return decodeSave(encodeSave({
     ...life,
     lifespanStart: keep(life.lifespanStart),
     careerFrom: keep(life.careerFrom),
     politicalOffice: life.politicalOffice && life.politicalOffice.from <= index ? life.politicalOffice : undefined,
+      progressionFrom: life.progressionFrom !== undefined && life.progressionFrom <= index ? life.progressionFrom : undefined,
     commands: life.commands.slice(0, index),
-    lifeSystems: { ...life.lifeSystems, reproduction: { ...life.lifeSystems.reproduction,
-      familyEventsFrom: keep(familyEventsFrom), familyPlayFrom: keep(familyPlayFrom) } },
+    lifeSystems: { ...life.lifeSystems, familyDrama: drama && drama.from <= index ? drama : undefined,
+      reproduction: { ...life.lifeSystems.reproduction, familyEventsFrom: keep(familyEventsFrom), familyPlayFrom: keep(familyPlayFrom) } },
   }));
 }
 

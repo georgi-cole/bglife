@@ -40,9 +40,11 @@ export type BirthNaming = Parents & {
   newborns: { index: number; firstName: string }[];
   surnames: SurnameSource[];
 };
+type AdoptionMatch = { spouse: PartnerId | null; age: number; gender: AvatarPresentation; firstName: string };
 export type Adoption = { resourceReview?: true } & (
   | { stage: "review" | "waiting"; nextAge: number; spouse: PartnerId | null }
-  | { stage: "offer"; spouse: PartnerId | null; age: number; gender: AvatarPresentation; firstName: string });
+  | ({ stage: "offer" } & AdoptionMatch)
+  | ({ stage: "placement"; nextAge: number } & AdoptionMatch));
 export type Reproduction = {
   familyEventsFrom: number | null;
   familyPlayFrom: number | null;
@@ -267,6 +269,8 @@ export function adoptionStatus(s: GameState): Text | null {
   if (!adoption) return null;
   if (adoption.stage === "review") return t("Социално проучване", "Social assessment");
   if (adoption.stage === "waiting") return t("В регистъра, в очакване на предложение", "Registered, waiting for a match");
+  if (adoption.stage === "placement") return t(`Срещи с ${adoption.firstName} · решение догодина`,
+    `Visits with ${bilingualName(adoption.firstName).en} · decision next year`);
   if (adoption.stage === "offer") return t(adoption.firstName + ", " + adoption.age + " г.", bilingualName(adoption.firstName).en + ", age " + adoption.age);
   return null;
 }
@@ -293,6 +297,11 @@ function settleAdoption(s: GameState, adoption: Adoption): GameState {
       t("Социалните приключиха проверката с отказ. Можеш да кандидатстваш отново при промяна на обстоятелствата.",
         "The social services review declined the application. You can reapply if your circumstances change."));
   }
+  if (adoption.stage === "placement") {
+    const outcome = acceptAdoption(s, adoption);
+    return familyEvent({ ...s, lifeSystems: outcome.lifeSystems, stats: applyStats(s.stats, outcome.stats) },
+      "adoption-completed", title, outcome.result);
+  }
   if (adoption.stage === "review") {
     const lifeSystems = updateReproduction(s, { adoption: { ...adoption, stage: "waiting", nextAge: s.age + 1 } });
     return familyEvent({ ...s, lifeSystems }, "adoption-registered", title,
@@ -311,7 +320,7 @@ function settleAdoption(s: GameState, adoption: Adoption): GameState {
       "Your social worker has arranged an introduction. You can respond in Adoption."));
 }
 
-export function acceptAdoption(s: GameState, adoption: Extract<Adoption, { stage: "offer" }>) {
+export function acceptAdoption(s: GameState, adoption: AdoptionMatch) {
   const adopter = playerParent(s);
   const spouse = adoption.spouse ? contactParent(s, adoption.spouse) : null;
   const source = adopter.gender === "female" && spouse?.gender === "male" ? spouse : adopter;

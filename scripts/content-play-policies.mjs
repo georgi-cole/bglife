@@ -271,14 +271,19 @@ export function applyContentPlayPolicy(initial, policyId, index, progress, { rot
 
   if ((policyId === 'romance' || policyId === 'parenthood') && life.age >= 18) {
     const family = () => life.lifeSystems.family;
-    if (!family().partner) activity(life.avatar?.presentation === 'male' ? 'family.dating-service' : 'family.tinder');
+    if (!family().partner) {
+      const method = life.avatar?.presentation === 'male' ? 'dating-introduction' : 'dating-app';
+      const option = getLifeActivities(life).find(row => row.branch?.id === method && !row.blocked);
+      if (option) activity(option.id);
+      else activity(life.avatar?.presentation === 'male' ? 'family.dating-service' : 'family.tinder');
+    }
     activity('family.time-together');
     for (const id of ['family.commit', 'family.engage', 'family.marry']) activity(id);
     if (policyId === 'parenthood' && family().children === 0 && life.age >= 24 && life.age <= 39) {
       // Both routes contain men and women: natural,natural,adoption,adoption.
       const adopt = index % 4 >= 2;
       if (adopt && family().stage === 'married') {
-        if (life.lifeSystems.reproduction.adoption?.stage === 'offer') activity('adoption.accept');
+        if (life.lifeSystems.reproduction.adoption?.stage === 'offer') activity('adoption.start-placement');
         else if (!life.lifeSystems.reproduction.adoption) activity('adoption.apply');
       } else if (!adopt && family().partner && family().stage === 'married') {
         activity('people.' + family().partner + '.intimacy.try');

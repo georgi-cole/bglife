@@ -12,11 +12,38 @@ export const healthCareIds: ReadonlySet<string> = new Set([
   "hospital.treatment", "hospital.follow-up", "hospital.family-support", "hospital.physical-check",
   "hospital.vision-check", "hospital.dental", "hospital.cardiology", "hospital.endocrinology", "hospital.orthopaedics",
   "hospital.psychology", "hospital.cosmetic", "hospital.relax", "hospital.massage",
+  "hospital.sti-test", "hospital.sti-treatment",
 ]);
 
 function action(id: string, label: Text, description: Text, result: Text,
   rules: Pick<LifeActivityDefinition, "update" | "stats" | "minAge" | "cost" | "repeatable" | "trust"> = {}): LifeActivityDefinition {
   return { id: "hospital." + id, category: "hospital", medicalCare: true, beforeChoice: true, label, description, result, ...rules };
+}
+
+export function sexualHealthFollowUp(life: GameState) {
+  const stage = life.lifeSystems.sexualHealth;
+  if (!stage || life.finished || life.lifeSystems.medicalIssue === "urgent") return;
+  return stage === "test" ? {
+    title: t("Тест за полово предавана инфекция", "Sexual health test"),
+    detail: t("Можеш да се изследваш в „Болница“.", "You can get tested in Hospital."),
+  } : {
+    title: t("Лечение на инфекцията", "Treatment for the infection"),
+    detail: t("Резултатът е положителен. Планът за лечение е в „Болница“.", "The result is positive. Your care plan is available in Hospital."),
+  };
+}
+
+function sexualHealthVisit(life: GameState): LifeActivityDefinition[] {
+  const followUp = sexualHealthFollowUp(life);
+  if (!followUp) return [];
+  const testing = life.lifeSystems.sexualHealth === "test";
+  const result = testing
+    ? t("Изследването установи полово предавана инфекция. В „Болница“ вече можеш да започнеш назначеното лечение.",
+      "The test found a sexually transmitted infection. You can now start the recommended treatment in Hospital.")
+    : t("Лечението приключи и контролният тест е отрицателен.", "You completed treatment and the follow-up test came back negative.");
+  return [action(testing ? "sti-test" : "sti-treatment", followUp.title, followUp.detail, result, {
+    minAge: 18, repeatable: true,
+    update: current => ({ ...current.lifeSystems, sexualHealth: testing ? "treatment" : undefined }),
+  })];
 }
 
 const cardiology = t("Кардиолог", "Cardiologist");
@@ -211,7 +238,7 @@ export function healthCareActivities(life: GameState): LifeActivityDefinition[] 
     { minAge: 18, cost: 3_500, repeatable: true });
 
   return [
-    ...currentCase, ...(currentCase.length ? [] : [general]), ...appointments, gp, ...support, relaxation,
+    ...currentCase, ...sexualHealthVisit(life), ...(currentCase.length ? [] : [general]), ...appointments, gp, ...support, relaxation,
     ...(currentCase.length ? [] : [massage, cosmetic]),
   ];
 }

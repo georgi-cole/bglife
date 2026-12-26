@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "childhood-decisions",
+  "kind": "copy",
+  "strings": {
+    "childhood.first-library-card.animals.label": {
+      "bg": "Вземи книжката с животните",
+      "en": "Take the animal book"
+    },
+    "childhood.first-library-card.body": {
+      "bg": "Библиотекарката ти дава да избереш една книжка за вкъщи. На масата има рисунки на животни и приказка с големи букви.",
+      "en": "The librarian lets you pick one book to take home. On the table are an animal picture book and a fairy tale in big letters."
+    },
+    "childhood.first-library-card.fairy-tale.label": {
+      "bg": "Вземи приказката",
+      "en": "Take the fairy tale"
+    },
+    "childhood.first-library-card.title": {
+      "bg": "По една книжка",
+      "en": "One book to take home"
+    },
+    "childhood.puppet-show.body": {
+      "bg": "В читалището започва куклена пиеса. Кукловодката показва хартиени маски и пита кой иска да излезе на сцената.",
+      "en": "A puppet show is about to start at the community centre. The puppeteer holds up paper masks and asks for a volunteer."
+    },
+    "childhood.puppet-show.title": {
+      "bg": "Първа куклена пиеса",
+      "en": "Your first puppet show"
+    },
+    "childhood.puppet-show.volunteer.label": {
+      "bg": "Избери маска и излез на сцената",
+      "en": "Pick a mask and go onstage"
+    },
+    "childhood.puppet-show.watch.label": {
+      "bg": "Остани в публиката",
+      "en": "Watch from your seat"
+    },
+    "childhood.spring-workshop.body": {
+      "bg": "На работилницата за Баба Марта ти подават червен и бял конец. До теб едно дете не успява да завърже възел.",
+      "en": "At the Baba Marta craft table, you get a red thread and a white one. The child next to you is having trouble tying a knot."
+    },
+    "childhood.spring-workshop.help.label": {
+      "bg": "Направете мартеничката заедно",
+      "en": "Make a martenitsa together"
+    },
+    "childhood.spring-workshop.learn.label": {
+      "bg": "Помоли да ти покажат възела",
+      "en": "Ask someone to show you the knot"
+    },
+    "childhood.spring-workshop.title": {
+      "bg": "Червено и бяло",
+      "en": "Red and white"
+    }
+  }
+}

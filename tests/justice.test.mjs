@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  advanceToNextEvent, annualBudget, decodeSave, doAction, doJusticeAction, doLifeActivity, doPathAction,
+  annualBudget, decodeSave, doAction, doJusticeAction, doLifeActivity, doPathAction,
   encodeSave, newLife, startCareerLife,
 } from "../src/engine.ts";
 import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
@@ -55,12 +55,15 @@ test("a lie changes the chosen relationship while crime and contact selections o
   roundTrip(lied);
 });
 
-test("an investigation can reopen two years later, stops fast-forward, and keeps the victim and case on reload", () => {
+test("an investigation can reopen two years later and keeps the victim and case on reload", () => {
   let offence = apply(atAge(46, 19), "offence.murder:friend");
   assert.equal(offence.deceased.friend.cause, "homicide");
   assert.equal(offence.justice.case.stage, "investigation");
   for (let step = 0; step < 2 && offence.lifeSystems.medicalIssue; step++) offence = doLifeActivity(offence, healthCareActivities(offence)[0].id);
-  const arrest = advanceToNextEvent(roundTrip(offence));
+  const pending = playYear(roundTrip(offence));
+  assert.equal(pending.age, 20);
+  assert.equal(pending.justice.case.stage, "investigation");
+  const arrest = playYear(pending);
   assert.equal(arrest.age, 21);
   assert.equal(arrest.justice.case.stage, "arrest");
   assert.equal(playYear(arrest), arrest);
@@ -79,7 +82,10 @@ test("an investigation can reopen two years later, stops fast-forward, and keeps
 });
 
 test("an appeal can overturn a ruling, and a plea keeps fines and restitution due beyond the wallet", () => {
-  const arrested = advanceToNextEvent(apply(atAge(7, 19), "offence.murder:stranger"));
+  let arrested = apply(atAge(7, 19), "offence.murder:stranger");
+  const reviewAt = arrested.justice.case.reviewAt ?? arrested.age;
+  for (let age = arrested.age; age < reviewAt; age++) arrested = playYear(arrested);
+  assert.equal(arrested.justice.case.stage, "arrest");
   const verdict = apply(arrested, "defense", "counsel.appointed", "trial");
   assert.equal(verdict.justice.case.ruling.kind, "custody");
   const appealed = apply(verdict, "appeal");
@@ -121,7 +127,7 @@ test("a reported guard bribe goes to court, adds to the remaining term, and ordi
   assert.ok(life.justice.owed > 0);
   life = apply(life, "prison.work");
   assert.equal(doJusticeAction(life, "prison.work"), life);
-  const afterFirst = advanceToNextEvent(life);
+  const afterFirst = playYear(life);
   assert.equal(afterFirst.age, life.age + 1);
   assert.equal(afterFirst.justice.custody.served, 1);
   assert.ok(afterFirst.justice.owed < life.justice.owed);

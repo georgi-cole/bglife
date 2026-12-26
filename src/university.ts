@@ -1,6 +1,7 @@
-import { moveBlocker, type City, type GameState } from "./engine.ts";
+import { doAction, moveBlocker, movingCost, type City, type GameState } from "./engine.ts";
 import { cityPaths } from "./cityPaths.ts";
-import { average, mark, pathRoll, roundMark, type PathAction, type PathEvent } from "./pathActions.ts";
+import { pathBudget } from "./lifePath.ts";
+import { average, mark, pathAmount, pathRoll, roundMark, type PathAction, type PathEvent } from "./pathActions.ts";
 import { fieldSubject, legacyProgramId, pathCities, pathMoney, pathText as t, playableCities, programSubjects, subjects, type Field, type Program, type Subject } from "./pathCatalog.ts";
 import type { Diploma } from "./school.ts";
 
@@ -37,6 +38,22 @@ export const findProgram = (city: City, id: string) => pathCities[city].programs
 
 export function startUniversity(s: GameState): UniversityState {
   const state: UniversityState = { student: null, applications: {}, preparation: null, entrance: {}, degrees: [] };
+  const career = s.succession?.career;
+  if (career?.education === "university" || career?.education === "higher") {
+    const field = career.job === "software" ? "tech" : career.job === "electronics" || career.job === "energy" ? "engineering"
+      : career.job === "metro" || career.job === "port" || career.job === "rail" ? "transport" : undefined;
+    const choice = (field && (allPrograms.find(row => row.city === s.city && row.program.field === field)
+      ?? allPrograms.find(row => row.program.field === field)))
+      || allPrograms.find(row => row.city === s.city && ["business", "tech", "humanities", "engineering"].includes(row.program.field))
+      || allPrograms.find(row => row.program.field === "business")!;
+    const { city, program } = choice;
+    if (career.education === "higher") return { ...state,
+      degrees: [{ program: program.id, city, field: program.field, mark: 4.1, age: Math.min(s.age, 19 + program.years) }] };
+    const yearsPassed = Math.max(0, Math.min(program.years - 1, s.age - 19));
+    return { ...state, student: { program: program.id, city, funding: program.fee.state !== undefined ? "state" : "paid",
+      yearsPassed, marks: Array<number>(yearsPassed).fill(4.1), paused: false, study: false, coursework: false,
+      session: null, scholarship: null } };
+  }
   const recorded = s.enrollment;
   if (!recorded || cityPaths[recorded.city].schools[recorded.index].level !== "higher") return state;
   const program = findProgram(recorded.city, legacyProgramId(recorded));
@@ -100,6 +117,8 @@ export function universityView(s: GameState, university: UniversityState, diplom
     });
     actions.push({
       id: "university.withdraw", label: t("Отпиши се", "Withdraw"),
+      confirmation: () => t("Ще загубиш напредъка си в тази програма. Ако искаш само почивка, прекъсването запазва завършените курсове.",
+        "You’ll lose your progress in this program. If you only need a break, pausing keeps your completed years."),
       run: () => ({ state: { ...university, student: null },
         note: t("Прекрати следването. Можеш да кандидатстваш отново.", "You withdrew. You can apply again.") }),
     });
@@ -146,13 +165,24 @@ export function universityView(s: GameState, university: UniversityState, diplom
     if (application && application.outcome !== "refused") {
       const funding = application.outcome;
       const move = city !== s.city;
+      const state: UniversityState = { ...university, student: { program: program.id, city, funding, yearsPassed: 0, marks: [], paused: false,
+        study: false, coursework: false, session: null, scholarship: null } };
       actions.push({
         id: "university.enroll." + program.id,
         label: move ? t("Запиши се и се премести", "Enroll and move") : t("Запиши се", "Enroll"),
         blocked: move ? moveBlocker(s, city) ?? undefined : undefined,
+        confirmation: () => {
+          const projected = move ? doAction(s, "move." + city) : s;
+          const due = universityCosts(state).due;
+          const shortfall = projected.path ? pathBudget(projected, { ...projected.path, university: state }).tuitionShortfall : 0;
+          const fee = t(`Годишна такса: ${pathAmount(due, "bg")}.`, `Annual tuition: ${pathAmount(due, "en")}.`);
+          const relocation = move ? t(` Преместване: ${pathAmount(movingCost(s), "bg")}.`, ` Moving cost: ${pathAmount(movingCost(s), "en")}.`) : t("", "");
+          const warning = shortfall ? t(` Според текущия бюджет не достигат ${pathAmount(shortfall, "bg")}. Ако не платиш таксата, ще повториш курса.`,
+            `Your current budget is ${pathAmount(shortfall, "en")} short. You’ll repeat the year if tuition goes unpaid.`) : t("", "");
+          return t(fee.bg + relocation.bg + warning.bg, fee.en + relocation.en + warning.en);
+        },
         run: () => ({
-          state: { ...university, student: { program: program.id, city, funding, yearsPassed: 0, marks: [], paused: false,
-            study: false, coursework: false, session: null, scholarship: null } },
+          state,
           moveTo: move ? city : undefined,
           note: t(program.title.bg + " · " + fundingName[funding].bg + ". Таксата влиза в годишния бюджет.",
             program.title.en + " · " + fundingName[funding].en + ". Tuition is due from this year’s budget."),

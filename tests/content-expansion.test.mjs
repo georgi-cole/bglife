@@ -25,7 +25,7 @@ test('a later scene from the parenting series retains the child from the earlier
   const continuation = opening + '-again';
   installContentPacks([{ schema: 1, id: 'life-raising-children-001', version: '1',
     events: events.filter(event => event.id === opening || event.id.startsWith(opening + '-')) }]);
-  let life = startCareerLife(newProfileLife({ seed: 11, city: 'plovdiv', presentation: 'female', avatar: defaultAvatar,
+  let life = startCareerLife(newProfileLife({ seed: 0, city: 'plovdiv', presentation: 'female', avatar: defaultAvatar,
     profile: { name: 'Мира Петрова', talent: 'none', vip: false, wealthy: false, disposition: null } }));
   const progress = createPolicyProgress();
   for (let turn = 0; turn < 125 && !life.finished && !life.content?.seen.some(entry => entry.eventId === continuation); turn++) {

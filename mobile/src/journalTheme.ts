@@ -1,7 +1,6 @@
-import { Platform } from "react-native";
-import { color } from "./ui";
+import { color, darkGame } from "./ui";
 
-export const darkJournal = Platform.OS === "ios";
+export const darkJournal = darkGame;
 
 export const journalColor = {
   paper: darkJournal ? "#211B1F" : color.paper,

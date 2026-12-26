@@ -10,10 +10,11 @@ import {
   isChild, isKnownPerson, personAge, personCity, personGender, personName, personRelationship, personSeed, storyPeople, type PeopleId,
 } from "./peopleIdentity.ts";
 
-type ContactLife = {
+export type ContactLife = {
   city?: City;
   education?: "school" | "secondary" | "university" | "higher";
   work?: { job: JobId; since: number } | "retired";
+  retiredFrom?: { job: JobId; since: number };
   relationship?: { partner: KinId; since: number; married?: true };
 };
 
@@ -220,7 +221,7 @@ export function advanceContactLives(s: GameState, rules: ContactRules = 1): Game
       continue;
     }
     if (age >= 64 && life.work && life.work !== "retired" && (age >= 69 || draw(s, id, 0x127d339b) < .23)) {
-      world.lives[id] = {...life, work: "retired"};
+      world.lives[id] = {...life, work: "retired", ...(s.progressionFrom !== undefined && { retiredFrom: life.work })};
       note("retire", id, city, t(name.bg + " се пенсионира.", name.en + " retired."));
       continue;
     }

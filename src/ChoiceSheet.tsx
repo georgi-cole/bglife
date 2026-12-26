@@ -2,8 +2,8 @@ import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
 import { Icon } from "./ui.tsx";
 import "./choice-sheet.css";
 
-export function ChoiceSheet({ title, closeLabel, onClose, children, footer }: {
-  title: string; closeLabel: string; onClose: () => void; children: ReactNode; footer?: ReactNode;
+export function ChoiceSheet({ title, closeLabel, onClose, children, footer, className }: {
+  title: string; closeLabel: string; onClose: () => void; children: ReactNode; footer?: ReactNode; className?: string;
 }) {
   const panel = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -17,7 +17,7 @@ export function ChoiceSheet({ title, closeLabel, onClose, children, footer }: {
     return () => { if (dialog.open) dialog.close(); };
   }, []);
 
-  return <dialog className="choice-sheet" ref={panel} aria-labelledby={titleId}
+  return <dialog className={className ? "choice-sheet " + className : "choice-sheet"} ref={panel} aria-labelledby={titleId}
     onCancel={event => { event.preventDefault(); onClose(); }}>
     <div className="choice-sheet-layout">
       <header>

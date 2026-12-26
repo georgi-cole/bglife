@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  advanceToNextEvent, decodeSave, doLifeActivity, encodeSave, getLifeActivities, newLife, playYear, startCareerLife,
+  advance,  decodeSave, doLifeActivity, encodeSave, getLifeActivities, newLife, playYear, startCareerLife,
 } from "../src/engine.ts";
 import { healthCareActivities } from "../src/lifeCare.ts";
 import { healthCareStatus } from "../src/lifeHealth.ts";
@@ -31,7 +31,7 @@ function reachCase(seed, condition) {
 test("an acute episode starts with symptoms, gets diagnosed and only then enters recovery", () => {
   const symptoms = reachCase(0, "infection");
   assert.equal(healthCareStatus(symptoms).title.en, "Fever and low energy");
-  assert.equal(advanceToNextEvent(symptoms), symptoms);
+  assert.ok(calendarGuidance(symptoms).some(entry => entry.id === "medical-care" && entry.destination === "hospital"));
   assert.equal(doLifeActivity(symptoms, "hospital.treatment"), symptoms);
   assert.equal(doLifeActivity(symptoms, "hospital.eyes"), symptoms);
   const assessed = doCare(symptoms, "hospital.clinic");
@@ -60,7 +60,7 @@ test("a delayed chronic case can become urgent and returns for follow-up after s
   assert.equal(emergency.lifeSystems.medicalIssue, "urgent");
   assert.equal(conditionOf(emergency).since, symptoms.age);
   assert.equal(playYear(playYear(emergency)), emergency);
-  assert.equal(advanceToNextEvent(emergency), emergency);
+  assert.equal(advance(emergency), emergency);
   assert.equal(doLifeActivity(emergency, "hospital.clinic"), emergency);
   const inDebt = { ...emergency, cash: -1_000 };
   assert.equal(doLifeActivity(inDebt, "hospital.emergency").lifeSystems.medicalIssue, "routine");
@@ -74,12 +74,11 @@ test("a delayed chronic case can become urgent and returns for follow-up after s
   assert.equal(conditionOf(monitored).care.due, monitored.age + 3);
   assert.equal(monitored.lifeSystems.medicalIssue, null);
   const scheduled = calendarGuidance(monitored).find(entry => entry.id === "medical-review-scheduled-pressure");
-  assert.equal(scheduled.blocksAdvance, false);
   assert.match(scheduled.detail.en, new RegExp(`age ${monitored.age + 3}`));
   const review = playYear(playYear(playYear(monitored)));
   assert.equal(conditionOf(review).care.stage, "review");
   assert.equal(conditionOf(review).since, symptoms.age);
-  assert.equal(advanceToNextEvent(review), review);
+  assert.ok(calendarGuidance(review).some(entry => entry.id === "medical-care" && entry.destination === "hospital"));
   const renewed = doCare(review, "hospital.follow-up");
   assert.equal(healthCareStatus(renewed).attention, false);
   assert.equal(conditionOf(renewed).care.due, review.age + 3);

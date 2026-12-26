@@ -6,6 +6,7 @@ import { decodeSave, newLife, startCareerLife } from "../src/engine.ts";
 import { playYearWithEmergencyCare as playYear } from "../tests/play-year.mjs";
 import { serialize } from "../src/sessionCodec.ts";
 import { DEFAULT_CONTENT_URL } from "../src/content/manifest.ts";
+import { newsCategories } from "../src/content/moduleSchema.ts";
 import { CONTENT_REFRESH_INTERVAL } from "../src/content/remoteClient.ts";
 import { clearContentPacks, installContentPacks } from "../src/content/runtime.ts";
 
@@ -78,18 +79,37 @@ async function storyServer(page, mode = { enabled: true, connected: true }) {
     if (url === DEFAULT_CONTENT_URL) {
       requests.manifest++;
       if (!mode.connected) return route.abort("internetdisconnected");
-      return route.fulfill({ contentType: "application/json", headers, body: JSON.stringify(manifest(mode.enabled)) });
+      return route.fulfill({ contentType: "application/json", headers, body: JSON.stringify({
+        ...manifest(mode.enabled), ...(mode.modules && { modules: mode.modules.descriptor }),
+        ...(mode.history && { history: mode.history.descriptor }),
+      }) });
     }
     if (url === packUrl) {
       requests.pack++;
       if (!mode.connected) return route.abort("internetdisconnected");
       return route.fulfill({ contentType: "application/json", headers, body: packText });
     }
+    if (mode.modules && url === new URL(mode.modules.descriptor.path, DEFAULT_CONTENT_URL).href) {
+      if (!mode.connected) return route.abort("internetdisconnected");
+      return route.fulfill({ contentType: "application/json", headers, body: mode.modules.text });
+    }
+    if (mode.history && url === new URL(mode.history.descriptor.path, DEFAULT_CONTENT_URL).href) {
+      if (!mode.connected) return route.abort("internetdisconnected");
+      return route.fulfill({ contentType: "application/json", headers, body: mode.history.text });
+    }
     throw new Error("Unexpected story request " + url);
   });
   return { mode, requests };
 }
-async function cachedManifestVersion(page) {
+
+function newsRelease(...latest) {
+  const pools = Object.fromEntries(newsCategories.map(category => [category, []]));
+  const text = JSON.stringify({ schemaVersion: 1, files: [{ schemaVersion: 1, id: "national-news", kind: "national-news",
+    archive: pools, regular: pools, latest }] });
+  const sha256 = createHash("sha256").update(text).digest("hex");
+  return { text, descriptor: { path: `modules/${sha256}.json`, bytes: Buffer.byteLength(text), sha256 } };
+}
+async function cachedContent(page) {
   return page.evaluate(() => new Promise((resolve, reject) => {
     const open = indexedDB.open("bulgarity-content-v1", 1);
     open.onerror = () => reject(open.error);
@@ -99,11 +119,12 @@ async function cachedManifestVersion(page) {
       request.onerror = () => { db.close(); reject(request.error); };
       request.onsuccess = () => {
         db.close();
-        resolve(request.result ? JSON.parse(request.result).manifest.catalogVersion : null);
+        resolve(request.result ? JSON.parse(request.result) : null);
       };
     };
   }));
 }
+const cachedManifestVersion = async page => (await cachedContent(page))?.manifest?.catalogVersion;
 async function resume(page) {
   await page.getByRole("button", { name: /^Continue/ }).tap();
 }
@@ -184,4 +205,90 @@ test("first launch without a downloaded library keeps the original game playable
   await expect(page.locator(`[data-life-year="${fixture.age + 1}"] > ul.life-entries`)).toContainText(/\S/);
   expect((await savedLife(page)).commands.at(-1)).toMatchObject({ kind: "year", contentEvent: null });
   await expect(page.locator('[data-event-id^="remote-content."]')).toHaveCount(0);
+});
+
+test("national headlines can be added, edited and removed in an open journal and restored offline", async ({ page }) => {
+  const first = { id: "library-reopens", category: "society", ...t("Библиотеката отвори за читатели.", "The library reopened to readers.") };
+  const revised = { ...first, ...t("Библиотеката отвори нова читалня.", "The library opened a new reading room.") };
+  const next = { id: "park-festival", category: "music", ...t("В парка започна фестивалът.", "The festival began in the park.") };
+  const service = await storyServer(page, { enabled: true, connected: true, modules: newsRelease(first) });
+  await installSavedLife(page);
+  await page.clock.install();
+  await page.goto("./");
+  await resume(page);
+  const bulletin = page.locator(`[data-life-year="${fixture.age}"] [data-national-news]`);
+  await expect(bulletin).toContainText(first.en);
+  const saved = await savedLife(page);
+
+  service.mode.modules = newsRelease(revised, next);
+  await page.clock.fastForward(CONTENT_REFRESH_INTERVAL + 1_000);
+  await expect(bulletin).toContainText(revised.en);
+  await expect(bulletin).toContainText(next.en);
+  await expect(bulletin).not.toContainText(first.en);
+
+  service.mode.modules = newsRelease(next);
+  await page.clock.fastForward(CONTENT_REFRESH_INTERVAL + 1_000);
+  await expect(bulletin).not.toContainText(revised.en);
+  await expect(bulletin).toContainText(next.en);
+  await expect.poll(async () => (await cachedContent(page))?.modules?.descriptor.sha256).toBe(service.mode.modules.descriptor.sha256);
+
+  service.mode.connected = false;
+  await page.reload();
+  await resume(page);
+  await expect(bulletin).toContainText(next.en);
+  await expect(bulletin).not.toContainText(revised.en);
+  expect(await savedLife(page)).toEqual(saved);
+});
+
+
+function historyRelease(...facts) {
+  const text = JSON.stringify({ schemaVersion: 1, facts });
+  const sha256 = createHash("sha256").update(text).digest("hex");
+  return { text, descriptor: { path: `history/${sha256}.json`, bytes: Buffer.byteLength(text), sha256 } };
+}
+
+test("BG History applies remote adds, edits and removals during a session and restores the verified cache offline", async ({ page }) => {
+  const stone = { id: "cave-mark", topic: "archaeology", title: t("Знак в пещерата", "Cave mark"),
+    text: t("Знакът е върху камък.", "The mark is on a stone."), source: "https://example.com/stone",
+    latitude: 42, longitude: 25 };
+  const revised = { ...stone, text: t("Знакът е върху плоча.", "The mark is on a slab.") };
+  const bell = { ...stone, id: "bell", topic: "culture", title: t("Камбана", "The bell"),
+    text: t("Камбаната е от бронз.", "The bell is made of bronze."), source: "https://example.com/bell" };
+  const service = await storyServer(page, { enabled: true, connected: true, history: historyRelease(stone) });
+  await installSavedLife(page);
+  await page.clock.install();
+  await page.goto("./");
+  await page.getByTestId("open-history").tap();
+  const entry = page.locator("[data-history-id]");
+  await expect(entry).toHaveAttribute("data-history-id", stone.id);
+  await expect(entry).toContainText(stone.text.en);
+  await expect(page.getByRole("link", { name: "Source" })).toHaveAttribute("href", stone.source);
+
+  service.mode.history = historyRelease(revised, bell);
+  await page.clock.fastForward(CONTENT_REFRESH_INTERVAL + 1_000);
+  await expect(entry).toHaveAttribute("data-history-id", stone.id);
+  await expect(entry).toContainText(revised.text.en);
+  await page.getByRole("button", { name: "Another fact" }).tap();
+  await expect(entry).toHaveAttribute("data-history-id", bell.id);
+
+  service.mode.history = historyRelease(revised);
+  await page.clock.fastForward(CONTENT_REFRESH_INTERVAL + 1_000);
+  await expect(entry).toHaveAttribute("data-history-id", stone.id);
+  await expect(entry).not.toContainText(bell.title.en);
+  await expect.poll(async () => (await cachedContent(page))?.history?.descriptor.sha256).toBe(service.mode.history.descriptor.sha256);
+
+  service.mode.history = historyRelease({ ...revised, source: "javascript:alert(1)" });
+  await page.clock.fastForward(CONTENT_REFRESH_INTERVAL + 1_000);
+  await expect(page.getByRole("link", { name: "Source" })).toHaveAttribute("href", revised.source);
+
+  service.mode.connected = false;
+  await page.reload();
+  await page.getByTestId("open-history").tap();
+  await expect(entry).toContainText(revised.text.en);
+  await expect(page.getByRole("button", { name: "Another fact" })).toHaveCount(0);
+  service.mode.connected = true;
+  service.mode.history = historyRelease();
+  await page.clock.fastForward(CONTENT_REFRESH_INTERVAL + 1_000);
+  await expect(entry).toHaveCount(0);
+  await expect(page.getByRole("status")).toContainText("There are no published facts");
 });

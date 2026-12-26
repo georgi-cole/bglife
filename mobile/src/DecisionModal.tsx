@@ -26,7 +26,8 @@ export function DecisionModal({ decision, age, language, saving, outcome, onClos
 
   return <GameSheet {...paint} title={(outcome?.title ?? decision.title)[language]}
     meta={outcome ? t("Резултат", "Outcome") : meta} saving={saving} onClose={onClose}
-    closeLabel={outcome ? t("Затвори", "Close") : work ? t("Пропусни", "Skip") : t("Пропусни събитието", "Skip event")}
+    closeLabel={outcome || decision.kind === "wedding" ? t("Затвори", "Close")
+      : work ? t("Пропусни", "Skip") : t("Пропусни събитието", "Skip event")}
     closeID={outcome ? undefined : "dismiss-decision"} testID={outcome ? "decision-outcome" : work ? "work-decision" : "decision-dialog"}>
     {outcome && onClose ? <OutcomeDetails entry={outcome} note={outcome.text[language]} tone={paint.tone} {...{ language, onClose }} /> : <>
       <SheetText>{decision.body[language]}</SheetText>

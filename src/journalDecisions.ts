@@ -1,10 +1,12 @@
 import { cities, inCityBg } from "./cities.ts";
 import { weddingInvitation } from "./contactLives.ts";
+import { personName } from "./peopleIdentity.ts";
 import { getLifeActivityDefinition, lifeActivityOption } from "./lifeActivities.ts";
 import { separationOutcome } from "./separation.ts";
 import { familyDramaPrompt } from "./familyDrama.ts";
 import { weddingActivities } from "./peopleActivities.ts";
-import { cityWeatherDate } from "./cityLife.ts";
+import { cityEventDate } from "./cityLife.ts";
+import { cityWeatherLabels } from "./cityLifeModel.ts";
 import { guestSceneLabel } from "./guestEvents.ts";
 import { openChildhoodMoment } from "./childhoodEvents.ts";
 import { hasCourtDecision, inCustody } from "./justiceState.ts";
@@ -12,6 +14,8 @@ import { politicalOfficeDecision } from "./politicalOffice.ts";
 import { getSpecialDecision, type CareerDecision } from "./specialCareers.ts";
 import { getWorkDecision } from "./workplace.ts";
 import { getChoices, getCityOpportunity, getScene, hasPendingStoryDecision, type GameState, type Option, type Text } from "./engine.ts";
+import { moduleText } from "./content/modules.ts";
+import { progressionActivities, progressionPrompts } from "./lifeProgression.ts";
 
 type DecisionOption = Pick<Option, "id" | "label" | "effect">;
 
@@ -31,8 +35,11 @@ export function storyDecision(life: GameState): JournalDecision | null {
   const scene = getScene(life);
   return scene && {
     id: scene.id, key: [life.seed, life.age, scene.id].join("-"),
-    kind: "story", title: scene.title, body: scene.body,
-    options: getChoices(life).map(option => ({ option, blocked: false })),
+    kind: "story", title: moduleText("chapter-stories", `${scene.id}.title`, scene.title),
+    body: moduleText("chapter-stories", `${scene.id}.body`, scene.body),
+    options: getChoices(life).map(option => ({ blocked: false, option: {
+      ...option, label: moduleText("chapter-stories", `${scene.id}.${option.id}.label`, option.label),
+    } })),
   };
 }
 
@@ -41,14 +48,22 @@ export function cityDecision(life: GameState): JournalDecision | null {
   if (!opportunity) return null;
   const { entry, options } = opportunity;
   const roll = entry.cityEvent;
+  const editorial = roll && roll.id !== "day-trip";
+  const weather = roll?.id === "day-trip" && roll.weather !== "clear" ? cityWeatherLabels[roll.weather] : undefined;
+  const copy = (key: string, fallback: Text) => moduleText("city-situations", `${entry.city}.${key}`,
+    moduleText("shared-situations", key, fallback));
   return {
     id: entry.id, key: [life.seed, life.age, entry.id].join("-"),
-    kind: entry.id.startsWith("remote-content.") ? "content" : "city", title: entry.title, body: entry.text,
-    options: options.map(row => ({ ...row, ...(row.blocked && { blockedReason: {
+    kind: entry.id.startsWith("remote-content.") ? "content" : "city",
+    title: editorial ? copy(`${roll.id}.title`, entry.title) : entry.title,
+    body: editorial ? copy(`${roll.id}.body`, entry.text) : entry.text,
+    options: options.map(({ option, ...row }) => ({ ...row, option: editorial ? {
+      ...option, label: copy(`${roll.id}.${option.id.slice(entry.id.length + 1)}.label`, option.label),
+    } : option, ...(row.blocked && { blockedReason: {
       bg: "Нямаш достатъчно средства.", en: "You don’t have enough money.",
     } }) })),
-    date: roll ? { bg: cityWeatherDate(roll, "bg"), en: cityWeatherDate(roll, "en") } : undefined,
-    context: roll?.id.startsWith("guest-") ? guestSceneLabel : undefined,
+    date: roll && cityEventDate(roll),
+    context: roll?.id.startsWith("guest-") ? guestSceneLabel : weather,
   };
 }
 
@@ -71,6 +86,9 @@ export function familyDecision(life: GameState): JournalDecision | null {
 export function weddingDecision(life: GameState): JournalDecision | null {
   const wedding = weddingInvitation(life);
   if (!wedding) return null;
+  const guestOf = personName(life, wedding.contact);
+  const marriage = life.lifeSystems.contacts?.lives[wedding.contact]?.relationship;
+  const spouse = marriage && personName(life, marriage.partner);
   const options = weddingActivities(wedding.contact).map(definition => {
     const action = lifeActivityOption(life, definition);
     return { option: { id: action.id, label: action.label, effect: {cash: action.cashDelta} },
@@ -81,8 +99,8 @@ export function weddingDecision(life: GameState): JournalDecision | null {
     id: wedding.id, key: [life.seed, life.age, wedding.id].join("-"), kind: "wedding",
     context: cities[wedding.city].name,
     title: { bg: "Покана за сватба", en: "Wedding invitation" },
-    body: { bg: "Поканен си на сватбата " + inCityBg(wedding.city) + ".",
-      en: "You were invited to the wedding in " + cities[wedding.city].name.en + "." },
+    body: { bg: "Покана за сватбата на " + guestOf.bg + (spouse ? " и " + spouse.bg : "") + " " + inCityBg(wedding.city) + ".",
+      en: "You were invited to the wedding of " + guestOf.en + (spouse ? " and " + spouse.en : "") + " in " + cities[wedding.city].name.en + "." },
     options,
   };
 }
@@ -93,8 +111,11 @@ export function childhoodDecision(life: GameState): JournalDecision | null {
   const { entry, choices } = scene;
   return {
     id: entry.id, key: [life.seed, life.age, entry.id].join("-"), kind: "childhood",
-    title: entry.title, body: entry.text, context: cities[entry.city].name,
-    options: choices.map(option => ({ option, blocked: false })),
+    title: moduleText("childhood-decisions", `${entry.id}.title`, entry.title),
+    body: moduleText("childhood-decisions", `${entry.id}.body`, entry.text), context: cities[entry.city].name,
+    options: choices.map(option => ({ blocked: false, option: {
+      ...option, label: moduleText("childhood-decisions", `${option.id}.label`, option.label),
+    } })),
   };
 }
 
@@ -125,7 +146,21 @@ export function journalPrompt(life: GameState, explicitKey: string | null = null
     entry.kind === "event" && entry.age === life.age && entry.id === family.id);
   const respondedToWork = birthdayFamilyEvent && life.commands.some(command =>
     command.age === life.age && command.kind === "path" && command.id.includes(".event."));
-  return { ...emptyPrompt, decision: alreadyResponded || respondedToWork ? null : family };
+  const activeFamily = alreadyResponded || respondedToWork ? null : family;
+  if (activeFamily || pregnancy?.gestation) return { ...emptyPrompt, decision: activeFamily };
+  const prompt = progressionPrompts(life).find(row => !life.skippedDecisions.includes(row.id));
+  if (!prompt) return emptyPrompt;
+  const definitions = progressionActivities(life);
+  const options = prompt.choices.flatMap(id => {
+    const definition = definitions.find(row => row.id === id);
+    if (!definition) return [];
+    const action = lifeActivityOption(life, definition);
+    return [{ option: { id, label: action.label, effect: { cash: action.cashDelta } },
+      blocked: Boolean(action.blocked), blockedReason: action.blocked ?? undefined }];
+  });
+  return options.some(row => !row.blocked)
+    ? { ...emptyPrompt, decision: { ...prompt, kind: "family", key: [life.seed, life.age, prompt.id].join("-"), options } }
+    : emptyPrompt;
 }
 
 export function shownDecisionCash(option: DecisionOption, language: keyof Text): number {

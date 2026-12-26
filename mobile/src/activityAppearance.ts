@@ -67,9 +67,12 @@ const subjects: Readonly<Record<string, Appearance>> = {
   cinema: { icon: "play", tone: "plum" },
   "family-support": { icon: "phone", tone: "plum" },
   checkup: { icon: "agenda", tone: "jade" },
+  "legacy.designate": { icon: "people", tone: "jade" },
+  "legacy.equal": { icon: "assets", tone: "gold" },
   "adoption.apply": { icon: "pencil", tone: "gold" },
   "adoption.apply-resources": { icon: "pencil", tone: "gold" },
   "adoption.accept": { icon: "home", tone: "jade" },
+  "adoption.start-placement": { icon: "home", tone: "jade" },
   "adoption.decline": { icon: "agenda", tone: "blue" },
   "adoption.withdraw": { icon: "close", tone: "coral" },
 };

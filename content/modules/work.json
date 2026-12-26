@@ -1,0 +1,1551 @@
+{
+  "schemaVersion": 1,
+  "id": "work",
+  "kind": "copy",
+  "strings": {
+    "blagoevgrad.cafe-blagoevgrad.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "blagoevgrad.cafe-blagoevgrad.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "blagoevgrad.library-blagoevgrad.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "blagoevgrad.library-blagoevgrad.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "blagoevgrad.local-electronics.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "blagoevgrad.local-electronics.title": {
+      "bg": "Техник електроника",
+      "en": "Electronics technician"
+    },
+    "blagoevgrad.local-hotel.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "blagoevgrad.local-hotel.title": {
+      "bg": "Рецепционист",
+      "en": "Hotel receptionist"
+    },
+    "blagoevgrad.local-university.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "blagoevgrad.local-university.title": {
+      "bg": "Сътрудник в университетски кампус",
+      "en": "Campus assistant"
+    },
+    "blagoevgrad.shop-blagoevgrad.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "blagoevgrad.shop-blagoevgrad.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "burgas.cafe-burgas.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "burgas.cafe-burgas.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "burgas.library-burgas.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "burgas.library-burgas.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "burgas.local-food.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "burgas.local-food.title": {
+      "bg": "Оператор в хранително производство",
+      "en": "Food production operator"
+    },
+    "burgas.local-hotel.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "burgas.local-hotel.title": {
+      "bg": "Рецепционист",
+      "en": "Hotel receptionist"
+    },
+    "burgas.local-port.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "burgas.local-port.title": {
+      "bg": "Сътрудник пристанищна логистика",
+      "en": "Port logistics assistant"
+    },
+    "burgas.shop-burgas.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "burgas.shop-burgas.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "dobrich.cafe-dobrich.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "dobrich.cafe-dobrich.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "dobrich.library-dobrich.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "dobrich.library-dobrich.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "dobrich.local-agriculture.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "dobrich.local-agriculture.title": {
+      "bg": "Техник в земеделско стопанство",
+      "en": "Farm technician"
+    },
+    "dobrich.local-food.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "dobrich.local-food.title": {
+      "bg": "Оператор в хранително производство",
+      "en": "Food production operator"
+    },
+    "dobrich.local-machinery.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "dobrich.local-machinery.title": {
+      "bg": "Механик на земеделска техника",
+      "en": "Farm machinery mechanic"
+    },
+    "dobrich.shop-dobrich.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "dobrich.shop-dobrich.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "gabrovo.cafe-gabrovo.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "gabrovo.cafe-gabrovo.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "gabrovo.library-gabrovo.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "gabrovo.library-gabrovo.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "gabrovo.local-craft.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "gabrovo.local-craft.title": {
+      "bg": "Помощник в занаятчийско ателие",
+      "en": "Craft workshop assistant"
+    },
+    "gabrovo.local-electronics.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "gabrovo.local-electronics.title": {
+      "bg": "Техник електроника",
+      "en": "Electronics technician"
+    },
+    "gabrovo.local-machine.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "gabrovo.local-machine.title": {
+      "bg": "Оператор на машини",
+      "en": "Machine operator"
+    },
+    "gabrovo.shop-gabrovo.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "gabrovo.shop-gabrovo.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "haskovo.cafe-haskovo.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "haskovo.cafe-haskovo.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "haskovo.library-haskovo.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "haskovo.library-haskovo.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "haskovo.local-border.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "haskovo.local-border.title": {
+      "bg": "Сътрудник международен транспорт",
+      "en": "International transport assistant"
+    },
+    "haskovo.local-food.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "haskovo.local-food.title": {
+      "bg": "Оператор в хранително производство",
+      "en": "Food production operator"
+    },
+    "haskovo.local-textiles.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "haskovo.local-textiles.title": {
+      "bg": "Техник в текстилно производство",
+      "en": "Textile technician"
+    },
+    "haskovo.shop-haskovo.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "haskovo.shop-haskovo.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "kardzhali.cafe-kardzhali.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "kardzhali.cafe-kardzhali.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "kardzhali.library-kardzhali.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "kardzhali.library-kardzhali.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "kardzhali.local-heritage.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "kardzhali.local-heritage.title": {
+      "bg": "Музеен сътрудник",
+      "en": "Museum assistant"
+    },
+    "kardzhali.local-machine.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "kardzhali.local-machine.title": {
+      "bg": "Оператор на машини",
+      "en": "Machine operator"
+    },
+    "kardzhali.local-trade.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "kardzhali.local-trade.title": {
+      "bg": "Сътрудник в търговска фирма",
+      "en": "Trading company assistant"
+    },
+    "kardzhali.shop-kardzhali.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "kardzhali.shop-kardzhali.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "kyustendil.cafe-kyustendil.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "kyustendil.cafe-kyustendil.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "kyustendil.library-kyustendil.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "kyustendil.library-kyustendil.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "kyustendil.local-heritage.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "kyustendil.local-heritage.title": {
+      "bg": "Музеен сътрудник",
+      "en": "Museum assistant"
+    },
+    "kyustendil.local-orchard.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "kyustendil.local-orchard.title": {
+      "bg": "Организатор на сезонна реколта",
+      "en": "Seasonal harvest coordinator"
+    },
+    "kyustendil.local-spa.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "kyustendil.local-spa.title": {
+      "bg": "Рецепционист в балнеохотел",
+      "en": "Spa hotel receptionist"
+    },
+    "kyustendil.shop-kyustendil.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "kyustendil.shop-kyustendil.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "lovech.cafe-lovech.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "lovech.cafe-lovech.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "lovech.library-lovech.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "lovech.library-lovech.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "lovech.local-heritage.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "lovech.local-heritage.title": {
+      "bg": "Музеен сътрудник",
+      "en": "Museum assistant"
+    },
+    "lovech.local-machine.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "lovech.local-machine.title": {
+      "bg": "Оператор на машини",
+      "en": "Machine operator"
+    },
+    "lovech.local-trade.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "lovech.local-trade.title": {
+      "bg": "Сътрудник в търговска фирма",
+      "en": "Trading company assistant"
+    },
+    "lovech.shop-lovech.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "lovech.shop-lovech.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "montana.cafe-montana.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "montana.cafe-montana.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "montana.library-montana.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "montana.library-montana.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "montana.local-events.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "montana.local-events.title": {
+      "bg": "Организатор на събития",
+      "en": "Events coordinator"
+    },
+    "montana.local-food.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "montana.local-food.title": {
+      "bg": "Оператор в хранително производство",
+      "en": "Food production operator"
+    },
+    "montana.local-machine.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "montana.local-machine.title": {
+      "bg": "Оператор на машини",
+      "en": "Machine operator"
+    },
+    "montana.shop-montana.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "montana.shop-montana.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "pazardzhik.cafe-pazardzhik.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "pazardzhik.cafe-pazardzhik.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "pazardzhik.library-pazardzhik.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "pazardzhik.library-pazardzhik.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "pazardzhik.local-clinic.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pazardzhik.local-clinic.title": {
+      "bg": "Администратор в здравен център",
+      "en": "Health centre administrator"
+    },
+    "pazardzhik.local-food.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pazardzhik.local-food.title": {
+      "bg": "Оператор в хранително производство",
+      "en": "Food production operator"
+    },
+    "pazardzhik.local-warehousing.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pazardzhik.local-warehousing.title": {
+      "bg": "Складов координатор",
+      "en": "Warehouse coordinator"
+    },
+    "pazardzhik.shop-pazardzhik.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pazardzhik.shop-pazardzhik.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "pernik.cafe-pernik.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "pernik.cafe-pernik.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "pernik.library-pernik.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "pernik.library-pernik.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "pernik.local-events.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pernik.local-events.title": {
+      "bg": "Организатор на събития",
+      "en": "Events coordinator"
+    },
+    "pernik.local-machine.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pernik.local-machine.title": {
+      "bg": "Оператор на машини",
+      "en": "Machine operator"
+    },
+    "pernik.local-rail.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pernik.local-rail.title": {
+      "bg": "Сътрудник железопътна логистика",
+      "en": "Rail logistics assistant"
+    },
+    "pernik.shop-pernik.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pernik.shop-pernik.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "pleven.cafe-pleven.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "pleven.cafe-pleven.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "pleven.doctor-pleven.employer": {
+      "bg": "Местна болница",
+      "en": "Local hospital"
+    },
+    "pleven.doctor-pleven.title": {
+      "bg": "Лекар специализант",
+      "en": "Resident physician"
+    },
+    "pleven.library-pleven.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "pleven.library-pleven.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "pleven.local-clinic.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pleven.local-clinic.title": {
+      "bg": "Администратор в здравен център",
+      "en": "Health centre administrator"
+    },
+    "pleven.local-food.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pleven.local-food.title": {
+      "bg": "Оператор в хранително производство",
+      "en": "Food production operator"
+    },
+    "pleven.local-warehousing.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pleven.local-warehousing.title": {
+      "bg": "Складов координатор",
+      "en": "Warehouse coordinator"
+    },
+    "pleven.shop-pleven.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "pleven.shop-pleven.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "plovdiv.cafe-plovdiv.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "plovdiv.cafe-plovdiv.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "plovdiv.doctor-plovdiv.employer": {
+      "bg": "Местна болница",
+      "en": "Local hospital"
+    },
+    "plovdiv.doctor-plovdiv.title": {
+      "bg": "Лекар специализант",
+      "en": "Resident physician"
+    },
+    "plovdiv.library-plovdiv.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "plovdiv.library-plovdiv.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "plovdiv.local-electronics.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "plovdiv.local-electronics.title": {
+      "bg": "Техник електроника",
+      "en": "Electronics technician"
+    },
+    "plovdiv.local-studio.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "plovdiv.local-studio.title": {
+      "bg": "Сътрудник в дизайнерско ателие",
+      "en": "Design studio assistant"
+    },
+    "plovdiv.local-warehousing.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "plovdiv.local-warehousing.title": {
+      "bg": "Складов координатор",
+      "en": "Warehouse coordinator"
+    },
+    "plovdiv.shop-plovdiv.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "plovdiv.shop-plovdiv.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "razgrad.cafe-razgrad.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "razgrad.cafe-razgrad.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "razgrad.library-razgrad.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "razgrad.library-razgrad.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "razgrad.local-agriculture.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "razgrad.local-agriculture.title": {
+      "bg": "Техник в земеделско стопанство",
+      "en": "Farm technician"
+    },
+    "razgrad.local-food.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "razgrad.local-food.title": {
+      "bg": "Оператор в хранително производство",
+      "en": "Food production operator"
+    },
+    "razgrad.local-laboratory.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "razgrad.local-laboratory.title": {
+      "bg": "Асистент по контрол на качеството",
+      "en": "Quality control assistant"
+    },
+    "razgrad.shop-razgrad.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "razgrad.shop-razgrad.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "ruse.cafe-ruse.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "ruse.cafe-ruse.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "ruse.library-ruse.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "ruse.library-ruse.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "ruse.local-events.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "ruse.local-events.title": {
+      "bg": "Организатор на събития",
+      "en": "Events coordinator"
+    },
+    "ruse.local-machine.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "ruse.local-machine.title": {
+      "bg": "Оператор на машини",
+      "en": "Machine operator"
+    },
+    "ruse.local-port.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "ruse.local-port.title": {
+      "bg": "Сътрудник пристанищна логистика",
+      "en": "Port logistics assistant"
+    },
+    "ruse.shop-ruse.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "ruse.shop-ruse.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "samokov.cafe-samokov.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "samokov.cafe-samokov.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "samokov.library-samokov.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "samokov.library-samokov.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "samokov.local-hotel.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "samokov.local-hotel.title": {
+      "bg": "Рецепционист",
+      "en": "Hotel receptionist"
+    },
+    "samokov.local-orchard.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "samokov.local-orchard.title": {
+      "bg": "Организатор на сезонна реколта",
+      "en": "Seasonal harvest coordinator"
+    },
+    "samokov.local-outdoors.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "samokov.local-outdoors.title": {
+      "bg": "Сътрудник в център за планински услуги",
+      "en": "Outdoor centre assistant"
+    },
+    "samokov.shop-samokov.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "samokov.shop-samokov.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "shumen.cafe-shumen.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "shumen.cafe-shumen.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "shumen.library-shumen.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "shumen.library-shumen.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "shumen.local-education.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "shumen.local-education.title": {
+      "bg": "Организатор в учебен център",
+      "en": "Education centre coordinator"
+    },
+    "shumen.local-heritage.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "shumen.local-heritage.title": {
+      "bg": "Музеен сътрудник",
+      "en": "Museum assistant"
+    },
+    "shumen.local-machine.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "shumen.local-machine.title": {
+      "bg": "Оператор на машини",
+      "en": "Machine operator"
+    },
+    "shumen.shop-shumen.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "shumen.shop-shumen.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "silistra.cafe-silistra.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "silistra.cafe-silistra.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "silistra.library-silistra.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "silistra.library-silistra.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "silistra.local-agriculture.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "silistra.local-agriculture.title": {
+      "bg": "Техник в земеделско стопанство",
+      "en": "Farm technician"
+    },
+    "silistra.local-education.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "silistra.local-education.title": {
+      "bg": "Организатор в учебен център",
+      "en": "Education centre coordinator"
+    },
+    "silistra.local-port.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "silistra.local-port.title": {
+      "bg": "Сътрудник пристанищна логистика",
+      "en": "Port logistics assistant"
+    },
+    "silistra.shop-silistra.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "silistra.shop-silistra.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "sliven.cafe-sliven.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "sliven.cafe-sliven.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "sliven.library-sliven.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "sliven.library-sliven.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "sliven.local-machine.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "sliven.local-machine.title": {
+      "bg": "Оператор на машини",
+      "en": "Machine operator"
+    },
+    "sliven.local-orchard.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "sliven.local-orchard.title": {
+      "bg": "Организатор на сезонна реколта",
+      "en": "Seasonal harvest coordinator"
+    },
+    "sliven.local-textiles.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "sliven.local-textiles.title": {
+      "bg": "Техник в текстилно производство",
+      "en": "Textile technician"
+    },
+    "sliven.shop-sliven.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "sliven.shop-sliven.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "smolyan.cafe-smolyan.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "smolyan.cafe-smolyan.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "smolyan.library-smolyan.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "smolyan.library-smolyan.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "smolyan.local-craft.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "smolyan.local-craft.title": {
+      "bg": "Помощник в занаятчийско ателие",
+      "en": "Craft workshop assistant"
+    },
+    "smolyan.local-hotel.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "smolyan.local-hotel.title": {
+      "bg": "Рецепционист",
+      "en": "Hotel receptionist"
+    },
+    "smolyan.local-outdoors.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "smolyan.local-outdoors.title": {
+      "bg": "Сътрудник в център за планински услуги",
+      "en": "Outdoor centre assistant"
+    },
+    "smolyan.shop-smolyan.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "smolyan.shop-smolyan.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "sofia.local-metro.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "sofia.local-metro.title": {
+      "bg": "Координатор в градския транспорт",
+      "en": "Urban transport coordinator"
+    },
+    "sofia.local-publishing.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "sofia.local-publishing.title": {
+      "bg": "Сътрудник в издателство",
+      "en": "Publishing assistant"
+    },
+    "sofia.sofia-bookshop.employer": {
+      "bg": "Квартална книжарница",
+      "en": "Neighbourhood bookshop"
+    },
+    "sofia.sofia-bookshop.title": {
+      "bg": "Помощник в книжарница",
+      "en": "Bookshop assistant"
+    },
+    "sofia.sofia-cafe.employer": {
+      "bg": "Кафене до метрото",
+      "en": "Café by the metro"
+    },
+    "sofia.sofia-cafe.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "sofia.sofia-design.employer": {
+      "bg": "Дизайнерско студио",
+      "en": "Design studio"
+    },
+    "sofia.sofia-design.title": {
+      "bg": "Асистент в дизайнерско студио",
+      "en": "Design studio assistant"
+    },
+    "sofia.sofia-developer.employer": {
+      "bg": "Продуктова компания",
+      "en": "Product company"
+    },
+    "sofia.sofia-developer.title": {
+      "bg": "Младши разработчик",
+      "en": "Junior developer"
+    },
+    "sofia.sofia-doctor.employer": {
+      "bg": "Университетска болница",
+      "en": "University hospital"
+    },
+    "sofia.sofia-doctor.title": {
+      "bg": "Лекар специализант",
+      "en": "Resident physician"
+    },
+    "sofia.sofia-finance.employer": {
+      "bg": "Финансов отдел",
+      "en": "Finance department"
+    },
+    "sofia.sofia-finance.title": {
+      "bg": "Младши финансов анализатор",
+      "en": "Junior financial analyst"
+    },
+    "sofia.sofia-law.employer": {
+      "bg": "Правен отдел",
+      "en": "Legal department"
+    },
+    "sofia.sofia-law.title": {
+      "bg": "Правен сътрудник",
+      "en": "Legal assistant"
+    },
+    "sofia.sofia-library.employer": {
+      "bg": "Квартална библиотека",
+      "en": "Neighbourhood library"
+    },
+    "sofia.sofia-library.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "sofia.sofia-nurse.employer": {
+      "bg": "Многопрофилна болница",
+      "en": "General hospital"
+    },
+    "sofia.sofia-nurse.title": {
+      "bg": "Медицинска сестра",
+      "en": "Nurse"
+    },
+    "sofia.sofia-qa-trainee.employer": {
+      "bg": "Софтуерен екип в Младост",
+      "en": "Software team in Mladost"
+    },
+    "sofia.sofia-qa-trainee.title": {
+      "bg": "Стажант по софтуерно тестване",
+      "en": "Software QA trainee"
+    },
+    "sofia.sofia-qa.employer": {
+      "bg": "Софтуерен екип в Младост",
+      "en": "Software team in Mladost"
+    },
+    "sofia.sofia-qa.title": {
+      "bg": "Младши софтуерен тестер",
+      "en": "Junior software tester"
+    },
+    "sofia.sofia-shop.employer": {
+      "bg": "Квартален супермаркет",
+      "en": "Neighbourhood supermarket"
+    },
+    "sofia.sofia-shop.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "sofia.sofia-support.employer": {
+      "bg": "Център за клиенти",
+      "en": "Customer service centre"
+    },
+    "sofia.sofia-support.title": {
+      "bg": "Оператор обслужване на клиенти",
+      "en": "Customer support agent"
+    },
+    "sofia.sofia-warehouse.employer": {
+      "bg": "Логистичен център",
+      "en": "Logistics centre"
+    },
+    "sofia.sofia-warehouse.title": {
+      "bg": "Складов служител",
+      "en": "Warehouse associate"
+    },
+    "stara-zagora.cafe-stara-zagora.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "stara-zagora.cafe-stara-zagora.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "stara-zagora.library-stara-zagora.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "stara-zagora.library-stara-zagora.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "stara-zagora.local-animal.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "stara-zagora.local-animal.title": {
+      "bg": "Администратор във ветеринарна клиника",
+      "en": "Veterinary clinic administrator"
+    },
+    "stara-zagora.local-clinic.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "stara-zagora.local-clinic.title": {
+      "bg": "Администратор в здравен център",
+      "en": "Health centre administrator"
+    },
+    "stara-zagora.local-energy.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "stara-zagora.local-energy.title": {
+      "bg": "Техник енергийни системи",
+      "en": "Energy systems technician"
+    },
+    "stara-zagora.shop-stara-zagora.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "stara-zagora.shop-stara-zagora.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "targovishte.cafe-targovishte.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "targovishte.cafe-targovishte.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "targovishte.library-targovishte.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "targovishte.library-targovishte.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "targovishte.local-glass.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "targovishte.local-glass.title": {
+      "bg": "Оператор в стъкларско производство",
+      "en": "Glass production operator"
+    },
+    "targovishte.local-trade.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "targovishte.local-trade.title": {
+      "bg": "Сътрудник в търговска фирма",
+      "en": "Trading company assistant"
+    },
+    "targovishte.local-warehousing.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "targovishte.local-warehousing.title": {
+      "bg": "Складов координатор",
+      "en": "Warehouse coordinator"
+    },
+    "targovishte.shop-targovishte.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "targovishte.shop-targovishte.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "tryavna.local-heritage.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "tryavna.local-heritage.title": {
+      "bg": "Музеен сътрудник",
+      "en": "Museum assistant"
+    },
+    "tryavna.local-hotel.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "tryavna.local-hotel.title": {
+      "bg": "Рецепционист",
+      "en": "Hotel receptionist"
+    },
+    "tryavna.tryavna-accountant.employer": {
+      "bg": "Местна счетоводна кантора",
+      "en": "Local accounting firm"
+    },
+    "tryavna.tryavna-accountant.title": {
+      "bg": "Младши счетоводител",
+      "en": "Junior accountant"
+    },
+    "tryavna.tryavna-carver.employer": {
+      "bg": "Ателие за дърворезба",
+      "en": "Woodcarving studio"
+    },
+    "tryavna.tryavna-carver.title": {
+      "bg": "Дърворезбар",
+      "en": "Woodcarver"
+    },
+    "tryavna.tryavna-hotel.employer": {
+      "bg": "Семеен хотел",
+      "en": "Family-run hotel"
+    },
+    "tryavna.tryavna-hotel.title": {
+      "bg": "Служител в семеен хотел",
+      "en": "Hotel attendant"
+    },
+    "tryavna.tryavna-library.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "tryavna.tryavna-library.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "tryavna.tryavna-museum.employer": {
+      "bg": "Къща музей",
+      "en": "Historic house museum"
+    },
+    "tryavna.tryavna-museum.title": {
+      "bg": "Помощник в музей",
+      "en": "Museum assistant"
+    },
+    "tryavna.tryavna-nurse.employer": {
+      "bg": "Местно лечебно заведение",
+      "en": "Local healthcare provider"
+    },
+    "tryavna.tryavna-nurse.title": {
+      "bg": "Медицинска сестра",
+      "en": "Nurse"
+    },
+    "tryavna.tryavna-reception.employer": {
+      "bg": "Къща за гости",
+      "en": "Guesthouse"
+    },
+    "tryavna.tryavna-reception.title": {
+      "bg": "Рецепционист",
+      "en": "Receptionist"
+    },
+    "tryavna.tryavna-shop.employer": {
+      "bg": "Магазин на площада",
+      "en": "Shop on the square"
+    },
+    "tryavna.tryavna-shop.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "tryavna.tryavna-workshop.employer": {
+      "bg": "Работилницата на Стефан",
+      "en": "Stefan’s workshop"
+    },
+    "tryavna.tryavna-workshop.title": {
+      "bg": "Чирак дърворезбар",
+      "en": "Woodcarving apprentice"
+    },
+    "varna.cafe-varna.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "varna.cafe-varna.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "varna.doctor-varna.employer": {
+      "bg": "Местна болница",
+      "en": "Local hospital"
+    },
+    "varna.doctor-varna.title": {
+      "bg": "Лекар специализант",
+      "en": "Resident physician"
+    },
+    "varna.library-varna.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "varna.library-varna.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "varna.local-hotel.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "varna.local-hotel.title": {
+      "bg": "Рецепционист",
+      "en": "Hotel receptionist"
+    },
+    "varna.local-shipping.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "varna.local-shipping.title": {
+      "bg": "Сътрудник в корабна агенция",
+      "en": "Shipping agency assistant"
+    },
+    "varna.local-software.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "varna.local-software.title": {
+      "bg": "Младши софтуерен тестер",
+      "en": "Junior software tester"
+    },
+    "varna.shop-varna.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "varna.shop-varna.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "veliko-tarnovo.cafe-veliko-tarnovo.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "veliko-tarnovo.cafe-veliko-tarnovo.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "veliko-tarnovo.library-veliko-tarnovo.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "veliko-tarnovo.library-veliko-tarnovo.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "veliko-tarnovo.local-become-guide.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "veliko-tarnovo.local-become-guide.title": {
+      "bg": "Туристически гид",
+      "en": "Tour guide"
+    },
+    "veliko-tarnovo.local-publishing.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "veliko-tarnovo.local-publishing.title": {
+      "bg": "Сътрудник в издателство",
+      "en": "Publishing assistant"
+    },
+    "veliko-tarnovo.local-studio.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "veliko-tarnovo.local-studio.title": {
+      "bg": "Сътрудник в дизайнерско ателие",
+      "en": "Design studio assistant"
+    },
+    "veliko-tarnovo.shop-veliko-tarnovo.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "veliko-tarnovo.shop-veliko-tarnovo.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "vidin.cafe-vidin.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "vidin.cafe-vidin.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "vidin.library-vidin.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "vidin.library-vidin.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "vidin.local-agriculture.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "vidin.local-agriculture.title": {
+      "bg": "Техник в земеделско стопанство",
+      "en": "Farm technician"
+    },
+    "vidin.local-border.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "vidin.local-border.title": {
+      "bg": "Сътрудник международен транспорт",
+      "en": "International transport assistant"
+    },
+    "vidin.local-heritage.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "vidin.local-heritage.title": {
+      "bg": "Музеен сътрудник",
+      "en": "Museum assistant"
+    },
+    "vidin.shop-vidin.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "vidin.shop-vidin.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "vratsa.cafe-vratsa.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "vratsa.cafe-vratsa.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "vratsa.library-vratsa.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "vratsa.library-vratsa.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "vratsa.local-become-guide.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "vratsa.local-become-guide.title": {
+      "bg": "Туристически гид",
+      "en": "Tour guide"
+    },
+    "vratsa.local-building.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "vratsa.local-building.title": {
+      "bg": "Чертожник в проектантско бюро",
+      "en": "Drafting assistant"
+    },
+    "vratsa.local-clinic.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "vratsa.local-clinic.title": {
+      "bg": "Администратор в здравен център",
+      "en": "Health centre administrator"
+    },
+    "vratsa.nurse-vratsa.employer": {
+      "bg": "Местно лечебно заведение",
+      "en": "Local healthcare provider"
+    },
+    "vratsa.nurse-vratsa.title": {
+      "bg": "Медицинска сестра",
+      "en": "Nurse"
+    },
+    "vratsa.shop-vratsa.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "vratsa.shop-vratsa.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    },
+    "yambol.cafe-yambol.employer": {
+      "bg": "Кафене в града",
+      "en": "Local café"
+    },
+    "yambol.cafe-yambol.title": {
+      "bg": "Бариста",
+      "en": "Barista"
+    },
+    "yambol.library-yambol.employer": {
+      "bg": "Читалищна библиотека",
+      "en": "Community library"
+    },
+    "yambol.library-yambol.title": {
+      "bg": "Летен помощник в библиотека",
+      "en": "Summer library assistant"
+    },
+    "yambol.local-agriculture.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "yambol.local-agriculture.title": {
+      "bg": "Техник в земеделско стопанство",
+      "en": "Farm technician"
+    },
+    "yambol.local-electronics.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "yambol.local-electronics.title": {
+      "bg": "Техник електроника",
+      "en": "Electronics technician"
+    },
+    "yambol.local-events.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "yambol.local-events.title": {
+      "bg": "Организатор на събития",
+      "en": "Events coordinator"
+    },
+    "yambol.shop-yambol.employer": {
+      "bg": "Местен работодател",
+      "en": "Local employer"
+    },
+    "yambol.shop-yambol.title": {
+      "bg": "Продавач-консултант",
+      "en": "Shop assistant"
+    }
+  }
+}

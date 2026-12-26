@@ -5,7 +5,8 @@ import type { AvatarLook } from "../../src/avatar.ts";
 import type { PortraitRegion } from "../../src/avatarArt.ts";
 import type { GameState } from "../../src/engine.ts";
 import { wardrobeHairColors, wardrobeLiners } from "../../src/premiumAvatarArt.ts";
-import { premiumView } from "../../src/premiumGameplay.ts";
+import { premiumDisplayView } from "../../src/premiumGameplay.ts";
+import { getContentModule } from "../../src/content/modules.ts";
 import { getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, looksPrice, wardrobeComparison } from "../../src/premiumLooks.ts";
 import type { PremiumAction } from "../../src/premiumModel.ts";
 import type { StoreProduct } from "../../src/premiumStore.ts";
@@ -101,7 +102,8 @@ export function AppearanceStudio({ product, life, language, initialAction, block
   const [length, setLength] = useState<HairLengthFilter>("all");
   const t = (bg: string, en: string) => translation(language, bg, en);
   const isWardrobe = product.category === "wardrobe";
-  const view = useMemo(() => premiumView(life, product.id), [life, product.id]);
+  const copy = getContentModule("premium-" + product.id, "copy");
+  const view = useMemo(() => premiumDisplayView(life, product.id), [life, product.id, copy]);
   const current = useMemo(() => getLifeAvatarLook(life), [life]);
   const choices = useMemo<Choice[]>(() => {
     if (product.category !== "wardrobe") {

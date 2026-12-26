@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "premium-aesthetics",
+  "kind": "copy",
+  "strings": {
+    "action.botox.label": {
+      "bg": "Ботокс",
+      "en": "Botox"
+    },
+    "action.brows.label": {
+      "bg": "Оформяне на вежди",
+      "en": "Brow shaping"
+    },
+    "action.cheek-contour.label": {
+      "bg": "Контур на скулите",
+      "en": "Cheek contour"
+    },
+    "action.extensions.label": {
+      "bg": "Екстеншъни",
+      "en": "Hair extensions"
+    },
+    "action.lashes.label": {
+      "bg": "Мигли",
+      "en": "Lash styling"
+    },
+    "action.lip-filler-defined.label": {
+      "bg": "Хиалуронов филър · повече обем",
+      "en": "Hyaluronic lip filler · defined volume"
+    },
+    "action.lip-filler.label": {
+      "bg": "Хиалуронов филър за устни",
+      "en": "Hyaluronic lip filler"
+    },
+    "card": {
+      "bg": "Пробвай процедури върху аватара си.",
+      "en": "Preview treatments on your avatar."
+    },
+    "entrance": {
+      "bg": "Още → Визия и грижа → Премиум процедури.",
+      "en": "More → Aesthetics → Premium treatments."
+    },
+    "feature.1": {
+      "bg": "Хиалурон, скули, ботокс, екстеншъни, мигли и вежди",
+      "en": "Lip filler, cheek contour, Botox, extensions, lashes and brows"
+    },
+    "feature.2": {
+      "bg": "Визуализация на текущия аватар преди потвърждение",
+      "en": "Preview the treatment on your current avatar before confirming"
+    },
+    "feature.3": {
+      "bg": "Ефект за една игрова година и повторение по избор",
+      "en": "Results last one game year and can be refreshed by choice"
+    },
+    "name": {
+      "bg": "Естетика",
+      "en": "Aesthetics"
+    },
+    "pitch": {
+      "bg": "Изпробвай нова визия за героя си и я виж в дневника веднага след процедурата.",
+      "en": "Try a new look on your character and see it in the journal as soon as the treatment is done."
+    },
+    "scene.first.label": {
+      "bg": "Пробвай екстеншъни",
+      "en": "Preview extensions"
+    },
+    "scene.first.outcome": {
+      "bg": "Косата пада свободно под раменете. Можеш да запазиш визията за една игрова година.",
+      "en": "Your hair falls below your shoulders. You can keep the look for one game year."
+    },
+    "scene.prompt": {
+      "bg": "Утре имаш премиера. Искаш промяна, която да се вижда и отблизо.",
+      "en": "Your premiere is tomorrow. You want a change that shows up in close-ups."
+    },
+    "scene.second.label": {
+      "bg": "Пробвай мигли",
+      "en": "Preview lashes"
+    },
+    "scene.second.outcome": {
+      "bg": "Очите получават акцент, който се вижда в портрета и дневника.",
+      "en": "Your eyes get a visible accent in the portrait and journal."
+    }
+  }
+}

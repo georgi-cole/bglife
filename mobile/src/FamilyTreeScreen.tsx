@@ -8,8 +8,10 @@ import { familyChronicle, familyTree, type FamilyChronicleEntry, type FamilyMemb
 import { personAge, personAvatarTraits, personGender, personName } from "../../src/peopleIdentity.ts";
 import { getLifeAvatarLook } from "../../src/premiumLooks.ts";
 import type { Language } from "../../src/sessionCodec.ts";
+import { previousGeneration } from "../../src/succession.ts";
 import { Avatar } from "./Avatar";
 import { LifeIcon } from "./LifeIcon";
+import { LifeMenuRow } from "./LifeMenuRow";
 import { useGame, type Screens } from "./game";
 import { ageLabel, base, darkGame, gameColor as color, lifeName, translation } from "./ui";
 
@@ -120,7 +122,7 @@ function FamilySheet({ life, language, sheet, chronicle, close }: FamilyView & {
   </Modal>;
 }
 
-function FamilyChart({ life, language }: FamilyView) {
+function FamilyChart({ life, language, onPrevious }: FamilyView & { onPrevious?: () => void }) {
   const [extendedOpen, setExtendedOpen] = useState(false);
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const t = (bg: string, en: string) => translation(language, bg, en);
@@ -136,6 +138,11 @@ function FamilyChart({ life, language }: FamilyView) {
 
   return <>
     <ScrollView contentContainerStyle={styles.scroll}>
+      {onPrevious && life.succession && <LifeMenuRow
+        title={life.succession.from.child || life.succession.from.living
+          ? t("Предишно поколение", "Previous generation") : t("Животът, от който наследи", "Life you inherited from")}
+        detail={life.succession.from.name[language]} icon="journal" tone="gold"
+        testID="family-previous-generation" onPress={onPrevious} />}
       <View style={styles.chart} testID="family-pedigree">
         {branches.length > 0 && <>
           <View style={styles.slots}>{branches.map(({ side }) => <Text key={side}
@@ -216,13 +223,15 @@ function FamilyChart({ life, language }: FamilyView) {
   </>;
 }
 
-export function FamilyTreeScreen({ route }: NativeStackScreenProps<Screens, "FamilyTree">) {
+export function FamilyTreeScreen({ route, navigation }: NativeStackScreenProps<Screens, "FamilyTree">) {
   const { session, language } = useGame();
   const archive = route.params?.archive;
   const life = archive === undefined ? session.life : session.album[archive];
   if (!life) return <View style={base.page} />;
+  const previous = previousGeneration(life, session.album);
   return <SafeAreaView style={base.page} edges={["bottom"]} testID="family-tree-screen">
-    <FamilyChart key={life.seed} {...{ life, language }} />
+    <FamilyChart key={life.seed} {...{ life, language }}
+      onPrevious={previous === undefined ? undefined : () => navigation.push("FamilyTree", { archive: previous })} />
   </SafeAreaView>;
 }
 

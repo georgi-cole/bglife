@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Pressable, ScrollView, SectionList, StyleSheet, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -11,12 +11,17 @@ import { deathCauses } from "../../src/mortality.ts";
 import { getPeople, type Person } from "../../src/peopleDirectory.ts";
 import { isContactId, personAvatarTraits, personCity, personName } from "../../src/peopleIdentity.ts";
 import { reconciliationStatus } from "../../src/reconciliation.ts";
+import { childSuccessionLabel, livingHeirs } from "../../src/succession.ts";
+import { vampirePersonActions } from "../../src/premiumVampire.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
 import { activityAppearance } from "./activityAppearance";
-import { groupActivityOptions, useLifeActivity } from "./LifeActivitySheet";
+import { groupActivityOptions } from "../../src/activityNavigation.ts";
+import { useLifeActivity } from "./LifeActivitySheet";
 import { LifeIcon } from "./LifeIcon";
 import { LifeMenuRow } from "./LifeMenuRow";
+import { LivingSuccessionPicker } from "./LifeEpilogue";
+import { NightRow, useNightActivity } from "./NightLifeScreen";
 import { type Screens, useGame } from "./game";
 import { ageLabel, base, color as originalColor, darkGame, gameColor as color, town, translation } from "./ui";
 
@@ -77,9 +82,11 @@ export function PeopleScreen({ navigation }: NativeStackScreenProps<Screens, "Pe
   </SafeAreaView>;
 }
 
-export function PersonScreen({ route }: NativeStackScreenProps<Screens, "Person">) {
-  const { session: { life }, language } = useGame();
+export function PersonScreen({ navigation, route }: NativeStackScreenProps<Screens, "Person">) {
+  const { session: { life }, language, saving } = useGame();
+  const [confirmHandoff, setConfirmHandoff] = useState(false);
   const activity = useLifeActivity();
+  const nightActivity = useNightActivity();
   const t = (bg: string, en: string) => translation(language, bg, en);
   const person = useMemo(() => getPeople(life, language).flatMap(group => group.people)
     .find(row => row.id === route.params.id), [life, language, route.params.id]);
@@ -89,6 +96,8 @@ export function PersonScreen({ route }: NativeStackScreenProps<Screens, "Person"
   const relationship = info?.relationship;
   const actions = life.finished || person.death ? [] : groupActivityOptions(getPersonActivities(life, person.id)
     .filter(option => (option.minAge ?? 0) <= life.age));
+  const heir = livingHeirs(life).find(candidate => candidate.id === person.id);
+  const nightActions = nightActivity.owned ? vampirePersonActions(life, life.premium?.vampire, person.id) : [];
   const finances = life.lifeSystems.family.partner === person.id ? marriageSummary(life) : null;
   const reconciliation = isContactId(person.id) ? reconciliationStatus(life, person.id) : null;
   const assets = life.lifeSystems.assets.transfers?.filter(transfer => transfer.recipient === person.id);
@@ -119,8 +128,15 @@ export function PersonScreen({ route }: NativeStackScreenProps<Screens, "Person"
           {reconciliation && <Text style={base.body}>{reconciliation[language]}</Text>}
         </View>}
       {activity.result && <Text style={styles.notice} accessibilityLiveRegion="polite" testID="person-result">{activity.result}</Text>}
-      {actions.length > 0 && <View style={styles.group}>
+      {nightActions.length > 0 && <View style={styles.group}>
+        <Text style={styles.section} accessibilityRole="header">{t("След полунощ", "After Midnight")}</Text>
+        {nightActions.map(action => <NightRow key={action.id} label={action.label[language]} detail={action.disabled?.[language]}
+          testID={"premium-action-" + action.id} onPress={() => nightActivity.open(action.id)} />)}
+      </View>}
+      {(heir || actions.length > 0) && <View style={styles.group}>
         <Text style={styles.section} accessibilityRole="header">{t("Действия", "Activities")}</Text>
+        {heir && <LifeMenuRow title={childSuccessionLabel[language]} tone="gold" icon="people"
+          testID="person-switch-to-child" disabled={saving} onPress={() => setConfirmHandoff(true)} />}
         {actions.map(row => {
           const action = row[0];
           const title = row.length > 1 || action.branch?.id === "persuade" ? action.branch?.label ?? action.label : action.label;
@@ -135,6 +151,9 @@ export function PersonScreen({ route }: NativeStackScreenProps<Screens, "Person"
       </View>}
     </ScrollView>
     {activity.sheet}
+    {nightActivity.sheet}
+    {confirmHandoff && heir && <LivingSuccessionPicker heirs={[heir]} target={heir.id}
+      onClose={() => setConfirmHandoff(false)} onSwitched={() => navigation.popTo("Journal")} />}
   </SafeAreaView>;
 }
 

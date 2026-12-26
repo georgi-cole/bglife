@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-adoption",
+  "kind": "copy",
+  "strings": {
+    "adoption.accept.description": {
+      "bg": "В рамките на годината следват запознанство, срещи и решение на съда.",
+      "en": "Introductions, visits and a court decision follow within the year."
+    },
+    "adoption.accept.label": {
+      "bg": "Продължи с предложението",
+      "en": "Accept the match"
+    },
+    "adoption.apply-resources.description": {
+      "bg": "В социалното проучване ще се вземат предвид наличните средства, спестяванията и имуществото ти.",
+      "en": "The social assessment will consider your available funds, savings and property."
+    },
+    "adoption.apply-resources.label": {
+      "bg": "Подай заявление",
+      "en": "Submit an application"
+    },
+    "adoption.apply.description": {
+      "bg": "Започни процедура в „Социално подпомагане“. Следва социално проучване.",
+      "en": "Apply through Social Assistance. A social assessment follows."
+    },
+    "adoption.apply.label": {
+      "bg": "Подай заявление",
+      "en": "Submit an application"
+    },
+    "adoption.decline.description": {
+      "bg": "Оставаш в регистъра и чакането продължава.",
+      "en": "Stay on the register and continue waiting."
+    },
+    "adoption.decline.label": {
+      "bg": "Изчакай друго предложение",
+      "en": "Wait for another match"
+    },
+    "adoption.withdraw.description": {
+      "bg": "Приключи текущата процедура по осиновяване.",
+      "en": "Close your current adoption application."
+    },
+    "adoption.withdraw.label": {
+      "bg": "Оттегли кандидатурата",
+      "en": "Withdraw the application"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { advanceToNextEvent, decodeSave, doLifeActivity, doPremiumAction, encodeSave, newLife } from "../src/engine.ts";
+import { decodeSave, doLifeActivity, doPremiumAction, encodeSave, newLife } from "../src/engine.ts";
 import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { healthCareActivities } from "../src/lifeCare.ts";
 import {
@@ -165,14 +165,11 @@ test("a protected vampire life survives past 250 and its entire command history 
     if (life.premium.vampire.reserve < 2) take("trade");
     if (life.age === 249) {
       for (let step = 0; step < 2 && life.lifeSystems.medicalIssue; step++) {
-        assert.strictEqual(advanceToNextEvent(life), life);
         life = doLifeActivity(life, healthCareActivities(life)[0].id);
       }
-      const accelerated = advanceToNextEvent(life, 10);
-      assert.equal(accelerated.age, 250);
-      assert.ok(accelerated.history.some(row => row.id === "premium-vampire-vampire.milestone.250"));
     }
     life = playYear(life);
+    if (life.age === 250) assert.ok(life.history.some(row => row.id === "premium-vampire-vampire.milestone.250"));
   }
   assert.equal(life.age, 251);
   assert.equal(life.finished, false);
@@ -197,13 +194,13 @@ test("a fatal encounter enters the standard people ledger once and survives relo
   assert.deepEqual(decodeSave(encodeSave(life)), life);
 });
 
-test("an actual Night Inheritance save stops the accelerated clock on awakening day", () => {
+test("an actual Night Inheritance save opens the awakening milestone at eighteen", () => {
   let life = newLife(218, null, "sofia");
   life = doPremiumAction(life, "vampire", "vampire.origin.legacy", ["vampire"]);
   assert.equal(life.premium?.vampire?.night?.dormant, true);
   while (!life.finished && life.age < 17) life = playYear(life);
   assert.equal(life.age, 17);
-  const milestone = advanceToNextEvent(life, 10);
+  const milestone = playYear(life);
   assert.equal(milestone.age, 18);
   assert.ok(milestone.history.some(row => row.id === "premium-vampire-vampire.inheritance"));
   assert.equal(milestone.premium.vampire.night.dormant, true);
@@ -211,6 +208,35 @@ test("an actual Night Inheritance save stops the accelerated clock on awakening 
   assert.equal(life.premium.vampire.night.dormant, undefined);
   assert.equal(life.premium.vampire.awakenedAt, 18);
   assert.deepEqual(decodeSave(encodeSave(life)), life);
+});
+
+test("blood hunger reaches the ordinary health and joy stats without changing earlier journals", () => {
+  let life = newLife(218, null, "sofia");
+  while (life.age < 18 && !life.finished) life = playYear(life);
+  life = doPremiumAction(life, "vampire", "vampire.awaken.stranger", ["vampire"]);
+  assert.equal(life.premium.vampire.awakenedAt, 18);
+  life = playYear(playYear(life));
+  assert.equal(life.age, 20);
+  assert.equal(life.premium.vampire.reserve, 0);
+
+  const hungry = playYear(life);
+  assert.equal(hungry.age, 21);
+  const transcript = JSON.parse(encodeSave(hungry));
+  assert.equal(transcript.commands.at(-1).nightLife, 1);
+  assert.deepEqual(decodeSave(encodeSave(hungry)), hungry);
+  delete transcript.commands.at(-1).nightLife;
+  const old = decodeSave(JSON.stringify(transcript));
+  assert.ok(old);
+  assert.equal(hungry.stats.health, Math.max(0, old.stats.health - 4));
+  assert.equal(hungry.stats.joy, Math.max(0, old.stats.joy - 2));
+  assert.match(hungry.history.find(entry => entry.id === "year-20").text.bg, /Кръвният глад ми отне сили/u);
+  assert.doesNotMatch(old.history.find(entry => entry.id === "year-20").text.bg, /Кръвният глад ми отне сили/u);
+
+  const resupplied = doPremiumAction(life, "vampire", "vampire.trade", ["vampire"]);
+  assert.equal(resupplied.cash, life.cash);
+  const rested = playYear(resupplied);
+  assert.equal(rested.stats.health, old.stats.health);
+  assert.equal(rested.stats.joy, old.stats.joy);
 });
 
 test("a v1 vampire playtest replays unchanged before its first valid v2 action", () => {

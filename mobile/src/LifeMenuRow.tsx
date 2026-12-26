@@ -1,6 +1,6 @@
 import { ImageBackground, Pressable, StyleSheet, Text, View } from "react-native";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
-import { base, darkGame, gameColor as color } from "./ui";
+import { editorialSerif, base, darkGame, gameColor as color } from "./ui";
 
 const tones = {
   gold: { ink: "#F4CE93", icon: "#4A3828", surface: "#392D25", line: "#644C37" },
@@ -36,7 +36,7 @@ export function LifeBanner({ title, detail, icon, tone, scene }: {
   </View>;
 }
 
-export function LifeMenuRow({ title, detail, icon, onPress, testID, tone = "jade", disabled }: {
+export function LifeMenuRow({ title, detail, icon, onPress, testID, tone = "jade", disabled, expanded, flat }: {
   title: string;
   detail?: string;
   icon: LifeIconName;
@@ -44,11 +44,13 @@ export function LifeMenuRow({ title, detail, icon, onPress, testID, tone = "jade
   testID?: string;
   tone?: LifeTone;
   disabled?: boolean;
+  expanded?: boolean;
+  flat?: boolean;
 }) {
   const paint = tones[tone];
-  return <Pressable testID={testID} accessibilityRole="button" accessibilityState={{ disabled }}
+  return <Pressable testID={testID} accessibilityRole="button" accessibilityState={{ disabled, expanded }}
     disabled={disabled} onPress={onPress} style={({ pressed }) => [
-      styles.row, darkGame && { backgroundColor: paint.surface, borderColor: paint.line },
+      styles.row, darkGame && { backgroundColor: paint.surface, borderColor: paint.line }, flat && styles.flatRow,
       pressed && styles.pressed, disabled && styles.disabled,
     ]}>
     <View style={[styles.icon, darkGame && { backgroundColor: paint.icon }]}><LifeIcon name={icon} tint={darkGame ? paint.ink : color.green} /></View>
@@ -56,7 +58,9 @@ export function LifeMenuRow({ title, detail, icon, onPress, testID, tone = "jade
       <Text style={styles.title}>{title}</Text>
       {detail && <Text style={base.muted}>{detail}</Text>}
     </View>
-    <LifeIcon name="chevron" size={16} tint={darkGame ? paint.ink : color.muted} />
+    <View style={expanded !== undefined && { transform: [{rotate: expanded ? "-90deg" : "90deg"}] }}>
+      <LifeIcon name="chevron" size={16} tint={darkGame ? paint.ink : color.muted} />
+    </View>
   </Pressable>;
 }
 
@@ -65,11 +69,13 @@ const styles = StyleSheet.create({
     minHeight: 62, flexDirection: "row", alignItems: "center", gap: 12, padding: 11,
     backgroundColor: color.surface, borderRadius: 13, borderWidth: 1, borderColor: color.line,
   },
+  flatRow: { minHeight: 52, borderRadius: 0, borderWidth: 0, borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: color.line, backgroundColor: "transparent" },
   pressed: darkGame ? { opacity: 0.75 } : { backgroundColor: color.lightGreen },
   disabled: { opacity: 0.55 },
   banner: { flexDirection: "row", alignItems: "center", gap: 11, minHeight: 83, padding: 14, borderRadius: 16,
     borderWidth: StyleSheet.hairlineWidth, overflow: "hidden" },
-  bannerTitle: { color: color.ink, fontFamily: "Georgia", fontSize: 22, fontWeight: "700" },
+  bannerTitle: { color: color.ink, fontFamily: editorialSerif, fontSize: 22, fontWeight: "700" },
   bannerDetail: { color: color.muted, fontSize: 13, lineHeight: 18 },
   scene: { opacity: .8 },
   icon: { width: 40, height: 40, borderRadius: 10, backgroundColor: color.lightGreen, alignItems: "center", justifyContent: "center" },

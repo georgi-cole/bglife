@@ -49,8 +49,6 @@ export function HowToPlayScreen({ navigation }: NativeStackScreenProps<Screens, 
           </View>
         </View>)}
       </View>
-      <Text style={styles.muted}>{t("Играта се записва автоматично на този телефон. Миналите животи са в Настройки → Албум.",
-        "The game autosaves on this phone. Find past lives under Settings → Album.")}</Text>
       <Button label={hasLife ? t("Продължи", "Continue") : labels(language).newLife}
         onPress={() => navigation.replace(hasLife ? "Journal" : "NewLife")} style={styles.action} labelStyle={styles.actionLabel} />
     </ScrollView>

@@ -76,7 +76,7 @@ export function settleWellbeing(s: GameState, bank: LifeSystems["bank"], unpaidC
   }
   if (issue === "urgent") wellbeing.joy = (wellbeing.joy ?? 0) - 2;
 
-  const petBond = adoptedPets(pets) && !petActivity ? boundStat(pets.bond - (unpaidCare ? 6 : 2)) : pets.bond;
+  const petBond = !pets.companions && adoptedPets(pets) && !petActivity ? boundStat(pets.bond - (unpaidCare ? 6 : 2)) : pets.bond;
   return {
     stats: applyStats(s.stats, wellbeing),
     lifeSystems: {

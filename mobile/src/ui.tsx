@@ -18,7 +18,8 @@ export const color = {
   red: "#8B3F33",
 } as const;
 
-export const darkGame = Platform.OS === "ios";
+export const darkGame = Platform.OS === "ios" || Platform.OS === "android";
+export const editorialSerif = Platform.OS === "ios" ? "Georgia" : "serif";
 export const gameColor = darkGame ? {
   paper: "#211A1E",
   surface: "#2E2529",
@@ -88,18 +89,23 @@ export function Button({ label, onPress, secondary, disabled, testID, style, lab
   );
 }
 
-export function Chip({ label, selected, onPress, testID, swatch }: {
+export type ChipPaint = { surface: string; selected: string; edge: string; accent: string; ink: string };
+
+export function Chip({ label, selected, onPress, testID, swatch, paint }: {
   label: string;
   selected: boolean;
   onPress: () => void;
   testID?: string;
   swatch?: string;
+  paint?: ChipPaint;
 }) {
   return (
     <Pressable accessibilityRole="radio" accessibilityLabel={label} accessibilityState={{ checked: selected }}
-      onPress={onPress} testID={testID} style={({ pressed }) => [styles.chip, selected && styles.selected, pressed && styles.pressed]}>
+      onPress={onPress} testID={testID} style={({ pressed }) => [styles.chip, selected && styles.selected,
+        paint && { backgroundColor: selected ? paint.selected : paint.surface, borderColor: selected ? paint.accent : paint.edge },
+        pressed && styles.pressed]}>
       {swatch && <View style={[styles.swatch, { backgroundColor: swatch }]} />}
-      <Text style={styles.chipText}>{label}</Text>
+      <Text style={[styles.chipText, paint && { color: paint.ink }]}>{label}</Text>
     </Pressable>
   );
 }

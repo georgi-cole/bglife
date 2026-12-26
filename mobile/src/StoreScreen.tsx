@@ -1,19 +1,33 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View, type ImageSourcePropType } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { AvatarTraits } from "../../src/avatar.ts";
-import { featuredStoreProduct, findStoreProduct, storeCardCopy, storeCopy, storeFilters, storePortrait, storeSections, wardrobeStages, type StoreFilter, type StoreProduct } from "../../src/premiumStore.ts";
+import { featuredStoreProduct, findStoreProduct, storeCardPitch, storeCopy, storeFilters, storePortrait, storeSections, wardrobeStages, type StoreFilter, type StoreProduct } from "../../src/premiumStore.ts";
 import { toggleWardrobePiece, wardrobeItemsFor, wardrobeOpeningLook, type HairLengthFilter, type WardrobeSelection, type WardrobeSlot } from "../../src/premiumWardrobe.ts";
 import { wardrobeHairColors, wardrobeLiners } from "../../src/premiumAvatarArt.ts";
+import { isPremiumCareer } from "../../src/premiumCareers.ts";
 import { WardrobeFilters } from "./WardrobeFilters";
 import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
 import { useGame, type Screens } from "./game";
-import { base, Button, Chip, darkGame, gameColor as color, translation } from "./ui";
+import { base, Button, Chip, translation, type ChipPaint } from "./ui";
 
 type Pack = Extract<StoreProduct, { category: "packs" }>;
 type Collection = Extract<StoreProduct, { category: "wardrobe" }>;
+
+export const storePalette = {
+  paper: "#101B17", surface: "#202F29", raised: "#2A3E34", ink: "#F5E9D5",
+  muted: "#C1CCBF", brass: "#EDCC91", line: "#51685B", darkInk: "#272013",
+};
+const chipPaint: ChipPaint = {
+  surface: storePalette.raised, selected: "#485745", edge: storePalette.line, accent: storePalette.brass, ink: storePalette.ink,
+};
+
+function StoreButton({ secondary, ...props }: ComponentProps<typeof Button>) {
+  return <Button {...props} secondary={secondary} style={secondary ? styles.secondaryButton : styles.primaryButton}
+    labelStyle={secondary ? styles.secondaryLabel : styles.primaryLabel}/>;
+}
 
 const images: Record<Pack["id"], ImageSourcePropType> = {
   vip: require("../../public/art/store/vip.webp"),
@@ -50,7 +64,7 @@ function StoreCard({ product, l, onPress, featured }: { product: StoreProduct; l
       <ProductArt product={product} featured={featured} />
       <View style={[styles.cardCopy, featured && styles.featuredCopy]}>
         <Text style={[styles.cardName, featured && styles.featuredName]}>{product.name[l]}</Text>
-        <Text style={[styles.cardPitch, featured && styles.featuredPitch]}>{storeCardCopy[product.id][l]}</Text>
+        <Text style={[styles.cardPitch, featured && styles.featuredPitch]}>{storeCardPitch(product.id)[l]}</Text>
         <View style={styles.cardFooter}>
           <Text style={[styles.cardAction, featured && styles.featuredAction]}>{action}</Text>
           <Text accessible={false} style={[styles.cardAction, featured && styles.featuredAction]}>›</Text>
@@ -66,12 +80,12 @@ function RestorePurchases() {
   const t = (bg: string, en: string) => translation(language, bg, en);
   if (billing.mode === "preview" || billing.mode === "playtest") return <Text style={styles.previewNote}>{storeCopy.previewNote[language]}</Text>;
   return <View style={styles.panel}>
-    <Button secondary disabled={billing.busy || !billing.ready} testID="restore-purchases"
+    <StoreButton secondary disabled={billing.busy || !billing.ready} testID="restore-purchases"
       label={t("Възстанови покупки", "Restore purchases")} onPress={async () => {
         const result = await billing.restore();
         setMessage(result === "restored" ? t("Покупките са сверени.", "Purchases checked.") : t("Възстановяването не успя. Опитай пак.", "Restore failed. Try again."));
       }} />
-    {message && <Text accessibilityLiveRegion="polite" style={base.muted}>{message}</Text>}
+    {message && <Text accessibilityLiveRegion="polite" style={styles.previewNote}>{message}</Text>}
   </View>;
 }
 
@@ -110,14 +124,14 @@ function PackScene({ product, l }: { product: Pack; l: Language }) {
   const [choice, setChoice] = useState<0 | 1>();
   return (
     <View style={[styles.panel, styles.scene]}>
-      <Text accessibilityRole="header" style={base.section}>{storeCopy.scene[l]}</Text>
-      <Text style={base.body}>{product.scene.prompt[l]}</Text>
+      <Text accessibilityRole="header" style={styles.section}>{storeCopy.scene[l]}</Text>
+      <Text style={styles.body}>{product.scene.prompt[l]}</Text>
       {choice === undefined ? product.scene.choices.map(({ label }, index) =>
-        <Button key={label.en} label={label[l]} secondary onPress={() => setChoice(index === 0 ? 0 : 1)} />) : <>
-        <Text accessibilityLiveRegion="polite" testID="store-scene-outcome" style={[base.body, styles.outcome]}>
+        <StoreButton key={label.en} label={label[l]} secondary onPress={() => setChoice(index === 0 ? 0 : 1)} />) : <>
+        <Text accessibilityLiveRegion="polite" testID="store-scene-outcome" style={[styles.body, styles.outcome]}>
           {product.scene.choices[choice].outcome[l]}
         </Text>
-        <Button label={storeCopy.tryAgain[l]} secondary onPress={() => setChoice(undefined)} />
+        <StoreButton label={storeCopy.tryAgain[l]} secondary onPress={() => setChoice(undefined)} />
       </>}
     </View>
   );
@@ -132,24 +146,24 @@ function TryOn({ product, l, avatar, age }: { product: Collection; l: Language; 
 
   return (
     <View style={styles.panel}>
-      <Text accessibilityRole="header" style={base.section}>{storeCopy.tryOn[l]}</Text>
+      <Text accessibilityRole="header" style={styles.section}>{storeCopy.tryOn[l]}</Text>
       <View style={[styles.portrait, { backgroundColor: product.accent }]}>
         <Avatar look={portrait} size={192} label={storeCopy.portrait[l]} full />
       </View>
-      <Text style={base.muted}>{storeCopy.age[l]}</Text>
+      <Text style={styles.hint}>{storeCopy.age[l]}</Text>
       <View style={base.row} accessibilityRole="radiogroup" accessibilityLabel={storeCopy.age[l]}>
-        {wardrobeStages.map(stage => <Chip key={stage.id} testID={"wardrobe-age-" + stage.id}
+        {wardrobeStages.map(stage => <Chip key={stage.id} paint={chipPaint} testID={"wardrobe-age-" + stage.id}
           label={stage.id === "elder" ? (l === "bg" ? "Възрастен" : "Elder") : stage.label[l]}
           selected={portrait.stage.id === stage.id} onPress={() => setPreviewAge(stage.previewAge)} />)}
       </View>
-      <WardrobeFilters l={l} slot={slot} length={length} onSlot={setSlot} onLength={setLength} />
+      <WardrobeFilters l={l} slot={slot} length={length} onSlot={setSlot} onLength={setLength} paint={chipPaint} />
       <View style={base.row}>
         {wardrobeItemsFor(product.presentation, slot, length).map(piece =>
-          <Chip key={piece.id} label={piece.name[l]} selected={look[piece.slot] === piece.id}
+          <Chip key={piece.id} paint={chipPaint} label={piece.name[l]} selected={look[piece.slot] === piece.id}
             swatch={piece.slot === "hairColor" ? wardrobeHairColors[piece.id].light : piece.slot === "liner" ? wardrobeLiners[piece.id].color : undefined}
             testID={"wardrobe-piece-" + piece.id} onPress={() => setLook(current => toggleWardrobePiece(current, piece))} />)}
       </View>
-      <Button label={storeCopy.resetLook[l]} secondary onPress={() => setLook({})} />
+      <StoreButton label={storeCopy.resetLook[l]} secondary onPress={() => setLook({})} />
     </View>
   );
 }
@@ -170,7 +184,16 @@ export function StoreProductScreen({ route, navigation }: NativeStackScreenProps
   const fromPremium = route.params.fromPremium === true || route.params.action !== undefined;
   const enter = () => {
     if (fromPremium && navigation.canGoBack()) navigation.goBack();
-    else navigation.replace("Premium", { id: product.id, action: route.params.action });
+    else if (isPremiumCareer(product.id)) {
+      const routes = navigation.getState().routes;
+      const home = routes.find(entry => entry.name === "Home");
+      const journal = routes.find(entry => entry.name === "Journal" && !entry.params);
+      const params: Screens["Occupation"] = { section: "career", panel: "special", track: product.id };
+      navigation.reset({
+        index: 2,
+        routes: [{ name: "Home", key: home?.key }, { name: "Journal", key: journal?.key }, { name: "Occupation", params }],
+      });
+    } else navigation.replace("Premium", { id: product.id, action: route.params.action });
   };
   async function buy() {
     const result = await billing.purchase(product!.id);
@@ -190,17 +213,17 @@ export function StoreProductScreen({ route, navigation }: NativeStackScreenProps
           <View style={styles.heroCopy}>
             <Text style={[styles.offer, { color: product.accent }]}>{storeCopy.oneTime[l]}</Text>
             <Text style={styles.heroPitch}>{product.pitch[l]}</Text>
-            {owned ? <Button label={t("Отвори в играта", "Open in game")} onPress={enter} />
+            {owned ? <StoreButton label={t("Отвори в играта", "Open in game")} onPress={enter} />
               : price ? <>
                 <Text style={styles.availability}>{price}</Text>
-                <Button label={awaiting ? t("Очаква потвърждение", "Awaiting approval") : t("Купи", "Buy")}
+                <StoreButton label={awaiting ? t("Очаква потвърждение", "Awaiting approval") : t("Купи", "Buy")}
                   disabled={billing.busy || awaiting} testID="buy-premium-product" onPress={() => { void buy(); }} />
               </> : <Text style={styles.availability}>{billing.problem ? t("Магазинът е временно недостъпен.", "The store is temporarily unavailable.")
                 : billing.mode === "preview" ? storeCopy.comingSoon[l] : t("Офертата е недостъпна.", "This offer is unavailable.")}</Text>}
             {billing.revoked.includes(product.id) && <Text style={styles.availability}>{t("Достъпът е отнет от магазина.", "Store access was revoked.")}</Text>}
             {message && <Text accessibilityLiveRegion="polite" style={styles.availability}>{message}</Text>}
             {fromPremium && !owned && billing.mode === "store" &&
-              <Button secondary label={t("Възстанови този пакет", "Restore this pack")} disabled={billing.busy || !billing.ready}
+              <StoreButton secondary label={t("Възстанови този пакет", "Restore this pack")} disabled={billing.busy || !billing.ready}
                 onPress={async () => {
                   const outcome = await billing.restore();
                   setWaitingForRestore(outcome === "restored");
@@ -211,12 +234,12 @@ export function StoreProductScreen({ route, navigation }: NativeStackScreenProps
         {product.category === "packs" ? <PackScene product={product} l={l} />
           : <TryOn product={product} l={l} avatar={session.life.avatar} age={session.life.age} />}
         <View style={styles.panel}>
-          <Text accessibilityRole="header" style={base.section}>{storeCopy.included[l]}</Text>
+          <Text accessibilityRole="header" style={styles.section}>{storeCopy.included[l]}</Text>
           {product.features.map(feature => <View key={feature.en} style={styles.feature}>
             <Text accessible={false} style={styles.tick}>✓</Text><Text style={styles.featureText}>{feature[l]}</Text>
           </View>)}
-          <Text accessibilityRole="header" style={base.section}>{storeCopy.entry[l]}</Text>
-          <Text style={base.body}>{product.entrance[l]}</Text>
+          <Text accessibilityRole="header" style={styles.section}>{storeCopy.entry[l]}</Text>
+          <Text style={styles.body}>{product.entrance[l]}</Text>
         </View>
         <RestorePurchases />
       </ScrollView>
@@ -224,48 +247,53 @@ export function StoreProductScreen({ route, navigation }: NativeStackScreenProps
   );
 }
 
-const paper = darkGame ? color.paper : "#F6F0E5";
-const surface = darkGame ? color.surface : "#FFFAF1";
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: paper },
+  page: { flex: 1, backgroundColor: storePalette.paper },
   scroll: { width: "100%", maxWidth: 630, alignSelf: "center", padding: 16, paddingBottom: 25, gap: 12 },
-  filters: { padding: 3, gap: 4, flexDirection: "row", backgroundColor: darkGame ? color.surface : "#EAE3D5", borderRadius: 13 },
+  filters: { padding: 3, gap: 4, flexDirection: "row", backgroundColor: "#182820", borderRadius: 13, borderWidth: 1, borderColor: storePalette.line },
   filter: { flex: 1, minHeight: 45, borderRadius: 10, alignItems: "center", justifyContent: "center" },
-  filterLabel: { color: color.muted, fontSize: 12, fontWeight: "800", textAlign: "center" },
-  activeFilter: { backgroundColor: darkGame ? "#F4CE93" : "#1F493D" },
-  activeLabel: { color: darkGame ? "#39271D" : "#FFF8E6" },
+  filterLabel: { color: storePalette.muted, fontSize: 12, fontWeight: "800", textAlign: "center" },
+  activeFilter: { backgroundColor: storePalette.brass },
+  activeLabel: { color: storePalette.darkInk },
   shelf: { gap: 9 },
-  shelfTitle: { color: color.ink, fontFamily: "serif", fontSize: 24, fontWeight: "700", marginTop: 5 },
+  shelfTitle: { color: storePalette.ink, fontFamily: "serif", fontSize: 24, fontWeight: "700", marginTop: 5 },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 10 },
   cell: { width: "48.8%" },
-  card: { flex: 1, borderWidth: 1, borderColor: color.line, backgroundColor: surface, borderRadius: 16, overflow: "hidden" },
-  featured: { backgroundColor: "#222826", borderColor: "#3D443B" },
+  card: { flex: 1, borderWidth: 1, borderColor: storePalette.line, backgroundColor: storePalette.surface, borderRadius: 16, overflow: "hidden" },
+  featured: { backgroundColor: "#304538", borderColor: "#947E55" },
   art: { aspectRatio: 1.52, alignItems: "center", justifyContent: "flex-start", overflow: "hidden" },
   featuredArt: { aspectRatio: 2.18 },
   detailArt: { aspectRatio: 2.2 },
   cover: { width: "100%", height: "100%" },
   cardCopy: { flex: 1, gap: 5, padding: 11 },
   featuredCopy: { paddingHorizontal: 16, paddingVertical: 13 },
-  cardName: { color: color.ink, fontSize: 16, fontWeight: "800", lineHeight: 20 },
-  cardPitch: { color: color.muted, fontSize: 13, lineHeight: 17 },
+  cardName: { color: storePalette.ink, fontSize: 16, fontWeight: "800", lineHeight: 20 },
+  cardPitch: { color: storePalette.muted, fontSize: 13, lineHeight: 17 },
   featuredName: { color: "#FFF2E0", fontFamily: "serif", fontSize: 30, lineHeight: 35, fontWeight: "700" },
   featuredPitch: { color: "#F2E3DA", fontSize: 14, lineHeight: 19 },
   cardFooter: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 5, marginTop: "auto", paddingTop: 5 },
-  cardAction: { color: color.green, fontSize: 13, fontWeight: "800" },
+  cardAction: { color: storePalette.brass, fontSize: 13, fontWeight: "800" },
   featuredAction: { color: "#F2CE9D" },
   pressed: { opacity: .82 },
-  hero: { backgroundColor: "#222826", borderRadius: 17, overflow: "hidden" },
+  hero: { backgroundColor: "#283D31", borderColor: "#947E55", borderWidth: 1, borderRadius: 17, overflow: "hidden" },
   heroCopy: { gap: 8, padding: 15 },
   offer: { fontSize: 13, fontWeight: "800" },
   heroPitch: { color: "#FFF4E8", fontSize: 20, lineHeight: 27, fontWeight: "700" },
   availability: { alignSelf: "flex-start", color: "#FFF2DA", borderColor: "#DFC7A5", borderWidth: 1, borderRadius: 5, backgroundColor: "#211E20A0",
     paddingHorizontal: 8, paddingVertical: 4, fontSize: 12, fontWeight: "700" },
-  panel: { gap: 12, padding: 14, borderWidth: 1, borderColor: color.line, backgroundColor: surface, borderRadius: 16 },
-  scene: { backgroundColor: darkGame ? "#2B3933" : "#E9EEE4", borderColor: darkGame ? "#45594E" : "#D4DECF" },
-  outcome: { backgroundColor: surface, padding: 10, borderLeftWidth: 3, borderColor: "#477A60", borderRadius: 8 },
+  panel: { gap: 12, padding: 14, borderWidth: 1, borderColor: storePalette.line, backgroundColor: storePalette.surface, borderRadius: 16 },
+  section: { color: storePalette.ink, fontWeight: "800", fontSize: 17 },
+  body: { color: storePalette.ink, fontSize: 15, lineHeight: 22 },
+  hint: { color: storePalette.muted, fontSize: 13 },
+  scene: { backgroundColor: "#223B31", borderColor: "#5E7D6A" },
+  outcome: { backgroundColor: "#172A22", padding: 10, borderLeftWidth: 3, borderColor: "#B6D6AD", borderRadius: 8 },
   feature: { flexDirection: "row", alignItems: "flex-start", gap: 7 },
-  featureText: { flex: 1, color: color.ink, fontSize: 15, lineHeight: 21 },
-  tick: { color: color.green, fontWeight: "800" },
+  featureText: { flex: 1, color: storePalette.ink, fontSize: 15, lineHeight: 21 },
+  tick: { color: storePalette.brass, fontWeight: "800" },
   portrait: { alignItems: "center", borderRadius: 12, overflow: "hidden" },
-  previewNote: { color: color.muted, fontSize: 13, lineHeight: 19, padding: 4 },
+  previewNote: { color: storePalette.muted, fontSize: 13, lineHeight: 19, padding: 4 },
+  primaryButton: { backgroundColor: storePalette.brass },
+  primaryLabel: { color: storePalette.darkInk },
+  secondaryButton: { backgroundColor: storePalette.raised, borderColor: storePalette.line },
+  secondaryLabel: { color: storePalette.ink },
 });

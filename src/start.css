@@ -78,23 +78,6 @@
   background: linear-gradient(to bottom, transparent 76%, #17241d6b 88%, #17241d 100%);
 }
 
-.start-cover-actions {
-  justify-self: end;
-  padding: max(.7rem, calc(.25rem + env(safe-area-inset-top, 0px)))
-    max(var(--home-gutter), env(safe-area-inset-right, 0px)) 0 0;
-}
-
-.start-cover-actions button {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  color: #292b22;
-  border-color: #4b422d5e;
-  border-radius: .5rem;
-  background: #f9eccee3;
-}
-
-.start-cover-actions button:hover { background: #fff2d3; }
-
 .start-caption {
   grid-row: 3;
   justify-self: center;
@@ -164,7 +147,7 @@
 }
 
 .start-primary:hover { background: #faf0d4; }
-.start-primary:active, .start-option:active { transform: translateY(1px); }
+.start-primary:active, .start-option:active, .start-destination:active { transform: translateY(1px); }
 .start-primary > svg { margin-left: auto; flex-shrink: 0; }
 
 .start-play {
@@ -197,8 +180,113 @@
 
 .start-option:hover { background: #354635; }
 .start-option svg { color: #e8c78b; flex-shrink: 0; }
-.start-option-wide svg:last-child { margin-left: auto; }
-.start-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .46rem; }
+.start-actions .start-new-life {
+  min-height: 4.12rem;
+  padding-inline: .62rem 1rem;
+  border: 1px solid #f5dfad;
+  border-radius: .58rem 1.18rem 1.18rem .58rem;
+  color: #253021;
+  background: linear-gradient(110deg, #f8e9c2, #ebc785);
+  box-shadow: inset 0 0 0 3px #8f683d29, 0 .28rem .7rem #080c09a6;
+}
+
+.start-actions .start-new-life:hover { background: linear-gradient(110deg, #fff5d5, #f4d395); }
+
+.start-new-life .start-play {
+  flex-basis: 2.55rem;
+  height: 2.55rem;
+  border-radius: 50%;
+  border: 1px solid #927743;
+  background: radial-gradient(circle at 30% 26%, #4f5941, #213329);
+  box-shadow: 0 0 0 2px #62634b23, inset 0 0 0 2px #e6c98236;
+}
+
+.start-new-life .start-primary-text strong {
+  font: 700 clamp(1.21rem, 4vw, 1.49rem)/1.07 var(--home-serif);
+  letter-spacing: -.025em;
+}
+
+.start-actions .start-new-life--compact { min-height: 3.15rem; }
+.start-new-life--compact > svg { margin-inline-start: auto; color: #604526; }
+.start-new-life--compact .start-play svg { color: #fff0ce; }
+.start-new-life--compact .start-play { flex-basis: 1.95rem; height: 1.95rem; }
+
+.start-destinations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.start-destination {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: clamp(.35rem, 2vw, .65rem);
+  min-width: 0;
+  min-height: 3.26rem;
+  padding: .5rem clamp(.48rem, 2.8vw, .85rem);
+  text-align: left;
+  border: 1px solid #9a7f5a;
+  border-radius: .38rem .9rem .9rem .38rem;
+  background: #24352e;
+  color: #fff0d4;
+  font: 700 clamp(.85rem, 3vw, 1.14rem)/1.16 var(--home-serif);
+}
+
+.start-destination svg { flex: 0 0 1.25rem; color: #f0c992; }
+.start-destination span { min-width: 0; overflow-wrap: anywhere; }
+.start-destination:hover { filter: brightness(1.13); }
+.start-lives {
+  border-color: #936c57;
+  background: linear-gradient(90deg, #865f4e 0 2px, #482f33 2px, #34272c 74%, #433032);
+  box-shadow: inset -4px 0 #e1ba7d20, inset 0 -2px #bd976c30;
+}
+.start-history { border-color: #8d9a74; background: #263d32; }
+.start-history-map {
+  position: absolute;
+  z-index: -2;
+  width: 84%;
+  height: 100%;
+  inset: 0 0 0 auto;
+  object-fit: cover;
+  opacity: .8;
+}
+.start-history::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #223831 10%, #21392fdf 55%, #22383126);
+}
+.start-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-items: center;
+  margin-top: .32rem;
+  padding-top: .38rem;
+  border-top: 1px solid #d5bd8438;
+}
+.start-icon {
+  display: grid;
+  place-items: center;
+  width: min(100%, 3.1rem);
+  min-height: 2.8rem;
+  border: 0;
+  border-radius: .6rem;
+  background: transparent;
+  color: #e7cc95;
+}
+.start-icon:hover, .start-icon:focus-visible { background: #304435; color: #fff3d4; }
+.start-icon[aria-pressed=false] { color: #b2b4a1; }
+.home-share-sheet { --home-ivory: #fff3d7; }
+.home-share-sheet .start-option { margin-top: .7rem; }
+.home-share-url { display: grid; gap: .35rem; }
+.home-share-url input {
+  min-width: 0;
+  padding: .6rem;
+  border: 1px solid #7f6a58;
+  border-radius: .35rem;
+  background: #211b1e;
+  color: #fff3d7;
+}
+
 
 @media (min-width: 37rem) {
   .start-screen { border-inline: 1px solid #eed9a048; }

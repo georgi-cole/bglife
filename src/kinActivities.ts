@@ -1,6 +1,4 @@
 import { getRelative, isKin, type KinId } from "./birthFamily.ts";
-import { cities } from "./cities.ts";
-import { cityCulture, voices } from "./cityCulture.ts";
 import type { GameState, Text } from "./engine.ts";
 import type { LifeActivityDefinition, LifeSystems } from "./lifeActivities.ts";
 import { lifeDraw } from "./mortality.ts";
@@ -14,12 +12,18 @@ export function changeKinBond(s: GameState, id: KinId, amount: number): LifeSyst
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 
+const familyStories = [
+  t("Веднъж токът спрял в целия квартал насред вечеря. Съседите изнесли масите пред входа и вечеряли заедно на свещи.",
+    "One night the whole neighbourhood lost power halfway through dinner. The neighbours carried their tables outside and finished the meal together by candlelight."),
+  t("Една зима снегът затрупал улицата. Децата се спускали с шейни, докато някой не донесъл чай в буркани, увити в кърпи.",
+    "One winter the snow buried the street. The children sledged until someone brought out hot tea in jars wrapped in towels."),
+  t("В лятното кино веднъж се скъсала лентата точно преди края. Докато чакали да я поправят, хората от различните редове си измисляли различни финали.",
+    "At the outdoor cinema, the film once snapped just before the ending. While it was being fixed, people in different rows made up different endings."),
+];
+
 export function kinActivities(s: GameState, id: KinId): LifeActivityDefinition[] {
   const relative = getRelative(s,id);
   if (!relative || s.deceased[id] || s.age < 4) return [];
-  const culture = cityCulture[s.birthCity];
-  const voice = voices[culture.voice].phrase;
-  const localSpeech = lifeDraw(s.seed,s.age,0x84de59a3) < 0.4;
   const visit = relative.household && s.age < 18
     ? t("Прекарайте време заедно", "Spend time together") : t("Чуйте се", "Catch up");
   const activities: LifeActivityDefinition[] = [
@@ -36,10 +40,7 @@ export function kinActivities(s: GameState, id: KinId): LifeActivityDefinition[]
       label: t("Попитай за семейна история", "Ask for a family story"),
       description: t("Разбери как е изглеждал градът, когато роднините ти са били малки.",
         "Find out what the town was like when your relatives were young."),
-      result: t("Разговорът ви се върна към " + cities[s.birthCity].name.bg +
-          ". " + (localSpeech ? "Чу позната реплика: „" + voice.bg + "“" : "Запомни нещо, което искаш да разкажеш и на други."),
-        "The conversation took you back to " + cities[s.birthCity].name.en +
-          ". " + (localSpeech ? "You heard a familiar line: “" + voice.en + "”" : "You found a story you want to tell someone else.")),
+      result: familyStories[Math.floor(lifeDraw(s.seed, s.age, 0x84de59a3) * familyStories.length)],
       stats: { joy: 2, brains: 2 },
       update: life => changeKinBond(life, id, 4),
     },

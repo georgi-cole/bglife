@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-fertility",
+  "kind": "copy",
+  "strings": {
+    "fertility.checkup.description": {
+      "bg": "Специалист преглежда състоянието ти и обсъжда възможностите за бременност.",
+      "en": "A specialist reviews your health and discusses pregnancy options."
+    },
+    "fertility.checkup.label": {
+      "bg": "Консултация и изследвания",
+      "en": "Consultation and tests"
+    },
+    "fertility.contraception-iud.description": {
+      "bg": "Уговори поставяне на медна спирала. В играта действа до десет години.",
+      "en": "Arrange a copper IUD fitting. It lasts up to ten years in the game."
+    },
+    "fertility.contraception-iud.label": {
+      "bg": "Медна спирала",
+      "en": "Copper IUD"
+    },
+    "fertility.contraception-pill.description": {
+      "bg": "Започни редовен прием за предпазване от бременност.",
+      "en": "Start a regular method of birth control."
+    },
+    "fertility.contraception-pill.label": {
+      "bg": "Противозачатъчни таблетки",
+      "en": "Birth control pills"
+    },
+    "fertility.contraception-stop.description": {
+      "bg": "Спри приема на таблетките или уговори премахване на спиралата.",
+      "en": "Stop taking the pill or arrange to have the IUD removed."
+    },
+    "fertility.contraception-stop.label": {
+      "bg": "Спри контрацепцията",
+      "en": "Stop birth control"
+    },
+    "fertility.contraception-tubal.description": {
+      "bg": "Връзване на маточните тръби. Решението е трайно, а рискът от бременност остава много малък.",
+      "en": "Tubal ligation is a permanent choice. A very small chance of pregnancy remains."
+    },
+    "fertility.contraception-tubal.label": {
+      "bg": "Връзване на тръбите",
+      "en": "Tubal ligation"
+    },
+    "fertility.donor-ivf.description": {
+      "bg": "Един опит с донорска яйцеклетка след преценка от клиниката.",
+      "en": "One attempt with a donor egg after clinical review."
+    },
+    "fertility.donor-ivf.label": {
+      "bg": "Инвитро с донорски яйцеклетки",
+      "en": "IVF with donor eggs"
+    },
+    "fertility.iui.description": {
+      "bg": "Един опит с партньорски или донорски материал според семейното ти положение.",
+      "en": "One attempt with partner or donor sperm, depending on your circumstances."
+    },
+    "fertility.iui.label": {
+      "bg": "Инсеминация",
+      "en": "Insemination"
+    },
+    "fertility.ivf.description": {
+      "bg": "Един опит за инвитро с трансфер на ембрион.",
+      "en": "One IVF attempt with an embryo transfer."
+    },
+    "fertility.ivf.label": {
+      "bg": "Инвитро със собствени яйцеклетки",
+      "en": "IVF with your own eggs"
+    },
+    "fertility.treatment.description": {
+      "bg": "Проследен курс, който повишава шанса при естествени опити и инсеминация за две игрови години.",
+      "en": "A supervised course that boosts natural attempts and insemination for two in-game years."
+    },
+    "fertility.treatment.label": {
+      "bg": "Лечение на овулацията",
+      "en": "Ovulation treatment"
+    }
+  }
+}

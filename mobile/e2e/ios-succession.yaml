@@ -1,0 +1,35 @@
+appId: ${APP_ID}
+---
+- tapOn:
+    id: continue-life
+- assertVisible:
+    id: epilogue-continue-heir
+- assertVisible:
+    id: epilogue-new-life
+- tapOn:
+    id: epilogue-continue-heir
+- assertVisible:
+    id: succession-picker
+- tapOn:
+    id: succession-heir-friend
+- tapOn:
+    id: succession-confirm
+- assertVisible:
+    id: current-name
+    text: 'Елица Петрова'
+- assertVisible:
+    id: current-age
+    text: '60 г.'
+- assertNotVisible:
+    id: life-ended
+- tapOn:
+    id: open-people
+- tapOn:
+    id: open-family-tree
+- assertVisible:
+    id: family-previous-generation
+- tapOn:
+    id: family-previous-generation
+- assertVisible:
+    id: family-member-self
+    text: '^Лора Иванова, Ти, Край на живота$'

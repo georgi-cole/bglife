@@ -69,9 +69,6 @@ export function HowToPlay({ l, hasLife, onBack, onPlay }: Props) {
     </section>
 
     <footer className="guide-footer">
-      <div className="guide-save"><Icon name="check" size={17} />
-        <p>{t("Автоматичен запис в браузъра. Миналите истории са в", "Progress autosaves in this browser. Find past lives under")} <strong>{labels.more} → {labels.album}</strong>.</p>
-      </div>
       <button type="button" className="start-primary guide-play" onClick={onPlay}>
         <span className="start-play"><PlaySymbol /></span>
         <strong>{hasLife ? t("Продължи", "Continue") : t("Нов живот", "New life")}</strong>

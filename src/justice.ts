@@ -12,6 +12,7 @@ import { contactReaction } from "./peopleActivities.ts";
 import { isKnownPerson, personAge, personCity, personName, personRelationship, storyPeople, type PeopleId } from "./peopleIdentity.ts";
 import { hasPendingStoryDecision } from "./story.ts";
 import { politicalOfficeDecision } from "./politicalOffice.ts";
+import { moduleText } from "./content/modules.ts";
 
 type Target = PeopleId | "stranger";
 type JusticeTarget = { id: Target; label: Text };
@@ -471,7 +472,11 @@ export function justiceView(s: GameState) {
     title: trial?.stage === "investigation" && !custody ? t("Разследване", "Investigation") : justiceTitle(s),
     subtitle, status, receipt, terms, owed, courtFine, evidence,
     restitution: trial?.stage === "verdict" && trial.ruling.kind !== "acquittal" ? trial.proceeds : 0,
-    sections: justiceActions(s).map(group => ({ ...group, actions: group.actions.map(({ run: _run, ...option }) => option) })),
+    sections: justiceActions(s).map(group => ({ ...group, actions: group.actions.map(({ run: _run, ...option }) => ({
+      ...option,
+      label: moduleText("justice", `${option.id}.label`, option.label),
+      ...(option.detail && { detail: moduleText("justice", `${option.id}.detail`, option.detail) }),
+    })) })),
     convictions: convictions.slice().reverse().map(record => ({
       id: record.id, age: record.at, label: chargeTitle(record), ruling: sentenceText(record.ruling, record.youth),
     })),

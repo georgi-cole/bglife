@@ -7,6 +7,7 @@ import { guestEvents } from "./guestEvents.ts";
 import { lifeVignettes } from "./lifeVignettes.ts";
 import { lifeDraw } from "./mortality.ts";
 import { hasPendingStoryDecision } from "./story.ts";
+import { getContentModule } from "./content/modules.ts";
 
 const months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 const monthFormats = {
@@ -32,12 +33,14 @@ export function occasionDate({ months, day }: Pick<CityOccasion, "months" | "day
   return months.map(month => monthName(month, language, day)).join(" / ");
 }
 
-export function cityWeatherDate(roll: CityEventRoll, language: keyof Text) {
-  return monthName(roll.month, language, roll.day) + " · " + cityWeatherLabels[roll.weather][language].toLocaleLowerCase(language);
+export function cityEventDate({ month, day }: CityEventRoll): Text | undefined {
+  if (day === undefined) return;
+  return t(monthName(month, "bg", day), monthName(month, "en", day));
 }
 
 export function cityPlaces(city: City): readonly Text[] {
-  return [cities[city].landmark, ...cityCulture[city].places, ...cityLifeData[city].places];
+  return getContentModule("city-places", "city-places")?.places[city]
+    ?? [cities[city].landmark, ...cityCulture[city].places, ...cityLifeData[city].places];
 }
 
 export function cityEventKey(city: City, id: string) {
@@ -189,7 +192,10 @@ function weatherIn(s: GameState, month: Month): CityWeather {
 }
 
 export function rollCityEvent(s: GameState): CityEventRoll | null {
-  const pool = [...cityEvents(s.city), ...lifeVignettes].filter(event => eligibleEvent(s, event));
+  const modern = s.progressionFrom !== undefined;
+  const outing = modern ? outingVariation(s) : undefined;
+  const pool = [...cityEvents(s.city), ...lifeVignettes].filter(event => eligibleEvent(s, event)
+    && (!modern || event.id !== "day-trip" || outing !== undefined));
   const milestones = pool.filter(event => event.milestone);
   const followup = pool.find(event => event.after);
   const story = pool.find(event => event.id === "story");
@@ -214,17 +220,19 @@ export function rollCityEvent(s: GameState): CityEventRoll | null {
 
   const possible = event.months ?? months;
   const month = possible[Math.floor(lifeDraw(s.seed, s.age, 0x6b7c3c7d) * possible.length)];
-  return { id: event.id, month, weather: weatherIn(s, month), ...(event.day !== undefined && { day: event.day }) };
+  return { id: event.id, month, weather: weatherIn(s, month), ...(event.day !== undefined && { day: event.day }),
+    ...(event.id === "day-trip" && outing !== undefined && { outing }) };
 }
 
 export function parseCityEvent(value: unknown, city: City): CityEventRoll | null {
   if (typeof value !== "object" || value === null) return null;
-  const { id, month, day, weather } = value as Record<string, unknown>;
+  const { id, month, day, weather, outing } = value as Record<string, unknown>;
   if (typeof id !== "string" || !getCityEvent(city, id) || typeof month !== "number" || !months.includes(month as Month)
     || typeof weather !== "string" || !Object.hasOwn(cityWeatherLabels, weather)) return null;
   if (day !== undefined && (typeof day !== "number" || !Number.isInteger(day)
     || day < 1 || day > new Date(Date.UTC(2000, month, 0)).getUTCDate())) return null;
-  return { id, month: month as Month, weather: weather as CityWeather, ...(day !== undefined && { day }) };
+  if (outing !== undefined && (id !== "day-trip" || !validOuting(outing))) return null;
+  return { id, month: month as Month, weather: weather as CityWeather, ...(day !== undefined && { day }), ...(outing !== undefined && { outing }) };
 }
 
 export function cityEventMemory(s: GameState, roll: CityEventRoll): Memory {
@@ -235,8 +243,9 @@ export function cityEventMemory(s: GameState, roll: CityEventRoll): Memory {
     ? t(`Времето обърка плана за „${event.title.bg}“. Можете да съкратите маршрута или да се видите на закрито.`,
         `The weather upset the plan for ${event.title.en}. You can shorten the route or meet indoors.`)
     : event.body;
+  const copy = outingCopy(s, roll) ?? { title: event.title, text };
   return { id: cityEventKey(s.city, event.id), age: s.age, city: s.city, kind: "event",
-    title: event.title, text, cashDelta: 0, witnesses: [], cityEvent: roll };
+    ...copy, cashDelta: 0, witnesses: [], cityEvent: roll };
 }
 
 export function openCityEvent(s: GameState) {
@@ -249,6 +258,8 @@ export function openCityEvent(s: GameState) {
 }
 
 export function cityChoices(event: CityEvent, roll: CityEventRoll) {
+  const varied = outingChoices(roll);
+  if (varied) return varied;
   if (event.id !== "day-trip" || roll.weather === "clear") return event.choices;
   return event.choices.map(choice => {
     if (choice.id !== "walk") return roll.weather === "heat" ? choice
@@ -263,3 +274,4 @@ export function cityChoices(event: CityEvent, roll: CityEventRoll) {
     return shortened;
   });
 }
+import { outingChoices, outingCopy, outingVariation, validOuting } from "./cityOutings.ts";

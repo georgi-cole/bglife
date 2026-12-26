@@ -5,7 +5,7 @@ import { healthCaseActions } from "../../src/lifeCare.ts";
 import { conditionLabel, healthCareStatus, scheduledHealthReviews } from "../../src/lifeHealth.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
-import { ageLabel, base, darkGame, gameColor as color, lifeName, money, town, translation } from "./ui";
+import { editorialSerif, ageLabel, base, darkGame, gameColor as color, lifeName, money, town, translation } from "./ui";
 
 type Props = {
   life: GameState;
@@ -22,6 +22,8 @@ const icons: Partial<Record<string, LifeIconName>> = {
   "hospital.gp": "phone",
   "hospital.clinic": "stethoscope",
   "hospital.physical-check": "stethoscope",
+  "hospital.sti-test": "science",
+  "hospital.sti-treatment": "journal",
   "hospital.emergency": "heart",
   "hospital.therapy": "people",
   "hospital.psychology": "people",
@@ -70,8 +72,10 @@ export function HospitalCare({ life, language, options, onOpen, onCosmetic }: Pr
   const caseIds = new Set(healthCaseActions(life).map(option => option.id));
   const active = options.filter(option => caseIds.has(option.id));
   const available = options.filter(option => !caseIds.has(option.id));
+  const sexualHealth = available.filter(option => option.id.startsWith("hospital.sti-"));
   const reception = available.filter(option => primaryCare.has(option.id));
-  const clinics = available.filter(option => !primaryCare.has(option.id) && !wellness.has(option.id) && option.id !== "hospital.cosmetic");
+  const clinics = available.filter(option => !primaryCare.has(option.id) && !wellness.has(option.id)
+    && option.id !== "hospital.cosmetic" && !option.id.startsWith("hospital.sti-"));
   const recovery = available.filter(option => wellness.has(option.id));
   const cosmetic = available.find(option => option.id === "hospital.cosmetic");
   const reviews = scheduledHealthReviews(life);
@@ -118,6 +122,7 @@ export function HospitalCare({ life, language, options, onOpen, onCosmetic }: Pr
     </View>
 
     {tab === "visits" ? <>
+      {sexualHealth.length > 0 && <Section title={t("Сексуално здраве", "Sexual health")}>{sexualHealth.map(row)}</Section>}
       {reception.length > 0 && <Section title={t("Личен лекар и профилактика", "Primary care and screening")}>{reception.map(row)}</Section>}
       {clinics.length > 0 && <Section title={t("Специалисти", "Specialists")}>{clinics.map(row)}</Section>}
       {recovery.length > 0 && <Section title={t("Подкрепа и почивка", "Support and wellbeing")}>{recovery.map(row)}</Section>}
@@ -159,7 +164,7 @@ const styles = StyleSheet.create({
   shade: { backgroundColor: "#122A21AB" },
   heroIcon: { width: 41, height: 41, alignItems: "center", justifyContent: "center",
     borderRadius: 13, backgroundColor: "#193A2FDD", borderWidth: StyleSheet.hairlineWidth, borderColor: "#C7EDCF80", marginBottom: 5 },
-  heroTitle: { color: "#FFF7EA", fontFamily: "Georgia", fontSize: 24, fontWeight: "700" },
+  heroTitle: { color: "#FFF7EA", fontFamily: editorialSerif, fontSize: 24, fontWeight: "700" },
   heroMeta: { color: "#DCEEE1", fontSize: 13, fontWeight: "600" },
   case: { borderColor: darkGame ? "#527366" : "#B9D2C0", borderWidth: 1, borderRadius: 13,
     backgroundColor: color.lightGreen, padding: 12, gap: 5 },
@@ -173,7 +178,7 @@ const styles = StyleSheet.create({
   activeTab: { backgroundColor: color.lightGreen },
   tabText: { color: color.muted, fontSize: 13, fontWeight: "800" },
   section: { gap: 6 },
-  sectionTitle: { color: color.ink, fontFamily: "Georgia", fontSize: 17, fontWeight: "700", paddingLeft: 2 },
+  sectionTitle: { color: color.ink, fontFamily: editorialSerif, fontSize: 17, fontWeight: "700", paddingLeft: 2 },
   panel: { backgroundColor: color.surface, borderRadius: 13, borderWidth: StyleSheet.hairlineWidth, borderColor: color.line, overflow: "hidden" },
   room: { flexDirection: "row", alignItems: "center", minHeight: 57, paddingVertical: 8, paddingHorizontal: 11,
     gap: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.line },

@@ -1,0 +1,1719 @@
+{
+  "schemaVersion": 1,
+  "id": "shared-situations",
+  "kind": "copy",
+  "strings": {
+    "guest-aleks-nikolov.body": {
+      "bg": "Зрителите аплодират атаката, а камерата е насочена така, че посрещането остава извън кадър.",
+      "en": "The crowd applauds the spike, while the camera leaves the first pass out of shot."
+    },
+    "guest-aleks-nikolov.practice.label": {
+      "bg": "Сними разиграването отстрани",
+      "en": "Film the whole rally from the side"
+    },
+    "guest-aleks-nikolov.share.label": {
+      "bg": "Дай думата на посрещача",
+      "en": "Ask the receiver to explain the point"
+    },
+    "guest-aleks-nikolov.title": {
+      "bg": "Александър Николов · Посрещането преди атаката",
+      "en": "Aleksandar Nikolov · The pass before the attack"
+    },
+    "guest-antoaneta-stefanova.body": {
+      "bg": "На шахматна работилница решението на задачата е отпечатано на гърба на листа. Децата вече са го намерили.",
+      "en": "At a chess workshop the solution is printed on the back of the sheet. The children have already found it."
+    },
+    "guest-antoaneta-stefanova.practice.label": {
+      "bg": "Промени една фигура и реши позицията",
+      "en": "Move one piece and solve the new position"
+    },
+    "guest-antoaneta-stefanova.share.label": {
+      "bg": "Помоли децата да направят свои задачи",
+      "en": "Have the children write their own puzzles"
+    },
+    "guest-antoaneta-stefanova.title": {
+      "bg": "Антоанета Стефанова · Ендшпил без подсказка",
+      "en": "Antoaneta Stefanova · An endgame without a hint"
+    },
+    "guest-baharov.body": {
+      "bg": "В пробна сцена пликът сменя ръце. Между дублите реквизитът е подменен и надписът вече е от другата страна.",
+      "en": "In a screen test an envelope changes hands. Between takes the prop was swapped and the writing is now on the other side."
+    },
+    "guest-baharov.practice.label": {
+      "bg": "Провери как пликът влиза в кадър",
+      "en": "Check which way the envelope enters frame"
+    },
+    "guest-baharov.share.label": {
+      "bg": "Направи лист за приемствеността",
+      "en": "Make a continuity sheet for the crew"
+    },
+    "guest-baharov.title": {
+      "bg": "Захари Бахаров · Един и същ плик",
+      "en": "Zahari Baharov · The same envelope"
+    },
+    "guest-bakalova-return.body": {
+      "bg": "След работилницата с Мария Бакалова местно кино иска да покаже твоя дубъл преди късометражна прожекция. Предлагат ти хонорар или място за още един начинаещ актьор.",
+      "en": "After the workshop with Maria Bakalova, a local cinema wants to show your take before a short film. They can pay a fee or make room for a second emerging actor."
+    },
+    "guest-bakalova-return.fee.label": {
+      "bg": "Приеми хонорар от 120 €",
+      "en": "Accept the €120 screening fee"
+    },
+    "guest-bakalova-return.invite.label": {
+      "bg": "Покани втори актьор",
+      "en": "Make room for another actor"
+    },
+    "guest-bakalova-return.title": {
+      "bg": "Вторият живот на дубъла",
+      "en": "A second life for the take"
+    },
+    "guest-bakalova.body": {
+      "bg": "На актьорска работилница с Мария Бакалова имаш един дубъл. В сцената чиновник казва „още един подпис“. По сценарий е последният. По папката — не изглежда така.",
+      "en": "At an acting workshop with Maria Bakalova, you get one take. A clerk says ‘just one more signature.’ The script says it’s the last. The folder suggests otherwise."
+    },
+    "guest-bakalova.partner.label": {
+      "bg": "Размени ролите с начинаещия",
+      "en": "Swap roles with the beginner"
+    },
+    "guest-bakalova.reel.label": {
+      "bg": "Изиграй го тихо и запази дубъла",
+      "en": "Play it quietly and keep the take"
+    },
+    "guest-bakalova.title": {
+      "bg": "Етюд с Мария Бакалова",
+      "en": "A screen exercise with Maria Bakalova"
+    },
+    "guest-balakov.body": {
+      "bg": "На футболен семинар остават две топки и три групи. Най-младите чакат отстрани, докато опитните спорят за схемата.",
+      "en": "The football seminar has two balls and three groups. The youngest players wait while the veterans debate the formation."
+    },
+    "guest-balakov.practice.label": {
+      "bg": "Разиграй паса под натиск",
+      "en": "Practise the pass under pressure"
+    },
+    "guest-balakov.share.label": {
+      "bg": "Размеси отборите по двойки",
+      "en": "Pair experienced and new players"
+    },
+    "guest-balakov.title": {
+      "bg": "Красимир Балъков · Пас през средата",
+      "en": "Krasimir Balakov · A pass through midfield"
+    },
+    "guest-bardarov.body": {
+      "bg": "За разговор за местната памет използвате карта. На нея има улици, но ги няма хората, които са заминали.",
+      "en": "A discussion of local memory uses a town map. It shows the streets and misses the people who moved away."
+    },
+    "guest-bardarov.practice.label": {
+      "bg": "Добави пътя на едно семейство",
+      "en": "Trace one family’s route"
+    },
+    "guest-bardarov.share.label": {
+      "bg": "Покани съседите да добавят свои места",
+      "en": "Invite neighbours to mark their places"
+    },
+    "guest-bardarov.title": {
+      "bg": "Георги Бърдаров · Къщите на картата",
+      "en": "Georgi Bardarov · The houses on the map"
+    },
+    "guest-beloslava.body": {
+      "bg": "На джаз вечер залата се е напълнила, а до бара мият чашите. Има време за още един номер.",
+      "en": "The jazz night has filled the room and the bar is washing glasses. There’s time for one more number."
+    },
+    "guest-beloslava.practice.label": {
+      "bg": "Пробвай кратък тих аранжимент",
+      "en": "Try a short, quiet arrangement"
+    },
+    "guest-beloslava.share.label": {
+      "bg": "Покани местен музикант за финала",
+      "en": "Invite a local musician into the closing number"
+    },
+    "guest-beloslava.title": {
+      "bg": "Белослава · Тихият край на вечерта",
+      "en": "Beloslava · The quiet end of the evening"
+    },
+    "guest-berbatov-return.body": {
+      "bg": "От клуба пазят схемата от гостуването на Димитър Бербатов. Едно от децата вече помага на най-малките. Клубът предлага уикенд за начинаещи.",
+      "en": "The club kept your lineup from Dimitar Berbatov’s visit. One of those kids now helps coach the youngest group. The club is planning a beginners’ weekend."
+    },
+    "guest-berbatov-return.coach.label": {
+      "bg": "Остави младия треньор да води",
+      "en": "Let the young coach run the session"
+    },
+    "guest-berbatov-return.guide.label": {
+      "bg": "Напиши план за следващия клуб",
+      "en": "Write a guide for the next club"
+    },
+    "guest-berbatov-return.title": {
+      "bg": "Съставът на първия им мач",
+      "en": "The lineup from their first match"
+    },
+    "guest-berbatov.body": {
+      "bg": "Димитър Бербатов гостува на тренировка за деца. Графикът дава десет минути за загрявка и двайсет за общата снимка. Треньорът те пита как да разпредели оставащото време.",
+      "en": "Dimitar Berbatov visits a youth football clinic. The schedule allows ten minutes for warm-ups and twenty for the group photo. The coach asks how to use the time left."
+    },
+    "guest-berbatov.minutes.label": {
+      "bg": "Дай игрово време на резервите",
+      "en": "Give the substitutes time on the pitch"
+    },
+    "guest-berbatov.showcase.label": {
+      "bg": "Обясни какво тренирате на публиката",
+      "en": "Explain the drills to the crowd"
+    },
+    "guest-berbatov.title": {
+      "bg": "Димитър Бербатов на тренировката",
+      "en": "Dimitar Berbatov at the youth clinic"
+    },
+    "guest-blatechki.body": {
+      "bg": "Репетицията е закъсняла, а човекът, който играе съседа, трябва да хване последния автобус.",
+      "en": "Rehearsal is running late and the actor playing the neighbour has the last bus to catch."
+    },
+    "guest-blatechki.practice.label": {
+      "bg": "Изиграй сцената с четене от място",
+      "en": "Run the scene with a seated reader"
+    },
+    "guest-blatechki.share.label": {
+      "bg": "Смени реда на репетицията",
+      "en": "Move the neighbour’s scene up"
+    },
+    "guest-blatechki.title": {
+      "bg": "Асен Блатечки · Сцената след последния автобус",
+      "en": "Asen Blatechki · The scene after the last bus"
+    },
+    "guest-bojinov.body": {
+      "bg": "На демонстрация за млади нападатели камерите са готови. Подаването за първия дубъл идва на неудобния крак.",
+      "en": "The cameras are ready for a demo for young forwards. The first pass arrives on the awkward foot."
+    },
+    "guest-bojinov.practice.label": {
+      "bg": "Овладей и завърши с неудобния крак",
+      "en": "Control and finish on the awkward foot"
+    },
+    "guest-bojinov.share.label": {
+      "bg": "Дай първия дубъл на новак",
+      "en": "Give the first take to a newcomer"
+    },
+    "guest-bojinov.title": {
+      "bg": "Валери Божинов · Първо докосване",
+      "en": "Valeri Bojinov · First touch"
+    },
+    "guest-boyadjiev.body": {
+      "bg": "На изложбена работилница правите карта на площада. Картата показва парадния вход, но всички минават през малката врата.",
+      "en": "At an exhibition workshop you make a map of the square. It shows the ceremonial entrance; everyone actually uses the little door."
+    },
+    "guest-boyadjiev.practice.label": {
+      "bg": "Покажи маршрута на истинските посетители",
+      "en": "Draw how people actually enter"
+    },
+    "guest-boyadjiev.share.label": {
+      "bg": "Събери упътвания от хората наоколо",
+      "en": "Collect directions from people nearby"
+    },
+    "guest-boyadjiev.title": {
+      "bg": "Лъчезар Бояджиев · Карта с пропуснат вход",
+      "en": "Luchezar Boyadjiev · The map that forgot its entrance"
+    },
+    "guest-dafovska.body": {
+      "bg": "За зимна спортна среща сте резервирали трасе. Има сняг само на снимката в програмата.",
+      "en": "A winter sports club booked a course. The only snow is in the programme photo."
+    },
+    "guest-dafovska.practice.label": {
+      "bg": "Измери сухия маршрут",
+      "en": "Time the dry route"
+    },
+    "guest-dafovska.share.label": {
+      "bg": "Покажи на новаците трасето пеша",
+      "en": "Walk beginners through the course"
+    },
+    "guest-dafovska.title": {
+      "bg": "Екатерина Дафовска · Снегът закъснява",
+      "en": "Ekaterina Dafovska · The snow is late"
+    },
+    "guest-danailova.body": {
+      "bg": "На оркестрова репетиция първите два пулта имат различни означения на едно и също място.",
+      "en": "At an orchestral rehearsal the first two stands have different markings for the same passage."
+    },
+    "guest-danailova.practice.label": {
+      "bg": "Провери щриха в три такта",
+      "en": "Test the bowing over three bars"
+    },
+    "guest-danailova.share.label": {
+      "bg": "Нека младият концертмайстор даде знак",
+      "en": "Let the young lead violin give the cue"
+    },
+    "guest-danailova.title": {
+      "bg": "Албена Данаилова · Общият щрих",
+      "en": "Albena Danailova · Bowing together"
+    },
+    "guest-dara.body": {
+      "bg": "Танцовата репетиция е готова за снимане, когато пазачът съобщава, че залата затваря след десет минути.",
+      "en": "The dance rehearsal is ready to film when the caretaker says the hall closes in ten minutes."
+    },
+    "guest-dara.practice.label": {
+      "bg": "Сними един къс общ дубъл",
+      "en": "Film a short group take"
+    },
+    "guest-dara.share.label": {
+      "bg": "Отдели време за хората отзад",
+      "en": "Give the back row a practice turn"
+    },
+    "guest-dara.title": {
+      "bg": "DARA · Репетиция до затваряне",
+      "en": "DARA · Rehearsal until closing time"
+    },
+    "guest-dimitrov.body": {
+      "bg": "Треньорът е отделил половин корт за новаците. Всички искат да сервират, а още никой не е упражнил ретура.",
+      "en": "The coach has set aside half a court for beginners. Everyone wants to serve, and nobody has practised returning yet."
+    },
+    "guest-dimitrov.practice.label": {
+      "bg": "Пробвай ретур с по-къс замах",
+      "en": "Try a return with a shorter swing"
+    },
+    "guest-dimitrov.share.label": {
+      "bg": "Организирай смяна след два сервиса",
+      "en": "Rotate after two serves"
+    },
+    "guest-dimitrov.title": {
+      "bg": "Григор Димитров · Първият ретур",
+      "en": "Grigor Dimitrov · The first return"
+    },
+    "guest-donkova.body": {
+      "bg": "На пистата са отбелязани препятствията, но линиите за първата крачка са избелели.",
+      "en": "The hurdles are marked out on the track, but the first-step lines have faded."
+    },
+    "guest-donkova.practice.label": {
+      "bg": "Намери постоянен ритъм",
+      "en": "Find a repeatable stride pattern"
+    },
+    "guest-donkova.share.label": {
+      "bg": "Преначертай линиите за групата",
+      "en": "Mark the lines for the group"
+    },
+    "guest-donkova.title": {
+      "bg": "Йорданка Донкова · Ритъм между препятствията",
+      "en": "Yordanka Donkova · Rhythm between hurdles"
+    },
+    "guest-duhovnikova.body": {
+      "bg": "Етюдът е за двама роднини, които не са се виждали. Сцената има само един стол и никой не иска да седне пръв.",
+      "en": "The exercise is about two relatives meeting after years apart. There is one chair, and neither character wants to sit first."
+    },
+    "guest-duhovnikova.practice.label": {
+      "bg": "Изгради сцената около стола",
+      "en": "Build the scene around the chair"
+    },
+    "guest-duhovnikova.share.label": {
+      "bg": "Размени ролите в повторението",
+      "en": "Swap roles for a second run"
+    },
+    "guest-duhovnikova.title": {
+      "bg": "Теодора Духовникова · Още един стол",
+      "en": "Teodora Duhovnikova · One more chair"
+    },
+    "guest-elitsa-todorova.body": {
+      "bg": "В малка зала тъпанът лесно заглушава гласа. Първият ред чува всичко, но записът чува основно тъпана.",
+      "en": "A drum easily overpowers the voice in the small room. The front row hears both and the recording catches mostly drum."
+    },
+    "guest-elitsa-todorova.practice.label": {
+      "bg": "Подреди пробата първо за гласа",
+      "en": "Set the soundcheck around the voice"
+    },
+    "guest-elitsa-todorova.share.label": {
+      "bg": "Включи публиката в прост припев",
+      "en": "Teach the audience a simple response"
+    },
+    "guest-elitsa-todorova.title": {
+      "bg": "Елица Тодорова · Глас над тъпана",
+      "en": "Elitsa Todorova · A voice above the drum"
+    },
+    "guest-emil-kostadinov.body": {
+      "bg": "Местният отбор упражнява края на мач. Часовникът показва две минути, а човекът, който го пуска, не е натиснал старт.",
+      "en": "The local team is practising the end of a match. The clock reads two minutes, and nobody has pressed start."
+    },
+    "guest-emil-kostadinov.practice.label": {
+      "bg": "Разиграй последната атака",
+      "en": "Run the last attack"
+    },
+    "guest-emil-kostadinov.share.label": {
+      "bg": "Предай топката на резервния нападател",
+      "en": "Give the reserve forward the ball"
+    },
+    "guest-emil-kostadinov.title": {
+      "bg": "Емил Костадинов · Още едно положение",
+      "en": "Emil Kostadinov · One more chance"
+    },
+    "guest-evtimova.body": {
+      "bg": "В библиотеката всички участници трябва да започнат с място, което познават. Двама са избрали една и съща улица и я описват различно.",
+      "en": "At a library workshop everyone starts with a place they know. Two writers chose the same street and described it differently."
+    },
+    "guest-evtimova.practice.label": {
+      "bg": "Напиши сцената с един точен детайл",
+      "en": "Write the scene through one precise detail"
+    },
+    "guest-evtimova.share.label": {
+      "bg": "Прочетете двете версии една след друга",
+      "en": "Read both versions back to back"
+    },
+    "guest-evtimova.title": {
+      "bg": "Здравка Евтимова · Разказ от една улица",
+      "en": "Zdravka Evtimova · A story from one street"
+    },
+    "guest-finzi.body": {
+      "bg": "В театрална работилница една сцена се играе на български и немски. В превода играта на думи е изчезнала.",
+      "en": "A theatre workshop runs the same scene in Bulgarian and German. The wordplay disappears in translation."
+    },
+    "guest-finzi.practice.label": {
+      "bg": "Изиграй смисъла през паузата",
+      "en": "Carry the meaning in the pause"
+    },
+    "guest-finzi.share.label": {
+      "bg": "Дай ред на младия преводач",
+      "en": "Give the young translator a turn"
+    },
+    "guest-finzi.title": {
+      "bg": "Самуел Финци · Реплика на два езика",
+      "en": "Samuel Finzi · A line in two languages"
+    },
+    "guest-gero.body": {
+      "bg": "На телевизионна работилница една шега разчита на куфар, който е оставен пред грешната врата.",
+      "en": "At a television workshop a gag depends on a suitcase left outside the wrong door."
+    },
+    "guest-gero.practice.label": {
+      "bg": "Пробвай сцената без куфара",
+      "en": "Run the scene without the suitcase"
+    },
+    "guest-gero.share.label": {
+      "bg": "Включи реквизитора в репетицията",
+      "en": "Bring the props assistant into the run"
+    },
+    "guest-gero.title": {
+      "bg": "Герасим Георгиев – Геро · Реквизитът още е на стълбите",
+      "en": "Gerasim Georgiev – Gero · The prop is still on the stairs"
+    },
+    "guest-goranova.body": {
+      "bg": "На открита карате тренировка новаците искат да повторят демонстрацията. Не всички са подготвени за контакт.",
+      "en": "At an open karate class the beginners want to repeat the demonstration. Some are ready only for a non-contact drill."
+    },
+    "guest-goranova.practice.label": {
+      "bg": "Упражни позицията без контакт",
+      "en": "Practise your position without contact"
+    },
+    "guest-goranova.share.label": {
+      "bg": "Редувай партньорите в леко упражнение",
+      "en": "Rotate partners in a gentle drill"
+    },
+    "guest-goranova.title": {
+      "bg": "Ивет Горанова · Разстояние в залата",
+      "en": "Ivet Goranova · Distance on the mat"
+    },
+    "guest-gospodinov.body": {
+      "bg": "На четене с Георги Господинов библиотеката събира спомени за изчезнали места. В папката има четири снимки на новата дограма и нито една на киното, което помниш.",
+      "en": "At a reading with Georgi Gospodinov, the library is collecting memories of places that have disappeared. The folder has four photos of the new windows and none of the cinema you remember."
+    },
+    "guest-gospodinov.memory.label": {
+      "bg": "Напиши какво помниш",
+      "en": "Write down what you remember"
+    },
+    "guest-gospodinov.title": {
+      "bg": "Четене с Георги Господинов",
+      "en": "A reading with Georgi Gospodinov"
+    },
+    "guest-gospodinov.voices.label": {
+      "bg": "Запиши два различни разказа",
+      "en": "Record two different accounts"
+    },
+    "guest-grafa.body": {
+      "bg": "На работилница по продуциране два варианта са записани под едно име. Отваряте ги пред хората, които трябва да изберат.",
+      "en": "At a production workshop two versions were saved under the same name. The people who have to choose are already listening."
+    },
+    "guest-grafa.practice.label": {
+      "bg": "Направи кратко сравнение на записите",
+      "en": "Put together a short listening comparison"
+    },
+    "guest-grafa.share.label": {
+      "bg": "Дай на двата екипа по един коментар",
+      "en": "Let each team explain one choice"
+    },
+    "guest-grafa.title": {
+      "bg": "Графа · Проектът с два припева",
+      "en": "Grafa · The project with two choruses"
+    },
+    "guest-grigorova.body": {
+      "bg": "В сцена с двама актьори пътят на единия закрива другия от крайния ред. На репетиция двете места са празни.",
+      "en": "One actor crosses in front of the other from the far seats. Those seats are empty at rehearsal."
+    },
+    "guest-grigorova.practice.label": {
+      "bg": "Провери сцената отстрани",
+      "en": "Check the scene from the side seats"
+    },
+    "guest-grigorova.share.label": {
+      "bg": "Покани колега да гледа от крайния ред",
+      "en": "Ask a castmate to watch from the end seats"
+    },
+    "guest-grigorova.title": {
+      "bg": "Луиза Григорова-Макариев · Преминаване през сцената",
+      "en": "Luiza Grigorova-Makariev · A crossing on stage"
+    },
+    "guest-grozeva.body": {
+      "bg": "На киноработилница снимате сцена в чакалня. На вратата има график, но той е за истинските посетители.",
+      "en": "A film workshop is shooting in a waiting room. The timetable on the door belongs to the real visitors."
+    },
+    "guest-grozeva.practice.label": {
+      "bg": "Съкрати сцената до една среща",
+      "en": "Cut the scene down to one meeting"
+    },
+    "guest-grozeva.share.label": {
+      "bg": "Премести репетицията в съседната стая",
+      "en": "Move rehearsals to the next room"
+    },
+    "guest-grozeva.title": {
+      "bg": "Кристина Грозева · Чакалнята преди снимките",
+      "en": "Kristina Grozeva · The waiting room before filming"
+    },
+    "guest-hranova.body": {
+      "bg": "Студиото пази стария запис, а младата група е донесла нов аранжимент. Прозорецът към апаратната пречи на певците да се виждат.",
+      "en": "The studio has the old recording and a young group has brought a new arrangement. The booth window leaves the singers out of each other’s sight."
+    },
+    "guest-hranova.practice.label": {
+      "bg": "Подреди пюпитрите за общ дубъл",
+      "en": "Set the stands up for a single take"
+    },
+    "guest-hranova.share.label": {
+      "bg": "Пусни първия дубъл на младата група",
+      "en": "Give the young group the first take"
+    },
+    "guest-hranova.title": {
+      "bg": "Маргарита Хранова · Дубълът в малкото студио",
+      "en": "Margarita Hranova · A take in the small studio"
+    },
+    "guest-iva-todorova.body": {
+      "bg": "На работилница за моноспектакъл всички имат по две минути. Единственият часовник в залата е зад сцената.",
+      "en": "At a solo performance workshop everyone has two minutes. The only clock is behind the stage."
+    },
+    "guest-iva-todorova.practice.label": {
+      "bg": "Направи ясен край на разказа",
+      "en": "Find a clear ending to the story"
+    },
+    "guest-iva-todorova.share.label": {
+      "bg": "Дай на слушателите тих знак за време",
+      "en": "Give the audience a silent time cue"
+    },
+    "guest-iva-todorova.title": {
+      "bg": "Ива Тодорова · Монолог без часовник",
+      "en": "Iva Todorova · A monologue without a clock"
+    },
+    "guest-kalev.body": {
+      "bg": "На късометражни снимки залезът се вижда от един прозорец. Съседът иска да го затвори, преди да излезе.",
+      "en": "On a short-film shoot sunset is visible through one window. The neighbour needs to close it before leaving."
+    },
+    "guest-kalev.practice.label": {
+      "bg": "Сними един наблюдателен кадър",
+      "en": "Capture one observational shot"
+    },
+    "guest-kalev.share.label": {
+      "bg": "Уговори кадъра със съседа",
+      "en": "Arrange the timing with the neighbour"
+    },
+    "guest-kalev.title": {
+      "bg": "Камен Калев · Следобедна светлина",
+      "en": "Kamen Kalev · Afternoon light"
+    },
+    "guest-kaleyn.body": {
+      "bg": "Преди открита репетиция музиката тръгва, докато групата още търси стартовата позиция.",
+      "en": "At an open rehearsal the music starts before the group has found its opening positions."
+    },
+    "guest-kaleyn.practice.label": {
+      "bg": "Раздели съчетанието на кратки части",
+      "en": "Break the sequence into sections"
+    },
+    "guest-kaleyn.share.label": {
+      "bg": "Постави маркери за най-малките",
+      "en": "Set out marks for the youngest group"
+    },
+    "guest-kaleyn.title": {
+      "bg": "Боряна Калейн · Маркерите на килима",
+      "en": "Boryana Kaleyn · Marks on the carpet"
+    },
+    "guest-kanchev.body": {
+      "bg": "Репетирате викторина за града. Двата справочника дават различна година за същата снимка.",
+      "en": "You’re rehearsing a quiz about the town. The two reference books give different years for the same photograph."
+    },
+    "guest-kanchev.practice.label": {
+      "bg": "Замени спорната дата с проверим детайл",
+      "en": "Replace the disputed date with a checkable detail"
+    },
+    "guest-kanchev.share.label": {
+      "bg": "Нека публиката предложи въпроси",
+      "en": "Invite the audience to write questions"
+    },
+    "guest-kanchev.title": {
+      "bg": "Ники Кънчев · Въпрос от местния архив",
+      "en": "Niki Kanchev · A question from the local archive"
+    },
+    "guest-karabashliev.body": {
+      "bg": "На литературна среща използвате семейна снимка за начало на разказ. Годината на гърба е изтрита.",
+      "en": "A writing session starts with a family photograph. The year on the back has rubbed away."
+    },
+    "guest-karabashliev.practice.label": {
+      "bg": "Разкажи какво се вижда в самия кадър",
+      "en": "Write from what the photo actually shows"
+    },
+    "guest-karabashliev.share.label": {
+      "bg": "Попитай хората как датират снимките си",
+      "en": "Ask how others date their photographs"
+    },
+    "guest-karabashliev.title": {
+      "bg": "Захари Карабашлиев · Снимката без дата",
+      "en": "Zahari Karabashliev · The undated photograph"
+    },
+    "guest-kasarova.body": {
+      "bg": "Сцената е подготвена, но двама млади изпълнители са получили различни преводи на едно и също място.",
+      "en": "The stage is ready, but two young performers have different translations of the same line."
+    },
+    "guest-kasarova.practice.label": {
+      "bg": "Сравни как двата текста сменят фразата",
+      "en": "Compare how the translations change the phrase"
+    },
+    "guest-kasarova.share.label": {
+      "bg": "Дай на всеки изпълнител свой дубъл",
+      "en": "Give each performer their own take"
+    },
+    "guest-kasarova.title": {
+      "bg": "Веселина Кацарова · Репетиция с превод",
+      "en": "Vesselina Kasarova · Rehearsal with a translation"
+    },
+    "guest-kassabova.body": {
+      "bg": "На четене за пътувания две карти показват различно име за една пътека. В залата има хора, които са я ходили като деца.",
+      "en": "At a travel writing talk two maps give the same footpath different names. Some people in the room walked it as children."
+    },
+    "guest-kassabova.practice.label": {
+      "bg": "Опиши пътеката през един спомен",
+      "en": "Describe the path through one memory"
+    },
+    "guest-kassabova.share.label": {
+      "bg": "Нека посетителите покажат своите имена",
+      "en": "Let visitors add their own names"
+    },
+    "guest-kassabova.title": {
+      "bg": "Капка Касабова · Пътеката на две карти",
+      "en": "Kapka Kassabova · A path on two maps"
+    },
+    "guest-katerina-maleeva.body": {
+      "bg": "На тренировъчния тайбрек резултатът е верен от едната страна на дъската и грешен от другата.",
+      "en": "At a practice tiebreak the score is right on one side of the board and wrong on the other."
+    },
+    "guest-katerina-maleeva.practice.label": {
+      "bg": "Започни всяка точка с ясна цел",
+      "en": "Start each point with a target"
+    },
+    "guest-katerina-maleeva.share.label": {
+      "bg": "Дай на новак да води резултата",
+      "en": "Let a newcomer keep score"
+    },
+    "guest-katerina-maleeva.title": {
+      "bg": "Катерина Малеева · Тайбрек на дъската",
+      "en": "Katerina Maleeva · Tiebreak on the board"
+    },
+    "guest-kaziyski.body": {
+      "bg": "На практическа среща мишените са хартиени табели. Една се е отлепила и вече посочва резервната скамейка.",
+      "en": "At a clinic the targets are paper signs. One has come loose and now points at the bench."
+    },
+    "guest-kaziyski.practice.label": {
+      "bg": "Насочи сервиса към празната зона",
+      "en": "Aim for the open zone"
+    },
+    "guest-kaziyski.share.label": {
+      "bg": "Премести мишените за начинаещите",
+      "en": "Move the targets for beginners"
+    },
+    "guest-kaziyski.title": {
+      "bg": "Матей Казийски · Сервис към свободното място",
+      "en": "Matey Kaziyski · Serve into the open space"
+    },
+    "guest-koychev.body": {
+      "bg": "На работилница по скулптура правите макет за двора. Първият вариант оставя свободно място само от страната на оградата.",
+      "en": "At a sculpture workshop you model a piece for the courtyard. The first version leaves room to walk only on the fence side."
+    },
+    "guest-koychev.practice.label": {
+      "bg": "Завърти макета към свободната пътека",
+      "en": "Turn the model toward the open path"
+    },
+    "guest-koychev.share.label": {
+      "bg": "Изпробвай маршрута с посетителите",
+      "en": "Walk the route with visitors"
+    },
+    "guest-koychev.title": {
+      "bg": "Павел Койчев · Макет с изход",
+      "en": "Pavel Koychev · A model with a way out"
+    },
+    "guest-kristian-kostov.body": {
+      "bg": "Екипът има една камера и две идеи за близък план. Втората идея изисква кабел, който едва стига.",
+      "en": "The crew has one camera and two ideas for a close-up. The second needs a cable that barely reaches."
+    },
+    "guest-kristian-kostov.practice.label": {
+      "bg": "Сравни кадрите с непроменен звук",
+      "en": "Compare the angles with identical audio"
+    },
+    "guest-kristian-kostov.share.label": {
+      "bg": "Нека стажантът подреди кадъра",
+      "en": "Let the trainee set up the shot"
+    },
+    "guest-kristian-kostov.title": {
+      "bg": "Кристиан Костов · Първата репетиция пред камера",
+      "en": "Kristian Kostov · The first camera rehearsal"
+    },
+    "guest-kristin-dimitrova.body": {
+      "bg": "На литературно събитие редът за вход стига до тротоара. Програмата има свободно поле на гърба.",
+      "en": "The queue for a literary event reaches the pavement. The programme has a blank panel on the back."
+    },
+    "guest-kristin-dimitrova.practice.label": {
+      "bg": "Напиши история в пет изречения",
+      "en": "Fit a story into five sentences"
+    },
+    "guest-kristin-dimitrova.share.label": {
+      "bg": "Събери по един ред от чакащите",
+      "en": "Collect a line from each person in the queue"
+    },
+    "guest-kristin-dimitrova.title": {
+      "bg": "Кристин Димитрова · Кратък текст за дълга опашка",
+      "en": "Kristin Dimitrova · A short piece for a long queue"
+    },
+    "guest-lalova.body": {
+      "bg": "На открита тренировка с Ивет Лалова-Колио канят участниците на бърза демонстрация. Твоята група има хора, които още мерят първата си обиколка с телефона.",
+      "en": "At an open session with Ivet Lalova-Collio, participants are invited to run a quick demonstration. Some people in your group are still timing their first lap on a phone."
+    },
+    "guest-lalova.group.label": {
+      "bg": "Води загрявката за начинаещи",
+      "en": "Lead the beginner warm-up"
+    },
+    "guest-lalova.timed.label": {
+      "bg": "Пробвай старт за време",
+      "en": "Try a timed start"
+    },
+    "guest-lalova.title": {
+      "bg": "Тренировка с Ивет Лалова-Колио",
+      "en": "A training clinic with Ivet Lalova-Collio"
+    },
+    "guest-letchkov.body": {
+      "bg": "На среща за Световното първенство водещият има запис, който започва с гола. Няма го подаването, което е направило атаката възможна.",
+      "en": "At a World Cup discussion, the clip begins with the goal. The build-up that made the attack possible is missing."
+    },
+    "guest-letchkov.practice.label": {
+      "bg": "Върни записа и проследи атаката",
+      "en": "Rewind and trace the build-up"
+    },
+    "guest-letchkov.share.label": {
+      "bg": "Покани бившите съотборници да разкажат",
+      "en": "Invite former teammates to tell it"
+    },
+    "guest-letchkov.title": {
+      "bg": "Йордан Лечков · Кадърът преди гола",
+      "en": "Yordan Letchkov · The frame before the goal"
+    },
+    "guest-lili-ivanova.body": {
+      "bg": "На отворена репетиция помагаш с разположението на микрофоните. Последният ред чува всяка дума, освен тихите краища на фразите.",
+      "en": "At an open rehearsal you’re helping place microphones. The back row catches every word except the quiet ends of phrases."
+    },
+    "guest-lili-ivanova.practice.label": {
+      "bg": "Провери звука от последния ред",
+      "en": "Check the sound from the back row"
+    },
+    "guest-lili-ivanova.share.label": {
+      "bg": "Запази места за хората с по-слаб слух",
+      "en": "Find seats for listeners who struggle to hear"
+    },
+    "guest-lili-ivanova.title": {
+      "bg": "Лили Иванова · Зала, пълна с паузи",
+      "en": "Lili Ivanova · A hall full of pauses"
+    },
+    "guest-ludmila-filipova.body": {
+      "bg": "Книжният клуб намира ксерокопие с бележка, чийто източник е неясен. Тя би променила как се разбира откъсът.",
+      "en": "A book club finds a photocopy with an unattributed note. It would change how the passage is read."
+    },
+    "guest-ludmila-filipova.practice.label": {
+      "bg": "Проследи бележката до изданието",
+      "en": "Trace the note to its edition"
+    },
+    "guest-ludmila-filipova.share.label": {
+      "bg": "Остави въпроса отворен за читателите",
+      "en": "Leave the question open to readers"
+    },
+    "guest-ludmila-filipova.title": {
+      "bg": "Людмила Филипова · Бележка между страниците",
+      "en": "Ludmila Filipova · A note between the pages"
+    },
+    "guest-lyubo-kirov.body": {
+      "bg": "На среща с млади автори има добра мелодия и твърде много думи. За изпълнение остават три минути.",
+      "en": "At a meeting of emerging songwriters there is a good melody and too many words. The performance slot lasts three minutes."
+    },
+    "guest-lyubo-kirov.practice.label": {
+      "bg": "Стегни куплета и запази образа",
+      "en": "Trim the verse and keep the image"
+    },
+    "guest-lyubo-kirov.share.label": {
+      "bg": "Дай на младия автор последната редакция",
+      "en": "Give the new writer the final edit"
+    },
+    "guest-lyubo-kirov.title": {
+      "bg": "Любо Киров · Място за нов куплет",
+      "en": "Lyubo Kirov · Room for a new verse"
+    },
+    "guest-magdalena-maleeva.body": {
+      "bg": "На детски турнир всички помнят победния удар, а никой не брои топките преди него. Имате една празна дъска за резултати.",
+      "en": "At a junior tournament everyone remembers the winner and nobody counts the shots that came before it. There’s a spare scoreboard."
+    },
+    "guest-magdalena-maleeva.practice.label": {
+      "bg": "Отбележи четири удара в една точка",
+      "en": "Work toward four shots in a point"
+    },
+    "guest-magdalena-maleeva.share.label": {
+      "bg": "Направи таблица за най-дългите разигравания",
+      "en": "Keep a longest-rally tally"
+    },
+    "guest-magdalena-maleeva.title": {
+      "bg": "Магдалена Малеева · Цялото разиграване",
+      "en": "Magdalena Maleeva · The whole rally"
+    },
+    "guest-manchev.body": {
+      "bg": "На местно кухненско събитие менюто има девет предложения, а на котлоните има място за четири тенджери.",
+      "en": "At a local kitchen event the menu has nine choices and the stove has space for four pans."
+    },
+    "guest-manchev.practice.label": {
+      "bg": "Подреди менюто по обща подготовка",
+      "en": "Group dishes by shared prep"
+    },
+    "guest-manchev.share.label": {
+      "bg": "Попитай хората на смяна кое бави кухнята",
+      "en": "Ask the shift crew what slows them down"
+    },
+    "guest-manchev.title": {
+      "bg": "Иван Манчев · Менюто за обедната смяна",
+      "en": "Ivan Manchev · A menu for the lunch shift"
+    },
+    "guest-manuela-maleeva.body": {
+      "bg": "На клубно събитие организаторите имат нечетен брой участници, но вече са разпечатали схемата за двойки.",
+      "en": "The club has an odd number of entrants and has already printed the doubles draw."
+    },
+    "guest-manuela-maleeva.practice.label": {
+      "bg": "Разиграй точка с партньор до мрежата",
+      "en": "Practise a point with your partner at the net"
+    },
+    "guest-manuela-maleeva.share.label": {
+      "bg": "Направи групи със смяна на партньорите",
+      "en": "Rotate the doubles partners"
+    },
+    "guest-manuela-maleeva.title": {
+      "bg": "Мануела Малеева · Програмата за двойки",
+      "en": "Manuela Maleeva · The doubles sheet"
+    },
+    "guest-martin-petrov.body": {
+      "bg": "Теренът има добра трева само по единия фланг. Трябва да проведете тренировка за центрирания, без да стъпчете и него.",
+      "en": "Only one wing has decent grass. You need to run a crossing drill without ruining it too."
+    },
+    "guest-martin-petrov.practice.label": {
+      "bg": "Смени началната точка на спринта",
+      "en": "Vary the starting point of the run"
+    },
+    "guest-martin-petrov.share.label": {
+      "bg": "Редувай центриращи и посрещачи",
+      "en": "Rotate crossers and receivers"
+    },
+    "guest-martin-petrov.title": {
+      "bg": "Мартин Петров · Край тъчлинията",
+      "en": "Martin Petrov · Along the touchline"
+    },
+    "guest-mirela-ivanova.body": {
+      "bg": "Библиотеката има място за един стих върху плакат. Пътникът ще го вижда само между две спирки.",
+      "en": "The library has room for one poem on a poster. A passenger will only see it between two stops."
+    },
+    "guest-mirela-ivanova.practice.label": {
+      "bg": "Подреди редовете за кратко четене",
+      "en": "Arrange the lines for a quick read"
+    },
+    "guest-mirela-ivanova.share.label": {
+      "bg": "Нека ученици предложат място за плаката",
+      "en": "Let students choose where to put it"
+    },
+    "guest-mirela-ivanova.title": {
+      "bg": "Мирела Иванова · Стихотворение в трамвая",
+      "en": "Mirela Ivanova · A poem for the tram"
+    },
+    "guest-miro.body": {
+      "bg": "За вокалното занимание са приготвили само един микрофон. Двете групи са репетирали различни партии.",
+      "en": "Only one microphone is ready for the vocal workshop. The two groups have learned different parts."
+    },
+    "guest-miro.practice.label": {
+      "bg": "Запиши хармонията на отделни писти",
+      "en": "Record the harmony on separate tracks"
+    },
+    "guest-miro.share.label": {
+      "bg": "Събери групите около един микрофон",
+      "en": "Bring both groups around one microphone"
+    },
+    "guest-miro.title": {
+      "bg": "Миро · Вторият микрофон",
+      "en": "Miro · The second microphone"
+    },
+    "guest-mutafchiev.body": {
+      "bg": "В читалището сцената е по-тясна от плана. Декорът вече е разтоварен и публиката пристига скоро.",
+      "en": "The chitalishte stage is narrower than the plan. The set has been unloaded and the audience will arrive soon."
+    },
+    "guest-mutafchiev.practice.label": {
+      "bg": "Премести действието в предната част",
+      "en": "Restage the scene downstage"
+    },
+    "guest-mutafchiev.share.label": {
+      "bg": "Разгледай залата с местния екип",
+      "en": "Walk the room with the local crew"
+    },
+    "guest-mutafchiev.title": {
+      "bg": "Христо Мутафчиев · Пътуващ спектакъл",
+      "en": "Hristo Mutafchiev · A touring performance"
+    },
+    "guest-nakov.body": {
+      "bg": "На практическа среща със Светлин Наков правите форма за записване в читалището. Тя приема пароли с емоджита, но отказва имената с „ъ“. Утре трябва да я ползват истински хора.",
+      "en": "At a hands-on session with Svetlin Nakov you build a registration form for the chitalishte. It takes emoji in passwords and rejects names with ъ. Real people are due to use it tomorrow."
+    },
+    "guest-nakov.desk.label": {
+      "bg": "Помогни на хората да се запишат на място",
+      "en": "Help people register in person"
+    },
+    "guest-nakov.regression.label": {
+      "bg": "Поправи формата и добави тест",
+      "en": "Fix the form and add a test"
+    },
+    "guest-nakov.title": {
+      "bg": "Светлин Наков и формулярът с „ъ“",
+      "en": "Svetlin Nakov and the missing ъ"
+    },
+    "guest-nasar.body": {
+      "bg": "В залата някой е записал само най-добрия резултат. Няма следа от опитите, които са го предшествали.",
+      "en": "Someone in the gym wrote down only the best lift. The work leading up to it is missing."
+    },
+    "guest-nasar.practice.label": {
+      "bg": "Следи техниката при лек опит",
+      "en": "Track technique on a light attempt"
+    },
+    "guest-nasar.share.label": {
+      "bg": "Подготви лист за първата тренировка",
+      "en": "Make a log for first-time lifters"
+    },
+    "guest-nasar.title": {
+      "bg": "Карлос Насар · Тетрадката за тренировката",
+      "en": "Karlos Nasar · The training notebook"
+    },
+    "guest-nasko-sirakov.body": {
+      "bg": "След тренировка има опашка за дузпи. Вратарят е един и няма кой да го смени.",
+      "en": "There’s a queue for penalties after practice and only one keeper to face them."
+    },
+    "guest-nasko-sirakov.practice.label": {
+      "bg": "Запиши си подхода към удара",
+      "en": "Work on a repeatable run-up"
+    },
+    "guest-nasko-sirakov.share.label": {
+      "bg": "Дай почивка на вратаря",
+      "en": "Give the keeper a break"
+    },
+    "guest-nasko-sirakov.title": {
+      "bg": "Наско Сираков · Дузпите след тренировка",
+      "en": "Nasko Sirakov · Penalties after training"
+    },
+    "guest-nayden-todorov.body": {
+      "bg": "Оркестърът има още осем минути със залата. На списъка са отбелязани четири места за повторение.",
+      "en": "The orchestra has eight minutes left in the hall and four passages marked for rehearsal."
+    },
+    "guest-nayden-todorov.practice.label": {
+      "bg": "Избери прехода с най-голям риск",
+      "en": "Work on the trickiest transition"
+    },
+    "guest-nayden-todorov.share.label": {
+      "bg": "Предай бележките на водачите на групите",
+      "en": "Give the marked parts to the section leads"
+    },
+    "guest-nayden-todorov.title": {
+      "bg": "Найден Тодоров · Последните осем минути",
+      "en": "Nayden Todorov · The last eight minutes"
+    },
+    "guest-neykova.body": {
+      "bg": "На гребната база всеки има различно темпо. На брега вече чакат за демонстрацията.",
+      "en": "At the rowing club everyone has a different rhythm. An audience is ready on the bank."
+    },
+    "guest-neykova.practice.label": {
+      "bg": "Направи една равна серия",
+      "en": "Practise one steady set"
+    },
+    "guest-neykova.share.label": {
+      "bg": "Дай на начинаещ да отброява",
+      "en": "Let a newcomer call the rhythm"
+    },
+    "guest-neykova.title": {
+      "bg": "Румяна Нейкова · Лодката тръгва заедно",
+      "en": "Rumyana Neykova · Moving the boat together"
+    },
+    "guest-orlin-goranov.body": {
+      "bg": "На музикална работилница партньорът ти влиза от другия край на сцената. Оттам не се вижда диригентът.",
+      "en": "At a music workshop your duet partner enters from the other side of the stage. They cannot see the conductor from there."
+    },
+    "guest-orlin-goranov.practice.label": {
+      "bg": "Уговори знак за влизането",
+      "en": "Agree on an entrance cue"
+    },
+    "guest-orlin-goranov.share.label": {
+      "bg": "Остави партньора да зададе темпото",
+      "en": "Let your partner set the tempo"
+    },
+    "guest-orlin-goranov.title": {
+      "bg": "Орлин Горанов · Дует след паузата",
+      "en": "Orlin Goranov · A duet after the break"
+    },
+    "guest-penev.body": {
+      "bg": "Звънецът за първото действие не работи. Актьорът зад кулисите трябва да разбере кога да влезе, без да вижда залата.",
+      "en": "The first-act bell is broken. The actor backstage needs an entry cue without a view of the house."
+    },
+    "guest-penev.practice.label": {
+      "bg": "Превърни една реплика в сигнал",
+      "en": "Use a line as the entrance cue"
+    },
+    "guest-penev.share.label": {
+      "bg": "Дай сигнала на новия помощник",
+      "en": "Hand the cue to the new assistant"
+    },
+    "guest-penev.title": {
+      "bg": "Владимир Пенев · Репетицията без звънец",
+      "en": "Vladimir Penev · Rehearsal without the bell"
+    },
+    "guest-pironkova.body": {
+      "bg": "При открита тренировка топките от едната кошница отскачат по-ниско. Това променя целия план на заниманието.",
+      "en": "At an open practice one basket of balls is bouncing low. It changes the whole session."
+    },
+    "guest-pironkova.practice.label": {
+      "bg": "Упражни удар близо до линията",
+      "en": "Practise taking the ball near the line"
+    },
+    "guest-pironkova.share.label": {
+      "bg": "Отдели равните топки за новаците",
+      "en": "Set aside the consistent balls for beginners"
+    },
+    "guest-pironkova.title": {
+      "bg": "Цветана Пиронкова · Топката с нисък отскок",
+      "en": "Tsvetana Pironkova · The low bounce"
+    },
+    "guest-poli-genova.body": {
+      "bg": "При последната репетиция липсва един беквокал. Останалите могат да покрият партията, ако си разпределят фразите.",
+      "en": "One backing singer is missing from the last rehearsal. The others can cover the part if they divide the phrases."
+    },
+    "guest-poli-genova.practice.label": {
+      "bg": "Разпиши влизанията на гласовете",
+      "en": "Map the vocal entrances"
+    },
+    "guest-poli-genova.share.label": {
+      "bg": "Дай кратка репетиция на заместника",
+      "en": "Rehearse with the stand-in"
+    },
+    "guest-poli-genova.title": {
+      "bg": "Поли Генова · Дублиращата партия",
+      "en": "Poli Genova · The backing part"
+    },
+    "guest-rachkov.body": {
+      "bg": "В телевизионна репетиция табелата за аплодисменти се вдига твърде рано. Водещият още не е стигнал края на изречението.",
+      "en": "At a TV rehearsal the applause sign goes up early. The presenter hasn’t reached the end of the sentence."
+    },
+    "guest-rachkov.practice.label": {
+      "bg": "Провери ритъма без табелата",
+      "en": "Try the timing without the sign"
+    },
+    "guest-rachkov.share.label": {
+      "bg": "Дай сигнала на човека до публиката",
+      "en": "Let the floor assistant cue the audience"
+    },
+    "guest-rachkov.title": {
+      "bg": "Димитър Рачков · Аплодисменти след знака",
+      "en": "Dimitar Rachkov · Applause after the cue"
+    },
+    "guest-radanova.body": {
+      "bg": "След демонстрацията на къса писта до борда остават хора, които никога не са пускали парапета.",
+      "en": "After a short track demo, a few visitors are still at the boards. They have never let go of the rail."
+    },
+    "guest-radanova.practice.label": {
+      "bg": "Упражни преминаването на завоя",
+      "en": "Practise the transition into the turn"
+    },
+    "guest-radanova.share.label": {
+      "bg": "Покани бавна обиколка край борда",
+      "en": "Lead a slow lap by the boards"
+    },
+    "guest-radanova.title": {
+      "bg": "Евгения Раданова · Първата обиколка на леда",
+      "en": "Evgenia Radanova · The first lap on the ice"
+    },
+    "guest-radulova.body": {
+      "bg": "На преводаческа среща единият вариант пази ритъма, а другият звучи като естествен разговор. Редакторът поиска да чуе и двата.",
+      "en": "At a translation session one version keeps the rhythm and the other sounds like natural speech. The editor wants to hear both."
+    },
+    "guest-radulova.practice.label": {
+      "bg": "Прочети реда в целия откъс",
+      "en": "Read each version in context"
+    },
+    "guest-radulova.share.label": {
+      "bg": "Отбележи защо съществуват две версии",
+      "en": "Annotate why both versions exist"
+    },
+    "guest-radulova.title": {
+      "bg": "Надежда Радулова · Два варианта на един ред",
+      "en": "Nadezhda Radulova · Two versions of one line"
+    },
+    "guest-rangelova.body": {
+      "bg": "В местното радио остава време за една песен. Листът на водещия има три версии на реда.",
+      "en": "Local radio has room for one song. The presenter’s sheet has three versions of the running order."
+    },
+    "guest-rangelova.practice.label": {
+      "bg": "Направи кратък звуков преход",
+      "en": "Prepare a short live segue"
+    },
+    "guest-rangelova.share.label": {
+      "bg": "Нека стажантът представи песента",
+      "en": "Let the trainee introduce the song"
+    },
+    "guest-rangelova.title": {
+      "bg": "Нели Рангелова · Предаване на живо",
+      "en": "Neli Rangelova · Live on air"
+    },
+    "guest-ruskov.body": {
+      "bg": "В читалището пазят тефтер с дума, която почти никой не употребява. Всяко семейство я помни с малко различен смисъл.",
+      "en": "A chitalishte notebook contains a word few people use anymore. Local families remember it slightly differently."
+    },
+    "guest-ruskov.practice.label": {
+      "bg": "Напиши изречение, което показва смисъла",
+      "en": "Write a sentence that shows the meaning"
+    },
+    "guest-ruskov.share.label": {
+      "bg": "Добави няколко обяснения към архива",
+      "en": "Record several meanings for the archive"
+    },
+    "guest-ruskov.title": {
+      "bg": "Милен Русков · Дума от стария тефтер",
+      "en": "Milen Ruskov · A word from the old notebook"
+    },
+    "guest-salimova.body": {
+      "bg": "Нургюл Салимова играе едновременно срещу няколко души. Има едно свободно табло. Дете до теб знае как се движи конят, но не е играло партия с часовник.",
+      "en": "Nurgyul Salimova is playing several opponents at once. There’s an empty board. A kid next to you knows how the knight moves and has never played with a clock."
+    },
+    "guest-salimova.invite.label": {
+      "bg": "Покажи часовника и отстъпи мястото",
+      "en": "Show them the clock and offer the seat"
+    },
+    "guest-salimova.play.label": {
+      "bg": "Седни на свободното табло",
+      "en": "Take the open board"
+    },
+    "guest-salimova.title": {
+      "bg": "Шахматен сеанс с Нургюл Салимова",
+      "en": "A chess exhibition with Nurgyul Salimova"
+    },
+    "guest-sano.body": {
+      "bg": "В актьорско упражнение виждате само човека, който слуша. Говорещият е зад камерата и не знае къде да застане.",
+      "en": "In a screen exercise you only see the listener. The speaker is off camera and unsure where to stand."
+    },
+    "guest-sano.practice.label": {
+      "bg": "Пробвай две посоки на погледа",
+      "en": "Try two eyelines"
+    },
+    "guest-sano.share.label": {
+      "bg": "Дай на партньора истинска задача",
+      "en": "Give the off-camera partner something to play"
+    },
+    "guest-sano.title": {
+      "bg": "Александър Сано · Реплика извън кадър",
+      "en": "Alexander Sano · A line off camera"
+    },
+    "guest-shopov.body": {
+      "bg": "За пробна сцена има общ план и близък план. В близкия план се вижда как чакаш репликата на партньора.",
+      "en": "A screen exercise has a wide shot and a close-up. The close-up catches you waiting for your partner’s line."
+    },
+    "guest-shopov.practice.label": {
+      "bg": "Пробвай без да предвиждаш отговора",
+      "en": "Try it without anticipating the reply"
+    },
+    "guest-shopov.share.label": {
+      "bg": "Помоли партньора да избере темпото",
+      "en": "Let your scene partner set the pace"
+    },
+    "guest-shopov.title": {
+      "bg": "Христо Шопов · Една реплика отблизо",
+      "en": "Hristo Shopov · One line in close-up"
+    },
+    "guest-silvia-katsarova.body": {
+      "bg": "В новата концертна зала ехото връща края на всяка фраза. Съседната репетиция вече е започнала.",
+      "en": "In the new concert hall the echo sends back the end of every phrase. The rehearsal next door is already underway."
+    },
+    "guest-silvia-katsarova.practice.label": {
+      "bg": "Намери по-ясно място за микрофона",
+      "en": "Find a clearer microphone position"
+    },
+    "guest-silvia-katsarova.share.label": {
+      "bg": "Покани хористите да проверят залата",
+      "en": "Ask the choir to help check the room"
+    },
+    "guest-silvia-katsarova.title": {
+      "bg": "Силвия Кацарова · Гласът в голямата зала",
+      "en": "Silvia Katsarova · A voice in the large hall"
+    },
+    "guest-solakov.body": {
+      "bg": "В галерията един етикет е почти на височината на перваза. Хората минават покрай него, защото гледат големия надпис на стената.",
+      "en": "In the gallery a label is barely higher than the skirting board. Visitors pass it while reading the big title on the wall."
+    },
+    "guest-solakov.practice.label": {
+      "bg": "Подреди малкия надпис като част от работата",
+      "en": "Make the small label part of the piece"
+    },
+    "guest-solakov.share.label": {
+      "bg": "Покани посетители да отбележат какво са видели",
+      "en": "Let visitors mark what they noticed"
+    },
+    "guest-solakov.title": {
+      "bg": "Недко Солаков · Надпис в ъгъла",
+      "en": "Nedko Solakov · A label in the corner"
+    },
+    "guest-spassov.body": {
+      "bg": "Теодосий Спасов гостува с кавала си. В програмата има три официални откривания и само един ред за музиката. Преди концерта остават няколко минути.",
+      "en": "Theodosii Spassov brings his kaval to a chitalishte. The programme lists three official openings and gives the music one line. There are a few minutes before the concert."
+    },
+    "guest-spassov.listen.label": {
+      "bg": "Остани за звуковата проба",
+      "en": "Stay for the soundcheck"
+    },
+    "guest-spassov.seats.label": {
+      "bg": "Освободи места за детската група",
+      "en": "Find seats for the children’s group"
+    },
+    "guest-spassov.title": {
+      "bg": "Теодосий Спасов в читалището",
+      "en": "Theodosii Spassov at the chitalishte"
+    },
+    "guest-stefka-kostadinova.body": {
+      "bg": "На открита тренировка летвата е сложена за общата снимка. Повечето хора още не са пробвали първия си скок.",
+      "en": "At the open practice the bar was set for the group photo. Most people haven’t tried their first jump yet."
+    },
+    "guest-stefka-kostadinova.practice.label": {
+      "bg": "Отбележи своята засилка",
+      "en": "Mark out your approach"
+    },
+    "guest-stefka-kostadinova.share.label": {
+      "bg": "Върни летвата на начална височина",
+      "en": "Reset the bar for beginners"
+    },
+    "guest-stefka-kostadinova.title": {
+      "bg": "Стефка Костадинова · Височина за всеки",
+      "en": "Stefka Kostadinova · A height for everyone"
+    },
+    "guest-stiliyan-petrov.body": {
+      "bg": "На открита тренировка двама младежи спорят кой да води отбора. Лентата е останала в съблекалнята.",
+      "en": "At an open practice two young players argue over who should lead. The armband is still in the changing room."
+    },
+    "guest-stiliyan-petrov.practice.label": {
+      "bg": "Организирай отбора за едно разиграване",
+      "en": "Organise the side for one play"
+    },
+    "guest-stiliyan-petrov.share.label": {
+      "bg": "Смени капитана на почивката",
+      "en": "Rotate the captain at half-time"
+    },
+    "guest-stiliyan-petrov.title": {
+      "bg": "Стилиян Петров · Капитанската лента",
+      "en": "Stiliyan Petrov · The captain’s armband"
+    },
+    "guest-stiliyana-nikolova.body": {
+      "bg": "На показно в малка зала таванът се оказва по-нисък, отколкото изглежда на снимката за резервация.",
+      "en": "At a small hall demonstration the ceiling turns out to be lower than it looked in the booking photo."
+    },
+    "guest-stiliyana-nikolova.practice.label": {
+      "bg": "Смени високото движение с ниско",
+      "en": "Adapt the high movement to the room"
+    },
+    "guest-stiliyana-nikolova.share.label": {
+      "bg": "Помогни на групата да разчертае място",
+      "en": "Help the group mark out safe space"
+    },
+    "guest-stiliyana-nikolova.title": {
+      "bg": "Стилияна Николова · Лентата и ниският таван",
+      "en": "Stiliyana Nikolova · Ribbon under a low ceiling"
+    },
+    "guest-stoichkov.body": {
+      "bg": "На тренировката таблото отчита всеки гол, но стената от конуси пада от вятъра. Има време за още едно упражнение.",
+      "en": "The scoreboard records every goal, but the wind keeps knocking down the practice wall. There’s time for one more drill."
+    },
+    "guest-stoichkov.practice.label": {
+      "bg": "Пробвай удар с левия крак",
+      "en": "Try the left-footed shot"
+    },
+    "guest-stoichkov.share.label": {
+      "bg": "Подреди стената за детската група",
+      "en": "Set the wall up for the children"
+    },
+    "guest-stoichkov.title": {
+      "bg": "Христо Стоичков · Свободен удар",
+      "en": "Hristo Stoichkov · The free kick"
+    },
+    "guest-stoyan-yankoulov.body": {
+      "bg": "На работилница по ударни всеки брои една и съща фраза по различен начин. По дъската има три версии.",
+      "en": "At a percussion workshop everyone counts the same phrase differently. Three versions are on the board."
+    },
+    "guest-stoyan-yankoulov.practice.label": {
+      "bg": "Изсвири фразата с ясни акценти",
+      "en": "Play the phrase with clear accents"
+    },
+    "guest-stoyan-yankoulov.share.label": {
+      "bg": "Раздели акцентите между участниците",
+      "en": "Share the accents between players"
+    },
+    "guest-stoyan-yankoulov.title": {
+      "bg": "Стоян Янкулов · Неравноделният ред",
+      "en": "Stoyan Yankoulov · An uneven beat"
+    },
+    "guest-stoyanova.body": {
+      "bg": "На вокална среща всички пеят силно при едно и също място. От последния ред обаче се чува основно съгласната.",
+      "en": "At a vocal workshop everyone sings loudly at the same moment. The back row hears mostly the consonant."
+    },
+    "guest-stoyanova.practice.label": {
+      "bg": "Провери как се чува целият ред",
+      "en": "Check how the entire line carries"
+    },
+    "guest-stoyanova.share.label": {
+      "bg": "Дай на ученик място сред слушателите",
+      "en": "Put a student in the audience to listen"
+    },
+    "guest-stoyanova.title": {
+      "bg": "Красимира Стоянова · Фразата преди завесата",
+      "en": "Krassimira Stoyanova · The phrase before the curtain"
+    },
+    "guest-stoychev.body": {
+      "bg": "На среща за маратонско плуване маршрутът изглежда ясен на хартия. От водата двете бели сгради почти не се различават.",
+      "en": "At a distance-swimming session the route is clear on paper. From the water the two white buildings look almost identical."
+    },
+    "guest-stoychev.practice.label": {
+      "bg": "Упражни ориентиране по една точка",
+      "en": "Practise sighting one landmark"
+    },
+    "guest-stoychev.share.label": {
+      "bg": "Подготви карта за наблюдателите",
+      "en": "Mark the route for the observers"
+    },
+    "guest-stoychev.title": {
+      "bg": "Петър Стойчев · Ориентир от брега",
+      "en": "Petar Stoychev · A landmark from the shore"
+    },
+    "guest-tcherkelov.body": {
+      "bg": "На галерийна среща участниците разглеждат изображения на стари банкноти. Всеки вижда числото и пропуска различен малък знак.",
+      "en": "At a gallery session visitors inspect images of old banknotes. Everyone sees the number and misses a different small mark."
+    },
+    "guest-tcherkelov.practice.label": {
+      "bg": "Увеличи един незабелязан детайл",
+      "en": "Enlarge one overlooked detail"
+    },
+    "guest-tcherkelov.share.label": {
+      "bg": "Събери разкази за старите пари",
+      "en": "Collect memories of the old money"
+    },
+    "guest-tcherkelov.title": {
+      "bg": "Хубен Черкелов · Детайл преди номинала",
+      "en": "Houben Tcherkelov · The detail before the denomination"
+    },
+    "guest-teodora-dimova.body": {
+      "bg": "На среща с читатели всеки отбелязва едно място, на което разказът трябва да забави. Никой не е избрал еднакъв ред.",
+      "en": "At a readers’ meeting everyone marks a spot where the story should slow down. Nobody picked the same line."
+    },
+    "guest-teodora-dimova.practice.label": {
+      "bg": "Прочети пасажа с една пауза",
+      "en": "Read the passage with a deliberate pause"
+    },
+    "guest-teodora-dimova.share.label": {
+      "bg": "Покани две различни четения",
+      "en": "Invite two readings of the same page"
+    },
+    "guest-teodora-dimova.title": {
+      "bg": "Теодора Димова · Четене на глас",
+      "en": "Theodora Dimova · A page read aloud"
+    },
+    "guest-teodosiev.body": {
+      "bg": "На урок по физика групата има хронометър на един телефон. Останалите могат да повторят опита, ако си разпределят задачите.",
+      "en": "At a physics lesson the group has one phone with a stopwatch. Everyone can repeat the experiment if they share the jobs."
+    },
+    "guest-teodosiev.practice.label": {
+      "bg": "Направи три измервания и ги сравни",
+      "en": "Take three readings and compare them"
+    },
+    "guest-teodosiev.share.label": {
+      "bg": "Редувай наблюдателите и измерващите",
+      "en": "Rotate observers and timekeepers"
+    },
+    "guest-teodosiev.title": {
+      "bg": "Теодосий Теодосиев · Мерене с подръчни средства",
+      "en": "Teodosii Teodosiev · Measuring with what you have"
+    },
+    "guest-tomova.body": {
+      "bg": "Графикът на турнира оставя кратък прозорец за загрявка. Следващата двойка е дошла по-рано и гледа часовника.",
+      "en": "The tournament schedule leaves a short warm-up window. The next pair has arrived early and is watching the clock."
+    },
+    "guest-tomova.practice.label": {
+      "bg": "Избери едно упражнение с цел",
+      "en": "Pick one drill with a target"
+    },
+    "guest-tomova.share.label": {
+      "bg": "Раздели корта за загрявката",
+      "en": "Share the court for warm-up"
+    },
+    "guest-tomova.title": {
+      "bg": "Виктория Томова · Корт между два мача",
+      "en": "Viktoriya Tomova · A court between matches"
+    },
+    "guest-topalov.body": {
+      "bg": "В шахматния клуб показват трудна позиция. Кафето е готово, но часовникът още върви.",
+      "en": "The chess club has a difficult position on the board. The coffee is ready and the clock is still running."
+    },
+    "guest-topalov.practice.label": {
+      "bg": "Запиши вариант, преди да местиш",
+      "en": "Write down a line before moving"
+    },
+    "guest-topalov.share.label": {
+      "bg": "Дай на новите играчи избор между два хода",
+      "en": "Give newcomers two moves to compare"
+    },
+    "guest-topalov.title": {
+      "bg": "Веселин Топалов · Ход преди паузата",
+      "en": "Veselin Topalov · A move before the break"
+    },
+    "guest-tsanev.body": {
+      "bg": "На драматургично четене двама герои спорят дълго. В края и двамата искат едно и също място на масата.",
+      "en": "At a play reading two characters argue for a long time. Both ultimately want the same seat at the table."
+    },
+    "guest-tsanev.practice.label": {
+      "bg": "Остави две реплики и един жест",
+      "en": "Keep two lines and a gesture"
+    },
+    "guest-tsanev.share.label": {
+      "bg": "Нека актьорите разменят позициите",
+      "en": "Have the actors exchange places"
+    },
+    "guest-tsanev.title": {
+      "bg": "Стефан Цанев · Спор в две реплики",
+      "en": "Stefan Tsanev · An argument in two lines"
+    },
+    "guest-tsvetan-sokolov.body": {
+      "bg": "Топката идва все със същата височина. Половината група скача при подаването, а другата чак след удара.",
+      "en": "The set comes in at the same height each time. Half the group jumps at the set and the other half after the hit."
+    },
+    "guest-tsvetan-sokolov.practice.label": {
+      "bg": "Упражни момента на отскока",
+      "en": "Work on when to jump"
+    },
+    "guest-tsvetan-sokolov.share.label": {
+      "bg": "Покажи движението отстрани",
+      "en": "Demonstrate the timing from the side"
+    },
+    "guest-tsvetan-sokolov.title": {
+      "bg": "Цветан Соколов · Блокадата и паузата",
+      "en": "Tsvetan Sokolov · The block and the pause"
+    },
+    "guest-ushev.body": {
+      "bg": "На работилница с Теодор Ушев задачата е десет секунди анимация. Имате хартия, лампа и принтер, който иска да го изключите и включите. За принтера няма време.",
+      "en": "At a workshop with Theodore Ushev the assignment is ten seconds of animation. You have paper, a lamp, and a printer that wants a restart. There’s no time for the printer."
+    },
+    "guest-ushev.cutout.label": {
+      "bg": "Направи кадрите с изрезки",
+      "en": "Make the frames with paper cutouts"
+    },
+    "guest-ushev.sound.label": {
+      "bg": "Запиши звука на стаята",
+      "en": "Record the sound of the room"
+    },
+    "guest-ushev.title": {
+      "bg": "Десет секунди с Теодор Ушев",
+      "en": "Ten seconds with Theodore Ushev"
+    },
+    "guest-uti.body": {
+      "bg": "На обща трапеза общината е преброила поканите. Хората на площада са довели и съседите си.",
+      "en": "At a public meal the council counted invitations. People in the square brought their neighbours too."
+    },
+    "guest-uti.practice.label": {
+      "bg": "Преизчисли порциите и раздели опашката",
+      "en": "Recount the portions and split the queue"
+    },
+    "guest-uti.share.label": {
+      "bg": "Дай на доброволците ясен ред за сервиране",
+      "en": "Set a serving order for volunteers"
+    },
+    "guest-uti.title": {
+      "bg": "Ути Бъчваров · Тенджера за цялата улица",
+      "en": "Uti Bachvarov · A pot for the whole street"
+    },
+    "guest-valchanov.body": {
+      "bg": "В ученическия филм монтажът прескача точно когато героят трябва да реши дали да остане. Снимачният ден вече е приключил.",
+      "en": "The student film cuts away just as its character decides whether to stay. The shoot has wrapped."
+    },
+    "guest-valchanov.practice.label": {
+      "bg": "Дай място на погледа в монтажа",
+      "en": "Hold on the reaction in the edit"
+    },
+    "guest-valchanov.share.label": {
+      "bg": "Пусни двете версии на учениците",
+      "en": "Screen both edits for the students"
+    },
+    "guest-valchanov.title": {
+      "bg": "Петър Вълчанов · Изгубената секунда",
+      "en": "Petar Valchanov · The missing second"
+    },
+    "guest-valev.body": {
+      "bg": "Репетираш сцена на улица. Доставчикът на съседния магазин има свой график, който никой не е сложил в снимачния план.",
+      "en": "You’re rehearsing a street scene. The shop next door has a delivery schedule nobody put on the call sheet."
+    },
+    "guest-valev.practice.label": {
+      "bg": "Включи шума в пробния дубъл",
+      "en": "Use the street sound in the practice take"
+    },
+    "guest-valev.share.label": {
+      "bg": "Уговори прозорец с хората от магазина",
+      "en": "Agree on a filming window with the shop"
+    },
+    "guest-valev.title": {
+      "bg": "Мариан Вълев · Улица в един дубъл",
+      "en": "Marian Valev · A street in one take"
+    },
+    "guest-vasil-naydenov.body": {
+      "bg": "На репетиция концертният роял иска настройка, а залата вече е отворена за публика.",
+      "en": "At rehearsal the grand piano needs tuning and the hall doors are already open."
+    },
+    "guest-vasil-naydenov.practice.label": {
+      "bg": "Пробвай акустично начало",
+      "en": "Try an acoustic opening"
+    },
+    "guest-vasil-naydenov.share.label": {
+      "bg": "Обясни закъснението на публиката",
+      "en": "Explain the delay to the audience"
+    },
+    "guest-vasil-naydenov.title": {
+      "bg": "Васил Найденов · Един роял, два плана",
+      "en": "Vasil Naydenov · One piano, two plans"
+    },
+    "guest-vergov.body": {
+      "bg": "При четене на пиеса всичко прозвучава убедително отпред. На последния ред младежите спират да следят сцената.",
+      "en": "The script reading works up front, while the teenagers in the last row have stopped following it."
+    },
+    "guest-vergov.practice.label": {
+      "bg": "Провери къде се губи репликата",
+      "en": "Find where the line stops carrying"
+    },
+    "guest-vergov.share.label": {
+      "bg": "Остави учениците да изберат откъса",
+      "en": "Let the students choose the next extract"
+    },
+    "guest-vergov.title": {
+      "bg": "Юлиан Вергов · Глас от последния ред",
+      "en": "Julian Vergov · A voice from the back row"
+    },
+    "guest-victoria.body": {
+      "bg": "На авторска работилница участниците носят лични текстове. Един добър образ може да се пее, без да се разказва чий е споменът.",
+      "en": "At a songwriting workshop people bring personal writing. A strong image can make it into a song without identifying whose memory it was."
+    },
+    "guest-victoria.practice.label": {
+      "bg": "Запази образа и промени подробностите",
+      "en": "Keep the image and change the details"
+    },
+    "guest-victoria.share.label": {
+      "bg": "Дай избор кои редове да прозвучат",
+      "en": "Let each writer choose what can be sung"
+    },
+    "guest-victoria.title": {
+      "bg": "VICTORIA · Дневник като песен",
+      "en": "VICTORIA · A journal entry as a song"
+    },
+    "guest-viktor-angelov.body": {
+      "bg": "На демонстрация за работа в кухнята листът за две маси пристига сгънат. Сервитьорът чака и двете поръчки.",
+      "en": "At a kitchen demo the ticket for two tables arrives folded. The server is waiting for both orders."
+    },
+    "guest-viktor-angelov.practice.label": {
+      "bg": "Подреди стъпките по време за приготвяне",
+      "en": "Sequence the prep by cooking time"
+    },
+    "guest-viktor-angelov.share.label": {
+      "bg": "Раздели листа между две работни места",
+      "en": "Split the ticket between stations"
+    },
+    "guest-viktor-angelov.title": {
+      "bg": "Виктор Ангелов · Двете поръчки на един лист",
+      "en": "Viktor Angelov · Two orders on one ticket"
+    },
+    "guest-vladimir-nikolov.body": {
+      "bg": "Мрежата е опъната за възрастни. Детската група след вас е пристигнала с един час по-рано.",
+      "en": "The net is set for adults. The children’s group after you arrived an hour early."
+    },
+    "guest-vladimir-nikolov.practice.label": {
+      "bg": "Упражни атака при високо подаване",
+      "en": "Practise hitting off a high set"
+    },
+    "guest-vladimir-nikolov.share.label": {
+      "bg": "Смъкни мрежата за детска серия",
+      "en": "Lower the net for a children’s set"
+    },
+    "guest-vladimir-nikolov.title": {
+      "bg": "Владимир Николов · Два отбора и една мрежа",
+      "en": "Vladimir Nikolov · Two teams and one net"
+    },
+    "guest-yana-marinova.body": {
+      "bg": "За снимачна работилница учениците са освободили салона. Камерите са готови, а звънецът за междучасие е след пет минути.",
+      "en": "The students have cleared a school hall for a filming workshop. The cameras are ready and the break bell is five minutes away."
+    },
+    "guest-yana-marinova.practice.label": {
+      "bg": "Направи кратък дубъл с движение",
+      "en": "Film a short take with movement"
+    },
+    "guest-yana-marinova.share.label": {
+      "bg": "Нека учениците снимат репетицията",
+      "en": "Let the students film the rehearsal"
+    },
+    "guest-yana-marinova.title": {
+      "bg": "Яна Маринова · Сцена в училищен салон",
+      "en": "Yana Marinova · A scene in the school hall"
+    },
+    "guest-yoncheva.body": {
+      "bg": "На публична репетиция част от публиката губи историята, щом изпълнението премине на друг език.",
+      "en": "At an open rehearsal some listeners lose the story when the performance switches languages."
+    },
+    "guest-yoncheva.practice.label": {
+      "bg": "Напиши кратко резюме за програмата",
+      "en": "Write a short synopsis for the programme"
+    },
+    "guest-yoncheva.share.label": {
+      "bg": "Помоли учениците да разкажат сцената",
+      "en": "Invite students to retell the scene"
+    },
+    "guest-yoncheva.title": {
+      "bg": "Соня Йончева · Думи в голямата зала",
+      "en": "Sonya Yoncheva · Words in the opera house"
+    },
+    "guest-yordanka-hristova.body": {
+      "bg": "На музикална вечер има гости, които не говорят български. Програмата е преведена, но представянето на сцената не е подготвено.",
+      "en": "Several guests at a music night don’t speak Bulgarian. The programme is translated, and the stage introduction still needs work."
+    },
+    "guest-yordanka-hristova.practice.label": {
+      "bg": "Напиши кратко двуезично представяне",
+      "en": "Write a short bilingual introduction"
+    },
+    "guest-yordanka-hristova.share.label": {
+      "bg": "Дай думата на двуезичен доброволец",
+      "en": "Invite a bilingual volunteer to introduce it"
+    },
+    "guest-yordanka-hristova.title": {
+      "bg": "Йорданка Христова · Една песен, две публики",
+      "en": "Yordanka Hristova · One song, two audiences"
+    },
+    "guest-yovchev.body": {
+      "bg": "В залата има една двойка халки и шестима души, дошли за демонстрация. Само двама са пробвали досега.",
+      "en": "There is one set of rings for six visitors. Only two have used them before."
+    },
+    "guest-yovchev.practice.label": {
+      "bg": "Упражни простата опора",
+      "en": "Practise a basic hold"
+    },
+    "guest-yovchev.share.label": {
+      "bg": "Подреди кратки опити с помощник",
+      "en": "Arrange short, assisted turns"
+    },
+    "guest-yovchev.title": {
+      "bg": "Йордан Йовчев · Първи опит на халките",
+      "en": "Yordan Yovchev · A first try on the rings"
+    },
+    "guest-zvezdev.body": {
+      "bg": "На местно кулинарно събитие с Иван Звездев ви дават рецепта за баница. В графата за количеството пише „колкото поеме“. В счетоводството това не е мерна единица.",
+      "en": "At a local cooking event with Ivan Zvezdev, your team gets a banitsa recipe. The quantity reads ‘as much as it takes.’ The accounts department has no column for that."
+    },
+    "guest-zvezdev.demo.label": {
+      "bg": "Остави публиката да пробва",
+      "en": "Let the audience try it by eye"
+    },
+    "guest-zvezdev.recipe.label": {
+      "bg": "Направи рецепта за цялата смяна",
+      "en": "Write a recipe the whole shift can use"
+    },
+    "guest-zvezdev.title": {
+      "bg": "Иван Звездев и баницата „на око“",
+      "en": "Ivan Zvezdev and a banitsa by eye"
+    },
+    "life-adult-staircase.ask.label": {
+      "bg": "Поговори със съседите",
+      "en": "Talk to the neighbours"
+    },
+    "life-adult-staircase.body": {
+      "bg": "Някой е оставил бележка за разхлабения парапет. Съседите започват да се подписват под нея. Един добавя предложение за събота сутрин.",
+      "en": "Someone left a note about a loose handrail. Neighbours start signing it and one adds a suggestion for Saturday morning."
+    },
+    "life-adult-staircase.join.label": {
+      "bg": "Помогни с организацията",
+      "en": "Help organize"
+    },
+    "life-adult-staircase.title": {
+      "bg": "Бележка във входа",
+      "en": "A note in the entrance"
+    },
+    "life-class-notebook.ask.label": {
+      "bg": "Попитай за рисунката",
+      "en": "Ask about the drawing"
+    },
+    "life-class-notebook.body": {
+      "bg": "Съученик е взел твоята тетрадка по погрешка. В неговата има рисунки в полетата, а прекъснатата рисунка изглежда като недовършена история.",
+      "en": "A classmate took your notebook by mistake. Their notebook has drawings in the margins, and the unfinished one looks like the start of a story."
+    },
+    "life-class-notebook.return.label": {
+      "bg": "Остави бележка",
+      "en": "Leave a note"
+    },
+    "life-class-notebook.title": {
+      "bg": "Две еднакви тетрадки",
+      "en": "Two identical notebooks"
+    },
+    "life-rain-stand.body": {
+      "bg": "Разпънахте щанд за размяна на играчки, но над улицата се събраха облаци. Един вход има сухо стъпало, друг е по-широк.",
+      "en": "You set up a toy swap stall, then clouds gathered above the street. One doorway has a dry step and another has more room."
+    },
+    "life-rain-stand.move.label": {
+      "bg": "Преместете щанда",
+      "en": "Move the stall"
+    },
+    "life-rain-stand.reschedule.label": {
+      "bg": "Уговорете нов ден",
+      "en": "Set another day"
+    },
+    "life-rain-stand.title": {
+      "bg": "Дъжд над импровизирания щанд",
+      "en": "Rain over the makeshift stall"
+    },
+    "life-teen-field-photo.body": {
+      "bg": "За малка изложба ти дават един лист. Можеш да снимаш позната улица през деня или да изчакаш хората да се приберат.",
+      "en": "For a small exhibition you get one page. You can photograph a familiar street by day or wait for people to come home."
+    },
+    "life-teen-field-photo.day.label": {
+      "bg": "Снимай следобед",
+      "en": "Take a photograph in the afternoon"
+    },
+    "life-teen-field-photo.evening.label": {
+      "bg": "Изчакай вечерта",
+      "en": "Wait until evening"
+    },
+    "life-teen-field-photo.title": {
+      "bg": "Снимка от друг ъгъл",
+      "en": "A photograph from another angle"
+    },
+    "life-teen-plans.body": {
+      "bg": "В събота има и среща с приятели, и занимание, за което чакаш отдавна. Двата часа са един след друг, с цял град между тях.",
+      "en": "On Saturday there’s a meet-up with friends and a session you’ve been waiting for. The two times are back to back, with a whole town between them."
+    },
+    "life-teen-plans.choose-one.label": {
+      "bg": "Избери едното",
+      "en": "Pick one"
+    },
+    "life-teen-plans.coordinate.label": {
+      "bg": "Предложи обща среща",
+      "en": "Suggest meeting together"
+    },
+    "life-teen-plans.title": {
+      "bg": "Две уговорки за събота",
+      "en": "Two plans for Saturday"
+    }
+  }
+}

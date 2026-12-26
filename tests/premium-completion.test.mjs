@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { advance, advanceToNextEvent, decodeSave, doPremiumAction, encodeSave, newLife, startCareerLife } from "../src/engine.ts";
+import { advance, decodeSave, doPremiumAction, encodeSave, newLife, startCareerLife } from "../src/engine.ts";
 import { agendaExpiries, orderAgenda } from "../src/premiumAgenda.ts";
 import { familyOriginEvents, validateEventCatalog } from "../src/premiumEventCatalog.ts";
 import { premiumAgenda } from "../src/premiumGameplay.ts";
@@ -46,7 +46,9 @@ test("adult VIP studio branches open in the same life, resolve once, and reprodu
   for (let years = 0; years < 4; years++) life = advance(life);
   assert.equal(life.age, 19);
   assert.ok(premiumAgenda(life).some(event => event.id === "vip.studio.first-order"));
-  life = advanceToNextEvent(life);
+  life = advance(life);
+  assert.equal(life.age, 20);
+  life = advance(life);
   assert.equal(life.age, 21);
   const first = doPremiumAction(life, "vip", "vip.studio.first-order.accept", own);
   const other = doPremiumAction(life, "vip", "vip.studio.first-order.decline", own);

@@ -2,8 +2,10 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CONTENT_ENGINE_VERSION, MAX_PACK_BYTES, MAX_PACK_EVENTS, contentId, parseContentPack, validRemoteEvent } from '../src/content/schema.ts';
+import { MAX_PACK_BYTES, MAX_PACK_EVENTS, contentId, parseContentPack, validRemoteEvent } from '../src/content/schema.ts';
 import { MAX_MANIFEST_BYTES, parseContentManifest } from '../src/content/manifest.ts';
+import { MAX_HISTORY_BYTES, parseHistoryCatalogue } from '../src/content/historySchema.ts';
+import { MAX_MODULE_BYTES, parseModuleBundle, parseModuleFile } from '../src/content/moduleSchema.ts';
 
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const MAX_SOURCE_BYTES = 4 * 1024 * 1024;
@@ -131,7 +133,64 @@ function lexicalWarningIndex() {
   return { add, report: () => ({ method: 'topic-scoped bounded lexical Jaccard candidates; no semantic model', comparisons, indexedEvents, unindexedEvents, skippedFullBuckets: skippedBuckets, warnings }) };
 }
 
-export async function buildContentCatalog({ sourceDir = join(REPO_ROOT, 'content/catalog'), outputDir = join(REPO_ROOT, 'content-dist'), controlFile = join(REPO_ROOT, 'content/control.json'), write = true } = {}) {
+const defaultSourceDir = join(REPO_ROOT, 'content/catalog');
+
+async function buildModules(modulesDir, outputDir, write) {
+  if (!modulesDir) return;
+  let sources;
+  try { sources = await sourceFiles(modulesDir); }
+  catch (failure) {
+    if (failure.code === 'ENOENT' && failure.path === modulesDir) return;
+    throw failure;
+  }
+  const files = [];
+  for (const file of sources) {
+    if ((await stat(file)).size > MAX_SOURCE_BYTES) error(file, 'module source exceeds its size limit');
+    let value;
+    try { value = JSON.parse(await readFile(file, 'utf8')); }
+    catch { error(file, 'invalid module JSON'); }
+    const parsed = parseModuleFile(value);
+    if (!parsed || parsed.id !== basename(file, '.json')) error(file, 'invalid module data or mismatched file name and ID');
+    files.push(parsed);
+  }
+  if (!files.length) return;
+  const bundle = parseModuleBundle({ schemaVersion: 1, files });
+  const raw = json(bundle), bytes = Buffer.byteLength(raw);
+  if (!bundle || bytes > MAX_MODULE_BYTES) throw new Error('Invalid, duplicate or oversized module catalogues');
+  return buildJsonAsset('modules', raw, bytes, outputDir, write);
+}
+
+async function buildJsonAsset(directory, raw, bytes, outputDir, write) {
+  const sha256 = hash(raw), path = `${directory}/${sha256}.json`;
+  if (write) {
+    await mkdir(join(outputDir, directory), { recursive: true });
+    await writeFile(join(outputDir, path), raw);
+  }
+  return { path, sha256, bytes };
+}
+
+async function buildHistory(file, outputDir, write) {
+  if (!file) return;
+  let raw;
+  try { raw = await readFile(file, 'utf8'); }
+  catch (failure) {
+    if (failure.code === 'ENOENT') return;
+    throw failure;
+  }
+  if (Buffer.byteLength(raw) > MAX_HISTORY_BYTES) error(file, 'history source exceeds its size limit');
+  let value;
+  try { value = JSON.parse(raw); }
+  catch { error(file, 'invalid history JSON'); }
+  const parsed = parseHistoryCatalogue(value);
+  if (!parsed) error(file, 'invalid history catalogue');
+  const output = json(parsed);
+  return buildJsonAsset('history', output, Buffer.byteLength(output), outputDir, write);
+}
+
+export async function buildContentCatalog({ sourceDir = defaultSourceDir, outputDir = join(REPO_ROOT, 'content-dist'),
+  controlFile = join(REPO_ROOT, 'content/control.json'), modulesDir = sourceDir === defaultSourceDir ? join(REPO_ROOT, 'content/modules') : undefined,
+  historyFile = sourceDir === defaultSourceDir ? join(REPO_ROOT, 'content/bg-history.json') : undefined,
+  write = true } = {}) {
   const control = validateControl(JSON.parse(await readFile(controlFile, 'utf8')));
   const files = await sourceFiles(sourceDir);
   if (!files.length) throw new Error('No content source files');
@@ -139,7 +198,8 @@ export async function buildContentCatalog({ sourceDir = join(REPO_ROOT, 'content
   const counts = { events: 0, families: 0, topics: 0, bodyVariants: 0, fragmentAlternatives: 0, choices: 0, followUps: 0, bilingualTextUnits: 0, theoreticalRenderedBodies: '0' };
   const topics = new Set(), descriptors = [], lexical = lexicalWarningIndex();
   let theoretical = 0n, sourceBytes = 0, largestSnapshotEstimate = 0;
-  const manifestBase = { schemaVersion: 1, catalogVersion: control.catalogVersion, minEngineVersion: CONTENT_ENGINE_VERSION, enabled: control.enabled,
+  let minEngineVersion = 1;
+  const manifestBase = { schemaVersion: 1, catalogVersion: control.catalogVersion, enabled: control.enabled,
     disabledEventIds: control.disabledEventIds, disabledFamilies: control.disabledFamilies };
   if (write) await mkdir(join(outputDir, 'packs'), { recursive: true });
   for (const file of files) {
@@ -149,6 +209,7 @@ export async function buildContentCatalog({ sourceDir = join(REPO_ROOT, 'content
     const events = await readSourceEvents(file);
     sourceBytes += (await stat(file)).size;
     for (const event of events) {
+      minEngineVersion = Math.max(minEngineVersion, event.conditions?.module ? 3 : event.conditions?.workTracks ? 2 : 1);
       if (ids.has(event.id)) error(label, `duplicate event ID across sources: ${event.id}`);
       ids.add(event.id); topics.add(event.topic);
       families.set(event.family, [...(families.get(event.family) ?? []), event.id]);
@@ -192,12 +253,13 @@ export async function buildContentCatalog({ sourceDir = join(REPO_ROOT, 'content
     if (write) await writeFile(join(outputDir, path), raw);
   }
   counts.families = families.size; counts.topics = topics.size; counts.theoreticalRenderedBodies = theoretical.toString();
-  const manifest = { ...manifestBase, packs: descriptors, counts };
+  const [modules, history] = await Promise.all([buildModules(modulesDir, outputDir, write), buildHistory(historyFile, outputDir, write)]);
+  const manifest = { ...manifestBase, minEngineVersion, packs: descriptors, counts, ...(modules && { modules }), ...(history && { history }) };
   const manifestRaw = json(manifest);
   if (!parseContentManifest(manifest) || Buffer.byteLength(manifestRaw) > MAX_MANIFEST_BYTES) throw new Error('Generated manifest exceeds protocol limits');
   // Retired IDs may remain disabled after their source is removed; keep them, but report potential typos.
   const report = { counts, sourceFiles: files.length, sourceBytes, publishedBytes: descriptors.reduce((n, descriptor) => n + descriptor.bytes, 0), manifestBytes: Buffer.byteLength(manifestRaw), packCount: descriptors.length,
-    largestPackBytes: Math.max(...descriptors.map(pack => pack.bytes)), largestSnapshotEstimate,
+    largestPackBytes: Math.max(...descriptors.map(pack => pack.bytes)), largestSnapshotEstimate, ...(modules && { moduleBytes: modules.bytes }), ...(history && { historyBytes: history.bytes }),
     repeatedFamilies: [...families].filter(([, values]) => values.length > 1).map(([family, eventIds]) => ({ family, eventIds })),
     unknownDisabledIds: control.disabledEventIds.filter(id => !ids.has(id)), unknownDisabledFamilies: control.disabledFamilies.filter(id => !families.has(id)),
     lexicalReview: lexical.report(), limits: { eventsPerPack: MAX_PACK_EVENTS, packBytes: MAX_PACK_BYTES, manifestBytes: MAX_MANIFEST_BYTES, sourceFileBytes: MAX_SOURCE_BYTES, runtimeActivePacks: 8 },

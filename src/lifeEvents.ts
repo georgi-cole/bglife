@@ -78,11 +78,11 @@ export function birthEntry(s: GameState): Memory {
     const siblings = s.birthFamily.relatives.filter(relative => relative.role === "sibling");
     if (siblings.length === 1) {
       const brother = siblings[0].gender === "male";
-      text.bg += brother ? " Имаш по-голям брат." : " Имаш по-голяма сестра.";
+      text.bg += brother ? " Имам по-голям брат." : " Имам по-голяма сестра.";
       text.en += brother ? " I have an older brother." : " I have an older sister.";
     } else if (siblings.length > 1) {
-      text.bg += " В семейството вече има " + siblings.length + " по-големи деца.";
-      text.en += " There are already " + siblings.length + " older children in my family.";
+      text.bg += " В семейството ми вече има " + siblings.length + " по-големи деца.";
+      text.en += " I have " + siblings.length + " older siblings.";
     }
     if (s.profile?.wealthy) {
       text.bg += " На мое име е оставено наследство.";
@@ -129,18 +129,33 @@ export function yearlyMoment(s: GameState, cityEntry?: Memory | null): Memory | 
       text:t("През септември те посрещнаха в " + school.name.bg + ".", "In September, " + school.name.en + " welcomed you into first grade.") });
   }
   const milestone = milestones[s.age];
-  if (milestone && (s.age !== 27 || s.storyRoute) && (!s.path || s.age !== 14)) return entry(s, milestone);
+  if (milestone && (s.age !== 27 || s.storyRoute) && (!s.path || (s.age !== 7 && s.age !== 14))) return entry(s, milestone);
   const local = cityEntry === undefined ? cityMoment(s) : cityEntry;
   if (local) return local;
 
   const roll = lifeDraw(s.seed, s.age, 0x6c8e9cf5);
   if (s.age < 3 || roll >= (s.age < 16 ? 0.46 : 0.23)) return null;
   if (s.age < 16) {
-    const pool = s.age >= 7 ? schoolYears : childhood;
+    const attendingSchool = s.age >= 7 && (!s.path || (s.path.school.enrolled && s.path.school.grade !== null && !s.path.school.left));
+    const pool = attendingSchool ? schoolYears : childhood;
     return entry(s, pool[Math.floor(lifeDraw(s.seed, s.age, 0x72b5fac1) * pool.length)]);
   }
   if (s.age <= 26 && s.sceneId) return null;
   const { landmark } = cities[s.city];
+  if (s.progressionFrom !== undefined) {
+    const stage = s.age < 30 ? "explore" : s.age < 60 ? "return" : "memory";
+    const id = "local-walk-" + stage;
+    if (s.history.some(event => event.id === id && event.city === s.city)) return null;
+    const text = stage === "explore"
+      ? t(`Отбих се до ${landmark.bg} и намерих маршрут, по който бих завел приятел.`,
+        `I stopped by ${landmark.en} and found a route I’d take a friend along.`)
+      : stage === "return"
+        ? t(`Върнах се до ${landmark.bg}. Забелязах колко различно изглежда мястото, когато имам цял свободен следобед.`,
+          `I went back to ${landmark.en}. It looked different with a whole afternoon to myself.`)
+        : t(`До ${landmark.bg} срещнах човек, който ме попита как е изглеждал градът, когато бях млад.`,
+          `Near ${landmark.en}, someone asked me what the town was like when I was young.`);
+    return entry(s, { id, title: t("Свободен ден в града", "A day in town"), text });
+  }
   const moment = s.age >= 80
     ? {
       id: "old-photographs", title: t("Старите снимки", "Old photographs"),

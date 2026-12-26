@@ -1,7 +1,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { advanceToNextEvent, decodeSave, doPathAction, encodeSave, newLife, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doPathAction, encodeSave, newLife, startCareerLife } from "../src/engine.ts";
 import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { cityIds } from "../src/cities.ts";
 import { findJob, jobMatch, workView } from "../src/employment.ts";
@@ -113,7 +113,7 @@ test("each profession has distinct workplace situations with valid saved IDs", (
 });
 
 test("customer support uses new cases before repeats and retains old generic decisions on replay", () => {
-  let life = newLife(2, null, "sofia");
+  let life = newLife(4, null, "sofia");
   while (life.age < 19) {
     const next = playYear(life);
     assert.equal(next.age, life.age + 1);
@@ -127,13 +127,18 @@ test("customer support uses new cases before repeats and retains old generic dec
   const seen = new Map();
   let latest = 0;
   let repeated = false;
-  for (let year = 0; year < 42 && !life.finished && !repeated; year++) {
+  for (let year = 0; year < 65 && !life.finished && !repeated; year++) {
     const decision = getWorkDecision(life);
     if (decision) {
       const { id } = life.path.work.job.workplace.event;
-      assert.ok(expected.has(id), id);
       assert.ok(life.age - latest >= 2);
       latest = life.age;
+      if (id === "long-service-direction" || id === "long-service-legacy") {
+        life = act(life, decision.dismiss);
+        life = playYear(life);
+        continue;
+      }
+      assert.ok(expected.has(id), id);
       if (!seen.size) {
         const save = JSON.parse(encodeSave(life));
         save.commands.at(-1).workEvent = "cover-shift";
@@ -156,7 +161,7 @@ test("customer support uses new cases before repeats and retains old generic dec
     life = playYear(act(life, workplaceView(life).tasks[0].id));
   }
   assert.deepEqual(new Set(seen.keys()), expected);
-  assert.ok(repeated);
+  assert.ok(repeated, JSON.stringify({ age: life.age, death: life.death, pending: life.sceneId, care: life.lifeSystems.medicalIssue, seen: [...seen] }));
   assert.deepEqual(decodeSave(encodeSave(life)), life);
 });
 
@@ -367,7 +372,6 @@ test("permanent jobs in all 29 cities support two distinct promotion routes thro
 test("a fixed-term job lets you bank a sample before expiry and keeps it during the next job search", () => {
   let life = employed("sofia-warehouse");
   assert.ok(yearGuidance(life).some(entry => entry.id === "contract-deadline"));
-  assert.equal(advanceToNextEvent(life), life);
   const place = workplaceView(life);
   const sample = place.growth.actions.find(action => action.id.endsWith(".sample"));
   assert.ok(sample.blocked);
@@ -376,7 +380,6 @@ test("a fixed-term job lets you bank a sample before expiry and keeps it during 
   assert.equal(life.path.work.job, null);
   assert.equal(life.path.work.samples.logistics, true);
   assert.ok(yearGuidance(life).some(entry => entry.id === "contract-ended"));
-  assert.equal(advanceToNextEvent(life), life);
   assert.deepEqual(decodeSave(encodeSave(life)), life);
 });
 

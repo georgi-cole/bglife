@@ -1,11 +1,13 @@
-import { currentCaregiver, relativeLabel, relativesOf, type KinRole, type Relative } from "./birthFamily.ts";
+import { currentCaregiver, getRelative, isKin, relativeLabel, relativesOf, type KinRole, type Relative } from "./birthFamily.ts";
 import { familyConnection } from "./contactLives.ts";
 import type { GameState, PersonId } from "./engine.ts";
+import { inheritanceRelation } from "./inheritance.ts";
 import type { Death } from "./mortality.ts";
-import { isKnownPerson, personAge, personName, personRelationship, type PeopleId } from "./peopleIdentity.ts";
+import { isChild, isKnownPerson, isMatchId, personAge, personName, personRelationship, type PeopleId } from "./peopleIdentity.ts";
 import { relationshipDuration } from "./relationships.ts";
 import { personProfiles } from "./story.ts";
 import type { Language } from "./sessionCodec.ts";
+import { isTurned } from "./premiumVampire.ts";
 
 type Partner = NonNullable<GameState["lifeSystems"]["family"]["partner"]>;
 
@@ -36,7 +38,7 @@ export function getPeople(s: GameState, l: Language): Group[] {
     };
   }
   function knownPartner(id: Partner, status: string): Person {
-    const profile = id==="appMatch" || id==="serviceMatch" ? null : contact(id);
+    const profile = id==="appMatch" || id==="serviceMatch" || isMatchId(id) ? null : contact(id);
     return {...profile,id,name:personName(s,id)[l],status,portraitAge:personAge(s,id)??0,score:undefined};
   }
 
@@ -53,10 +55,13 @@ export function getPeople(s: GameState, l: Language): Group[] {
     { title: t("Други познати","Other people"), roles: ["contact-partner","contact-child"] },
   ];
   const caregiver = currentCaregiver(s)?.id;
+  function relativeStatus(relative: Relative): string {
+    const connection = relative.role === "contact-partner" || relative.role === "contact-child"
+      ? familyConnection(s, relative) : undefined;
+    return (connection ?? relativeLabel(relative))[l];
+  }
   function relativeCard(relative: Relative): Person {
-    const connection = familyConnection(s, relative);
-    let status = relative.role === "contact-partner" || relative.role === "contact-child"
-      ? connection?.[l] ?? relativeLabel(relative)[l] : relativeLabel(relative)[l];
+    let status = relativeStatus(relative);
     if (s.age < 18 && relative.id === caregiver) status += " · " + t("Грижи се за теб","Your caregiver");
     else if (s.age < 18 && relative.household) status += " · " + t("У дома","At home");
     return { id: relative.id, name: relative.name[l], status, portraitAge: personAge(s,relative.id) ?? 0,
@@ -80,11 +85,18 @@ export function getPeople(s: GameState, l: Language): Group[] {
     {title:t("Наставници","Mentors"),people:[contact("mentor")]},
     {title:t("Бивши партньори","Former partners"),people:former.map(({id,endedAt})=>
       knownPartner(id,t("Разделихте се на "+endedAt+" г.","Relationship ended at age "+endedAt)))},
-  ].map(group => ({ ...group, people: group.people.filter(person => isKnownPerson(s,person.id) && !s.deceased[person.id]) }));
+  ].map(group => ({ ...group, people: group.people.filter(person => isKnownPerson(s,person.id) && !s.deceased[person.id])
+    .map(person => isTurned(s.premium?.vampire, person.id) ? {
+      ...person, status: person.status + " · " + t("Нощен сродник", "Night kin"),
+    } : person) }));
   const remembered: Person[] = [];
   for (const [id, death] of Object.entries(s.deceased) as [PeopleId,Death][]) {
+    const relative = isKin(id) ? getRelative(s, id) : undefined;
+    const relation = relative ? relativeStatus(relative)
+      : isChild(id) || id === partner ? inheritanceRelation(s, id)[l]
+      : id === "rumi" || id === "niki" ? personProfiles[id].role[l] : undefined;
     remembered.push({ id, death, name: personName(s,id)[l], portraitAge: death.age,
-      status: t("Почина на " + death.age + " г.", "Died at age " + death.age) });
+      status: [relation, t("Почина на " + death.age + " г.", "Died at age " + death.age)].filter(Boolean).join(" · ") });
   }
   return [...groups, { title: t("В памет", "In memory"), people: remembered }];
 }

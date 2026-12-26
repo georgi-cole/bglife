@@ -39,7 +39,7 @@ function memoryStore(initial = null) {
   };
 }
 
-function setup(fixtures, initial = null) {
+function setup(fixtures, initial = null, activateModules) {
   const store = memoryStore(initial);
   const state = { manifest: manifest(fixtures), text: new Map(fixtures.map(row => [row.descriptor.path, row.text])),
     requests: [], activations: [], offline: false, now: clockStart };
@@ -50,7 +50,7 @@ function setup(fixtures, initial = null) {
     const path = new URL(url).pathname.split("/content-live/")[1];
     return state.text.has(path) ? new Response(state.text.get(path)) : new Response("missing", { status: 404 });
   };
-  const client = createContentClient({ store, now: () => state.now, fetcher,
+  const client = createContentClient({ store, now: () => state.now, fetcher, activateModules,
     activate: (packs, control) => state.activations.push({ packs: clone(packs), control: clone(control) }) });
   return { client, store, state };
 }
@@ -133,6 +133,52 @@ test("downloads verified packs without credentials and boots the same catalogue 
   assert.deepEqual(current(reloaded.state).packs, [item.pack]);
   assert.equal(reloaded.client.getStatus().state, "offline");
   assert.equal(reloaded.state.requests.length, 1);
+});
+
+test("module data refreshes by hash, preserves the last good bundle and can be withdrawn", async () => {
+  const story = fixture();
+  const active = [];
+  const { client, store, state } = setup([story], null, bundle => active.push(bundle));
+  function release(file, servedText) {
+    const bundle = { schemaVersion: 1, files: [file] };
+    const text = JSON.stringify(bundle);
+    const sha256 = createHash("sha256").update(text).digest("hex");
+    const path = `modules/${sha256}.json`;
+    state.manifest = manifest([story], { modules: { path, sha256, bytes: Buffer.byteLength(text) } });
+    state.text.set(path, servedText ?? text);
+    return bundle;
+  }
+  const copy = { schemaVersion: 1, id: "work", kind: "copy", strings: {
+    "sofia.office.title": { bg: "Редактор", en: "Editor" },
+  } };
+  const first = release(copy);
+  await client.refresh(context);
+  assert.deepEqual(active.at(-1), first);
+  assert.deepEqual(current(state).packs, [story.pack]);
+
+  await client.refresh(context, true);
+  assert.equal(state.requests.filter(request => request.url.includes("/modules/")).length, 1);
+  assert.equal(active.length, 2, "the empty cache and first download were the only activations");
+
+  release({ ...copy, strings: { test: { bg: "Липсва превод" } } });
+  await client.refresh(context, true);
+  assert.deepEqual(active.at(-1), first, "matching hashes do not bypass schema validation");
+  release({ ...copy, strings: {} }, "different bytes");
+  await client.refresh(context, true);
+  assert.deepEqual(active.at(-1), first, "a bad response does not replace the cache");
+
+  const second = release({ ...copy, strings: {} });
+  await client.refresh(context, true);
+  assert.deepEqual(active.at(-1), second);
+  const offline = setup([story], store.raw, bundle => active.push(bundle));
+  offline.state.offline = true;
+  await offline.client.refresh(context, true);
+  assert.deepEqual(active.at(-1), second);
+
+  state.manifest = manifest([story]);
+  await client.refresh(context, true);
+  assert.equal(active.at(-1), null);
+  assert.equal(JSON.parse(store.raw).modules, undefined);
 });
 
 test("an unchanged verified selection reuses installation and persistence, while a new client still restores its cache", async () => {

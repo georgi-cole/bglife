@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-fun",
+  "kind": "copy",
+  "strings": {
+    "fun.bar.description": {
+      "bg": "Излез на питие с компания.",
+      "en": "Go out for a drink with company."
+    },
+    "fun.bar.label": {
+      "bg": "Отиди на бар",
+      "en": "Visit a bar"
+    },
+    "fun.child-play.description": {
+      "bg": "Излез на площадката и измислете игра.",
+      "en": "Go to the playground and make up a game."
+    },
+    "fun.child-play.label": {
+      "bg": "Поиграй навън",
+      "en": "Play outside"
+    },
+    "fun.cinema.description": {
+      "bg": "Вземи билет за филм, който ти е любопитен.",
+      "en": "Get a ticket for a film you are curious about."
+    },
+    "fun.cinema.label": {
+      "bg": "Отиди на кино",
+      "en": "Go to the cinema"
+    },
+    "fun.club.description": {
+      "bg": "Излез да танцуваш до късно.",
+      "en": "Go out dancing late."
+    },
+    "fun.club.label": {
+      "bg": "Отиди на нощен клуб",
+      "en": "Go to a nightclub"
+    },
+    "fun.concert.description": {
+      "bg": "Чуй музика на живо с компания.",
+      "en": "Go out with friends to hear live music."
+    },
+    "fun.concert.label": {
+      "bg": "Отиди на концерт",
+      "en": "Go to a concert"
+    },
+    "fun.digital-project.description": {
+      "bg": "Сглоби малък проект от идея до готов резултат.",
+      "en": "Take a small project from an idea to a working result."
+    },
+    "fun.digital-project.label": {
+      "bg": "Направи дигитален проект",
+      "en": "Make a digital project"
+    },
+    "fun.dinner.description": {
+      "bg": "Резервирай маса за вечеря, за която ще си спомняш.",
+      "en": "Book a table for a memorable dinner."
+    },
+    "fun.dinner.label": {
+      "bg": "Вечеряй в изискан ресторант",
+      "en": "Go out for a fancy dinner"
+    },
+    "fun.drawing.description": {
+      "bg": "Нарисувай място, което познаваш.",
+      "en": "Draw a place you know."
+    },
+    "fun.drawing.label": {
+      "bg": "Направи рисунка",
+      "en": "Draw something"
+    },
+    "fun.escape-room.description": {
+      "bg": "Събери отбор за час загадки.",
+      "en": "Get a team together for an hour of puzzles."
+    },
+    "fun.escape-room.label": {
+      "bg": "Отиди в ескейп стая",
+      "en": "Try an escape room"
+    },
+    "fun.language-exchange.description": {
+      "bg": "Избери тема и проведи кратък разговор.",
+      "en": "Pick a topic and have a short conversation."
+    },
+    "fun.language-exchange.label": {
+      "bg": "Упражни чужд език",
+      "en": "Practise a language"
+    },
+    "fun.mall.description": {
+      "bg": "Разгледай магазините и си купи нещо за гардероба.",
+      "en": "Browse the shops and pick up something for your wardrobe."
+    },
+    "fun.mall.label": {
+      "bg": "Отиди в мола",
+      "en": "Go to the mall"
+    },
+    "fun.practice-music.description": {
+      "bg": "Упражни любима мелодия.",
+      "en": "Practise a favourite melody."
+    },
+    "fun.practice-music.label": {
+      "bg": "Свири или пей",
+      "en": "Practise music"
+    },
+    "fun.theatre.description": {
+      "bg": "Избери постановка и си вземи билет.",
+      "en": "Choose a play and get a ticket."
+    },
+    "fun.theatre.label": {
+      "bg": "Отиди на театър",
+      "en": "Go to the theatre"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "premium-writer",
+  "kind": "copy",
+  "strings": {
+    "action.start.article.label": {
+      "bg": "Започни: Статия",
+      "en": "Start: Article"
+    },
+    "action.start.nonfiction.label": {
+      "bg": "Започни: Нехудожествена книга",
+      "en": "Start: Nonfiction"
+    },
+    "action.start.novel.label": {
+      "bg": "Започни: Роман",
+      "en": "Start: Novel"
+    },
+    "action.start.poetry.label": {
+      "bg": "Започни: Поезия",
+      "en": "Start: Poetry"
+    },
+    "card": {
+      "bg": "Напиши книга и намери своята публика.",
+      "en": "Write a book and find your audience."
+    },
+    "entrance": {
+      "bg": "Кариера → Специални → Писател.",
+      "en": "Career → Special → Writer."
+    },
+    "feature.1": {
+      "bg": "Поезия, романи, книги и статии",
+      "en": "Poems, novels, books and articles"
+    },
+    "feature.2": {
+      "bg": "Редакция, издателски предложения, рецензии и авторски права",
+      "en": "Editing, publishing offers, reviews and rights"
+    },
+    "feature.3": {
+      "bg": "Тиражи, бестселъри и екранизации с актьорския пакет",
+      "en": "Sales, bestsellers and screen adaptations with the Actor pack"
+    },
+    "name": {
+      "bg": "Писател",
+      "en": "Writer"
+    },
+    "pitch": {
+      "bg": "Довърши ръкописа. Намери издател или издай сам. Виж коя история ще остави следа.",
+      "en": "Finish a manuscript and pitch a publisher or self-publish. Find out which work leaves a mark."
+    },
+    "scene.first.label": {
+      "bg": "Запази правата",
+      "en": "Keep the rights"
+    },
+    "scene.first.outcome": {
+      "bg": "Търсиш издател с по-тесен договор и запазваш възможността да преговаряш за екранизация.",
+      "en": "You seek a narrower publishing deal and keep the option to negotiate an adaptation."
+    },
+    "scene.prompt": {
+      "bg": "Издател предлага аванс за първата ти книга, но иска права за екранизация.",
+      "en": "A publisher offers an advance on your first book and asks for screen rights."
+    },
+    "scene.second.label": {
+      "bg": "Приеми аванса",
+      "en": "Accept the advance"
+    },
+    "scene.second.outcome": {
+      "bg": "Книгата получава бюджет за печат. За евентуална екранизация решава издателят.",
+      "en": "The book gets a print budget. The publisher controls future screen deals."
+    }
+  }
+}

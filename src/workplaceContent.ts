@@ -10,6 +10,7 @@ export type WorkEffect = {
   relationship?: number;
   stats?: StatDelta;
   cash?: number;
+  longRole?: "lead" | "mentor";
 };
 
 type Task = WorkEffect & { label: Text; outcome: Text };
@@ -219,6 +220,25 @@ export const workScenarios: WorkScenario[] = [
       task(t("Довърши задачата си навреме", "Finish your own assignment on time"), t("Предадох задачата рано. Друг колега пое въвеждането.", "I handed my work in early. Another coworker took over the onboarding."), { performance: 7 }),
     ]),
 ];
+
+export const laterWorkScenarios = {
+  direction: scenario("long-service-direction", t("Нова роля след години опит", "A new role after years of experience"),
+    t("Познавам работата достатъчно добре, за да променя начина, по който се върши. Ръководителят предлага да водя задачите или да обучавам екипа.",
+      "I know the work well enough to change how it gets done. My manager offers a choice between coordinating assignments and training the team."), [
+      task(t("Поеми координацията", "Coordinate the work"), t("Договорих по-висока заплата и вече разпределям задачите.", "I negotiated higher pay and now coordinate assignments."),
+        { longRole: "lead", performance: 5, contact: "boss", relationship: 6, stats: { influence: 3, joy: -2 } }),
+      task(t("Обучавай екипа", "Train the team"), t("Получих време в графика за обучение и увеличение към заплатата.", "I got time in the schedule for training and an increase in pay."),
+        { longRole: "mentor", contact: "colleague-1", relationship: 12, stats: { joy: 4, influence: 2 } }),
+    ]),
+  legacy: scenario("long-service-legacy", t("Кой ще поеме нататък?", "Who will carry the work forward?"),
+    t("Млад колега иска да поеме част от отговорностите ми. Мога да оставя работата си в негови ръце или да подготвим целия екип.",
+      "A younger coworker wants to take on some of my responsibilities. I can train them as a successor or prepare the whole team."), [
+      task(t("Подготви приемник", "Train a successor"), t("Предадох най-трудните задачи на колега, който вече може да ги води сам.", "I handed over the hardest assignments to a coworker who can now run them alone."),
+        { contact: "colleague-1", relationship: 15, stats: { joy: 6, influence: 3 } }),
+      task(t("Подготви целия екип", "Prepare the whole team"), t("Събрахме опита си в общ наръчник. Ръководителят отчете задачата като платен проект.", "We put our experience into a shared handbook. My manager treated it as a paid project."),
+        { cash: 41_000, contact: "boss", relationship: 8, stats: { brains: 3, influence: 4 } }),
+    ]),
+};
 
 export const promotionScenarios = {
   specialist: scenario("repeat-commission", t("Потърсиха те отново", "They asked for you again"),

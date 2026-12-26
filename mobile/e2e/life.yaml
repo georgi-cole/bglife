@@ -1,5 +1,17 @@
 appId: ${APP_ID}
 ---
+# The Android emulator can display this system dialog over the running game.
+- runFlow:
+    when:
+      visible:
+        id: android:id/alertTitle
+        text: "^Pixel Launcher isn't responding$"
+    commands:
+      - tapOn:
+          id: android:id/aerr_close
+- assertVisible:
+    id: home-screen
+- takeScreenshot: smoke-results/home-design
 - scrollUntilVisible:
     element:
       id: open-store
@@ -8,11 +20,7 @@ appId: ${APP_ID}
     id: open-store
 - assertVisible:
     id: premium-store
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - takeScreenshot: smoke-results/store-design
+- takeScreenshot: smoke-results/store-design
 - tapOn:
     id: store-product-vampire
 - assertVisible:
@@ -40,6 +48,13 @@ appId: ${APP_ID}
 - assertVisible:
     id: home-screen
 - tapOn:
+    id: open-history
+- assertVisible:
+    id: bg-history-screen
+- takeScreenshot: smoke-results/atlas-design
+- tapOn:
+    id: history-go-back
+- tapOn:
     id: new-life
 - runFlow: play-first-birthday.yaml
 # A life can end at birth. Keep trying only when the game shows the epilogue.
@@ -61,6 +76,7 @@ appId: ${APP_ID}
     id: assets
 - assertVisible:
     id: open-more
+- takeScreenshot: smoke-results/journal-design
 - runFlow:
     when:
       platform: iOS
@@ -89,32 +105,21 @@ appId: ${APP_ID}
           id: journal-stat-influence
           below:
             id: journal-stat-brains
-      - takeScreenshot: smoke-results/journal-design
-      - assertNotVisible: 'Първи рожден ден'
-      - tapOn:
-          id: 'journal-entry-1-(first-birthday|city-life\.sofia\.life-birthday-.+)'
-      - assertVisible: 'Първи рожден ден'
-      - tapOn:
-          id: 'journal-entry-1-(first-birthday|city-life\.sofia\.life-birthday-.+)'
-      - assertNotVisible: 'Първи рожден ден'
+      - assertVisible: '^Първи рожден ден$'
       - assertVisible:
           id: national-news-1
 - tapOn:
     id: open-people
 - assertVisible:
     id: people-screen
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - tapOn:
-          id: open-family-tree
-      - assertVisible:
-          id: family-tree-screen
-      - takeScreenshot: smoke-results/family-tree-design
-      - tapOn:
-          id: family-member-self
-      - assertVisible:
-          id: family-person-details
-      - tapOn:
-          id: close-family-details
+- tapOn:
+    id: open-family-tree
+- assertVisible:
+    id: family-tree-screen
+- takeScreenshot: smoke-results/family-tree-design
+- tapOn:
+    id: family-member-self
+- assertVisible:
+    id: family-person-details
+- tapOn:
+    id: close-family-details

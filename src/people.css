@@ -49,6 +49,12 @@
   background: #4b3a41;
 }
 .people-family-icon { display: grid; place-items: center; background: #473345; color: #f8aeca; }
+.people-tree-link {
+  border: 1px solid #6c4e60;
+  border-radius: .8rem;
+  background: linear-gradient(110deg, #423042, #30252e);
+}
+.people-tree-link .people-family-icon { color: #eec4e6; }
 .people-meter { display: block; width: min(100%, 9rem); height: .55rem; margin-top: .18rem; --bond-color: #80c5a9; accent-color: var(--bond-color); }
 .people-meter[data-level="neutral"] { --bond-color: #e3c465; }
 .people-meter[data-level="strained"] { --bond-color: #e6a064; }
@@ -100,6 +106,15 @@
 .people-action-cost, .people-action-cost span { display: flex; align-items: center; gap: .3rem; }
 .people-action-cost { gap: .65rem; color: #ceb6b8; font-size: .68rem; }
 .people-action-copy .people-action-blocked { color: #e8c39b; }
+.people-action-handoff {
+  background: #392d25;
+  border-block: 1px solid #644c37;
+}
+.people-action-handoff:hover:not([aria-disabled="true"]) { background: #4a3828; }
+.people-action-handoff .people-action-icon { background: #4a3828; }
+.people-action-handoff .people-action-icon,
+.people-action-handoff .people-action-copy strong,
+.people-action-handoff > svg { color: #f4ce93; }
 .people-transfers ul { list-style: none; margin: 0; padding: 0; }
 .people-transfers li {
   display: flex;

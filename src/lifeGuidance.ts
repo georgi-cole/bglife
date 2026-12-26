@@ -7,9 +7,10 @@ import { pathBudget } from "./lifePath.ts";
 import { onMaternityLeave } from "./maternity.ts";
 import { pathAmount } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
+import { activeLodging, budgetRecovery } from "./householdBudget.ts";
 
-export type GuidanceDestination = "education" | "vacancies" | "workplace" | "hospital" | "journal" | "justice" | "adoption";
-type Guidance = { id: string; title: Text; detail: Text; destination: GuidanceDestination; blocksAdvance?: false };
+export type GuidanceDestination = "education" | "vacancies" | "workplace" | "hospital" | "journal" | "justice" | "adoption" | "bank";
+type Guidance = { id: string; title: Text; detail: Text; destination: GuidanceDestination };
 
 export function guidanceAction(destination: GuidanceDestination): Text {
   switch (destination) {
@@ -20,12 +21,19 @@ export function guidanceAction(destination: GuidanceDestination): Text {
     case "justice": return t("Виж делото", "Open case");
     case "adoption": return t("Към осиновяването", "Open adoption");
     case "journal": return t("Към дневника", "Open journal");
+    case "bank": return t("Към бюджета", "Open budget options");
   }
 }
 
 export function yearGuidance(life: GameState): Guidance[] {
   if (life.finished || inCustody(life)) return [];
   const entries: Guidance[] = [];
+  const recovery = budgetRecovery(life);
+  if (recovery) entries.push({ id: recovery.id, title: recovery.title, detail: recovery.body, destination: "bank" });
+  const lodging = activeLodging(life);
+  if (lodging) entries.push({ id: "temporary-lodging", destination: "bank",
+    title: lodging.kind === "family" ? t("Живееш временно при близък", "Staying with family") : t("Живееш във временна стая", "Staying in temporary lodging"),
+    detail: t(`По-ниски разходи до ${lodging.until} г.`, `Lower expenses until age ${lodging.until}.`) });
   const path = life.path;
   const school = path?.school;
   if (school && !school.left && !school.enrolled && (school.grade === 1 || school.grade === 8)) {
@@ -42,10 +50,13 @@ export function yearGuidance(life: GameState): Guidance[] {
   if (path?.university.student && !path.university.student.paused) {
     const { tuitionShortfall } = pathBudget(life, path);
     const unpaid = life.history.find(row => row.id === "tuition-" + (life.age - 1));
-    if (unpaid) entries.push({ id: "unpaid-tuition", destination: "education", title: unpaid.title, detail: unpaid.text, blocksAdvance: false });
-    if (tuitionShortfall) entries.push({ id: "tuition-shortfall", destination: "education", title: t("Не достигат средства за таксата", "Expected tuition shortfall"),
-      detail: t(`Според текущия бюджет не достигат ${pathAmount(tuitionShortfall, "bg")}. И при издържана сесия курсът ще се повтори без платена такса.`,
-        `Your current budget is ${pathAmount(tuitionShortfall, "en")} short. You’ll repeat the year if tuition goes unpaid, even if you pass the exams.`) });
+    const shortfall = t(`Според текущия бюджет не достигат ${pathAmount(tuitionShortfall, "bg")} за тази година.`,
+      `Your current budget is ${pathAmount(tuitionShortfall, "en")} short for this year.`);
+    if (unpaid) entries.push({ id: "unpaid-tuition", destination: "education", title: unpaid.title,
+      detail: tuitionShortfall ? t(unpaid.text.bg + " " + shortfall.bg, unpaid.text.en + " " + shortfall.en) : unpaid.text });
+    else if (tuitionShortfall) entries.push({ id: "tuition-shortfall", destination: "education", title: t("Не достигат средства за таксата", "Expected tuition shortfall"),
+      detail: t(shortfall.bg + " Курсът ще се повтори без платена такса.",
+        shortfall.en + " You'll repeat the year if tuition goes unpaid.") });
   }
   const work = path?.work;
   if (!onMaternityLeave(life) && work?.job && work.job.monthsLeft !== null && work.job.monthsLeft <= 12) {
@@ -85,17 +96,13 @@ function calendarDecision(life: GameState): Guidance | undefined {
   };
 }
 
-export function calendarBoundary(life: GameState): Guidance | undefined {
-  return calendarDecision(life) ?? yearGuidance(life).find(entry => entry.blocksAdvance !== false);
-}
-
 export function calendarGuidance(life: GameState) {
   const guidance = yearGuidance(life);
   const decision = calendarDecision(life);
   if (decision) guidance.unshift(decision);
   if (!life.finished) for (const review of scheduledHealthReviews(life)) guidance.push({
     id: "medical-review-scheduled-" + review.id, destination: "hospital", title: conditionLabel(review),
-    detail: t(`Контролен преглед на ${review.care.due} г.`, `Follow-up at age ${review.care.due}.`), blocksAdvance: false,
+    detail: t(`Контролен преглед на ${review.care.due} г.`, `Follow-up at age ${review.care.due}.`),
   });
   return guidance;
 }

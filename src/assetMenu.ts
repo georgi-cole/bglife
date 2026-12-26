@@ -9,6 +9,8 @@ import { mortgageQuote, mortgageYear } from "./lifeEconomy.ts";
 import { pathBudget } from "./lifePath.ts";
 import { maternityPay } from "./maternity.ts";
 import { personName } from "./peopleIdentity.ts";
+import { moduleText } from "./content/modules.ts";
+import { activeLodging, budgetActivities } from "./householdBudget.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 
@@ -88,6 +90,7 @@ function walletGroups(s: GameState): AssetPageData["groups"] {
   const incomeParts: Field[] = path ? [
     { label: t("Джобни", "Pocket money"), value: path.pocket },
     { label: t("Нетна заплата", "Take-home pay"), value: path.wage },
+      { label: t("Временни смени", "Temporary shifts"), value: path.casualPay },
     { label: t("Стипендия", "Scholarship"), value: path.scholarship },
     { label: t("Обезщетение за безработица", "Unemployment benefit"), value: path.benefit },
     { label: t("Пенсия", "Pension"), value: path.pension },
@@ -106,6 +109,8 @@ function walletGroups(s: GameState): AssetPageData["groups"] {
     { title: t("Годишен бюджет", "Annual budget"), fields: [
       { label: t("Доход", "Income"), value: budget.pay },
       ...incomeParts, ...expenses.filter(field => field.value !== 0),
+        ...(s.progressionFrom !== undefined && path?.shortfall
+          ? [{ label: t("Непокрити основни разходи", "Uncovered basic expenses"), value: -path.shortfall, change: true }] : []),
       { label: t("Остатък за годината", "Net for the year"), value: budget.net, change: true },
     ] },
   ];
@@ -162,7 +167,8 @@ function ownershipData(s: GameState, id: OwnedAsset, title: Text): AssetPageData
     isHome ? "asset.home.sell" : "asset.sell." + id];
   return {
     title, summary: { label: valuation, value: owned.value }, condition: owned.condition, status,
-    note: isHome ? cities[s.lifeSystems.bank.homeCity ?? "tryavna"].name : goods[id].description,
+    note: isHome ? cities[s.lifeSystems.bank.homeCity ?? "tryavna"].name
+      : moduleText("property", `goods.${id}.description`, goods[id].description),
     groups: [{ fields }], actions: actions(s, ids),
     rows: !pledge && !debt && !s.finished && transferRecipients(s, id).length ? [{
       label: t("Прехвърли на човек", "Transfer to someone"), icon: "people", page: { kind: "recipients", item: id },
@@ -195,10 +201,20 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
         ...(fundIds.some(id => assets.funds[id]) ? [menuRow("investments", "trend", { value: assetValues(s).investments })] : []),
         ...(bank.ownsHome || ownedGoodIds.length ? [menuRow("acquisitions", "journal")] : []),
       ] };
-    case "funds":
-      return { title: sections.funds, groups: walletGroups(s), rows: [menuRow("bank", "bank")] };
+    case "funds": {
+      const lodging = activeLodging(s);
+      return { title: sections.funds, groups: walletGroups(s), rows: [menuRow("bank", "bank")],
+        actions: budgetActivities(s).map(definition => lifeActivityOption(s, definition)),
+        status: lodging && (lodging.kind === "family"
+          ? t(`Живееш при близък до ${lodging.until} г.`, `Staying with family until age ${lodging.until}.`)
+          : t(`Временна стая до ${lodging.until} г.`, `Temporary lodging until age ${lodging.until}.`)) };
+    }
     case "bank":
       return { title: sections.bank, summary: bank.accountOpen ? { label: savings, value: bank.balance } : undefined,
+        groups: bank.loan || bank.mortgage ? [{ fields: [
+          ...(bank.loan ? [{ label: t("Остатък по личния заем", "Personal loan balance"), value: bank.loan }] : []),
+          ...(bank.mortgage ? [{ label: mortgage, value: bank.mortgage }] : []),
+        ] }] : undefined,
         actions: actions(s, [
           bank.accountOpen ? "bank.deposit" : "bank.open",
           ...(bank.accountOpen ? ["bank.withdraw", "bank.loan"] : []),
@@ -248,7 +264,8 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
       return ownershipData(s, "home", ownedAssetDetails(s, "home")?.title ?? sections["real-estate"]);
     case "realtor":
       return { title: sections.realtor, note: cities[s.city].name, rows: houseIds.map(listing => ({
-        label: houseListings[listing].title, icon: "home", value: listingPrice(s.city, listing), page: { kind: "house-offer", listing },
+        label: moduleText("property", `houses.${listing}.title`, houseListings[listing].title),
+        icon: "home", value: listingPrice(s.city, listing), page: { kind: "house-offer", listing },
       })) };
     case "house-offer": {
       const price = listingPrice(s.city, page.listing);
@@ -256,7 +273,8 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
       const bought = bank.ownsHome && bank.homeCity === s.city && assets.home?.listing === page.listing;
       const quote = mortgageQuote(price);
       return {
-        title: offer.title, condition: offer.condition, note: offer.description,
+        title: moduleText("property", `houses.${page.listing}.title`, offer.title), condition: offer.condition,
+        note: moduleText("property", `houses.${page.listing}.description`, offer.description),
         summary: { label: priceLabel, value: price },
         groups: bought ? undefined : [{ fields: [
           { label: t("Самоучастие", "Down payment"), value: quote.downPayment },
@@ -280,7 +298,7 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
       return {
         title: offer ? shop.title : shop.collection,
         rows: items.map(id => ({
-          label: goods[id].title, icon: shopIcons[page.shop],
+          label: moduleText("property", `goods.${id}.title`, goods[id].title), icon: shopIcons[page.shop],
           value: offer ? goods[id].price : ownedAssetDetails(s, id)?.value,
           hint: assets.goods[id]?.pledge ? t("Заложено", "Pledged") : undefined,
           page: { kind: "good", good: id, offer },
@@ -291,11 +309,14 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
     }
     case "good": {
       const good = goods[page.good];
-      if (!page.offer) return ownershipData(s, page.good, good.title);
+      const title = moduleText("property", `goods.${page.good}.title`, good.title);
+      if (!page.offer) return ownershipData(s, page.good, title);
       const owned = assets.goods[page.good];
       return {
-        title: good.title, note: good.description, condition: good.condition ?? 100,
+        title, note: moduleText("property", `goods.${page.good}.description`, good.description), condition: good.condition ?? 100,
         summary: { label: priceLabel, value: good.price },
+        groups: !owned ? [{ fields: [{ label: t("Оценка при препродажба днес", "Estimated resale value today"),
+          value: Math.round(good.price * Math.max(.2, good.resale)) }] }] : undefined,
         rows: owned ? [{
           label: t("Виж в притежанията", "View in your belongings"), icon: shopIcons[good.shop], page: assetOwnedPage(page.good),
         }] : undefined,

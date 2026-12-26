@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "actions-legacy",
+  "kind": "copy",
+  "strings": {
+    "legacy.add.children.description": {
+      "bg": "Добави човек към наследствения си план. Можеш да посочиш няколко наследници.",
+      "en": "Add someone to your estate plan. You can choose several heirs."
+    },
+    "legacy.add.children.label": {
+      "bg": "Посочи децата си за наследници",
+      "en": "Name your children as heirs"
+    },
+    "legacy.add.friend.description": {
+      "bg": "Добави човек към наследствения си план. Можеш да посочиш няколко наследници.",
+      "en": "Add someone to your estate plan. You can choose several heirs."
+    },
+    "legacy.add.friend.label": {
+      "bg": "Посочи Ели за наследник",
+      "en": "Name Eli as an heir"
+    },
+    "legacy.add.partner.description": {
+      "bg": "Добави човек към наследствения си план. Можеш да посочиш няколко наследници.",
+      "en": "Add someone to your estate plan. You can choose several heirs."
+    },
+    "legacy.add.partner.label": {
+      "bg": "Посочи партньора си за наследник",
+      "en": "Name your partner as an heir"
+    },
+    "legacy.add.rumi.description": {
+      "bg": "Добави човек към наследствения си план. Можеш да посочиш няколко наследници.",
+      "en": "Add someone to your estate plan. You can choose several heirs."
+    },
+    "legacy.add.rumi.label": {
+      "bg": "Посочи Руми за наследник",
+      "en": "Name Rumi as an heir"
+    },
+    "legacy.prepare.description": {
+      "bg": "Прегледай спестяванията, дълговете и разпределението между наследниците.",
+      "en": "Review savings, debts and how the estate is divided among your heirs."
+    },
+    "legacy.prepare.label": {
+      "bg": "Подреди делата си",
+      "en": "Put your affairs in order"
+    },
+    "legacy.remove.children.description": {
+      "bg": "Премахни име от наследствения план и прегледай останалите дялове.",
+      "en": "Remove a name from the estate plan and review the remaining shares."
+    },
+    "legacy.remove.children.label": {
+      "bg": "Премахни децата си от наследниците",
+      "en": "Remove your children as heirs"
+    },
+    "legacy.remove.friend.description": {
+      "bg": "Премахни име от наследствения план и прегледай останалите дялове.",
+      "en": "Remove a name from the estate plan and review the remaining shares."
+    },
+    "legacy.remove.friend.label": {
+      "bg": "Премахни Ели от наследниците",
+      "en": "Remove Eli as an heir"
+    },
+    "legacy.remove.partner.description": {
+      "bg": "Премахни име от наследствения план и прегледай останалите дялове.",
+      "en": "Remove a name from the estate plan and review the remaining shares."
+    },
+    "legacy.remove.partner.label": {
+      "bg": "Премахни партньора си от наследниците",
+      "en": "Remove your partner as an heir"
+    },
+    "legacy.remove.rumi.description": {
+      "bg": "Премахни име от наследствения план и прегледай останалите дялове.",
+      "en": "Remove a name from the estate plan and review the remaining shares."
+    },
+    "legacy.remove.rumi.label": {
+      "bg": "Премахни Руми от наследниците",
+      "en": "Remove Rumi as an heir"
+    }
+  }
+}

@@ -1,0 +1,1674 @@
+{
+  "schemaVersion": 1,
+  "id": "national-news",
+  "kind": "national-news",
+  "latest": [],
+  "archive": {
+    "politics": [
+      {
+        "id": "archive-rosenets",
+        "bg": "Христо Иванов поиска карта на обществения плаж. Охраната му обясни, че за хора с кърпа входът е откъм морето.",
+        "en": "Hristo Ivanov asks for a map of the public beach. Security explains that people with beach towels have to come in from the sea."
+      },
+      {
+        "id": "archive-drawer",
+        "bg": "Бойко Борисов откри музей на служебните шкафчета. Турът завършва пред заключено чекмедже. За него гидът има само една реплика: „И аз го виждам за първи път“.",
+        "en": "Boyko Borissov opens a museum of office cabinets. The tour ends at a locked drawer. The guide's only line is “First time I've seen it, too.”"
+      },
+      {
+        "id": "archive-tent-city",
+        "bg": "На палатковия лагер пред Министерския съвет избраха Камен Воденичаров за домоуправител. Той единствен имаше ток и всички вече му звъняха.",
+        "en": "At the protest camp outside the cabinet office, Kamen Vodenicharov becomes building manager. He is the only one with electricity and everybody already calls him."
+      },
+      {
+        "id": "archive-2021-election",
+        "bg": "След третия вот за годината председателката Камелия Нейкова от ЦИК предложи секционната комисия да си гласува отпуск. Единодушното решение беше първото, което вписаха без поправки.",
+        "en": "After the third election of the year, polling chair Kameliya Neykova of the election commission proposes that her staff vote themselves a holiday. It's the first unanimous decision they've managed to record without amendments."
+      },
+      {
+        "id": "archive-cabinet-slide",
+        "bg": "Слави Трифонов представи проектокабинет като телевизионна програма. Показа министрите на екрана и накрая помоли зрителите да гласуват с есемес.",
+        "en": "Slavi Trifonov presents a proposed cabinet like a TV lineup. The ministers appear on screen, then viewers are asked to vote by text."
+      },
+      {
+        "id": "archive-coalition-exit",
+        "bg": "В скеч след напускането на партията на Слави Трифонов коалицията продължи без барабанист. На пресконференцията всички дадоха тон, но никой не влезе навреме.",
+        "en": "In a sketch after Slavi Trifonov's party quits government, the coalition carries on without a drummer. At the press conference everyone sets the tone and nobody comes in on time."
+      },
+      {
+        "id": "archive-no-confidence-2022",
+        "bg": "На вота на недоверие микрофонът на Наталия Киселова изгасна точно на „ще бъда кратка“. Опозицията предложи този режим да важи за всички оратори.",
+        "en": "On a no-confidence vote, Nataliya Kiselova's microphone cuts out just as she says “I'll be brief.” The opposition proposes keeping that setting for every speaker."
+      },
+      {
+        "id": "archive-party-tape",
+        "bg": "Репортерката Миролюба Бенатова поиска коментар за запис от партийно събрание. Шестима говорители се навиха, стига този път да не записва.",
+        "en": "Reporter Mirolyuba Benatova asks for a comment on a leaked party meeting recording. Six spokespeople agree, provided she doesn't record them this time."
+      },
+      {
+        "id": "archive-paper-machine",
+        "bg": "Председателката Камелия Нейкова от ЦИК обясни, че в секцията се гласува и на хартия, и с машина. Членовете поискаха трети вариант. Кафе преди броенето.",
+        "en": "Polling chair Kameliya Neykova of the election commission explains that her station accepts paper and machine ballots. Her staff ask for a third option. Coffee before the count."
+      },
+      {
+        "id": "archive-rotation-kitchen",
+        "bg": "Асен Василев и Бойко Борисов решиха да покажат ротацията с въртящ се стол. От демонстрацията стана ясно само колко бързо всеки може да се обърне с гръб.",
+        "en": "Asen Vasilev and Boyko Borissov demonstrate a rotating government with a swivel chair. All it shows is how quickly either man can turn his back."
+      },
+      {
+        "id": "archive-house-book",
+        "bg": "Домоуправителят Камен Донев се вписа в „домовата книга“ за служебен премиер. Като доказателство за опит с мнозинства представи седем разписки за асансьора.",
+        "en": "Building manager Kamen Donev puts himself on the caretaker prime minister list. As proof that he can form a majority, he produces seven elevator fee receipts."
+      },
+      {
+        "id": "archive-two-offices",
+        "bg": "След партийно разцепление ключарят Тончо Токмакчиев получи две поръчки за една централа. Поиска касова бележка за стария патрон. И двете крила го обявиха за човек на другото.",
+        "en": "After a party splits, locksmith Toncho Tokmakchiev gets two callouts to the same headquarters. He asks for the receipt for the old lock. Both factions accuse him of siding with the other."
+      },
+      {
+        "id": "archive-velichie-quorum",
+        "bg": "В скеч за парламентарната група на „Величие“ Ивелин Михайлов предложи да гласуват разпускането ѝ. За да спрат да бъдат група, първо трябваше да се съберат като група.",
+        "en": "In a sketch about the Velichie parliamentary group, Ivelin Mihaylov proposes a vote to dissolve it. To stop being a group, they have to get everyone together as a group first."
+      },
+      {
+        "id": "archive-ballot-recount",
+        "bg": "В изборен скеч на Ненчо Балабанов партия мина прага след повторното броене. Вече беше върнала ключовете от офиса, а договорът за наем не подлежеше на прегласуване.",
+        "en": "In an election sketch by Nencho Balabanov, a party clears the threshold after a recount. It has already handed back the office keys, and the lease can't be put to another vote."
+      },
+      {
+        "id": "archive-budget-reverse",
+        "bg": "Асен Василев оттегли проектобюджета. Озвучителят пусна сигнал за заден ход и за пръв път цялата зала разбра накъде върви процедурата.",
+        "en": "Asen Vasilev withdraws the draft budget. The sound technician plays a reversing alarm and for once the whole chamber understands where proceedings are going."
+      },
+      {
+        "id": "archive-six-votes",
+        "bg": "След поредния вот на недоверие Корнелия Нинова предложи карта с печати. На шестия вот получаваш безплатна оставка, ако все още има кой да я подаде.",
+        "en": "After another no-confidence vote, Korneliya Ninova suggests a stamp card. The sixth vote earns a free resignation, assuming there is anyone left to hand one in."
+      },
+      {
+        "id": "archive-euro-referendum",
+        "bg": "Костадин Костадинов донесе подписка за валутата. На въпроса колко подписа има, пресцентърът поиска да уточним първо по кой курс броим.",
+        "en": "Kostadin Kostadinov brings in a currency petition. Asked how many signatures there are, the press office wants to establish the exchange rate first."
+      },
+      {
+        "id": "archive-film-budget-final",
+        "bg": "След поредната редакция на бюджета Асен Василев изпрати файл „Бюджет_ПОСЛЕДЕН_6“. Колегите го отвориха само да видят как се казва папката за седмия.",
+        "en": "After another revision, Asen Vasilev sends a file called “Budget_FINAL_6.” His colleagues open it just to see what the folder for version seven is called."
+      },
+      {
+        "id": "archive-arrest-form",
+        "bg": "В съдебен скеч Димитър Рачков играе Бойко Борисов. Чиновник отменя ареста на героя му и иска да впишат отмяната в два екземпляра, че поне за тях да няма съмнение.",
+        "en": "In a courtroom sketch, Dimitar Rachkov plays Boyko Borissov. A clerk cancels the character's arrest and wants two copies of the cancellation, just so those are beyond doubt."
+      },
+      {
+        "id": "archive-prosecutor-desk",
+        "bg": "В телевизионен скеч за смяната на Иван Гешев табелката на главния прокурор остана на вратата. Секретарката я обърна и написа „следващият, моля“.",
+        "en": "In a television sketch about Ivan Geshev's departure, the chief prosecutor's nameplate stays on the door. His secretary flips it over and writes ‘Next, please.’"
+      },
+      {
+        "id": "archive-caretaker-list",
+        "bg": "Гълъб „Гугут“ Донев върна списъка за служебен кабинет с бележка „ще ви се обадим“. До вечерта половината кандидати бяха записали номера под името „Не вдигай“.",
+        "en": "Galab “Gugut” Donev returns the caretaker cabinet shortlist with a note saying “We'll call.” By evening half the candidates have saved the number as “Don't Answer.”"
+      },
+      {
+        "id": "archive-macedonia-veto",
+        "bg": "Иво Сиромахов в скеч поиска да му дадат френското предложение в редакция с отбелязани промени. Получи три версии и уверение, че за всяка от тях вече има отделно несъгласие.",
+        "en": "In a sketch, Ivo Siromahov asks for the French proposal with tracked changes. He gets three versions and an assurance that each already has a separate objection."
+      },
+      {
+        "id": "archive-grain-convoy",
+        "bg": "Зърнопроизводителят Китодар Тодоров паркира трактора пред министерството. Говорителят обеща разговор с бранша веднага щом разбере как се мести трактор без ключ.",
+        "en": "Grain grower Kitodar Todorov parks his tractor outside the ministry. A spokesperson promises talks with the sector as soon as someone figures out how to move a tractor without a key."
+      },
+      {
+        "id": "archive-school-phone-vote",
+        "bg": "Йордан Цонев предложи да се гласува забраната на телефони в училище. Три минути по-късно преброиха гласовете в общия чат.",
+        "en": "Yordan Tsonev calls a vote on banning phones in school. Three minutes later the votes are counted in the group chat."
+      }
+    ],
+    "society": [
+      {
+        "id": "archive-morning-briefing",
+        "bg": "Репортерката Миролюба Бенатова попита на сутрешния брифинг кога ще спрат брифингите. Получи час за следващия брифинг, на който щяха да обсъдят въпроса.",
+        "en": "Reporter Mirolyuba Benatova asks at the morning briefing when the briefings will stop. She is given a time for the next briefing, where the question will be discussed."
+      },
+      {
+        "id": "archive-park-bench",
+        "bg": "В скеч Камен Донев играе пенсионер, който премести любимата си пейка от затворения парк до спирката. Качи се в първия автобус, само за да може да каже, че все пак е чакал автобус.",
+        "en": "In a sketch, Kamen Donev plays a pensioner who moves his favourite bench from a closed park to the bus stop. He gets on the first bus just to say he really was waiting for one."
+      },
+      {
+        "id": "archive-green-corridor",
+        "bg": "В скеч на Мария Сапунджиева леля Сийка отвори пекарна до опашката за ваксини. Даваше баничка с номерче. До обяд хората искаха втори номер, но само за баницата.",
+        "en": "In a sketch by Mariya Sapundzhieva, Aunt Siyka opens a bakery beside the vaccination queue and gives out banitsa with every ticket. By noon people want a second ticket, but only for the pastry."
+      },
+      {
+        "id": "archive-certificate",
+        "bg": "Йордан Йовчев се върна пеша за телефона със зеления сертификат. Като стигна обратно до фитнеса, треньорът му каза, че вече е направил кардиото.",
+        "en": "Yordan Yovchev walks home for the phone with his green pass. By the time he gets back to the gym, his trainer tells him he's done his cardio."
+      },
+      {
+        "id": "archive-post-outage",
+        "bg": "Пощальонът Тончо Токмакчиев съобщи, че електронното гише е временно недостъпно. Качи съобщението на истинското гише, което работеше през цялото време.",
+        "en": "Postman Toncho Tokmakchiev announces that the online counter is down. He puts the notice on the actual counter, which has been working the whole time."
+      },
+      {
+        "id": "archive-border-lab",
+        "bg": "Камионът на Китодар Тодоров чака толкова дълго за проверка на Капитан Андреево, че шофьорът продаде печените чушки обратно на същите хора, които трябваше да проверят суровите.",
+        "en": "Kitodar Todorov's truck waits so long at the border that the driver sells roasted peppers to the people still waiting to inspect them raw."
+      },
+      {
+        "id": "archive-yellow-cobbles",
+        "bg": "Васил Терзиев в ролята на екскурзовод въведе нова обиколка на жълтите павета. Гарантира, че ще видиш същите павета като миналата година, но не непременно на същото място.",
+        "en": "Vasil Terziev, playing a tour guide, launches a new tour of Sofia's yellow cobblestones. He promises you'll see the same stones as last year, though not necessarily in the same places."
+      },
+      {
+        "id": "archive-monument-storage",
+        "bg": "Анджела Родел в музейна сценка получи част от разглобен паметник. В описа е записала „една ръка, чака останалата част от доставката“.",
+        "en": "In a museum sketch, Angela Rodel receives part of a dismantled monument. Her inventory entry reads “One arm, rest of delivery pending.”"
+      },
+      {
+        "id": "archive-air-schengen",
+        "bg": "Когато България влезе в Шенген по въздух, шофьорът на автобус Китодар Тодоров попита кога включват и сухопътните полети.",
+        "en": "When Bulgaria joins Schengen by air, coach driver Kitodar Todorov asks when they'll start including flights that stay on the ground."
+      },
+      {
+        "id": "archive-land-schengen",
+        "bg": "На първия ден без сухопътна проверка Китодар Тодоров спря по навик, свали прозореца и подаде на празната будка една вафла. „Все пак жестът ми е отработен“, обясни той.",
+        "en": "On the first day without the land checks, Kitodar Todorov stops out of habit, rolls down the window and hands a wafer to the empty booth. He's had a lot of practice, he explains."
+      },
+      {
+        "id": "archive-bottle-caps",
+        "bg": "В битов скеч Мария Сапунджиева показа как се пие от бутилка с вързана капачка, без да се омажеш. За курса се записаха шестима. Дойдоха с бели ризи, за да е по-трудно.",
+        "en": "In a domestic sketch, Mariya Sapundzhieva shows how to drink from a bottle with a tethered cap without spilling. Six people sign up for the lesson and wear white shirts to make it harder."
+      },
+      {
+        "id": "archive-pleven-schedule",
+        "bg": "Репортерката Генка Шикерова сложи един до друг графика на водата и на автобусите в Плевен. Откри едно прозорче от пет минути, в което можеш и да се изкъпеш, и да закъснееш за работа.",
+        "en": "Reporter Genka Shikerova compares Pleven's water and bus schedules. She finds a five-minute window in which you can both take a shower and be late for work."
+      },
+      {
+        "id": "archive-sofia-waste",
+        "bg": "Домоуправителят Камен Донев попита кога ще приберат боклука от София. Съсед му предложи да сложи саксия върху купа и да кандидатстват за градско озеленяване.",
+        "en": "Building manager Kamen Donev asks when Sofia's rubbish will be collected. A neighbour suggests putting a plant pot on top and applying for an urban greening grant."
+      },
+      {
+        "id": "archive-tram-negotiation",
+        "bg": "Васил Терзиев обеща, че след преговорите трамваите ще тръгват през седем минути. Димитър Рачков в ролята на ватман поиска да знае от кой ден започват да ги броят.",
+        "en": "Vasil Terziev promises a tram every seven minutes after the talks. Dimitar Rachkov, playing the driver, asks which day they start counting from."
+      },
+      {
+        "id": "archive-dual-prices",
+        "bg": "В скеч леля Сийка, изиграна от Мария Сапунджиева, сложи три цени на една чушка. В левове, в евро и за хората, които могат да ѝ развалят едра банкнота.",
+        "en": "In a sketch, Mariya Sapundzhieva's Aunt Siyka puts three prices on one pepper: in lev, in euros, and for anyone who can break a large note."
+      },
+      {
+        "id": "archive-parking-oracle",
+        "bg": "В скеч Китодар Тодоров спря под табелата „Очаквайте новите цени“. След половин час го глобиха, че очаква без билет.",
+        "en": "In a sketch, Kitodar Todorov stops by a sign saying “New prices coming soon.” Half an hour later he gets fined for waiting without a ticket."
+      },
+      {
+        "id": "archive-weekend-zone",
+        "bg": "За първата платена неделя в синята зона Китодар Тодоров нави аларма в осем. Колата му беше единственият член на семейството с почивен ден.",
+        "en": "For the first paid-parking Sunday, Kitodar Todorov sets an eight o'clock alarm. The car is the only member of his family with the day off."
+      },
+      {
+        "id": "archive-park-model",
+        "bg": "Васил Терзиев сложи пейка за граждански въпроси в макета на Борисовата градина. Съседите донесоха лупа, за да видят къде точно ще им казват „Ще проверим“.",
+        "en": "Vasil Terziev puts a public enquiries bench in the model of Borisova Garden. Neighbours bring a magnifying glass to see exactly where they'll be told “We'll look into it.”"
+      },
+      {
+        "id": "archive-pernik-taps",
+        "bg": "Генка Шикерова отиде на откриването на фонтана след водния режим в Перник. На първия ред имаше хора с кофи, които по навик бяха дошли десет минути по-рано.",
+        "en": "Genka Shikerova goes to the reopening of Pernik's fountain after water rationing. In the front row are people with buckets who have arrived ten minutes early out of habit."
+      },
+      {
+        "id": "archive-hemus-inauguration",
+        "bg": "Бойко Борисов откри табела за бъдещ участък на „Хемус“. Шофьорите я похвалиха, че поне тя стои на мястото си и не е пренасочена по обход.",
+        "en": "Boyko Borissov unveils a sign for a future stretch of Hemus motorway. Drivers praise it for staying where it belongs instead of being sent on a diversion."
+      },
+      {
+        "id": "archive-zheleznitsa-delay",
+        "bg": "Китодар Тодоров направи снимка пред готовия, но затворен тунел „Железница“. Нарече го единствената забележителност по маршрута, на която все още няма задръстване.",
+        "en": "Kitodar Todorov takes a photo by the finished but closed Zheleznitsa tunnel. He calls it the only landmark on his route without a traffic jam."
+      },
+      {
+        "id": "archive-e-prescription",
+        "bg": "В скеч Димитър Рачков играе аптекар, който намира лекарството, но електронната рецепта не се зарежда. Накрая и аптекарят, и пациентът чакат да им мине страницата.",
+        "en": "In a sketch, Dimitar Rachkov plays a pharmacist who finds the medicine but can't load the electronic prescription. He and the patient both wait for the page to get better."
+      },
+      {
+        "id": "archive-night-bus",
+        "bg": "Димитър Рачков в ролята на ватман снима първия нощен автобус. В него имаше двама купонджии и една баба, която вече отиваше за хляб.",
+        "en": "Tram driver Dimitar Rachkov films the first night bus. On board are two revellers and a grandmother who's already on her way to buy bread."
+      },
+      {
+        "id": "archive-average-speed",
+        "bg": "Китодар Тодоров предложи да мерят средната скорост пред Орлов мост в песни по радиото. В понеделник той изкара три реклами и целия албум на „Молец“.",
+        "en": "Kitodar Todorov suggests measuring average speed at Eagles' Bridge in songs on the radio. On Monday he gets through three adverts and an entire Molec album."
+      }
+    ],
+    "online": [
+      {
+        "id": "archive-mizhav-stream",
+        "bg": "Панайот Панайотов обяви онлайн концерт „Мижав интерес“. Толкова хора влязоха да проверят дали името е вярно, че се наложи да пуснат втори час.",
+        "en": "Panayot Panayotov announces an online concert called “Pitiful Interest.” So many people show up to check the name that he has to add a second slot."
+      },
+      {
+        "id": "archive-mizhav-tickets",
+        "bg": "Кичка Бодурова и Панайот Панайотов отвориха каса „Мижав интерес“. Най-бързо свършиха билетите за хората, които уж щяха само да минат да видят колко е празно.",
+        "en": "Kichka Bodurova and Panayot Panayotov open a “Pitiful Interest” box office. Tickets go first to people who were only going to drop by to see how empty it was."
+      },
+      {
+        "id": "archive-seveneighths-password",
+        "bg": "След края на „Седем осми“ абонатът Иво Сиромахов поиска паролата за последния ефир. Слави Трифонов му каза, че тя е първият куплет без буквата „р“.",
+        "en": "After Seven Eighths ends, subscriber Ivo Siromahov asks for the password to the last broadcast. Slavi Trifonov tells him it's the first verse without the letter R."
+      },
+      {
+        "id": "archive-private-screenshot",
+        "bg": "След като изтече чатът ѝ, създателката на видеа Ивка Бейбе засне извинение. По средата я прекъсна известие, че приложението ѝ е направило скрийншот на извинението.",
+        "en": "After a chat leaks, video creator Ivka Beybe films an apology. Halfway through, her phone tells her the app has taken a screenshot of the apology."
+      },
+      {
+        "id": "archive-lili-crowdfund",
+        "bg": "В скеч за филма за Лили Иванова режисьорът Виктор Божинов предложи всяко дарение да отключва по един кадър. След първия ден има достатъчно материал за премигване.",
+        "en": "In a sketch about the Lili Ivanova film, director Viktor Bozhinov proposes that each donation unlock one frame. After day one there is enough footage for a blink."
+      },
+      {
+        "id": "archive-diona-deleted",
+        "bg": "В скеч Диона свали клипа за измисления „Нурофолк“ и качи обяснение. Трийсет секунди по-късно и обяснението имаше нужда от листовка.",
+        "en": "In a sketch, Diona takes down the clip for fictional Nurofolk and posts an explanation. Thirty seconds later the explanation needs its own leaflet."
+      },
+      {
+        "id": "archive-galin-storyboard",
+        "bg": "Галин обяви любовен обрат в клипа си, преди да заснеме първата сцена. Спонсорът прие, стига да е след близкия план на бутилката.",
+        "en": "Galin announces a romantic twist in his video before shooting a scene. The sponsor approves, as long as it happens after the close-up of the bottle."
+      },
+      {
+        "id": "archive-galin-credits",
+        "bg": "За клипа на Галин режисьорът поиска „да има химия“. Актьорите се целунаха по сценарий. Монтажистът остави само секундата, в която си говорят нормално.",
+        "en": "The director asks for “chemistry” in Galin's video. The actors kiss as scripted. The editor keeps the one second where they talk like normal people."
+      },
+      {
+        "id": "archive-nasko-bookmark",
+        "bg": "След състезанието по четене между Атанас Колев и Емрах Стораро книжарница пусна книгоразделител „Довърши спора утре“. Към него дават и книгата, ако някой се интересува.",
+        "en": "After Atanas Kolev and Emrah Storaro's reading contest, a bookshop sells a bookmark saying “Finish the argument tomorrow.” They'll throw in the book if anyone asks."
+      },
+      {
+        "id": "archive-dashboard-clip",
+        "bg": "Емрах Стораро качи клип от паркирана кола. Под него първият коментар беше „Браво, този път километражът е на нула“.",
+        "en": "Emrah Storaro posts a clip from a parked car. The first comment is “Nice, the speedometer's at zero this time.”"
+      },
+      {
+        "id": "archive-ai-parody-ad",
+        "bg": "Венета Райкова показа бутафорна реклама с дигитален водещ. Зрителите познаха, че е имитация, защото изслуша госта до края.",
+        "en": "Veneta Raykova shows a spoof commercial with a digital presenter. Viewers can tell it's fake because the presenter lets the guest finish."
+      },
+      {
+        "id": "archive-short-video-rights",
+        "bg": "Режисьорът Виктор Божинов наряза телевизионна драма на три клипа за телефона. В третия припомня какво е станало в първия. Във втория всички чакат да им зареди интернетът.",
+        "en": "Director Viktor Bozhinov cuts a TV drama into three phone clips. The third recaps the first. In the second everybody waits for their internet to load."
+      },
+      {
+        "id": "archive-bachelor-unfollow",
+        "bg": "В скеч за „Любов в рая“ Миролюба Бенатова проследи как Алек Младенов и водещият Наум Шопов се отследваха взаимно. После двамата отвориха профилите си през телефоните на приятели, за да се уверят.",
+        "en": "In a Love in Paradise sketch, Mirolyuba Benatova covers Alek Mladenov and host Naum Shopov unfollowing each other. Then both borrow a friend's phone to make sure."
+      },
+      {
+        "id": "archive-bachelor-notes",
+        "bg": "В сценка след „Ергенът“ Алек Младенов и водещият Наум Шопов публикуваха общо изявление в две части. И в двете писаха „Няма да коментираме“, но с различна пунктуация.",
+        "en": "In a Bachelor reunion sketch, Alek Mladenov and host Naum Shopov release a joint statement in two parts. Both say “No comment,” with different punctuation."
+      },
+      {
+        "id": "archive-zanzibar-filter",
+        "bg": "Александра Богданска рекламира работа от Занзибар със снимка от Слънчев бряг. Хората я познаха по чадъра на дюнерджийницата зад палмата.",
+        "en": "Aleksandra Bogdanska advertises remote work from Zanzibar with a photo taken in Sunny Beach. Viewers recognise the döner shop umbrella behind the palm tree."
+      },
+      {
+        "id": "archive-cash-label",
+        "bg": "Александра Богданска снима два етикета на един тиган. Последователите пресметнаха, че най-изгоден е третият вариант, при който затваряш видеото и си ползваш стария тиган.",
+        "en": "Aleksandra Bogdanska films two price labels on the same frying pan. Followers work out that the best deal is a third option: close the video and keep the old pan."
+      },
+      {
+        "id": "archive-monument-caption",
+        "bg": "Режисьорът Виктор Божинов изряза паметника от спорния клип пред Асеневци. Най-гледан се оказа коментарът на човек, който посочи точно къде на екрана вече няма нищо.",
+        "en": "Director Viktor Bozhinov cuts the monument out of the disputed Assenevtsi video. The most watched comment pinpoints the exact spot where there's now nothing on screen."
+      },
+      {
+        "id": "archive-apology-unboxing",
+        "bg": "След спор за спонсорство създателката на видеа Ивка Бейбе качи разопаковане на извинението си. В кутията имаше картичка „Благодаря за обратната връзка“ и код за доставка.",
+        "en": "After a sponsorship row, video creator Ivka Beybe posts an apology unboxing. The box contains a “Thanks for your feedback” card and a delivery code."
+      },
+      {
+        "id": "archive-mall-stream",
+        "bg": "Влогърът Стан снима спор с охрана в мола. Когато охранителят поиска да не се вижда лицето му, Стан сложи филтър и двамата довършиха разговора като еднорози.",
+        "en": "Vlogger Stan films an argument with a mall guard. When the guard asks to keep his face off camera, Stan applies a filter and they finish the discussion as unicorns."
+      },
+      {
+        "id": "archive-tiktok-restored",
+        "bg": "След като му възстановиха профила, Йордан Йовчев обеща да започне начисто. Първият му клип беше компилация от всичко, което беше обещал да остави в миналото.",
+        "en": "After his account is restored, Yordan Yovchev promises a fresh start. His first upload is a compilation of everything he has promised to leave behind."
+      },
+      {
+        "id": "archive-influencer-tax",
+        "bg": "В комедиен клип Александра Богданска попълни данъчна декларация за подаръци от спонсори. Оцени всяка пратка в лева, освен тази с думите „Безценно партньорство“.",
+        "en": "In a comedy clip, Aleksandra Bogdanska fills in a tax return for gifts from sponsors. She values every package in leva except the one marked “Priceless partnership.”"
+      },
+      {
+        "id": "archive-barbenheimer",
+        "bg": "В скеч Николаос Цитиридис продава един билет за „Барби“ и „Опенхаймер“. Задава един въпрос на касата: за розовото ли сте дошли, или за гъбата?",
+        "en": "In a sketch, Nikolaos Tsitiridis sells a single ticket for Barbie and Oppenheimer. At the counter he asks just one thing: are you here for the pink or the mushroom cloud?"
+      },
+      {
+        "id": "archive-age-wallet",
+        "bg": "Платформата поиска документ за възраст от Камен Донев. Той качи снимка на първата си лична карта, но системата я прие за документ на баща му.",
+        "en": "A platform asks Kamen Donev to prove his age. He uploads a photo of his first ID card, but the system thinks it belongs to his father."
+      },
+      {
+        "id": "archive-rose-livestream",
+        "bg": "Продуцентът Магърдич Халваджиян пусна „Ергенът на живо“, но на екрана сложи само ваза с рози. Зрителите пак спориха коя роза е там заради камерите.",
+        "en": "Producer Magardich Halvadzhiyan streams The Bachelor Live with nothing on screen except a vase of roses. Viewers still argue about which rose is only there for the cameras."
+      },
+      {
+        "id": "archive-vuleva-paywall",
+        "bg": "Албена Вулева пусна платен абонамент за светски новини. Безплатно виждаш кой се е обидил. За да разбереш защо, ти трябва абонамент.",
+        "en": "Albena Vuleva launches a celebrity news subscription. You can see who's offended for free. Finding out why costs a subscription."
+      },
+      {
+        "id": "archive-vuleva-preview",
+        "bg": "Албена Вулева качи тийзър за звезда, която „всички познават“. Първият абонат беше човекът, който трети ден проверява дали става дума за него.",
+        "en": "Albena Vuleva uploads a teaser about a star “everyone knows.” The first subscriber is a man who's spent three days checking whether it's about him."
+      }
+    ],
+    "music": [
+      {
+        "id": "archive-mizhav-remix",
+        "bg": "Панайот Панайотов пусна ремикс на „Мижав интерес“ с Deep Zone. На биса публиката запя „мижав“, но техникът отчете рекорден шум от залата.",
+        "en": "Panayot Panayotov releases a Pitiful Interest remix with Deep Zone. The crowd sings “pitiful” at the encore, setting a new noise record for the venue."
+      },
+      {
+        "id": "archive-kichka-seating",
+        "bg": "След спора за концерта на Кичка Бодурова репортер снима пълен и празен стол. Във вечерните новини ги показа като две гледни точки.",
+        "en": "After the row over Kichka Bodurova's concert, a reporter films an occupied seat and an empty one. The evening news presents them as two points of view."
+      },
+      {
+        "id": "archive-lili-million-song",
+        "bg": "В скеч за финансирането на киното Лили Иванова записа саундтрак за минута. Останалата част от филма показва заседанието, на което решават кой да плати тази минута.",
+        "en": "In a film funding sketch, Lili Ivanova records the soundtrack in a minute. The rest of the film shows the meeting that decides who pays for that minute."
+      },
+      {
+        "id": "archive-lili-donation-choir",
+        "bg": "В скеч за филма на Лили Иванова благотворителният хор намери хора за сопран и бас. Когато дойде ред някой да каже сумата, прозвуча само тишина.",
+        "en": "In a sketch about the Lili Ivanova film, a fundraising choir finds people to sing soprano and bass. When it asks for someone to read out the amount, there's only silence."
+      },
+      {
+        "id": "archive-seven-beat",
+        "bg": "След края на „Седем осми“ Слави Трифонов поиска оркестърът да изсвири последното хоро в седем осми. От пулта му напомниха, че осмият такт вече е за рекламите.",
+        "en": "After Seven Eighths ends, Slavi Trifonov asks his band for one last dance in seven-eight time. The booth reminds him the eighth bar has been sold to the advertisers."
+      },
+      {
+        "id": "archive-garvanliev-colours",
+        "bg": "В скеч за „Евровизия“ Васил Гарванлиев снима клип в черно и бяло. На следващия ден зрителите се скараха кой от двата цвята е трябвало да бъде отгоре.",
+        "en": "In a Eurovision sketch, Vasil Garvanliev films his video in black and white. The following day viewers argue which of the two colours should have gone on top."
+      },
+      {
+        "id": "archive-eurovision-sitting-out",
+        "bg": "Певицата Дара направи домашно „Евровизия“ в годината, в която България пропуска конкурса. Даде дванайсет точки на съседа, защото единствен беше намалил телевизора.",
+        "en": "Singer Dara stages a home Eurovision in the year Bulgaria sits it out. Her twelve points go to the neighbour who's the only one to have turned down the television."
+      },
+      {
+        "id": "archive-eurovision-selection",
+        "bg": "Продуцентът Магърдич Халваджиян предложи журито за „Евровизия“ да чуе песните зад завеса. На финала всички гласуваха за завесата, защото беше най-спокойната в студиото.",
+        "en": "Producer Magardich Halvadzhiyan suggests the Eurovision jury listen to songs from behind a curtain. In the end they vote for the curtain because it causes the least drama in the studio."
+      },
+      {
+        "id": "archive-dara-label",
+        "bg": "В пародиен клип Дара връща ключа на студиото след раздяла с лейбъла. На другата сутрин чистачът още си тананика припева. За него не са се разбрали.",
+        "en": "In a parody video, Dara returns her studio key after leaving the label. The next morning the cleaner is still humming the chorus. Nobody settled what to do about him."
+      },
+      {
+        "id": "archive-dara-escort",
+        "bg": "Дара слезе от сцената във Варна и публиката поиска още една песен. Във въображаемия втори дубъл охраната изведе биса заедно с нея, но той се върна през служебния вход.",
+        "en": "Dara leaves the stage in Varna and the crowd calls for one more song. In a fictional second take, security escorts the encore out with her, but it comes back through the stage door."
+      },
+      {
+        "id": "archive-preslava-museum",
+        "bg": "В клип на Преслава в минния музей всички получиха каски. Фризьорът поиска да я снимат първа, преди мината съвсем да е променила прическата.",
+        "en": "Everyone gets a helmet on the set of a Preslava video in a mining museum. The hairdresser asks for her close-up first, before the mine completely changes her hairstyle."
+      },
+      {
+        "id": "archive-maria-ancient",
+        "bg": "В скеч Мария от рекламата с отварачката получи покана за Античния театър, но я спряха на входа. Докато оправят списъка с гостите, тя изпя припева на опашката. След това всички поискаха правостоящи.",
+        "en": "In a sketch, Mariya from the bottle-opener advert gets invited to the Ancient Theatre but is stopped at the gate. While they sort out the guest list, she sings to the queue. Then everyone asks for standing tickets."
+      },
+      {
+        "id": "archive-galin-lyric",
+        "bg": "След спора за „ало“ Галин и Алисия предложиха да делят авторството по букви. На „о“ още никой не се е обадил.",
+        "en": "After an authorship row over “Alo,” Galin and Alisia propose dividing the royalties by letter. Nobody's got back to the O."
+      },
+      {
+        "id": "archive-megzs-script",
+        "bg": "За клип с Мегз и Галин написаха любовна сцена под дъжда. Рекламодателят настоя дъждът да спре за десет секунди, за да се види етикетът.",
+        "en": "A video with Megz and Galin calls for a love scene in the rain. The advertiser asks for the rain to stop for ten seconds so people can see the label."
+      },
+      {
+        "id": "archive-turnovo-kaval",
+        "bg": "Кавалджията Теодосий Спасов пусна свой отговор на спора за клипа пред Асеневци. Записа го откъм реката, за да не се кара с никого за място зад камерата.",
+        "en": "Kaval player Theodosii Spassov releases his response to the Assenevtsi video row. He records it from the riverbank so nobody can argue with him over a spot behind the camera."
+      },
+      {
+        "id": "archive-simitli-setlist",
+        "bg": "Певицата Галена Сценова прати списъка си за празника в Симитли. Комисията прие четири песни, две хора и едно „айде още веднъж“, стига да го броят за бис.",
+        "en": "Singer Galena Stsenova sends her set list to the festival committee in Simitli. They approve four songs, two dances and one “Let's do it again,” provided it counts as an encore."
+      },
+      {
+        "id": "archive-concert-split",
+        "bg": "В музикален скеч общината плати на Папи Ханс по куплет. Той прие и изпя осем. После публиката поиска бис само на припева, защото него са го запомнили.",
+        "en": "In a music sketch, the city pays Papi Hans by the verse. He sings eight. Afterward the audience calls for an encore of the chorus, as that's what they remember."
+      },
+      {
+        "id": "archive-azis-tone",
+        "bg": "След спор за думите в попфолк хит Азис предложи версия само с въздишки. До вечерта две телевизии спореха коя въздишка е най-многозначителна.",
+        "en": "After a debate over pop-folk lyrics, Azis suggests an all-sighs version. By evening, two TV channels are debating which sigh means the most."
+      },
+      {
+        "id": "archive-robbie-front-row",
+        "bg": "След спора около концерта на Роби Уилямс репортер попита първия ред за звука. От последния ред предложиха да им дадат микрофона, ако първият ред не го ползва.",
+        "en": "After the Robbie Williams concert row, a reporter asks the front row about sound. The back row asks if they can have the microphone when the front is done with it."
+      },
+      {
+        "id": "archive-rock-eurovision",
+        "bg": "Коментаторът Иво Сиромахов описа рок участието ни в „Евровизия“ като най-тихите три минути у тях. Съседът отгоре беше спрял да пробива, за да чуе китарите.",
+        "en": "Commentator Ivo Siromahov calls Bulgaria's Eurovision rock entry the quietest three minutes his flat has seen. His upstairs neighbour stopped drilling to hear the guitars."
+      },
+      {
+        "id": "archive-pazardzhik-rights",
+        "bg": "В спор за авторски права в Пазарджик организаторката Михаела Филева поиска всеки да напише кой припев е пял. Публиката върна листовете само с „ла-ла-ла“.",
+        "en": "In a royalties dispute in Pazardzhik, organiser Mihaela Fileva asks each person to write down the chorus they sang. The crowd hands back pages that all say “la-la-la.”"
+      },
+      {
+        "id": "archive-royalty-committee",
+        "bg": "Басистът басистът Лъчо от Б.Т.Р. поиска хонорар и за паузите между песните. Обясни на комисията, че точно тогава най-ясно се чува колко дълго чака плащането.",
+        "en": "Bass player Lacho, the bassist from B.T.R. asks to be paid for the gaps between songs too. He tells the committee that's when you can hear how long he's been waiting for payment."
+      },
+      {
+        "id": "archive-rozhen-pole",
+        "bg": "Гайдарят Теодосий Спасов предложи на Рожен да мерят пилона в изсвирени хора. При третото хоро хората вече бяха забравили за какво спорят.",
+        "en": "At Rozhen, bagpiper Theodosii Spassov suggests measuring the flagpole in folk dances. By the third dance everyone has forgotten what they were arguing about."
+      },
+      {
+        "id": "archive-folk-licence",
+        "bg": "Михаела Филева внесе описание на хорото стъпка по стъпка. Комисията го върна, защото третата стъпка била „кой както си знае“.",
+        "en": "Mihaela Fileva files a step-by-step description of the folk dance. The committee rejects it because the third step says “Whatever you usually do.”"
+      },
+      {
+        "id": "archive-mara-strawberry-conversion",
+        "bg": "В телевизионен скеч Мария, Мара Отварачката, представи ягодов сок в две разфасовки: половин кило и 500 грама. Водещият опита и двете. Само втората му се стори с вкус на математика.",
+        "en": "In a TV sketch, Mariya ‘the Bottle Opener’ presents strawberry juice in two sizes: half a kilo and 500 grams. The host tries both. Only the second one tastes of maths."
+      },
+      {
+        "id": "archive-mara-bottle-encore",
+        "bg": "В пародия на бирената реклама Мария, Мара Отварачката, отвори бутилка още при репетицията. Режисьорът извика „Снимаме!“. Тя посочи капачката и попита дали и бутилката има дубльор.",
+        "en": "In a beer advert spoof, Mariya ‘the Bottle Opener’ opens the bottle in rehearsal. The director calls ‘Action!’ She points at the cap and asks if the bottle has a stunt double."
+      },
+      {
+        "id": "archive-toni-dacheva-bananas",
+        "bg": "В скеч Тони Дачева изпя „Три кила банани“ на пазара. Продавачът извади кантара и попита след кой куплет ще се разберем за рестото.",
+        "en": "In a sketch, Toni Dacheva sings ‘Three Kilos of Bananas’ at the market. The vendor takes out his scales and asks after which verse they can settle the change."
+      },
+      {
+        "id": "archive-gloria-sour-cherry",
+        "bg": "В скеч за „Пияна вишна“ Глория поиска реквизитът да е истински. След третия дубъл асистентът предложи вишните да имат и резервен състав.",
+        "en": "In a spoof of ‘Drunken Sour Cherry’, Gloria asks for real props. After take three, the assistant suggests the cherries could do with understudies."
+      },
+      {
+        "id": "archive-kamelia-mic-check",
+        "bg": "В пародиен саундчек Камелия поиска микрофонът да е по-тих. Озвучителят намали до нула. От третия ред пак му показаха с ръка да свали още малко.",
+        "en": "In a soundcheck spoof, Kameliya asks for a quieter mic. The sound engineer turns it down to zero. The third row still signals for a little less."
+      },
+      {
+        "id": "archive-galena-preslava-alo",
+        "bg": "В скеч за дуета „За награда“ Галена и Преслава вдигнаха два телефона едновременно. Диджеят сбърка сигнала „заето“ с част от песента и го повтори за бис.",
+        "en": "In a sketch about Galena and Preslava's duet ‘Za nagrada’, they pick up two phones at once. The DJ mistakes the busy signal for part of the arrangement and plays it again as an encore."
+      }
+    ],
+    "screen": [
+      {
+        "id": "archive-lili-film-cut",
+        "bg": "Излезе въображаем трейлър за филма за Лили Иванова. Започва с надпис „Бюджет“, после два пъти го задраскват. Лили се появява в последния кадър да попита кога почва филмът.",
+        "en": "An imaginary trailer for Lili Ivanova's film opens with the word “Budget,” which is crossed out twice. Lili appears in the last frame to ask when the film starts."
+      },
+      {
+        "id": "archive-lili-open-call",
+        "bg": "В скеч за филма на Лили Иванова Димитър Рачков изигра конкурса за финансиране. Издържа три дубъла с репликата „Чакаме отговор“, но режисьорът поиска още един, за да мине и чакането.",
+        "en": "In a sketch about the Lili Ivanova film, Dimitar Rachkov plays the funding contest itself. He gets through three takes saying ‘We're waiting for an answer’, but the director wants one more to capture the waiting."
+      },
+      {
+        "id": "archive-lili-sms-scene",
+        "bg": "В комедия за филма на Лили Иванова най-търсената роля се оказа на телефона. Той единствен знаеше кой кога е позвънил, но на кастинга отказа да даде интервю без зарядно.",
+        "en": "In a comedy about the Lili Ivanova film, the phone is the most sought-after part. It alone knows who called when, but it refuses an interview without a charger."
+      },
+      {
+        "id": "archive-lili-gundi-double",
+        "bg": "Киноманът Димитър Рачков пусна общ билет за „Гунди“ и комедията за филма за Лили Иванова. Антрактът е след първия филм, но само вторият има бис.",
+        "en": "Cinema buff Dimitar Rachkov sells a double bill for Gundi and the comedy about the Lili Ivanova film. There is an interval after the first film, but only the second one has an encore."
+      },
+      {
+        "id": "archive-seveneighths-last",
+        "bg": "След последното предаване на „Седем осми“ Слави Трифонов каза „Останете с нас“. За пръв път зрителите трябваше сами да решат на кой канал.",
+        "en": "At the end of the last Seven Eighths broadcast, Slavi Trifonov says “Stay with us.” For the first time, viewers have to decide which channel that means."
+      },
+      {
+        "id": "archive-seveneighths-seal",
+        "bg": "След последния ефир на „Седем осми“ Слави Трифонов поиска печата на телевизията за спомен. Счетоводството му каза, че ще го получи веднага щом подаде молба с печат.",
+        "en": "After the final Seven Eighths broadcast, Slavi Trifonov asks to keep the station's seal. The accounts office says he can have it as soon as he files a stamped request."
+      },
+      {
+        "id": "archive-seveneighths-78",
+        "bg": "В скеч за края на „Седем осми“ зрителят Иво Сиромахов пресметна, че му остават седем осми от абонамента. Техническата поддръжка го помоли да изчака до края на припева.",
+        "en": "In a Seven Eighths finale sketch, viewer Ivo Siromahov works out he has seven eighths of his subscription left. Technical support asks him to hold until the chorus ends."
+      },
+      {
+        "id": "archive-siromahov-chair",
+        "bg": "В скеч за последния ефир на „Седем осми“ Иво Сиромахов остави стола си празен. На другия ден столът беше единственият, който не беше обявил какво ще прави занапред.",
+        "en": "In a sketch about the final Seven Eighths show, Ivo Siromahov leaves his chair empty. The next day the chair is the only one that hasn't announced its plans."
+      },
+      {
+        "id": "archive-malkovich-entrance",
+        "bg": "Покрай спора за Малкович гардеробиерът Камен Донев получи три въпроса за свободни места и трийсет за правилния вход. Реши да сложи табела „За представлението се влиза тук“.",
+        "en": "Amid the Malkovich theatre row, cloakroom attendant Kamen Donev gets three questions about seats and thirty about the right entrance. He puts up a sign reading “Enter here for the show.”"
+      },
+      {
+        "id": "archive-morfov-doors",
+        "bg": "В скеч за надписите в Народния театър Камен Донев започна да раздава номера за вратите, както за палтата. Накрая някой си тръгна със закачалка и вратата на директорския кабинет.",
+        "en": "In a sketch about theatre door inscriptions, Kamen Donev starts handing out tickets for doors as well as coats. Someone goes home with a hanger and the director's office door."
+      },
+      {
+        "id": "archive-ghost-cast",
+        "bg": "В скеч на режисьора Виктор Божинов във ведомостта на театъра се появи актьор, когото никой не е виждал. Режисьорът най-сетне намери кой да изиграе призрака.",
+        "en": "In a sketch by director Viktor Bozhinov, an actor nobody has ever seen turns up on a theatre payroll. The director finally has someone to play the ghost."
+      },
+      {
+        "id": "archive-translation-grants",
+        "bg": "Преводачката на „Времеубежище“ Анджела Родел в скеч попълни толкова формуляри за един роман, че събра отделна книга. Издателят поиска да започне с нея, защото вече била по-дълга.",
+        "en": "In a sketch, Time Shelter translator Angela Rodel fills in enough forms for a novel to make a book of her own. The publisher asks to start with that one, since it's already longer."
+      },
+      {
+        "id": "archive-museum-lockout",
+        "bg": "Анджела Родел прибра музейните експонати за общия протест с актьорите. Последен напусна пазачът, който попита дали и табелата „Моля, не пипайте“ ще стачкува.",
+        "en": "Angela Rodel locks away the exhibits for a joint walkout with actors. The last person out is the guard, who asks whether the “Please Do Not Touch” sign is striking too."
+      },
+      {
+        "id": "archive-tsantsarova-format",
+        "bg": "В пародия на сутрешния блок Мария Цънцарова зададе въпрос за смяната на формата. От ефира отговориха с нова заставка и същия стар гост.",
+        "en": "In a morning show parody, Maria Tsantsarova asks about the new format. The show answers with new opening credits and the same old guest."
+      },
+      {
+        "id": "archive-tsitiridis-desk",
+        "bg": "След финала на шоуто на Николаос Цитиридис, бюрото му си търси работа в телевизионен скеч. В портфолиото си има четири години опит в слушането отблизо.",
+        "en": "After Nikolaos Tsitiridis's show ends, his desk looks for work in a television sketch. Its portfolio boasts four years of experience listening at close range."
+      },
+      {
+        "id": "archive-millionaire-host",
+        "bg": "В скеч за „Стани богат“ Ники Кънчев попита участника кой е водещият. Участникът поиска помощ от публиката, защото точно тогава Михаил Билалов гледаше от първия ред.",
+        "en": "In a sketch about Who Wants to Be a Millionaire?, Niki Kanchev asks a contestant who's hosting. The contestant asks the audience since Mihail Bilalov is sitting in the front row."
+      },
+      {
+        "id": "archive-tokev-menu",
+        "bg": "Шеф Андре Токев пусна меню „Околовръстното“. Предястието минава бързо, после чакаш четирийсет минути за основното и чуваш, че има ремонт в кухнята.",
+        "en": "Chef André Tokev launches the Ring Road tasting menu. The starter goes quickly, then you wait forty minutes for the main and hear there's work going on in the kitchen."
+      },
+      {
+        "id": "archive-survival-replay",
+        "bg": "Димо Алексиев пусна цялото изпитание без монтаж. На седемнайсетата минута зрителите разбраха какво означава „битка за оцеляване“: още чакат да започне играта.",
+        "en": "Dimo Aleksiev airs a complete challenge unedited. At minute seventeen, viewers learn what a survival challenge really is: they're still waiting for the game to start."
+      },
+      {
+        "id": "archive-bnt-competition",
+        "bg": "На въображаем конкурс за директор на БНТ кандидатът Магърдич Халваджиян обеща телевизията да стане по-близо до зрителите. Първата ѝ идея беше да преместят студиото до спирката.",
+        "en": "At an imaginary contest to run BNT, Magardich Halvadzhiyan promises to bring television closer to viewers. Her first idea is to move the studio out to the tram stop."
+      },
+      {
+        "id": "archive-blaga-awards",
+        "bg": "След фестивална прожекция на „Уроците на Блага“ репортерката Миролюба Бенатова попита за оценката на публиката. От последния ред казаха „Шестица, ама с поука“.",
+        "en": "After a festival screening of Blaga's Lessons, reporter Mirolyuba Benatova asks how the audience would grade it. Someone in the back calls out “Top marks, and I learned my lesson.”"
+      },
+      {
+        "id": "archive-hekimyan-candidate",
+        "bg": "В телевизионна пародия Антон Хекимян се премести от сутрешното студио на предизборна трибуна. На първия въпрос започна със „Зрителите ще решат след рекламите“.",
+        "en": "In a TV parody, Anton Hekimyan moves from the morning studio to a campaign podium. His reply to the first question starts “The viewers will decide after the break.”"
+      },
+      {
+        "id": "archive-avatar-screenings",
+        "bg": "В кинокомедия на Виктор Божинов българско студио гледа „Аватар 3“ и решава да снима направо третата част на свой филм. Във финалните надписи благодари на зрителите, че помнят първите две.",
+        "en": "In Viktor Bozhinov's mock film, a Bulgarian studio watches Avatar 3 and skips straight to the third instalment of its own film. The credits thank the audience for remembering the first two."
+      },
+      {
+        "id": "archive-big-brother-house-log",
+        "bg": "След кавга в „Големия съквартирант“ Магърдич Халваджиян разпечата правилника и го остави до хладилника. На сутринта някой беше подписал само молбата да изхвърлят старото кисело мляко.",
+        "en": "After an argument in Big Housemate, Magardich Halvadzhiyan prints the rules and leaves them by the fridge. By morning the only thing anyone has signed is the petition to throw out the old yoghurt."
+      },
+      {
+        "id": "archive-theatre-protest-funding",
+        "bg": "След спор за парите на театрите трупата на режисьора Виктор Божинов предложи спектакъл без декор. Публиката хареса празната сцена. Попита само кога ще се появи бюджетът, че него го имало в програмата.",
+        "en": "After a row about theatre funding, director Viktor Bozhinov's company pitches a show without a set. Audiences like the empty stage. They just want to know when the budget will make its appearance, since it's on the programme."
+      },
+      {
+        "id": "archive-vuleva-yellow",
+        "bg": "В скеч за „Сигнално жълто“ Албена Вулева интервюира светофар. Той мина на червено, щом го попита с кого е бил на зелено.",
+        "en": "In a Signal Yellow sketch, Albena Vuleva interviews a traffic light. It turns red as soon as she asks who it was with when it went green."
+      },
+      {
+        "id": "archive-vuleva-raykova",
+        "bg": "В телевизионен скеч Албена Вулева и Венета Райкова си размениха микрофоните. След първия въпрос и двете поискаха да си върнат ролята на водеща.",
+        "en": "In a TV sketch Albena Vuleva and Veneta Raykova swap microphones. After the first question, both ask to go back to being the host."
+      }
+    ],
+    "sport": [
+      {
+        "id": "archive-bfu-congress-threshold",
+        "bg": "В скеч за конгреса на БФС Димитър Бербатов предложи да довършат заседанието на терена. Само там всички признавали, че продълженията имат край.",
+        "en": "In a sketch about the football congress, Dimitar Berbatov suggests finishing the meeting on the pitch. It's the only place all sides agree that extra time eventually ends."
+      },
+      {
+        "id": "archive-bfu-opposition",
+        "bg": "В скеч за изборите на БФС Томислав Русев обеща да слуша опозицията. Още на първия въпрос назначи съдия да реши дали опозицията говори от засада.",
+        "en": "In a football federation election sketch, Tomislav Rusev promises to hear the opposition. On the first question he appoints a referee to decide whether the opposition is speaking from offside."
+      },
+      {
+        "id": "archive-hungary-no-crowd",
+        "bg": "Преди мача с Унгария през 2023 г. репортерът Томислав Русев донесе апарат за мерене на шума от трибуните. При празния стадион най-силно се чу как го включва.",
+        "en": "Before the Hungary match in 2023, reporter Tomislav Rusev brings a meter to record the noise of the stands. In the empty stadium, the loudest sound is him switching it on."
+      },
+      {
+        "id": "archive-fans-fixture",
+        "bg": "Томислав Русев отрази как феновете пред стадиона искат оставки, докато вътре започва мач. За първи път в кариерата си му трябваха два резултата за първото полувреме.",
+        "en": "Tomislav Rusev covers supporters outside the ground calling for resignations as a game kicks off inside. For once in his career, he needs two half-time scores."
+      },
+      {
+        "id": "archive-bfu-gala",
+        "bg": "В пародия на юбилея на БФС Стилиян Петров получи покана да обясни в телевизията защо не е получил покана за юбилея.",
+        "en": "In a parody of the football association anniversary, Stiliyan Petrov is invited on TV to explain why he wasn't invited to the anniversary."
+      },
+      {
+        "id": "archive-cup-draw",
+        "bg": "След спор за жребия за Купата Томислав Русев донесе купа с еднакви топки от магазин за играчки. Делегатът поиска да ги претегли, защото точно това го усъмнило.",
+        "en": "After a cup draw dispute, Tomislav Rusev brings in identical balls from a toy shop. The delegate asks to weigh them, because being identical is exactly what makes them suspicious."
+      },
+      {
+        "id": "archive-iliev-resignation",
+        "bg": "В скеч за националния отбор Илиан Илиев подаде оставката си като селекционер. Секретарят на федерацията го помоли най-напред да попълни титулярния състав за срещата по оставката.",
+        "en": "In a national-team sketch, coach Ilian Iliev resigns. The federation secretary asks him to name the starting eleven for the resignation meeting first."
+      },
+      {
+        "id": "archive-homegrown-quota",
+        "bg": "Треньорът Валери Божинов показа младежкия състав като отговор на спора за квотата. Списъкът се оказа на гърба на листа с титулярите, който никой не беше обръщал.",
+        "en": "Coach Vasko the Substitute produces the youth squad list in answer to the homegrown quota row. It's on the back of the first-team list, which nobody had thought to turn over."
+      },
+      {
+        "id": "archive-botev-owner",
+        "bg": "Тодор Неделев попита кой е собственикът на „Ботев“. На касата му отговориха, че за билет могат да му помогнат, но за това още нямат актуална схема на местата.",
+        "en": "Todor Nedelev asks who owns Botev. The ticket office says it can help with tickets, but doesn't have an up-to-date seating plan for that question."
+      },
+      {
+        "id": "archive-cska-stands",
+        "bg": "На мач без публика дикторът Томислав Русев помоли феновете да си заемат местата. После помоли резервите да не сядат всички в един сектор, че на камера изглеждало тъжно.",
+        "en": "At a closed-doors game, announcer Tomislav Rusev asks fans to take their seats. Then he tells the subs not to sit all in one section because it looks sad on camera."
+      },
+      {
+        "id": "archive-referee-badge",
+        "bg": "Валери Божинов обжалва съдийско решение, докато реферът още беше на терена. Реферът поиска бадж „Информация“, така и така всички му задаваха въпроси.",
+        "en": "Vasko the Substitute appeals a call while the referee is still on the pitch. The ref asks for an “Information” badge, since everyone keeps asking him questions anyway."
+      },
+      {
+        "id": "archive-bok-two-doors",
+        "bg": "В скеч за спора в БОК Стефка Костадинова и Весела Лечева пристигнаха пред две врати с една табела. Ключарят поиска медал, че единствен знае коя врата се отваря.",
+        "en": "In a sketch about the Olympic committee row, Stefka Kostadinova and Vesela Lecheva arrive at two doors with one sign. The locksmith asks for a medal for knowing which one opens."
+      },
+      {
+        "id": "archive-bok-recognition",
+        "bg": "След писмото от Лозана Стефка Костадинова предложи двете ръководства на олимпийския комитет да се срещнат на тренировка. Спориха кое има право да излезе първо за загрявка.",
+        "en": "After a letter from Lausanne, Stefka Kostadinova suggests the two Olympic committees meet at training. They argue about who's allowed to warm up first."
+      },
+      {
+        "id": "archive-bok-report",
+        "bg": "След дългия отчет на олимпийския комитет Стефка Костадинова предложи нова дисциплина. Който стигне до последната страница без почивка, взема златото.",
+        "en": "After the Olympic committee's lengthy report, Stefka Kostadinova proposes a new event. Whoever reaches the last page without a break takes gold."
+      },
+      {
+        "id": "archive-nasar-folder",
+        "bg": "В скеч за спора във федерацията Карлос Насар вдигна щангата за секунди. На деловодството му отне две седмици да вдигне папката с документите му.",
+        "en": "In a sketch about the federation row, Karlos Nasar lifts the bar in seconds. The office takes two weeks to lift his file."
+      },
+      {
+        "id": "archive-nasar-qualifier",
+        "bg": "В скеч Карлос Насар отсъди първия кръг от олимпийската квалификация за федерации. Участниците трябваше да вдигнат папката с документите над глава, без да изпадне нито едно приложение.",
+        "en": "In a sketch, Karlos Nasar judges the first Olympic qualifying round for federations. They must lift the paperwork above their heads without a single attachment falling out."
+      },
+      {
+        "id": "archive-emrah-slalom",
+        "bg": "Емрах Стораро и Константин минаха слалом с детски колички. Още на първия конус маршалът ги помоли да намалят поне звука на моторчетата.",
+        "en": "Emrah Storaro and Konstantin race toy cars round cones. At the first one, the marshal asks them to at least turn down the engine sounds."
+      },
+      {
+        "id": "archive-ring-read",
+        "bg": "Вместо боксов мач Емрах Стораро и Атанас Колев приеха двубой по четене. В първия рунд единият поиска съдията да отброи всички думи с по три срички.",
+        "en": "Instead of boxing, Emrah Storaro and Atanas Kolev agree to a reading match. In round one, one of them asks the ref to count all the three-syllable words."
+      },
+      {
+        "id": "archive-tokyo-rhythm",
+        "bg": "След спор за оценки в гимнастиката коментаторката Стефка Костадинова предложи да оценяват и ритъма на журито. Трима съдии вдигнаха табелите в такт. Четвъртият още търсеше своята.",
+        "en": "After a row about gymnastics scores, Stefka Kostadinova suggests scoring the judges for rhythm as well. Three raise the cards in time. The fourth is still looking for his."
+      },
+      {
+        "id": "archive-wrestling-management",
+        "bg": "След спор във федерацията по борба Станка Златева предложи среща на неутрален тепих. Отсреща помолиха все пак да сложат маса, че там имат повече опит.",
+        "en": "After a wrestling federation row, Stanka Zlateva suggests a meeting on a neutral mat. The other side asks for a table, where it has more experience."
+      },
+      {
+        "id": "archive-army-stadium",
+        "bg": "В скеч Димитър Бербатов донесе седалката си от стария стадион „Българска армия“ на строежа на новия. Попита дали поне за нея може да запази старото място.",
+        "en": "In a sketch, Dimitar Berbatov brings his seat from the old Bulgarian Army stadium to the construction site. He asks whether he can at least keep its old spot."
+      },
+      {
+        "id": "archive-hungary-map",
+        "bg": "Докато търсеха стадион за мача с Унгария, Томислав Русев си купи карта на България. До края на емисията беше подчертал повече градове, отколкото кандидати имаше за мача.",
+        "en": "While officials look for a stadium for the Hungary game, Tomislav Rusev buys a map of Bulgaria. By the end of the bulletin he's underlined more cities than there are bidders for the match."
+      },
+      {
+        "id": "archive-varna-volley-host",
+        "bg": "Владимир Николов предложи домакинството на волейбола да го решат с един гейм на плажа във Варна. Спорът приключи при въпроса кой ще носи пясъка за реванша.",
+        "en": "Vladimir Nikolov proposes settling the volleyball hosting dispute with a set on Varna beach. The argument ends when someone asks who'll bring the sand for the away leg."
+      },
+      {
+        "id": "archive-volley-tickets",
+        "bg": "Владимир Николов раздаде автографи на опашката за България–Полша, след като билетите свършиха. Феновете после му върнаха химикалката, че и нея чакали да им дадат.",
+        "en": "Vladimir Nikolov signs autographs in the Bulgaria–Poland queue after tickets sell out. The fans hand his pen back, since they've all had enough of waiting to get things."
+      }
+    ]
+  },
+  "regular": {
+    "politics": [
+      {
+        "id": "miss-misirka",
+        "bg": "Бойко Борисов обяви държавен конкурс „Мис Мисирка“. Короната е от пътни конуси. Победителката ще пререже лентата на отсечката, от която са взети.",
+        "en": "Boyko Borissov unveils the state-funded Miss Turkey pageant. The crown is made of traffic cones. The winner will cut the ribbon on the stretch of road they came from."
+      },
+      {
+        "id": "balloon",
+        "bg": "Делян Пеевски се качи на балон с портрета на Иван Демерджиев. Като видя парламента отвисоко, обяви, че за пръв път има поглед върху цялата коалиция.",
+        "en": "Delyan Peevski goes up in a balloon with Ivan Demerdzhiev's portrait. Looking down on parliament, he announces that he can finally see the whole coalition."
+      },
+      {
+        "id": "two-mics",
+        "bg": "Корнелия Нинова обяви, че партията се е обединила. Донесе два микрофона, за да могат и двете крила да го потвърдят, без да се поглеждат.",
+        "en": "Korneliya Ninova announces that the party is united. She brings two microphones so both factions can confirm it without looking at each other."
+      },
+      {
+        "id": "orchestra",
+        "bg": "Слави Трифонов предложи оркестърът му да влезе в коалицията. На първото гласуване барабанистът поиска думата и всички го чуха, включително в съседната комисия.",
+        "en": "Slavi Trifonov invites his band into the coalition. At the first vote the drummer asks to speak, and everyone hears him, including the committee next door."
+      },
+      {
+        "id": "silence",
+        "bg": "След преговорите никой от партиите не каза дума. Слави Василев анализира мълчанието в три части, като за последната поканиха още двама гости.",
+        "en": "None of the parties says a word after the talks. Slavi Vasilev analyses the silence in three parts. The final part needs two additional guests."
+      },
+      {
+        "id": "dove",
+        "bg": "Гълъб „Гугут“ Донев прати служебния бюджет на финансовата комисия с пощенски гълъб. Гълъбът се върна с поправки и си поиска командировъчните.",
+        "en": "Galab “Gugut” Donev sends the caretaker budget to the finance committee by carrier pigeon. The pigeon comes back with amendments and claims its travel allowance."
+      },
+      {
+        "id": "budget-choir",
+        "bg": "Асен Василев нае хор да изпее бюджета, за да звучи по-достъпно. Парламентът прие първия глас. За втория поиска разбивка на разходите.",
+        "en": "Asen Vasilev hires a choir to sing the budget in a more accessible way. Parliament approves the lead vocal and asks for a cost breakdown for the harmonies."
+      },
+      {
+        "id": "green-ribbon",
+        "bg": "Васил Терзиев преряза лентата на новата велоалея. Колегата с ножицата стигна до края ѝ, преди фотографът да успее да направи втора снимка.",
+        "en": "Vasil Terziev cuts the ribbon on a new bike lane. The official with the scissors reaches the end before the photographer gets a second shot."
+      },
+      {
+        "id": "poll",
+        "bg": "Костадин Костадинов организира допитване с въпрос „Чувате ли ме?“. За секции избра последния ред. На предните вече им беше ясно.",
+        "en": "Kostadin Kostadinov holds a referendum on “Can you hear me?” The back row serves as the polling station. Everyone up front already knows."
+      },
+      {
+        "id": "bell",
+        "bg": "След три часа спорове Наталия Киселова удари звънеца и закри заседанието. От опозицията поискаха право на отговор към звънеца.",
+        "en": "After three hours of arguments, Nataliya Kiselova rings the bell and closes the sitting. The opposition demands a right of reply to the bell."
+      },
+      {
+        "id": "excellency",
+        "bg": "Гълъб „Гугут“ Донев сложи бюрото на колелца, за да улесни ротацията между двамата кандидати. До обяд бюрото вече беше от другата страна на стаята. Двамата още преговаряха.",
+        "en": "Galab “Gugut” Donev puts the desk on wheels to help the two candidates with the rotation. By noon the desk has made it across the room. The candidates are still in talks."
+      },
+      {
+        "id": "seats",
+        "bg": "В телевизионен скеч Румен Радев игра шах срещу парламента. След първия шах депутатите поискаха почивка и прегласуване на последния ход.",
+        "en": "In a TV sketch, Rumen Radev plays chess against parliament. At the first check, MPs call a recess and demand a second vote on the last move."
+      },
+      {
+        "id": "road-credit",
+        "bg": "Бойко Борисов обеща новата отсечка да е готова до есента. После попита кога може да открие табелата, за да има кадри още през лятото.",
+        "en": "Boyko Borissov promises the new road section will be ready by autumn. Then he asks when he can unveil the sign so the cameras have something to film in summer."
+      },
+      {
+        "id": "elections",
+        "bg": "Камелия Нейкова от ЦИК предложи ЦИК да издаде карта за лоялност. При шест печата седмият вот идва със собствена химикалка.",
+        "en": "Kameliya Neykova of the election commission proposes an election loyalty card. After six stamps, the seventh vote comes with a pen of your own."
+      },
+      {
+        "id": "debate",
+        "bg": "Слави Василев посочи победителя в дебата: техника в студиото. Той единствен изпълни обещанието си да сложи край на спора, като изключи микрофоните.",
+        "en": "Slavi Vasilev names the studio technician the winner of the debate. He is the only one who kept his promise to end the argument, by turning off the microphones."
+      },
+      {
+        "id": "blueprint",
+        "bg": "Йордан Цонев внесе поправка към поправката. От деловодството вече питат за кой ден е законът, преди да изпратят копие.",
+        "en": "Yordan Tsonev files an amendment to the amendment. The records office now asks which day’s version of the law you want before sending a copy."
+      },
+      {
+        "id": "pledge",
+        "bg": "Делян Пеевски поиска нова корица за програмата на „Още по-ново начало“. Дизайнерът предложи да сложи годината с молив, че така се трие по-лесно.",
+        "en": "Delyan Peevski orders a new cover for the Even Newer Beginning manifesto. The designer suggests writing the year in pencil so it's easier to erase."
+      },
+      {
+        "id": "field",
+        "bg": "Корнелия Нинова свика кръгла маса, за да спре спора кой е начело. Половин час по-късно щабът ѝ мереше разстоянието от всеки стол до вратата.",
+        "en": "Korneliya Ninova calls a round table to end the argument over who's in charge. Half an hour later her staff is measuring each chair's distance from the entrance."
+      },
+      {
+        "id": "eight-eighths",
+        "bg": "Слави Трифонов даде на гостите си в „Седем осми“ право да посочат министър или да изпеят припев. Листата остана празна, а оркестърът свири два биса.",
+        "en": "Slavi Trifonov lets his Seven Eighths guests name a minister or sing a chorus. The cabinet list stays blank, and the band plays two encores."
+      },
+      {
+        "id": "cabin",
+        "bg": "Гълъб „Гугут“ Донев отчете работата на правителството от кабинков лифт. На междинната станция журналистите му поискаха междинните резултати.",
+        "en": "Galab “Gugut” Donev reports on the government's work from a ski lift. At the middle station, reporters ask for the interim figures."
+      },
+      {
+        "id": "chairs",
+        "bg": "Асен Василев и Бойко Борисов размениха местата си по време на гласуване. В протокола това мина за първата успешна ротация на сесията.",
+        "en": "Asen Vasilev and Boyko Borissov swap seats during a vote. The minutes record it as the first successful rotation of the session."
+      },
+      {
+        "id": "term",
+        "bg": "Продуцентът Магърдич Халваджиян предложи предизборен дебат като риалити. Зрителите могат да изгонят участник с есемес, но трябва да изчакат изборите, за да го махнат и от студиото.",
+        "en": "Producer Magardich Halvadzhiyan pitches a reality election debate. Viewers can vote a contestant out by text, but have to wait for the election to get them out of the studio."
+      },
+      {
+        "id": "minute",
+        "bg": "Слави Трифонов обеща минутка за въпроси. Оркестърът засвири в седем осми и водещият обяви, че времето е изтекло още на първия въпрос.",
+        "en": "Slavi Trifonov promises a minute for questions. The band plays in seven-eight time and he calls time while the first question is still being asked."
+      },
+      {
+        "id": "coalition-menu",
+        "bg": "Кафето в парламента вече има „Коалиционна закуска“ по идея на бай Димитър Рачков. Двете лъжички идват отделно, защото още не са се разбрали кой ще бърка.",
+        "en": "Parliament's café introduces a coalition breakfast devised by Mitko from the canteen. The two teaspoons come separately because nobody has agreed who gets to stir."
+      },
+      {
+        "id": "parking-tariff",
+        "bg": "Васил Терзиев предложи новата зона за паркиране да се казва „Свободно място“. Най-сетне в центъра ще има свободно място поне на табелата.",
+        "en": "Vasil Terziev proposes calling the new parking zone Free Space. At last downtown will have a free space, at least on the sign."
+      },
+      {
+        "id": "festival-budget",
+        "bg": "Асен Василев отвори таблицата с хонорарите за градския празник. След всяка сума председателят на комисията викаше „Бис!“, за да я чуе още веднъж.",
+        "en": "Asen Vasilev opens the spreadsheet of city festival fees. After each figure the committee chair calls “Encore!” just to hear it one more time."
+      },
+      {
+        "id": "park-plan",
+        "bg": "Васил Терзиев показа план за нови дървета в парка. Съседите поискаха най-напред да намерят на картата място, където пак да се скарат на сянка.",
+        "en": "Vasil Terziev presents plans for new trees in the park. The neighbours first want to find somewhere on the map where they can still have an argument in the shade."
+      },
+      {
+        "id": "broadcast-watch",
+        "bg": "Венета Райкова поиска копие на „Ергенът“ без прекъсвания. Пратиха ѝ запис само на рекламите, защото там никой не прекъсва другия.",
+        "en": "Veneta Raykova asks for a copy of The Bachelor without interruptions. They send her just the adverts, since nobody talks over anyone there."
+      }
+    ],
+    "society": [
+      {
+        "id": "euro-change",
+        "bg": "В скеч Виктор Калев влезе в ролята на продавачка и сложи първата си евромонета в рамка. До обяд четирима клиенти поискаха точно нея за ресто.",
+        "en": "In a sketch, Viktor Kalev plays a shopkeeper who frames her first euro coin. By noon four customers have asked for that exact coin as change."
+      },
+      {
+        "id": "e-stamp",
+        "bg": "Йордан Цонев откри електронно гише, което иска мокър печат. Служителят предложи да го снимаш веднага след като го топне в мастилото.",
+        "en": "Yordan Tsonev opens an online counter that requires an ink stamp. The clerk suggests photographing it while the ink is still wet."
+      },
+      {
+        "id": "pass",
+        "bg": "Началник-влакът Китодар Тодоров пристигна навреме. Пътниците останаха на перона, защото по разписание това не можеше да е техният влак.",
+        "en": "Train conductor Kitodar Todorov arrives on time. Passengers stay on the platform because according to the timetable that can't possibly be their train."
+      },
+      {
+        "id": "forecast",
+        "bg": "Синоптичката Никол Станкулова обеща дъжд следобед. Половината квартал запали чушкопеците преди обяд и за малко да я изпревари с облаците.",
+        "en": "Forecaster Nikol Stankulova predicts afternoon rain. Half the neighbourhood turns on their pepper roasters before lunch and nearly beats her to the clouds."
+      },
+      {
+        "id": "pothole",
+        "bg": "Китодар Тодоров кръсти дупката на шосето на себе си, след като пак я уцели. От общината му честитиха водния обект и го насочиха към отдел „Озеленяване“.",
+        "en": "Kitodar Todorov names the pothole after himself after hitting it again. The council congratulates him on his new water feature and refers him to the parks department."
+      },
+      {
+        "id": "air",
+        "bg": "Секретарката на читалището шеф Силвена Роу поиска мирисът на печени чушки да влезе в списъка на ЮНЕСКО. Съседите подписаха, след като обеща да затвори прозореца между девет и два.",
+        "en": "Community centre secretary chef Silvena Rowe nominates the smell of roasted peppers for UNESCO status. The neighbours sign after she agrees to close the window between nine and two."
+      },
+      {
+        "id": "queue",
+        "bg": "В скеч на Виктор Калев продавачката си взе номер за новото електронно гише. Първото съобщение в чата беше от човек, който пази място и на двама съседи.",
+        "en": "In a Viktor Kalev sketch, a shopkeeper takes a number for the new online counter. The first message in the chat is from someone saving a place for two neighbours."
+      },
+      {
+        "id": "instant",
+        "bg": "Пощальонът Тончо Токмакчиев занесе на една съседка коледна картичка през юли. Известието за закъснението пристигна навреме за следващата Коледа.",
+        "en": "Postman Toncho Tokmakchiev delivers a neighbour's Christmas card in July. The delay notification arrives in time for the following Christmas."
+      },
+      {
+        "id": "lane",
+        "bg": "Китодар Тодоров поиска лента за хората, които ще спрат „само за минутка“. Общината го попита каква средна продължителност на минутката да заложи в проекта.",
+        "en": "Kitodar Todorov asks for a lane for drivers stopping “just for a minute.” The council asks how long a minute ought to be in the plans."
+      },
+      {
+        "id": "meters",
+        "bg": "Камен Донев свика събрание за умните електромери. Първата му икономия беше да изключи лампата, преди да са стигнали до точка „Разни“.",
+        "en": "Kamen Donev calls a residents' meeting about smart meters. His first saving is switching off the light before they reach any other business."
+      },
+      {
+        "id": "broadband",
+        "bg": "В скеч Мария Сапунджиева играе леля Сийка, която обяви, че в селото вече има оптичен интернет. Монтажниците още работеха, но тя вече беше пратила на внучката си три снимки на кабела.",
+        "en": "In a sketch, Mariya Sapundzhieva plays Aunt Siyka, who announces that her village finally has fibre broadband. The crew is still wiring it in, but she's already sent her granddaughter three photos of the cable."
+      },
+      {
+        "id": "benches",
+        "bg": "В скеч Камен Донев премести таблата си до първата пейка с контакт. Обясни, че на него ток не му трябва. Иска просто противникът му да спре да става да зарежда телефона.",
+        "en": "In a sketch, Kamen Donev moves his backgammon board next to the first park bench with a socket. He doesn't need the electricity. He just wants his opponent to stop leaving to charge his phone."
+      },
+      {
+        "id": "menu",
+        "bg": "Шеф Андре Токев пусна меню с плаваща цена на таратора. Ако го поръчаш преди обедните новини, още е по курса на краставицата от сутринта.",
+        "en": "Chef André Tokev puts tarator on a floating price. If you order before the midday news, you still get the morning cucumber rate."
+      },
+      {
+        "id": "ai",
+        "bg": "Иво Сиромахов обучи общинския чатбот да отговаря на жалби. Даде му три седмици. На втория ден вече отговаряше „Това е към друга дирекция“.",
+        "en": "Ivo Siromahov trains the council chatbot to handle complaints. He gives it three weeks. By day two it can already say “That's a different department.”"
+      },
+      {
+        "id": "mountain",
+        "bg": "Планинарят Боян Петров в сценка окачи табела „Тук няма обхват“. Петима туристи го помолиха да им я снима и да им прати снимката.",
+        "en": "Mountain lodge keeper Boyan Petrov puts up a sign saying “No signal here.” Five hikers ask him to photograph it and send it to them."
+      },
+      {
+        "id": "remont",
+        "bg": "Бойко Борисов учреди награда за ремонт на ремонта. Победителят получава ножица, лента и право да открие отсечката още веднъж.",
+        "en": "Boyko Borissov creates an award for repairing a previous repair. The winner gets scissors, ribbon and permission to reopen the road one more time."
+      },
+      {
+        "id": "gifts",
+        "bg": "Александра Богданска продава в буркан „автентично софийско задръстване“. На етикета пише да го отвориш в петък следобед и да изчакаш поне четиридесет минути.",
+        "en": "Aleksandra Bogdanska sells authentic Sofia traffic in a jar. The label says to open it on Friday afternoon and wait at least forty minutes."
+      },
+      {
+        "id": "cabbage",
+        "bg": "Китодар Тодоров занесе кисело зеле на изложение за полезни храни. Сложи табела „Пробиотик от Северозапада“ и продаде и бидона.",
+        "en": "Kitodar Todorov brings fermented cabbage to a wellness fair. He puts up a sign reading “Northwestern probiotic” and sells the barrel too."
+      },
+      {
+        "id": "bees",
+        "bg": "Шеф Иван Манчев в скеч продава мед от балкон в центъра. На въпроса защо е толкова скъп отговори, че пчелите му плащат синя зона.",
+        "en": "In a sketch, Chef Ivan Manchev sells honey from a city-centre balcony. Asked about the price, he explains that his bees pay for downtown parking."
+      },
+      {
+        "id": "drone",
+        "bg": "Дани Петканов прати дрон да метне кърпа на първия ред на плажа. Кърпата падна върху спасителя, който му запази място до табелата с правилата.",
+        "en": "Dani Petkanov sends a drone to drop a towel in the front row on the beach. It lands on the lifeguard, who saves him a spot beside the rules sign."
+      },
+      {
+        "id": "window",
+        "bg": "Димитър Рачков в ролята на ватман сложи в автобуса надпис „Проветрявайте“. На втората спирка една пътничка го помоли да затвори, защото въздухът бил от лошата страна.",
+        "en": "Transit driver Dimitar Rachkov puts up a sign asking people to open the windows. At the second stop a neighbour asks him to close them, because the air is coming from the wrong side."
+      },
+      {
+        "id": "neighbours",
+        "bg": "При пробата на сирените Камен Донев излезе с мегафон. Докато всички слушаха, напомни, че само два апартамента са платили за чистачка.",
+        "en": "When the sirens are tested, Kamen Donev steps out with a megaphone. While everybody is listening he reminds them that only two flats have paid for the cleaner."
+      },
+      {
+        "id": "rail-hotel",
+        "bg": "В скеч Геро изпита бутона за събуждане в спалния вагон. Натисна го още на гарата, за да попита може ли да го събудят, когато влакът най-сетне тръгне.",
+        "en": "In a sketch, Gero tests the wake-up button in a sleeper carriage. He presses it before departure to ask if they'll wake him once the train finally starts moving."
+      },
+      {
+        "id": "returns",
+        "bg": "В скеч Виктор Калев играе баба от Трън, която върна бутилки и си тръгна с два компота. На внука си обясни, че така се инвестира в плодове.",
+        "en": "In a sketch, Viktor Kalev plays a grandmother from Tran who returns her bottles and goes home with two jars of compote. She tells her grandson that's how you invest in fruit."
+      },
+      {
+        "id": "strike-footsteps",
+        "bg": "Ивет Лалова засече крачките си по време на транспортната стачка. Пътят от „Люлин“ до работа излезе нова тренировъчна дисциплина, въпреки че наградата беше карта за градския транспорт.",
+        "en": "Ivet Lalova counts her steps during the transport strike. The walk from Lyulin to work turns into a new training event, though the prize is a public transport pass."
+      },
+      {
+        "id": "parking-barrier",
+        "bg": "Китодар Тодоров намери скоба на колата си за четвърти петък подред и поиска абонамент. От синята зона му предложиха да му запазят скобата по регистрационен номер.",
+        "en": "Kitodar Todorov finds a clamp on his car for the fourth Friday running and asks for a subscription. The parking office offers to reserve the clamp by number plate."
+      },
+      {
+        "id": "monument-location",
+        "bg": "След спора за клипа пред Асеневци режисьорът Виктор Божинов засне припева пред зелено платно. Публиката пак се скара какво би трябвало да има на фона.",
+        "en": "After the row over a video at the Assenevtsi monument, director Viktor Bozhinov films the chorus in front of a green screen. Viewers still argue about what should be in the background."
+      },
+      {
+        "id": "euro-parking-meter",
+        "bg": "В скеч на Виктор Калев паркомат отказа монетата на продавачката и я насочи към друг паркомат. Тя го похвали, че вече отговаря точно като истинско гише.",
+        "en": "In a Viktor Kalev sketch, a parking meter rejects a shopkeeper's coin and sends her to a second meter. She praises it for already sounding just like a real service counter."
+      },
+      {
+        "id": "new-library-room",
+        "bg": "В книжната хроника на Булгарити Георги Господинов откри читалня „Времеубежище“. На вратата пише „Тишина“. Дори човекът, донесъл баница, я разчупи в предишното десетилетие.",
+        "en": "In Bulgarity's book news, Georgi Gospodinov opens a Time Shelter reading room. The door says “Silence”. Even the reader who brought banitsa breaks it in the previous decade."
+      }
+    ],
+    "online": [
+      {
+        "id": "zlatka-ring",
+        "bg": "Златка Райкова показа годежния си пръстен и даде код за 15% отстъпка. Кодът е валиден до следващото ѝ „завинаги“.",
+        "en": "Zlatka Raykova shows off her engagement ring and offers a fifteen percent discount. The code is valid until her next “forever.”"
+      },
+      {
+        "id": "zlatka-minimal",
+        "bg": "Златка Райкова снима обиколка на „минималистичния“ си гардероб. За втората част ще трябва да презареди батерията на дрона.",
+        "en": "Zlatka Raykova films a tour of her “minimalist” wardrobe. The drone will need recharging before part two."
+      },
+      {
+        "id": "brandova-nose",
+        "bg": "В скеч за първа среща Александра Богданска кара Дани Петканов да оцени кавалерството си по усет. Дани се оглежда за подсказка. От съседната маса само му прошепват да дръпне стола.",
+        "en": "In a first-date sketch, Aleksandra Bogdanska asks Dani Petkanov to rate his own manners by instinct. He looks around for clues. Someone at the next table whispers, ‘Just pull out her chair.’"
+      },
+      {
+        "id": "brandova-silent",
+        "bg": "Александра Богданска спира социалните мрежи за седмица. Ще излъчва на живо всеки час, за да знаем как се справя без тях.",
+        "en": "Aleksandra Bogdanska takes a week off social media. She'll livestream every hour so we know how she's coping without it."
+      },
+      {
+        "id": "kulagrim-filters",
+        "bg": "Валентин Кулагин пусна филтър „Лека корекция“. Лицевото разпознаване вече не те познава. Абонатите си остават, защото са свикнали.",
+        "en": "Valentin Kulagin releases a “Minor Touch-up” filter. Face recognition stops recognising you. Your subscribers stay because they're used to it."
+      },
+      {
+        "id": "kulagin-commute",
+        "bg": "В телевизионен скеч Кулагин гримира трамвай, преди да излезе по линия 5. Пътниците го познаха по звука още преди да видят бронзанта.",
+        "en": "In a TV sketch, Kulagin makes over a tram before it goes out on line five. Passengers recognise it by the sound before they see the bronzer."
+      },
+      {
+        "id": "parvi-log",
+        "bg": "Влогърите Стан и Стефи се пробваха да изкарат минута без телефон. Гледаха записа два пъти, за да разберат какво са правили през това време.",
+        "en": "Vloggers Stan and Steffi try going one minute without a phone. They watch the footage twice to find out what they did with the time."
+      },
+      {
+        "id": "dogs",
+        "bg": "Влогърката Стефи направи профил на кучето си Шаро. Първата му платена реклама беше за каишка, от която избяга на осмата секунда.",
+        "en": "Vlogger Steffi makes an account for her dog Sharo. His first sponsored advert is for a leash he escapes from in the eighth second."
+      },
+      {
+        "id": "bri",
+        "bg": "Създателката на видеа Ивка Бейбе показа как се облича за работа от вкъщи. Ризата се вижда в безплатната версия. За да разбереш дали е по пижама отдолу, трябва да се абонираш.",
+        "en": "Video creator Ivka Beybe demonstrates how she dresses for remote work. The shirt is in the free version. You need a subscription to see if she's wearing pyjamas underneath."
+      },
+      {
+        "id": "salad",
+        "bg": "Йордан Йовчев обеща салата с десет съставки. Преброи домата, краставицата и осемте лъжички протеин поотделно.",
+        "en": "Yordan Yovchev promises a ten-ingredient salad. He counts the tomato, the cucumber and each of the eight scoops of protein separately."
+      },
+      {
+        "id": "views",
+        "bg": "Дани Петканов направи видео за ползата от тишината. От прегледа му са останали музиката, две реклами и молбата да натиснем камбанката.",
+        "en": "Dani Petkanov makes a video about the benefits of silence. The final cut keeps the background music, two ads and a request to hit the notification bell."
+      },
+      {
+        "id": "makeup",
+        "bg": "Гримьорът Валентин Кулагин качи „Грим за три минути“. На втората минута още благодареше на спонсорите. Гримът започва в следващия клип.",
+        "en": "Makeup artist Valentin Kulagin uploads “Makeup in Three Minutes”. Two minutes in he's still thanking the sponsors. The makeup begins in the next clip."
+      },
+      {
+        "id": "hauls",
+        "bg": "Александра Богданска отвори магазин за вече разопаковани пратки. За клиентите, които държат на изненадата, предлага да им върне цената на доставката в плик без надпис.",
+        "en": "Aleksandra Bogdanska opens a shop selling parcels that've already been unboxed. For anyone who still wants a surprise, she'll send the delivery fee back in an unmarked envelope."
+      },
+      {
+        "id": "softlaunch",
+        "bg": "В скеч за „Ергенът“ Алек Младенов пусна обща снимка с роза, но някой беше изрязал розата. Наум Шопов обяви, че тя ще даде обяснение на следващата церемония.",
+        "en": "In a Bachelor sketch, Alek Mladenov posts a photo with a rose, but someone has cropped out the rose. Host Naum Shopov says it will explain itself at the next ceremony."
+      },
+      {
+        "id": "not-sponsored",
+        "bg": "Александра Богданска рекламира фритюрник, който прави вечерята спонтанна. При първото включване приложението поиска сценарий и две снимки за одобрение.",
+        "en": "Lora Likeova advertises an air fryer for spontaneous dinners. The first time it powers on, the app requests a script and two photos for approval."
+      },
+      {
+        "id": "wifi",
+        "bg": "В скеч Венета Райкова покани рутера си за разговор. Той прекъсна на най-интересния въпрос и се върна чак след рекламите.",
+        "en": "In a sketch, Veneta Raykova interviews her router. It drops out at the most interesting question and comes back after the break."
+      },
+      {
+        "id": "pod",
+        "bg": "Дани Петканов купи два микрофона за гости. Първият гост не успя да каже дума, но Дани обяви, че разговорът е най-естественият му досега.",
+        "en": "Dani Petkanov buys two guest microphones. The first guest never gets a word in, but Dani calls it his most natural conversation yet."
+      },
+      {
+        "id": "caption",
+        "bg": "Александра Богданска обяви конкурс за най-спонтанна снимка. Участниците имат три часа за репетиции и пет минути да изглеждат изненадани.",
+        "en": "Lora Likeova announces a contest for the most spontaneous picture. Contestants get three hours to rehearse and five minutes to look surprised."
+      },
+      {
+        "id": "fridge",
+        "bg": "Шеф Андре Токев тества умен хладилник. Хладилникът изреди какво има вътре и предложи да поръчат храна, за да не го занимават повече.",
+        "en": "Chef André Tokev tests a smart fridge. It lists what's inside, then suggests ordering food so nobody has to bother it again."
+      },
+      {
+        "id": "styling",
+        "bg": "Валентин Кулагин представи палитра „Парламентарен здрач“. Има нюанс „преди прегласуване“ и два за служебен кабинет, защото един обикновено не стига.",
+        "en": "Valentin Kulagin launches his Parliamentary Twilight palette. It has a Before the Revote shade and two for a caretaker cabinet, because one is rarely enough."
+      },
+      {
+        "id": "necklace",
+        "bg": "Златка Райкова пусна „дискретно бижу за всеки ден“. Купувачите го получават с платформа, а при нужда от повдигане се доплаща за кран.",
+        "en": "Zlatka Raykova releases an “understated everyday piece of jewellery.” It comes by flatbed, with a crane available at an extra charge."
+      },
+      {
+        "id": "subscribe",
+        "bg": "Създателката на видеа Ивка Бейбе обяви курс по скромност. Първите сто курсисти получават рамка „Първите сто“ за профилната си снимка.",
+        "en": "Video creator Ivka Beybe announces a course in humility. The first hundred students get an “I Was One of the First Hundred” frame for their profile pictures."
+      },
+      {
+        "id": "voice-note",
+        "bg": "Създателката на видеа Ивка Бейбе обеща кратко извинение в сторита. На деветото още обясняваше защо предишните осем са били нужни.",
+        "en": "Video creator Ivka Beybe promises a brief apology in stories. By story nine she's still explaining why the first eight were necessary."
+      },
+      {
+        "id": "algorithm",
+        "bg": "Йордан Йовчев качи снимка на дюля и алгоритъмът я сложи при предтренировъчните добавки. До вечерта феновете питаха по колко дюли да пият на ден.",
+        "en": "Yordan Yovchev posts a quince and the algorithm files it under pre-workout supplements. By evening fans are asking how many quinces to take a day."
+      },
+      {
+        "id": "diona-sponsor",
+        "bg": "В пародийна реклама Диона представи „Нурофолк“ срещу главоболие от коментарите. Листовката препоръча да намалиш дозата до два коментара на ден.",
+        "en": "In a parody advert, Diona presents Nurofolk for headaches caused by online comments. The leaflet recommends cutting down to two comments a day."
+      },
+      {
+        "id": "galin-romance-pr",
+        "bg": "Галин засне клип с две актриси и една любовна история. Според договора най-дългата му връзка е с алгоритъма: седем дни и с опция за подновяване.",
+        "en": "Galin films a love story with two actresses. The longest relationship in the contract is with the algorithm: seven days with an option to renew."
+      },
+      {
+        "id": "emrah-comments",
+        "bg": "Емрах Стораро снима клип, в който форсира колата. При втория дубъл съседът излезе по чехли и го помоли най-сетне да тръгва.",
+        "en": "Emrah Storaro films himself revving his car. On the second take, a neighbor comes out in slippers and asks him to get going already."
+      },
+      {
+        "id": "emrah-book",
+        "bg": "Емрах Стораро и Атанас Колев решиха спора си с четене на глас. Единият стигна до втора страница. Публиката още беше на коментарите под заглавието.",
+        "en": "Emrah Storaro and Atanas Kolev settle their dispute by reading aloud. One reaches page two. The audience is still in the comments under the title."
+      }
+    ],
+    "music": [
+      {
+        "id": "lili-soundcheck",
+        "bg": "Лили Иванова изпя една нота, за да пробва микрофона. От залата се чу „Бис!“. Тонрежисьорът обяви, че за втората нота вече трябва билет.",
+        "en": "Lili Ivanova sings a single note to test the microphone. Someone calls for an encore. The sound engineer announces that the second note requires a ticket."
+      },
+      {
+        "id": "azis-vinyl",
+        "bg": "Азис пуска плоча с пайети по обложката. В магазина питат дали да я сложат при винилите, или при вечерните тоалети.",
+        "en": "Azis releases a record with a sequined sleeve. The shop asks whether it belongs with the vinyl or the evening wear."
+      },
+      {
+        "id": "galena-club",
+        "bg": "Галена направи клубен хит с припев „Къде си?“. Следващия петък всички в дискотеката пратиха локация на майките си по едно и също време.",
+        "en": "Galena turns “Where are you?” into a club anthem. The following Friday, everyone at the club sends their mothers their location at exactly the same time."
+      },
+      {
+        "id": "preslava-bis",
+        "bg": "Преслава обяви последната песен, но публиката я върна за пет биса. На шестия от бара попитаха кой иска кафе.",
+        "en": "Preslava announces her final song, but the audience calls her back for five encores. By the sixth, the bar is taking coffee orders."
+      },
+      {
+        "id": "sofi",
+        "bg": "Софи Маринова се разпява в читалището. Съседките от другата страна на улицата затвориха прозорците и пак знаеха целия припев.",
+        "en": "Sofi Marinova warms up at the community hall. The neighbors across the street shut their windows and still learned the whole chorus."
+      },
+      {
+        "id": "gloria",
+        "bg": "Глория обяви концерт с дрескод „официално“. Първият ред дойде в анцузи с кант и настоя, че с този модел ходи и на сватби.",
+        "en": "Gloria announces a formal dress code for her concert. The front row shows up in striped tracksuits and insists this is what they wear to weddings."
+      },
+      {
+        "id": "emilia",
+        "bg": "Докато Емилия записва акустична версия на стар хит, съсед отключва колата си. Песента излезе с най-разпознаваемото „пиу-пиу“ в квартала.",
+        "en": "While Emilia records an acoustic version of an old hit, a neighbor unlocks his car. The track is released with the most recognizable beep in the neighborhood."
+      },
+      {
+        "id": "diona",
+        "bg": "Диона пусна песен от единайсет секунди. Радиоводещите най-сетне имат какво да пуснат между рекламата за кредит и рекламата за рефинансиране.",
+        "en": "Diona releases an eleven-second song. Radio hosts finally have something to play between the loan advert and the refinancing advert."
+      },
+      {
+        "id": "krisko",
+        "bg": "Криско предложи музикално интро за електронния дневник. Оттогава двойката по математика идва с повече бас от абитуриентския бал.",
+        "en": "Krisko pitches a theme song for the school grades app. A failing math grade now arrives with more bass than prom night."
+      },
+      {
+        "id": "grafa",
+        "bg": "Графа направи песен от звуците на софийския транспорт. В клипа показват как чака трамвая. Оказа се по-дълъг от песента.",
+        "en": "Grafa makes a song out of Sofia transit sounds. The video shows him waiting for the tram. It runs longer than the song."
+      },
+      {
+        "id": "michaela",
+        "bg": "Михаела Филева изпя джингъл за завръщане от отпуск. Стана хит в понеделник, защото всички го използваха за аларма и никой не го чу докрай.",
+        "en": "Mihaela Fileva sings a jingle about getting back from vacation. It goes big on Monday, when everyone sets it as their alarm and nobody hears the end."
+      },
+      {
+        "id": "orlin",
+        "bg": "Орлин Горанов записа дует в стар асансьор за акустиката. Първото изпълнение свърши с дълъг висок тон, докато чакаха техник на четвъртия етаж.",
+        "en": "Orlin Goranov records a duet in an old elevator for the acoustics. The first take ends with a long high note while they wait for a technician on the fourth floor."
+      },
+      {
+        "id": "molec",
+        "bg": "Молец обявиха съвсем тих концерт в панелен блок. Съседът отгоре слезе да се оплаче, че не чува добре и иска да го усилят.",
+        "en": "Molec announce a whisper-quiet gig in a tower block. The upstairs neighbor comes down to complain that he can't hear properly and wants them to turn it up."
+      },
+      {
+        "id": "papi",
+        "bg": "Папи Ханс завърши песента си с „имам да ти казвам нещо“. Вторият сингъл излиза другия месец. Тогава ще разберем и какво.",
+        "en": "Papi Hans ends his song with “I have something to tell you.” The follow-up single comes out next month. That's when we'll find out what."
+      },
+      {
+        "id": "dara",
+        "bg": "Дара покани трийсет доброволци за хор. Половината записали час за танци в същата зала. Накрая всички пяха, но на припева хорът беше с гръб.",
+        "en": "Dara invites thirty volunteers to sing in a choir. Half booked a dance class in the same room. Everyone sings in the end, but the chorus is performed with their backs turned."
+      },
+      {
+        "id": "btr",
+        "bg": "Б.Т.Р. изпробваха нова песен в читалището. Пенсионерският клуб я одобри, с една забележка: да повторят куплета, че хорото още не се е затворило.",
+        "en": "B.T.R. test a new song at the community hall. The pensioners' club approves with one request: repeat the verse, because their circle dance isn't closed yet."
+      },
+      {
+        "id": "kukeri",
+        "bg": "Графа записа техно с истински кукерски чанове. Помоли за още един чист дубъл, но кавалджията Теодосий Спасов вече си беше тръгнал.",
+        "en": "Grafa records techno with real kukeri bells. He asks for one more clean take, but the gloriously loud Theodosii Spassov has already gone home."
+      },
+      {
+        "id": "spens",
+        "bg": "Спенс направи рап от гласовите указания на навигацията. Публиката запомни само припева. В София „преизчислявам“ се чува по три пъти на всяко кръстовище.",
+        "en": "Spens makes a rap track out of satnav directions. The audience only learns the chorus. In Sofia, you hear “recalculating” three times at every junction."
+      },
+      {
+        "id": "press-track",
+        "bg": "В дует на Азис и Глория припевът се казва „Поне ми прати емоджи“. В клипа отговорът е три точки, а след третия куплет и те изчезват.",
+        "en": "In a duet by Azis and Gloria, the chorus is called “At Least Send an Emoji.” The video shows three typing dots, and even they disappear after the third verse."
+      },
+      {
+        "id": "galena-ear",
+        "bg": "Галена записа песен за купон след полунощ. Вместо барабани в припева остави съседа, който тропа отгоре. За първи път влезе в такт.",
+        "en": "Galena records a song about a party after midnight. Instead of drums, the chorus uses the upstairs neighbor banging on the floor. For once he's in time."
+      },
+      {
+        "id": "lili-speaker",
+        "bg": "На открит концерт Лили Иванова започна „Ветрове“ точно когато се извихри буря. Първият ред изпусна чадърите, но никой не пусна билета си.",
+        "en": "At an outdoor concert Lili Ivanova starts “Winds” just as a storm blows in. The front row loses their umbrellas, but nobody lets go of their ticket."
+      },
+      {
+        "id": "part-three",
+        "bg": "В скеч DJ Станчо пусна трета част на ремикс, без да е качил първите две. Публиката поиска да чуе втората, за да разбере кой е оцелял след първия бас.",
+        "en": "In a sketch, DJ Stancho releases part three of a remix without uploading the first two. The audience asks for part two to find out who survived the first bass drop."
+      },
+      {
+        "id": "concert-shirt",
+        "bg": "Криско пусна тениска за онези, които идват само за последното парче. Отпред пише „Тук съм от саундчека“, за да си спестят обясненията.",
+        "en": "Krisko sells a shirt for people who only turn up for the last song. It says “Been here since soundcheck” so they don't owe anyone an explanation."
+      },
+      {
+        "id": "taxi-radio",
+        "bg": "В скеч Наско от Б.Г. Радио се качи в такси и чу собствения си глас в джингъл. Шофьорът усили радиото, но намали апарата само за времето на припева.",
+        "en": "In a sketch, Nasko from BG Radio gets into a taxi and hears his own voice in a jingle. The driver turns up the radio, but pauses the meter only for the chorus."
+      },
+      {
+        "id": "galin-alo",
+        "bg": "Галин и Алисия спорят кой е измислил „Ало“ в припева. От телефонната компания им пуснаха запис „Моля, останете на линия“. Те го запазиха за ремикса.",
+        "en": "Galin and Alisia argue over who came up with “Hello” in the chorus. The phone company plays “Please hold.” They keep it for the remix."
+      },
+      {
+        "id": "dara-fee",
+        "bg": "След спора за варненския концерт феновете на Дара поискаха бис, а зрителите във Фейсбук поискаха да видят и фактурата за биса.",
+        "en": "After the row over a Varna concert, Dara's fans ask for an encore. Viewers on Facebook ask to see the invoice for the encore, too."
+      },
+      {
+        "id": "papihans-line-item",
+        "bg": "В музикален скеч Папи Ханс изпя балада за „Други разходи“ от общинския бюджет. Най-много аплодираха хората, които от години искат да разберат какви са.",
+        "en": "In a musical sketch, Papi Hans sings a ballad about “Other expenses” in the city budget. The loudest applause comes from people who've spent years asking what the expenses are."
+      },
+      {
+        "id": "turnovo-echo",
+        "bg": "Графа пя в скеч край Асеневци във Велико Търново. Ехото върна припева толкова убедително, че на плаката за следващата вечер го вписаха като подгряващ изпълнител.",
+        "en": "In a sketch, Grafa sings beside the Assenevtsi monument in Veliko Tarnovo. The echo returns the chorus so convincingly it gets a support slot on the next night's poster."
+      },
+      {
+        "id": "mara-half-kilo",
+        "bg": "В скеч Мария, позната като Мара Отварачката, поръча „500 грама ягоди, че половин кило са много“. Продавачът сложи една и съща кошничка на двата кантара и я попита коя сметка да анулира.",
+        "en": "In a sketch, pop-folk singer Mariya ‘the Bottle Opener’ orders ‘500 grams of strawberries, because half a kilo is too much’. The vendor puts the same basket on both scales and asks which bill to void."
+      },
+      {
+        "id": "galena-last-bis",
+        "bg": "В концертен скеч Галена обяви последната песен три пъти. На четвъртия път тонрежисьорът си записа, че това вече е заглавие на албум.",
+        "en": "In a concert sketch, Galena announces the last song three times. On the fourth, the sound engineer writes it down as an album title."
+      },
+      {
+        "id": "azis-paparazzi-lights",
+        "bg": "В скеч Азис обърка светкавиците на папараците с осветлението за клипа. Помоли ги за още един дубъл. Двама веднага поискаха да ги пишат в надписите.",
+        "en": "In a sketch, Azis mistakes the paparazzi flashes for the lighting on his video shoot. He asks for another take. Two immediately ask for a credit."
+      },
+      {
+        "id": "emilia-autocue",
+        "bg": "Във въображаемо участие Емилия прочете „[аплодисменти]“ от аутокюто. Публиката се подчини, а озвучителят поиска текстът му да е с повече реплики.",
+        "en": "In an imaginary performance, Emiliya reads ‘[applause]’ from the autocue. The audience obeys, and the sound engineer asks for more lines."
+      },
+      {
+        "id": "ivana-dedications",
+        "bg": "В сценичен скеч Ивана прие поздрави за всички рожденици. На третата маса списъкът стигна до хора, които още не бяха родени, но щяха да празнуват догодина.",
+        "en": "In a stage sketch, Ivana takes birthday dedications. By the third table the list includes people who haven't been born yet but will be celebrating next year."
+      }
+    ],
+    "screen": [
+      {
+        "id": "veneta-sun",
+        "bg": "В „Горещо“ Венета Райкова покани синоптик да обясни горещините. Първият ѝ въпрос беше къде е прекарал нощта на 12 август. Цяла България забрави за прогнозата.",
+        "en": "On her Hot Seat show, Veneta Raykova invites a forecaster to explain the heatwave. Her first question is where he spent the night of August 12. The whole country forgets about the forecast."
+      },
+      {
+        "id": "veneta-mirror",
+        "bg": "В телевизионен скеч Венета Райкова интервюира огледалото си. Най-сетне гостът ѝ отговори с „А ти?“ още на първия въпрос.",
+        "en": "In a TV sketch, Veneta Raykova interviews her mirror. For once her guest fires back “And you?” at the very first question."
+      },
+      {
+        "id": "tsantsarova",
+        "bg": "В пародия на сутрешен блок Мария Цънцарова даде на госта една минута за отговор. Той започна с „Нека се върнем към 1997 г.“ и успя да стигне до февруари.",
+        "en": "In a morning show parody, Maria Tsantsarova gives a guest one minute to answer. He starts with “Let's go back to 1997” and only makes it to February."
+      },
+      {
+        "id": "niko",
+        "bg": "Николай Дойнов прочете новините от пътнически влак. На гарата казаха „оставайте с нас“, а кондукторът помоли зрителите с билет до Мездра все пак да слязат.",
+        "en": "Nikolay Doynov reads the news from a train. The broadcast says “Stay with us.” The conductor reminds anyone with a ticket to Mezdra that they still need to get off."
+      },
+      {
+        "id": "tsoneva",
+        "bg": "В пародийно интервю на Цветанка Ризова гостът обеща да се върне на въпроса след рекламите. Същата реклама върви вече трети сезон.",
+        "en": "In a Tsvetanka Rizova parody interview, the guest promises to come back to the question after the break. The same advert is now in its third season."
+      },
+      {
+        "id": "lyubenov",
+        "bg": "Георги Любенов покани трима души да обяснят бюджета. След двайсет минути зрителите знаеха само кой от тях е ял филия с лютеница като дете.",
+        "en": "Georgi Lyubenov invites three people to explain the budget. Twenty minutes later, viewers only know which one ate bread with lyutenitsa as a child."
+      },
+      {
+        "id": "simeonov-credits",
+        "bg": "Драго Симеонов обяви края на предаването, но гостът му каза „само да довърша“. Режисьорът пусна финалните надписи втори път, вече с правописните поправки.",
+        "en": "Drago Simeonov signs off, but his guest asks for one last word. The director rolls the credits a second time, with the typos fixed."
+      },
+      {
+        "id": "rachkov",
+        "bg": "Димитър Рачков озвучи училищния звънец за комедиен спектакъл. Изимитира и класната. Хора от последния ред станаха да си оправят чиновете.",
+        "en": "Dimitar Rachkov voices a school bell for a comedy show, then does an impression of the teacher. People in the back row stand up to tidy their desks."
+      },
+      {
+        "id": "gero",
+        "bg": "Геро изигра и двамата финалисти в телевизионен скеч. Спечели и загуби в един кадър. После от публиката поискаха да чуят какво ще каже победеният.",
+        "en": "Gero plays both finalists in a TV sketch. He wins and loses on camera at the same time. Then the audience asks for the loser's speech."
+      },
+      {
+        "id": "maria",
+        "bg": "Мария Сапунджиева изигра три съседки на събрание на входа. На финала публиката я избра за касиер. Трите веднага поискаха да видят касовата книга.",
+        "en": "Mariya Sapundzhieva plays three neighbors at a building meeting. The audience elects her treasurer. All three immediately ask to see the books."
+      },
+      {
+        "id": "toncho",
+        "bg": "Тончо Токмакчиев преведе чиновническото „Ще направим необходимото“ на разговорен български. Преводът е „Елате пак в сряда“.",
+        "en": "Toncho Tokmakchiev translates the bureaucratic “We will take the necessary steps” into everyday language. It means “Come back on Wednesday.”"
+      },
+      {
+        "id": "bazov",
+        "bg": "Ненчо Балабанов имитира билетен автомат на сцената. Някой от залата му подаде два лева и поиска една спирка до вкъщи.",
+        "en": "Nencho Balabanov impersonates a ticket machine on stage. Someone in the audience hands him two leva and asks for a ticket one stop home."
+      },
+      {
+        "id": "theatre",
+        "bg": "Камен Донев измисли пиеса в Народния театър за търсене на изгубен билет. След премиерата публиката го търсеше в гардероба, защото това беше единственото място, където героят не погледна.",
+        "en": "Kamen Donev writes a National Theatre play about a lost ticket. After the premiere, the audience searches the cloakroom, the one place the hero never checks."
+      },
+      {
+        "id": "pavel",
+        "bg": "Юлиан Вергов играе пазач на паркинг. За един дубъл каза „не видях нищо“ шест пъти. Хора от квартала го похвалиха, че е уловил професията.",
+        "en": "Yulian Vergov plays a parking guard. He says “I didn't see a thing” six times in one take. The neighbors praise him for capturing the profession."
+      },
+      {
+        "id": "stan",
+        "bg": "В сценичен скеч Самуел Финци изигра човек, който мълчи на четири езика. Субтитрите уточниха, че и на четирите има какво да каже.",
+        "en": "In a stage sketch, Samuel Finzi plays a man who stays silent in four languages. The subtitles note he has plenty to say in all four."
+      },
+      {
+        "id": "mak",
+        "bg": "В скеч за „Денсинг старс“ Мак Маринов направи хореография за прокапал кран. В третата част най-сетне звънят на вратата. Оказа се съседът отдолу, водопроводчикът още пътува.",
+        "en": "In a Dancing Stars sketch, Mak Marinov choreographs a leaky tap. In part three the doorbell finally rings. It's the downstairs neighbour. The plumber's still on the way."
+      },
+      {
+        "id": "films",
+        "bg": "Филмът на режисьора Виктор Божинов за пътуване по магистрала спечели награда. В режисьорската версия зрителите могат да гледат и как героите излизат от първото задръстване.",
+        "en": "Director Viktor Bozhinov wins an award for his motorway road movie. In the director's cut, viewers can also see the characters get out of the first traffic jam."
+      },
+      {
+        "id": "standup",
+        "bg": "Комикът Николаос Цитиридис обяви турне „При вас има ли вода?“. В Плевен поиска публиката да донесе въпроси, а организаторите поискаха да си носи и бутилка.",
+        "en": "Comedian Nikolaos Tsitiridis announces his tour “Have You Got Water Where You Live?” In Pleven he asks the audience to bring questions and organisers ask him to bring a bottle."
+      },
+      {
+        "id": "casting",
+        "bg": "Никол Станкулова оцени кастинг за телевизионен синоптик. Влезе кандидат с чадър, слънчеви очила и шейна. Тя го прати направо да отразява април.",
+        "en": "Nikol Stankulova judges auditions for a television forecaster. A candidate walks in with an umbrella, sunglasses and a sledge. She sends him straight off to cover April."
+      },
+      {
+        "id": "drama",
+        "bg": "Актьорът Николаос Цитиридис изяде реквизитната баница преди дубъла. Режисьорът промени сцената на „Баницата изчезна“ и засне реакциите на трупата от първия път.",
+        "en": "Actor Nikolaos Tsitiridis eats the prop banitsa before the take. The director changes the scene to “The Banitsa Has Vanished” and gets the cast's reactions in one take."
+      },
+      {
+        "id": "canal",
+        "bg": "Миролюба Бенатова прати три камери в течащ подлез. До обяд имаше картина от терен, картина от лодка и пряка връзка с човека, на когото протече чадърът.",
+        "en": "Mirolyuba Benatova sends three cameras to a flooded underpass. By noon she has footage on the ground, footage from a boat and a live interview with the man whose umbrella leaked."
+      },
+      {
+        "id": "boss",
+        "bg": "Певицата Камелия откри кастинг за жури. Във втория кръг стигнаха само кандидатите, които на всяко изпълнение казваха „аз бих го направил по друг начин“.",
+        "en": "Pop-folk singer Kameliya opens auditions for a judging panel. Only those who say “I would've done it differently” after every performance make it to round two."
+      },
+      {
+        "id": "guest",
+        "bg": "В подкаста на Дани Петканов гостът поиска да изрежат най-дългата му пауза. Дани я остави и я пусна отделно като първия тийзър.",
+        "en": "On Dani Petkanov's podcast a guest asks him to cut the longest pause. Dani leaves it in and releases it as the first teaser."
+      },
+      {
+        "id": "teleprompter",
+        "bg": "Когато аутокюто на Юксел Кадриев заби на „Добър вечер“, той повтори поздрава три пъти. На четвъртия колегите в апаратната му отговориха „Добра да е“.",
+        "en": "When Yuksel Kadriev's autocue freezes on “Good evening,” he repeats it three times. On the fourth, the control room finally says “Good evening” back."
+      },
+      {
+        "id": "chef-tokev",
+        "bg": "Шеф Андре Токев сервира калкан върху чиния с форма на джанта. Журито похвали рибата, но поиска сметката да е без монтаж и баланс.",
+        "en": "Chef André Tokev serves turbot on a wheel-rim plate. The judges like the fish but ask him to leave fitting and balancing off the bill."
+      },
+      {
+        "id": "dimo-arena",
+        "bg": "Димо Алексиев обяви изпитание в „Игри на волята“. Племената минаха трасето за минута. После спориха до финалните надписи кой е стъпил върху чертата.",
+        "en": "Dimo Aleksiev announces a challenge on Games of Will. The teams finish the course in a minute. They spend the rest of the episode arguing about who stepped over the line."
+      },
+      {
+        "id": "bachelor-regulator",
+        "bg": "В пародия на „Ергенът“ Наум Шопов даде на вилата отделна пощенска кутия за зрителски жалби. За първи път всички се разбраха за нещо: кутията получи повече писма от ергена.",
+        "en": "In a Bachelor parody, host Naum Shopov gives the villa a mailbox just for viewers' complaints. For once everyone agrees: the mailbox gets more letters than the bachelor."
+      },
+      {
+        "id": "bachelor-reunion",
+        "bg": "На срещата след финала на „Любов в рая“ Магърдич Халваджиян в скеч даде на всички право на последна дума. Двама поискаха право на предпоследна, за да могат да отговорят.",
+        "en": "At the Love in Paradise reunion, Magardich Halvadzhiyan offers everyone a last word. Two ask for a second-to-last word so they can get a response in."
+      }
+    ],
+    "sport": [
+      {
+        "id": "vladi-serve",
+        "bg": "Владимир Николов даде начален удар на депутатски турнир. Депутатите прекъснаха играта, за да решат с гласуване дали топката е в аут.",
+        "en": "Vladimir Nikolov serves the first ball at a parliamentary volleyball tournament. The MPs stop play to vote on whether it's out."
+      },
+      {
+        "id": "vladi-net",
+        "bg": "Владимир Николов показа на деца как се прави стена на мрежата. Баща от публиката го попита може ли и съседите му да се научат, че топката все влиза у тях.",
+        "en": "Vladimir Nikolov shows children how to block at the net. A dad in the stands asks if he can teach his neighbors too, since the ball always ends up in his house."
+      },
+      {
+        "id": "grigor",
+        "bg": "Григор Димитров изигра демонстративен сет с тренировъчна машина. Тя поиска единственото си прекъсване, когато техникът извади щепсела, за да си зареди телефона.",
+        "en": "Grigor Dimitrov plays an exhibition set with a ball machine. Its only time-out comes when the technician unplugs it to charge his phone."
+      },
+      {
+        "id": "berba",
+        "bg": "Димитър Бербатов показа как се спира топката с едно докосване. Децата пробваха десет пъти. Пазачът на игрището най-сетне сложи мрежа на прозореца.",
+        "en": "Dimitar Berbatov shows how to trap a ball with one touch. The kids try ten times. The groundskeeper finally puts a net over his window."
+      },
+      {
+        "id": "hristo",
+        "bg": "Във футболен скеч Христо Стоичков коментира мач без микрофон. Съседите на стадиона поискаха да им кажат само резултата, понеже другото са го чули.",
+        "en": "In a football sketch Hristo Stoichkov commentates without a microphone. The neighbors ask for the score, since they've heard everything else."
+      },
+      {
+        "id": "bojinov",
+        "bg": "Валери Божинов изтегли прогноза от баница за двата отбора преди дерби. И на двата се падна „Пътешествие“. Поне за гостите позна.",
+        "en": "Valeri Bojinov draws a banitsa fortune for both derby teams. Both get “Travel.” He was right about the away side, at least."
+      },
+      {
+        "id": "kubrat",
+        "bg": "Кубрат Пулев откри детска тренировка в седем сутринта. Децата дойдоха навреме. Първият рунд беше да събудят родителите по трибуните.",
+        "en": "Kubrat Pulev holds a kids' practice at seven in the morning. The children turn up on time. Round one is waking the parents in the stands."
+      },
+      {
+        "id": "stefka",
+        "bg": "В спортен скеч Стефка Костадинова подреди състезание по прескачане на опашки. Най-добро време даде жена, която питаше „само нещо набързо“.",
+        "en": "In a sports sketch, Stefka Kostadinova judges a queue-jumping event. Best time goes to a woman with “just a quick question.”"
+      },
+      {
+        "id": "iva",
+        "bg": "В спортен скеч Ивет Лалова участва в надбягване със софийски автобус. След финала го изчака десет минути, за да се прибере с него.",
+        "en": "In a sports sketch, Ivet Lalova races a Sofia bus. After finishing she waits another ten minutes to catch it home."
+      },
+      {
+        "id": "bag",
+        "bg": "Тодор Неделев направи музей на неизползваните сезонни карти. На откриването имаше опашка от хора, които този път бяха решили все пак да дойдат.",
+        "en": "Todor Nedelev opens a museum of unused season tickets. The launch draws a queue of people who've finally decided to turn up this time."
+      },
+      {
+        "id": "var",
+        "bg": "Валери Божинов въведе видеоповторение в кварталната лига. Първо поиска да установят кой е държал телефона, когато са вкарали гола.",
+        "en": "Vasko the Substitute brings video replays to the neighbourhood league. His first request is to establish who was holding the phone when the goal went in."
+      },
+      {
+        "id": "calendar",
+        "bg": "Димитър Бербатов пусна календар на ремонта на стадиона. На януарската снимка имаше багер. На юнската багерът беше обърнат в другата посока.",
+        "en": "Dimitar Berbatov publishes a stadium renovation calendar. January shows a digger. In June, the digger is facing the other way."
+      },
+      {
+        "id": "score",
+        "bg": "На стадиона на Валери Божинов таблото заби на 3:0 още преди първия съдийски сигнал. Резервите предложиха да пазят резултата от пейката.",
+        "en": "The scoreboard at Vasko the Substitute's ground sticks on 3–0 before kick-off. The subs offer to defend the lead from the bench."
+      },
+      {
+        "id": "ring",
+        "bg": "На младежки боксов мач треньорът Тервел Пулев поиска феновете да спрат да броят с рефера. На следващия рунд един от тях дойде с калкулатор.",
+        "en": "At a youth boxing match, coach Niki the Ring asks the fans to stop counting along with the referee. One comes back for the next round with a calculator."
+      },
+      {
+        "id": "regatta",
+        "bg": "Варненският ветроходец Петър Стойчев сложи предизборен плакат за платно. Последва протест от щаба, че яхтата обърнала към другия бряг.",
+        "en": "Varna sailor Martin the Sail rigs his boat with an election banner. The campaign complains that the yacht has turned towards the other side."
+      },
+      {
+        "id": "running",
+        "bg": "Ивет Лалова предложи софийският маратон да завършва с „обиколки за паркомясто“. Отказаха, защото никой не успя да каже колко ще продължи последната дисциплина.",
+        "en": "Ivet Lalova suggests ending the Sofia marathon with laps to find a parking spot. It is rejected because nobody can say how long the final event will take."
+      },
+      {
+        "id": "gym",
+        "bg": "Йордан Йовчев премести фитнес кантара на втория етаж. Клиентите одобриха промяната. След стълбите поне имаха чувството, че е станало нещо.",
+        "en": "Yordan Yovchev moves the gym scale upstairs. Customers approve. After climbing the stairs they can at least feel like they've done something."
+      },
+      {
+        "id": "chess",
+        "bg": "Шахматистката Антоанета Стефанова окачи табела „Не подсказвайте“ до съдийската маса. Един зрител прошепна на съседа си, че табелата е в шах.",
+        "en": "Chess grandmaster Antoaneta Stefanova puts up a “No hints” sign by the arbiter's table. A spectator whispers to his neighbour that the sign is in check."
+      },
+      {
+        "id": "milk",
+        "bg": "Валери Божинов обеща айрян за всеки жълт картон на детското първенство. След втория мач родителите запитаха дали може да поръчват и без нарушение.",
+        "en": "Vasko the Substitute offers an ayran for every yellow card at the youth tournament. After the second match parents ask if there's a way to order one without committing a foul."
+      },
+      {
+        "id": "svet",
+        "bg": "Във футболен скеч Светослав Дяков подреди полузащитата по азбучен ред. Атанас и Борис започнаха да си подават. Явор засега чака.",
+        "en": "In a football sketch Svetoslav Dyakov arranges his midfield alphabetically. Atanas and Boris pass to each other. Yavor is still waiting."
+      },
+      {
+        "id": "plovdiv",
+        "bg": "Тодор Неделев обяви награда за най-силно пеене на пловдивското дерби. Присъди я на диктора, защото единствен имаше право да ползва микрофон.",
+        "en": "Todor Nedelev offers a prize for the loudest singing at the Plovdiv derby. He awards it to the announcer, the only contestant allowed a microphone."
+      },
+      {
+        "id": "volley-chorus",
+        "bg": "Владимир Николов покани местния хор да озвучава волейболен мач. На първото прекъсване диригентът поиска втори съдия, който да брои тактовете.",
+        "en": "Vladimir Nikolov invites a local choir to provide a volleyball match soundtrack. At the first time-out, the conductor asks for another referee to count bars."
+      },
+      {
+        "id": "touchline",
+        "bg": "Валери Божинов премести резервната пейка до фурната. Когато поиска смяна, резервата го помоли да изчака още две минути, че излизала баничката.",
+        "en": "Vasko the Substitute moves the dugout beside a bakery. When he calls for a substitution, the player asks him to wait two minutes until the banitsa comes out."
+      },
+      {
+        "id": "swim",
+        "bg": "За реклама Петър Стойчев преплува басейн с чаша вода на главата. След дубъла сценаристът предложи таратор. От басейна попитаха кой ще го чисти.",
+        "en": "For an advert, Petar Stoychev swims a length with a glass of water on his head. The writer suggests cold cucumber soup next. The pool staff ask who'll clean it up."
+      },
+      {
+        "id": "emrah-closed-course",
+        "bg": "Емрах Стораро и Константин се състезаваха с колички на детско трасе. Най-бърз се оказа човекът на касата: прибра жетоните, преди да поискат реванш.",
+        "en": "Emrah Storaro and Konstantin race toy cars on a children's track. The fastest man is the cashier, who collects the tokens before they can ask for a rematch."
+      },
+      {
+        "id": "derby-penalty",
+        "bg": "След спорна дузпа във Враца Томислав Русев пусна повторението на втори екран. Първият сектор веднага поиска трети, защото на втория пак седяха хора от другия отбор.",
+        "en": "After a disputed penalty in Vratsa, Tomislav Rusev adds a second replay screen. The first stand asks for a third because fans from the other team are blocking the second one too."
+      },
+      {
+        "id": "dimo-replay",
+        "bg": "Димо Алексиев пусна видеоповторение на финала. За да го догледат, племената трябваше да минат и последното изпитание: да спрат да си говорят едно през друго.",
+        "en": "Dimo Aleksiev queues a replay of the final. To see the end, the teams have to pass one last challenge: stop talking over each other."
+      },
+      {
+        "id": "press-ring",
+        "bg": "Емрах Стораро и Атанас Колев подредиха боксов ринг за пресконференцията си. Накрая излезе, че зала има, ръкавици има, само никой не е поканил спортните журналисти.",
+        "en": "Emrah Storaro and Atanas Kolev set up a boxing ring for their press conference. They have a venue and gloves. All they've forgotten is to invite the sports reporters."
+      }
+    ]
+  }
+}

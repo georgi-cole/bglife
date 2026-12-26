@@ -1,6 +1,7 @@
 import { avatarStages, defaultAvatar, defaultMaleAvatar, getAvatarLook, type AvatarPresentation, type AvatarTraits } from "./avatar.ts";
 import { gameName } from "./brand.ts";
 import type { WardrobeSelection } from "./premiumWardrobe.ts";
+import { moduleText } from "./content/modules.ts";
 
 import type { GameplayPack, WardrobePack } from "./premiumModel.ts";
 
@@ -61,6 +62,10 @@ export const storeCardCopy: Record<StoreProductId, Localized> = {
   "after-eight-female": t("Прически, грим и аксесоари за женска вечерна визия.", "Hairstyles, makeup, and accessories for a women’s evening look."),
   "after-eight-male": t("Прически, грим и аксесоари за мъжка вечерна визия.", "Hairstyles, makeup, and accessories for a men’s evening look."),
 };
+
+export function storeCardPitch(id: StoreProductId): Localized {
+  return moduleText("premium-" + id, "card", storeCardCopy[id]);
+}
 
 export const storeCopy = {
   title: t("Магазин", "Store"),
@@ -264,11 +269,26 @@ export const storeProducts: readonly StoreProduct[] = [
 ];
 
 export function findStoreProduct(id: StoreProductId | undefined) {
-  return storeProducts.find(product => product.id === id);
+  const product = storeProducts.find(product => product.id === id);
+  if (!product) return;
+  const moduleId = "premium-" + product.id;
+  const copy = {
+    name: moduleText(moduleId, "name", product.name),
+    pitch: moduleText(moduleId, "pitch", product.pitch),
+    entrance: moduleText(moduleId, "entrance", product.entrance),
+    features: product.features.map((feature, index) => moduleText(moduleId, `feature.${index + 1}`, feature)),
+  };
+  if (product.category === "wardrobe") return { ...product, ...copy };
+  const { prompt, choices: [left, right] } = product.scene;
+  const scene: StoreScene = { prompt: moduleText(moduleId, "scene.prompt", prompt), choices: [
+    { label: moduleText(moduleId, "scene.first.label", left.label), outcome: moduleText(moduleId, "scene.first.outcome", left.outcome) },
+    { label: moduleText(moduleId, "scene.second.label", right.label), outcome: moduleText(moduleId, "scene.second.outcome", right.outcome) },
+  ] };
+  return { ...product, ...copy, scene };
 }
 
 export const wardrobeStages = avatarStages.filter(stage => stage.tier >= 3);
-export const wardrobeProductFor = (presentation: AvatarPresentation | undefined): StoreProductId =>
+export const wardrobeProductFor = (presentation: AvatarPresentation | undefined): WardrobePack =>
   presentation === "male" ? "after-eight-male" : "after-eight-female";
 
 export function storePortrait(presentation: AvatarPresentation, traits: AvatarTraits | null, age: number, selection: WardrobeSelection) {

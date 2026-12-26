@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "id": "property",
+  "kind": "copy",
+  "strings": {
+    "goods.camera.description": {
+      "bg": "Компактен цифров фотоапарат.",
+      "en": "A compact digital camera."
+    },
+    "goods.camera.title": {
+      "bg": "Фотоапарат",
+      "en": "Camera"
+    },
+    "goods.casio-cts1.description": {
+      "bg": "Компактен клавир с 61 динамични клавиша.",
+      "en": "A portable keyboard with 61 touch-sensitive keys."
+    },
+    "goods.casio-cts1.title": {
+      "bg": "Клавир Casio CT-S1",
+      "en": "Casio CT-S1 keyboard"
+    },
+    "goods.ceramics.description": {
+      "bg": "Ръчно изработена ваза с троянска шарка.",
+      "en": "A handmade vase with a Troyan pattern."
+    },
+    "goods.ceramics.title": {
+      "bg": "Керамична ваза",
+      "en": "Ceramic vase"
+    },
+    "goods.chiprovtsi-rug.description": {
+      "bg": "Ръчно тъкан вълнен килим с геометричен мотив.",
+      "en": "A handwoven wool rug with a geometric motif."
+    },
+    "goods.chiprovtsi-rug.title": {
+      "bg": "Чипровски килим",
+      "en": "Chiprovtsi rug"
+    },
+    "goods.city-car.description": {
+      "bg": "Малък автомобил втора употреба.",
+      "en": "A small second-hand car."
+    },
+    "goods.city-car.title": {
+      "bg": "Градски автомобил",
+      "en": "City car"
+    },
+    "goods.corolla-hybrid.description": {
+      "bg": "Нов хибриден седан.",
+      "en": "New hybrid saloon."
+    },
+    "goods.corolla-hybrid.title": {
+      "bg": "Toyota Corolla Hybrid",
+      "en": "Toyota Corolla Hybrid"
+    },
+    "goods.diamond-ring.description": {
+      "bg": "Бяло злато 14K с диамант 0,40 карата.",
+      "en": "14K white gold with a 0.40-carat diamond."
+    },
+    "goods.diamond-ring.title": {
+      "bg": "Годежен пръстен с диамант",
+      "en": "Diamond engagement ring"
+    },
+    "goods.duster.description": {
+      "bg": "Нов SUV с висок просвет за извънградски пътища.",
+      "en": "New SUV with extra clearance for country roads."
+    },
+    "goods.duster.title": {
+      "bg": "Dacia Duster",
+      "en": "Dacia Duster"
+    },
+    "goods.family-car.description": {
+      "bg": "Употребявано комби с повече място за багаж.",
+      "en": "A used estate car with extra luggage space."
+    },
+    "goods.family-car.title": {
+      "bg": "Семеен автомобил",
+      "en": "Family car"
+    },
+    "goods.galaxy-a56.description": {
+      "bg": "Смартфон от среден клас с OLED екран.",
+      "en": "A midrange smartphone with an OLED screen."
+    },
+    "goods.galaxy-a56.title": {
+      "bg": "Samsung Galaxy A56",
+      "en": "Samsung Galaxy A56"
+    },
+    "goods.gold-chain.description": {
+      "bg": "Тънка верижка от жълто злато.",
+      "en": "A fine yellow-gold chain."
+    },
+    "goods.gold-chain.title": {
+      "bg": "Златна верижка 14K",
+      "en": "14K gold chain"
+    },
+    "goods.golf-vi.description": {
+      "bg": "Употребяван хечбек. Удобен за града и лесен за обслужване.",
+      "en": "Used hatchback for city driving and straightforward servicing."
+    },
+    "goods.golf-vi.title": {
+      "bg": "Volkswagen Golf VI",
+      "en": "Volkswagen Golf VI"
+    },
+    "goods.ideapad-slim.description": {
+      "bg": "Лаптоп със SSD за работа, учене и всекидневна употреба.",
+      "en": "An SSD laptop for work, study and everyday use."
+    },
+    "goods.ideapad-slim.title": {
+      "bg": "Lenovo IdeaPad Slim 3",
+      "en": "Lenovo IdeaPad Slim 3"
+    },
+    "goods.kremona-s65c.description": {
+      "bg": "Класическа китара от Казанлък с масивен кедров плот.",
+      "en": "A classical guitar from Kazanlak with a solid cedar top."
+    },
+    "goods.kremona-s65c.title": {
+      "bg": "Китара Kremona S65C",
+      "en": "Kremona S65C guitar"
+    },
+    "goods.laptop.description": {
+      "bg": "Лек лаптоп за учене и работа.",
+      "en": "A light laptop for study and work."
+    },
+    "goods.laptop.title": {
+      "bg": "Лаптоп",
+      "en": "Laptop"
+    },
+    "goods.longines-conquest.description": {
+      "bg": "Швейцарски автоматичен часовник със сапфирено стъкло.",
+      "en": "A Swiss automatic watch with sapphire crystal."
+    },
+    "goods.longines-conquest.title": {
+      "bg": "Часовник Longines Conquest",
+      "en": "Longines Conquest watch"
+    },
+    "goods.montblanc-meisterstuck.description": {
+      "bg": "Класическа писалка с перо за мастило и калъф.",
+      "en": "A classic fountain pen with a case."
+    },
+    "goods.montblanc-meisterstuck.title": {
+      "bg": "Писалка Montblanc Meisterstück",
+      "en": "Montblanc Meisterstück pen"
+    },
+    "goods.octavia-combi.description": {
+      "bg": "Употребявано семейно комби с голям багажник.",
+      "en": "Used family estate with a large boot."
+    },
+    "goods.octavia-combi.title": {
+      "bg": "Škoda Octavia Combi",
+      "en": "Škoda Octavia Combi"
+    },
+    "goods.painting.description": {
+      "bg": "Малък пейзаж с маслени бои от местен художник.",
+      "en": "A small oil landscape by a local artist."
+    },
+    "goods.painting.title": {
+      "bg": "Картина „Родопска утрин“",
+      "en": "Painting · Rhodope Morning"
+    },
+    "goods.silver-ring.description": {
+      "bg": "Семпла халка от сребро 925.",
+      "en": "A plain sterling silver band."
+    },
+    "goods.silver-ring.title": {
+      "bg": "Сребърен пръстен",
+      "en": "Sterling silver ring"
+    },
+    "goods.tissot-prx.description": {
+      "bg": "Швейцарски часовник със стоманена верижка.",
+      "en": "A Swiss watch with a steel bracelet."
+    },
+    "goods.tissot-prx.title": {
+      "bg": "Часовник Tissot PRX",
+      "en": "Tissot PRX watch"
+    },
+    "goods.yamaha-c40.description": {
+      "bg": "Класическа китара с найлонови струни за първите уроци.",
+      "en": "A nylon-string classical guitar for first lessons."
+    },
+    "goods.yamaha-c40.title": {
+      "bg": "Китара Yamaha C40",
+      "en": "Yamaha C40 guitar"
+    },
+    "houses.brick.description": {
+      "bg": "86 м² · Две спални и дневна.",
+      "en": "86 m² · Two bedrooms and a living room."
+    },
+    "houses.brick.title": {
+      "bg": "Тристаен тухлен апартамент",
+      "en": "Two-bedroom brick flat"
+    },
+    "houses.house.description": {
+      "bg": "112 м² · Самостоятелна къща с малък двор.",
+      "en": "112 m² · Detached house with a small garden."
+    },
+    "houses.house.title": {
+      "bg": "Къща с двор",
+      "en": "House with a garden"
+    },
+    "houses.panel.description": {
+      "bg": "59 м² · Отделна кухня и остъклен балкон.",
+      "en": "59 m² · Separate kitchen and glazed balcony."
+    },
+    "houses.panel.title": {
+      "bg": "Двустаен панелен апартамент",
+      "en": "One-bedroom panel flat"
+    },
+    "houses.studio.description": {
+      "bg": "38 м² · Малко жилище за един човек или двойка.",
+      "en": "38 m² · A compact home for one person or a couple."
+    },
+    "houses.studio.title": {
+      "bg": "Едностаен апартамент",
+      "en": "Studio flat"
+    }
+  }
+}

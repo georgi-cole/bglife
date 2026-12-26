@@ -1,5 +1,6 @@
-import { findStoreProduct } from "./premiumStore.ts";
+import { describeJob, describeProgram, describeSchool } from "./careerCopy.ts";
 import type { PremiumProduct } from "./premiumModel.ts";
+import { premiumWork, type PremiumCareerAction, type PremiumCareerId } from "./premiumCareers.ts";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { movingCost, type GameState } from "./engine.ts";
 import { CityPicker } from "./CityPicker.tsx";
@@ -10,7 +11,7 @@ import { maternityPay, maternityStatus, maternityYear, onMaternityLeave } from "
 import { mark, type PathAction } from "./pathActions.ts";
 import { fields, pathCities, pathMoney, subjects, type Subject } from "./pathCatalog.ts";
 import { netMonthly, PATH_POLICY_YEAR, policy } from "./pathPolicy.ts";
-import { gradeName, schoolAdmissionTitle, SCHOOL_EFFORT, schoolView } from "./school.ts";
+import { gradeName, highSchoolAdmissionDetail, schoolAdmissionTitle, SCHOOL_EFFORT, schoolView } from "./school.ts";
 import type { Language } from "./session.ts";
 import { Icon, MenuTitle, copy, money, type IconName } from "./ui.tsx";
 import { allPrograms, findProgram, fundingName, scholarshipAmount, universityCosts, universityCoursework, universityView } from "./university.ts";
@@ -24,10 +25,13 @@ type Props = {
   onAction: (id: string) => void;
   onClose: () => void;
   onMaternityReturn: () => void;
-  onWorkplace: () => void;
+  onWorkplace: (pack?: PremiumCareerId) => void;
   onPlaces: () => void;
   initialPanel?: CareerPanel;
-  onPremium?: (pack: PremiumProduct) => void;
+  initialTrack?: PremiumCareerId;
+  owned: readonly PremiumProduct[];
+  onPremiumAction: (action: PremiumCareerAction) => void;
+  onPremiumStore: (pack: PremiumCareerId) => void;
 };
 type TrackProps = Pick<Props, "s" | "l" | "onAction">;
 type Control = Pick<PathAction<unknown>, "id" | "label" | "blocked" | "repeatable">;
@@ -158,15 +162,18 @@ function SchoolCatalog({ track, actions }: { track: TrackProps; actions: Control
         options={[{ id: "all", label: t("Всички", "All") }, ...zones.map(([id, text]) => ({ id, label: text[l] }))]}/>}
       {admissionOpen && grade === 8 && <p>{t("Балът в играта съчетава НВО и оценки. За изкуствата участва и изпит по рисуване.",
         "The game combines national assessment scores and grades. Arts admissions include a drawing exam.")}</p>}
-      <CatalogList track={track} items={candidates.filter(item => zone === "all" || item.zone === zone).map(item => {
+      <CatalogList track={track} items={candidates.filter(item => zone === "all" || item.zone === zone).map(describeSchool).map(item => {
         const result = school.enrollment[item.id];
         const current = school.enrolled && item.id === school.schoolId;
         const district = zones.length > 1 ? city.zones[item.zone][l] : null;
         return { id: item.id, title: item.name[l], subtitle: [district, item.profile?.[l]].filter(Boolean).join(" · "),
-          details: item.id === "tues" ? <p>{techCareerRoute[l]}</p> : item.vocational ? <p>{fields[item.vocational][l]}</p> : undefined,
+          details: (admissionOpen && grade === 8) || item.id === "tues" || item.vocational ? <>
+            {admissionOpen && grade === 8 && <p>{highSchoolAdmissionDetail(s, school, item)[l]}</p>}
+            {item.id === "tues" ? <p>{techCareerRoute[l]}</p> : item.vocational && <p>{fields[item.vocational][l]}</p>}
+          </> : undefined,
           badge: current ? <span className="career-badge">{t("Твоето училище", "Your school")}</span>
             : admissionOpen && result ? <span className={"career-badge " + (result === "refused" ? "career-badge--closed" : "")}>
-              {result === "offer" ? t("Прием с място", "Place offered") : t("Няма място", "No place")}</span> : undefined,
+              {result === "offer" ? t("Прием с място", "Place offered") : grade === 8 ? t("Балът е под минимума", "Score below the minimum") : t("Няма място", "No place")}</span> : undefined,
           actions: actions.filter(action => action.id === "school.apply." + item.id || action.id === "school.enroll." + item.id),
         };
       })}/>
@@ -204,6 +211,7 @@ function School({ s, l, onAction, onSubject }: TrackProps & { onSubject: (subjec
     <SchoolCatalog key={s.city + "." + grade} track={track} actions={view.actions}/>
   </>;
   const report = school.report;
+  const active = describeSchool(view.active);
   const exams = view.actions.filter(action => action.id === "school.nvo" || action.id.startsWith("school.final."));
   const secondSubject = view.actions.filter(action => action.id.startsWith("school.final-subject."));
   return <>
@@ -211,9 +219,9 @@ function School({ s, l, onAction, onSubject }: TrackProps & { onSubject: (subjec
       <div className="career-school-identity">
         <span className="career-school-emblem"><Icon name="school" size={25}/></span>
         <div>
-          <h2>{view.active.name[l]}</h2>
+          <h2>{active.name[l]}</h2>
           <p>{school.left ? t("Прекъснато обучение", "School interrupted") : gradeName(grade)[l]}
-            {view.active.profile && grade >= 8 && " · " + view.active.profile[l]}</p>
+            {active.profile && grade >= 8 && " · " + active.profile[l]}</p>
         </div>
       </div>
       {!school.left && <div className="career-progress">
@@ -289,27 +297,35 @@ function University({ s, l, onAction }: TrackProps) {
   const { university, school } = s.path!;
   const student = university.student;
   const view = universityView(s, university, school.diploma);
+  const active = view.active && describeProgram(view.active);
   const t = (bg: string, en: string) => copy(l, bg, en);
-  const track = { s, l, onAction };
   const [city, setCity] = useState(s.city);
+  const [pendingId, setPendingId] = useState<string | null>(null);
+  const pending = view.actions.find(action => action.id === pendingId);
+  const confirmation = pending?.confirmation?.();
+  const track = { s, l, onAction: (id: string) => {
+    if (view.actions.find(action => action.id === id)?.confirmation) setPendingId(id);
+    else onAction(id);
+  } };
   const fundingFees = universityCosts(university);
   const tuitionShortfall = student && !student.paused ? pathBudget(s, s.path!).tuitionShortfall : 0;
   return <>
     {university.degrees.length > 0 && <section className="career-card">
       <h2>{t("Висше образование", "University degrees")}</h2>
       {university.degrees.map(degree => {
-        const program = findProgram(degree.city, degree.program);
+        const found = findProgram(degree.city, degree.program);
+        const program = found && describeProgram(found);
         return <Row key={degree.program} label={program ? program.title[l] + " · " + program.institution[l] : fields[degree.field][l]}>{mark(degree.mark, l)}</Row>;
       })}
     </section>}
-    {student && view.active ? <section className="career-card">
-      <div className="career-card-title"><Icon name="journal"/><h2>{view.active.title[l]}</h2></div>
-      <p>{view.active.institution[l]} · {fundingName[student.funding][l]}</p>
-      <Row label={t("Курс", "Year of study")}>{student.yearsPassed + 1} / {view.active.years}</Row>
+    {student && active ? <section className="career-card">
+      <div className="career-card-title"><Icon name="journal"/><h2>{active.title[l]}</h2></div>
+      <p>{active.institution[l]} · {fundingName[student.funding][l]}</p>
+      <Row label={t("Курс", "Year of study")}>{student.yearsPassed + 1} / {active.years}</Row>
       {student.paused ? <p>{t("Временно прекъсване", "Studies paused")}</p> : <>
         <Row label={t("Годишна такса", "Annual tuition")}>{money(fundingFees.due, l)}</Row>
         {tuitionShortfall > 0 && <p className="career-action-reason">{t("Не достигат ", "You’re short by ")}{money(tuitionShortfall, l)}{t(". Без платена такса курсът се повтаря.", ". You’ll repeat the year if tuition goes unpaid.")}</p>}
-        <Row label={t("Предмети в програмата", "Coursework")}>{universityCoursework(view.active).map(subject => subject[l]).join(" · ")}</Row>
+        <Row label={t("Предмети в програмата", "Coursework")}>{universityCoursework(active).map(subject => subject[l]).join(" · ")}</Row>
         {student.session !== null && <Row label={t("Успех от сесията", "Finals result")}>{mark(student.session, l)}</Row>}
         {student.scholarship && <Row label={t("Стипендия", "Scholarship")}>
           {student.scholarship === "awarded" ? money(scholarshipAmount, l) : t("Извън класирането", "No award")}</Row>}
@@ -328,7 +344,8 @@ function University({ s, l, onAction }: TrackProps) {
       {pathCities[city].programs.length === 0 && <p>{t("Тук няма университетски програми. Избери друг град за кандидатстване.",
         "There are no university programs here. Choose another city to apply.")}</p>}
       <CatalogList key={city} track={track} items={allPrograms.filter(item => item.city === city
-        && !university.degrees.some(degree => degree.program === item.program.id)).map(({ program }) => {
+        && !university.degrees.some(degree => degree.program === item.program.id)).map(item => {
+        const program = describeProgram(item.program);
         const outcome = university.applications[program.id];
         const exams = university.entrance[program.id];
         const moveCost = city === s.city ? 0 : movingCost(s);
@@ -358,6 +375,11 @@ function University({ s, l, onAction }: TrackProps) {
       <h2>{t("Университет", "University")}</h2>
       <p>{t("За кандидатстване ти трябва диплома за средно образование.", "You need a secondary school diploma to apply.")}</p>
     </section>}
+    {pending && confirmation && <ChoiceSheet title={pending.label[l]} closeLabel={t("Отказ", "Cancel")} onClose={() => setPendingId(null)}>
+      <p>{confirmation[l]}</p>
+      <button type="button" className="career-action-row" disabled={Boolean(pathActionBlock(s, pending))}
+        onClick={() => { setPendingId(null); onAction(pending.id); }}>{t("Потвърди", "Confirm")}</button>
+    </ChoiceSheet>}
   </>;
 }
 
@@ -372,7 +394,7 @@ function MaternityCard({ s, l, onMaternityReturn }: Pick<Props, "s" | "l" | "onM
   const pay = maternityPay(s, work);
   return <section className="career-card" data-career-maternity>
     <div className="career-card-title"><Icon name="bag"/><h2>{maternity[l]}</h2></div>
-    {job && <Row label={t("Трудов договор", "Employment contract")}>{job.title[l]}</Row>}
+    {current && job && <Row label={t("Трудов договор", "Employment contract")}>{describeJob(current.city, job).title[l]}</Row>}
     <Row label={t("Обезщетение за годината", "Benefit this year")}>{money(pay, l)}</Row>
     {maternityYear(s) === 2 && <>
       {pay > 0 && <p>{t("Ако се върнеш сега, ще получаваш заплатата си и 50% от обезщетението.",
@@ -411,7 +433,8 @@ function Vacancies({ s, l, onAction, onEducation, onPlaces }: TrackProps & { onE
           .map(job => ({ job, matches: jobMatch(s, work, job) })).sort((a, b) => b.matches.length - a.matches.length);
         return vacancies.length > 0 && <div className="career-vacancies" key={String(qualified)}>
           <h3>{qualified ? t("С изисквана квалификация", "With qualification requirements") : t("Без изисквана квалификация", "No qualification required")}</h3>
-          <CatalogList track={track} items={vacancies.map(({ job: vacancy, matches }) => {
+          <CatalogList track={track} items={vacancies.map(({ job, matches }) => {
+            const vacancy = describeJob(s.city, job);
             const status = work.applications[vacancy.id];
             const gross = jobGross(s, vacancy);
             return {
@@ -422,7 +445,8 @@ function Vacancies({ s, l, onAction, onEducation, onPlaces }: TrackProps & { onE
               details: <>
                 {qualified && <p>{requirementName(vacancy)[l]}</p>}
                 {matches.length > 0 && <p>{matches.map(match => match[l]).join(" · ")}</p>}
-                {vacancy.termMonths && <Row label={t("Срок на договора", "Contract term")}>{duration(vacancy.termMonths, l)}</Row>}
+                <Row label={t("Срок на договора", "Contract term")}>{vacancy.termMonths ? duration(vacancy.termMonths, l)
+                  : t("Безсрочен", "Permanent")}</Row>
                 <Row label={t("Брутно / месец", "Gross / month")}>{money(gross, l)}</Row>
               </>,
               actions: view.actions.filter(action => action.id.endsWith("." + vacancy.id) || action.id.startsWith("work.interview." + vacancy.id + ".")),
@@ -488,7 +512,8 @@ function Insurance({ s, l, onAction }: TrackProps) {
 
 export type CareerPanel = "education" | "vacancies" | "insurance" | "special";
 
-export function Career({ s, l, onAction, onClose, onWorkplace, onPlaces, onMaternityReturn, onPremium, initialPanel }: Props) {
+export function Career({ s, l, onAction, onClose, onWorkplace, onPlaces, onMaternityReturn,
+  onPremiumAction, onPremiumStore, owned, initialPanel, initialTrack }: Props) {
   const t = (bg: string, en: string) => copy(l, bg, en);
   const path = s.path;
   const child = isSchoolAge(s.age);
@@ -497,7 +522,7 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onPlaces, onMater
     { id: "education", label: child ? t("Училище", "School") : t("Образование", "Education"), icon: "school" },
   ];
   if (s.age >= 16) panels.push({ id: "vacancies", label: child ? t("Летни обяви", "Summer jobs") : t("Обяви", "Vacancies"), icon: "bag" });
-  if (s.age >= 7) panels.push({ id: "special", label: t("Специални", "Special"), icon: "sparkle" });
+  if (s.age >= 7 || initialTrack) panels.push({ id: "special", label: t("Специални", "Special"), icon: "sparkle" });
   if (!child) panels.push({ id: "insurance", label: t("Осигуряване", "Social insurance"), icon: "heart" });
   const panel = panels.some(item => item.id === selected) ? selected : panels[0].id;
   const [requestedSubject, setSubject] = useState<{ id: Subject; age: number; city: GameState["city"] } | null>(null);
@@ -526,8 +551,8 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onPlaces, onMater
         closeLabel={subject ? t("Към предметите", "Back to subjects") : t("Към дневника", "Back to journal")} back>
         <h1 id="career-title" ref={heading} tabIndex={-1}>{subject ? subjects[subject][l] : child ? t("Даскало", "Education") : t("Кариера", "Career")}</h1>
       </MenuTitle>
-      {!subject && ((path?.work.job || politicalEmploymentBlock(s)) && !s.finished && !onMaternityLeave(s)
-        ? <button type="button" className="career-route-link" data-testid="open-workplace" onClick={onWorkplace}>
+      {!subject && ((path?.work.job || politicalEmploymentBlock(s) || premiumWork(s, owned).length) && !s.finished && !onMaternityLeave(s)
+        ? <button type="button" className="career-route-link" data-testid="open-workplace" onClick={() => onWorkplace(initialTrack)}>
           <Icon name="bag" size={16}/>{t("Работа", "Work")}<Icon name="next" size={13}/>
         </button>
         : <span><Icon name="pin" size={15}/>{pathCities[s.city].name[l]}</span>)}
@@ -542,15 +567,9 @@ export function Career({ s, l, onAction, onClose, onWorkplace, onPlaces, onMater
         {!child && <University {...track}/>}
       </> : panel === "vacancies" ? (
         onMaternityLeave(s) ? <MaternityCard s={s} l={l} onMaternityReturn={onMaternityReturn}/> : <Vacancies {...track} onEducation={() => setSelected("education")} onPlaces={onPlaces}/>
-      ) : panel === "special" ? <>
-        {onPremium && <div className="store-options career-premium">
-          {(["creator", "actor", "politics", "writer"] as const).map(id => <button type="button" className="secondary-button" key={id} onClick={() => onPremium(id)}>
-            {findStoreProduct(id)?.name[l]} <Icon name="sparkle" size={14}/>
-          </button>)}
-        </div>}
-        <SpecialCareerPanel s={s} l={l} renderActions={items => <Actions {...track} items={items}/>}
-          onEducation={() => setSelected("education")}/>
-      </>
+      ) : panel === "special" ? <SpecialCareerPanel s={s} l={l} initial={initialTrack} owned={owned}
+        onPremiumAction={onPremiumAction} onStore={onPremiumStore} renderActions={items => <Actions {...track} items={items}/>}
+        onEducation={() => setSelected("education")} onWorkplace={onWorkplace}/>
         : <Insurance {...track}/>}
     </> : <section className="career-card"><p>{t("Тази история е приключила. Можеш да разгледаш дневника ѝ.", "This life has ended. You can still read its journal.")}</p></section>}
   </section>;

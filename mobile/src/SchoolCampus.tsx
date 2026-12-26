@@ -1,15 +1,16 @@
 import { useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { describeSchool } from "../../src/careerCopy.ts";
 import type { GameState } from "../../src/engine.ts";
 import { techCareerRoute } from "../../src/employment.ts";
 import { pathActionBlock } from "../../src/lifePath.ts";
 import { mark } from "../../src/pathActions.ts";
 import { pathCities, subjects, type Subject } from "../../src/pathCatalog.ts";
-import { gradeName, schoolAdmissionTitle, schoolView, SCHOOL_EFFORT, type SchoolState } from "../../src/school.ts";
+import { gradeName, highSchoolAdmissionDetail, schoolAdmissionTitle, schoolView, SCHOOL_EFFORT, type SchoolState } from "../../src/school.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { GameSheet, SceneArt, SheetOption, SheetText, sheetTones } from "./GameSheet";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
-import { town, translation } from "./ui";
+import { editorialSerif, town, translation } from "./ui";
 
 type CampusProps = { life: GameState; language: Language; onAct: (id: string) => void; saving: boolean };
 type SchoolView = ReturnType<typeof schoolView>;
@@ -114,7 +115,8 @@ function Admission({ life, language, onAct, saving, school, view, grade }: Campu
         const status = resultFor(candidate.id);
         const area = city.zones[candidate.zone]?.[language];
         const description = status === "offer" ? t("Има място за записване", "A place is available")
-          : status === "refused" ? t("Няма свободно място", "No place offered")
+          : status === "refused" ? grade === 8 ? t("Балът е под минимума", "Score below the minimum")
+            : t("Няма свободно място", "No place offered")
           : [area, candidate.profile?.[language]].filter(Boolean).join(" · ");
         return <CampusRow key={candidate.id} title={candidate.name[language]} detail={description}
           icon={status === "offer" ? "check" : "career"} tint={status === "offer" ? paint.accent : gold}
@@ -136,10 +138,14 @@ function Admission({ life, language, onAct, saving, school, view, grade }: Campu
       {selected.profile && <SheetText>{selected.profile[language]}</SheetText>}
       {selected.id === "tues" && <SheetText>{techCareerRoute[language]}</SheetText>}
       <SheetText>{result === "offer" ? t("Има свободно място. Потвърди записването, за да започнеш занятия.", "A place is available. Enroll to start classes.")
-        : result === "refused" ? t("Няма свободно място. Можеш да подадеш заявление в друго училище.", "No place was offered. You can apply to another school.")
+        : result === "refused" ? grade === 8
+          ? t("Балът ти е под минимума за тази гимназия. Можеш да кандидатстваш в друго училище.",
+            "Your score is below this school's minimum. You can apply to another school.")
+          : t("Няма свободно място. Можеш да подадеш заявление в друго училище.", "No place was offered. You can apply to another school.")
         : grade === 1 && selected.zone === school.zone ? t("Адресът ти е в района на това училище.", "Your address is in this school’s catchment.")
         : grade === 1 ? t("Приемат извън района при свободни места.", "Pupils from other areas can apply if places are available.")
         : t("За приема се зачитат резултатите от НВО и оценките ти.", "Your national assessment results and grades count towards admission.")}</SheetText>
+      {grade === 8 && <SheetText>{highSchoolAdmissionDetail(life, school, selected)[language]}</SheetText>}
       {selectedAction && <SheetOption label={selectedAction.label[language]} testID={selectedAction.id} tone="jade"
         icon={result === "offer" ? "check" : "pencil"} primary disabled={saving || Boolean(pathActionBlock(life, selectedAction))}
         note={pathActionBlock(life, selectedAction)?.[language]} onPress={() => onAct(selectedAction.id)} />}
@@ -272,7 +278,8 @@ export function SchoolCampus({ toolbar, ...props }: CampusProps & { toolbar?: Re
   const { life, language, onAct, saving } = props;
   const school = life.path!.school;
   const grade = school.grade;
-  const view = schoolView(life, school);
+  const original = schoolView(life, school);
+  const view = { ...original, active: describeSchool(original.active), admissions: original.admissions.map(describeSchool) };
   const t = (bg: string, en: string) => translation(language, bg, en);
   const last = life.history.at(-1);
   const feedback = last?.kind === "path" && last.age === life.age && last.id.startsWith("school.") ? last.text[language] : null;
@@ -303,12 +310,12 @@ const styles = StyleSheet.create({
     borderWidth: 1, padding: 16, justifyContent: "flex-end", gap: 5 },
   heroMark: { width: 40, height: 40, borderRadius: 13, borderColor: "#B6925880", borderWidth: 1, backgroundColor: "#20312DBB",
     justifyContent: "center", alignItems: "center", marginBottom: 8 },
-  heroTitle: { color: ink, fontFamily: "Georgia", fontSize: 24, lineHeight: 30, fontWeight: "700" },
+  heroTitle: { color: ink, fontFamily: editorialSerif, fontSize: 24, lineHeight: 30, fontWeight: "700" },
   heroMeta: { color: gold, fontSize: 12, fontWeight: "800" },
   heroDetail: { color: sub, fontSize: 14, lineHeight: 20 },
   section: { backgroundColor: paint.paper, borderWidth: 1, borderColor: paint.edge, borderRadius: 15, overflow: "hidden" },
   sectionTitle: { color: gold, backgroundColor: "#1E3430", paddingHorizontal: 13, paddingVertical: 10,
-    fontSize: 16, fontWeight: "700", fontFamily: "Georgia" },
+    fontSize: 16, fontWeight: "700", fontFamily: editorialSerif },
   rows: { paddingHorizontal: 9, paddingBottom: 4 },
   row: { minHeight: 53, flexDirection: "row", alignItems: "center", gap: 9, paddingVertical: 8, paddingHorizontal: 5,
     borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: paint.edge, backgroundColor: paint.paper },

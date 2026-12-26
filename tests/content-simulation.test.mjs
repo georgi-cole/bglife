@@ -58,7 +58,7 @@ test('matched real-play cohorts attain their states, select contextual events an
   assert.ok(Object.keys(byId.university.actions).some(id => id.startsWith('path:university.enroll.')));
   assert.ok(byId.university.actions['path:university.session'] > 0);
   assert.ok(byId.romance.actions['activity:family.marry'] > 0);
-  assert.ok(byId.parenthood.actions['activity:adoption.accept'] > 0);
+  assert.ok(byId.parenthood.actions['activity:adoption.start-placement'] > 0);
   assert.ok(Object.keys(byId.parenthood.actions).some(id => id.endsWith('.intimacy.try')));
   assert.ok(byId.parenthood.actions['naming:name-children'] > 0);
   assert.ok(byId.parenthood.pregnancyTurns > 0);
