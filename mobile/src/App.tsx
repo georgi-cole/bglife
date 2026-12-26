@@ -1,3 +1,4 @@
+import { reconcileSuccession } from "../../src/succession.ts";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ActivityIndicator, Alert, AppState, Platform, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
@@ -133,7 +134,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
   function updateSession(update: (session: Session) => Session, sound?: GameCue | false) {
     return persist(async () => {
       const previous = current.current;
-      const next = update(previous);
+      const next = reconcileSuccession(update(previous));
       if (next === previous) return;
       await storage.save(next);
       setContentHistory(next);

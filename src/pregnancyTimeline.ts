@@ -169,6 +169,48 @@ function scanResult(s: GameState, pregnancy: Pregnancy, stage: Trimester): GameS
     "pregnancy-scan-" + stage, stage === 2 ? t("Фетална морфология", "Anatomy scan") : t("Контролен ехограф", "Follow-up ultrasound"), text);
 }
 
+const trimesterPlans = {
+  1: [
+    { label: t("Запиши въпроси за прегледа", "Plan questions for the next appointment"),
+      result: t("Записахте какво искате да обсъдите на следващия преглед.", "You wrote down what you wanted to discuss at the next appointment.") },
+    { label: t("Освободи време за почивка", "Make time to rest"),
+      result: t("Разместихте плановете си, за да остане време за почивка.", "You rearranged your plans to make time to rest.") },
+  ],
+  2: [
+    { label: t("Направи списък с имена", "Make a shortlist of names"),
+      result: t("Записахте любимите имена и оставихте избора за след раждането.", "You shortlisted your favourite names and saved the final choice for after the birth.") },
+    { label: t("Сподели новината с близките", "Share the news with family"),
+      result: t("Разказахте на близките и заедно разгледахте снимката от ехографа.", "You shared the news with family and looked at the ultrasound photo together.") },
+  ],
+  3: [
+    { label: t("Подготви чантата за болницата", "Pack the hospital bag"),
+      result: t("Подготвихте чантата, документите и дрехите за изписването.", "You packed the bag, the paperwork and the clothes for coming home.") },
+    { label: t("Уговори помощ след раждането", "Arrange help after the birth"),
+      result: t("Уговорихте кой ще помогне с пазаруването и храната през първите дни.", "You made a plan for someone to help with shopping and meals during the first few days.") },
+  ],
+} as const;
+
+export function pregnancyProgress(s: GameState) {
+  const { pregnancy, notice } = s.lifeSystems.reproduction;
+  const stage = pregnancy?.gestation?.trimester;
+  if (s.finished || !stage) return null;
+  const momentId = "pregnancy-trimester-" + stage;
+  let moment = s.history.length - 1;
+  while (moment >= 0 && s.history[moment].id !== momentId) moment--;
+  if (moment < 0) return null;
+  const entries = s.history.slice(moment);
+  const planId = "pregnancy-plan-" + stage;
+  const plan = entries.find(entry => entry.id === planId);
+  const scan = entries.find(entry => entry.id === "pregnancy-dating-scan" || entry.id === "pregnancy-scan-" + stage);
+  return { moment: entries[0], scan, plan, options: notice || plan ? [] : trimesterPlans[stage], planId };
+}
+
+export function planPregnancyStage(s: GameState, choice: 0 | 1): GameState {
+  const progress = pregnancyProgress(s);
+  const plan = progress?.options[choice];
+  return progress && plan ? familyEvent(s, progress.planId, plan.label, plan.result, { joy: choice === 0 ? 2 : 3 }) : s;
+}
+
 export function advancePregnancy(s: GameState): GameState {
   const { pregnancy, notice, naming } = s.lifeSystems.reproduction;
   if (s.finished || notice || naming || !pregnancy?.gestation) return s;

@@ -98,7 +98,7 @@ export type LifeActivityDefinition = {
   medicalCare?: true;
   contact?: PeopleId;
   sameCity?: "always" | "new-actions";
-  visible?: (s: GameState) => boolean;
+  visible?: (s: GameState, replaying?: boolean) => boolean;
   branch?: ActivityBranch;
   exclusive?: string;
   repeatable?: boolean;
@@ -166,8 +166,8 @@ function canRepeatActivity(s: GameState, definition: LifeActivityDefinition): bo
   return definition.repeatable && (definition.medicalCare === true || definition.category === "legacy" || familyPlayEnabled(s));
 }
 
-function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: number): Text | null {
-  if ((definition.contact && s.deceased[definition.contact]) || (definition.visible && !definition.visible(s))) return { bg: "Това действие не е достъпно за този човек.", en: "This action is not available for this person." };
+function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: number, replaying: boolean): Text | null {
+  if ((definition.contact && s.deceased[definition.contact]) || (definition.visible && !definition.visible(s, replaying))) return { bg: "Това действие не е достъпно за този човек.", en: "This action is not available for this person." };
   if (s.finished) return { bg: "Тази история е приключила.", en: "This story has ended." };
   if (s.lifeSystems.reproduction.naming) return { bg: "Първо запиши името на бебето.", en: "Name the new baby first." };
   if (s.lifeSystems.reproduction.notice) return { bg: "Първо виж съобщението за бременността.", en: "Read the pregnancy update first." };
@@ -204,7 +204,7 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
   return null;
 }
 
-export function lifeActivityOption(s: GameState, definition: LifeActivityDefinition): LifeActivityOption {
+export function lifeActivityOption(s: GameState, definition: LifeActivityDefinition, replaying = false): LifeActivityOption {
   const cashDelta = definition.walletDelta?.(s) ?? (definition.cost ? -definition.cost : 0);
   const platform = definition.category === "social" ? platformNames[definition.id.split(".")[1] as Platform] : undefined;
   const moduleId = "actions-" + definition.category;
@@ -219,7 +219,7 @@ export function lifeActivityOption(s: GameState, definition: LifeActivityDefinit
     cashDelta,
     statDelta: isRepeatedOuting(s, definition.id) ? {}
       : statsChange(s.stats, applyStats(applyStats(s.stats, definition.stats ?? {}), talentBonus(s.profile?.talent, definition.id))),
-    blocked: blocked(s, definition, cashDelta),
+    blocked: blocked(s, definition, cashDelta, replaying),
   };
 }
 

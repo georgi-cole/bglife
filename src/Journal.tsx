@@ -9,7 +9,7 @@ import {justiceShortcut} from "./justice.ts";
 import {justiceTitle} from "./justiceState.ts";
 import {maternityStatus} from "./maternity.ts";
 import {adoptionStatus, pregnancyStatus} from "./reproduction.ts";
-import {canEndPregnancy} from "./pregnancyTimeline.ts";
+import {canEndPregnancy,pregnancyProgress} from "./pregnancyTimeline.ts";
 import {vampireFamilyLetter} from "./premiumVampire.ts";
 import {NightJournal} from "./NightLifeScreen.tsx";
 import {PremiumCareerJournal} from "./PremiumCareer.tsx";
@@ -37,18 +37,20 @@ type Props = {
   onOpenCareer: (pack: PremiumCareerId, id?: string) => void;
   onMore: (category?: LifeActivityCategory) => void;
   onEndPregnancy: () => void;
+  onPregnancyPlan: (choice: number) => void;
   onCareer: () => void;
   onJustice: () => void;
   onGuidance: (destination: GuidanceDestination) => void;
 };
 export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision, onAction, onReplay, onAlbum, onMemorial, onFamilyLetter, onNight, onNightAction,
-  premiumOwned, onOpenCareer, onMore, onEndPregnancy, onCareer, onJustice, onGuidance}: Props) {
+  premiumOwned, onOpenCareer, onMore, onEndPregnancy, onPregnancyPlan, onCareer, onJustice, onGuidance}: Props) {
   const actions = getActions(s);
   const health = healthCareStatus(s);
   const sexualHealth = sexualHealthFollowUp(s);
   const letter = vampireFamilyLetter(s);
   const pregnancy = s.finished ? null : pregnancyStatus(s);
   const maternity = maternityStatus(s);
+  const progress = pregnancyProgress(s);
   const adoptionOffer = !s.finished && s.lifeSystems.reproduction.adoption?.stage === "offer" ? adoptionStatus(s) : null;
 
   const justice = justiceShortcut(s);
@@ -64,8 +66,14 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDec
       <button className="secondary-button" onClick={()=>onMore("hospital")}>{copy(l,"Болница","Hospital")}<Icon name="next" size={15}/></button>
     </div>}
     {pregnancy && <div className="journal-health-alert journal-family-alert pregnancy-status">
-      <span><strong>{pregnancy[l]}</strong></span>
+      <span><strong>{progress?.moment.title[l] ?? pregnancy[l]}</strong>
+        {progress && <small>{progress.moment.text[l]}</small>}
+        {progress?.scan && <small>{progress.scan.title[l]} · {progress.scan.text[l]}</small>}
+        {progress?.plan && <small>{progress.plan.text[l]}</small>}
+      </span>
       <div className="pregnancy-status-actions">
+        {progress?.options.map((plan, index) => <button key={plan.label.en} className="secondary-button"
+          onClick={() => onPregnancyPlan(index)}>{plan.label[l]}</button>)}
         <button className="secondary-button" onClick={()=>onMore("family")}>{copy(l,"Семейство","Family")}<Icon name="next" size={15}/></button>
         {canEndPregnancy(s) && <button className="secondary-button pregnancy-end" onClick={onEndPregnancy}>{copy(l,"Прекъсване по желание","End the pregnancy")}</button>}
       </div>

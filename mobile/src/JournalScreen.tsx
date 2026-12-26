@@ -18,7 +18,7 @@ import {
   nameNewborns, playYear, skipDecision, type GameState, type Memory,
 } from "../../src/engine.ts";
 import { maternityPay, maternityStatus, maternityYear } from "../../src/maternity.ts";
-import { canEndPregnancy, pregnancyNoticeCopy, pregnancyTurnLabel } from "../../src/pregnancyTimeline.ts";
+import { canEndPregnancy, pregnancyNoticeCopy, pregnancyProgress, pregnancyTurnLabel } from "../../src/pregnancyTimeline.ts";
 import { newbornName, newbornSurname, pregnancyStatus, type BirthNaming } from "../../src/reproduction.ts";
 import { hasCourtDecision, inCustody } from "../../src/justiceState.ts";
 import { careerJournalDecision, childhoodDecision, cityDecision, familyDecision, journalPrompt, weddingDecision, type JournalDecision } from "../../src/journalDecisions.ts";
@@ -342,6 +342,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const turn = pregnancyTurnLabel(life);
   const urgent = health?.urgent === true;
   const pregnancy = pregnancyStatus(life);
+  const progress = pregnancyProgress(life);
   const pregnancyPrompt = !archived && focused && notice && !decisionReceipt && !submittedDecision ? pregnancyNoticeCopy(notice) : null;
   const maternity = maternityStatus(life);
   const court = hasCourtDecision(life);
@@ -526,7 +527,14 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
             }}/>}
             {!darkJournal && epilogue}
             {!archived && pregnancy && <View style={journal.card}>
-              <Text style={journal.section}>{pregnancy[language]}</Text>
+              <Text style={journal.section}>{progress?.moment.title[language] ?? pregnancy[language]}</Text>
+              {progress && <Text style={journal.body}>{progress.moment.text[language]}</Text>}
+              {progress?.scan && <Text style={journal.body}>{progress.scan.title[language]} · {progress.scan.text[language]}</Text>}
+              {progress?.plan && <Text style={journal.body}>{progress.plan.text[language]}</Text>}
+              {progress?.options.map((plan, index) => <JournalButton key={plan.label.en} label={plan.label[language]}
+                secondary disabled={saving} onPress={() => {
+                  void changeLife(current => doPregnancyAction(current, index === 0 ? "pregnancy-plan-first" : "pregnancy-plan-second", age));
+                }} />)}
               {canEndPregnancy(life) && <JournalButton label={t("Прекъсване по желание", "End the pregnancy")} secondary
                 disabled={saving} onPress={() => setConfirmPregnancyEnd(true)} />}
             </View>}

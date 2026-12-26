@@ -99,7 +99,8 @@ export function startEmployment(s: GameState): EmploymentState {
     const occupation = inherited.job && (findJob(s.city, legacyLocalJobId(s.city, inherited.job)) ?? legacyGenericJob);
     const gross = inherited.job ? legacyGross(s.city, "local-job", inherited.job) : pathCities[s.city].benchmark;
     const standard = s.avatar?.presentation === "male" ? policy.men : policy.women;
-    const estimatedYears = inherited.retired ? Math.max(inherited.tenure, Math.min(42, s.age - 23)) : inherited.tenure;
+    const estimatedYears = inherited.serviceYears ?? (inherited.retired
+      ? Math.max(inherited.tenure, Math.min(42, s.age - 23)) : inherited.tenure);
     const insuredMonths = Math.max(0, estimatedYears * 12);
     const insuredGross = Math.min(gross, policy.insuranceCeiling);
     const kind = insuredMonths >= standard.service ? "full" as const : "reduced" as const;

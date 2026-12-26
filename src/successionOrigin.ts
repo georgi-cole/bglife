@@ -6,18 +6,22 @@ import { deathCauses, MAX_AGE, type Death } from "./mortality.ts";
 import { companionState, parseHomeCompanions, type Companion } from "./companions.ts";
 import { jobTypes, type JobId } from "./cityPaths.ts";
 import type { ContactLife } from "./contactLives.ts";
+import { heirSavingsMemory } from "./successionEstate.ts";
 
 type PersonAtSuccession = { name: Text; gender: AvatarPresentation; city: City; avatar: AvatarTraits; death?: Death };
 export type SuccessionRelative = PersonAtSuccession & Pick<Relative, "id" | "role" | "ageAtBirth" | "household" | "bond" | "halfSibling">;
 export type SuccessionChild = PersonAtSuccession & { age: number; withPartner?: true };
-export type SuccessionCareer = { education?: ContactLife["education"]; job?: JobId; tenure: number; retired: boolean };
+export type SuccessionCareer = {
+  education?: ContactLife["education"]; job?: JobId; tenure: number; retired: boolean; serviceYears?: number;
+};
 type SuccessionPartner = SuccessionChild & { yearsTogether: number; married: boolean };
 
 export type SuccessionOrigin = {
   age: number;
   city: City;
   amount: number;
-  from: { key: string; name: Text; child: boolean; living?: true };
+  from: { key: string; name: Text; child: boolean; living?: true; heir?: `child-${number}` };
+  savings?: number;
   relatives: SuccessionRelative[];
   children: SuccessionChild[];
   companions?: Companion[];
@@ -55,11 +59,13 @@ function person(row: Record<string, unknown>): PersonAtSuccession | null {
 
 function careerAtSuccession(value: unknown): SuccessionCareer | null {
   if (!record(value) || typeof value.retired !== "boolean" || !integer(value.tenure, 0, MAX_AGE)) return null;
-  const { education, job } = value;
+  const { education, job, serviceYears } = value;
+  if (serviceYears !== undefined && !integer(serviceYears, value.tenure, MAX_AGE)) return null;
   if (education !== undefined && education !== "school" && education !== "secondary"
     && education !== "university" && education !== "higher") return null;
   if (job !== undefined && (typeof job !== "string" || !Object.hasOwn(jobTypes, job))) return null;
-  return { ...(education && { education }), ...(job && { job: job as JobId }), tenure: value.tenure, retired: value.retired };
+  return { ...(education && { education }), ...(job && { job: job as JobId }), tenure: value.tenure, retired: value.retired,
+    ...(serviceYears !== undefined && { serviceYears }) };
 }
 
 function partnerAtSuccession(value: unknown, age: number): SuccessionPartner | null {
@@ -73,6 +79,9 @@ export function parseSuccessionOrigin(value: unknown): SuccessionOrigin | null {
   if (!record(value) || !integer(value.age, 0, MAX_AGE - 1) || !isCity(value.city)
     || !integer(value.amount, 0, Number.MAX_SAFE_INTEGER)
     || !record(value.from) || !copy(value.from.name) || typeof value.from.child !== "boolean"
+    || ("savings" in value && !integer(value.savings, 0, Number.MAX_SAFE_INTEGER - value.amount))
+    || ("heir" in value.from && (value.from.living !== true || !value.from.child
+      || typeof value.from.heir !== "string" || !/^child-(0|[1-9]\d{0,2})$/.test(value.from.heir)))
     || ("living" in value.from && (value.from.living !== true || value.amount !== 0 || "companions" in value))
     || typeof value.from.key !== "string" || !/^\d{1,10}-[a-z0-9]{1,14}$/.test(value.from.key)
     || !Array.isArray(value.relatives) || value.relatives.length > 512
@@ -106,7 +115,9 @@ export function parseSuccessionOrigin(value: unknown): SuccessionOrigin | null {
   if (companions === null || career === null || partner === null || (!partner && children.some(child => child.withPartner))) return null;
   return { age: value.age, city: value.city, amount: value.amount,
     from: { key: value.from.key, name: value.from.name, child: value.from.child,
-      ...(value.from.living === true && { living: true as const }) }, relatives, children,
+      ...(value.from.living === true && { living: true as const }),
+      ...(typeof value.from.heir === "string" && { heir: value.from.heir as `child-${number}` }) }, relatives, children,
+    ...(typeof value.savings === "number" && { savings: value.savings }),
     ...(companions && { companions }), ...(career && { career }), ...(partner && { partner }) };
 }
 
@@ -132,11 +143,11 @@ export function applySuccessionOrigin(life: GameState, origin: SuccessionOrigin)
   const { amount, age, city, from, partner } = origin;
   const togetherAt = partner ? age - partner.yearsTogether : age;
   return {
-    ...life, succession: origin, age, city, cash: amount, deceased, storyRoute: false, sceneId: "",
+    ...life, succession: origin, age, city, cash: amount + (origin.savings ?? 0), deceased, storyRoute: false, sceneId: "",
     birthFamily: { upbringing, orphan: !relatives.some(person =>
       (person.role === "mother" || person.role === "father") && !deceased[person.id]), relatives },
     stats: { ...life.stats, brains: Math.min(60, 12 + age * 2) },
-    lifeSystems: { ...life.lifeSystems,
+    lifeSystems: { ...life.lifeSystems, familyDrama: undefined,
       ...(origin.companions && { pets: companionState(origin.companions) }),
       family: { ...life.lifeSystems.family, children: childProfiles.length, childProfiles,
         ...(partner && { partner: "match-0", stage: partner.married ? "married" : "committed", bond: 65,
@@ -152,7 +163,7 @@ export function applySuccessionOrigin(life: GameState, origin: SuccessionOrigin)
         "Play passed to me while " + from.name.en + " was still alive.")
         : t("Получих своя дял от наследството на " + from.name.bg + ".",
           "I received my share of " + from.name.en + "'s estate."),
-    }, ...(origin.companions ?? []).map((pet): GameState["history"][number] => ({
+    }, ...(origin.savings ? [heirSavingsMemory(age, city, origin.savings)] : []), ...(origin.companions ?? []).map((pet): GameState["history"][number] => ({
       age, city, id: "pets-inherited-" + pet.id, kind: "event", witnesses: [], cashDelta: 0,
       title: t(`${pet.name.bg} остава в семейството`, `${pet.name.en} stays in the family`),
       text: t(`От днес аз се грижа за ${pet.name.bg}.`, `From today I’m taking care of ${pet.name.en}.`),
