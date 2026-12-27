@@ -3,7 +3,7 @@ import { AvatarPortrait } from "./AvatarPortrait.tsx";
 import type { AvatarTraits } from "./avatar.ts";
 import { featuredStoreProduct, findStoreProduct, storeCardPitch, storeCopy, storeFilters, storePortrait, storeSections, wardrobeStages, type StoreFilter, type StoreProduct, type StoreProductId } from "./premiumStore.ts";
 import { toggleWardrobePiece, wardrobeItemsFor, wardrobeOpeningLook, type HairLengthFilter, type WardrobeSelection, type WardrobeSlot } from "./premiumWardrobe.ts";
-import { wardrobeHairColors, wardrobeLiners } from "./premiumAvatarArt.ts";
+import { wardrobeHairColors, wardrobeSwatch } from "./premiumAvatarArt.ts";
 import { WardrobeFilters } from "./WardrobeFilters.tsx";
 import type { Language } from "./session.ts";
 import { Icon, MenuTitle } from "./ui.tsx";
@@ -95,8 +95,7 @@ function WardrobeTryOn({ product, l, avatar, age }: { product: Collection; l: La
       <div className="store-piece-grid">
         {pieces.map(piece => {
           const dye = piece.slot === "hairColor" ? wardrobeHairColors[piece.id] : undefined;
-          const liner = piece.slot === "liner" ? wardrobeLiners[piece.id].color : undefined;
-          const swatch = dye ? `linear-gradient(120deg, ${dye.root ?? dye.shade}, ${dye.light})` : liner;
+          const swatch = dye ? `linear-gradient(120deg, ${dye.root ?? dye.shade}, ${dye.light})` : wardrobeSwatch(piece);
           return <button type="button" className="store-chip store-piece" key={piece.id} data-testid={"wardrobe-piece-" + piece.id}
             aria-pressed={look[piece.slot] === piece.id} onClick={() => setLook(current => toggleWardrobePiece(current, piece))}>
             {swatch && <span aria-hidden="true" className="wardrobe-swatch" style={{ background: swatch }} />}

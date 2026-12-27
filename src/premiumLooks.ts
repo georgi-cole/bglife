@@ -1,8 +1,10 @@
 import { getAvatarLook, getAvatarStage, getAvatarTreatments, type AvatarPresentation, type AvatarProcedureLook, type AvatarTraits } from "./avatar.ts";
 import type { GameState, Text } from "./engine.ts";
-import type { PremiumAction, PremiumUpdate, PremiumView } from "./premiumModel.ts";
+import type { PremiumAction, PremiumUpdate, PremiumView, PremiumYear } from "./premiumModel.ts";
 import { vampireAppearanceAge } from "./premiumVampire.ts";
-import { fitWardrobe, toggleWardrobePiece, wardrobeCollections, type WardrobeId, type WardrobeSelection } from "./premiumWardrobe.ts";
+import { justiceRestriction } from "./justiceState.ts";
+import { fitWardrobe, isLegacyWardrobeAction, isWardrobePieceEquipped, legacyFrames, toggleWardrobePiece,
+  wardrobePieceForAction, type WardrobeId, type WardrobeSelection } from "./premiumWardrobe.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 
@@ -67,13 +69,14 @@ type LooksRules = 1 | 2;
 export type LooksState = {
   wardrobe: WardrobeSelection;
   procedures: Partial<Record<ProcedureId, ProcedureApplication>>;
+  upkeep?: Partial<Record<ProcedureId, true>>;
 };
 
 const emptyLooks: LooksState = { wardrobe: {}, procedures: {} };
 const procedureIds = Object.keys(looksProcedures) as ProcedureId[];
 const shortOrTiedHair = new Set([
   "crop", "buzz", "bun", "textured-crop", "low-knot", "polished-pixie", "tailored-buzz",
-  "french-crop", "tapered-curls", "twin-braids", "low-ponytail",
+  "french-crop", "tapered-curls", "twin-braids", "low-ponytail", "side-sweep-crop", "braided-crown",
 ]);
 const hairConflict = t("Избери свободна, съвместима прическа за екстеншъните.", "Choose a compatible loose hairstyle for extensions.");
 const busySet = t("Снимачният договор пази текущата ти визия. Изчакай края на проекта.", "Your shooting contract preserves your current look. Wait until the project is finished.");
@@ -134,14 +137,14 @@ export function looksNeedsAppearanceApproval(life: GameState): boolean {
   return Boolean(contract && (contract.medium === "screen" || contract.medium === "television") && !contract.allowAppearanceChange);
 }
 
-function disabledReason(life: GameState, state: LooksState, selected: NonNullable<ReturnType<typeof getProcedure>>, rules: LooksRules): Text | undefined {
+function disabledReason(life: GameState, state: LooksState, selected: NonNullable<ReturnType<typeof getProcedure>>, rules: LooksRules, renewing = false): Text | undefined {
   const { key, procedure, cost, style } = selected;
   if (life.finished) return t("Животът е приключил.", "This life has ended.");
   if (life.age < procedure.minAge) {
     return t("Достъпно от " + procedure.minAge + " г.", "Available from age " + procedure.minAge + ".");
   }
-  if (activeApplication(state, key, life.age)) return applied;
-  if (style && (rules === 1 || style.presentation !== (life.avatar?.presentation ?? "female") || canShowExtensions(life, state.wardrobe))) return hairConflict;
+  if (!renewing && activeApplication(state, key, life.age)) return applied;
+  if (style && (rules === 1 || style.presentation !== (life.avatar?.presentation ?? "female") || (!renewing && canShowExtensions(life, state.wardrobe)))) return hairConflict;
   if (key === "extensions" && !style && !canShowExtensions(life, state.wardrobe)) return hairConflict;
   if (procedure.clinic &&
       (life.lifeSystems.medicalIssue || life.stats.health < 60 || life.lifeSystems.reproduction.pregnancy?.mother.id === "player")) {
@@ -156,6 +159,70 @@ function disabledReason(life: GameState, state: LooksState, selected: NonNullabl
   return undefined;
 }
 
+const upkeepPrefix = "upkeep.";
+
+export function isLooksUpkeep(id: string): boolean {
+  return id.startsWith(upkeepPrefix);
+}
+
+function upkeepProcedure(id: ProcedureId, application: ProcedureApplication) {
+  const actionId = application.hair ? "extensions." + application.hair
+    : id === "lip-filler" && application.intensity === 2 ? "lip-filler-defined" : id;
+  const selected = getProcedure(actionId)!;
+  return { ...selected, cost: Math.round(selected.cost * .55) };
+}
+
+function upkeepAction(state: LooksState, id: ProcedureId, application: ProcedureApplication): PremiumAction {
+  const { label, cost } = upkeepProcedure(id, application);
+  const price = amount(cost);
+  return {
+    id: upkeepPrefix + id,
+    label: state.upkeep?.[id] ? t("Спри поддръжката · " + label.bg, "Cancel upkeep · " + label.en)
+      : t("Включи поддръжка · " + label.bg, "Start upkeep · " + label.en),
+    detail: state.upkeep?.[id]
+      ? t("Включена · " + price.bg + " на рожден ден. При отказ ефектът остава до рождения ден.",
+        "On · " + price.en + " per birthday. If you cancel, the effect lasts until your birthday.")
+      : t(price.bg + " на рожден ден. Първото плащане е на следващия рожден ден. Можеш да спреш по всяко време.",
+        price.en + " per birthday. The first charge is on your next birthday. Cancel at any time."),
+  };
+}
+
+export function closeLooks(life: GameState, state: LooksState, finished: boolean, rules: LooksRules): PremiumYear<LooksState> {
+  if (finished || rules !== 2 || !state.upkeep) return { state };
+  const upkeep = { ...state.upkeep };
+  const procedures = { ...state.procedures };
+  const outcomes: Text[] = [];
+  let cashDelta = 0;
+  for (const id of procedureIds) {
+    if (!upkeep[id]) continue;
+    const application = activeApplication(state, id, life.age);
+    if (!application) {
+      delete upkeep[id];
+      continue;
+    }
+    const selected = upkeepProcedure(id, application);
+    const reason = justiceRestriction(life) ?? disabledReason({ ...life, cash: life.cash + cashDelta },
+      state, selected, rules, true);
+    if (reason) {
+      delete upkeep[id];
+      outcomes.push(t("Поддръжката за „" + selected.label.bg + "“ спря. " + reason.bg,
+        "Upkeep for “" + selected.label.en + "” stopped. " + reason.en));
+      continue;
+    }
+    procedures[id] = { ...application, age: life.age + 1 };
+    cashDelta -= selected.cost;
+    const price = amount(selected.cost);
+    outcomes.push(t("Поднови „" + selected.label.bg + "“ за " + price.bg + ".",
+      "You renewed “" + selected.label.en + "” for " + price.en + "."));
+  }
+  return {
+    state: { ...state, procedures, upkeep },
+    cashDelta,
+    ...(outcomes.length > 0 && { events: [{ id: "salon-upkeep-" + life.age,
+      text: t(outcomes.map(outcome => outcome.bg).join(" "), outcomes.map(outcome => outcome.en).join(" ")) }] }),
+  };
+}
+
 export function looksView(life: GameState, state: LooksState = life.premium?.aesthetics ?? emptyLooks, rules: LooksRules = 2): PremiumView {
   const current = procedureIds.filter(id => activeApplication(state, id, life.age));
   const presentation = life.avatar?.presentation ?? "female";
@@ -167,7 +234,7 @@ export function looksView(life: GameState, state: LooksState = life.premium?.aes
       bg: looksProcedures[id].label.bg + " · " + applied.bg,
       en: looksProcedures[id].label.en + " · " + applied.en,
     })),
-    actions: ids.map((id): PremiumAction => {
+    actions: [...ids.map((id): PremiumAction => {
       const selected = getProcedure(id)!;
       const { label, procedure, cost, style } = selected;
       const price = amount(cost);
@@ -177,11 +244,28 @@ export function looksView(life: GameState, state: LooksState = life.premium?.aes
         detail: t(detail.bg + " · " + price.bg, detail.en + " · " + price.en),
         disabled: disabledReason(life, state, selected, rules),
       };
-    }),
+    }), ...(rules === 2 ? current.map(id => upkeepAction(state, id, state.procedures[id]!)) : [])],
   };
 }
 
 export function applyLooks(life: GameState, state: LooksState = emptyLooks, id: string, rules: LooksRules = 2): PremiumUpdate<LooksState> | null {
+  if (rules === 2 && isLooksUpkeep(id)) {
+    const key = id.slice(upkeepPrefix.length) as ProcedureId;
+    const application = activeApplication(state, key, life.age);
+    if (life.finished || !procedureIds.includes(key) || !application) return null;
+    const upkeep = { ...state.upkeep };
+    const enabled = !upkeep[key];
+    if (enabled) upkeep[key] = true;
+    else delete upkeep[key];
+    const label = upkeepProcedure(key, application).label;
+    return {
+      state: { ...state, upkeep },
+      text: enabled
+        ? t("Включи годишна поддръжка за „" + label.bg + "“.", "You started annual upkeep for “" + label.en + "”.")
+        : t("Спря годишната поддръжка за „" + label.bg + "“. " + applied.bg,
+          "You canceled annual upkeep for “" + label.en + "”. " + applied.en),
+    };
+  }
   const selected = getProcedure(id);
   if (!selected || disabledReason(life, state, selected, rules)) return null;
   const { key, intensity, label, cost, style } = selected;
@@ -198,7 +282,7 @@ export function wardrobeBlock(life: GameState, state: LooksState = emptyLooks, i
   if ((life.avatar?.presentation ?? "female") !== presentation) {
     return t("Тази колекция е за друг тип аватар.", "This collection fits a different avatar presentation.");
   }
-  const piece = wardrobeCollections[presentation].find(item => item.id === id);
+  const piece = wardrobePieceForAction(presentation, id);
   const extensions = activeApplication(state, "extensions", life.age);
   if (piece?.slot === "hair" && extensions && (rules === 1 || !extensions.hair) &&
       !canShowExtensions(life, toggleWardrobePiece(state.wardrobe, piece))) return hairConflict;
@@ -206,10 +290,13 @@ export function wardrobeBlock(life: GameState, state: LooksState = emptyLooks, i
 }
 
 export function wearWardrobe(life: GameState, state: LooksState = emptyLooks, id: string, presentation: AvatarPresentation, rules: LooksRules = 2): PremiumUpdate<LooksState> | null {
-  const piece = wardrobeCollections[presentation].find(item => item.id === id);
+  const piece = id === legacyFrames.id ? legacyFrames : wardrobePieceForAction(presentation, id);
   if (!piece || wardrobeBlock(life, state, id, presentation, rules)) return null;
-  const wearing = state.wardrobe[piece.slot] === piece.id;
-  const wardrobe = toggleWardrobePiece(state.wardrobe, piece);
+  const legacy = isLegacyWardrobeAction(id);
+  const wearing = legacy ? state.wardrobe.jewelry === piece.id : piece.id !== legacyFrames.id && isWardrobePieceEquipped(state.wardrobe, piece);
+  const wardrobe = legacy && piece.slot === "jewelry"
+    ? { ...state.wardrobe, jewelry: wearing ? undefined : piece.id }
+    : piece.id === legacyFrames.id ? state.wardrobe : toggleWardrobePiece(state.wardrobe, piece);
   return {
     state: { ...state, wardrobe },
     text: wearing
@@ -268,14 +355,14 @@ export function looksComparison(life: GameState, id: string) {
 }
 
 export function wardrobeComparison(life: GameState, presentation: AvatarPresentation, id: string) {
-  const piece = wardrobeCollections[presentation].find(item => item.id === id);
+  const piece = wardrobePieceForAction(presentation, id);
   if (!piece) return null;
   const wardrobe = life.premium?.aesthetics?.wardrobe ?? emptyLooks.wardrobe;
   const appearanceAge = vampireAppearanceAge(life, life.premium?.vampire);
   const previewAge = Math.max(appearanceAge, 13);
   const options = { appearanceAge: previewAge };
   return {
-    appearanceAge, previewAge, equipped: wardrobe[piece.slot] === piece.id,
+    appearanceAge, previewAge, equipped: isWardrobePieceEquipped(wardrobe, piece),
     before: getLifeAvatarLook(life, options),
     after: getLifeAvatarLook(life, { ...options, wardrobe: toggleWardrobePiece(wardrobe, piece) }),
   };

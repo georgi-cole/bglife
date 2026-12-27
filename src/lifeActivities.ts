@@ -1,3 +1,4 @@
+import { capRepeatedStats, isRecurringActivity, recurringUses } from "./activityRhythm.ts";
 import { cities, inCityBg, isCity } from "./cities.ts";
 import type { City, GameState, PersonId, Text } from "./engine.ts";
 import { designateHeirDefinition, splitInheritance } from "./inheritanceActivities.ts";
@@ -20,6 +21,7 @@ import { lifeReproduction } from "./lifeReproduction.ts";
 import { familyPlayEnabled, startingReproduction, type Reproduction } from "./reproduction.ts";
 import type { RelationshipProgress } from "./relationships.ts";
 import { lifeLeisure } from "./lifeLeisure.ts";
+import { travelPlanDefinition } from "./travelPlanning.ts";
 import { lifeSocial } from "./lifeSocial.ts";
 import { hasPendingStoryDecision, personProfiles } from "./story.ts";
 import { applyStats, statsChange, type StatDelta } from "./lifeStats.ts";
@@ -92,7 +94,7 @@ export type LifeActivityDefinition = {
   confirm?: true;
   trust?: Partial<Record<PersonId, number>>;
   person?: PersonId;
-  requires?: (s: GameState) => Text | null;
+  requires?: (s: GameState, legacy?: boolean) => Text | null;
   update?: (s: GameState) => LifeSystems;
   resolvesMedicalIssue?: boolean;
   medicalCare?: true;
@@ -145,6 +147,7 @@ export function getLifeActivityDefinition(id: string): LifeActivityDefinition | 
   if (standard) return standard;
   if (id.startsWith("legacy.designate.")) return designateHeirDefinition(id);
   if (id.startsWith("asset.transfer.")) return assetTransferDefinition(id);
+  if (id.startsWith("holidays.plan.")) return travelPlanDefinition(id);
   const [scope, contact, action, destination, extra] = id.split(".");
   if (scope !== "people" || !contact || (!isContactId(contact) && !isKin(contact))) return undefined;
   if (action === "give-money" && extra === undefined && destination?.startsWith("custom-")) return customPersonGiftDefinition(contact, destination);
@@ -161,12 +164,13 @@ export function isRepeatedOuting(s: GameState, id: string) {
   return s.lifespanStart !== null && repeatableOutings.has(id) && s.usedActions.includes(id);
 }
 
-function canRepeatActivity(s: GameState, definition: LifeActivityDefinition): boolean | undefined {
+function canRepeatActivity(s: GameState, definition: LifeActivityDefinition, modern: boolean): boolean | undefined {
+  if (modern && s.lifespanStart !== null && isRecurringActivity(definition.id)) return true;
   if (s.lifespanStart !== null && repeatableOutings.has(definition.id)) return true;
-  return definition.repeatable && (definition.medicalCare === true || definition.category === "legacy" || familyPlayEnabled(s));
+  return definition.repeatable && (definition.medicalCare === true || definition.category === "legacy" || definition.category === "pets" || familyPlayEnabled(s));
 }
 
-function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: number, replaying: boolean): Text | null {
+function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: number, replaying: boolean, modern: boolean): Text | null {
   if ((definition.contact && s.deceased[definition.contact]) || (definition.visible && !definition.visible(s, replaying))) return { bg: "Това действие не е достъпно за този човек.", en: "This action is not available for this person." };
   if (s.finished) return { bg: "Тази история е приключила.", en: "This story has ended." };
   if (s.lifeSystems.reproduction.naming) return { bg: "Първо запиши името на бебето.", en: "Name the new baby first." };
@@ -187,15 +191,15 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
     const town = cities[definition.city].name;
     return { bg: "Достъпно " + inCityBg(definition.city) + ".", en: "Available in " + town.en + "." };
   }
-  const requirement = definition.requires?.(s);
+  const requirement = definition.requires?.(s, !modern);
   if (requirement) return requirement;
   if (hasPendingStoryDecision(s) && !definition.beforeChoice) return { bg: "Първо вземи решението за тази година в „Живот“.", en: "Make this year’s decision in Life first." };
-  const exclusive = definition.branch?.id ?? definition.exclusive;
+  const exclusive = definition.exclusive ?? definition.branch?.id;
   const alreadyUsed = s.usedActions.includes(definition.id) || (exclusive && s.usedActions.some(id => {
     const used = getLifeActivityDefinition(id);
-    return used?.contact === definition.contact && (used?.branch?.id ?? used?.exclusive) === exclusive;
+    return used?.contact === definition.contact && (used?.exclusive ?? used?.branch?.id) === exclusive;
   }));
-  if (alreadyUsed && !canRepeatActivity(s, definition)) return {
+  if (alreadyUsed && !canRepeatActivity(s, definition, modern)) return {
     bg: "Вече е направено тази година.", en: "Already done this year.",
   };
   if (s.cash + cashDelta < 0 && definition.id !== "hospital.emergency") {
@@ -204,22 +208,25 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
   return null;
 }
 
-export function lifeActivityOption(s: GameState, definition: LifeActivityDefinition, replaying = false): LifeActivityOption {
+export function lifeActivityOption(s: GameState, definition: LifeActivityDefinition, replaying = false, modern = !replaying): LifeActivityOption {
   const cashDelta = definition.walletDelta?.(s) ?? (definition.cost ? -definition.cost : 0);
   const platform = definition.category === "social" ? platformNames[definition.id.split(".")[1] as Platform] : undefined;
   const moduleId = "actions-" + definition.category;
   const contentKey = definition.medicalCare ? `care.${definition.id}` : definition.id;
+  const affectsStats = applyStats(applyStats(s.stats, definition.stats ?? {}), talentBonus(s.profile?.talent, definition.id));
+  const stats = modern && s.lifespanStart !== null && recurringUses(s, definition.id) > 0
+    ? capRepeatedStats(s.stats, affectsStats) : affectsStats;
   return {
     id: definition.id, category: definition.category, label: moduleText(moduleId, `${contentKey}.label`, definition.label),
     description: typeof definition.description === "function" ? definition.description(s)
       : moduleText(moduleId, `${contentKey}.description`, definition.description),
     confirm: definition.confirm,
-    minAge: definition.minAge, branch: definition.branch, repeatable: canRepeatActivity(s, definition),
+    minAge: definition.minAge, branch: definition.branch, repeatable: canRepeatActivity(s, definition, modern),
     group: platform ? { bg: platform, en: platform } : undefined,
     cashDelta,
     statDelta: isRepeatedOuting(s, definition.id) ? {}
-      : statsChange(s.stats, applyStats(applyStats(s.stats, definition.stats ?? {}), talentBonus(s.profile?.talent, definition.id))),
-    blocked: blocked(s, definition, cashDelta, replaying),
+      : statsChange(s.stats, stats),
+    blocked: blocked(s, definition, cashDelta, replaying, modern),
   };
 }
 

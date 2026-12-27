@@ -214,7 +214,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
           <Stack.Screen name="FamilyTree" component={FamilyTreeScreen} options={{ title: translation(language, "Родословно дърво", "Family tree") }} />
           <Stack.Screen name="More" component={LifeDirectoryScreen} options={{ title: translation(language, "Още", "More") }} />
           <Stack.Screen name="Activities" component={ActivitiesScreen} options={({ route }) => ({
-            title: activityScreenTitle(route.params.category, language),
+            title: activityScreenTitle(route.params, language, session.life),
           })} />
           <Stack.Screen name="Justice" component={JusticeScreen} options={{ title: translation(language, "Правосъдие", "Justice") }} />
           <Stack.Screen name="Assets" component={AssetsScreen} options={{ title: assetTitle[language] }} />

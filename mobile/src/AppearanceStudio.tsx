@@ -4,13 +4,13 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import type { AvatarLook } from "../../src/avatar.ts";
 import type { PortraitRegion } from "../../src/avatarArt.ts";
 import type { GameState } from "../../src/engine.ts";
-import { wardrobeHairColors, wardrobeLiners } from "../../src/premiumAvatarArt.ts";
+import { wardrobeSwatch } from "../../src/premiumAvatarArt.ts";
 import { premiumDisplayView } from "../../src/premiumGameplay.ts";
 import { getContentModule } from "../../src/content/modules.ts";
-import { getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, looksPrice, wardrobeComparison } from "../../src/premiumLooks.ts";
+import { getLifeAvatarLook, isLooksUpkeep, looksComparison, looksNeedsAppearanceApproval, looksPrice, wardrobeComparison } from "../../src/premiumLooks.ts";
 import type { PremiumAction } from "../../src/premiumModel.ts";
 import type { StoreProduct } from "../../src/premiumStore.ts";
-import { wardrobeItemsFor, type HairLengthFilter, type WardrobeSlot } from "../../src/premiumWardrobe.ts";
+import { wardrobeActionId, wardrobeItemsFor, wardrobePieceForAction, type HairLengthFilter, type WardrobeSlot } from "../../src/premiumWardrobe.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { AppearanceFrame } from "./AppearanceFrame";
 import { Avatar } from "./Avatar";
@@ -34,8 +34,9 @@ const treatmentRegion = (id: string): PortraitRegion => {
 };
 
 const wardrobeRegion: Record<WardrobeSlot, PortraitRegion> = {
-  hair: "portrait", hairColor: "portrait", hairAccessory: "portrait", eyes: "eyes", lips: "lips",
-  makeup: "face", lashes: "eyes", liner: "eyes", jewelry: "face", outfit: "portrait",
+  hair: "portrait", hairColor: "portrait", hairAccessory: "portrait", eyes: "eyes", eyeColor: "eyes",
+  lips: "lips", lipstick: "lips", makeup: "face", lashes: "eyes", liner: "eyes",
+  jewelry: "face", eyewear: "face", outfit: "portrait",
 };
 
 function LookChoice({ choice, selected, disabled, language, onSelect }: {
@@ -97,8 +98,10 @@ export function AppearanceStudio({ product, life, language, initialAction, block
   requestApproval: () => void;
   act: (actionId: string) => Promise<boolean>;
 }) {
-  const [candidate, setCandidate] = useState(initialAction);
-  const [slot, setSlot] = useState<WardrobeSlot>("hair");
+  const initialPiece = initialAction && product.category === "wardrobe"
+    ? wardrobePieceForAction(product.presentation, initialAction) : undefined;
+  const [candidate, setCandidate] = useState(initialPiece ? wardrobeActionId(initialPiece) : initialAction);
+  const [slot, setSlot] = useState<WardrobeSlot>(initialPiece?.slot ?? "hair");
   const [length, setLength] = useState<HairLengthFilter>("all");
   const t = (bg: string, en: string) => translation(language, bg, en);
   const isWardrobe = product.category === "wardrobe";
@@ -107,18 +110,17 @@ export function AppearanceStudio({ product, life, language, initialAction, block
   const current = useMemo(() => getLifeAvatarLook(life), [life]);
   const choices = useMemo<Choice[]>(() => {
     if (product.category !== "wardrobe") {
-      return view.actions.map(action => ({ action, comparison: looksComparison(life, action.id), region: treatmentRegion(action.id) }));
+      return view.actions.filter(action => !isLooksUpkeep(action.id)).map(action => ({ action, comparison: looksComparison(life, action.id), region: treatmentRegion(action.id) }));
     }
     const actions = new Map(view.actions.map(action => [action.id, action]));
     return wardrobeItemsFor(product.presentation, slot, length).flatMap(piece => {
-      const action = actions.get(piece.id);
-      const comparison = wardrobeComparison(life, product.presentation, piece.id);
-      if (!action || !comparison) return [];
-      const swatch = piece.slot === "hairColor" ? wardrobeHairColors[piece.id].light
-        : piece.slot === "liner" ? wardrobeLiners[piece.id].color : undefined;
-      return [{ action, comparison, region: wardrobeRegion[piece.slot], swatch }];
+      const action = actions.get(wardrobeActionId(piece));
+      if (!action) return [];
+      const comparison = wardrobeComparison(life, product.presentation, action.id);
+      return comparison ? [{ action, comparison, region: wardrobeRegion[piece.slot], swatch: wardrobeSwatch(piece) }] : [];
     });
   }, [life, product, slot, length, view]);
+  const upkeep = owned ? view.actions.filter(action => isLooksUpkeep(action.id)) : [];
   const selected = choices.find(choice => choice.action.id === candidate);
   const reason = selected?.action.disabled?.[language] ?? blocked;
   const price = selected && !isWardrobe ? looksPrice(selected.action.id) : undefined;
@@ -169,6 +171,15 @@ export function AppearanceStudio({ product, life, language, initialAction, block
         </Text>}
       </View>}
       {!selected && owned && view.facts.map(fact => <Text style={base.muted} key={fact[language]}>{fact[language]}</Text>)}
+      {upkeep.length > 0 && <View style={styles.upkeep} testID="salon-upkeep">
+        <Text accessibilityRole="header" style={base.section}>{t("Годишна поддръжка", "Annual upkeep")}</Text>
+        {upkeep.map(action => <View key={action.id} style={styles.plan}>
+          <Button label={action.label[language]} secondary disabled={saving || Boolean(blocked || action.disabled)}
+            testID={"premium-" + action.id} onPress={() => { setCandidate(undefined); void act(action.id); }} />
+          {action.detail && <Text style={base.muted}>{action.detail[language]}</Text>}
+          {action.disabled && <Text style={base.muted}>{action.disabled[language]}</Text>}
+        </View>)}
+      </View>}
       <View style={styles.grid} accessibilityRole="radiogroup"
         accessibilityLabel={isWardrobe ? t("Артикули", "Items") : t("Процедури", "Treatments")}>
         {choices.map(choice => <LookChoice key={choice.action.id} choice={choice} disabled={saving} language={language}
@@ -186,6 +197,8 @@ const styles = StyleSheet.create({
   portrait: { alignItems: "center", gap: 3, borderRadius: 12, overflow: "hidden" },
   portraitLabel: { color: color.gold, fontSize: 13, fontWeight: "800", paddingBottom: 3 },
   detail: { borderLeftWidth: 3, borderColor: color.gold, gap: 5, paddingLeft: 10 },
+  upkeep: { borderWidth: 1, borderColor: color.line, borderRadius: 13, padding: 10, gap: 8, backgroundColor: color.surface },
+  plan: { gap: 4 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   tile: { flexBasis: "29%", flexGrow: 1, maxWidth: "48%", minWidth: 85, paddingHorizontal: 5, paddingVertical: 7,
     justifyContent: "flex-start", alignItems: "center", gap: 4, borderWidth: 1, borderRadius: 13,

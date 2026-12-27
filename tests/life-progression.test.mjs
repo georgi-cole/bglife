@@ -5,8 +5,10 @@ import {
   newLife, newProfileLife, playYear, skipDecision, startCareerLife,
 } from "../src/engine.ts";
 import { automaticAppearance } from "../src/lifeProfile.ts";
-import { advanceCompanions, companionsAtHome, parseHomeCompanions } from "../src/companions.ts";
+import { ANNUAL_PET_CARE, activeCompanionCount, advanceCompanions, companionState, companionsAtHome, parseHomeCompanions } from "../src/companions.ts";
+import { activitySubdirectories, optionsForActivityDirectory } from "../src/activityNavigation.ts";
 import { activeLodging } from "../src/householdBudget.ts";
+import { recentBereavements } from "../src/lifeLoss.ts";
 import { journalPrompt } from "../src/journalDecisions.ts";
 import { personCity, personName } from "../src/peopleIdentity.ts";
 import { pathBudget, pathOccupation } from "../src/lifePath.ts";
@@ -48,6 +50,46 @@ test("legacy pet owners keep their journal and acquire a roster on the next birt
   assert.deepEqual(next.history.slice(0, restored.history.length), restored.history);
   assert.equal(next.lifeSystems.pets.companions[0].age, 2);
   replay(next);
+});
+
+test("a household can acquire ten active pets in one year and manage each pet separately", () => {
+  let life = toAge(born(108, "sofia", true), 18);
+  const obligations = annualBudget(life).obligations;
+  for (let count = 0; count < 8; count++) life = act(life, "pets.adopt");
+  for (let count = 0; count < 2; count++) life = act(life, "pets.rescue");
+  const pets = companionsAtHome(life.lifeSystems.pets);
+  assert.equal(activeCompanionCount(life.lifeSystems.pets), 10);
+  assert.equal(new Set(pets.map(pet => pet.name.bg)).size, 10);
+  assert.deepEqual(parseHomeCompanions(pets), pets);
+  assert.equal(annualBudget(life).obligations - obligations, 10 * ANNUAL_PET_CARE);
+  for (const id of ["pets.adopt", "pets.rescue"]) {
+    assert.equal(getLifeActivities(life).find(option => option.id === id).blocked.en, "Your home already has 10 pets.");
+    assert.equal(doLifeActivity(life, id), life);
+  }
+  const options = getLifeActivities(life);
+  assert.deepEqual(optionsForActivityDirectory("pets", options).map(option => option.id), ["pets.adopt", "pets.rescue"]);
+  assert.deepEqual(optionsForActivityDirectory("pets", options, { kind: "pet", id: 2 }).map(option => option.id),
+    ["pets.play.2", "pets.vet.2"]);
+  replay(life);
+
+  life = act(life, "pets.play.2");
+  const firstBond = life.lifeSystems.pets.companions[1].bond;
+  life = act(life, "pets.play.2");
+  assert.equal(life.lifeSystems.pets.companions[1].bond, firstBond);
+  assert.equal(life.lifeSystems.pets.companions[0].bond, pets[0].bond);
+  replay(life);
+
+  const journey = [{ ...pets[0], age: 99, program: "extended", journeyYears: 0 }, ...pets.slice(1)];
+  life = { ...life, lifeSystems: { ...life.lifeSystems, pets: companionState(journey) } };
+  assert.equal(activeCompanionCount(life.lifeSystems.pets), 9);
+  assert.equal(annualBudget(life).obligations - obligations, 9 * ANNUAL_PET_CARE);
+  const travelling = activitySubdirectories(life, "pets", getLifeActivities(life)).at(-1);
+  assert.deepEqual(travelling.target, { kind: "pet", id: 1 });
+  assert.match(travelling.subtitle.en, /rescue mission/);
+  assert.deepEqual(optionsForActivityDirectory("pets", getLifeActivities(life), travelling.target), []);
+  life = act(life, "pets.rescue");
+  assert.equal(life.lifeSystems.pets.companions.at(-1).id, 11);
+  assert.equal(activeCompanionCount(life.lifeSystems.pets), 10);
 });
 
 test("senior companions can enrol later, leave alive at 99, and send their own postcards every five years", () => {
@@ -174,7 +216,7 @@ test("players with sustained shortfalls can earn money or accept lodging, and in
   for (const life of [playYear(working), playYear(volunteerLodging), neglected]) replay(life);
 });
 
-test("dating profiles vary by city, relationships take time, and partners decide whether to move", () => {
+test("dating profiles vary by city, commitment follows closeness, and partners decide whether to move", () => {
   const single = toAge(born(108, "plovdiv", true), 18);
   const varna = toAge(born(108, "varna"), 18);
   const matches = life => getLifeActivities(life).filter(row => row.branch?.id === "dating-app");
@@ -183,10 +225,14 @@ test("dating profiles vary by city, relationships take time, and partners decide
   let life = act(single, matches(single)[0].id);
   const partner = life.lifeSystems.family.partner;
   const identity = personName(life, partner);
-  life = act(life, "family.time-together");
   assert.equal(doLifeActivity(life, "family.commit"), life);
-  life = toAge(life, 20);
-  life = act(act(life, "family.time-together"), "family.commit");
+  for (let meeting = 0; meeting < 3; meeting++) {
+    if (!getLifeActivities(life).find(row => row.id === "family.commit").blocked) break;
+    life = act(life, "family.time-together");
+  }
+  life = act(life, "family.commit");
+  assert.equal(life.age, single.age);
+  assert.equal(life.lifeSystems.family.stage, "committed");
   life = act(life, "move.sofia", doAction);
   assert.equal(personCity(life, partner), "plovdiv");
   assert.equal(journalPrompt(life).decision?.id, "family-relocation");
@@ -202,6 +248,28 @@ test("dating profiles vary by city, relationships take time, and partners decide
   assert.notEqual(tenth.text.en.split(". ").slice(1).join(". "), fifth.text.en.split(". ").slice(1).join(". "));
   replay(remote);
   replay(together);
+});
+
+test("close losses are visible and their exact impact survives a saved life", () => {
+  let life = born(108, "tryavna", true);
+  while (life.age < 66 && !life.finished && !recentBereavements(life).some(row =>
+    row.bereavement.relationship.en === "Mother" || row.bereavement.relationship.en === "Father")) {
+    life = playYear(["gym.walk", "fun.drawing", "fun.practice-music"].reduce(
+      (state, id) => doLifeActivity(state, id), life));
+  }
+  const loss = recentBereavements(life).find(row => /^(Mother|Father)$/.test(row.bereavement.relationship.en));
+  assert.ok(loss, "A parent should die during this fixture");
+  assert.ok(loss.statsDelta.joy < 0);
+  assert.ok(loss.statsDelta.health < 0);
+  assert.ok(life.deceased[loss.bereavement.person]);
+  assert.equal(life.commands.at(-1).grief, 1);
+  replay(life);
+
+  const old = JSON.parse(encodeSave(life));
+  delete old.commands.at(-1).grief;
+  const legacy = decodeSave(JSON.stringify(old));
+  assert.ok(legacy);
+  assert.equal(recentBereavements(legacy).find(row => row.id === loss.id).statsDelta.health, undefined);
 });
 
 test("city outings draw age-appropriate stories once per town and keep the chosen variant in a save", () => {

@@ -95,7 +95,7 @@ test("women’s and men’s wardrobes each allow age changes and independent try
   }
 });
 
-test("try-on layers color, eyeliner, lashes and jewelry over a long hairstyle without saving", async ({ page }) => {
+test("try-on layers color, eyeliner, lashes, eyewear and jewelry without saving", async ({ page }) => {
   await page.goto("./");
   const savedLife = () => page.evaluate(() => localStorage.getItem("bglife.journal.v1"));
   await expect.poll(savedLife).not.toBeNull();
@@ -123,18 +123,49 @@ test("try-on layers color, eyeliner, lashes and jewelry over a long hairstyle wi
   await wear("xxl-waves");
   await store.getByTestId("wardrobe-slot-hairColor").tap();
   await wear("mocha-balayage");
-  await store.getByRole("button", { name: "Лице", exact: true }).tap();
+  await store.getByRole("button", { name: "Очи", exact: true }).tap();
   await store.getByTestId("wardrobe-slot-liner").tap();
   await wear("cobalt-wing");
   await store.getByTestId("wardrobe-slot-lashes").tap();
   await wear("cat-eye-clusters");
   await store.getByRole("button", { name: "Аксесоари", exact: true }).tap();
+  await store.getByTestId("wardrobe-slot-hairAccessory").tap();
   await wear("pearl-barrette");
   await store.getByTestId("wardrobe-slot-jewelry").tap();
   await wear("gold-hoops");
+  await store.getByTestId("wardrobe-slot-eyewear").tap();
+  await wear("amber-tortoise");
+  await store.getByTestId("wardrobe-slot-jewelry").tap();
+  await expect(store.getByTestId("wardrobe-piece-gold-hoops")).toHaveAttribute("aria-pressed", "true");
   await store.getByRole("button", { name: "Коса", exact: true }).tap();
   await expect(store.getByTestId("wardrobe-piece-xxl-waves")).toHaveAttribute("aria-pressed", "true");
   expect(await savedLife()).toBe(before);
+});
+
+test("salon upkeep shows its yearly cost and can be canceled from the appearance screen", async ({ page }) => {
+  let life = startCareerLife(newLife(108, defaultAvatar, "sofia"));
+  while (life.age < 18) life = playYear(life);
+  await page.addInitScript(save => {
+    const key = "bglife.premium.playtest.v1";
+    if (!localStorage.getItem(key)) localStorage.setItem(key, save);
+  }, serialize({ life, album: [] }));
+  await page.goto("./?premium=playtest");
+  await page.getByTestId("open-store").tap();
+  await page.getByTestId("store-product-aesthetics").tap();
+  await page.getByTestId("premium-play").tap();
+  const salon = page.getByTestId("premium-gameplay-aesthetics");
+  const upkeep = salon.getByTestId("premium-action-upkeep.brows");
+  await expect(upkeep).toHaveCount(0);
+  await salon.getByTestId("premium-action-brows").tap();
+  await salon.getByRole("button", { name: "Приложи", exact: true }).tap();
+  await expect(upkeep).toContainText("Включи поддръжка");
+  await upkeep.tap();
+  await expect(salon.getByTestId("salon-upkeep")).toContainText("17,6");
+  await salon.getByRole("button", { name: "Потвърди", exact: true }).tap();
+  await expect(upkeep).toContainText("Спри поддръжката");
+  await upkeep.tap();
+  await salon.getByRole("button", { name: "Потвърди", exact: true }).tap();
+  await expect(upkeep).toContainText("Включи поддръжка");
 });
 
 test("test access keeps purchases separate and reopens a real premium action from the save", async ({ page }) => {

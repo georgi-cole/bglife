@@ -1,4 +1,4 @@
-import type { WardrobeId } from "./premiumWardrobe.ts";
+import type { WardrobeId, WardrobePiece } from "./premiumWardrobe.ts";
 
 type Haircut = { front: string; back?: string; strands: string[] };
 type Eye = { lid: string; bottom: string };
@@ -118,6 +118,15 @@ export const wardrobeHair = {
     front: "M-44 59Q-55 45-52 27Q-62 12-49 0Q-50-13-28-12Q-14-24 9-17Q33-25 46-8Q60-6 56 12Q53 35 45 55L40 45L42 31Q36 17 25 16Q13 21-1 20Q-20 19-35 33L-40 56Z",
     strands: ["M-47 21Q-40 1-14-1Q20-1 37-12", "M-44 5Q-34-8-10-9Q11-8 27-15", "M-29 23Q-14 9 7 10Q31 10 45-3", "M29 9Q42 10 48 20"],
   },
+  "side-sweep-crop": {
+    front: "M-45 54Q-57 43-52 18Q-53 1-35-9Q-14-20 12-15Q34-12 47-3Q60 8 50 30L45 51L39 49Q41 35 35 24Q22 19 12 9Q-4 29-34 34L-40 50Z",
+    strands: ["M-46 39Q-44 17-28 8", "M-39 24Q-20 17-7 0Q-1-8 9-12", "M16-9Q31-7 38 7M41 12Q50 19 44 31"],
+  },
+  "braided-crown": {
+    back: "M-46 18Q-52 27-48 54L-38 49L36 51L47 54Q56 28 44 16Z",
+    front: "M-46 48Q-54 44-50 29Q-58 24-51 14Q-55 0-42-5Q-39-17-24-15Q-15-26-3-18Q9-26 20-17Q33-20 39-9Q52-7 49 6Q60 18 51 24Q56 36 44 49L41 40Q43 30 33 23Q12 23 0 11Q-14 25-32 26Q-41 31-41 42Z",
+    strands: ["M-48 22q6 3 12 2M-45 10q8 6 14 6M-36 0q8 7 15 9M-21-9q4 7 13 13M-7-13Q0-6 7-1M8-15q4 7 12 11M22-12q4 7 12 9M35-6q1 7 10 11M42 8q2 6 7 9"],
+  },
 } satisfies Record<WardrobeId<"hair">, Haircut>;
 
 export const wardrobeEyes = {
@@ -125,14 +134,31 @@ export const wardrobeEyes = {
   "open-round": { lid: "M-10.5 .2C-8-4-5-8 0-8C5-8 9-4 10.5-.8", bottom: "C7 4 3 5.8 0 5.8C-4 5.8-9 2.8-10.5 .2Z" },
   "level-gaze": { lid: "M-12 .8Q-4-6.5 5-5L11.8-.8", bottom: "Q4 5.8-4 4Q-8 3-12 .8Z" },
   "deep-set": { lid: "M-10.5 0Q-5-6 2-6L8-4L11-.6", bottom: "Q3 5.5-4 4Q-8 2.7-10.5 0Z" },
+  "bright-upturn": { lid: "M-11 1Q-4-7 3-6Q8-5 12-3", bottom: "Q6 6-1 5Q-6 4-11 1Z" },
+  "wide-almond": { lid: "M-12 0C-7-7 3-8 12-.8", bottom: "Q5 4.8 0 5.3Q-7 5-12 0Z" },
 } satisfies Record<WardrobeId<"eyes">, Eye>;
+
+export const wardrobeEyeColors: Record<WardrobeId<"eyeColor">, string> = {
+  "golden-hazel": "#AB864E", "mist-grey": "#84939F", "deep-teal": "#3D7978",
+  "cinnamon-brown": "#874E37", "night-violet": "#786593",
+};
 
 export const wardrobeLips = {
   "defined-bow": { outline: "M-12.5 .5Q-6-1-4-5Q-2-6 0-3.9Q3-7 5-4Q8-1.5 12.5 0Q4 9-2 7Q-8 6-12.5 .5Z", seam: "M-12.5 .5Q-7 .4-3 2Q3 3.8 12.5 0" },
   "sculpted-full": { outline: "M-12.4 .3Q-7-4.6-3-4.1Q2-3.5 4-4.4Q8-4.7 12.4.3Q9 7.8 2 8.2Q-6 9-12.4.3Z", seam: "M-12.4.3Q-4 3.8 1 2.4Q9 1.5 12.4.3" },
   "relaxed-line": { outline: "M-12-.1Q-7-2.7-3-2.1Q0-1.3 4-2.3Q8-2.8 12-.2Q5 5.8-2 5Q-8 4.4-12-.1Z", seam: "M-12-.1Q-3 1.9 4 1.1L12-.2" },
   "rounded-edge": { outline: "M-11.7.8Q-7-3.3-3-3.1Q0-2 3-3.2Q7-4 11.7.4Q8 5.8 1 6.4Q-7 6.5-11.7.8Z", seam: "M-11.7.8Q-2 2.2 4 1.1L11.7.4" },
+  "soft-cupid": { outline: "M-12 .5Q-7-.2-3-4Q-1-4.1 0-2.6Q2-5 5-3Q9-.6 12 0Q7 7 1 7.8Q-6 7.5-12 .5Z", seam: "M-12 .5Q-5 2 0 1.1Q5 2.4 12 0" },
+  "natural-wide": { outline: "M-14 .2Q-8-3-3-2.4Q1-1.6 5-2.7Q10-2.4 14-.2Q8 5.1 2 5.6Q-7 6.2-14 .2Z", seam: "M-14 .2Q-2 2.1 2 1.6L14-.2" },
 } satisfies Record<WardrobeId<"lips">, Mouth>;
+
+export const wardrobeLipColors: Record<WardrobeId<"lipstick">, { color: string; strength: number; gloss?: string }> = {
+  "brick-red": { color: "#A4493F", strength: .87 },
+  "peach-balm": { color: "#C07965", strength: .53, gloss: "#F9B8A0" },
+  "rosewood-satin": { color: "#9E5E65", strength: .76 },
+  "mulberry-gloss": { color: "#6F3454", strength: .84, gloss: "#F1A2C0" },
+  "cool-nude": { color: "#936F69", strength: .59 },
+};
 
 export const wardrobeMakeup = {
   "rose-glow": { cheek: "#C86E83", cheekStrength: .56, lip: "#B25368", lipStrength: .68, liner: "#674052", lineWeight: 1.8 },
@@ -145,6 +171,12 @@ export const wardrobeMakeup = {
     liner: "#492437", lineWeight: 1.7, shadow: "#995467", gloss: "#FFCADB" },
   "espresso-smoke": { cheek: "#A66D55", cheekStrength: .47, lip: "#A26C55", lipStrength: .72,
     liner: "#2B1D24", lineWeight: 2, shadow: "#5C3B3D", shimmer: "#BE9278" },
+  "terracotta-sun": { cheek: "#C0714E", cheekStrength: .61, lip: "#A85B48", lipStrength: .67,
+    liner: "#5B3830", lineWeight: 1.8, shadow: "#A56D55", shimmer: "#EDA876" },
+  "olive-shimmer": { cheek: "#AE725F", cheekStrength: .39, lip: "#8C5F58", lipStrength: .66,
+    liner: "#2F4D3D", lineWeight: 1.85, shadow: "#667050", shimmer: "#D3D495" },
+  "lilac-wash": { cheek: "#A87596", cheekStrength: .47, lip: "#9D6B87", lipStrength: .64,
+    liner: "#563F69", lineWeight: 1.65, shadow: "#927BC1", shimmer: "#F0DCFF" },
 } satisfies Record<WardrobeId<"makeup">, Makeup>;
 
 type HairColor = {
@@ -165,6 +197,11 @@ export const wardrobeHairColors: Record<WardrobeId<"hairColor">, HairColor> = {
   "lavender-dip": { mode: "dip", shade: "#8B69BD", light: "#D5B6FF" },
   "teal-split": { mode: "split", root: "#201E2A", shade: "#137678", light: "#61DFCB" },
   "blue-black": { mode: "solid", shade: "#1E263A", light: "#567BA6" },
+  "honey-blonde": { mode: "solid", shade: "#AC7B47", light: "#F1CA85" },
+  "walnut-melt": { mode: "balayage", root: "#2D2322", shade: "#624335", light: "#AE7E63" },
+  "silver-grey": { mode: "rooted", root: "#534B53", shade: "#9C99A6", light: "#EEE9EA" },
+  "rose-quartz": { mode: "solid", shade: "#AE667E", light: "#F2AEC0" },
+  "emerald-tips": { mode: "dip", shade: "#23735B", light: "#55B991" },
 };
 
 export const wardrobeLiners: Record<WardrobeId<"liner">, {
@@ -175,6 +212,9 @@ export const wardrobeLiners: Record<WardrobeId<"liner">, {
   "cobalt-wing": { color: "#3459FA", weight: 2.6, wing: "M-3.5 0Q2-1 7-6.5", fill: "M-4.4 1Q.8.8 7-6.4Q.8-3.3-3-1Z" },
   "emerald-cut": { color: "#008E77", weight: 2.1, wing: "M-2 .8L6-4.5L5-8.5L-2-7.7" },
   "silver-double": { color: "#E0E2F8", weight: 1.7, wing: "M-3 0L6-5.8M-1 2.8L5.5-.2", shimmer: "#827FB0" },
+  "aubergine-flick": { color: "#713A68", weight: 2.2, wing: "M-3 .2Q1 2 6-5.2" },
+  "white-inner": { color: "#EEDCCE", weight: 1.3, wing: "M-20 2Q-16 4-13 3.8", shimmer: "#7A5362" },
+  "bronze-soft": { color: "#9D684F", weight: 2.05, wing: "M-3 .3Q1 1 4.2-1.8", smudge: true },
 };
 
 export const wardrobeLashes: Record<WardrobeId<"lashes">, { color: string; weight: number; fringe: string; band?: number }> = {
@@ -183,6 +223,9 @@ export const wardrobeLashes: Record<WardrobeId<"lashes">, { color: string; weigh
   "cat-eye-clusters": { color: "#241A23", weight: 1.25, fringe: "M-6-1.6q1.4-1.2 2-4.5M-4-1.2q2-1.9 2.7-5.7M-2.3-.9q2.8-1.4 4.4-5.9M-.4-.4q3.7-1.7 5.3-5.6M.4 0q3.8-.9 5.8-3.8" },
   "sculpted-spikes": { color: "#1C1824", weight: 1.35, fringe: "M-13-3.3l.2-4.5-2 3.8M-9.2-3.1l1.2-5.6-2.8 5.4M-5.2-2.3l3.2-5.8-4.8 5.2M-.8-.4l5.6-5.2-7 4.3M-5 3.5l.8 2.6M-1 2l1.7 1.8" },
   "full-strip": { color: "#231926", weight: 1.6, band: 2.3, fringe: "M-16-3.5q.1-1.8-.9-3M-13.5-4q.8-2-.1-4.2M-11-3.9q1-2.2.5-5.2M-8.5-3.7q1.2-2.8 1-5.6M-6-2.9q1.1-2 1.9-5.7M-4-2q2.1-1.6 3.3-5.7M-2.1-1.3q2.6-1 4.2-5.2M-.4-.4q2.6-.9 4.5-4.8M.3-.1q2.9-.7 5.2-3.7" },
+  "plum-mascara": { color: "#60354E", weight: 1.2, fringe: "M-8-2l.1-3M-5.7-1.6l1-3.1M-3-.9l2.2-3.7M0 0l3.2-2.9" },
+  "lifted-outer": { color: "#30222A", weight: 1.2, fringe: "M-5-2q1.5-2 1.2-4M-2.5-.7q2.1-2.1 3.1-4.5M-.1-.4q2.8-1.4 4.6-4" },
+  "long-separated": { color: "#261E25", weight: 1.18, fringe: "M-14-3q-1-2.2-1-4.3M-10.4-3.4q.2-2.2 0-5.1M-6.8-2.8q1-2.1 1.8-4.8M-3.3-1.9q1.9-2 3.5-4.2M-.5-.4q2.9-1.2 4.1-3.3" },
 };
 
 export const wardrobeOutfits = {
@@ -206,4 +249,61 @@ export const wardrobeOutfits = {
     outline: "M71 164Q90 175 111 164L125 184L113 208H66L54 184Z",
     detail: "M71 165L66 181L82 197L90 183L98 197L113 181L111 165M90 183v25",
   },
+  "pearl-knit": {
+    cloth: "#9E8577", edge: "#E8CBB7", inset: "#CFB8A6",
+    outline: "M66 166Q90 187 114 166L125 180Q120 193 110 208H71Q61 194 55 178Z",
+    detail: "M64 172Q90 196 116 171M67 183v17m8-11v16m8-13v15m8-13v15m8-16v15m8-18v15m8-21v16",
+  },
+  "oxblood-jacket": {
+    cloth: "#713C45", edge: "#D39782", inset: "#422A33",
+    outline: "M65 166L89 184L113 166L124 185L109 208H71L56 184Z",
+    detail: "M65 170L56 184L67 183L64 192L89 207M113 169L124 184L112 183L115 193L91 207M91 185v22",
+  },
+  "navy-wrap": {
+    cloth: "#34476E", edge: "#A8AFD4", inset: "#4D6790",
+    outline: "M63 166L89 187L116 165L131 179L117 207H61L49 179Z",
+    detail: "M63 170L107 207M114 169L79 208M88 195l18 11",
+  },
+  "moss-overshirt": {
+    cloth: "#4C6046", edge: "#B7BE91", inset: "#333F37",
+    outline: "M66 165L90 181L114 165L126 180L112 208H69L54 179Z",
+    detail: "M67 169L63 185Q74 179 82 193L90 181L98 193Q108 178 118 185L114 169M91 185v23m14-20h12v10h-12Z",
+  },
+  "ecru-rollneck": {
+    cloth: "#AD9480", edge: "#ECE0C1", inset: "#E1D2B9",
+    outline: "M71 160Q89 171 109 160L115 188Q89 198 65 188Z",
+    detail: "M72 166Q90 177 108 166M72 173Q90 184 108 173M74 168v16m8-12v15m8-14v16m8-17v15m8-19v15",
+  },
+  "cobalt-bomber": {
+    cloth: "#354E8B", edge: "#A2B0D3", inset: "#242B49",
+    outline: "M69 165Q91 181 111 165L124 181L112 208H69L54 181Z",
+    detail: "M69 166Q81 187 90 189Q100 186 112 166M90 189v19M71 205l9-10m23 0 8 10",
+  },
 } satisfies Record<WardrobeId<"outfit">, Outfit>;
+
+
+type Frame = { outline: string; color: string; tint: string; highlight: string; weight: number };
+
+export const wardrobeFrames: Record<WardrobeId<"eyewear">, Frame> = {
+  "amber-tortoise": { outline: "M-14-3Q-11-8.5 0-8Q9-8 14-4L12 4Q10 10 0 10Q-10 10-12 5Z",
+    color: "#543A35", tint: "#D9A86829", highlight: "#AB7652", weight: 2.05 },
+  "champagne-rims": { outline: "M-14-2Q-10-8.8 0-8.8Q11-8.8 14-2Q14 9.5 0 10Q-12 9.5-14-2Z",
+    color: "#A17D62", tint: "#ADCDD516", highlight: "#E7D1B4", weight: 1.35 },
+  "onyx-rounds": { outline: "M-13 0C-13-6.5-7-9 0-9S13-5.5 13 0S7 10 0 10S-13 5.5-13 0Z",
+    color: "#2C2B31", tint: "#A9BBCC25", highlight: "#777484", weight: 1.8 },
+  "plum-cat-eye": { outline: "M-14-2Q-10-7 0-7L14-9Q15 1 9 7Q5 10 0 9Q-10 9-14-2Z",
+    color: "#62394D", tint: "#BA8DB82A", highlight: "#BB819F", weight: 1.95 },
+  "smoke-aviators": { outline: "M-14-3Q-9-9 0-9Q11-9 14-4Q12 5 7 10Q4 14-1 13Q-9 12-14-3Z",
+    color: "#554C52", tint: "#5F546B55", highlight: "#A5A1A7", weight: 1.45 },
+};
+
+export function wardrobeSwatch(piece: WardrobePiece): string | undefined {
+  switch (piece.slot) {
+    case "hairColor": return wardrobeHairColors[piece.id].light;
+    case "eyeColor": return wardrobeEyeColors[piece.id];
+    case "liner": return wardrobeLiners[piece.id].color;
+    case "lipstick": return wardrobeLipColors[piece.id].color;
+    case "eyewear": return wardrobeFrames[piece.id].color;
+    default: return undefined;
+  }
+}

@@ -8,7 +8,7 @@ import { hasLivingChildren } from "./peopleIdentity.ts";
 import { assetValues } from "./lifeAssets.ts";
 import { playerJointShare } from "./maritalFinances.ts";
 import { childCareBudget } from "./separation.ts";
-import { ANNUAL_PET_CARE } from "./companions.ts";
+import { activeCompanionCount, ANNUAL_PET_CARE } from "./companions.ts";
 import { inheritanceAmounts, plannedInheritance } from "./inheritance.ts";
 import type { EstateHeir, LifeActivityDefinition, LifeSystems } from "./lifeActivities.ts";
 
@@ -193,10 +193,10 @@ export function billText(obligations: number): Text {
 
 export function settleFinances(s: GameState, baseNet: number) {
   const bank = s.lifeSystems.bank;
-  const { adopted, rescued } = s.lifeSystems.pets;
+  const pets = activeCompanionCount(s.lifeSystems.pets);
   const { family } = s.lifeSystems;
   const child = s.lifespanStart === null ? { care: family.children * 84_000, support: 0, contribution: 0 } : childCareBudget(s);
-  const careDue = (Number(adopted) + Number(rescued)) * ANNUAL_PET_CARE + child.care - child.contribution;
+  const careDue = pets * ANNUAL_PET_CARE + child.care - child.contribution;
   const supportDue = child.support + (s.lifeSystems.familyDrama?.supportArrears ?? 0);
   const settlement = s.lifeSystems.familyDrama?.settlementDue ?? 0;
   const loan = bank.loan + Math.ceil(bank.loan * LOAN_RATE);

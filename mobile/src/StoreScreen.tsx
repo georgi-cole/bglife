@@ -5,7 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import type { AvatarTraits } from "../../src/avatar.ts";
 import { featuredStoreProduct, findStoreProduct, storeCardPitch, storeCopy, storeFilters, storePortrait, storeSections, wardrobeStages, type StoreFilter, type StoreProduct } from "../../src/premiumStore.ts";
 import { toggleWardrobePiece, wardrobeItemsFor, wardrobeOpeningLook, type HairLengthFilter, type WardrobeSelection, type WardrobeSlot } from "../../src/premiumWardrobe.ts";
-import { wardrobeHairColors, wardrobeLiners } from "../../src/premiumAvatarArt.ts";
+import { wardrobeSwatch } from "../../src/premiumAvatarArt.ts";
 import { isPremiumCareer } from "../../src/premiumCareers.ts";
 import { WardrobeFilters } from "./WardrobeFilters";
 import type { Language } from "../../src/sessionCodec.ts";
@@ -160,7 +160,7 @@ function TryOn({ product, l, avatar, age }: { product: Collection; l: Language; 
       <View style={base.row}>
         {wardrobeItemsFor(product.presentation, slot, length).map(piece =>
           <Chip key={piece.id} paint={chipPaint} label={piece.name[l]} selected={look[piece.slot] === piece.id}
-            swatch={piece.slot === "hairColor" ? wardrobeHairColors[piece.id].light : piece.slot === "liner" ? wardrobeLiners[piece.id].color : undefined}
+            swatch={wardrobeSwatch(piece)}
             testID={"wardrobe-piece-" + piece.id} onPress={() => setLook(current => toggleWardrobePiece(current, piece))} />)}
       </View>
       <StoreButton label={storeCopy.resetLook[l]} secondary onPress={() => setLook({})} />

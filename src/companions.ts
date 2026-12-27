@@ -5,6 +5,7 @@ import { isKnownPerson, personAge, personCity, personName, personRelationship, t
 
 type Species = "dog" | "cat";
 export const ANNUAL_PET_CARE = 24_000;
+export const MAX_ACTIVE_COMPANIONS = 10;
 type Program = "unoffered" | "offered" | "enrolled" | "extended";
 export type Companion = { id: number; species: Species; name: Text; age: number; bond: number; program: Program; offeredAt?: number; journeyYears?: number };
 export type Pets = { adopted: boolean; rescued: boolean; bond: number; companions?: Companion[] };
@@ -15,6 +16,10 @@ const names = {
   dog: [t("Балкан", "Balkan"), t("Мечо", "Mecho"), t("Рая", "Raya"), t("Бари", "Bari"), t("Зара", "Zara")],
   cat: [t("Пухи", "Puhi"), t("Мара", "Mara"), t("Кестен", "Kesten"), t("Луна", "Luna"), t("Пипа", "Pipa")],
 };
+const additionalNames = {
+  dog: [t("Рони", "Roni"), t("Зора", "Zora"), t("Лъки", "Lucky"), t("Макс", "Max"), t("Неро", "Nero")],
+  cat: [t("Слива", "Sliva"), t("Зимка", "Zimka"), t("Топчо", "Topcho"), t("Мока", "Mocha"), t("Сажда", "Sazhda")],
+};
 const speciesName = { dog: t("куче", "dog"), cat: t("котка", "cat") };
 const seniorAge = { dog: 10, cat: 12 };
 const departureAge = 99;
@@ -22,6 +27,16 @@ const offerGraceYears = 3;
 
 export function companionsAtHome(pets: Pets): Companion[] {
   return pets.companions?.filter(pet => pet.journeyYears === undefined) ?? [];
+}
+
+export function activeCompanionCount(pets: Pets): number {
+  return pets.companions ? companionsAtHome(pets).length : Number(pets.adopted) + Number(pets.rescued);
+}
+
+export function companionSpace(life: GameState): Text | null {
+  return activeCompanionCount(life.lifeSystems.pets) >= MAX_ACTIVE_COMPANIONS
+    ? t("Вече се грижиш за 10 любимци у дома.", "Your home already has 10 pets.")
+    : null;
 }
 
 export function companionState(companions: Companion[]): Pets {
@@ -34,7 +49,10 @@ export function companionState(companions: Companion[]): Pets {
 
 function newCompanion(life: GameState, id: number, species: Species, age: number, bond: number): Companion {
   const candidates = names[species];
-  return { id, species, name: candidates[(life.seed + id) % candidates.length], age, bond, program: "unoffered" };
+  const first = candidates[(life.seed + id) % candidates.length];
+  const occupied = new Set(companionsAtHome(life.lifeSystems.pets).map(pet => pet.name.bg));
+  const name = [first, ...candidates, ...additionalNames[species]].find(candidate => !occupied.has(candidate.bg)) ?? first;
+  return { id, species, name, age, bond, program: "unoffered" };
 }
 
 export function nextCompanionName(life: GameState, species: Species): Text {
@@ -113,7 +131,7 @@ export function advanceCompanions(life: GameState, previous: GameState, arrangeC
     }
     const age = pet.age + 1;
     const cared = previous.usedActions.some(id => id === `pets.play.${pet.id}` || id === `pets.vet.${pet.id}`
-      || (id === "pets.adopt" && pet.species === "dog") || (id === "pets.rescue" && pet.species === "cat"));
+      || (pet.age === 1 && ((id === "pets.adopt" && pet.species === "dog") || (id === "pets.rescue" && pet.species === "cat"))));
     let updated = { ...pet, age, bond: Math.max(0, pet.bond - (cared ? 0 : 1)) };
     if (pet.program === "enrolled") {
       updated = { ...updated, program: "extended", bond: Math.min(100, updated.bond + 8) };
@@ -163,6 +181,8 @@ export function companionActivities(life: GameState): LifeActivityDefinition[] {
   return companionsAtHome(life.lifeSystems.pets).flatMap(pet => {
     const { name, id } = pet;
     const quiet = pet.program !== "extended" && pet.age >= seniorAge[pet.species];
+    const played = life.usedActions.includes(`pets.play.${id}`);
+    const checked = life.usedActions.includes(`pets.vet.${id}`);
     function update(bond: number, program = pet.program): LifeSystems {
       const companions = life.lifeSystems.pets.companions!.map(item => item.id === id
         ? { ...pet, program, bond: Math.min(100, pet.bond + bond) } : item);
@@ -174,11 +194,11 @@ export function companionActivities(life: GameState): LifeActivityDefinition[] {
           : t("Отдели време за игра и движение.", "Make time for play and exercise."),
         result: quiet ? t(`С ${name.bg} си намерихме спокойна игра и си починахме заедно.`, `${name.en} and I found a gentle game and rested together afterward.`)
           : t(`Поиграх с ${name.bg}. След това се прибрахме приятно уморени.`, `I played with ${name.en}. We came home pleasantly tired.`),
-        stats: quiet ? { joy: 5 } : { joy: 5, health: 2 }, update: () => update(13) },
+        repeatable: true, stats: played ? {} : quiet ? { joy: 5 } : { joy: 5, health: 2 }, update: () => update(played ? 0 : 13) },
       { id: `pets.vet.${id}`, category: "pets", label: t(`Преглед за ${name.bg}`, `Vet visit for ${name.en}`),
         description: t("Уговори профилактичен преглед.", "Book a routine checkup."),
         result: t(`Заведох ${name.bg} на преглед. На излизане получихме лакомство.`, `I took ${name.en} for a checkup. We got a treat on the way out.`),
-        cost: 5400, stats: { joy: 3 }, update: () => update(7) },
+        repeatable: true, cost: 5400, stats: checked ? {} : { joy: 3 }, update: () => update(checked ? 0 : 7) },
     ];
     if (pet.program === "offered") {
       options.push({ id: `pets.enrol.${id}`, category: "pets", label: t(`Запиши ${name.bg} в програмата`, `Enrol ${name.en} in the programme`),
@@ -195,21 +215,21 @@ export function companionActivities(life: GameState): LifeActivityDefinition[] {
 }
 
 export function parseHomeCompanions(value: unknown): Companion[] | null {
-  if (!Array.isArray(value) || value.length > 2) return null;
+  if (!Array.isArray(value) || value.length > MAX_ACTIVE_COMPANIONS) return null;
   const result: Companion[] = [];
   for (const entry of value) {
     if (typeof entry !== "object" || entry === null) return null;
     const { id, species, name, age, bond, program, offeredAt } = entry as Record<string, unknown>;
     if (typeof id !== "number" || !Number.isSafeInteger(id) || id < 1 || (species !== "dog" && species !== "cat")
       || typeof name !== "object" || name === null || !("bg" in name) || !("en" in name)
-      || !names[species].some(item => item.bg === name.bg && item.en === name.en)
+      || ![...names[species], ...additionalNames[species]].some(item => item.bg === name.bg && item.en === name.en)
       || typeof age !== "number" || !Number.isInteger(age) || age < 1 || age > departureAge + offerGraceYears
       || (age >= departureAge && program !== "offered" && program !== "enrolled")
       || (offeredAt !== undefined && (typeof offeredAt !== "number" || !Number.isInteger(offeredAt)
         || offeredAt < seniorAge[species] || offeredAt > Math.min(age, departureAge) || program === "unoffered"))
       || typeof bond !== "number" || !Number.isInteger(bond) || bond < 0 || bond > 100
       || (program !== "unoffered" && program !== "offered" && program !== "enrolled" && program !== "extended")
-      || result.some(item => item.species === species || item.id >= id)) return null;
+      || result.some(item => item.id >= id)) return null;
     result.push({ id, species, name: name as Text, age, bond, program, ...(offeredAt !== undefined && { offeredAt }) });
   }
   return result;

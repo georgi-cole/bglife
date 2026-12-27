@@ -1,5 +1,52 @@
-import type { GameState } from "./engine.ts";
-import type { LifeActivityCategory, LifeActivityOption } from "./lifeActivities.ts";
+import { companionDetail } from "./companions.ts";
+import type { GameState, Text } from "./engine.ts";
+import type { LifeActivityCategory, LifeActivityOption, Platform } from "./lifeActivities.ts";
+import { socialPlatformName } from "./lifeSocial.ts";
+
+export type ActivityDirectoryDetail = { kind: "platform"; id: Platform } | { kind: "pet"; id: number };
+type DirectoryEntry = { target: ActivityDirectoryDetail; title: Text; subtitle: Text };
+
+export function activityDetailTitle(life: GameState, target: ActivityDirectoryDetail): Text | undefined {
+  if (target.kind === "pet") return life.lifeSystems.pets.companions?.find(pet => pet.id === target.id)?.name;
+  const name = socialPlatformName(target.id);
+  return name ? { bg: name, en: name } : undefined;
+}
+
+export function activitySubdirectories(life: GameState, category: LifeActivityCategory, options: readonly LifeActivityOption[]): DirectoryEntry[] {
+  if (category === "pets") {
+    const pets = life.lifeSystems.pets.companions ?? [];
+    return [...pets.filter(pet => pet.journeyYears === undefined), ...pets.filter(pet => pet.journeyYears !== undefined)]
+      .map(pet => ({ target: { kind: "pet", id: pet.id }, title: pet.name, subtitle: companionDetail(pet) }));
+  }
+  if (category !== "social") return [];
+  const entries = new Map<Platform, DirectoryEntry>();
+  for (const option of options) {
+    if (option.category !== category || !option.group) continue;
+    const id = option.id.split(".")[1] as Platform;
+    if (entries.has(id)) continue;
+    const profile = life.lifeSystems.social[id];
+    const subtitle = profile ? {
+      bg: `${profile.followers} ${profile.followers === 1 ? "последовател" : "последователи"} · ${profile.posts} ${profile.posts === 1 ? "публикация" : "публикации"}`,
+      en: `${profile.followers} ${profile.followers === 1 ? "follower" : "followers"} · ${profile.posts} ${profile.posts === 1 ? "post" : "posts"}`,
+    } : { bg: "Нямаш профил", en: "No account" };
+    entries.set(id, { target: { kind: "platform", id }, title: option.group, subtitle });
+  }
+  return [...entries.values()];
+}
+
+const namedPetAction = /^pets\.(play|vet|enrol|wait)\.(\d+)$/;
+
+export function optionsForActivityDirectory(
+  category: LifeActivityCategory, options: readonly LifeActivityOption[], target?: ActivityDirectoryDetail,
+): LifeActivityOption[] {
+  return options.filter(option => {
+    if (option.category !== category) return false;
+    if (category === "social") return target?.kind === "platform" && option.id.startsWith(`social.${target.id}.`);
+    if (category !== "pets") return true;
+    const petId = namedPetAction.exec(option.id)?.[2];
+    return target?.kind === "pet" ? petId === String(target.id) : petId === undefined;
+  });
+}
 
 export function isAdoptionApplication(id: string) {
   return id === "adoption.apply" || id === "adoption.apply-resources";
@@ -11,7 +58,7 @@ export function adoptionOptions(options: readonly LifeActivityOption[]) {
 
 // These sections also show records, status or other tools.
 const sectionsWithContext = new Set<LifeActivityCategory>([
-  "hospital", "fertility", "family", "bank", "legacy", "social", "aesthetics", "pets", "assets",
+  "hospital", "fertility", "family", "bank", "legacy", "social", "aesthetics", "pets", "assets", "holidays",
 ]);
 
 export function singleDirectoryAction(category: LifeActivityCategory, options: readonly LifeActivityOption[]) {
@@ -37,6 +84,8 @@ export function groupActivityOptions(options: readonly LifeActivityOption[]) {
 
 export function showActivityInDirectory(life: GameState, option: LifeActivityOption) {
   if (option.category === "legacy") return option.id === "legacy.equal" || option.id.startsWith("legacy.designate");
+  if (option.category === "holidays") return option.id === "holidays.picnic";
+  if (option.category === "fertility") return option.id.startsWith("fertility.contraception-") || option.id.startsWith("fertility.clinic.");
   if (option.category !== "social") return true;
   const [, platform, action] = option.id.split(".");
   const account = life.lifeSystems.social[platform as keyof GameState["lifeSystems"]["social"]];

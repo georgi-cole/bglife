@@ -95,7 +95,8 @@ function teamActions(place: Workplace, person: Workplace["staff"][number], used:
   const id = key + ".person." + person.id;
   const first = { bg: person.name.bg.split(" ")[0], en: person.name.en.split(" ")[0] };
   const action = (suffix: string, label: Text, effect: Pick<WorkEffect, "performance" | "relationship" | "stats">, outcome: Text): PathAction<EmploymentState> => ({
-    id: id + "." + suffix, label, run: () => applyWorkEffect(place, { ...effect, contact: person.id }, outcome),
+    id: id + "." + suffix, label, ...(suffix !== "own-assignment" && { repeatable: true as const }),
+    run: () => applyWorkEffect(place, used.includes(id + "." + suffix) ? {} : { ...effect, contact: person.id }, outcome),
   });
   if (person.id === "boss") return [
     action("feedback", t("Поискай обратна връзка", "Ask for feedback"), { performance: 5, relationship: 6 },
@@ -120,8 +121,8 @@ function teamActions(place: Workplace, person: Workplace["staff"][number], used:
       contact: person.id, relationship: [5, 2][coffeeCount] ?? 0, stats: coffeeCount < 2 ? { joy: 2 - coffeeCount } : undefined,
     }, t("В почивката пих кафе с " + first.bg + ".", "I had coffee with " + first.en + " on our break.")),
   }, {
-    id: id + ".help", label: t("Помогни със задача", "Help with a task"),
-    run: () => applyWorkEffect(place, { performance: 4, contact: person.id, relationship: 8 },
+    id: id + ".help", label: t("Помогни със задача", "Help with a task"), repeatable: true,
+    run: () => applyWorkEffect(place, used.includes(id + ".help") ? {} : { performance: 4, contact: person.id, relationship: 8 },
       t("Помогнах на " + first.bg + " да приключи навреме.", "I helped " + first.en + " finish on time.")),
   }, person.bond >= 58
     ? action("handover", handover, { performance: 6, relationship: 4, stats: { brains: 1 } },
@@ -144,8 +145,8 @@ function growthView(s: GameState, place: Workplace) {
     blocked: !work.worked && contract.tenure < 12
       ? t("Изпълни работна задача, за да имаш какво да покажеш.", "Complete a work task so you have something to show.") : undefined,
     run: () => ({ state: { ...work, samples: { ...work.samples, [track.id]: true } },
-      note: t(`Запази ${details.sample}. Този пример помага при кандидатстване за сродна работа.`,
-        `You saved ${details.sample}. It helps when you apply for related jobs.`) }),
+      note: t(`Запази ${details.sample.bg}. Този пример помага при кандидатстване за сродна работа.`,
+        `You saved ${details.sample.en}. It helps when you apply for related jobs.`) }),
   });
   const level = growth?.level === 1 ? 2 : 1;
   const months = level === 1 ? 12 : 36;
@@ -189,7 +190,7 @@ function growthView(s: GameState, place: Workplace) {
     ? t("Самостоятелните задачи носят повече заплащане. Наставничеството изгражда доверие в екипа.",
       "Independent assignments pay more. Mentoring builds stronger relationships with the team.")
     : sampleSaved ? t("Примерът ти за CV остава с теб при смяна на работа.", "Your work sample stays on your CV when you change jobs.")
-      : t(`Можеш да запазиш ${details.sample}.`, `You can keep ${details.sample} for your CV.`);
+      : t(`Можеш да запазиш ${details.sample.bg}.`, `You can keep ${details.sample.en} for your CV.`);
   return { actions, detail };
 }
 
@@ -205,7 +206,8 @@ export function workplaceView(s: GameState) {
     employer: moduleText("work", `${key}.employer`, place.job.employer),
     growth: growthView(s, place),
     tasks: place.track.tasks.map((task, i): PathAction<EmploymentState> => ({
-      id: place.key + ".task." + i, label: task.label, run: () => applyWorkEffect(place, task, task.outcome),
+      id: place.key + ".task." + i, label: task.label, repeatable: true,
+      run: () => applyWorkEffect(place, s.path?.used.includes(place.key + ".task." + i) ? {} : task, task.outcome),
     })),
     team: place.staff.map(person => ({
       ...person, actions: [...teamActions(place, person, s.path!.used), ...contractActions.filter(action => person.id === "boss" && action.id === "work.raise")],

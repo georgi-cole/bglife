@@ -9,6 +9,7 @@ import type { GameState } from "../../src/engine.ts";
 import type { Language, Session } from "../../src/sessionCodec.ts";
 import type { PeopleId } from "../../src/peopleIdentity.ts";
 import type { ActivityCategory } from "./LifeDirectoryScreen";
+import type { ActivityDirectoryDetail } from "../../src/activityNavigation.ts";
 import type { PremiumBilling } from "./premiumBilling";
 import type { useNativeAds } from "./nativeAds";
 import type { SaveNotice } from "./saveStore";
@@ -26,7 +27,7 @@ export type Screens = {
   Person: { id: PeopleId };
   FamilyTree: { archive?: number } | undefined;
   More: undefined;
-  Activities: { category: ActivityCategory };
+  Activities: { category: ActivityCategory; detail?: ActivityDirectoryDetail };
   Occupation: { section: "career" | "work"; panel?: "education" | "vacancies" | "special"; track?: PremiumCareerId; action?: string };
   Album: undefined;
   Settings: undefined;

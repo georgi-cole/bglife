@@ -4,7 +4,8 @@ import { avatarPalettes, avatarPresets, defaultAvatar, defaultMaleAvatar, getAva
 import { drawAvatar } from "../src/avatarArt.ts";
 import { decodeSave, doAction, doPremiumAction, encodeSave, newLife, startCareerLife } from "../src/engine.ts";
 import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
-import { applyLooks, currentWardrobe, getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, looksPrice, looksView, wardrobeComparison, wearWardrobe } from "../src/premiumLooks.ts";
+import { applyLooks, closeLooks, currentWardrobe, getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, looksPrice, looksView, wardrobeComparison, wearWardrobe } from "../src/premiumLooks.ts";
+import { premiumDisplayView } from "../src/premiumGameplay.ts";
 import { wardrobeCollections, wardrobeSlots } from "../src/premiumWardrobe.ts";
 
 function character(age = 45, avatar = defaultAvatar) {
@@ -279,4 +280,73 @@ test("moving through the normal game action preserves the specific wardrobe item
   assert.equal(moved.city, "varna");
   assert.equal(currentWardrobe(moved).makeup, "plum-line");
   assert.equal(currentWardrobe(decodeSave(encodeSave(moved))).makeup, "plum-line");
+});
+
+test("earrings and eyewear layer independently and preserve the meaning of older commands", () => {
+  let life = startCareerLife(newLife(108, defaultAvatar, "sofia"));
+  while (life.age < 18) life = playYear(life);
+  const pack = "after-eight-female";
+  const wear = (s, id) => doPremiumAction(s, pack, id, [pack]);
+  const actions = premiumDisplayView(life, pack).actions.map(action => action.id);
+  assert.ok(actions.includes("earrings.gold-hoops") && actions.includes("amber-tortoise"));
+  assert.ok(!actions.includes("tortoise-frames") && !actions.includes("gold-hoops"));
+  const oldEarrings = wear(life, "gold-hoops");
+  const oldGlasses = wear(oldEarrings, "tortoise-frames");
+  const oldSave = decodeSave(encodeSave(oldGlasses));
+  assert.equal(currentWardrobe(oldSave).eyewear, "amber-tortoise");
+  assert.equal(currentWardrobe(oldSave).jewelry, undefined);
+  assert.equal(currentWardrobe(wear(oldGlasses, "gold-hoops")).eyewear, undefined);
+
+  const mixed = decodeSave(encodeSave(wear(oldSave, "earrings.gold-hoops")));
+  assert.equal(currentWardrobe(mixed).eyewear, "amber-tortoise");
+  assert.equal(currentWardrobe(mixed).jewelry, "gold-hoops");
+  const withoutGlasses = wear(mixed, "amber-tortoise");
+  const withoutEarrings = wear(mixed, "earrings.gold-hoops");
+  assert.equal(currentWardrobe(withoutGlasses).eyewear, undefined);
+  assert.equal(currentWardrobe(withoutGlasses).jewelry, "gold-hoops");
+  assert.equal(currentWardrobe(withoutEarrings).eyewear, "amber-tortoise");
+  assert.equal(currentWardrobe(withoutEarrings).jewelry, undefined);
+  const portrait = s => portraitSignature(getLifeAvatarLook(s), "portrait");
+  assert.notEqual(portrait(mixed), portrait(withoutGlasses));
+  assert.notEqual(portrait(mixed), portrait(withoutEarrings));
+});
+
+test("yearly upkeep charges once on a birthday, replays, and leaves the current effect when canceled", () => {
+  let life = startCareerLife(newLife(108, defaultAvatar, "sofia"));
+  while (life.age < 18) life = playYear(life);
+  const pack = "aesthetics";
+  const upkeep = "upkeep.brows";
+  const choose = (s, id) => doPremiumAction(s, pack, id, [pack]);
+  assert.equal(choose(life, upkeep), life);
+  const treated = choose(life, "brows");
+  const signedUp = choose(treated, upkeep);
+  assert.equal(signedUp.cash, treated.cash);
+  const aged = playYear(decodeSave(encodeSave(signedUp)));
+  const withoutUpkeep = playYear(treated);
+  assert.equal(aged.cash, withoutUpkeep.cash - Math.round(looksPrice("brows") * .55));
+  assert.equal(getLifeAvatarLook(aged).procedures.brows, true);
+  assert.equal(getLifeAvatarLook(withoutUpkeep).procedures.brows, false);
+  assert.equal(aged.history.filter(event => event.id === "premium-aesthetics-salon-upkeep-18").length, 1);
+  assert.equal(aged.cash, decodeSave(encodeSave(aged)).cash);
+  const canceled = choose(aged, upkeep);
+  assert.equal(getLifeAvatarLook(canceled).procedures.brows, true);
+  assert.equal(getLifeAvatarLook(playYear(canceled)).procedures.brows, false);
+});
+
+test("upkeep lapses with a reason when the next appointment cannot be paid or approved", () => {
+  let life = character();
+  life = withLooks(life, applyLooks(life, undefined, "lip-filler-defined"));
+  life = withLooks(life, applyLooks(life, life.premium.aesthetics, "upkeep.lip-filler"));
+  const state = life.premium.aesthetics;
+  const declined = closeLooks({ ...life, stats: { ...life.stats, health: 59 } }, state, false, 2);
+  assert.equal(declined.cashDelta, 0);
+  assert.equal(declined.state.upkeep["lip-filler"], undefined);
+  assert.match(declined.events[0].text.en, /health event/);
+  const failed = closeLooks({ ...life, cash: 0 }, state, false, 2);
+  assert.equal(failed.cashDelta, 0);
+  assert.equal(failed.state.upkeep["lip-filler"], undefined);
+  assert.match(failed.events[0].text.en, /funds/);
+  const renewed = closeLooks(life, state, false, 2);
+  assert.equal(renewed.cashDelta, -Math.round(looksPrice("lip-filler-defined") * .55));
+  assert.deepEqual(renewed.state.procedures["lip-filler"], { age: life.age + 1, intensity: 2 });
 });

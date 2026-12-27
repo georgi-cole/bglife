@@ -2,10 +2,10 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { getEstate, getLifeActivities, type LifeActivityCategory } from "../../src/engine.ts";
+import { getEstate, getLifeActivities, type GameState, type LifeActivityCategory } from "../../src/engine.ts";
 import { livingHeirs, livingSuccessionLabel } from "../../src/succession.ts";
-import { adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, showActivityInDirectory, singleDirectoryAction } from "../../src/activityNavigation.ts";
-import { companionDetail } from "../../src/companions.ts";
+import { activityDetailTitle, activitySubdirectories, adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, optionsForActivityDirectory, showActivityInDirectory, singleDirectoryAction } from "../../src/activityNavigation.ts";
+import { activeCompanionCount, MAX_ACTIVE_COMPANIONS } from "../../src/companions.ts";
 import { adoptionStatus } from "../../src/reproduction.ts";
 import { canAccessAdoption } from "../../src/lifeReproduction.ts";
 import { justiceShortcut } from "../../src/justice.ts";
@@ -14,6 +14,7 @@ import { relationshipDuration } from "../../src/relationships.ts";
 import { wardrobeProductFor } from "../../src/premiumStore.ts";
 import { type Screens, useGame } from "./game";
 import { useLifeActivity } from "./LifeActivitySheet";
+import { TravelPlanner } from "./TravelPlanner";
 import { activityAppearance } from "./activityAppearance";
 import { HospitalCare } from "./HospitalCare";
 import { adoptionOfferFor } from "./adoptionOffer";
@@ -38,8 +39,8 @@ const categories = {
 } as const satisfies Partial<Record<LifeActivityCategory, { bg: string; en: string; icon: LifeIconName; tone: LifeTone }>>;
 export type ActivityCategory = keyof typeof categories;
 
-export function activityScreenTitle(category: ActivityCategory, language: "bg" | "en") {
-  return categories[category === "adoption" ? "family" : category][language];
+export function activityScreenTitle({ category, detail }: Screens["Activities"], language: "bg" | "en", life: GameState) {
+  return (detail && activityDetailTitle(life, detail)?.[language]) ?? categories[category === "adoption" ? "family" : category][language];
 }
 
 export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Screens, "More">) {
@@ -108,7 +109,10 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
   const offer = showAdoption && adoptionOpen ? adoptionOfferFor(life) : null;
   const adoption = showAdoption && adoptionOpen ? adoptionOptions(allOptions) : [];
   const options = allOptions.filter(option => option.category === category && (option.category === "legacy" || (option.minAge ?? 0) <= life.age) && showActivityInDirectory(life, option));
-  const rows = groupActivityOptions(options);
+  const directories = activitySubdirectories(life, category, options);
+  const target = route.params.detail;
+  const detail = target && directories.find(entry => entry.target.kind === target.kind && entry.target.id === target.id);
+  const rows = groupActivityOptions(optionsForActivityDirectory(category, options, detail?.target));
   const summary = category === "family" ? marriageSummary(life) : null;
   const duration = category === "family" ? relationshipDuration(life) : null;
   const heirs = category === "legacy" ? livingHeirs(life) : [];
@@ -117,8 +121,15 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
     <ScrollView contentContainerStyle={[base.scroll, styles.directory]}>
       {category === "hospital" ? <HospitalCare {...{ life, language, options }} onOpen={activity.open}
         onCosmetic={() => navigation.navigate("Premium", { id: "aesthetics" })} /> : <>
-        <LifeBanner title={lifeName(life, language)} detail={duration?.[language] ?? town(life.city, language)}
-          icon={categories[category].icon} tone={categories[category].tone} />
+        {detail ? <Text style={[base.muted, styles.note]}>{detail.subtitle[language]}</Text>
+          : <LifeBanner title={lifeName(life, language)} detail={category === "pets"
+              ? t("Любимци у дома", "Pets at home") + " · " + activeCompanionCount(life.lifeSystems.pets) + "/" + MAX_ACTIVE_COMPANIONS
+              : duration?.[language] ?? town(life.city, language)}
+            icon={categories[category].icon} tone={categories[category].tone} />}
+        {!detail && directories.map(entry => <LifeMenuRow key={entry.target.id} title={entry.title[language]}
+          detail={entry.subtitle[language]} tone={categories[category].tone} icon={category === "pets" ? "heart" : "chat"}
+          testID={`open-${entry.target.kind}-${entry.target.id}`} flat
+          onPress={() => navigation.push("Activities", { category, detail: entry.target })} />)}
         {showAdoption && <View>
           <LifeMenuRow title={categories.adoption[language]} icon="people" tone="coral" flat expanded={adoptionOpen}
             testID="open-activities-adoption" detail={adoptionStatus(life)?.[language]} onPress={() => setAdoptionOpen(!adoptionOpen)}/>
@@ -130,10 +141,7 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
           </View>}
         </View>}
         {summary && <Text style={styles.receipt}>{summary[language]}</Text>}
-        {category === "pets" && life.lifeSystems.pets.companions?.map(pet => <View key={pet.id} style={base.card}>
-          <Text style={base.section}>{pet.name[language]}</Text>
-          <Text style={base.body}>{companionDetail(pet)[language]}</Text>
-        </View>)}
+
         {category === "legacy" && <View style={styles.estate} testID="estate-summary">
           <Text style={base.muted}>{t("Нетно наследство", "Net estate")} <Text style={styles.estateValue}>{money(getEstate(life).net, language)}</Text></Text>
           <Text style={base.muted}>{t("Завещание", "Will")} <Text style={styles.estateValue}>{willStatus(life)[language]}</Text></Text>
@@ -141,6 +149,7 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
         {heirs.length > 0 && <LifeMenuRow title={livingSuccessionLabel[language]} tone="gold" icon="people"
           testID="open-living-succession" disabled={saving} onPress={() => setChoosingHeir(true)} />}
         {activity.result && <Text style={styles.receipt} accessibilityLiveRegion="polite">{activity.result}</Text>}
+        {category === "holidays" && life.age >= 7 && <TravelPlanner {...{ life, language, saving }} onBook={activity.perform} />}
         {rows.map(row => {
           const first = row[0];
           const title = first.branch?.label ?? first.label;
@@ -148,7 +157,9 @@ export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<S
             testID={"open-" + (first.branch?.id ?? first.id)}
             detail={row.every(option => option.blocked) ? first.blocked?.[language] : undefined} onPress={() => activity.open(row)} />;
         })}
-        {!rows.length && !showAdoption && <Text style={base.muted}>{t("Все още няма достъпни дейности.", "There are no available activities yet.")}</Text>}
+        {!rows.length && !directories.length && !showAdoption && <Text style={base.muted}>
+          {t("Все още няма достъпни дейности.", "There are no available activities yet.")}
+        </Text>}
       </>}
     </ScrollView>
     {activity.sheet}
