@@ -22,6 +22,7 @@ import { canEndPregnancy, pregnancyNoticeCopy, pregnancyProgress, pregnancyTurnL
 import { newbornName, newbornSurname, pregnancyStatus, type BirthNaming } from "../../src/reproduction.ts";
 import { hasCourtDecision, inCustody } from "../../src/justiceState.ts";
 import { careerJournalDecision, childhoodDecision, cityDecision, familyDecision, journalPrompt, weddingDecision, type JournalDecision } from "../../src/journalDecisions.ts";
+import { recentBereavements } from "../../src/lifeLoss.ts";
 import { familyActivityLine, isJournalMilestone, journalLine } from "../../src/journalCopy.ts";
 import { journalSceneHeading, presentJournalYear } from "../../src/journalPresentation.ts";
 import { guestSceneLabel } from "../../src/guestEvents.ts";
@@ -343,6 +344,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const urgent = health?.urgent === true;
   const pregnancy = pregnancyStatus(life);
   const progress = pregnancyProgress(life);
+  const losses = archived ? [] : recentBereavements(life);
   const pregnancyPrompt = !archived && focused && notice && !decisionReceipt && !submittedDecision ? pregnancyNoticeCopy(notice) : null;
   const maternity = maternityStatus(life);
   const court = hasCourtDecision(life);
@@ -490,6 +492,17 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
             {!darkJournal && !archived && <View style={styles.yearTitle}>
               <Text style={styles.journalTitle} accessibilityRole="header">{text.journal}</Text>
             </View>}
+            {losses.map(loss => <View key={loss.id} style={[journal.card, styles.bereavement]} testID="journal-bereavement">
+              <Text style={styles.bereavementHeading}>{t("В памет на", "In memory of")}</Text>
+              <Text style={journal.section}>{loss.bereavement.name[language]}</Text>
+              <Text style={journal.body}>{loss.bereavement.relationship[language]} · {loss.text[language]}</Text>
+              {!!(loss.statsDelta?.joy || loss.statsDelta?.health) && <Text style={styles.bereavementImpact}>
+                {[loss.statsDelta?.joy ? t("Радост", "Happiness") + " " + loss.statsDelta.joy : "",
+                  loss.statsDelta?.health ? t("Здраве", "Health") + " " + loss.statsDelta.health : ""].filter(Boolean).join(" · ")}
+              </Text>}
+              <JournalButton secondary label={t("Виж профила", "View profile")}
+                onPress={() => navigation.navigate("Person", { id: loss.bereavement.person })} />
+            </View>)}
             {showDecision && !openDecision && !health?.urgent && <RewardedRestRow />}
             {!archived && yearGuidance(life).map(entry => <View key={entry.id} style={journal.card} testID={"guidance-" + entry.id}>
               <Text style={journal.section}>{entry.title[language]}</Text>
@@ -633,6 +646,9 @@ const styles = StyleSheet.create({
   feed: { paddingHorizontal: 13, paddingTop: 13, paddingBottom: darkJournal ? 10 : 28, gap: 12 },
   chronological: { flexGrow: 1, justifyContent: "flex-end" },
   journalHeader: { gap: 12 },
+  bereavement: { backgroundColor: "#302833", borderColor: "#6f6074", borderLeftColor: "#aa91b2", borderLeftWidth: 3 },
+  bereavementHeading: { color: "#dec8e5", fontSize: 13, fontWeight: "700" },
+  bereavementImpact: { color: "#f0cadd", fontSize: 13, fontWeight: "700" },
   journalTitle: { ...base.heading, color: journalColor.ink, fontSize: 24 },
   timelineHeader: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", justifyContent: "space-between", gap: 8,
     width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 13, paddingVertical: 5 },

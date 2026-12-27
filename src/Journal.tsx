@@ -3,6 +3,7 @@ import {healthCareStatus} from "./lifeHealth.ts";
 import {sexualHealthFollowUp} from "./lifeCare.ts";
 import {getActions, type GameState, type LifeActivityCategory} from "./engine.ts";
 import {LifeEpilogue} from "./LifeEpilogue.tsx";
+import {recentBereavements} from "./lifeLoss.ts";
 import {LifeTimeline} from "./LifeTimeline.tsx";
 import {guidanceAction, yearGuidance, type GuidanceDestination} from "./lifeGuidance.ts";
 import {justiceShortcut} from "./justice.ts";
@@ -17,7 +18,7 @@ import type {PremiumCareerId} from "./premiumCareers.ts";
 import type {PremiumProduct} from "./premiumModel.ts";
 import type {NightSection} from "./nightLife.ts";
 import type {Language} from "./session.ts";
-import {Icon,copy} from "./ui.tsx";
+import {Icon,copy,lifeStatLabels} from "./ui.tsx";
 
 type Props = {
   s: GameState;
@@ -54,7 +55,17 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDec
   const adoptionOffer = !s.finished && s.lifeSystems.reproduction.adoption?.stage === "offer" ? adoptionStatus(s) : null;
 
   const justice = justiceShortcut(s);
+  const statLabels = lifeStatLabels(l);
   return <>
+    {recentBereavements(s).map(loss => <aside className="journal-bereavement" key={loss.id} data-testid="journal-bereavement">
+      <span>{copy(l, "В памет на", "In memory of")}</span>
+      <strong>{loss.bereavement.name[l]}</strong>
+      <p>{loss.bereavement.relationship[l]} · {loss.text[l]}</p>
+      <ul>{(["joy", "health"] as const).map(stat => {
+        const delta = loss.statsDelta?.[stat];
+        return delta ? <li key={stat}>{statLabels[stat]} {delta}</li> : null;
+      })}</ul>
+    </aside>)}
     {justice && <div className="journal-health-alert journal-family-alert">
       <span><strong>{justiceTitle(s)[l]}</strong></span>
       <button className="secondary-button" onClick={onJustice} data-testid="open-court">

@@ -64,11 +64,22 @@ export function datingActivities(life: GameState): LifeActivityDefinition[] {
   });
 }
 
-export function relationshipPace(life: GameState, step: "commit" | "engage" | "marry"): Text | null {
-  const { partner, relationship, individuals } = life.lifeSystems.family;
+export function relationshipPace(life: GameState, step: "commit" | "engage" | "marry", legacy: boolean): Text | null {
+  const { partner, relationship, individuals, bond } = life.lifeSystems.family;
   if (!partner || !isMatchId(partner) || !relationship) return null;
-  const years = life.age - relationship.startedAt;
   const pace = individuals?.[partner]?.pace;
+  if (!legacy) {
+    if (step === "commit" && bond < (pace === "slow" ? 55 : pace === "independent" ? 50 : 42)) {
+      return t("Нужна е още близост. Уговорете си среща или поговорете за това какво искате.",
+        "You need a closer bond. Go on another date or talk about what you both want.");
+    }
+    if (step === "engage" && bond < (pace === "slow" ? 73 : pace === "independent" ? 69 : 64)) {
+      return t("Поговорете още за общите си планове, преди да предложиш брак.",
+        "Talk more about your plans together before proposing.");
+    }
+    return null;
+  }
+  const years = life.age - relationship.startedAt;
   if (step === "commit" && years < (pace === "slow" ? 2 : 1)) return t("Дайте си още време да се опознаете.", "Give yourselves more time to get to know each other.");
   if (step === "engage" && years < (pace === "committed" ? 2 : 3)) return t("Преди годежа искате да преживеете още неща заедно.", "You want more shared history before getting engaged.");
   if (step === "marry" && life.age <= (relationship.engagedAt ?? relationship.startedAt)) return t("Планирайте сватбата за следващата година.", "Plan the wedding for next year.");

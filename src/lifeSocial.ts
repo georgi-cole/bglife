@@ -169,6 +169,10 @@ const channels: Channel[] = [
   },
 ];
 
+export function socialPlatformName(id: Platform): string | undefined {
+  return channels.find(channel => channel.id === id)?.label;
+}
+
 function updateProfile(s: GameState, id: Platform, followers: number, posts: number): GameState["lifeSystems"] {
   return { ...s.lifeSystems, social: { ...s.lifeSystems.social, [id]: { followers, posts } } };
 }

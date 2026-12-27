@@ -78,6 +78,7 @@ function LifeActivitySheet({ options, outcome, saving, failure, onClose, onChoos
   const paint = outcome?.appearance ?? activityAppearance(first);
   const blocked = failure ? t("Действието вече не е достъпно.", "This activity is no longer available.")
     : !outcome && options.every(option => option.blocked) && first.branch?.id !== "give-money"
+      && !first.branch?.id.startsWith("fertility-clinic.")
       ? first.blocked?.[language] : undefined;
   return <GameSheet {...paint} title={title[language]} saving={saving}
     meta={outcome ? t("Резултат", "Outcome") : undefined}

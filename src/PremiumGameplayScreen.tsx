@@ -3,8 +3,8 @@ import { AvatarPortrait } from "./AvatarPortrait.tsx";
 import { Icon, MenuTitle } from "./ui.tsx";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import type { GameState, Memory } from "./engine.ts";
-import { getLifeAvatarLook, looksComparison, looksNeedsAppearanceApproval, wardrobeComparison } from "./premiumLooks.ts";
-import { wardrobeItemsFor, type HairLengthFilter, type WardrobeSlot } from "./premiumWardrobe.ts";
+import { getLifeAvatarLook, isLooksUpkeep, looksComparison, looksNeedsAppearanceApproval, wardrobeComparison } from "./premiumLooks.ts";
+import { wardrobeActionId, wardrobeItemsFor, wardrobePieceForAction, type HairLengthFilter, type WardrobeSlot } from "./premiumWardrobe.ts";
 import { WardrobeFilters } from "./WardrobeFilters.tsx";
 import { premiumDisplayView } from "./premiumGameplay.ts";
 import { politicalActionSections } from "./politicalConnections.ts";
@@ -32,7 +32,7 @@ function ActionDetail({ action, life, l, product, owned, onAction, onStore, onAp
   const [result, setResult] = useState<Memory>();
   const [blocked, setBlocked] = useState(false);
   const wardrobe = findStoreProduct(product);
-  const comparison = product === "aesthetics" ? looksComparison(life, action.id)
+  const comparison = product === "aesthetics" && !isLooksUpkeep(action.id) ? looksComparison(life, action.id)
     : wardrobe?.category === "wardrobe" ? wardrobeComparison(life, wardrobe.presentation, action.id) : null;
   return <div className="premium-action-detail">
     {action.detail && <p>{action.detail[l]}</p>}
@@ -65,17 +65,19 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
   const life = session.life;
   const definition = findStoreProduct(product);
   const wardrobe = definition?.category === "wardrobe" ? definition : undefined;
-  const [slot, setSlot] = useState<WardrobeSlot>("hair");
+  const initialPiece = initialAction && wardrobe ? wardrobePieceForAction(wardrobe.presentation, initialAction) : undefined;
+  const [slot, setSlot] = useState<WardrobeSlot>(initialPiece?.slot ?? "hair");
   const [length, setLength] = useState<HairLengthFilter>("all");
   const { actions, facts } = premiumDisplayView(life, product);
-  const pieceIds = wardrobe && new Set(wardrobeItemsFor(wardrobe.presentation, slot, length).map(piece => piece.id as string));
+  const pieceIds = wardrobe && new Set(wardrobeItemsFor(wardrobe.presentation, slot, length).map(wardrobeActionId));
   const visibleActions = pieceIds ? actions.filter(action => pieceIds.has(action.id)) : actions;
-  const [selected, setSelected] = useState<string | undefined>(initialAction);
+  const [selected, setSelected] = useState<string | undefined>(initialPiece ? wardrobeActionId(initialPiece) : initialAction);
   const [receipt, setReceipt] = useState<Memory>();
   const heading = useRef<HTMLHeadingElement | null>(null);
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); }, [product]);
   const t = (bg: string, en: string) => l === "bg" ? bg : en;
-  const directActions = visibleActions.filter(action => !action.section);
+  const directActions = visibleActions.filter(action => !action.section && !isLooksUpkeep(action.id));
+  const upkeep = playtest ? visibleActions.filter(action => isLooksUpkeep(action.id)) : [];
   const appearance = Boolean(wardrobe || product === "aesthetics");
   const selectedAppearance = appearance && directActions.find(action => action.id === selected);
   const applyAction = (id: string, input?: string) => {
@@ -88,7 +90,7 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
     return <button className="appearance-action" type="button" aria-haspopup="dialog"
       data-testid={"premium-action-" + action.id} key={action.id}
       onClick={() => { setSelected(action.id); setReceipt(undefined); }}>
-      {preview ? <AvatarPortrait look={preview.after} region="badge"/> : <Icon name="scissors" size={24}/>}
+      {preview ? <AvatarPortrait look={"equipped" in preview && preview.equipped ? preview.before : preview.after} region="badge"/> : <Icon name="scissors" size={24}/>}
       <span>{action.label[l]}</span>
       {preview && "equipped" in preview && preview.equipped === true && <small>{t("Сложено", "Wearing")}</small>}
     </button>;
@@ -125,6 +127,10 @@ export function PremiumGameplayScreen({ product, initialAction, session, l, play
         {items.map(renderAction)}
       </details>;
     })}
+    {upkeep.length > 0 && <section className="store-panel premium-actions" data-testid="salon-upkeep">
+      <h2>{t("Годишна поддръжка", "Annual upkeep")}</h2>
+      {upkeep.map(renderAction)}
+    </section>}
     {directActions.length > 0 && <div className={appearance ? "appearance-grid" : "store-panel premium-actions"}>
       {directActions.map(appearance ? renderLook : renderAction)}
     </div>}

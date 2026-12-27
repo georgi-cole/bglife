@@ -1,10 +1,10 @@
 import { applyStats, statsChange } from "./lifeActivities.ts";
 import { inCustody, justiceRestriction } from "./justiceState.ts";
 import type { GameState, Memory, Text } from "./engine.ts";
-import { wardrobeCollections } from "./premiumWardrobe.ts";
+import { isLegacyWardrobeAction, isWardrobePieceEquipped, legacyFrames, wardrobeActionId, wardrobeCollections } from "./premiumWardrobe.ts";
 import { applyActor, actorAgenda, actorView, closeActor, settleActorContactDeath, settleActorOffice, type ActorState } from "./premiumActor.ts";
 import { applyCreator, creatorAgenda, creatorReach, creatorView, closeCreator, settleCreatorOffice, type CreatorState } from "./premiumCreator.ts";
-import { applyLooks, looksView, wardrobeBlock, wearWardrobe, type LooksState } from "./premiumLooks.ts";
+import { applyLooks, closeLooks, looksView, wardrobeBlock, wearWardrobe, type LooksState } from "./premiumLooks.ts";
 import { applyPolitics, politicsAgenda, politicsView, closePolitics, settlePoliticsContactDeath, commerceRestricted, type PoliticsState } from "./premiumPolitics.ts";
 import { applyRentals, rentalsAgenda, rentalsView, closeRentals, onRentalContactDeath, settleRentalsOffice, type RentalState } from "./premiumRentals.ts";
 import { applyVampire, vampireAgenda, vampireImportantEvent, vampirePublicity, vampireView, closeVampire, type VampireState } from "./premiumVampire.ts";
@@ -69,7 +69,10 @@ export function premiumView(life: GameState, product: PremiumProduct, rules: Pre
 }
 
 export function premiumDisplayView(life: GameState, product: PremiumProduct): PremiumView {
-  const view = premiumView(life, product);
+  const base = premiumView(life, product);
+  const view = product === "after-eight-female" || product === "after-eight-male"
+    ? { ...base, actions: base.actions.filter(action => !isLegacyWardrobeAction(action.id)) }
+    : base;
   const moduleId = "premium-" + product;
   if (!getContentModule(moduleId, "copy")) return view;
   return { ...view, actions: view.actions.map(action => ({
@@ -110,11 +113,19 @@ function routePremiumView(life: GameState, product: PremiumProduct, rules: Premi
       const fits = presentation === (life.avatar?.presentation ?? "female") && life.age >= 13;
       return {
         facts: fits ? [] : [text("Колекцията се носи от подходящия герой след 13 г.", "The collection fits its matching avatar from age 13.")],
-        actions: wardrobeCollections[presentation].map(piece => ({
-          id: piece.id, label: piece.name,
-          ...(state?.aesthetics?.wardrobe[piece.slot] === piece.id && { detail: text("Носиш го · натисни, за да го свалиш", "Equipped · tap to remove") }),
-          disabled: wardrobeBlock(life, state?.aesthetics, piece.id, presentation, rules),
-        })),
+        actions: [
+          ...wardrobeCollections[presentation].map(piece => {
+            const id = wardrobeActionId(piece);
+            return {
+              id, label: piece.name,
+              ...(isWardrobePieceEquipped(state?.aesthetics?.wardrobe, piece) && { detail: text("Носиш го · натисни, за да го свалиш", "Equipped · tap to remove") }),
+              disabled: wardrobeBlock(life, state?.aesthetics, id, presentation, rules),
+            };
+          }),
+          ...[...wardrobeCollections[presentation].filter(piece => isLegacyWardrobeAction(piece.id)), legacyFrames].map(piece => ({
+            id: piece.id, label: piece.name, disabled: wardrobeBlock(life, state?.aesthetics, piece.id, presentation, rules),
+          })),
+        ],
       };
     }
   }
@@ -325,6 +336,7 @@ export function settlePremiumYear(life: GameState, finished: boolean): GameState
   }
   settle("vampire", closeVampire);
   settle("vip", closeVip);
+  if (next.premium?.aesthetics?.upkeep) settle("aesthetics", closeLooks);
   return expiry.length ? { ...next, history: [...next.history, ...expiry] } : next;
 }
 

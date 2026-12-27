@@ -3,6 +3,7 @@ import { activeContraceptive, conceptionWithProtection, contraceptionNames, type
 import { conceptionRoll, offerPregnancyCheck } from "./pregnancyTimeline.ts";
 import type { GameState, Text } from "./engine.ts";
 import { clinicChance, familyRoll, menopauseAge, naturalChance, type ConceptionMethod } from "./fertilityModel.ts";
+import { clinicBranch, clinicServiceBlock, clinicTravelCost, fertilityClinics, type FertilityService } from "./fertilityClinics.ts";
 import type { ActivityBranch, ActivityResolution, LifeActivityDefinition, PartnerId } from "./lifeActivities.ts";
 import { isChild, personAge, personCity, personGender, type ContactId } from "./peopleIdentity.ts";
 import { romanticEncounter, type IntimacyChoice } from "./romanticEncounters.ts";
@@ -192,7 +193,7 @@ function clinicRestriction(s: GameState): Text | null {
   return expecting(s);
 }
 
-function fertilityClearance(s: GameState, method: ClinicalMethod | "treatment"): Text | null {
+function fertilityClearance(s: GameState, method: ClinicalMethod | "treatment", clinic?: (typeof fertilityClinics)[number]): Text | null {
   const blocked = clinicRestriction(s);
   if (blocked) return blocked;
   if (s.lifeSystems.reproduction.evaluationAt === null) return t("Първо запази консултация.", "Book a fertility consultation first.");
@@ -201,8 +202,13 @@ function fertilityClearance(s: GameState, method: ClinicalMethod | "treatment"):
   if (contraception === "tubal" && (method === "iui" || method === "treatment")) {
     return t("След тази операция можеш да обсъдиш инвитро с клиниката.", "You can discuss IVF with the clinic after this surgery.");
   }
-  if (method === "donor-ivf") return s.age > 50 || s.stats.health < 40
-    ? t("Клиниката не одобрява процедурата за този персонаж.", "The clinic hasn’t cleared this character for the procedure.") : null;
+  if (method === "donor-ivf") {
+    if (clinic) return clinicServiceBlock(s, clinic, method);
+    if (s.age > 50) return t("Тази клиника приема до 50 г. в играта. Провери друг център.",
+      "This clinic accepts up to age 50 in the game. Check another centre.");
+    return s.stats.health < 40 ? t("Тази клиника изисква поне 40% здраве в играта.",
+      "This clinic requires at least 40% Health in the game.") : null;
+  }
   return s.age >= menopauseFor(s, playerParent(s))
     ? t("Процедурата е недостъпна след настъпила менопауза.", "This option is unavailable after menopause.") : null;
 }
@@ -217,13 +223,13 @@ const procedures: { id: ClinicalMethod; cost: number; label: Text; description: 
   { id: "donor-ivf", cost: 390_000, label: t("Инвитро с донорски яйцеклетки", "IVF with donor eggs"),
     description: t("Един опит с донорска яйцеклетка след преценка от клиниката.", "One attempt with a donor egg after clinical review.") },
 ];
-function resolveProcedure(s: GameState, method: ClinicalMethod): ActivityResolution {
+function resolveProcedure(s: GameState, method: ClinicalMethod, clinicId?: string): ActivityResolution {
   const mother = playerParent(s);
   const partner = s.lifeSystems.family.partner;
   const father = partner && personGender(s, partner) === "male" && (personAge(s, partner) ?? 0) >= 18
     ? contactParent(s, partner) : null;
   const chance = clinicChance(method, s.age, menopauseFor(s, mother), treated(s));
-  const key = "clinic." + method;
+  const key = "clinic." + method + (clinicId ? "." + clinicId : "");
   if (familyPlayEnabled(s)) return offerPregnancyCheck(s, { mother, father }, method,
     conceptionRoll(s, mother, chance, key), key);
   if (familyRoll(s.seed, s.age, key) < chance) {
@@ -261,6 +267,37 @@ const fertilityActivities: LifeActivityDefinition[] = [
     resolve: (s: GameState) => resolveProcedure(s, procedure.id),
   })),
 ];
+
+const fertilityClinicActivities = fertilityClinics.flatMap(clinic => {
+  const branch = clinicBranch(clinic);
+  return fertilityActivities.flatMap((original): LifeActivityDefinition[] => {
+    const service = original.id.slice("fertility.".length) as FertilityService;
+    const cost = clinic.costs[service];
+    if (cost === undefined) return [];
+    const id = "fertility.clinic." + clinic.id + "." + service;
+    const describe = original.description;
+    const describeCost = (s: GameState): Text => {
+      const description = typeof describe === "function" ? describe(s) : describe;
+      const travel = clinicTravelCost(s, clinic);
+      if (!travel) return description;
+      const text = (travel / 100).toFixed(0);
+      return t(description.bg + " В общата цена са включени " + text + " € пътни.",
+        description.en + " The total includes €" + text + " for travel.");
+    };
+    return [{
+      ...original, id, branch, description: describeCost, walletDelta: s => -(cost + clinicTravelCost(s, clinic)),
+      exclusive: original.exclusive ?? id,
+      requires: s => service === "checkup" ? clinicRestriction(s)
+        : fertilityClearance(s, service, clinic) ?? (service === "treatment" && treated(s)
+          ? t("Лечението още действа.", "The treatment is still active.") : null),
+      result: t(clinic.name.bg + " · " + original.result.bg, clinic.name.en + " · " + original.result.en),
+      ...(service !== "checkup" && service !== "treatment" && { resolve: (s: GameState) => {
+        const outcome = resolveProcedure(s, service, clinic.id);
+        return { ...outcome, result: t(clinic.name.bg + " · " + outcome.result.bg, clinic.name.en + " · " + outcome.result.en) };
+      } }),
+    }];
+  });
+});
 
 export const canAccessAdoption = (s: GameState): boolean => s.age >= 18;
 const adoptionAgeNotice = (s: GameState) => adoptionAges(s, adoptionSpouse(s)).length ? null
@@ -344,4 +381,4 @@ const adoptionActions: LifeActivityDefinition[] = [
   },
 ];
 
-export const lifeReproduction = [...casualActivities, ...contraceptionActivities, ...fertilityActivities, ...adoptionActions];
+export const lifeReproduction = [...casualActivities, ...contraceptionActivities, ...fertilityActivities, ...fertilityClinicActivities, ...adoptionActions];

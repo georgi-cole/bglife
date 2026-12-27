@@ -21,13 +21,13 @@ test("the store keeps the existing packs and expands both wardrobe collections",
   assert.deepEqual(storeProducts.filter(product => product.category === "wardrobe").map(product => product.presentation),
     ["female", "male"]);
   const ids = Object.values(wardrobeCollections).flat().map(piece => piece.id);
-  assert.equal(new Set(ids).size, 70);
+  assert.equal(new Set(ids).size, 116);
   for (const [presentation, collection] of Object.entries(wardrobeCollections)) {
     assert.equal(new Set(collection.map(piece => piece.id)).size, collection.length);
     const bySlot = Object.groupBy(collection, piece => piece.slot);
     assert.deepEqual(Object.fromEntries(Object.entries(bySlot).map(([slot, pieces]) => [slot, pieces.length])), {
-      hair: presentation === "female" ? 14 : 12, eyes: 2, lips: 2, makeup: 5, outfit: 2, hairColor: 10,
-      liner: 5, lashes: 5, hairAccessory: 4, jewelry: 4,
+      hair: presentation === "female" ? 16 : 14, eyes: 3, lips: 3, makeup: 8, outfit: 5, hairColor: 15,
+      eyeColor: 5, lipstick: 5, liner: 8, lashes: 8, hairAccessory: 7, jewelry: 6, eyewear: 5,
     });
     const lengths = Object.keys(wardrobeHairLengths).filter(length => length !== "all");
     for (const length of lengths) assert.ok(wardrobeItemsFor(presentation, "hair", length).length > 0);

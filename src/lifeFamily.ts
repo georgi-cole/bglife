@@ -1,5 +1,6 @@
+import { recurringUses } from "./activityRhythm.ts";
 import { marriageActivities } from "./maritalFinances.ts";
-import { acquireCompanion, ANNUAL_PET_CARE, nextCompanionName } from "./companions.ts";
+import { acquireCompanion, ANNUAL_PET_CARE, companionSpace, nextCompanionName } from "./companions.ts";
 import { pathAmount } from "./pathActions.ts";
 import { relationshipPace } from "./matchmaking.ts";
 import { reconciliationActivities } from "./reconciliation.ts";
@@ -39,13 +40,14 @@ const withPartner = (s: GameState): Text | null => s.lifeSystems.family.partner 
   : t("Първо започни връзка.", "Start a relationship first.");
 
 function stageRequired(stage: Family["stage"], minimumBond: number, prompt: Text, next: "commit" | "engage" | "marry") {
-  return (s: GameState): Text | null => {
+  return (s: GameState, legacy = false): Text | null => {
     const family = s.lifeSystems.family;
     if (family.stage !== stage) return prompt;
-    if (family.bond < minimumBond) {
+    const minimum = !legacy && next === "commit" ? 42 : minimumBond;
+    if (family.bond < minimum) {
       return t("Прекарайте още време заедно, за да се сближите.", "Spend more time together to grow closer.");
     }
-    return relationshipPace(s, next);
+    return relationshipPace(s, next, legacy);
   };
 }
 
@@ -119,7 +121,7 @@ const familyActivities: LifeActivityDefinition[] = [
           t("Припомнихме си план, който все отлагаме, и най-после му избрахме дата.", "We pulled out a plan we kept postponing and finally picked a date.")];
       const moment = remote
         ? t("Говорихме по телефона и си набелязахме уикенд за среща.", "We talked on the phone and picked a weekend to meet.")
-        : options[s.age % options.length];
+        : options[(s.age + recurringUses(s, "family.time-together")) % options.length];
       return { result: t(`${name.bg} · ${moment.bg}`, `${name.en} · ${moment.en}`),
         lifeSystems: updateFamily(s, { bond: Math.min(100, bond + (remote ? 8 : 19)) }) };
     },
@@ -190,9 +192,11 @@ const familyActivities: LifeActivityDefinition[] = [
 
 const petActivities: LifeActivityDefinition[] = [
   {
-    id: "pets.adopt", category: "pets", minAge: 18,
+    id: "pets.adopt", category: "pets", minAge: 18, repeatable: true,
     requires: s => {
-      if (s.lifeSystems.pets.adopted) return t("Вече осинови любимец от приют.", "You already adopted a pet from a shelter.");
+      const full = companionSpace(s);
+      if (full) return full;
+      if (!s.lifeSystems.pets.companions && s.lifeSystems.pets.adopted) return t("Вече осинови любимец от приют.", "You already adopted a pet from a shelter.");
       if (s.housing === "rumi" && s.trust.rumi < 65 && !s.lifeSystems.bank.ownsHome) {
         return t("Първо трябва да се разбереш с Руми за любимец в апартамента.", "First make sure Rumi is comfortable with a pet in the flat.");
       }
@@ -208,10 +212,17 @@ const petActivities: LifeActivityDefinition[] = [
     cost: 13_000, stats: { joy: 9, influence: 2 },
     update: s => acquireCompanion(s, "dog", 24),
   }, {
-    id: "pets.rescue", category: "pets", minAge: 16,
-    requires: s => s.lifeSystems.pets.rescued ? t("Вече се грижиш за намерено животно.", "You are already caring for a stray.") : null,
+    id: "pets.rescue", category: "pets", minAge: 16, repeatable: true,
+    requires: s => companionSpace(s) ?? (!s.lifeSystems.pets.companions && s.lifeSystems.pets.rescued
+      ? t("Вече се грижиш за намерено животно.", "You are already caring for a stray.") : null),
     label: t("Спаси бездомно животно", "Rescue a stray"),
-    description: t("Заведи намерената котка на преглед и я прибери, ако няма стопанин.", "Have a stray cat checked and take it home if no owner comes forward."),
+    description: s => {
+      const name = s.lifeSystems.pets.companions ? nextCompanionName(s, "cat") : null;
+      return name
+        ? t(`След преглед и търсене на стопанин можеш да прибереш котката ${name.bg}. Годишната грижа струва ${pathAmount(ANNUAL_PET_CARE, "bg")}.`,
+          `Have the stray cat checked and take it home as ${name.en} if no owner comes forward. Annual care costs ${pathAmount(ANNUAL_PET_CARE, "en")}.`)
+        : t("Заведи намерената котка на преглед и я прибери, ако няма стопанин.", "Have a stray cat checked and take it home if no owner comes forward.");
+    },
     result: t("След прегледа и търсенето на стопанин малката котка остава при теб.", "After a checkup and a search for its owner, the little cat stays with you."),
     cost: 5900, stats: { joy: 6, influence: 4 },
     update: s => acquireCompanion(s, "cat", 17),

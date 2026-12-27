@@ -73,6 +73,7 @@
 .more-heading h1:focus-visible { outline: 2px solid var(--focus); outline-offset: .2rem; }
 
 .activity-directory { display: grid; background: #292325; }
+.activity-note { margin: .65rem var(--gutter); color: var(--secondary); font-size: .85rem; }
 .more-directory {
   grid-template-columns: minmax(0, 1fr);
   padding: .22rem var(--gutter) .46rem;

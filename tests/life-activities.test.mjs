@@ -278,6 +278,27 @@ test("routine outings can repeat without giving another stat bonus or waiving th
   roundTrip(life);
 });
 
+test("reading bedtime stories can repeat during the same year with diminishing gains", () => {
+  const applied = doActivity(familyAt(21), "adoption.apply-resources");
+  let offer = playYear(playYear(applied));
+  for (let attempts = 0; offer.lifeSystems.reproduction.adoption?.age > 7 && attempts < 3; attempts++) {
+    offer = playYear(doActivity(offer, "adoption.decline"));
+  }
+  const parent = pick(playYear(doActivity(offer, "adoption.start-placement")));
+  const id = "people.child-0.bedtime";
+  const first = doLifeActivity(parent, id);
+  const again = doLifeActivity(first, id);
+  assert.notStrictEqual(first, parent);
+  assert.notStrictEqual(again, first);
+  assert.equal(again.age, parent.age);
+  assert.equal(again.history.at(-1).id, id);
+  assert.deepEqual(again.stats, first.stats);
+  const firstGain = personRelationship(first, "child-0") - personRelationship(parent, "child-0");
+  const nextGain = personRelationship(again, "child-0") - personRelationship(first, "child-0");
+  assert.ok(nextGain > 0 && nextGain < firstGain);
+  roundTrip(again);
+});
+
 test("relatives share the social catalogue and get different family activities by role", () => {
   const life = familyAt(18);
   const mother = life.birthFamily.relatives.find(row => row.role === "mother");
@@ -409,8 +430,13 @@ test("moving switches contacts to remote actions and visits use the destination 
   assert.equal(visited.city, "sofia");
   assert.ok(personRelationship(visited, mother) > personRelationship(moved, mother));
   assert.match(visited.history.at(-1).text.bg, /в Трявна/);
-  assert.strictEqual(doAction(visited, visit.id), visited);
-  roundTrip(visited);
+  const revisited = doAction(visited, visit.id);
+  assert.notStrictEqual(revisited, visited);
+  assert.equal(revisited.cash - visited.cash, visit.cashDelta);
+  assert.equal(revisited.stats.joy, visited.stats.joy);
+  assert.ok(personRelationship(revisited, mother) - personRelationship(visited, mother)
+    < personRelationship(visited, mother) - personRelationship(moved, mother));
+  roundTrip(revisited);
 });
 
 test("localized branch choices use actual wallet and relationship changes", () => {

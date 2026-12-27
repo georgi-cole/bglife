@@ -15,6 +15,7 @@ import { getWorkDecision } from "../src/workplace.ts";
 import { nextElectionAge } from "../src/politicalCareer.ts";
 import { getRelative } from "../src/birthFamily.ts";
 import { personRelationship } from "../src/peopleIdentity.ts";
+import { recentBereavements } from "../src/lifeLoss.ts";
 import { deserialize, serialize } from "../src/sessionCodec.ts";
 import { heirsForSuccession } from "../src/succession.ts";
 
@@ -872,19 +873,67 @@ test("the journal opens an adoption match inside the expanded family section", a
   await expect(page.locator('[data-activity-id="adoption.decline"]')).toBeVisible();
 });
 
-test("a social network with one available action expands in the same list", async ({ page }) => {
+test("social networks keep account creation and posting inside the chosen platform", async ({ page }) => {
   await resumeFixture(page, adoptionFixture(21));
   await page.locator('[data-tab="more"]').tap();
   await page.locator('[data-category="social"]').tap();
-  const region = page.getByRole("region", { name: "Социални мрежи" });
-  const instagram = region.getByRole("button", { name: /^Instagram/ });
+  const instagram = page.getByTestId("open-platform-instagram");
+  await expect(instagram).toContainText("Нямаш профил");
+  await expect(page.locator('[data-activity-id="social.instagram.register"]')).toHaveCount(0);
   await instagram.tap();
-  await expect(instagram).toHaveAttribute("aria-expanded", "true");
-  await region.locator('[data-activity-id="social.instagram.register"]').tap();
+  await expect(page.getByRole("heading", { name: "Instagram", exact: true })).toBeVisible();
+  await expect(page.getByTestId("open-platform-facebook")).toHaveCount(0);
+  await page.locator('[data-activity-id="social.instagram.register"]').tap();
   const sheet = page.getByRole("dialog");
+  await sheet.locator('[data-activity-confirm="social.instagram.register"]').tap();
   await expect(sheet.getByRole("status")).toContainText("Профилът ти в Instagram е готов");
   await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
-  await expect(region.locator('[data-activity-id="social.instagram.photo"]')).toBeVisible();
+  await expect(page.locator('[data-activity-id="social.instagram.photo"]')).toBeVisible();
+  await expect(page.locator('[data-activity-id="social.facebook.register"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "Назад към социалните мрежи" }).tap();
+  await expect(instagram).toContainText("0 публикации");
+  await expect(page.locator('[data-activity-id="social.instagram.photo"]')).toHaveCount(0);
+  await instagram.tap();
+  await expect(page.locator('[data-activity-id="social.instagram.photo"]')).toBeVisible();
+});
+
+test("pet directory opens only the selected companion's actions", async ({ page }) => {
+  const life = doLifeActivity(doLifeActivity(adoptionFixture(21), "pets.adopt"), "pets.rescue");
+  await resumeFixture(page, life);
+  await page.locator('[data-tab="more"]').tap();
+  await page.locator('[data-category="pets"]').tap();
+  await expect(page.getByText("2/10")).toBeVisible();
+  await expect(page.getByTestId("open-pet-1")).toBeVisible();
+  await expect(page.getByTestId("open-pet-2")).toBeVisible();
+  await expect(page.locator('[data-activity-id="pets.play.1"]')).toHaveCount(0);
+  await page.getByTestId("open-pet-1").tap();
+  await expect(page.getByRole("heading", { name: life.lifeSystems.pets.companions[0].name.bg })).toBeVisible();
+  await expect(page.locator('[data-activity-id="pets.play.1"]')).toBeVisible();
+  await expect(page.locator('[data-activity-id="pets.vet.1"]')).toBeVisible();
+  await expect(page.locator('[data-activity-id="pets.play.2"]')).toHaveCount(0);
+  await expect(page.locator('[data-activity-id="pets.adopt"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "Назад към любимците" }).tap();
+  await expect(page.getByTestId("open-pet-2")).toBeVisible();
+});
+
+test("the journal puts a close loss and its stat changes in a dedicated card", async ({ page }) => {
+  let life = startCareerLife(newProfileLife({
+    seed: 108, city: "tryavna", presentation: "female", avatar: defaultAvatar,
+    profile: { name: "Лора Найденова", talent: "none", vip: true, wealthy: true, disposition: null },
+  }));
+  const parentLoss = () => recentBereavements(life).find(row => /^(Mother|Father)$/.test(row.bereavement.relationship.en));
+  while (life.age < 66 && !life.finished && !parentLoss()) {
+    life = playYear(["gym.walk", "fun.drawing", "fun.practice-music"].reduce(
+      (state, id) => doLifeActivity(state, id), life));
+  }
+  const loss = parentLoss();
+  expect(loss?.statsDelta.joy).toBeLessThan(0);
+  await resumeFixture(page, life);
+  const card = page.getByTestId("journal-bereavement").filter({ hasText: loss.bereavement.name.bg });
+  await expect(card).toBeVisible();
+  await expect(card).toContainText(loss.bereavement.relationship.bg);
+  await expect(card).toContainText(`Радост ${loss.statsDelta.joy}`);
+  await expect(card).toContainText(`Здраве ${loss.statsDelta.health}`);
 });
 
 test("a death opens the animated memorial and a named heir can continue after reading the journal", async ({ page }) => {

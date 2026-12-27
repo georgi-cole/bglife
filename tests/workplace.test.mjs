@@ -53,10 +53,12 @@ test("a workplace keeps its boss, colleagues and earned relationships with the c
   assert.equal(boss.id, "boss");
   assert.equal(new Set(place.team.map(person => person.name.bg)).size, 3);
   assert.match(place.tasks[0].label.en, /inventory/);
+  assert.doesNotMatch(place.growth.detail.bg + place.growth.detail.en, /\[object Object\]/);
   const help = teammate.actions.find(action => action.id.endsWith(".help"));
   const feedback = boss.actions.find(action => action.id.endsWith(".feedback"));
   let next = act(act(life, help.id), feedback.id);
-  assert.equal(doPathAction(next, help.id), next);
+  assert.notEqual(doPathAction(next, help.id), next);
+  next = act(next, help.id);
   let team = workplaceView(next).team;
   assert.equal(team[0].bond, boss.bond + 6);
   assert.equal(team[1].bond, teammate.bond + 8);

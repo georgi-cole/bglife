@@ -170,6 +170,13 @@ summary::-webkit-details-marker { display: none; }
 .ending-moments { list-style: none; margin: .8rem 0 1rem; padding: 0; display: grid; gap: .65rem; }
 .ending-moments li { display: grid; gap: .18rem; padding-left: .6rem; border-left: 2px solid var(--rule); }
 .ending-moments small { color: var(--secondary); }
+.journal-bereavement { margin: .55rem 0; padding: .8rem 1rem; border: 1px solid #6f6074; border-left: .2rem solid #aa91b2; border-radius: .74rem; background: #302833; }
+.journal-bereavement > span { display: block; color: #dec8e5; font-size: .75rem; }
+.journal-bereavement strong { display: block; margin-top: .18rem; font-size: 1.08rem; }
+.journal-bereavement p { color: var(--secondary); margin: .25rem 0 0; }
+.journal-bereavement ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: .55rem 0 0; padding: 0; list-style: none; }
+.journal-bereavement li { padding: .18rem .4rem; border-radius: .3rem; background: #4a3348; color: #f0cadd; font-size: .74rem; }
+.journal-bereavement ul:empty { display: none; }
 .journal-health-alert[data-guidance] { align-items: flex-start; flex-wrap: wrap; margin-bottom: .6rem; }
 .journal-links { display: flex; flex-wrap: wrap; gap: .45rem; }
 .journal-links .secondary-button { min-height: 2.75rem; font-size: .82rem; }

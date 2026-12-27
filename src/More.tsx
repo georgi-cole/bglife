@@ -15,10 +15,12 @@ import { avatarTreatments, getAvatarStage, getAvatarTreatments } from "./avatar.
 import { LifePortrait } from "./AvatarPortrait.tsx";
 import { Icon, MenuTitle, copy, lifeStatLabels, money, type IconName } from "./ui.tsx";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
+import { activeCompanionCount, MAX_ACTIVE_COMPANIONS } from "./companions.ts";
+import { TravelPlanner } from "./TravelPlanner.tsx";
 import { SuccessionDialog } from "./LifeEpilogue.tsx";
 import type { PeopleId } from "./peopleIdentity.ts";
 import { livingHeirs, livingSuccessionLabel } from "./succession.ts";
-import { adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, showActivityInDirectory, singleDirectoryAction } from "./activityNavigation.ts";
+import { activitySubdirectories, adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, optionsForActivityDirectory, showActivityInDirectory, singleDirectoryAction, type ActivityDirectoryDetail } from "./activityNavigation.ts";
 import { willStatus } from "./inheritanceActivities.ts";
 import "./more.css";
 
@@ -97,13 +99,9 @@ function CategoryStatus({ life, category, l }: { life: GameState; category: Life
       break;
     }
     case "pets": {
-      if (pets.companions) {
-        fields = pets.companions.map(pet => ({ label: pet.name[l], value: companionDetail(pet)[l] }));
-        break;
-      }
-      const count = Number(pets.adopted) + Number(pets.rescued);
-      fields = [{ label: t("Любимци","Pets at home"), value: count }];
-      if (count) fields.push({ label: t("Привързаност","Bond"), value: pets.bond + "%" });
+      const count = activeCompanionCount(pets);
+      fields = [{ label: t("Любимци у дома","Pets at home"), value: count + "/" + MAX_ACTIVE_COMPANIONS }];
+      if (!pets.companions && count) fields.push({ label: t("Привързаност","Bond"), value: pets.bond + "%" });
       break;
     }
     case "family": {
@@ -288,7 +286,7 @@ function ActivityDetails({ option, onChoose, l }: { option: LifeActivityOption; 
 
 export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCategory = null, animateEntry = false, onJournal, onHospital, onAlbum, onPlaces, onNight, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
   const [selected, setSelected] = useState(initialCategory === "adoption" ? "family" : initialCategory);
-  const [platform, setPlatform] = useState<string | null>(null);
+  const [target, setTarget] = useState<ActivityDirectoryDetail>();
   const [expanded, setExpanded] = useState<string | null>(initialCategory === "adoption" ? "adoption" : null);
   const [panel, setPanel] = useState<{ option: LifeActivityOption; feedback?: Memory; message?: string }>();
   const [picker, setPicker] = useState<LifeActivityOption[]>([]);
@@ -314,7 +312,7 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
     const viewport = screen.current?.closest(".game-layout");
     if (viewport) viewport.scrollTop = 0;
     heading.current?.focus({ preventScroll: true });
-  }, [selected, platform]);
+  }, [selected, target]);
 
   function changeCategory(next: LifeActivityCategory | null) {
     animateDirectory.current = false;
@@ -322,14 +320,13 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
     setPanel(undefined);
     setPicker([]);
     setExpanded(next === "adoption" ? "adoption" : null);
-    setPlatform(null);
+    setTarget(undefined);
     setSelected(next === "adoption" ? "family" : next);
   }
 
-  function openPlatform(next: string | null) {
+  function openDirectory(next?: ActivityDirectoryDetail) {
     focusHeading.current = true;
-    setExpanded(null);
-    setPlatform(next);
+    setTarget(next);
   }
 
   function chooseActivity(option: LifeActivityOption) {
@@ -360,7 +357,7 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
         const branch = first.branch;
         const option = branch ? {
           ...first, id: branch.id, label: branch.label,
-          blocked: others.every(candidate => candidate.blocked) ? first.blocked : null,
+          blocked: !branch.id.startsWith("fertility-clinic.") && [first, ...others].every(candidate => candidate.blocked) ? first.blocked : null,
         } : first;
         return <ActivityRow category={item} option={option} tone={rowTones[index % rowTones.length]}
           ageLock={!life.finished && option.minAge !== undefined && life.age < option.minAge ? option.minAge : undefined}
@@ -385,7 +382,12 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
             <button type="button" className="activity-card" data-activity-person={option.id}
               disabled={Boolean(option.blocked)} onClick={() => chooseActivity(option)}>
               <span className="activity-row-icon" data-tone="sage"><Icon name="people" size={16}/></span>
-              <span className="heir-picker-name"><strong>{option.label[l]}</strong><small>{option.description[l]}</small></span>
+              <span className="heir-picker-name"><strong>{option.label[l]}</strong>
+                <small>{option.description[l]}</small>
+                {branch.id.startsWith("fertility-clinic.") && <small>{[
+                  option.cashDelta < 0 ? money(-option.cashDelta, l) : "", option.blocked?.[l],
+                ].filter(Boolean).join(" · ")}</small>}
+              </span>
               <Icon name="next" size={14}/>
             </button>
           </li>)}
@@ -438,23 +440,18 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
     {modal}
   </section>;
 
-  const groups = new Map<string, LifeActivityOption[]>();
-  const optionsForCategory = allOptions.filter(option => option.category === category.id);
-  for (const option of optionsForCategory) {
-    const key = option.group?.[l] ?? "";
-    const list = groups.get(key);
-    if (list) list.push(option);
-    else groups.set(key, [option]);
-  }
+  const directories = activitySubdirectories(life, category.id, availableByAge);
+  const detail = target && directories.find(entry => entry.target.kind === target.kind && entry.target.id === target.id);
+  const optionsForCategory = optionsForActivityDirectory(category.id, category.id === "social" ? availableByAge : allOptions, detail?.target);
 
-  return <section key={platform ?? category.id} ref={screen} className={"more-screen activity-" + category.id} aria-labelledby="more-heading">
+  return <section key={detail ? `${detail.target.kind}-${detail.target.id}` : category.id} ref={screen} className={"more-screen activity-" + category.id} aria-labelledby="more-heading">
     <header className="more-heading">
-      <MenuTitle back onClose={platform ? () => openPlatform(null) : selected === "fertility" ? () => changeCategory("hospital") : onCategoryBack ?? (() => changeCategory(null))}
-        closeLabel={platform ? t("Назад към Социални мрежи","Back to Social media") : selected === "fertility" ? t("Към болницата", "Back to Hospital") : onCategoryBack ? categoryBackLabel : t("Назад към Още","Back to More")}>
-        <h1 ref={heading} id="more-heading" tabIndex={-1}>{platform ?? category.title[l]}</h1>
+      <MenuTitle back onClose={detail ? () => openDirectory() : selected === "fertility" ? () => changeCategory("hospital") : onCategoryBack ?? (() => changeCategory(null))}
+        closeLabel={detail ? (category.id === "pets" ? t("Назад към любимците", "Back to pets") : t("Назад към социалните мрежи", "Back to social media")) : selected === "fertility" ? t("Към болницата", "Back to Hospital") : onCategoryBack ? categoryBackLabel : t("Назад към Още","Back to More")}>
+        <h1 ref={heading} id="more-heading" tabIndex={-1}>{detail?.title[l] ?? category.title[l]}</h1>
       </MenuTitle>
     </header>
-    {!platform && <CategoryStatus life={life} category={category.id} l={l}/>}
+    {detail ? <p className="activity-note">{detail.subtitle[l]}</p> : <CategoryStatus life={life} category={category.id} l={l}/>}
     {heirs.length > 0 && <button type="button" className="activity-category activity-legacy" aria-haspopup="dialog"
       data-testid="open-living-succession" onClick={() => setChoosingHeir(true)}>
       <span className="activity-category-icon"><Icon name="people"/></span>
@@ -481,28 +478,19 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
       <span>{t("Първо вземи решението за тази година.", "Make this year’s story decision to unlock activities.")}</span>
       <button type="button" onClick={onJournal}>{t("Към решението", "Go to decision")}<Icon name="right" size={15} /></button>
     </div>}
-    {category.id === "social" && !platform ? <div className="activity-directory">
-      {[...groups].map(([group, options]) => {
-        const key = options[0].id.split(".")[1] as keyof typeof life.lifeSystems.social;
-        const profile = life.lifeSystems.social[key];
-        const profileStatus = profile
-          ? profile.followers + " " + (profile.followers === 1 ? t("последовател", "follower") : t("последователи", "followers"))
-            + " · " + profile.posts + " " + (profile.posts === 1 ? t("публикация", "post") : t("публикации", "posts"))
-          : t("Нямаш профил", "No account");
-        const open = expanded === group;
-        const inline = options.length === 1 || open;
-        const control = <button key={group} type="button" className="activity-category" aria-expanded={inline ? open : undefined}
-          onClick={() => inline ? setExpanded(open ? null : group) : openPlatform(group)}>
-          <span className="activity-category-icon"><Icon name={platformIcons[group] ?? "more"}/></span>
-          <span className="activity-category-copy"><strong>{group}</strong><small>{profileStatus}</small></span>
-          <Icon name={inline ? "down" : "next"} size={17}/>
-        </button>;
-        return inline ? <div className="activity-disclosure" key={group}>{control}{open && rows(category, options, true)}</div> : control;
-      })}
-    </div> : rows(category, platform ? groups.get(platform) ?? [] : optionsForCategory)}
+    {!detail && directories.length > 0 && <div className="activity-directory">
+      {directories.map(entry => <button key={entry.target.id} type="button" className="activity-category"
+        data-testid={`open-${entry.target.kind}-${entry.target.id}`} onClick={() => openDirectory(entry.target)}>
+        <span className="activity-category-icon">{entry.target.kind === "pet" ? <CategoryIcon category={category}/>
+          : <Icon name={platformIcons[entry.title.en] ?? "more"}/>}</span>
+        <span className="activity-category-copy"><strong>{entry.title[l]}</strong><small>{entry.subtitle[l]}</small></span>
+        <Icon name="next" size={17}/>
+      </button>)}
+    </div>}
+    {optionsForCategory.length > 0 && rows(category, optionsForCategory)}
+    {category.id === "holidays" && life.age >= 7 && <TravelPlanner life={life} language={l} onBook={chooseActivity} />}
     {modal}
     {choosingHeir && heirs.length > 0 && <SuccessionDialog l={l} heirs={heirs} living
       onClose={() => setChoosingHeir(false)} onContinue={onSwitchHeir} />}
   </section>;
 }
-import { companionDetail } from "./companions.ts";
