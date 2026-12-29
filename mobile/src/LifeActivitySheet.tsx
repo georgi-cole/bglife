@@ -3,6 +3,8 @@ import { StyleSheet, Text, View } from "react-native";
 import { heirPicker } from "../../src/inheritanceActivities.ts";
 import { activityMoment } from "../../src/activityMoments.ts";
 import { doLifeActivity, type LifeActivityOption, type Memory } from "../../src/engine.ts";
+import { introducedPartner } from "../../src/activityNavigation.ts";
+import type { PeopleId } from "../../src/peopleIdentity.ts";
 import { familyActivityLine } from "../../src/journalCopy.ts";
 import { datingFilterGroups, filterDatingOptions, type DatingFilters } from "../../src/matchmaking.ts";
 import { GameSheet, SheetOption, SheetText } from "./GameSheet";
@@ -14,7 +16,7 @@ import { base, Button, Chip, gameColor, money, translation } from "./ui";
 
 type Outcome = { entry: Memory; note: string; appearance: ReturnType<typeof activityAppearance> };
 
-export function useLifeActivity() {
+export function useLifeActivity(onPerson?: (id: PeopleId) => void) {
   const { session, language, saving, updateSession } = useGame();
   const [picked, setPicked] = useState<LifeActivityOption[]>([]);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -58,19 +60,22 @@ export function useLifeActivity() {
     },
     sheet: picked.length > 0 || outcome ? <LifeActivitySheet key={outcome ? "outcome" : picked[0]?.id}
       options={picked} outcome={outcome} saving={saving} failure={failure}
+      onPerson={onPerson ? id => { close(); onPerson(id); } : undefined}
       onClose={close} onChoose={id => { void apply(id); }} /> : null,
   };
 }
 
-function LifeActivitySheet({ options, outcome, saving, failure, onClose, onChoose }: {
+function LifeActivitySheet({ options, outcome, saving, failure, onClose, onChoose, onPerson }: {
   options: LifeActivityOption[];
   outcome: Outcome | null;
   saving: boolean;
   failure: boolean;
   onClose: () => void;
   onChoose: (id: string) => void;
+  onPerson?: (id: PeopleId) => void;
 }) {
-  const { language } = useGame();
+  const { language, session: { life } } = useGame();
+  const contact = outcome && introducedPartner(life, outcome.entry);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const [filters, setFilters] = useState<DatingFilters>({});
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -92,7 +97,8 @@ function LifeActivitySheet({ options, outcome, saving, failure, onClose, onChoos
     meta={outcome ? t("Резултат", "Outcome") : undefined}
     closeLabel={outcome ? t("Затвори", "Close") : t("Назад", "Back")}
     testID={outcome ? "activity-outcome" : "life-activity-sheet"} onClose={selection ? () => setSelection(undefined) : onClose}>
-    {outcome ? <OutcomeDetails entry={outcome.entry} note={outcome.note} tone={paint.tone} {...{ language, onClose }} /> : blocked ? <SheetText>{blocked}</SheetText> : <>
+    {outcome ? <OutcomeDetails entry={outcome.entry} note={outcome.note} tone={paint.tone} {...{ language, onClose }}
+      next={contact && onPerson ? { label: t("Виж профила", "View profile"), open: () => onPerson(contact) } : undefined} /> : blocked ? <SheetText>{blocked}</SheetText> : <>
       {detail && <SheetText>{detail[language]}</SheetText>}
       {dating && <>
         <Button label={filtersOpen ? t("Скрий филтрите", "Hide filters") : t("Филтри", "Filters")} secondary

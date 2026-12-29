@@ -1,8 +1,8 @@
 export const guideCopy = {
   title: { bg: "Как се играе", en: "How to play" },
   intro: {
-    bg: "Избери име, роден град и талант. Историята ти започва от раждането.",
-    en: "Choose a name, birthplace and talent. Your story begins at birth.",
+    bg: "Започни случаен живот или избери име, роден град и талант. Историята започва от раждането.",
+    en: "Start a random life or choose a name, birthplace and talent. Your story begins at birth.",
   },
   yearTitle: { bg: "Година по година", en: "One year at a time" },
   year: {
@@ -21,14 +21,17 @@ export const guideSample = [
 ] as const;
 
 export const guideTopics = [
-  { id: "career", title: { bg: "Даскало / Кариера", en: "Education / Career" }, description: {
+  { id: "career", title: { bg: "Училище / Кариера", en: "Education / Career" }, description: {
     bg: "Избери училище. От 18 г. следвай или търси работа.", en: "Choose a school. From 18, study or look for work.",
   } },
   { id: "people", title: { bg: "Хора", en: "People" }, description: {
-    bg: "Виж се с близки, създавай приятелства и връзки.", en: "Spend time with family, make friends and build relationships.",
+    bg: "Отвори профил на близък, потърси запознанство или виж семейството и наследството.", en: "Open a person's profile, find a date or view family and legacy.",
   } },
-  { id: "more", title: { bg: "Още", en: "More" }, description: {
-    bg: "Открий занимания и места за посещение.", en: "Find activities and places to visit.",
+  { id: "assets", title: { bg: "Пари", en: "Money" }, description: {
+    bg: "Виж бюджета и банката, намери жилище или управлявай притежанията си.", en: "Check your budget and bank, find a home or manage possessions.",
+  } },
+  { id: "more", title: { bg: "Дейности", en: "Activities" }, description: {
+    bg: "Намери болницата, спорта, пътуванията, местните занимания и правосъдието.", en: "Find health care, sport, travel, local activities and justice.",
   } },
   { id: "activity", title: { bg: "Показатели", en: "Life stats" }, description: {
     bg: "Следи здравето, визията, радостта, ума и влиянието си под менюто.",

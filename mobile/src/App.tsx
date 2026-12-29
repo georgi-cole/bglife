@@ -6,6 +6,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { initialWindowMetrics, SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { gameName } from "../../src/brand.ts";
 import { assetTitle } from "../../src/assetMenu.ts";
+import { lifeNavigationCopy } from "../../src/activityNavigation.ts";
 import { lifeCue, type AudioPreferences, type GameCue } from "../../src/gameAudio.ts";
 import { useNativeGameAudio } from "./nativeGameAudio";
 import { hasStartedLife, type GameState } from "../../src/engine.ts";
@@ -20,6 +21,7 @@ import { Game, type Screens } from "./game";
 import { JournalScreen } from "./JournalScreen";
 import { ActivitiesScreen, LifeDirectoryScreen, activityScreenTitle } from "./LifeDirectoryScreen";
 import { PeopleScreen, PersonScreen } from "./PeopleScreen";
+import { PlacesScreen } from "./PlacesScreen";
 import { FamilyTreeScreen } from "./FamilyTreeScreen";
 import { JusticeScreen } from "./JusticeScreen";
 import { NewLifeScreen } from "./NewLifeScreen";
@@ -212,7 +214,8 @@ function GameApp({ storage }: { storage: SaveStore }) {
           <Stack.Screen name="People" component={PeopleScreen} options={{ title: translation(language, "Хора", "People") }} />
           <Stack.Screen name="Person" component={PersonScreen} options={{ title: translation(language, "Профил", "Profile") }} />
           <Stack.Screen name="FamilyTree" component={FamilyTreeScreen} options={{ title: translation(language, "Родословно дърво", "Family tree") }} />
-          <Stack.Screen name="More" component={LifeDirectoryScreen} options={{ title: translation(language, "Още", "More") }} />
+          <Stack.Screen name="More" component={LifeDirectoryScreen} options={{ title: lifeNavigationCopy.activities[language] }} />
+          <Stack.Screen name="Places" component={PlacesScreen} options={{ title: translation(language, "Град и преместване", "City & moving") }} />
           <Stack.Screen name="Activities" component={ActivitiesScreen} options={({ route }) => ({
             title: activityScreenTitle(route.params, language, session.life),
           })} />
@@ -220,7 +223,7 @@ function GameApp({ storage }: { storage: SaveStore }) {
           <Stack.Screen name="Assets" component={AssetsScreen} options={{ title: assetTitle[language] }} />
           <Stack.Screen name="Occupation" component={OccupationScreen} options={({ route }) => ({
             title: route.params.section === "work" ? translation(language, "Работа", "Work")
-              : session.life.age < 18 ? translation(language, "Даскало", "Education") : translation(language, "Кариера", "Career"),
+              : (session.life.age < 18 ? lifeNavigationCopy.school : lifeNavigationCopy.career)[language],
           })} />
           <Stack.Screen name="Album" component={AlbumScreen} options={{ title: wording.album }} />
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: wording.settings }} />

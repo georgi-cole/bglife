@@ -5,7 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { getAvatarLook } from "../../src/avatar.ts";
 import { currentCaregiver } from "../../src/birthFamily.ts";
 import { contactDetails } from "../../src/contactLives.ts";
-import { getPersonActivities, type GameState } from "../../src/engine.ts";
+import { getLifeActivities, getPersonActivities, type GameState } from "../../src/engine.ts";
 import { marriageSummary } from "../../src/maritalFinances.ts";
 import { deathCauses } from "../../src/mortality.ts";
 import { getPeople, type Person } from "../../src/peopleDirectory.ts";
@@ -16,7 +16,7 @@ import { vampirePersonActions } from "../../src/premiumVampire.ts";
 import type { Language } from "../../src/sessionCodec.ts";
 import { Avatar } from "./Avatar";
 import { activityAppearance } from "./activityAppearance";
-import { groupActivityOptions } from "../../src/activityNavigation.ts";
+import { datingProfiles, groupActivityOptions, lifeNavigationCopy } from "../../src/activityNavigation.ts";
 import { useLifeActivity } from "./LifeActivitySheet";
 import { LifeIcon } from "./LifeIcon";
 import { LifeMenuRow } from "./LifeMenuRow";
@@ -56,15 +56,25 @@ function PersonRow({ life, person, language, onPress }: {
 
 export function PeopleScreen({ navigation }: NativeStackScreenProps<Screens, "People">) {
   const { session: { life }, language } = useGame();
+  const activity = useLifeActivity(id => navigation.push("Person", { id }));
   const t = (bg: string, en: string) => translation(language, bg, en);
-  const groups = useMemo(() => getPeople(life, language)
-    .filter(group => group.people.length > 0 || group.dating)
-    .map(group => ({ title: group.title, data: group.people, dating: group.dating })), [life, language]);
+  const people = useMemo(() => getPeople(life, language), [life, language]);
+  const groups = people.filter(group => group.people.length > 0).map(group => ({ title: group.title, data: group.people }));
+  const adultLinks = !life.finished && people.some(group => group.dating);
+  const dates = adultLinks ? datingProfiles(getLifeActivities(life)) : [];
 
   return <SafeAreaView style={base.page} edges={["bottom"]} testID="people-screen">
     <SectionList sections={groups} keyExtractor={person => person.id} stickySectionHeadersEnabled={false}
       contentContainerStyle={[base.scroll, styles.directory]}
       ListHeaderComponent={<View style={styles.group}>
+        {dates.length > 0 && <LifeMenuRow title={lifeNavigationCopy.dating[language]} icon="heart" tone="coral"
+          testID="open-dating" onPress={() => activity.open(dates)} />}
+        {adultLinks && <>
+          <LifeMenuRow title={lifeNavigationCopy.family[language]} icon="people" tone="coral" testID="family-relationships"
+            onPress={() => navigation.navigate("Activities", { category: "family" })} />
+          <LifeMenuRow title={lifeNavigationCopy.legacy[language]} icon="journal" tone="gold" testID="open-legacy"
+            onPress={() => navigation.navigate("Activities", { category: "legacy" })} />
+        </>}
         {darkGame && <LifeMenuRow title={t("Родословно дърво", "Family tree")} icon="people" tone="plum"
           testID="open-family-tree" onPress={() => navigation.navigate("FamilyTree")} />}
         {life.birthFamily && life.age < 18 && !currentCaregiver(life)
@@ -73,12 +83,9 @@ export function PeopleScreen({ navigation }: NativeStackScreenProps<Screens, "Pe
       renderSectionHeader={({ section }) => <Text style={styles.section} accessibilityRole="header">{section.title}</Text>}
       renderItem={({ item }) => <PersonRow life={life} person={item} language={language}
         onPress={() => navigation.push("Person", { id: item.id })} />}
-      renderSectionFooter={({ section }) => section.dating && !life.finished
-        ? <LifeMenuRow title={t("Любов и семейство", "Love and family")} icon="heart"
-          testID="family-relationships" onPress={() => navigation.navigate("Activities", { category: "family" })} />
-        : null}
       ListEmptyComponent={<Text style={base.muted}>{t("Познатите ти ще се появят тук.", "The people you meet will appear here.")}</Text>}
     />
+    {activity.sheet}
   </SafeAreaView>;
 }
 

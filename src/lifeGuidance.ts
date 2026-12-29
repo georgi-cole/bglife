@@ -3,13 +3,16 @@ import { openChildhoodMoment } from "./childhoodEvents.ts";
 import type { GameState, Text } from "./engine.ts";
 import { hasCourtDecision, inCustody } from "./justiceState.ts";
 import { conditionLabel, healthCareStatus, scheduledHealthReviews } from "./lifeHealth.ts";
-import { pathBudget } from "./lifePath.ts";
+import { pathBudget, pathOccupation } from "./lifePath.ts";
 import { onMaternityLeave } from "./maternity.ts";
 import { pathAmount } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
 import { activeLodging, budgetRecovery } from "./householdBudget.ts";
+import { cities, inCityBg } from "./cities.ts";
+import { premiumWork } from "./premiumCareers.ts";
+import type { PremiumProduct } from "./premiumModel.ts";
 
-export type GuidanceDestination = "education" | "vacancies" | "workplace" | "hospital" | "journal" | "justice" | "adoption" | "bank";
+export type GuidanceDestination = "education" | "vacancies" | "workplace" | "hospital" | "journal" | "justice" | "adoption" | "bank" | "housing";
 type Guidance = { id: string; title: Text; detail: Text; destination: GuidanceDestination };
 
 export function guidanceAction(destination: GuidanceDestination): Text {
@@ -22,6 +25,7 @@ export function guidanceAction(destination: GuidanceDestination): Text {
     case "adoption": return t("Към осиновяването", "Open adoption");
     case "journal": return t("Към дневника", "Open journal");
     case "bank": return t("Към бюджета", "Open budget options");
+    case "housing": return t("Намери жилище", "Find a home");
   }
 }
 
@@ -105,4 +109,37 @@ export function calendarGuidance(life: GameState) {
     detail: t(`Контролен преглед на ${review.care.due} г.`, `Follow-up at age ${review.care.due}.`),
   });
   return guidance;
+}
+
+export function journalGuidance(life: GameState, owned: readonly PremiumProduct[]): Guidance[] {
+  if (life.finished || inCustody(life) || hasCourtDecision(life) || healthCareStatus(life)?.urgent) return [];
+  const entries = yearGuidance(life);
+  const moved = life.history.some(entry => entry.age === life.age && entry.movedTo === life.city);
+  const { bank, homeLease } = life.lifeSystems;
+  const ownsHere = bank.ownsHome && (bank.homeCity ?? "tryavna") === life.city;
+  if (moved && !homeLease && !ownsHere && !activeLodging(life)) entries.unshift({
+    id: "housing-after-move", destination: "housing", title: t("Жилище след преместването", "A home after the move"),
+    detail: t(`Сравни депозит, наем и покупка ${inCityBg(life.city)}.`,
+      `Compare deposits, rent and buying in ${cities[life.city].name.en}.`),
+  });
+  const work = life.path?.work;
+  if (!onMaternityLeave(life) && (work?.job || premiumWork(life, owned).length)) {
+    const deadline = entries.findIndex(entry => entry.destination === "workplace");
+    const currentWork: Guidance = deadline === -1 ? {
+      id: "current-work", destination: "workplace", title: t("Текуща работа", "Current work"),
+      detail: pathOccupation(life) ?? t("Виж активните си ангажименти.", "See your active work."),
+    } : entries.splice(deadline, 1)[0];
+    entries.unshift(currentWork);
+  } else if (work && !work.job && !work.pension && !onMaternityLeave(life)
+    && (!life.path?.university.student || life.path.university.student.paused)) {
+    const diploma = life.history.some(entry => entry.id.startsWith("school-diploma-") && entry.age >= life.age - 1);
+    if ((moved || diploma) && !entries.some(entry => entry.destination === "vacancies")) entries.push({
+      id: moved ? "work-after-move" : "work-after-school", destination: "vacancies",
+      title: moved ? t("Работа в новия град", "Work in your new city") : t("Какво следва след дипломата?", "What comes after the diploma?"),
+      detail: moved ? t("Виж обявите за новия град и изискванията за всяка позиция.", "See local vacancies and what each role requires.")
+        : t("Разгледай обявите според подготовката си. От „Образование“ можеш да кандидатстваш и за университет.",
+          "Browse jobs that fit your education. You can also apply to university from Education."),
+    });
+  }
+  return entries;
 }

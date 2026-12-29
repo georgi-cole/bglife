@@ -7,11 +7,12 @@ import { assetPurchase, assetValues, canUpgradeAsset, fundIds, funds, isHomePurc
   transferRecipients, type Fund, type OwnedAsset } from "./lifeAssets.ts";
 import { mortgageQuote, mortgageYear } from "./lifeEconomy.ts";
 import { pathBudget } from "./lifePath.ts";
+import { pathAmount } from "./pathActions.ts";
 import { maternityPay } from "./maternity.ts";
 import { personName } from "./peopleIdentity.ts";
 import { moduleText } from "./content/modules.ts";
 import { activeLodging, budgetActivities } from "./householdBudget.ts";
-import { homeLeaseEnd, homeLeaseIds, homeLeaseOffers, homeLeaseQuote, type HomeLeaseOffer } from "./homeLease.ts";
+import { homeLeaseEnd, homeLeaseIds, homeLeaseOffers, homeLeaseQuote, isHomeLeaseStart, type HomeLeaseOffer } from "./homeLease.ts";
 import { investmentHomes } from "./premiumRentals.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
@@ -42,17 +43,17 @@ type AssetPageData = {
 };
 
 const sections = {
-  overview: t("Състояние", "Assets"),
-  finances: t("Финанси", "Finances"),
-  funds: t("Средства", "Funds"),
+  overview: t("Пари и имоти", "Money & property"),
+  finances: t("Вложения и придобивки", "Investments & purchases"),
+  funds: t("Бюджет и банка", "Budget & bank"),
   bank: t("Банка", "Bank"),
   investments: t("Инвестиции", "Investments"),
   acquisitions: t("Придобивки", "Acquisitions"),
-  property: t("Имоти", "Property"),
+  property: t("Жилище и имоти", "Home & property"),
   "real-estate": t("Недвижими имоти", "Real estate"),
   realtor: t("Агенция за имоти", "Real estate agency"),
   other: t("Лични вещи", "Personal items"),
-  spend: t("Харчи кинти", "Go shopping"),
+  spend: t("Пазаруване", "Shopping"),
   "fund-market": t("Инвестиционни фондове", "Investment funds"),
   "rent-home": t("Жилище под наем", "Rent a home"),
   "personal-shops": t("Магазини за лични вещи", "Personal item shops"),
@@ -134,7 +135,8 @@ function assetOwnedPage(id: OwnedAsset): AssetPage {
 export function assetParent(page: AssetPage): AssetPage | undefined {
   switch (page.kind) {
     case "overview": return undefined;
-    case "funds": case "investments": case "acquisitions": return { kind: "finances" };
+    case "funds": return { kind: "overview" };
+    case "investments": case "acquisitions": return { kind: "finances" };
     case "bank": return { kind: "funds" };
     case "fund": return { kind: page.offer ? "fund-market" : "investments" };
     case "real-estate": return { kind: "property" };
@@ -143,7 +145,7 @@ export function assetParent(page: AssetPage): AssetPage | undefined {
     case "personal-shops": return { kind: "other" };
     case "realtor": case "shop": case "fund-market": return { kind: "spend" };
     case "house-offer": return { kind: "realtor" };
-    case "collection": return { kind: page.shop === "vehicles" ? "property" : "other" };
+    case "collection": return { kind: page.shop === "vehicles" ? "overview" : "other" };
     case "good": return { kind: page.offer ? "shop" : "collection", shop: goods[page.good].shop };
     case "recipients": return assetOwnedPage(page.item);
     default: return { kind: "overview" };
@@ -152,6 +154,11 @@ export function assetParent(page: AssetPage): AssetPage | undefined {
 
 export function acquiredHome(entry: Memory): boolean {
   return isHomePurchase(entry.id);
+}
+
+export function housingFromReceipt(life: GameState, entry: Memory): AssetPage | undefined {
+  if (life.lifeSystems.homeLease && isHomeLeaseStart(entry.id)) return { kind: "rent-home" };
+  if (life.lifeSystems.bank.ownsHome && acquiredHome(entry)) return { kind: "real-estate" };
 }
 
 export function paidDeposit(entry: Memory): boolean {
@@ -198,15 +205,18 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
   switch (page.kind) {
     case "overview": {
       const vehicles = ownedGoodIds.filter(id => goods[id].shop === "vehicles").length;
-      const property = vehicles + Number(bank.ownsHome) + investments.length;
+      const property = Number(bank.ownsHome) + investments.length;
       const belongings = ownedGoodIds.length - vehicles;
       return { title: sections.overview, rows: [
-        menuRow("finances", "wallet", { hint: t("Средства и вложения", "Funds and investments") }),
-        menuRow("property", "home", { hint: property ? t(property + (property === 1 ? " притежание" : " притежания"), property + (property === 1 ? " asset" : " assets"))
-          : lease ? t("Имаш жилище под наем", "You rent your home") : t("Покупка и наем на жилище", "Buy or rent a home") }),
-        goodsRow("vehicles", true),
+        menuRow("funds", "bank", { hint: t("Доходи, разходи, сметки и заеми", "Income, expenses, accounts and loans") }),
+        menuRow("property", "home", { hint: lease
+          ? t(`${pathAmount(lease.monthly, "bg")} наем на месец · ${cities[lease.city].name.bg}`, `${pathAmount(lease.monthly, "en")} monthly rent · ${cities[lease.city].name.en}`)
+          : property ? t(property === 1 ? "1 имот" : `${property} имота`, property === 1 ? "1 property" : `${property} properties`)
+          : t("Покупка и наем на жилище", "Buy or rent a home") }),
+        goodsRow("vehicles", !vehicles),
         menuRow("other", "bag", { hint: belongings ? t(belongings + (belongings === 1 ? " вещ" : " вещи"), belongings + (belongings === 1 ? " item" : " items"))
           : t("Вещи и магазини", "Belongings and shops") }),
+        menuRow("finances", "trend"),
       ], banner: menuRow("spend", "bag") };
     }
     case "spend":
@@ -214,9 +224,9 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
         ...shopIds.map(shop => goodsRow(shop, true)), menuRow("fund-market", "trend")] };
     case "finances":
       return { title: sections.finances, rows: [
-        menuRow("funds", "wallet"),
         ...(fundIds.some(id => assets.funds[id]) ? [menuRow("investments", "trend", { value: assetValues(s).investments })] : []),
-        ...(bank.ownsHome || ownedGoodIds.length ? [menuRow("acquisitions", "journal")] : []),
+        menuRow("fund-market", "trend"),
+        menuRow("acquisitions", "journal"),
       ] };
     case "funds": {
       const lodging = activeLodging(s);
@@ -280,8 +290,7 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
         })),
         menuRow("rent-home", "home", { label: lease ? t("Твоята квартира", "Your rental home") : t("Наеми жилище", "Rent a home"),
           hint: lease ? homeLeaseOffers[lease.offer].title : cities[s.city].name }),
-        ...(ownedGoodIds.some(id => goods[id].shop === "vehicles") ? [goodsRow("vehicles", false)] : []),
-        menuRow("realtor", "home", { hint: cities[s.city].name }), goodsRow("vehicles", true),
+        menuRow("realtor", "home", { hint: cities[s.city].name }),
       ];
       return { title: sections.property, rows, portfolioLink: t("Имоти и наеми", "Property & Rentals") };
     }

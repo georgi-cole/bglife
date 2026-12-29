@@ -36,16 +36,16 @@ test("the first childhood scene resumes and its choice changes the next year's j
   });
 
   await page.goto("./");
-  await page.getByRole("button", { name: /^New life/i }).tap();
-  await page.getByRole("button", { name: "Random Life", exact: true }).tap();
+  await page.getByTestId("home-random-life").tap();
 
   const advance = page.getByTestId("advance");
   const decision = page.locator('dialog[data-kind="childhood"]');
-  for (let age = 1; age <= 5 && !await decision.isVisible(); age += 1) {
+  for (let age = 1; age <= 3 && !await decision.isVisible(); age += 1) {
     await advance.tap();
     await expect(page.getByTestId("chapter-age")).toHaveText(new RegExp("^" + age + "(?!\\d)"));
   }
   await expect(decision).toBeVisible();
+  await expect(page.getByTestId("chapter-age")).toHaveText(/^3(?!\d)/);
   const heading = await decision.getByRole("heading").innerText();
   const option = decision.locator("button[data-choice]").first();
   const choiceId = await option.getAttribute("data-choice");

@@ -109,12 +109,12 @@ const pregnancyActions = {
   "pregnancy-plan-second": (life: GameState) => planPregnancyStage(life, 1),
 };
 export type PregnancyAction = keyof typeof pregnancyActions;
-type LifeActionRules = { care?: 1; encounter?: 1; rhythm?: 1 };
+type LifeActionRules = { care?: 1; encounter?: 1; rhythm?: 1; marriageSettlement?: 1 };
 export type Command =
   | { age: number; kind: "choice" | "skip-decision"; id: string }
   | ({ age: number; kind: "action"; id: string } & LifeActionRules)
   | { age: number; kind: "path"; id: string; criminalReview?: 1; workEvent?: string; specialEvent?: string }
-  | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; specialEvent?: string | null; contactLives?: ContactRules; childhood?: 1; contentEvent?: ResolvedContentEvent | null; care?: 1; nightLife?: 1; companionCare?: 1; grief?: 1 }
+  | { age: number; kind: "year"; cityEvent?: CityEventRoll | null; workEvent?: string; specialEvent?: string | null; contactLives?: ContactRules; childhood?: 1 | 2; contentEvent?: ResolvedContentEvent | null; care?: 1; nightLife?: 1; companionCare?: 1; grief?: 1 }
   | { age: number; kind: "end" | "maternity-return" | PregnancyAction }
   | { age: number; kind: "succession-estate"; award: SuccessionAward }
   | { age: number; kind: "handoff-savings" }
@@ -688,13 +688,16 @@ function applyLifeActivity(s: GameState, id: string, expectedAge: number, replay
   const rhythm = replaying ? rules.rhythm
     : s.lifespanStart !== null && usesActivityRhythm(id) ? 1 : undefined;
   const repeats = rhythm ? recurringUses(s, id) : 0;
-  const activity = lifeActivityOption(s, definition, replaying, Boolean(rhythm));
+  if (rules.marriageSettlement && !definition.marriageSettlement) return s;
+  const marriageSettlement = definition.marriageSettlement && (!replaying || rules.marriageSettlement === 1) ? 1 : undefined;
+  const legacySettlement = Boolean(definition.marriageSettlement && !marriageSettlement);
+  const activity = lifeActivityOption(s, definition, replaying, Boolean(rhythm), legacySettlement);
   if (activity.blocked) return s;
 
   // Only new encounters can introduce new consequences into a recorded life.
   const encounter = replaying ? rules.encounter
     : isIntimacyAction(id) && s.lifespanStart !== null && familyPlayEnabled(s) ? 1 : undefined;
-  const resolution=definition.resolve?.(s, encounter);
+  const resolution=definition.resolve?.(s, encounter, legacySettlement);
   const label=definition.historyTitle ?? (definition.branch ? {
     bg: definition.branch.label.bg+" · "+definition.label.bg,
     en: definition.branch.label.en+" · "+definition.label.en,
@@ -710,7 +713,8 @@ function applyLifeActivity(s: GameState, id: string, expectedAge: number, replay
     },
   };
   const result = applyOption(s, "action", option, label, undefined,
-    { ...(definition.medicalCare && { care: 1 }), ...(encounter && { encounter }), ...(rhythm && { rhythm }) });
+    { ...(definition.medicalCare && { care: 1 }), ...(encounter && { encounter }), ...(rhythm && { rhythm }),
+      ...(marriageSettlement && { marriageSettlement }) });
   const changedSystems = recurringSystems(s, resolution?.lifeSystems ?? definition.update?.(s) ?? s.lifeSystems,
     definition, repeats);
   const lifeSystems = trackRelationship(s, changedSystems, id);
@@ -849,15 +853,17 @@ function currency(amount: number, locale: keyof typeof formatters): string {
 export function advance(s: GameState, expectedAge = s.age): GameState {
   if (s.lifespanStart !== null && healthCareCase(s)?.severity === "urgent") return s;
   const current = startLifeProgression(s);
+  // Keep the original schedule for lives that had already reached this age before the change.
+  const childhood = s.age < 3 || (s.age <= 6 && s.commands.some(command => command.kind === "year" && command.childhood === 2)) ? 2 : 1;
   const next = advanceYear(current, expectedAge, s.path ? "draw" : undefined, s.path ? "draw" : undefined,
-    s.lifespanStart !== null ? 2 : undefined, { childhood: true, care: s.lifespanStart !== null ? 1 : undefined,
+    s.lifespanStart !== null ? 2 : undefined, { childhood, care: s.lifespanStart !== null ? 1 : undefined,
       contentEvent: s.lifespanStart !== null ? "draw" : undefined, specialEvent: s.path ? "draw" : undefined,
       nightLife: isAwakenedVampire(s.premium?.vampire) ? 1 : undefined,
       companionCare: companionsAtHome(current.lifeSystems.pets).length ? 1 : undefined, grief: s.lifespanStart !== null ? 1 : undefined });
   return next === current ? s : next;
 }
 
-type YearFeatures = { childhood?: boolean; contentEvent?: ResolvedContentEvent | null | "draw"; care?: 1; nightLife?: 1; companionCare?: 1; specialEvent?: string | null; grief?: 1 };
+type YearFeatures = { childhood?: 1 | 2; contentEvent?: ResolvedContentEvent | null | "draw"; care?: 1; nightLife?: 1; companionCare?: 1; specialEvent?: string | null; grief?: 1 };
 
 function advanceYear(s: GameState, expectedAge: number, cityResult: CityEventRoll | null | "draw" | undefined,
   workResult?: string, contactLives?: ContactRules,
@@ -1002,9 +1008,9 @@ function advanceYearCore(s: GameState, expectedAge: number, cityResult: CityEven
   if (!finished) {
     if (!justiceRestriction(next)) {
       next.sceneId = sceneForYear(next);
-      const moment = withChildhood && childhoodMoment(next);
+      const moment = withChildhood && childhoodMoment(next, withChildhood);
       if (moment) {
-        yearCommand.childhood = 1;
+        yearCommand.childhood = withChildhood;
         next.history.push(moment);
       }
     }
@@ -1203,7 +1209,8 @@ export function decodeSave(raw: string): GameState | null {
           && (typeof c.specialEvent !== "string" || !/^[a-z-]{3,40}$/.test(c.specialEvent) || c.specialEvent === "draw")))) return null;
         const contactRules = c.contactLives === 1 || c.contactLives === 2 ? c.contactLives : undefined;
         if ("contactLives" in c && (!contactRules || s.lifespanStart === null)) return null;
-        if ("childhood" in c && c.childhood !== 1) return null;
+        const childhood = c.childhood === 1 || c.childhood === 2 ? c.childhood : undefined;
+        if ("childhood" in c && !childhood) return null;
         let contentResult: ResolvedContentEvent | null | undefined;
         if ("contentEvent" in c) {
           if (s.lifespanStart === null) return null;
@@ -1212,12 +1219,12 @@ export function decodeSave(raw: string): GameState | null {
         }
         // Replay only recorded features so older decisions remain valid.
         next = advanceYear(s, s.age, cityResult, typeof c.workEvent === "string" ? c.workEvent : undefined,
-          contactRules, { childhood: c.childhood === 1, contentEvent: contentResult, care, nightLife: c.nightLife === 1 ? 1 : undefined,
+          contactRules, { childhood, contentEvent: contentResult, care, nightLife: c.nightLife === 1 ? 1 : undefined,
             companionCare: c.companionCare === 1 ? 1 : undefined, grief: c.grief === 1 ? 1 : undefined,
             specialEvent: c.specialEvent === null || typeof c.specialEvent === "string" ? c.specialEvent : undefined });
         const recorded = next.commands.at(-1);
         if (recorded?.kind !== "year" || (contactRules && recorded.contactLives !== contactRules)
-          || (c.childhood === 1 && recorded.childhood !== 1) || recorded.specialEvent !== c.specialEvent || recorded.grief !== c.grief) return null;
+          || recorded.childhood !== childhood || recorded.specialEvent !== c.specialEvent || recorded.grief !== c.grief) return null;
       } else if (c.kind === "justice") {
         if (c.rules !== 1 || typeof c.id !== "string") return null;
         next = doJusticeAction(s, c.id, s.age);
@@ -1248,8 +1255,13 @@ export function decodeSave(raw: string): GameState | null {
         if (typeof c.id !== "string" || c.id.length > 100) return null;
         if (c.kind === "choice") next = choose(s, c.id, s.age);
         else if (c.kind === "skip-decision") next = skipDecision(s, c.id, s.age);
-        else if (c.kind === "action") next = applyAction(s, c.id, s.age, true,
-          { ...(care && { care }), ...(c.encounter === 1 && { encounter: 1 }), ...(c.rhythm === 1 && { rhythm: 1 }) });
+        else if (c.kind === "action") {
+          if ("marriageSettlement" in c && (c.marriageSettlement !== 1 || !/^(?:family|people\.[^.]+)\.divorce(?:-mutually)?$/.test(c.id))) return null;
+          next = applyAction(s, c.id, s.age, true, {
+            ...(care && { care }), ...(c.encounter === 1 && { encounter: 1 }), ...(c.rhythm === 1 && { rhythm: 1 }),
+            ...(c.marriageSettlement === 1 && { marriageSettlement: 1 }),
+          });
+        }
         else if (c.kind === "path") {
           if ("criminalReview" in c && (c.criminalReview !== 1 || !/^public-office\.(bribe|procurement)\.accept$/.test(c.id))) return null;
           if ("workEvent" in c && (typeof c.workEvent !== "string" || !/^[a-z-]{3,40}$/.test(c.workEvent)

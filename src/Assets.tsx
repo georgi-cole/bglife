@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { acquiredHome, assetPageData, assetParent, paidDeposit, type AssetPage, type AssetRow } from "./assetMenu.ts";
+import { acquiredHome, assetPageData, assetParent, housingFromReceipt, paidDeposit, type AssetPage, type AssetRow } from "./assetMenu.ts";
 import type { GameState, LifeActivityOption, Memory } from "./engine.ts";
 import { JournalFinances } from "./LifeTimeline.tsx";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
@@ -82,10 +82,10 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
     receiptStatus.current?.focus({ preventScroll: true });
   }, [receipt]);
 
-  function open(next: AssetPage) {
+  function open(next: AssetPage, replace = false) {
     setSelected(null);
     setReceipt(null);
-    setTrail(current => [...current, next]);
+    setTrail(current => [...(replace ? current.slice(0, -1) : current), next]);
   }
 
   function back() {
@@ -102,6 +102,8 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
     setReceipt(entry);
   }
 
+  const housing = receipt && housingFromReceipt(life, receipt);
+
   return <section className="assets-screen" aria-labelledby="assets-heading">
     <header className="assets-heading">
       <MenuTitle back={Boolean(parent)} onClose={back}
@@ -110,7 +112,13 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
       </MenuTitle>
     </header>
     {receipt && <div className="asset-receipt">
-      <div role="status" tabIndex={-1} ref={receiptStatus}><strong>{receipt.title[l]}</strong><p>{receipt.text[l]}</p></div>
+      <div role="status" tabIndex={-1} ref={receiptStatus}><strong>{receipt.title[l]}</strong><p>{receipt.text[l]}</p>
+        {receipt.cashDelta !== 0 && <p>{t("Промяна в наличността", "Balance change")} · {signed(receipt.cashDelta, l)}</p>}
+      </div>
+      {housing && <button type="button" className="secondary-button" data-testid="receipt-open-home"
+        onClick={() => page.kind === "lease-offer" ? back() : open(housing, true)}>
+        {t("Към жилището", "View home")}<Icon name="next" size={14}/>
+      </button>}
       <button type="button" className="secondary-button" onClick={() => onJournal(receipt)}>
         {t("Към дневника", "View in journal")}<Icon name="next" size={14}/>
       </button>

@@ -59,7 +59,7 @@ test("a childhood birthday records both feature fields without opening a remote 
   installContentPacks([pack({ minAge: opening.age })]);
   const next = advance(previous);
   const command = next.commands.at(-1);
-  assert.equal(command.childhood, 1);
+  assert.equal(command.childhood, 2);
   assert.ok(Object.hasOwn(command, "contentEvent"));
   assert.equal(command.contentEvent, null);
   assert.ok(drawContentEvent(next, true), "the remote event is age/context eligible");
@@ -100,7 +100,7 @@ test("childhood choices and follow-ups replay with saved remote choices after wi
   const remote = getRemoteOpportunity(life);
   assert.ok(remote);
   assert.ok(life.history.some(entry => entry.id.startsWith("childhood-followup.")));
-  assert.ok(life.commands.some(command => command.childhood === 1));
+  assert.ok(life.commands.some(command => command.childhood === 2));
   assert.ok(life.commands.some(command => command.contentEvent?.eventId === "shared-book"));
   const saved = encodeSave(life);
 

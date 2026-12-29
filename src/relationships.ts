@@ -49,7 +49,7 @@ export function trackRelationship(s: GameState, systems: LifeSystems, action: st
   return relationship === family.relationship ? systems : { ...systems, family: { ...family, relationship } };
 }
 
-export function endRelationship(s: GameState, friendly = false): LifeSystems {
+export function endRelationship(s: GameState, friendly = false, legacySettlement = true): LifeSystems {
   const { family, legacy } = s.lifeSystems;
   const { partner } = family;
   if (!partner) return s.lifeSystems;
@@ -62,7 +62,7 @@ export function endRelationship(s: GameState, friendly = false): LifeSystems {
     legacy: legacy.heirs.includes("partner")
       ? { heirs: legacy.heirs.filter(heir => heir !== "partner"), prepared: false }
       : legacy,
-  }, partner, friendly);
+  }, partner, friendly, legacySettlement);
 }
 
 type RelationshipChange = Pick<LifeActivityDefinition, "id" | "label" | "result" | "stats" | "update"> & {
@@ -113,8 +113,9 @@ export function relationshipChangeActivities(contact?: ContactId): LifeActivityD
   const prefix = contact ? "people." + contact : "family";
   return relationshipChanges.map(({ id, stages, mutual, ...change }) => ({
     ...change, id: prefix + "." + id, category: "family", contact, minAge: 18, confirm: true,
-    ...(id !== "call-off-engagement" && { resolve: (s: GameState) => ({
-      result: separationOutcome(s, change.result), lifeSystems: endRelationship(s, mutual),
+    ...(id.startsWith("divorce") && { marriageSettlement: true as const }),
+    ...(id !== "call-off-engagement" && { resolve: (s: GameState, _encounter?: 1, legacySettlement = false) => ({
+      result: separationOutcome(s, change.result, false, legacySettlement), lifeSystems: endRelationship(s, mutual, legacySettlement),
     }), walletDelta: divorcePayout, description: (s: GameState) => separationOutcome(s, change.description, true) }),
     ...(mutual && { requires: (s: GameState) => s.lifeSystems.family.bond < 62 || s.lifeSystems.familyDrama?.issue?.kind.endsWith("affair")
       ? t("За приятелска раздяла трябва и двамата да сте готови да се разберете.", "An amicable split needs enough trust to reach an agreement together.") : null }),

@@ -6,13 +6,17 @@ appId: ${APP_ID}
     id: open-more
 - assertVisible:
     id: life-directory
-- assertVisible:
-    id: open-aesthetics
-    below:
-      id: more-wardrobe
 - assertNotVisible:
     id: open-agenda
 - takeScreenshot: smoke-results/more-design
+- scrollUntilVisible:
+    element:
+      id: more-wardrobe
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      id: open-aesthetics
+    direction: DOWN
 - scrollUntilVisible:
     element:
       id: life-go-home

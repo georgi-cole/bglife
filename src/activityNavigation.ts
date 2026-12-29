@@ -1,7 +1,45 @@
 import { companionDetail } from "./companions.ts";
-import type { GameState, Text } from "./engine.ts";
+import type { GameState, Memory, Text } from "./engine.ts";
 import type { LifeActivityCategory, LifeActivityOption, Platform } from "./lifeActivities.ts";
 import { socialPlatformName } from "./lifeSocial.ts";
+
+export const lifeNavigationCopy = {
+  school: { bg: "Училище", en: "Education" },
+  career: { bg: "Кариера", en: "Career" },
+  people: { bg: "Хора", en: "People" },
+  money: { bg: "Пари", en: "Money" },
+  activities: { bg: "Дейности", en: "Activities" },
+  backToActivities: { bg: "Назад към дейностите", en: "Back to activities" },
+  dating: { bg: "Запознанства", en: "Dating" },
+  family: { bg: "Любов и семейство", en: "Love and family" },
+  legacy: { bg: "Наследство", en: "Legacy" },
+  justice: { bg: "Правосъдие", en: "Justice" },
+} as const;
+
+export const activitySections = [
+  { title: { bg: "Здраве и грижа", en: "Health and care" }, categories: ["hospital", "gym", "pets"] },
+  { title: { bg: "Град и свободно време", en: "City and leisure" }, categories: ["fun", "night-out", "holidays", "social", "aesthetics"] },
+] as const;
+
+export const activityCategoryCopy = {
+  hospital: { bg: "Болница", en: "Hospital" },
+  gym: { bg: "Спорт", en: "Sports" },
+  pets: { bg: "Домашни любимци", en: "Pets" },
+  fun: { bg: "Забавления", en: "Leisure" },
+  "night-out": { bg: "Нощен живот", en: "Nightlife" },
+  holidays: { bg: "Почивки", en: "Holidays" },
+  social: { bg: "Социални мрежи", en: "Social media" },
+  aesthetics: { bg: "Визия и грижа", en: "Appearance and care" },
+} as const;
+
+export function datingProfiles(options: readonly LifeActivityOption[]) {
+  return options.filter(option => option.branch?.id === "dating-app");
+}
+
+export function introducedPartner(life: GameState, entry: Memory) {
+  const { partner } = life.lifeSystems.family;
+  return partner && entry.id === "family.meet.profile." + partner ? partner : undefined;
+}
 
 export type ActivityDirectoryDetail = { kind: "platform"; id: Platform } | { kind: "pet"; id: number };
 type DirectoryEntry = { target: ActivityDirectoryDetail; title: Text; subtitle: Text };

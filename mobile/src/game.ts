@@ -27,6 +27,7 @@ export type Screens = {
   Person: { id: PeopleId };
   FamilyTree: { archive?: number } | undefined;
   More: undefined;
+  Places: undefined;
   Activities: { category: ActivityCategory; detail?: ActivityDirectoryDetail };
   Occupation: { section: "career" | "work"; panel?: "education" | "vacancies" | "special"; track?: PremiumCareerId; action?: string };
   Album: undefined;

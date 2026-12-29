@@ -20,7 +20,7 @@ export function lifeRecap(life: GameState) {
     ?? history.find(entry => entry.id.startsWith("work-year-") || entry.id.startsWith("special.actor.sign.") || entry.id.startsWith("special.athlete.sign."))
     ?? history.find(entry => entry.startedCareer || entry.id.startsWith("work.accept."));
   const personal = history.find(entry => personalMilestone.test(entry.id));
-  const turningPoint = branch ?? history.find(entry => entry.movedTo || (entry.id.includes(".guest-") && entry.kind === "action"))
+  const turningPoint = branch ?? history.find(entry => entry.movedTo || entry.id.startsWith("asset.lease.start.") || (entry.id.includes(".guest-") && entry.kind === "action"))
     ?? history.find(entry => entry.decision && entry.kind !== "end" && entry !== career);
   const chosen = Array.from(new Set([turningPoint, career, personal].filter((entry): entry is Memory => Boolean(entry))));
   if (chosen.length < 2) {
@@ -58,6 +58,21 @@ export function nextLifeAmbition(life: GameState): { title: Text; detail: Text }
     title: t("От тренировка до първи мач", "Go from training to a first match"),
     detail: t("Отвори „Спорт“ в специалните кариери. Избери дисциплина и се подготви за клубна проба.",
       "Open Sport in special careers. Pick a discipline and train for your first club tryout."),
+  };
+  if (life.birthCity === "tryavna" && !life.history.some(entry => entry.id === "childhood.workshop-offcuts.pattern")) return {
+    title: t("Пътят от работилницата", "A path from the workshop"),
+    detail: t("Започни в Трявна. Ако попаднеш в работилницата до реката, помоли майстора да ти покаже шарката на дървото. По-късно потърси местен занаят или техническа специалност.",
+      "Start in Tryavna. If you visit the workshop by the river, ask the maker about the wood grain. Later, look for a local craft or a technical course."),
+  };
+  if (life.birthCity === "varna" && !life.history.some(entry => entry.id.startsWith("night-out."))) return {
+    title: t("Нов човек край морето", "Someone new by the sea"),
+    detail: t("Започни във Варна и след 18 г. излез на местно събитие или в заведение. Виж какво става с познанството през следващите години.",
+      "Start in Varna and go to a local event or venue after 18. See how the new acquaintance develops over the next few years."),
+  };
+  if (!life.history.some(entry => entry.id.startsWith("asset.lease.start."))) return {
+    title: t("Първи самостоятелен дом", "Your first place"),
+    detail: t("Избери друг град за първата работа. След преместването сравни наема и депозита в „Пари“ и провери годишния бюджет.",
+      "Choose another city for your first job. After moving, compare rent and deposits in Money and check the yearly budget."),
   };
   return {
     title: t("От първа работа до своя задача", "Go from a first job to your own assignment"),

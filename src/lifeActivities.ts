@@ -90,7 +90,7 @@ export type LifeActivityDefinition = {
   result: Text;
   historyTitle?: Text;
   cost?: number;
-  walletDelta?: (s: GameState) => number;
+  walletDelta?: (s: GameState, legacySettlement?: boolean) => number;
   stats?: StatDelta;
   minAge?: number;
   city?: City;
@@ -110,7 +110,8 @@ export type LifeActivityDefinition = {
   exclusive?: string;
   repeatable?: boolean;
   replayOnly?: true;
-  resolve?: (s: GameState, encounter?: 1) => ActivityResolution;
+  marriageSettlement?: true;
+  resolve?: (s: GameState, encounter?: 1, legacySettlement?: boolean) => ActivityResolution;
 };
 
 export type LifeActivityOption = Pick<LifeActivityDefinition, "id" | "category" | "label" | "minAge" | "branch" | "confirm" | "datingProfile"> & {
@@ -213,8 +214,9 @@ function blocked(s: GameState, definition: LifeActivityDefinition, cashDelta: nu
   return null;
 }
 
-export function lifeActivityOption(s: GameState, definition: LifeActivityDefinition, replaying = false, modern = !replaying): LifeActivityOption {
-  const cashDelta = definition.walletDelta?.(s) ?? (definition.cost ? -definition.cost : 0);
+export function lifeActivityOption(s: GameState, definition: LifeActivityDefinition, replaying = false, modern = !replaying,
+  legacySettlement = false): LifeActivityOption {
+  const cashDelta = definition.walletDelta?.(s, legacySettlement) ?? (definition.cost ? -definition.cost : 0);
   const platform = definition.category === "social" ? platformNames[definition.id.split(".")[1] as Platform] : undefined;
   const moduleId = "actions-" + definition.category;
   const contentKey = definition.medicalCare ? `care.${definition.id}` : definition.id;

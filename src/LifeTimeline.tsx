@@ -148,11 +148,12 @@ export function LifeTimeline({ s, l, children, currentNotice, visibleNotices, on
   const wedding = weddingDecision(s);
   const childhood = childhoodDecision(s);
   const family = familyDecision(s);
+  const pending = new Set([opportunity?.id, wedding?.id, childhood?.id, family?.id].filter((id): id is string => Boolean(id)));
   return <section className="life-timeline" aria-labelledby="timeline-heading">
     <h1 id="timeline-heading" className="timeline-heading"><Icon name="journal" size={16}/>{copy(l, "Дневник", "Journal")}</h1>
     {groupLifeYears(s).map(({ age, events: memories }) => {
       const latest = age === s.age;
-      const { entries: events, featured, routine } = presentJournalYear(memories.filter(entry => !visibleNotices?.has(entry.id)));
+      const { entries: events, featured, routine } = presentJournalYear(memories.filter(entry => !visibleNotices?.has(entry.id)), latest ? pending : undefined);
       const bulletins = nationalBulletins(s.seed, age, latest && !s.finished);
       const lastById = new Map(events.map(event => [event.id, event]));
       return <section className={"life-year" + (latest ? " life-year-latest" : "")} key={age} data-life-year={age} aria-labelledby={"life-year-" + age}>

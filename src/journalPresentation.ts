@@ -12,7 +12,7 @@ export function journalSceneHeading(entry: Memory, featured: boolean) {
   }
 }
 
-export function presentJournalYear(yearEntries: readonly Memory[]) {
+export function presentJournalYear(yearEntries: readonly Memory[], pending?: ReadonlySet<string>) {
   const entries: Memory[] = [];
   const routine: Memory[] = [];
   let featured: Memory | undefined;
@@ -24,7 +24,8 @@ export function presentJournalYear(yearEntries: readonly Memory[]) {
       continue;
     }
     entries.push(entry);
-    const rank = entry.kind === "end" || priorityEvents.test(entry.id) ? 5
+    const rank = pending?.has(entry.id) && entry.kind === "event" ? 6
+      : entry.kind === "end" || priorityEvents.test(entry.id) ? 5
       : entry.kind === "choice" || entry.decision || entry.cityEvent?.id.startsWith("guest-") ? 4
       : isJournalMilestone(entry) ? 3
       : entry.cityEvent || entry.kind === "action" || entry.id.startsWith("childhood") ? 2 : 1;
