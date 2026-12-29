@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 78c0c46e6fd9888a44fcb0fddbe81c3d9177c001
+          ref: 69cd8347a91b1bb4aa6336eddab7b7b34b1f7b2a
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -43,7 +43,7 @@ jobs:
           cache-dependency-path: mobile/package-lock.json
       - name: Verify the release source
         run: |
-          test "$(git rev-parse HEAD)" = 78c0c46e6fd9888a44fcb0fddbe81c3d9177c001
+          test "$(git rev-parse HEAD)" = 69cd8347a91b1bb4aa6336eddab7b7b34b1f7b2a
           git show --no-patch --format='%H %s' HEAD
       - run: npm ci
       - run: npm run typecheck
@@ -259,7 +259,7 @@ jobs:
                 } catch {
                   console.log('The release key cannot list internal groups. The build is in internal testing.');
                 }
-                appendFileSync(env.GITHUB_STEP_SUMMARY, 'Build ' + env.IOS_BUILD_NUMBER + ' from 78c0c46 is available in internal TestFlight.\n');
+                appendFileSync(env.GITHUB_STEP_SUMMARY, 'Build ' + env.IOS_BUILD_NUMBER + ' from 69cd834 is available in internal TestFlight.\n');
                 process.exit(0);
               }
               if (internal === 'READY_FOR_BETA_TESTING' && !checkedGroups) {
