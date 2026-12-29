@@ -21,17 +21,15 @@ function firstChildhoodChoice(child) {
   return child;
 }
 
-test("a childhood choice appears once by the fifth birthday and survives a restart", () => {
-  const openingAges = new Set();
+test("the third birthday opens a varied childhood choice that survives restart", () => {
   const openingTitles = new Set();
   for (let seed = 0; seed < 40; seed += 1) {
     const child = firstChildhoodChoice(newborn(seed, seed % 2 === 0 ? "tryavna" : "sofia"));
     if (child.finished) continue;
     const prompt = childhoodDecision(child);
     assert.ok(prompt, "childhood decision for seed " + seed);
-    assert.ok(child.age >= 3 && child.age <= 5, "opening age " + child.age);
+    assert.equal(child.age, 3);
     assert.equal(journalPrompt(child).decision?.key, prompt.key);
-    openingAges.add(child.age);
     openingTitles.add(prompt.title.en);
 
     const restored = decodeSave(encodeSave(child));
@@ -51,8 +49,10 @@ test("a childhood choice appears once by the fifth birthday and survives a resta
     if (!year.finished) assert.ok(year.history.some(entry => entry.age === year.age && entry.id.startsWith("childhood-followup.")));
     assert.deepEqual(decodeSave(encodeSave(year)), year);
   }
-  assert.equal(openingAges.size, 3);
-  assert.equal(openingTitles.size, 3);
+  assert.ok(openingTitles.size >= 4);
+  assert.equal(childhoodDecision(firstChildhoodChoice(newborn(0, "tryavna"))).id, "childhood.workshop-offcuts");
+  assert.equal(childhoodDecision(firstChildhoodChoice(newborn(0, "sofia"))).id, "childhood.courtyard-chalk");
+  assert.equal(childhoodDecision(firstChildhoodChoice(newborn(0, "varna"))).id, "childhood.shells-by-the-sea");
 });
 
 test("dismissing a childhood scene persists, and old annual transcripts replay their original years", () => {
@@ -72,6 +72,11 @@ test("dismissing a childhood scene persists, and old annual transcripts replay t
   assert.equal(migrated.age, child.age);
   assert.equal(journalPrompt(migrated).decision, null);
   assert.ok(migrated.history.every(entry => !entry.id.startsWith("childhood.")));
+  const laterOpening = firstChildhoodChoice(migrated);
+  assert.equal(laterOpening.age, 5);
+  assert.equal(childhoodDecision(laterOpening).id, "childhood.puppet-show");
+  assert.equal(laterOpening.commands.at(-1).childhood, 1);
+  assert.deepEqual(decodeSave(encodeSave(laterOpening)), laterOpening);
 
   old.commands[0].childhood = 1;
   assert.equal(decodeSave(JSON.stringify(old)), null, "an impossible opening is rejected");

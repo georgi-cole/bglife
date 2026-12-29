@@ -3,7 +3,7 @@ import { limit, pathRoll } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
 import { hasLivingChildren, isKnownPerson, personAge, personName, personRelationship, storyPeople, type PeopleId } from "./peopleIdentity.ts";
 import { politicalCommitteeHelp, politicalContacts, politicalExpertise, politicalPreparation, type CircleAction } from "./politicalConnections.ts";
-import { politicalEmploymentBlock, politicalMediaSummary, politicalReputationEffect } from "./politicalOffice.ts";
+import { politicalEmploymentBlock, politicalMediaSummary, politicalOfficeUpdate, politicalReputationEffect } from "./politicalOffice.ts";
 import { candidacyBlock, chamberVote, civicEligibility, groupQualifies, partyQualifies, politicalRulebook, presidentialFirstRound, type CivicRecord, type PoliticalBallot } from "./premiumPoliticsRules.ts";
 import type { OfficeSettlement, PremiumAction, PremiumAgendaEvent, PremiumRules, PremiumUpdate, PremiumView, PremiumYear } from "./premiumModel.ts";
 
@@ -1272,6 +1272,13 @@ export function politicsView(life: GameState, saved?: PoliticsState, rules: Prem
   if (state.mandate) facts.push(label(t(state.executive ? "Прекъснат мандат · " : "Избран мандат · ",
     state.executive ? "Suspended mandate · " : "Elected office · "), officeTitles[state.mandate.role]));
   if (state.executive) facts.push(label(t("Назначение · ", "Appointment · "), officeTitles[state.executive.role]));
+  const office = state.executive ?? state.mandate;
+  if (office) {
+    const priority = state.executive ? state.portfolio : state.agenda;
+    if (priority) facts.push(label(t("Приоритет на мандата · ", "Term priority · "), issueTitles[priority]));
+    const update = politicalOfficeUpdate(life, office.from);
+    if (update) facts.push(t(`${update.label.bg} · ${update.value.bg}`, `${update.label.en} · ${update.value.en}`));
+  }
   if (state.assemblyRole) facts.push(assemblyTitles[state.assemblyRole]);
   if (state.parliament && state.mandate?.role === "deputy") {
     const seats = state.parliament.seats;
@@ -1295,8 +1302,7 @@ export function politicsView(life: GameState, saved?: PoliticsState, rules: Prem
     if (state.civic?.privateAbroadSince !== undefined) facts.push(t("Адрес за изборите · частно пребиваване в чужбина",
       "Electoral address · private residence abroad"));
   }
-  if (state.mandate || state.executive) facts.push(t("Край на срока на " + (state.executive ?? state.mandate)?.until + " г.",
-    "Term ends at age " + (state.executive ?? state.mandate)?.until + "."));
+  if (office) facts.push(t("Край на срока на " + office.until + " г.", "Term ends at age " + office.until + "."));
   return { facts, actions: options(life, state).map(({ run: _, ...action }) => action) };
 }
 

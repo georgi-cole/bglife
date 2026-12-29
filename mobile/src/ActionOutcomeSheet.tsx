@@ -16,8 +16,9 @@ function signed(delta: number) {
   return delta > 0 ? "+" + delta : "−" + Math.abs(delta);
 }
 
-export function OutcomeDetails({ entry, language, note, onClose, tone = "jade" }: {
+export function OutcomeDetails({ entry, language, note, onClose, tone = "jade", next }: {
   entry?: Memory; language: Language; note: string; onClose: () => void; tone?: SheetTone;
+  next?: { label: string; open: () => void };
 }) {
   const impact = entry?.workImpact;
   const t = (bg: string, en: string) => translation(language, bg, en);
@@ -47,6 +48,7 @@ export function OutcomeDetails({ entry, language, note, onClose, tone = "jade" }
         <Text style={[styles.value, { color: positive ? "#B7E2C2" : "#FFC1AB" }]}>{value}</Text>
       </View>)}
     </View>}
+    {next && <SheetOption tone={tone} label={next.label} icon="people" testID="outcome-open-profile" onPress={next.open} />}
     <SheetOption tone={tone} label={t("Продължи", "Continue")} primary icon="check" testID="dismiss-outcome" onPress={onClose} />
   </>;
 }

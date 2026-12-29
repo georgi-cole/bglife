@@ -1,7 +1,8 @@
 import React, {useState} from "react";
 import {art} from "../scripts/art";
 import {placeProfiles} from "./story.ts";
-import {hasStartedLife,moveBlocker,movingCost,type City,type GameState} from "./engine.ts";
+import {hasStartedLife,type City,type GameState} from "./engine.ts";
+import {relocationPreview} from "./relocationPreview.ts";
 import {cities,cityArt} from "./cities.ts";
 import {CityPicker} from "./CityPicker.tsx";
 import {cityCulture,voices} from "./cityCulture.ts";
@@ -23,6 +24,7 @@ export function Places({s,l,onHolidays,onMove,onVampire,onNightAction,focusJobs,
   onNightAction?: (id: string) => void; focusJobs?: boolean;
 }) {
   const [selected, setSelected] = useState(s.city);
+  const [reviewMove, setReviewMove] = useState(false);
   const profile = cities[selected];
   const artId = cityArt(selected);
   const place = artId && placeProfiles[artId];
@@ -34,17 +36,17 @@ export function Places({s,l,onHolidays,onMove,onVampire,onNightAction,focusJobs,
   const populationYear = cityLifeSources.population.date.slice(0, 4);
   const atHome = s.city === selected;
   const night = atHome && onNightAction ? nightStatus(s) : null;
-  const blocked = moveBlocker(s, selected);
+  const move = relocationPreview(s, selected);
   const t = (bg: string, en: string) => copy(l, bg, en);
   return <>
-    <header className="page-head"><MenuTitle {...menu}><h1>{t("Места", "Places")}</h1></MenuTitle></header>
+    <header className="page-head"><MenuTitle {...menu}><h1>{t("Град и преместване", "City & moving")}</h1></MenuTitle></header>
     {onVampire && <button type="button" className="secondary-button career-route-link" onClick={onVampire}>
       <Icon name="eye" size={18}/>{l === "bg" ? "След полунощ" : "After Midnight"}<Icon name="next" size={14}/>
     </button>}
     <div className="places-controls">
       <div className="city-field">
         <label htmlFor="places-city">{t("Град", "City")}</label>
-        <CityPicker id="places-city" city={selected} language={l} onChange={setSelected}/>
+        <CityPicker id="places-city" city={selected} language={l} onChange={city => { setSelected(city); setReviewMove(false); }}/>
       </div>
       <button className="secondary-button" onClick={onHolidays}><Icon name="places" size={17}/>{t("Почивки", "Holidays")}</button>
     </div>
@@ -57,11 +59,18 @@ export function Places({s,l,onHolidays,onMove,onVampire,onNightAction,focusJobs,
           : <p>{profile.landmark[l]}</p>}
         {s.lifeSystems.bank.ownsHome && selected === (s.lifeSystems.bank.homeCity ?? "tryavna") && <p className="relation-evidence"><Icon name="home" size={16}/>{t("Притежаваш жилище тук", "You own a home here")}</p>}
         {!atHome && !s.finished && <div className="place-move">
-          {s.age < 18 ? <p>{blocked?.[l]}</p> : <>
-            <button className="primary-button" type="button" disabled={!!blocked} onClick={() => onMove(selected)}>
-              {t("Премести се", "Move here")}{movingCost(s) > 0 && " · " + money(movingCost(s), l)}<Icon name="right" size={17}/>
+          {s.age < 18 ? <p>{move.blocked?.[l]}</p> : <>
+            <button className="primary-button" type="button" aria-expanded={reviewMove}
+              onClick={() => setReviewMove(!reviewMove)} data-testid="review-move">
+              {t("Планирай преместване", "Plan a move")} · {money(move.cost, l)}<Icon name="right" size={17}/>
             </button>
-            {blocked && <p>{blocked[l]}</p>}
+            {move.blocked && <p>{move.blocked[l]}</p>}
+            {reviewMove && <div className="move-preview" data-testid="move-preview">
+              <ul>{move.notes.map(note => <li key={note.en}>{note[l]}</li>)}</ul>
+              {!move.blocked && <button type="button" className="primary-button" onClick={() => onMove(selected)} data-testid="confirm-move">
+                {t("Потвърди преместването", "Confirm move")}<Icon name="right" size={17}/>
+              </button>}
+            </div>}
           </>}
         </div>}
       </div>

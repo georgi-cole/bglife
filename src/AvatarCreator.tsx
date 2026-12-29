@@ -4,9 +4,8 @@ import { AvatarPortrait } from "./AvatarPortrait.tsx";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import { CityPicker } from "./CityPicker.tsx";
 import { cities, type City } from "./cities.ts";
-import { automaticAppearance, dispositions, generatedName, HEIR_CASH, randomBirthplaceLabel, talents, validName,
+import { automaticAppearance, dispositions, generatedName, HEIR_CASH, randomBirthplaceLabel, randomLifeDraft, randomLifeIdentity, sampleLifeSeed, talents, validName,
   type Disposition, type NewLifeDraft, type Talent } from "./lifeProfile.ts";
-import { lifeDraw } from "./mortality.ts";
 import type { Language } from "./session.ts";
 import { Icon, MenuTitle, copy, money, type IconName } from "./ui.tsx";
 import "./avatar.css";
@@ -14,20 +13,9 @@ import "./newLife.css";
 
 type Props = { l: Language; vip: boolean; onVip: () => void; onClose: () => void; nightAvailable?: boolean; onStart: (draft: NewLifeDraft, nightInheritance?: boolean) => void };
 type Editor = "appearance" | "disposition" | "talent";
-const sampleSeed = () => globalThis.crypto?.getRandomValues(new Uint32Array(1))[0] ?? Date.now() >>> 0;
-
-function randomDraft() {
-  const seed = sampleSeed();
-  const fields = Object.keys(talents) as Talent[];
-  const presentation: AvatarPresentation = lifeDraw(seed,0,0x531ba287) < .5 ? "female" : "male";
-  return {
-    seed, presentation,
-    talent: fields[Math.floor(lifeDraw(seed,0,0x641e8d01) * fields.length)],
-  };
-}
 
 export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable }: Props) {
-  const [seed, setSeed] = useState(sampleSeed);
+  const [seed, setSeed] = useState(sampleLifeSeed);
   const [presentation, setPresentation] = useState<AvatarPresentation>("female");
   const [customName, setCustomName] = useState<string | null>(null);
   const [birthCity, setBirthCity] = useState<City | null>(null);
@@ -74,7 +62,7 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
     setPreviewTraits(current => ({ ...(current ?? traits), ...patch }));
   }
   function reroll() {
-    const next = randomDraft();
+    const next = randomLifeIdentity();
     setSeed(next.seed);
     setPresentation(next.presentation);
     setTalent(next.talent);
@@ -86,10 +74,7 @@ export function AvatarCreator({ l, vip, onVip, onClose, onStart, nightAvailable 
     setNightInheritance(false);
   }
   function startRandom() {
-    const next = randomDraft();
-    onStart({ seed: next.seed, city: birthCity, presentation: next.presentation,
-      avatar: automaticAppearance(next.presentation, next.seed),
-      profile: { name: generatedName(next.seed, next.presentation), talent: next.talent, vip, wealthy: false, disposition: null } });
+    onStart(randomLifeDraft(birthCity, vip));
   }
   function toggleVip() {
     if (vip) {

@@ -5,7 +5,7 @@ import { limit, pathRoll, type PathEvent } from "./pathActions.ts";
 import { pathCities, pathText as t } from "./pathCatalog.ts";
 import { netMonthly, policy } from "./pathPolicy.ts";
 import { politicalContacts, politicalExpertise, politicalListBacking, politicalPreparation, type CircleAction } from "./politicalConnections.ts";
-import { politicalEmploymentBlock, politicalMediaSummary, politicalReputationEffect } from "./politicalOffice.ts";
+import { politicalEmploymentBlock, politicalMediaSummary, politicalOfficeUpdate, politicalReputationEffect } from "./politicalOffice.ts";
 import { agendas, officeEmployer, offices } from "./specialCareerCatalog.ts";
 import {
   action, change, currentRole, endsContract, euros, fundsRequired, needsFreeContract, range, signContract,
@@ -240,6 +240,7 @@ export function politicsView(ctx: SpecialContext): SpecialView {
   const work: SpecialCard[] = [];
   if (job) {
     const { office, agenda } = job.special;
+    const update = politicalOfficeUpdate(life, job.startedAt);
     const dutiesHere = duties[office].map(duty => action("politics", "work." + duty.id, duty.label,
       () => change(ctx, { politics: { ...politics, approval: range(politics.approval + duty.effect), standing: range(politics.standing + 2) } },
         duty.note, {}, { ...ctx.path.work, worked: true, job: { ...job, performance: range(job.performance + duty.effect) } })));
@@ -262,12 +263,15 @@ export function politicsView(ctx: SpecialContext): SpecialView {
         "Requires one year in parliament, 58% support and 70% approval.") : undefined));
     }
     work.push({ id: "office", title: offices[office].title, detail: officeEmployer(office, job.city),
-      facts: [{ label: t("Приоритет", "Priority"), value: agendas[agenda] },
-        { label: t("До края на мандата", "Months to term end"), value: job.monthsLeft ?? 12 },
-        { label: t("Нетно на месец", "Net per month"), value: netMonthly(job.gross), money: true }],
+      facts: [{ label: t("Приоритет на мандата", "Term priority"), value: agendas[agenda] },
+        { label: t("Месеци до края на мандата", "Months to term end"), value: job.monthsLeft ?? 12 },
+        { label: t("Нетно на месец", "Net per month"), value: netMonthly(job.gross), money: true },
+        { label: t("Отчети за напредъка общо", "Progress reports to date"), value: politics.delivered },
+        ...(media ? [{ label: t("Медийно внимание", "Media coverage"), value: media }] : []),
+        ...(update ? [update] : [])],
       meters: [{ label: approval, value: politics.approval }, { label: integrity, value: politics.integrity }],
       actions: dutiesHere,
-    }, ...(coverage ? [coverage] : []), ...politicalCircleCards(ctx, true), { id: "mandate-exit", title: t("Мандат", "Mandate"), fold: true,
+    }, ...politicalCircleCards(ctx, true), { id: "mandate-exit", title: t("Мандат", "Mandate"), fold: true,
       actions: [action("politics", "work.resign", t("Подай оставка", "Resign from office"), () =>
         change(ctx, {}, t("Подадох оставка от публичната длъжност.", "I resigned from public office."), {}, endsContract(ctx)))],
     });

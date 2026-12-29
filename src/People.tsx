@@ -5,11 +5,13 @@ import {currentCaregiver} from "./birthFamily.ts";
 import {AvatarPortrait} from "./AvatarPortrait.tsx";
 import {contactDetails} from "./contactLives.ts";
 import {getAvatarLook} from "./avatar.ts";
-import {getPersonActivities,type GameState,type LifeActivityOption} from "./engine.ts";
+import {getLifeActivities,getPersonActivities,type GameState,type LifeActivityOption} from "./engine.ts";
+import {datingProfiles,lifeNavigationCopy} from "./activityNavigation.ts";
 import {personAvatarTraits,personCity,personName,type PeopleId} from "./peopleIdentity.ts";
 import {getPeople,type Person} from "./peopleDirectory.ts";
 import {deathCauses} from "./mortality.ts";
 import {pregnancyStatus} from "./reproduction.ts";
+import {marriageSummary} from "./maritalFinances.ts";
 import {childSuccessionLabel,livingHeirs} from "./succession.ts";
 import {SuccessionDialog} from "./LifeEpilogue.tsx";
 import type {Language} from "./session.ts";
@@ -57,8 +59,8 @@ function ActionRow({options,l,onClick}: {options:LifeActivityOption[];l:Language
   </button>;
 }
 
-export function People({s,l,initialPerson,onFamily,onTree,onClose,closeLabel,onActivity,onSwitchHeir,onNight}: {
-  s:GameState;l:Language;initialPerson?:PeopleId;onFamily:()=>void;onTree:()=>void;onClose:()=>void;closeLabel:string;onActivity:(contact:PeopleId,options:LifeActivityOption[])=>void;onSwitchHeir:(heir:PeopleId)=>void;onNight?:(action:string)=>void;
+export function People({s,l,initialPerson,onFamily,onDating,onLegacy,onTree,onClose,closeLabel,onActivity,onSwitchHeir,onNight}: {
+  s:GameState;l:Language;initialPerson?:PeopleId;onFamily:()=>void;onDating:()=>void;onLegacy:()=>void;onTree:()=>void;onClose:()=>void;closeLabel:string;onActivity:(contact:PeopleId,options:LifeActivityOption[])=>void;onSwitchHeir:(heir:PeopleId)=>void;onNight?:(action:string)=>void;
 }) {
   const [selected,setSelected]=useState<PeopleId|null>(initialPerson ?? null);
   const [confirmHandoff,setConfirmHandoff]=useState(false);
@@ -66,10 +68,13 @@ export function People({s,l,initialPerson,onFamily,onTree,onClose,closeLabel,onA
   const shouldFocus=useRef(false);
   const t=(bg:string,en:string)=>copy(l,bg,en);
   const groups=getPeople(s,l);
+  const adultLinks = !s.finished && groups.some(group => group.dating);
+  const canDate = adultLinks && datingProfiles(getLifeActivities(s)).length > 0;
   const person=groups.flatMap(group=>group.people).find(row=>row.id===selected);
   const heir=person?livingHeirs(s).find(candidate=>candidate.id===person.id):undefined;
   const {partner}=s.lifeSystems.family;
   const pregnancy=pregnancyStatus(s);
+  const finances = person && person.id === partner ? marriageSummary(s) : null;
   const actions=person?getPersonActivities(s,person.id):[];
   const nightActions=person&&onNight?vampirePersonActions(s,s.premium?.vampire,person.id):[];
   const details=person&&!person.death?contactDetails(s,person.id):null;
@@ -119,6 +124,7 @@ export function People({s,l,initialPerson,onFamily,onTree,onClose,closeLabel,onA
           {partnerId && <small>{s.deceased[partnerId]
             ? t("Партньорът е починал", "Partner has died")
             : (relationship?.married ? t("В брак с ", "Married to ") : t("Във връзка с ", "In a relationship with ")) + personName(s,partnerId)[l]}</small>}
+          {finances && <small>{finances[l]}</small>}
           {children.length>0 && <small>{t("Деца", "Children")} · {children.map(child=>child.name[l].split(" ")[0]).join(", ")}</small>}
           {person.score&&<RelationshipMeter score={person.score}/>}
         </div>
@@ -152,6 +158,12 @@ export function People({s,l,initialPerson,onFamily,onTree,onClose,closeLabel,onA
         </div>)}
       </section>}
     </> : <div className="people-directory">
+      {canDate && <PeopleShortcut icon="heart" label={lifeNavigationCopy.dating[l]} onOpen={onDating} testId="open-dating" />}
+      {adultLinks && <>
+        <PeopleShortcut icon="people" label={lifeNavigationCopy.family[l]} onOpen={onFamily} testId="open-family-activities"
+          detail={pregnancy?.[l] ?? (!partner ? t("Без връзка","Single") : undefined)} />
+        <PeopleShortcut icon="journal" label={lifeNavigationCopy.legacy[l]} onOpen={onLegacy} testId="open-legacy" />
+      </>}
       <button type="button" className="people-row people-tree-link" data-testid="open-family-tree"
         aria-haspopup="dialog" onClick={onTree}>
         <span className="people-family-icon"><Icon name="people" size={21}/></span>
@@ -162,8 +174,7 @@ export function People({s,l,initialPerson,onFamily,onTree,onClose,closeLabel,onA
         {t("За теб се грижи приемно семейство.","A foster family is looking after you.")}
       </p>}
       {groups.map(group=>{
-        const love=group.dating;
-        if(!group.people.length&&!love)return null;
+        if(!group.people.length)return null;
         return <section className="people-group" key={group.title}>
           <h2 className="people-group-heading">{group.title}</h2>
           {group.people.map(row=><button type="button" className="people-row" key={row.id} data-person={row.id} onClick={()=>openPerson(row.id)}>
@@ -174,18 +185,20 @@ export function People({s,l,initialPerson,onFamily,onTree,onClose,closeLabel,onA
             </span>
             <Icon name="next" size={16}/>
           </button>)}
-          {love&&<button type="button" className="people-row people-family-link" onClick={onFamily}>
-            <span className="people-family-icon"><Icon name="heart" size={21}/></span>
-            <span className="people-row-copy">
-              <strong>{t("Любов и семейство","Love and Family")}</strong>
-              {pregnancy?<small>{pregnancy[l]}</small>:!partner&&<small>{t("Без връзка","Single")}</small>}
-            </span>
-            <Icon name="next" size={16}/>
-          </button>}
         </section>;
       })}
     </div>}
     {confirmHandoff && heir && <SuccessionDialog l={l} heirs={[heir]} target={heir.id} living
       onClose={()=>setConfirmHandoff(false)} onContinue={onSwitchHeir}/>}
   </section>;
+}
+
+function PeopleShortcut({ icon, label, detail, onOpen, testId }: {
+  icon: "people" | "heart" | "journal"; label: string; detail?: string; onOpen: () => void; testId: string;
+}) {
+  return <button type="button" className="people-row people-family-link" data-testid={testId} onClick={onOpen}>
+    <span className="people-family-icon"><Icon name={icon} size={21}/></span>
+    <span className="people-row-copy"><strong>{label}</strong>{detail && <small>{detail}</small>}</span>
+    <Icon name="next" size={16}/>
+  </button>;
 }

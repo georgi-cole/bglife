@@ -1,7 +1,7 @@
 import type { GameState, Text } from "./engine.ts";
 import { assetPurchase, goods, ownedAssetDetails, ownedAssets } from "./lifeAssets.ts";
 import type { ChildProfile, LifeActivityDefinition, LifeSystems, PartnerId } from "./lifeActivities.ts";
-import { currentMarriage, familyMoney, partnerFinances, partnerPay, playerJointShare, playerShare } from "./maritalFinances.ts";
+import { currentMarriage, familyMoney, partnerFinances, partnerPay, playerJointShare, playerShare, regimeNames } from "./maritalFinances.ts";
 import { policy } from "./pathPolicy.ts";
 import { personName, type ContactId } from "./peopleIdentity.ts";
 
@@ -28,36 +28,48 @@ function withCare(s: GameState, other: PartnerId, home: Care) {
     sharedMinor(s, other, child, index) ? { ...child, parenting: { other, home } } : child);
 }
 
-export function maritalEqualization(s: GameState): number {
+function maritalEquity(s: GameState, legacyWeddingOnly = false) {
   const { family, bank } = s.lifeSystems;
   const marriage = currentMarriage(s);
-  if (!marriage || marriage.regime === "separation" || family.stage !== "married") return 0;
+  if (!marriage || marriage.regime === "separation" || family.stage !== "married") return null;
   let married = s.history.length - 1;
-  while (married >= 0 && s.history[married].id !== "family.marry") married--;
-  if (married < 0) return 0;
-  const equity = ownedAssets(s).reduce((total, asset) => {
-    if (asset !== "home" && !["vehicles", "art"].includes(goods[asset].shop)) return total;
+  while (married >= 0) {
+    const { id } = s.history[married];
+    if (id === "family.marry" || (!legacyWeddingOnly && (id === "family.marry.dinner" || id === "family.marry.horo"))) break;
+    married--;
+  }
+  if (married < 0) return null;
+  let equity = 0;
+  let home: { value: number; debt: number } | undefined;
+  for (const asset of ownedAssets(s)) {
+    if (asset !== "home" && !["vehicles", "art"].includes(goods[asset].shop)) continue;
     const purchase = assetPurchase(s, asset);
-    if (!purchase || s.history.indexOf(purchase) <= married) return total;
+    if (!purchase || s.history.indexOf(purchase) <= married) continue;
     const holding = ownedAssetDetails(s, asset)!;
     const securedDebt = (asset === "home" ? bank.mortgage : 0) + (holding.pledge?.redeemFor ?? 0);
-    return total + Math.max(0, holding.value - securedDebt);
-  }, 0);
+    if (asset === "home") home = { value: holding.value, debt: securedDebt };
+    equity += Math.max(0, holding.value - securedDebt);
+  }
   const share = playerShare(marriage.regime);
   const jointEquity = equity + marriage.partnerMaritalProperty;
-  return equity - Math.round(jointEquity * share);
+  return { equity, jointEquity, share, home };
 }
 
-export function divorcePayout(s: GameState): number {
-  return Math.max(0, -maritalEqualization(s)) + playerJointShare(currentMarriage(s));
+export function maritalEqualization(s: GameState, legacyWeddingOnly = false): number {
+  const values = maritalEquity(s, legacyWeddingOnly);
+  return values ? values.equity - Math.round(values.jointEquity * values.share) : 0;
 }
 
-export function settleSeparation(s: GameState, systems: LifeSystems, partner: PartnerId, friendly: boolean): LifeSystems {
+export function divorcePayout(s: GameState, legacyWeddingOnly = false): number {
+  return Math.max(0, -maritalEqualization(s, legacyWeddingOnly)) + playerJointShare(currentMarriage(s));
+}
+
+export function settleSeparation(s: GameState, systems: LifeSystems, partner: PartnerId, friendly: boolean, legacyWeddingOnly: boolean): LifeSystems {
   const drama = systems.familyDrama;
   if (!drama) return systems;
   const family = s.lifeSystems.family;
   const marriage = currentMarriage(s);
-  const equalization = maritalEqualization(s);
+  const equalization = maritalEqualization(s, legacyWeddingOnly);
   const funds = partnerFinances(s, partner);
   const jointBack = marriage?.joint ? marriage.joint.partner + marriage.joint.player - playerJointShare(marriage) : 0;
   return {
@@ -76,18 +88,42 @@ export function settleSeparation(s: GameState, systems: LifeSystems, partner: Pa
   };
 }
 
-export function separationOutcome(s: GameState, fallback: Text, preview = false): Text {
+function settlementPreview(s: GameState, legacyWeddingOnly: boolean): Text[] {
+  const marriage = currentMarriage(s);
+  if (!marriage) return [];
+  const regime = regimeNames[marriage.regime];
+  const values = maritalEquity(s, legacyWeddingOnly);
+  const account = playerJointShare(marriage);
+  const lines = [t(`Уговореният режим е „${regime.bg}“.`, `Your agreed regime is ${regime.en}.`)];
+  if (values?.home) {
+    const { value, debt } = values.home;
+    lines.push(t(`Жилището влиза с оценка ${familyMoney(value, "bg")} и обезпечен дълг ${familyMoney(debt, "bg")}.`,
+      `The home is included at ${familyMoney(value, "en")} with ${familyMoney(debt, "en")} in secured debt.`));
+  }
+  if (values) lines.push(t(
+    `Общите придобивки след обезпечените задължения са ${familyMoney(values.jointEquity, "bg")}. Твоят дял е ${Math.round(values.share * 100)}%.`,
+    `Joint assets after secured debt are ${familyMoney(values.jointEquity, "en")}. Your share is ${Math.round(values.share * 100)}%.`,
+  ));
+  if (account) lines.push(t(`От общата сметка към теб се връщат ${familyMoney(account, "bg")}.`,
+    `You receive ${familyMoney(account, "en")} from the joint account.`));
+  return lines;
+}
+
+export function separationOutcome(s: GameState, fallback: Text, preview = false, legacyWeddingOnly = false): Text {
   const partner = s.lifeSystems.family.partner;
   if (!partner || !s.lifeSystems.familyDrama) return fallback;
   const jointChildren = s.lifeSystems.family.childProfiles.some((child, index) => sharedMinor(s, partner, child, index));
-  const amount = maritalEqualization(s);
+  const amount = maritalEqualization(s, legacyWeddingOnly);
   const bgCare = jointChildren ? (preview ? " Децата първоначално ще живеят основно при теб." : " Децата засега остават основно при теб. Можете да уговорите друг режим.") : "";
   const enCare = jointChildren ? (preview ? " The children will mainly live with you at first." : " The children mainly live with you for now. You can agree on another arrangement.") : "";
-  const payout = divorcePayout(s);
+  const payout = divorcePayout(s, legacyWeddingOnly);
+  const previewLines = preview ? settlementPreview(s, legacyWeddingOnly) : [];
   return t(fallback.bg + bgCare + (amount > 0 ? " По подялбата дължиш " + familyMoney(amount, "bg") + " на вноски." : "")
-    + (payout ? " Получаваш " + familyMoney(payout, "bg") + " от уреждането на общите финанси." : ""),
+    + (payout ? " Получаваш " + familyMoney(payout, "bg") + " от уреждането на общите финанси." : "")
+    + previewLines.map(line => " " + line.bg).join(""),
     fallback.en + enCare + (amount > 0 ? " You owe " + familyMoney(amount, "en") + " in property settlement installments." : "")
-    + (payout ? " You receive " + familyMoney(payout, "en") + " from settling your shared finances." : ""));
+    + (payout ? " You receive " + familyMoney(payout, "en") + " from settling your shared finances." : "")
+    + previewLines.map(line => " " + line.en).join(""));
 }
 
 function coParent(s: GameState, contact?: ContactId): PartnerId | undefined {

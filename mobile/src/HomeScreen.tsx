@@ -6,6 +6,8 @@ import { Alert, Image, Linking, Platform, Pressable, ScrollView, Share, StatusBa
 import { SafeAreaView } from "react-native-safe-area-context";
 import { bugReportUrl, gameName, gamePublicUrl, supportEmail } from "../../src/brand.ts";
 import { hasStartedLife } from "../../src/engine.ts";
+import { randomLifeDraft, randomLifeLabel } from "../../src/lifeProfile.ts";
+import { createLifeInSlot } from "../../src/premiumLives.ts";
 import { getLifeAvatarLook } from "../../src/premiumLooks.ts";
 import { guideCopy } from "../../src/howToPlayCopy.ts";
 import { Avatar } from "./Avatar";
@@ -25,7 +27,7 @@ const scenes = [
 ];
 
 export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home">) {
-  const { accountUser, session, language, notice, dismissNotice, premiumOwned, audioPreferences, updateAudioPreference, saving } = useGame();
+  const { accountUser, session, language, notice, dismissNotice, premiumOwned, audioPreferences, updateAudioPreference, saving, updateSession } = useGame();
   const life = session.life;
   const hasLife = hasStartedLife(life);
   const look = useMemo(() => getLifeAvatarLook(life), [life]);
@@ -37,6 +39,24 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
   const t = (bg: string, en: string) => translation(language, bg, en);
   const scene = scenes[sceneIndex];
   const compact = Platform.OS === "ios";
+
+  function startRandomLife() {
+    async function start() {
+      let created = false;
+      const saved = await updateSession(current => {
+        if (current.life !== life) return current;
+        const next = createLifeInSlot(current, randomLifeDraft());
+        created = next !== current;
+        return next;
+      }, "birth");
+      if (saved && created) navigation.navigate("Journal");
+    }
+    if (!hasLife) { void start(); return; }
+    Alert.alert(randomLifeLabel[language], t("Текущият живот ще се запази в албума.", "Your current life will be saved in the album."), [
+      { text: t("Назад", "Back"), style: "cancel" },
+      { text: t("Започни", "Start"), onPress: () => { void start(); } },
+    ]);
+  }
 
   useFocusEffect(useCallback(() => {
     if (hasVisited.current) setSceneIndex(index => (index + 1) % scenes.length);
@@ -107,6 +127,12 @@ export function HomeScreen({ navigation }: NativeStackScreenProps<Screens, "Home
               {!hasLife && <Text style={styles.newLifeDetail}>{t("Избери име, град и талант", "Choose a name, city and talent")}</Text>}
             </View>
             <LifeIcon name="chevron" tint="#604526" size={17} />
+          </Pressable>
+          <Pressable testID="home-random-life" accessibilityRole="button" accessibilityState={{ disabled: saving }} disabled={saving}
+            onPress={startRandomLife} style={({ pressed }) => [styles.destination, styles.randomLife, pressed && styles.pressed]}>
+            <LifeIcon name="play" tint="#F0C992" size={20}/>
+            <Text style={[styles.destinationLabel, styles.actionCopy]}>{randomLifeLabel[language]}</Text>
+            <LifeIcon name="chevron" tint="#F0C992" size={17}/>
           </Pressable>
           <View style={styles.destinations}>
             <Pressable testID="home-lives" accessibilityRole="button"
@@ -203,6 +229,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, paddingHorizontal: 10, overflow: "hidden",
   },
   destinationLabel: { color: "#FFF2D6", fontFamily: serif, fontSize: 16, fontWeight: "700", flexShrink: 1 },
+  randomLife: { flex: 0, backgroundColor: "#283C30", borderColor: "#8D9A74" },
   lives: { backgroundColor: "#412D33", borderColor: "#936C57" },
   history: { backgroundColor: "#294036", borderColor: "#8D9A74" },
   historyArt: { position: "absolute", right: 0, top: 0, width: "80%", height: "100%", opacity: 0.75 },

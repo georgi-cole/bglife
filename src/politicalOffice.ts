@@ -94,6 +94,18 @@ export function politicalMediaSummary(life: GameState) {
     `Recognition ${office.visibility}% · Reputation ${sign}${office.reputation}`);
 }
 
+export function politicalOfficeUpdate(life: GameState, since: number) {
+  const pending = politicalOfficeDecision(life);
+  if (pending) return { label: t("Решение в дневника", "Decision in the journal"), value: pending.title };
+  for (let index = life.history.length - 1; index >= 0; index--) {
+    const entry = life.history[index];
+    if (entry.age < since) break;
+    if (entry.id.startsWith("public-office.") && entry.id !== "public-office.coverage") {
+      return { label: t("Последно публично развитие", "Latest public development"), value: entry.text };
+    }
+  }
+}
+
 export function politicalReputationEffect(life: GameState) {
   return (life.politicalOffice?.reputation ?? 0) * .14;
 }

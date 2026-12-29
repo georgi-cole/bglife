@@ -40,8 +40,8 @@
       "en": "Buy property and manage tenants."
     },
     "entrance": {
-      "bg": "Състояние → Имоти → Имоти и наеми. Първият договор е достъпен за пълнолетен герой с подходящ имот.",
-      "en": "Assets → Property → Property & Rentals. An adult character with an eligible property can sign the first lease."
+      "bg": "Пари → Жилище и имоти → Имоти и наеми. Първият договор е достъпен за пълнолетен герой с подходящ имот.",
+      "en": "Money → Home & property → Property & Rentals. An adult character with an eligible property can sign the first lease."
     },
     "feature.1": {
       "bg": "До три инвестиционни имота в София, Пловдив, Варна и Трявна",

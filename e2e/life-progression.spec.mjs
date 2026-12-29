@@ -1,7 +1,7 @@
 import { expect, test as base } from "@playwright/test";
 import { once } from "node:events";
 import { automaticAppearance } from "../src/lifeProfile.ts";
-import { doLifeActivity, getLifeActivities, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doLifeActivity, encodeSave, getLifeActivities, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
 import { contactDetails } from "../src/contactLives.ts";
 import { filterDatingOptions } from "../src/matchmaking.ts";
 import { continueAsHeir, heirsForSuccession, livingHeirs } from "../src/succession.ts";
@@ -56,9 +56,8 @@ test("dating filters narrow the catalogue and a chosen NPC appears with their bi
   const options = getLifeActivities(life).filter(option => option.branch?.id === "dating-app");
   const candidates = filterDatingOptions(options, { gender: "female", local: "true" });
   await open(page, life);
-  await page.getByRole("navigation").getByRole("button", { name: "Още", exact: true }).tap();
-  await page.locator('[data-category="family"]').tap();
-  await page.locator('[data-activity-id="dating-app"]').tap();
+  await page.locator('[data-tab="people"]').tap();
+  await page.getByTestId("open-dating").tap();
   const sheet = page.getByRole("dialog");
   await sheet.getByText("Филтри", { exact: true }).tap();
   await sheet.getByLabel("Покажи ми").selectOption("female");
@@ -67,11 +66,7 @@ test("dating filters narrow the catalogue and a chosen NPC appears with their bi
   await sheet.locator(`[data-activity-person="${candidates[0].id}"]`).tap();
   await sheet.getByRole("button", { name: "Потвърди", exact: true }).tap();
   await expect.poll(async () => (await readLife(page)).lifeSystems.family.partner).toBe(candidates[0].id.split(".").at(-1));
-  await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
-  await page.getByRole("button", { name: "Назад към Още", exact: true }).tap();
-  await page.getByRole("button", { name: "Към дневника", exact: true }).tap();
-  await page.getByRole("navigation").getByRole("button", { name: "Хора", exact: true }).tap();
-  await page.locator(`[data-person="${candidates[0].id.split(".").at(-1)}"]`).tap();
+  await sheet.getByRole("button", { name: "Виж профила", exact: true }).tap();
   await expect(page.getByRole("heading", { name: "Живот и семейство" })).toBeVisible();
   await expect(page.getByText(/^Спестявания .*Имущество/)).toBeVisible();
 });
@@ -86,8 +81,8 @@ test("the wedding menu applies a prenup before signing and offers a regional cel
     life = next;
   }
   await open(page, life);
-  await page.getByRole("navigation").getByRole("button", { name: "Още", exact: true }).tap();
-  await page.locator('[data-category="family"]').tap();
+  await page.locator('[data-tab="people"]').tap();
+  await page.getByTestId("open-family-activities").tap();
   const wedding = page.locator('[data-activity-id="wedding-plan"]');
   await wedding.tap();
   const sheet = page.getByRole("dialog");
@@ -102,11 +97,25 @@ test("the wedding menu applies a prenup before signing and offers a regional cel
   await expect(sheet).toContainText("край морето");
   const married = await readLife(page);
   expect(married.lifeSystems.familyDrama.marriage.regime).toBe("contract");
+  const home = getLifeActivities(married).find(option => option.id.startsWith("asset.realty.cash.") && !option.blocked);
+  expect(home).toBeDefined();
+  const homeowners = doLifeActivity(married, home.id);
+  const divorce = getLifeActivities(homeowners).find(option => option.id === "family.divorce");
+  expect(divorce.description.bg).toContain("Твоят дял е 60%");
+  const divorced = doLifeActivity(homeowners, "family.divorce");
+  const due = divorced.lifeSystems.familyDrama.settlementDue;
+  expect(due).toBeGreaterThan(0);
+  expect(divorced.commands.at(-1)).toMatchObject({ marriageSettlement: 1 });
+  expect(decodeSave(encodeSave(divorced))?.lifeSystems.familyDrama.settlementDue).toBe(due);
+
+  const legacy = JSON.parse(encodeSave(divorced));
+  delete legacy.commands.at(-1).marriageSettlement;
+  expect(decodeSave(JSON.stringify(legacy))?.lifeSystems.familyDrama.settlementDue).toBe(0);
 });
 
 test("nightlife venues let the player meet someone and revisit their profile", async ({ page }) => {
   await open(page, adultForActivities());
-  await page.getByRole("navigation").getByRole("button", { name: "Още", exact: true }).tap();
+  await page.getByRole("navigation").getByRole("button", { name: "Дейности", exact: true }).tap();
   await page.locator('[data-category="night-out"]').tap();
   for (const venue of ["bar", "club", "dinner", "live"]) {
     await expect(page.locator(`[data-activity-id="night-out.${venue}"]`)).toBeVisible();
@@ -118,12 +127,32 @@ test("nightlife venues let the player meet someone and revisit their profile", a
   const [id, person] = Object.entries((await readLife(page)).lifeSystems.family.individuals)[0];
   await expect(sheet).toContainText(person.name.bg);
   await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
-  await page.getByRole("button", { name: "Назад към Още", exact: true }).tap();
+  await page.getByRole("button", { name: "Назад към дейностите", exact: true }).tap();
   await page.getByRole("button", { name: "Към дневника", exact: true }).tap();
   await page.getByRole("navigation").getByRole("button", { name: "Хора", exact: true }).tap();
   await page.locator(`[data-person="${id}"]`).tap();
   await expect(page.getByRole("heading", { name: person.name.bg })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Живот и семейство" })).toBeVisible();
+});
+
+test("a move previews the deposit and opens housing in the new city after confirmation", async ({ page }) => {
+  const life = doLifeActivity(adultForActivities(), "asset.lease.start.studio");
+  expect(life.lifeSystems.homeLease?.city).toBe("varna");
+  await open(page, life);
+  await page.locator('[data-tab="more"]').tap();
+  await page.getByTestId("open-city").tap();
+  await page.locator("#places-city").tap();
+  await page.getByRole("dialog").getByRole("button", { name: "София", exact: true }).tap();
+  await page.getByTestId("review-move").tap();
+  await expect(page.getByTestId("move-preview")).toContainText("Сегашният договор приключва");
+  await expect(page.getByTestId("move-preview")).toContainText("Стая в София");
+  expect((await readLife(page)).city).toBe("varna");
+  await page.getByTestId("confirm-move").tap();
+  await expect.poll(async () => (await readLife(page)).city).toBe("sofia");
+  expect((await readLife(page)).lifeSystems.homeLease).toBeUndefined();
+  await page.locator('[data-guidance="housing-after-move"]').getByRole("button", { name: "Намери жилище" }).tap();
+  await expect(page.getByRole("heading", { name: "Жилище и имоти", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Наеми жилище/ })).toBeVisible();
 });
 
 function lifeWithLivingChild() {
@@ -142,8 +171,8 @@ test("Legacy switches to a living child only after confirmation and saves the pr
   const heir = livingHeirs(life)[0];
   expect(heir).toBeDefined();
   await open(page, life);
-  await page.locator('[data-tab="more"]').tap();
-  await page.locator('[data-category="legacy"]').tap();
+  await page.locator('[data-tab="people"]').tap();
+  await page.getByTestId("open-legacy").tap();
   await page.getByTestId("open-living-succession").tap();
   await page.getByTestId("succession-heir-" + heir.id).tap();
   expect((await readLife(page)).age).toBe(life.age);

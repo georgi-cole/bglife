@@ -440,28 +440,28 @@ test("the shopping directory is separate from possessions and a purchase survive
 
   await page.goto("./");
   await page.getByRole("button", { name: /^Продължи/ }).tap();
-  const assets = page.getByRole("navigation").getByRole("button", { name: "Състояние", exact: true });
+  const assets = page.getByRole("navigation").getByRole("button", { name: "Пари", exact: true });
   await expect(assets).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole("navigation").getByRole("button", { name: "Места", exact: true })).toHaveCount(0);
-  await page.getByRole("navigation").getByRole("button", { name: "Още", exact: true }).tap();
-  await page.getByRole("button", { name: "Места", exact: true }).tap();
-  await expect(page.getByRole("heading", { name: "Места", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Назад към Още", exact: true }).tap();
+  await page.getByRole("navigation").getByRole("button", { name: "Дейности", exact: true }).tap();
+  await page.getByTestId("open-city").tap();
+  await expect(page.getByRole("heading", { name: "Град и преместване", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Назад към дейностите", exact: true }).tap();
   await page.getByRole("button", { name: "Към дневника", exact: true }).tap();
 
-  const menu = page.getByRole("region", { name: "Състояние", exact: true });
+  const menu = page.getByRole("region", { name: "Пари и имоти", exact: true });
   await assets.tap();
   await expect(menu.getByText("Нетно състояние")).toHaveCount(0);
   await expect(menu.getByText("В портфейла")).toHaveCount(0);
   await expect(menu.getByRole("button", { name: /^Автокъща/ })).toBeVisible();
-  await menu.getByRole("button", { name: /^Имоти/ }).tap();
+  await menu.getByRole("button", { name: /^Жилище и имоти/ }).tap();
   await expect(page.getByRole("button", { name: /^Агенция за имоти/ })).toBeVisible();
   await page.getByRole("button", { name: /^Наеми жилище/ }).tap();
   await page.getByRole("button", { name: /^Самостоятелна гарсониера/ }).tap();
   await page.getByRole("button", { name: /^Подпиши договор за наем/ }).tap();
   await page.locator('[data-asset-confirm="asset.lease.start.studio"]').tap();
   await expect(page.getByRole("status")).toContainText("Подписах договор за наем");
-  await page.getByRole("button", { name: "Назад", exact: true }).tap();
+  await page.getByTestId("receipt-open-home").tap();
   await expect(page.getByRole("heading", { name: "Твоята квартира" })).toBeVisible();
   await expect(page.getByText("Годишен наем", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Назад", exact: true }).tap();
@@ -469,7 +469,7 @@ test("the shopping directory is separate from possessions and a purchase survive
   await menu.getByRole("button", { name: /^Лични вещи/ }).tap();
   await expect(page.getByRole("button", { name: "Магазини за лични вещи" })).toBeVisible();
   await page.getByRole("button", { name: "Назад", exact: true }).tap();
-  await menu.getByRole("button", { name: "Харчи кинти", exact: true }).tap();
+  await menu.getByRole("button", { name: "Пазаруване", exact: true }).tap();
   for (const store of [/^Агенция за имоти/, /^Автокъща/, /^Бижутерски магазин/, /^Музикален магазин/, /^Луксозни стоки/]) {
     await expect(page.getByRole("button", { name: store })).toBeVisible();
   }
@@ -491,8 +491,8 @@ test("the shopping directory is separate from possessions and a purchase survive
   await reopened.goto("./");
   await reopened.getByRole("button", { name: /^Продължи/ }).tap();
   await expect(reopened.getByTestId("chapter-age")).toHaveText(/^19(?!\d)/);
-  await reopened.getByRole("navigation").getByRole("button", { name: "Състояние", exact: true }).tap();
-  const reopenedMenu = reopened.getByRole("region", { name: "Състояние", exact: true });
+  await reopened.getByRole("navigation").getByRole("button", { name: "Пари", exact: true }).tap();
+  const reopenedMenu = reopened.getByRole("region", { name: "Пари и имоти", exact: true });
   await reopenedMenu.getByRole("button", { name: /^Лични вещи/ }).tap();
   await reopened.getByRole("button", { name: "Техника", exact: true }).tap();
   await reopened.getByRole("button", { name: /^Лаптоп/ }).tap();
@@ -505,8 +505,8 @@ test("the shopping directory is separate from possessions and a purchase survive
   await reopened.locator('[data-asset-confirm="asset.release.laptop"]').tap();
   await expect(reopened.getByRole("button", { name: /^Продай/ })).toBeVisible();
   for (let level = 0; level < 3; level++) await reopened.getByRole("button", { name: "Назад", exact: true }).tap();
-  await reopenedMenu.getByRole("button", { name: /^Финанси/ }).tap();
-  await expect(reopened.getByRole("button", { name: /^Средства/ })).toBeVisible();
+  await reopenedMenu.getByRole("button", { name: /^Вложения и придобивки/ }).tap();
+  await expect(reopened.getByRole("button", { name: "Инвестиционни фондове", exact: true })).toBeVisible();
   await expect(reopened.getByRole("button", { name: /^Инвестиции/ })).toHaveCount(0);
   await reopened.getByRole("button", { name: "Придобивки", exact: true }).tap();
   await reopened.getByRole("button", { name: /^Лаптоп/ }).tap();
@@ -524,7 +524,7 @@ function beforeWorkDecision() {
     if (!life.path.work.job) continue;
     for (let year = 0; year < 4 && !life.finished; year++) {
       const next = playYear(life);
-      if (getWorkDecision(next) && !healthCareStatus(life)?.urgent) return life;
+      if (getWorkDecision(next) && !healthCareStatus(life)?.urgent && !healthCareStatus(next)?.urgent) return life;
       life = next;
     }
   }
@@ -543,6 +543,8 @@ test("Career and Work have separate screens and workplace decisions go to the jo
   await page.goto("./");
   const resume = page.getByRole("button", { name: /^Continue/ });
   await resume.tap();
+  await page.getByTestId("journal-open-work").getByRole("button").tap();
+  await expect(page.getByTestId("workplace")).toBeVisible();
   await page.locator('[data-tab="career"]').tap();
   await expect(page.getByRole("heading", { name: "Career", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Vacancies · Sofia" })).toBeVisible();
@@ -819,7 +821,9 @@ test("More keeps one row per activity and shows a casual encounter and its clini
   const second = await rows.nth(1).boundingBox();
   expect(first.x).toBe(second.x);
   expect(first.y + first.height).toBeLessThanOrEqual(second.y);
-  await page.locator('.more-directory [data-category="family"]').tap();
+  await page.getByRole("button", { name: "Към дневника", exact: true }).tap();
+  await page.locator('[data-tab="people"]').tap();
+  await page.getByTestId("open-family-activities").tap();
   await page.locator('[data-activity-id="family.casual.unprotected"]').tap();
   await page.locator('[data-activity-confirm="family.casual.unprotected"]').tap();
   const outcome = page.getByTestId("activity-outcome");
@@ -849,8 +853,8 @@ function adoptionFixture(age) {
 for (const age of [21, 68]) {
   test(`an adoption application at age ${age} stays in Love and family and reports the outcome`, async ({ page }) => {
     await resumeFixture(page, adoptionFixture(age));
-    await page.locator('[data-tab="more"]').tap();
-    await page.locator('[data-category="family"]').tap();
+    await page.locator('[data-tab="people"]').tap();
+    await page.getByTestId("open-family-activities").tap();
     const adoption = page.locator('[data-category="adoption"]');
     await expect(adoption).toHaveAttribute("aria-expanded", "false");
     await adoption.tap();
@@ -1333,8 +1337,8 @@ test("inheritance shows two actions and lists eligible people inside the heir pi
   }));
   while (adult.age < 18) adult = playYear(adult);
   await resumeFixture(page, adult);
-  await page.locator('[data-tab="more"]').tap();
-  await page.locator('[data-category="legacy"]').tap();
+  await page.locator('[data-tab="people"]').tap();
+  await page.getByTestId("open-legacy").tap();
 
   const menu = page.getByRole("region", { name: "Наследство" });
   await expect(menu.locator("[data-activity-id]")).toHaveCount(2);

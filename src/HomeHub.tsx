@@ -10,12 +10,14 @@ import { bugReportUrl, gameName, gamePublicUrl } from "./brand.ts";
 import historyMap from "../public/art/bg-history-map.webp";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import "./start.css";
+import { randomLifeLabel } from "./lifeProfile.ts";
 
 type Props = {
   life: GameState;
   l: Language;
   onContinue: () => void;
   onNewLife: () => void;
+  onRandomLife: () => void;
   onStore: () => void;
   onLives: () => void;
   onHistory: () => void;
@@ -27,7 +29,7 @@ type Props = {
   onIntroEnd: () => void;
 };
 
-export function HomeHub({ life, l, onContinue, onNewLife, onStore, onLives, onHistory, onGuide, onSettings, music, onMusic, intro, onIntroEnd }: Props) {
+export function HomeHub({ life, l, onContinue, onNewLife, onRandomLife, onStore, onLives, onHistory, onGuide, onSettings, music, onMusic, intro, onIntroEnd }: Props) {
   const t = (bg: string, en: string) => copy(l, bg, en);
   const [scene] = useState(pickHomeScene);
   const [shareOpen, setShareOpen] = useState(false);
@@ -82,6 +84,10 @@ export function HomeHub({ life, l, onContinue, onNewLife, onStore, onLives, onHi
           <span className="start-primary-text"><strong>{t("Нов живот", "New life")}</strong></span>
           <Icon name="next" size={17} />
         </button>}
+        <button type="button" className="start-option" data-testid="home-random-life" onClick={onRandomLife}>
+          <Icon name="shuffle" size={19}/><span className="start-primary-text"><strong>{randomLifeLabel[l]}</strong></span>
+          <Icon name="next" size={17}/>
+        </button>
 
         <div className="start-destinations">
           <button type="button" className="start-destination start-lives" data-testid="home-lives" onClick={onLives}>

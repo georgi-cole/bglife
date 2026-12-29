@@ -125,8 +125,8 @@ export const storeProducts: readonly StoreProduct[] = [
       t("Обяви, договори, депозити и решения за ремонт", "Listings, leases, deposits and renovation decisions"),
       t("Годишен отчет за приходи, празни месеци, разходи и ипотека", "Annual reports on rent, vacancy, expenses and financing"),
     ],
-    entrance: t("Състояние → Имоти → Имоти и наеми. Първият договор е достъпен за пълнолетен герой с подходящ имот.",
-      "Assets → Property → Property & Rentals. An adult character with an eligible property can sign the first lease."),
+    entrance: t("Пари → Жилище и имоти → Имоти и наеми. Първият договор е достъпен за пълнолетен герой с подходящ имот.",
+      "Money → Home & property → Property & Rentals. An adult character with an eligible property can sign the first lease."),
     scene: {
       prompt: t("Двустаен апартамент във Варна е празен. Предлагат ти по-нисък наем за цялата година.",
         "A one-bedroom flat in Varna is empty. A tenant offers a lower rent for a full year."),
@@ -243,7 +243,7 @@ export const storeProducts: readonly StoreProduct[] = [
       t("Визуализация на текущия аватар преди потвърждение", "Preview the treatment on your current avatar before confirming"),
       t("Ефект за една игрова година и повторение по избор", "Results last one game year and can be refreshed by choice"),
     ],
-    entrance: t("Още → Визия и грижа → Премиум процедури.", "More → Aesthetics → Premium treatments."),
+    entrance: t("Отвори „Визия и грижа“ в „Дейности“.", "Open Appearance and care in Activities."),
     scene: {
       prompt: t("Утре имаш премиера. Искаш промяна, която да се вижда и отблизо.", "Your premiere is tomorrow. You want a change that shows up in close-ups."),
       choices: [

@@ -8,7 +8,7 @@ import {getAvatarLook} from "./avatar.ts";
 import {AvatarPortrait} from "./AvatarPortrait.tsx";
 import {personAvatarTraits,type PeopleId} from "./peopleIdentity.ts";
 import {LifeTimeline} from "./LifeTimeline.tsx";
-import {guidanceAction, yearGuidance, type GuidanceDestination} from "./lifeGuidance.ts";
+import {guidanceAction, journalGuidance, type GuidanceDestination} from "./lifeGuidance.ts";
 import {justiceShortcut} from "./justice.ts";
 import {justiceTitle} from "./justiceState.ts";
 import {maternityStatus} from "./maternity.ts";
@@ -132,6 +132,11 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDec
     <LifeTimeline s={s} l={l} onCityDecision={onCityDecision} onWeddingDecision={onWeddingDecision} onChildhoodDecision={onChildhoodDecision} onFamilyDecision={onFamilyDecision}
       visibleNotices={new Set(losses.map(loss => loss.id))}
       currentNotice={<>
+        {journalGuidance(s, premiumOwned).map(entry => <div className="journal-health-alert journal-family-alert" key={entry.id}
+          data-guidance={entry.id} data-testid={entry.destination === "workplace" ? "journal-open-work" : undefined}>
+          <span><strong>{entry.title[l]}</strong><small>{entry.detail[l]}</small></span>
+          <button type="button" className="secondary-button" onClick={() => onGuidance(entry.destination)}>{guidanceAction(entry.destination)[l]}<Icon name="next" size={15}/></button>
+        </div>)}
         {onNight && <NightJournal life={s} l={l} onOpen={onNight} onSelect={onNightAction}/>}
         <PremiumCareerJournal life={s} l={l} owned={premiumOwned} onOpen={onOpenCareer}/>
         {sexualHealth && <div className="journal-health-alert journal-family-alert" data-guidance="sexual-health">
@@ -146,10 +151,6 @@ export function Journal({s, l, onCityDecision, onWeddingDecision, onChildhoodDec
             {letter.button[l]}<Icon name="next" size={15}/>
           </button>
         </div>}
-        {yearGuidance(s).map(entry => <div className="journal-health-alert journal-family-alert" key={entry.id} data-guidance={entry.id}>
-          <span><strong>{entry.title[l]}</strong><small>{entry.detail[l]}</small></span>
-          <button className="secondary-button" onClick={() => onGuidance(entry.destination)}>{guidanceAction(entry.destination)[l]}<Icon name="next" size={15}/></button>
-        </div>)}
       </>}>
       {s.finished ? <LifeEpilogue life={s} l={l} onAlbum={onAlbum} onReplay={onReplay}
         onMemorial={s.death ? onMemorial : undefined}/>

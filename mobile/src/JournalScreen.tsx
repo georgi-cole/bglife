@@ -8,7 +8,7 @@ import { rewindBirthday, rewindLabel, rewindLife, rewindNotice } from "../../src
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { selectionAsync } from "expo-haptics";
-import { assetTitle } from "../../src/assetMenu.ts";
+import { lifeNavigationCopy } from "../../src/activityNavigation.ts";
 import { getLifeAvatarLook } from "../../src/premiumLooks.ts";
 import { activityMoment } from "../../src/activityMoments.ts";
 import { cleanFirstName } from "../../src/babyNames.ts";
@@ -39,7 +39,7 @@ import { Avatar } from "./Avatar";
 import { darkJournal, journalColor } from "./journalTheme";
 import { type Screens, useGame } from "./game";
 import { editorialSerif, ageLabel, base, Button, Chip, color, labels, money, translation } from "./ui";
-import { guidanceAction, yearGuidance } from "../../src/lifeGuidance.ts";
+import { guidanceAction, journalGuidance } from "../../src/lifeGuidance.ts";
 import { healthCareStatus } from "../../src/lifeHealth.ts";
 import { sexualHealthFollowUp } from "../../src/lifeCare.ts";
 import { vampireFamilyLetter } from "../../src/premiumVampire.ts";
@@ -82,7 +82,8 @@ function YearCard({ life, year, language, current, opportunities, onDecision, on
 }) {
   const [updatesOpen, setUpdatesOpen] = useState(false);
   const [budgetOpen, setBudgetOpen] = useState(false);
-  const { featured, entries, routine } = presentJournalYear(year.entries.filter(entry => !visibleNotices.has(entry.id)));
+  const { featured, entries, routine } = presentJournalYear(year.entries.filter(entry => !visibleNotices.has(entry.id)),
+    current ? new Set(opportunities.keys()) : undefined);
   const budget = year.entries.find(entry => entry.kind === "year");
   const bulletins = nationalBulletins(life.seed, year.age, current);
   const t = (bg: string, en: string) => translation(language, bg, en);
@@ -354,7 +355,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const maternity = maternityStatus(life);
   const court = hasCourtDecision(life);
   const confined = inCustody(life);
-  const showDecision = !archived && focused && !life.finished && !birth && !notice && !court && !confined && !decisionReceipt && !submittedDecision && !showRewind && !premiumAction.active;
+  const showDecision = !archived && focused && !life.finished && !birth && !notice && !court && !confined && !urgent && !decisionReceipt && !submittedDecision && !showRewind && !premiumAction.active;
   const { workDecision, decision, explicit } = showDecision
     ? journalPrompt(life, explicitPrompt)
     : { workDecision: null, decision: null, explicit: false };
@@ -554,17 +555,18 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
                 {attendance.length > 0 && choices(attendance)}
               </View>;
             })}
-            {showDecision && !openDecision && !health?.urgent && <RewardedRestRow />}
-            {!archived && yearGuidance(life).map(entry => <View key={entry.id} style={journal.card} testID={"guidance-" + entry.id}>
+            {!archived && journalGuidance(life, premiumOwned).map(entry => <View key={entry.id} style={journal.card} testID={"guidance-" + entry.id}>
               <Text style={journal.section}>{entry.title[language]}</Text>
               <Text style={journal.body}>{entry.detail[language]}</Text>
-              <JournalButton secondary label={guidanceAction(entry.destination)[language]} onPress={() => openGuidance(navigation, entry.destination)} />
+              <JournalButton secondary label={guidanceAction(entry.destination)[language]} onPress={() => openGuidance(navigation, entry.destination)}
+                testID={entry.destination === "workplace" ? "journal-open-work" : undefined} />
             </View>)}
             {health?.attention && <View style={journal.card} testID="health-care-alert">
               <Text style={journal.section}>{health.title[language]}</Text>
               <Text style={journal.body}>{health.detail[language]}</Text>
               <JournalButton secondary label={t("Болница", "Hospital")} onPress={() => openGuidance(navigation, "hospital")} />
             </View>}
+            {showDecision && !openDecision && <RewardedRestRow />}
             {sexualHealth && <View style={journal.card} testID="sexual-health-follow-up">
               <Text style={journal.section}>{sexualHealth.title[language]}</Text>
               <Text style={journal.body}>{sexualHealth.detail[language]}</Text>
@@ -625,14 +627,14 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
               disabled={saving} onPress={() => navigation.replace("NewLife")} />
           </View>
           : <JournalDock items={[
-            { label: age < 18 ? t("Даскало", "Education") : t("Кариера", "Career"), icon: "career", testID: "open-career",
+            { label: (age < 18 ? lifeNavigationCopy.school : lifeNavigationCopy.career)[language], icon: "career", testID: "open-career",
               disabled: !life.path || age < 7 || confined || court, onPress: () => navigation.navigate("Occupation", { section: "career" }) },
-            { label: t("Хора", "People"), icon: "people", testID: "open-people", onPress: () => navigation.navigate("People") },
+            { label: lifeNavigationCopy.people[language], icon: "people", testID: "open-people", onPress: () => navigation.navigate("People") },
             { label: turn?.[language] ?? (court ? t("Виж делото", "Open case") : hospitalTurn ? t("Болница", "Hospital") : text.ageUp),
               icon: hospitalTurn ? "activity" : "play", featured: true,
               testID: "advance-year", disabled: saving || blocked || ads.fullscreen, onPress: () => { void advance(); } },
-            { label: assetTitle[language], icon: "assets", testID: "assets", onPress: () => navigation.navigate("Assets") },
-            { label: t("Още", "More"), icon: "more", testID: "open-more", onPress: () => navigation.navigate("More") },
+            { label: lifeNavigationCopy.money[language], icon: "assets", testID: "assets", onPress: () => navigation.navigate("Assets") },
+            { label: lifeNavigationCopy.activities[language], icon: "more", testID: "open-more", onPress: () => navigation.navigate("More") },
           ]} />)}
         {darkJournal && !showEpilogue && <JournalStats stats={life.stats} language={language} />}
       </SafeAreaView>

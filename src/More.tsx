@@ -21,7 +21,7 @@ import { TravelPlanner } from "./TravelPlanner.tsx";
 import { SuccessionDialog } from "./LifeEpilogue.tsx";
 import type { PeopleId } from "./peopleIdentity.ts";
 import { livingHeirs, livingSuccessionLabel } from "./succession.ts";
-import { activitySubdirectories, adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, optionsForActivityDirectory, showActivityInDirectory, singleDirectoryAction, type ActivityDirectoryDetail } from "./activityNavigation.ts";
+import { activityCategoryCopy, activitySections, activitySubdirectories, adoptionOptions, canRunInline, datingProfiles, groupActivityOptions, introducedPartner, isAdoptionApplication, lifeNavigationCopy, optionsForActivityDirectory, showActivityInDirectory, singleDirectoryAction, type ActivityDirectoryDetail } from "./activityNavigation.ts";
 import { willStatus } from "./inheritanceActivities.ts";
 import "./more.css";
 
@@ -42,7 +42,11 @@ const categories = [
 ] as const satisfies ReadonlyArray<{id: LifeActivityCategory; title: Record<Language, string>; clue: Record<Language, string>; path: string}>;
 
 type Category = typeof categories[number];
-const directory = categories.filter(item => item.id !== "fertility" && item.id !== "adoption");
+const directorySections = activitySections.map(section => ({ ...section,
+  items: section.categories.map(id => categories.find(item => item.id === id)!),
+}));
+const categoryTitle = (item: Category) => item.id in activityCategoryCopy
+  ? activityCategoryCopy[item.id as keyof typeof activityCategoryCopy] : item.title;
 const statOrder = ["health", "looks", "joy", "brains", "influence"] as const satisfies readonly LifeStat[];
 
 export function StatsBars({ life, l }: { life: GameState; l: Language }) {
@@ -75,12 +79,13 @@ type MoreProps = {
   animateEntry?: boolean;
   onJournal?: () => void;
   onHospital?: () => void;
-  onAlbum?: () => void;
+  onContact: (id: PeopleId) => void;
   onPlaces?: () => void;
   onNight?: () => void;
   onJustice: () => void;
   onCategoryBack?: () => void;
   categoryBackLabel: string;
+  initialDating?: boolean;
 };
 
 function CategoryIcon({ category, size = 20 }: { category: Category; size?: number }) {
@@ -175,8 +180,8 @@ function CategoryStatus({ life, category, l }: { life: GameState; category: Life
     <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
 }
 
-function ActivityFeedback({ feedback, life, onJournal, onHospital, l }: {
-  feedback: Memory; life: GameState; onJournal?: () => void; onHospital?: () => void; l: Language;
+function ActivityFeedback({ feedback, life, onJournal, onHospital, onContact, l }: {
+  feedback: Memory; life: GameState; onJournal?: () => void; onHospital?: () => void; onContact: (id: PeopleId) => void; l: Language;
 }) {
   const t = (bg: string, en: string) => copy(l, bg, en);
   const text = activityMoment(feedback, life.seed)?.[l] ?? feedback.text[l];
@@ -185,7 +190,8 @@ function ActivityFeedback({ feedback, life, onJournal, onHospital, l }: {
   const casual = feedback.id.startsWith("family.casual.");
   const pregnancy = casual && life.lifeSystems.reproduction.notice?.kind === "test";
   const clinic = casual && !pregnancy && life.lifeSystems.sexualHealth === "test";
-  const followUp = clinic && onHospital ? onHospital : onJournal;
+  const contact = introducedPartner(life, feedback);
+  const followUp = contact ? () => onContact(contact) : clinic && onHospital ? onHospital : onJournal;
   return <div className="activity-feedback" data-testid="activity-outcome">
     <div role="status" className="activity-outcome-copy">
       {text.split("\n\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}
@@ -200,7 +206,8 @@ function ActivityFeedback({ feedback, life, onJournal, onHospital, l }: {
       </div>}
     </div>
     {followUp && <button type="button" onClick={followUp}>
-      {pregnancy ? t("Към теста за бременност", "Open the pregnancy test") : clinic && onHospital ? t("Към болницата", "Open Hospital")
+      {contact ? t("Виж профила", "View profile") : pregnancy ? t("Към теста за бременност", "Open the pregnancy test")
+        : clinic && onHospital ? t("Към болницата", "Open Hospital")
         : t("Към дневника", "View in journal")}<Icon name="right" size={15}/>
     </button>}
   </div>;
@@ -286,12 +293,12 @@ function ActivityDetails({ option, onChoose, l }: { option: LifeActivityOption; 
   </div>;
 }
 
-export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCategory = null, animateEntry = false, onJournal, onHospital, onAlbum, onPlaces, onNight, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
+export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCategory = null, initialDating = false, animateEntry = false, onJournal, onHospital, onContact, onPlaces, onNight, onJustice, onAesthetics, onClose, closeLabel, onCategoryBack, categoryBackLabel }: MoreProps) {
   const [selected, setSelected] = useState(initialCategory === "adoption" ? "family" : initialCategory);
   const [target, setTarget] = useState<ActivityDirectoryDetail>();
   const [expanded, setExpanded] = useState<string | null>(initialCategory === "adoption" ? "adoption" : null);
   const [panel, setPanel] = useState<{ option: LifeActivityOption; feedback?: Memory; message?: string }>();
-  const [picker, setPicker] = useState<LifeActivityOption[]>([]);
+  const [picker, setPicker] = useState<LifeActivityOption[]>(() => initialDating ? datingProfiles(getLifeActivities(life)) : []);
   const [datingFilters, setDatingFilters] = useState<DatingFilters>({});
   const [choosingHeir, setChoosingHeir] = useState(false);
   const heirs = selected === "legacy" ? livingHeirs(life) : [];
@@ -351,6 +358,7 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
     const id = picker[0]?.branch?.id ?? panel?.option.id;
     setPicker([]);
     setPanel(undefined);
+    if (initialDating && onCategoryBack) { onCategoryBack(); return; }
     if (!id) return;
     requestAnimationFrame(() => {
       const row = screen.current?.querySelector<HTMLButtonElement>("[data-activity-id=" + CSS.escape(id) + "]");
@@ -382,7 +390,7 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
     panel?.feedback?.title[l] ?? panel?.option.label[l] ?? branch?.label[l] ?? ""
   }
     closeLabel={t("Затвори", "Close")} onClose={closePanel}>
-    {panel ? (panel.feedback ? <ActivityFeedback feedback={panel.feedback} {...{life, onJournal, onHospital, l}}/>
+    {panel ? (panel.feedback ? <ActivityFeedback feedback={panel.feedback} {...{life, onJournal, onHospital, onContact, l}}/>
       : panel.message ? <p className="activity-blocked" role="status">{panel.message}</p>
       : <ActivityDetails option={panel.option} onChoose={() => chooseActivity(panel.option)} l={l}/>)
       : branch && <>
@@ -423,44 +431,48 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
       </>}
   </ChoiceSheet>;
 
+  function directoryRow(item: Category) {
+    const single = singleDirectoryAction(item.id, availableByAge);
+    const open = expanded === item.id;
+    const inline = Boolean(single || open);
+    const control = <button type="button" key={item.id} data-category={item.id} aria-expanded={inline ? open : undefined}
+      aria-labelledby={"directory-title-" + item.id} aria-describedby={"directory-clue-" + item.id}
+      className={`activity-category activity-${item.id}`} onClick={() => inline ? setExpanded(open ? null : item.id) : changeCategory(item.id)}>
+      <span className="activity-category-icon"><CategoryIcon category={item} /></span>
+      <span className="activity-category-copy">
+        <strong id={"directory-title-" + item.id}>{categoryTitle(item)[l]}</strong>
+        <small id={"directory-clue-" + item.id}>{item.clue[l]}</small>
+      </span>
+      <Icon name={inline ? "down" : "next"} size={15} />
+    </button>;
+    return inline ? <div key={item.id} className="activity-disclosure">{control}
+      {open && rows(item, availableByAge.filter(option => option.category === item.id), true)}
+    </div> : control;
+  }
+
   if (!category) return <section key="directory" ref={screen} className={animateDirectory.current ? "more-screen menu-enter" : "more-screen"} aria-labelledby="more-heading">
     <header className="more-heading">
-      <MenuTitle onClose={onClose} closeLabel={closeLabel}><h1 ref={heading} id="more-heading" tabIndex={-1}>{t("Още", "More")}</h1></MenuTitle>
+      <MenuTitle onClose={onClose} closeLabel={closeLabel}><h1 ref={heading} id="more-heading" tabIndex={-1}>{lifeNavigationCopy.activities[l]}</h1></MenuTitle>
     </header>
     <div className="activity-directory more-directory">
-      {onNight && <button type="button" className="activity-category activity-night night-entry" data-testid="more-open-night" onClick={onNight}>
-        <span className="activity-category-icon"><Icon name="moon"/></span>
-        <span className="activity-category-copy"><strong>{t("След полунощ", "After Midnight")}</strong><small>{t("Дажби, убежище и Обет", "Rations, refuge and the oath")}</small></span>
-        <Icon name="next" size={15}/>
-      </button>}
-      {directory.filter(item => item.id !== "night-out" || availableByAge.some(option => option.category === item.id)).map(item => {
-        const single = singleDirectoryAction(item.id, availableByAge);
-        const open = expanded === item.id;
-        const inline = Boolean(single || open);
-        const control = <button type="button" key={item.id} data-category={item.id} aria-expanded={inline ? open : undefined}
-        aria-labelledby={"directory-title-" + item.id} aria-describedby={"directory-clue-" + item.id}
-        className={`activity-category activity-${item.id}`} onClick={() => inline ? setExpanded(open ? null : item.id) : changeCategory(item.id)}>
-        <span className="activity-category-icon"><CategoryIcon category={item} /></span>
-        <span className="activity-category-copy">
-          <strong id={"directory-title-" + item.id}>{item.title[l]}</strong>
-          <small id={"directory-clue-" + item.id}>{item.clue[l]}</small>
-        </span>
-        <Icon name={inline ? "down" : "next"} size={15} />
-      </button>;
-      return inline ? <div key={item.id} className="activity-disclosure">{control}
-        {open && rows(item, availableByAge.filter(option => option.category === item.id), true)}
-      </div> : control;
-      })}
+      {directorySections.map((section, index) => <React.Fragment key={section.title.en}>
+        <h2 className="activity-section-heading">{section.title[l]}</h2>
+        {index === 1 && onPlaces && <button type="button" className="activity-category" data-testid="open-city" onClick={onPlaces}>
+          <span className="activity-category-icon"><Icon name="places" /></span>
+          <span className="activity-category-copy"><strong>{t("Град и преместване", "City & moving")}</strong></span>
+          <Icon name="next" size={15}/>
+        </button>}
+        {section.items.filter(item => item.id !== "night-out" || availableByAge.some(option => option.category === item.id)).map(directoryRow)}
+      </React.Fragment>)}
       {!life.finished && life.age >= 10 && <button type="button" className="activity-category activity-justice"
         data-category="crime" onClick={onJustice}>
         <span className="activity-category-icon"><Icon name="justice"/></span>
-        <span className="activity-category-copy"><strong>{justiceTitle(life)[l]}</strong></span>
+        <span className="activity-category-copy"><strong>{lifeNavigationCopy.justice[l]}</strong><small>{justiceTitle(life)[l]}</small></span>
         <Icon name="next" size={15}/>
       </button>}
     </div>
     <div className="more-secondary">
-      {onPlaces && <button type="button" onClick={onPlaces}><Icon name="places" size={17}/>{t("Места", "Places")}<Icon name="next" size={15}/></button>}
-      {onAlbum && <button type="button" onClick={onAlbum}><Icon name="album" size={17} />{t("Албум", "Album")}<Icon name="next" size={15}/></button>}
+      {onNight && <button type="button" data-testid="more-open-night" onClick={onNight}><Icon name="moon" size={17}/>{t("След полунощ", "After Midnight")}<Icon name="next" size={15}/></button>}
       {!life.finished && <button type="button" className="more-give-up" onClick={onGiveUp}>
         <Icon name="close" size={17} />{t("Откажи се", "Give up")}<Icon name="next" size={15}/>
       </button>}
@@ -475,8 +487,8 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
   return <section key={detail ? `${detail.target.kind}-${detail.target.id}` : category.id} ref={screen} className={"more-screen activity-" + category.id} aria-labelledby="more-heading">
     <header className="more-heading">
       <MenuTitle back onClose={detail ? () => openDirectory() : selected === "fertility" ? () => changeCategory("hospital") : onCategoryBack ?? (() => changeCategory(null))}
-        closeLabel={detail ? (category.id === "pets" ? t("Назад към любимците", "Back to pets") : t("Назад към социалните мрежи", "Back to social media")) : selected === "fertility" ? t("Към болницата", "Back to Hospital") : onCategoryBack ? categoryBackLabel : t("Назад към Още","Back to More")}>
-        <h1 ref={heading} id="more-heading" tabIndex={-1}>{detail?.title[l] ?? category.title[l]}</h1>
+        closeLabel={detail ? (category.id === "pets" ? t("Назад към любимците", "Back to pets") : t("Назад към социалните мрежи", "Back to social media")) : selected === "fertility" ? t("Към болницата", "Back to Hospital") : onCategoryBack ? categoryBackLabel : lifeNavigationCopy.backToActivities[l]}>
+        <h1 ref={heading} id="more-heading" tabIndex={-1}>{detail?.title[l] ?? categoryTitle(category)[l]}</h1>
       </MenuTitle>
     </header>
     {detail ? <p className="activity-note">{detail.subtitle[l]}</p> : <CategoryStatus life={life} category={category.id} l={l}/>}

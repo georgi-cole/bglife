@@ -218,7 +218,7 @@ test("test access keeps purchases separate and reopens a real premium action fro
   await page.getByRole("button", { name: "Назад към Хора" }).tap();
   await page.getByRole("button", { name: "Към дневника", exact: true }).tap();
   await page.locator('[data-tab="more"]').tap();
-  await page.getByRole("button", { name: "Места", exact: true }).tap();
+  await page.getByTestId("open-city").tap();
   await expect(page.getByTestId("premium-action-vampire.lore")).toBeVisible();
   await page.getByTestId("premium-action-vampire.lore").tap();
   await expect(page.getByRole("dialog", { name: "Потърси местна легенда" })).toBeVisible();
@@ -480,6 +480,9 @@ test("the election can be resolved from the journal and the elected mandate cont
   await note.tap();
   const work = page.getByTestId("workplace").getByTestId("career-pack-politics");
   await expect(work).toBeVisible();
+  await expect(work).toContainText("Приоритет на мандата · Култура");
+  await expect(work).toContainText("Разпознаваемост");
+  await expect(work).toContainText("Последно публично развитие");
   await work.getByTestId("premium-action-local.education").tap();
   await page.getByRole("dialog").getByRole("button", { name: "Потвърди", exact: true }).tap();
   await expect(page.getByRole("dialog").getByRole("status")).toBeVisible();

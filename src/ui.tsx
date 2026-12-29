@@ -6,6 +6,7 @@ import { bilingualName } from "./lifeProfile.ts";
 import type { GameState } from "./engine.ts";
 import type { Language } from "./session.ts";
 import { isSchoolAge, pathOccupation } from "./lifePath.ts";
+import { lifeNavigationCopy } from "./activityNavigation.ts";
 
 const paths = {
   book: "M12 5C8 3 5 3 2 4v15c4-1 7-1 10 1 4-2 7-2 10-1V4c-4-1-7-1-10 1Zm0 0v15",
@@ -98,9 +99,9 @@ export function lifeOccupation(s: GameState, l: Language): string {
 export const homeName=(s:GameState,l:Language)=>({home:copy(l,"Семейният дом","Family home"),rumi:copy(l,"При леля Руми","Aunt Rumi’s flat"),shared:copy(l,"Споделена квартира","Shared flat")})[s.housing];
 export type Tab = "journal"|"career"|"workplace"|"people"|"assets"|"places"|"more"|"album";
 export const tabLabels=(l:Language,age:number):Record<Tab,string>=>({
-  journal:copy(l,"Дневник","Journal"), career:isSchoolAge(age)?copy(l,"Даскало","Education"):copy(l,"Кариера","Career"),
-  workplace:copy(l,"Работа","Work"), people:copy(l,"Хора","People"), assets:copy(l,"Състояние","Assets"),
-  places:copy(l,"Места","Places"), more:copy(l,"Още","More"), album:copy(l,"Албум","Album"),
+  journal:copy(l,"Дневник","Journal"), career:(isSchoolAge(age)?lifeNavigationCopy.school:lifeNavigationCopy.career)[l],
+  workplace:copy(l,"Работа","Work"), people:lifeNavigationCopy.people[l], assets:lifeNavigationCopy.money[l],
+  places:copy(l,"Места","Places"), more:lifeNavigationCopy.activities[l], album:copy(l,"Албум","Album"),
 });
 export const lifeStatLabels=(l:Language):Record<keyof GameState["stats"],string>=>({
   health:copy(l,"Здраве","Health"),

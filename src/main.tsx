@@ -45,6 +45,8 @@ import { PremiumCareerDialog } from "./PremiumCareer.tsx";
 import { isPremiumCareer, premiumWork, type PremiumCareerAction, type PremiumCareerId } from "./premiumCareers.ts";
 import { VipScreen } from "./VipScreen.tsx";
 import { createLifeInSlot, rewindBirthday, rewindLabel, rewindLife, rewindNotice, type VipSlot } from "./premiumLives.ts";
+import { lifeNavigationCopy } from "./activityNavigation.ts";
+import { randomLifeDraft, randomLifeLabel } from "./lifeProfile.ts";
 import { isWebPremiumPlaytest, previewPremiumProducts } from "./premiumAccess.ts";
 import type { PremiumProduct } from "./premiumModel.ts";
 import { storeCopy, wardrobeProductFor, type StoreProductId } from "./premiumStore.ts";
@@ -63,7 +65,7 @@ import { NightActionDialog, NightLifeScreen } from "./NightLifeScreen.tsx";
 import type { NightAct, NightSection } from "./nightLife.ts";
 import { isAwakenedVampire } from "./premiumVampire.ts";
 
-type Dialog="profile"|"family-tree"|"settings"|"replay"|"rewind"|"guide"|"give-up"|"pregnancy-end"|null;
+type Dialog="profile"|"family-tree"|"settings"|"replay"|"random-replay"|"rewind"|"guide"|"give-up"|"pregnancy-end"|null;
 type Screen = "home" | "history" | "game" | "album" | "avatar" | "store" | "premium" | "agenda" | "justice";
 const premiumPlaytest = isWebPremiumPlaytest();
 const premiumOwned = premiumPlaytest ? previewPremiumProducts : [];
@@ -105,14 +107,13 @@ function App(){
   const [homeIntro,setHomeIntro]=useState(()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const finishHomeIntro=useCallback(()=>setHomeIntro(false),[]);
   const [vip,setVip]=useState(initialTrialVip);
-  const [moreMenu,setMoreMenu]=useState<{category:LifeActivityCategory|null;parent:MoreParent;version:number}>({category:null,parent:"journal",version:0});
+  const [moreMenu,setMoreMenu]=useState<{category:LifeActivityCategory|null;parent:MoreParent;version:number;dating?:boolean}>({category:null,parent:"journal",version:0});
   const [assetStart,setAssetStart]=useState<"overview"|"funds"|"property">("overview");
   const [careerStart,setCareerStart]=useState<CareerPanel>();
   const [careerTrack,setCareerTrack]=useState<PremiumCareerId>();
   const [workTrack,setWorkTrack]=useState<PremiumCareerId>();
   const [careerReview,setCareerReview]=useState<{ id:string; life:GameState }>();
   const [placesFromCareer,setPlacesFromCareer]=useState(false);
-  const [albumFromMore,setAlbumFromMore]=useState(false);
   const [slideMenu,setSlideMenu]=useState(false);
   const [personAction,setPersonAction]=useState<PersonActionFlow|null>(null);
   const [cityPrompt,setCityPrompt]=useState<string|null>(null);
@@ -153,7 +154,7 @@ function App(){
   const rewindAge=showJournal?rewindBirthday(s,premiumOwned):undefined;
   const showNav=screen==="game"&&!showMemorial&&(tab==="journal"||tab==="career"||tab==="workplace");
   const showDecision=showJournal&&!s.finished&&!dialog&&!personAction&&!nightAction&&!careerAction&&!pregnancyNotice&&!s.lifeSystems.reproduction.naming
-    && !hasCourtDecision(s) && !inCustody(s);
+    && !hospitalTurn && !hasCourtDecision(s) && !inCustody(s);
   const {workDecision, decision:pendingDecision, explicit:optional}=showDecision
     ? journalPrompt(s,cityPrompt) : {workDecision:null,decision:null,explicit:false};
   const dialogTitle=dialog==="profile"?t("Профил","Profile"):dialog==="family-tree"?t("Родословно дърво","Family tree"):dialog==="settings"?t("Настройки","Settings"):dialog==="give-up"?t("Приключване на живота","End this life"):dialog==="pregnancy-end"?t("Прекъсване на бременността","End the pregnancy"):dialog==="rewind"?rewindLabel[l]:t("Нов живот","New life");
@@ -347,6 +348,14 @@ function App(){
     if(hasStartedLife(live.current.life))setDialog("replay");
     else openAvatarCreator();
   }
+  function startRandomLife(){
+    if(hasStartedLife(live.current.life))setDialog("random-replay");
+    else confirmRandomLife();
+  }
+  function confirmRandomLife(){
+    close();
+    startWithAvatar(randomLifeDraft());
+  }
   function openAvatarCreator(){
     avatarOrigin.current=screen==="game"?"game":"home";
     nextLogPosition.current=null;
@@ -380,8 +389,8 @@ function App(){
     focusScreen.current=true;
     setTab(which);
   }
-  function openMore(category:LifeActivityCategory|null=null,parent:MoreParent="journal"){
-    setMoreMenu(menu=>({category,parent,version:menu.version+1}));
+  function openMore(category:LifeActivityCategory|null=null,parent:MoreParent="journal",dating=false){
+    setMoreMenu(menu=>({category,parent,dating,version:menu.version+1}));
     route("more");
   }
   function openGuidance(destination:GuidanceDestination){
@@ -390,6 +399,7 @@ function App(){
       case "justice": openJustice(); return;
       case "hospital": case "adoption": setScreen("game");openMore(destination);return;
       case "bank": setScreen("game");openAssets("funds");return;
+      case "housing": setScreen("game");openAssets("property");return;
       case "workplace": setScreen("game");route("workplace");return;
       default: setScreen("game");route("career",destination);
     }
@@ -409,7 +419,7 @@ function App(){
       openJournal(live.current.life);
     }
   }
-  function openAssets(from:"overview"|"funds"){
+  function openAssets(from:"overview"|"funds"|"property"){
     setAssetStart(from);
     route("assets");
   }
@@ -424,8 +434,7 @@ function App(){
   function backFromCategory(){
     route(moreMenu.parent);
   }
-  function openAlbum(fromMore=false){
-    setAlbumFromMore(fromMore);
+  function openAlbum(){
     route("album");
   }
   function requestGiveUp(){
@@ -606,9 +615,6 @@ function App(){
   const closeLabel=screen==="album"?t("Към менюто","Back to main menu"):t("Към дневника","Back to journal");
   const closeMenu=()=>screen==="album"?openMenuScreen("home"):openJournal(live.current.life);
   const menuProps={onClose:closeMenu,closeLabel};
-  const albumMenu=albumFromMore
-    ? {onClose:()=>openMore(),closeLabel:t("Назад към Още","Back to More"),back:true}
-    : {...menuProps,back:true};
   const categoryBackLabel={
     people:t("Назад към Хора","Back to People"),
     places:t("Назад към Места","Back to Places"),
@@ -640,7 +646,7 @@ function App(){
     {notice&&<div className="save-notice" role="status"><span>{notice==="temporary"?t("Браузърът не запази играта. Можеш да изтеглиш копие от Настройки.","This browser couldn’t save your game. Download a backup in Settings."):notice==="recovered"?t("Дневникът е възстановен от предишния запис.","Your journal was restored from its previous save."):t("Предишният запис е повреден. Започваш нова глава.","The previous save was damaged. A new chapter has begun.")}</span><NavigationButton label={t("Затвори","Dismiss")} onClick={()=>setNotice(null)}/></div>}
     <div className={showMemorial?"game-layout memorial-layout":screen==="premium"&&premiumProduct==="vampire"?"game-layout night-layout":screen==="premium"&&premiumProduct==="vip"?"game-layout vip-layout":screen==="store"?"game-layout store-layout store-shop":screen==="premium"||screen==="agenda"?"game-layout store-layout":screen==="avatar"?"game-layout avatar-layout":screen==="game"?(tab==="journal"?"game-layout journal-layout":tab==="more"||tab==="people"||tab==="assets"?"game-layout more-layout":"game-layout"):screen==="history"?"game-layout history-layout":"game-layout start-layout"} ref={viewportRef}>
       <main className={screen==="home"?"main-column start-column":((tab==="people"||tab==="assets")&&screen==="game"&&slideMenu)?"main-column menu-enter":"main-column"} id="main" ref={mainRef} tabIndex={-1}>
-      {screen==="home"?<HomeHub life={s} l={l} intro={homeIntro} onIntroEnd={finishHomeIntro} onContinue={()=>openJournal(live.current.life)} onNewLife={startLife}
+      {screen==="home"?<HomeHub life={s} l={l} intro={homeIntro} onIntroEnd={finishHomeIntro} onContinue={()=>openJournal(live.current.life)} onNewLife={startLife} onRandomLife={startRandomLife}
         onStore={()=>openStore("home")} onLives={()=>premiumPlaytest ? openPremium("vip", "home") : openMenuScreen("album")}
         onGuide={()=>setDialog("guide")} onHistory={()=>openMenuScreen("history")} onSettings={openSettings}
         music={audioPreferences.music} onMusic={()=>toggleAudio("music")}/>:
@@ -686,18 +692,20 @@ function App(){
          onPremiumStore={pack=>{setCareerStart("special");setCareerTrack(pack);openStore("game",pack);}} onAction={requestCareerAction}/>:
        tab==="workplace"?<Workplace s={s} l={l} onClose={closeMenu} onCareer={()=>route("career")} initialTrack={workTrack} owned={premiumOwned}
          onPremiumAction={setCareerAction} onAction={requestCareerAction} onNight={nightAvailable?setNightAction:undefined}/>:
-       tab==="people"?<People {...menuProps} s={s} l={l} initialPerson={journalPerson} onFamily={()=>openMore("family","people")} onTree={()=>setDialog("family-tree")} onActivity={openPersonAction}
+       tab==="people"?<People {...menuProps} s={s} l={l} initialPerson={journalPerson} onFamily={()=>openMore("family","people")}
+        onDating={()=>openMore("family","people",true)} onLegacy={()=>openMore("legacy","people")} onTree={()=>setDialog("family-tree")} onActivity={openPersonAction}
         onSwitchHeir={id=>startHeir(id,true)} onNight={nightAvailable?setNightAction:undefined}/>:
        tab==="assets"?<Assets life={s} l={l} initialPage={assetStart} onClose={closeMenu} onRentals={()=>{setAssetStart("property");openPremium("rentals");}}
         onAction={id=>act(v=>doLifeActivity(v,id,s.age))} onJournal={entry=>openJournal(live.current.life,true,entry)}/>:
        tab==="places"?<Places back focusJobs={placesFromCareer} onClose={placesFromCareer?()=>route("career","vacancies"):()=>openMore()}
-        closeLabel={placesFromCareer?t("Назад към обявите","Back to vacancies"):t("Назад към Още","Back to More")}
+        closeLabel={placesFromCareer?t("Назад към обявите","Back to vacancies"):lifeNavigationCopy.backToActivities[l]}
         s={s} l={l} onVampire={()=>openPremium("vampire")} onNightAction={nightAvailable?setNightAction:undefined} onHolidays={()=>openMore("holidays","places")} onMove={relocate}/>:
-       tab==="more"?<More {...menuProps} key={moreMenu.version} life={s} l={l} initialCategory={moreMenu.category} animateEntry={slideMenu&&moreMenu.category===null}
-        onActivity={id=>act(v=>doLifeActivity(v,id,s.age))} onGiveUp={requestGiveUp} onSwitchHeir={id=>startHeir(id,true)} onJournal={()=>openJournal(live.current.life,true)} onHospital={()=>openMore("hospital")} onAlbum={()=>openAlbum(true)} onPlaces={()=>{setPlacesFromCareer(false);route("places");}} onJustice={()=>openJustice("more")}
+       tab==="more"?<More {...menuProps} key={moreMenu.version} life={s} l={l} initialCategory={moreMenu.category} initialDating={moreMenu.dating} animateEntry={slideMenu&&moreMenu.category===null}
+        onActivity={id=>act(v=>doLifeActivity(v,id,s.age))} onGiveUp={requestGiveUp} onSwitchHeir={id=>startHeir(id,true)} onJournal={()=>openJournal(live.current.life,true)} onHospital={()=>openMore("hospital")} onPlaces={()=>{setPlacesFromCareer(false);route("places");}} onJustice={()=>openJustice("more")}
         onNight={nightAvailable?()=>openNight():undefined}
+        onContact={id=>{setJournalPerson(id);route("people");}}
         onAesthetics={()=>{setMoreMenu({...moreMenu,category:"aesthetics"});openPremium("aesthetics");}} onCategoryBack={moreMenu.category?backFromCategory:undefined} categoryBackLabel={categoryBackLabel}/>:
-       <Album {...albumMenu} s={s} archive={session.album} l={l}/>}
+       <Album {...menuProps} back s={s} archive={session.album} l={l}/>}
     </main></div>
     {showNav&&!menuDialog&&<footer className="game-footer"><nav className="bottom-nav" aria-label={t("Навигация","Navigation")}>
       <div className="nav-inner">
@@ -763,11 +771,11 @@ function App(){
           <button className="secondary-button" autoFocus onClick={close}>{t("Продължи да играеш","Keep playing")}</button>
           <button className="primary-button end-life-confirm" data-testid="confirm-give-up" onClick={finishLife}>{t("Приключи живота","End this life")}</button>
         </div>
-      </>:dialog==="replay"?<>
+      </>:dialog==="replay"||dialog==="random-replay"?<>
         {replayAmbition&&<><h3>{replayAmbition.title[l]}</h3><p>{replayAmbition.detail[l]}</p></>}
         <p>{t("Можеш да избереш град на раждане или да оставиш избора на случайността. Този живот се пази в албума.",
           "Choose a birthplace or leave it to chance. This life stays in your album.")}</p>
-        <div className="dialog-actions"><button className="secondary-button" onClick={close}>{t("Назад","Back")}</button><button className="primary-button" data-testid="confirm-replay" onClick={openAvatarCreator}>{t("Към новия живот","Set up a new life")}</button></div>
+        <div className="dialog-actions"><button className="secondary-button" onClick={close}>{t("Назад","Back")}</button><button className="primary-button" data-testid="confirm-replay" onClick={dialog==="random-replay"?confirmRandomLife:openAvatarCreator}>{dialog==="random-replay"?randomLifeLabel[l]:t("Към новия живот","Set up a new life")}</button></div>
       </>:
       <div className="settings-list"><button type="button" data-testid="language" onClick={setLocale}>{t("Език","Language")}<strong>{l==="bg"?"Български → English":"English → Български"}</strong></button>
       <button type="button" data-testid="audio-music" aria-pressed={audioPreferences.music} onClick={()=>toggleAudio("music")}>{t("Музика","Music")}<strong>{audioPreferences.music?t("Включена","On"):t("Изключена","Off")}</strong></button>

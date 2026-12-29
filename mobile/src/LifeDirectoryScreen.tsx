@@ -4,14 +4,14 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getEstate, getLifeActivities, type GameState, type LifeActivityCategory } from "../../src/engine.ts";
 import { livingHeirs, livingSuccessionLabel } from "../../src/succession.ts";
-import { activityDetailTitle, activitySubdirectories, adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, optionsForActivityDirectory, showActivityInDirectory, singleDirectoryAction } from "../../src/activityNavigation.ts";
+import { activityCategoryCopy, activityDetailTitle, activitySections, activitySubdirectories, adoptionOptions, canRunInline, groupActivityOptions, isAdoptionApplication, lifeNavigationCopy, optionsForActivityDirectory, showActivityInDirectory, singleDirectoryAction } from "../../src/activityNavigation.ts";
 import { activeCompanionCount, MAX_ACTIVE_COMPANIONS } from "../../src/companions.ts";
 import { adoptionStatus } from "../../src/reproduction.ts";
 import { canAccessAdoption } from "../../src/lifeReproduction.ts";
 import { justiceShortcut } from "../../src/justice.ts";
 import { marriageSummary } from "../../src/maritalFinances.ts";
-import { relationshipDuration } from "../../src/relationships.ts";
 import { wardrobeProductFor } from "../../src/premiumStore.ts";
+import { relationshipDuration } from "../../src/relationships.ts";
 import { type Screens, useGame } from "./game";
 import { useLifeActivity } from "./LifeActivitySheet";
 import { TravelPlanner } from "./TravelPlanner";
@@ -23,20 +23,20 @@ import type { LifeIconName } from "./LifeIcon";
 import { LifeBanner, LifeMenuRow, type LifeTone } from "./LifeMenuRow";
 import { LivingSuccessionPicker } from "./LifeEpilogue";
 import { RewardedRestRow } from "./RewardedRestRow";
-import { ageLabel, base, gameColor as color, labels, lifeName, money, town, translation } from "./ui";
+import { base, gameColor as color, labels, lifeName, money, town, translation } from "./ui";
 
 const categories = {
-  hospital: { bg: "Болница", en: "Hospital", icon: "activity", tone: "coral" },
+  hospital: { ...activityCategoryCopy.hospital, icon: "activity", tone: "coral" },
   fertility: { bg: "Репродуктивно здраве", en: "Reproductive care", icon: "heart", tone: "coral" },
-  gym: { bg: "Спорт", en: "Sports", icon: "activity", tone: "jade" },
-  pets: { bg: "Домашни любимци", en: "Pets", icon: "heart", tone: "gold" },
-  holidays: { bg: "Почивки", en: "Holidays", icon: "place", tone: "blue" },
-  family: { bg: "Любов и семейство", en: "Love and family", icon: "heart", tone: "coral" },
+  gym: { ...activityCategoryCopy.gym, icon: "activity", tone: "jade" },
+  pets: { ...activityCategoryCopy.pets, icon: "heart", tone: "gold" },
+  holidays: { ...activityCategoryCopy.holidays, icon: "place", tone: "blue" },
+  family: { ...lifeNavigationCopy.family, icon: "heart", tone: "coral" },
   adoption: { bg: "Осиновяване", en: "Adoption", icon: "people", tone: "coral" },
-  fun: { bg: "Забавления", en: "Leisure", icon: "music", tone: "plum" },
-  "night-out": { bg: "Нощен живот", en: "Nightlife", icon: "night", tone: "plum" },
-  social: { bg: "Социални мрежи", en: "Social media", icon: "people", tone: "blue" },
-  legacy: { bg: "Наследство", en: "Legacy", icon: "journal", tone: "gold" },
+  fun: { ...activityCategoryCopy.fun, icon: "music", tone: "plum" },
+  "night-out": { ...activityCategoryCopy["night-out"], icon: "night", tone: "plum" },
+  social: { ...activityCategoryCopy.social, icon: "people", tone: "blue" },
+  legacy: { ...lifeNavigationCopy.legacy, icon: "journal", tone: "gold" },
 } as const satisfies Partial<Record<LifeActivityCategory, { bg: string; en: string; icon: LifeIconName; tone: LifeTone }>>;
 export type ActivityCategory = keyof typeof categories;
 
@@ -51,45 +51,46 @@ export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Scree
   const t = (bg: string, en: string) => translation(language, bg, en);
   const options = life.finished ? [] : getLifeActivities(life).filter(option =>
     (option.category === "legacy" || (option.minAge ?? 0) <= life.age) && showActivityInDirectory(life, option));
-  const openCategories = (Object.keys(categories) as ActivityCategory[]).filter(category => category !== "adoption" &&
-    (category === "family" && canAccessAdoption(life) || options.some(option => option.category === category)));
   const court = justiceShortcut(life);
+
+  function directoryRow(category: typeof activitySections[number]["categories"][number]) {
+    if (category === "aesthetics") return <View key={category} style={styles.list}>
+      <LifeMenuRow title={t("Гардероб", "Wardrobe")} detail={t("Прически и облекло", "Hair and outfits")}
+        icon="wardrobe" tone="gold" flat testID="more-wardrobe"
+        onPress={() => navigation.navigate("Premium", { id: wardrobeProductFor(life.avatar?.presentation) })} />
+      <LifeMenuRow title={activityCategoryCopy.aesthetics[language]} icon="appearance" tone="plum" flat
+        testID="open-aesthetics" onPress={() => navigation.navigate("Premium", { id: "aesthetics" })} />
+    </View>;
+    if (category === "night-out" && !options.some(option => option.category === category)) return null;
+    const option = singleDirectoryAction(category, options);
+    const open = expanded === category;
+    return <View key={category}>
+      <LifeMenuRow title={categories[category][language]} tone={categories[category].tone} icon={categories[category].icon}
+        testID={"open-activities-" + category} flat expanded={option ? open : undefined}
+        onPress={() => option ? setExpanded(open ? undefined : category) : navigation.navigate("Activities", { category })} />
+      {option && open && <View style={styles.inline}>
+        <LifeMenuRow title={option.label[language]} {...activityAppearance(option)} flat testID={"open-" + option.id}
+          onPress={() => canRunInline(option) ? activity.perform(option) : activity.open([option])}/>
+      </View>}
+    </View>;
+  }
 
   return <SafeAreaView style={base.page} edges={["bottom"]} testID="life-directory">
     <ScrollView contentContainerStyle={[base.scroll, styles.directory]}>
-      <LifeBanner title={lifeName(life, language)} detail={ageLabel(life.age, language) + " · " + town(life.city, language)}
-        icon="place" tone="jade" scene="hills" />
       {!life.finished && <>
-        <Text style={styles.section} accessibilityRole="header">{t("Външен вид", "Appearance")}</Text>
-        <View style={styles.list}>
-          <LifeMenuRow title={t("Гардероб", "Wardrobe")} detail={t("Прически и облекло", "Hair and outfits")}
-            tone="gold" icon="wardrobe" testID="more-wardrobe" onPress={() => navigation.navigate("Premium", { id: wardrobeProductFor(life.avatar?.presentation) })} />
-          <LifeMenuRow title={t("Салон", "Salon")} detail={t("Пробвай нова визия", "Try a new look")}
-            tone="plum" icon="appearance" testID="open-aesthetics" onPress={() => navigation.navigate("Premium", { id: "aesthetics" })} />
-        </View>
-      </>}
-      {!life.finished && <View style={styles.list}>
-        <Text style={styles.section} accessibilityRole="header">{t("Дейности", "Activities")}</Text>
-        <RewardedRestRow />
-        {openCategories.map(category => {
-          const option = singleDirectoryAction(category, options);
-          const open = expanded === category;
-          return <View key={category}>
-            <LifeMenuRow title={categories[category][language]} tone={categories[category].tone} icon={categories[category].icon}
-              testID={"open-activities-" + category} flat expanded={option ? open : undefined}
-              onPress={() => option ? setExpanded(open ? undefined : category) : navigation.navigate("Activities", { category })} />
-            {option && open && <View style={styles.inline}>
-              <LifeMenuRow title={option.label[language]} {...activityAppearance(option)} flat testID={"open-" + option.id}
-                onPress={() => canRunInline(option) ? activity.perform(option) : activity.open([option])}/>
-            </View>}
-          </View>;
-        })}
-        {life.age >= 10 && <LifeMenuRow title={court?.[language] ?? t("Правосъдие", "Justice")} tone="gold"
+        {activitySections.map((section, index) => <View key={section.title.en} style={styles.list}>
+          <Text style={styles.section} accessibilityRole="header">{section.title[language]}</Text>
+          {index === 1 && <LifeMenuRow title={t("Град и преместване", "City & moving")} icon="place" tone="jade" flat
+            testID="open-city" onPress={() => navigation.navigate("Places")} />}
+          {section.categories.map(directoryRow)}
+        </View>)}
+        {life.age >= 10 && <LifeMenuRow title={lifeNavigationCopy.justice[language]} detail={court?.[language]} tone="gold"
           icon="justice" testID="open-justice" onPress={() => navigation.navigate("Justice")} />}
-        <LifeMenuRow title={t("След полунощ", "After Midnight")} tone="plum" icon="night" testID="more-open-night"
-          onPress={() => navigation.navigate("Premium", { id: "vampire" })} />
-      </View>}
+        <RewardedRestRow />
+      </>}
       <Text style={styles.section} accessibilityRole="header">{t("Игра", "Game")}</Text>
+      {!life.finished && <LifeMenuRow title={t("След полунощ", "After Midnight")} tone="plum" icon="night" testID="more-open-night"
+        onPress={() => navigation.navigate("Premium", { id: "vampire" })} />}
       <LifeMenuRow title={t("Магазин", "Store")} icon="store" tone="gold" onPress={() => navigation.navigate("Store")} />
       <LifeMenuRow title={labels(language).settings} icon="settings" onPress={() => navigation.navigate("Settings")} />
       <LifeMenuRow title={t("Начало", "Home")} icon="home" testID="life-go-home" onPress={() => navigation.popTo("Home")} />
@@ -100,7 +101,7 @@ export function LifeDirectoryScreen({ navigation }: NativeStackScreenProps<Scree
 
 export function ActivitiesScreen({ route, navigation }: NativeStackScreenProps<Screens, "Activities">) {
   const { session: { life }, language, saving } = useGame();
-  const activity = useLifeActivity();
+  const activity = useLifeActivity(id => navigation.push("Person", { id }));
   const category = route.params.category === "adoption" ? "family" : route.params.category;
   const [adoptionOpen, setAdoptionOpen] = useState(route.params.category === "adoption");
   const [choosingHeir, setChoosingHeir] = useState(false);

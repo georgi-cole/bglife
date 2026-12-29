@@ -6,7 +6,7 @@ import { Icon, PlaySymbol, ageLabel, copy, tabLabels } from "./ui.tsx";
 import { guideCopy, guideSample, guideTopics } from "./howToPlayCopy.ts";
 import "./how-to-play.css";
 
-const topicIcons = { career: "school", people: "people", more: "more", activity: "trend" } as const;
+const topicIcons = { career: "school", people: "people", assets: "assets", more: "more", activity: "trend" } as const;
 
 type Props = {
   l: Language;

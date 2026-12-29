@@ -35,6 +35,23 @@ export type NewLifeDraft = {
 };
 
 export const randomBirthplaceLabel = t("Случаен град", "Random city");
+export const randomLifeLabel = t("Случаен живот", "Random life");
+
+export function sampleLifeSeed() {
+  return globalThis.crypto?.getRandomValues?.(new Uint32Array(1))[0] ?? Math.floor(Math.random() * 2 ** 32);
+}
+
+export function randomLifeIdentity(seed = sampleLifeSeed()) {
+  const choices = Object.keys(talents) as Talent[];
+  const presentation: AvatarPresentation = lifeDraw(seed, 0, 0x531ba287) < .5 ? "female" : "male";
+  return { seed, presentation, talent: choices[Math.floor(lifeDraw(seed, 0, 0x641e8d01) * choices.length)] };
+}
+
+export function randomLifeDraft(city: City | null = null, vip = false): NewLifeDraft {
+  const { seed, presentation, talent } = randomLifeIdentity();
+  return { seed, city, presentation, avatar: automaticAppearance(presentation, seed),
+    profile: { name: generatedName(seed, presentation), talent, vip, wealthy: false, disposition: null } };
+}
 
 export function randomBirthCity(seed: number): City {
   return cityIds[Math.floor(lifeDraw(seed, 0, 0x9ae82571) * cityIds.length)];

@@ -30,14 +30,15 @@ test("a financed investment home remains visible alongside a car after reopening
   const restored = decodeSave(encodeSave(life));
   assert.deepEqual(restored, life);
   const overview = assetPageData(restored, { kind: "overview" });
-  assert.match(overview.rows.find(row => row.page.kind === "property").hint.bg, /^2 /);
+  assert.equal(overview.rows.find(row => row.page.kind === "property").hint.bg, "1 имот");
+  const garage = overview.rows.find(row => row.page.kind === "collection" && row.page.shop === "vehicles");
+  assert.deepEqual(assetPageData(restored, garage.page).rows.map(row => row.page.good), ["city-car"]);
   const property = assetPageData(restored, { kind: "property" });
   const investment = property.rows.find(row => row.page.kind === "investment-property");
   assert.match(investment.label.bg, /Трявна #1/);
   const details = assetPageData(restored, investment.page);
   assert.equal(details.groups[0].fields[0].value, life.premium.rentals.properties[0].mortgage);
   assert.ok(details.groups[0].fields[1].value > 0);
-  assert.ok(property.rows.some(row => row.page.kind === "collection" && row.page.shop === "vehicles"));
 });
 
 test("a residential lease charges the deposit once, enters the budget and closes on moving", () => {
@@ -86,7 +87,7 @@ test("purchases move between shop, possessions and the journal with a single wal
 
 test("investments revalue on birthdays and sell for the saved portfolio value", () => {
   const adult = wealthyLife(18);
-  assert.deepEqual(assetPageData(adult, { kind: "finances" }).rows.map(row => row.page.kind), ["funds"]);
+  assert.deepEqual(assetPageData(adult, { kind: "finances" }).rows.map(row => row.page.kind), ["fund-market", "acquisitions"]);
   const funded = doLifeActivity(adult, "asset.invest.equities");
   const initial = funded.lifeSystems.assets.funds.equities;
   assert.ok(initial.value > 0);

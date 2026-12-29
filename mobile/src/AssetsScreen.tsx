@@ -2,11 +2,10 @@ import { useLayoutEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { assetPageData, paidDeposit, type AssetIcon, type AssetPage, type AssetRow } from "../../src/assetMenu.ts";
+import { assetPageData, housingFromReceipt, paidDeposit, type AssetIcon, type AssetPage, type AssetRow } from "../../src/assetMenu.ts";
 import { doLifeActivity, type Memory } from "../../src/engine.ts";
 import { type Screens, useGame } from "./game";
 import { LifeIcon, type LifeIconName } from "./LifeIcon";
-import { LifeBanner } from "./LifeMenuRow";
 import { ageLabel, base, Button, darkGame, gameColor as color, money, town, translation } from "./ui";
 
 const assetIcons: Record<AssetIcon, LifeIconName> = {
@@ -25,6 +24,7 @@ export function AssetsScreen({ navigation, route }: NativeStackScreenProps<Scree
   const t = (bg: string, en: string) => translation(language, bg, en);
   const format = (value: number, signed = false) => (signed && value > 0 ? "+" : "") + money(value, language);
   const wallet = money(life.cash, language);
+  const housing = receipt && housingFromReceipt(life, receipt);
 
   useLayoutEffect(() => {
     navigation.setOptions({ title: data.title[language], headerRight: () => <Text style={styles.wallet} numberOfLines={1}
@@ -67,10 +67,15 @@ export function AssetsScreen({ navigation, route }: NativeStackScreenProps<Scree
 
   return <SafeAreaView style={base.page} edges={["bottom"]} testID="assets-screen">
     <ScrollView contentContainerStyle={[base.scroll, styles.scroll]}>
-      {page.kind === "overview" && <LifeBanner title={t("Налични пари", "Cash balance")} detail={wallet} icon="assets" tone="gold" />}
       {receipt && <View style={[base.card, styles.receipt]} accessibilityLiveRegion="polite">
         <Text style={base.section}>{receipt.title[language]}</Text>
         <Text style={base.muted}>{receipt.text[language]}</Text>
+        {receipt.cashDelta !== 0 && <Text style={base.muted}>{t("Промяна в наличността", "Balance change")} · {format(receipt.cashDelta, true)}</Text>}
+        {housing && <Button secondary label={t("Към жилището", "View home")} testID="receipt-open-home" onPress={() => {
+          setReceipt(null);
+          if (page.kind === "lease-offer") navigation.goBack();
+          else navigation.replace("Assets", { page: housing });
+        }}/>}
         <Button secondary label={t("Към дневника", "Back to journal")} onPress={() => navigation.popTo("Journal")}/>
       </View>}
       {data.note && <Text style={base.muted}>{data.note[language]}</Text>}
