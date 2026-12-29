@@ -59,13 +59,14 @@ type Props = {
 };
 
 export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onRentals }: Props) {
-  const [page, setPage] = useState<AssetPage>({ kind: initialPage });
+  const [trail, setTrail] = useState<AssetPage[]>([{ kind: initialPage }]);
+  const page = trail[trail.length - 1];
   const [selected, setSelected] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<Memory | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const receiptStatus = useRef<HTMLDivElement>(null);
   const data = assetPageData(life, page);
-  const parent = assetParent(page);
+  const parent = trail.length > 1 ? trail[trail.length - 2] : assetParent(page);
   const t = (bg: string, en: string) => copy(l, bg, en);
 
   useLayoutEffect(() => {
@@ -84,7 +85,14 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
   function open(next: AssetPage) {
     setSelected(null);
     setReceipt(null);
-    setPage(next);
+    setTrail(current => [...current, next]);
+  }
+
+  function back() {
+    if (!parent) return onClose();
+    setSelected(null);
+    setReceipt(null);
+    setTrail(current => current.length > 1 ? current.slice(0, -1) : [parent]);
   }
 
   function transact(id: string) {
@@ -96,7 +104,7 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
 
   return <section className="assets-screen" aria-labelledby="assets-heading">
     <header className="assets-heading">
-      <MenuTitle back={Boolean(parent)} onClose={parent ? () => open(parent) : onClose}
+      <MenuTitle back={Boolean(parent)} onClose={back}
         closeLabel={parent ? t("Назад", "Back") : t("Към дневника", "Back to journal")}>
         <h1 id="assets-heading" tabIndex={-1} ref={heading}>{data.title[l]}</h1>
       </MenuTitle>
@@ -107,9 +115,6 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
         {t("Към дневника", "View in journal")}<Icon name="next" size={14}/>
       </button>
     </div>}
-    {page.kind === "property" && onRentals && <button type="button" className="secondary-button career-route-link" onClick={onRentals}>
-      <Icon name="home" size={18}/>{t("Имоти и наеми", "Property & Rentals")}<Icon name="next" size={14}/>
-    </button>}
     {data.note && <p className="asset-note">{data.note[l]}</p>}
     {data.summary && <dl className="asset-amount">
       <dt>{data.summary.label[l]}</dt><dd>{money(data.summary.value, l)}</dd>
@@ -134,6 +139,9 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
       {data.rows?.map(row => <AssetsRow key={row.label.en} row={row} l={l} onOpen={open}/>)}
     </div>}
     {data.banner && <AssetsRow row={data.banner} l={l} onOpen={open} banner/>}
+    {data.portfolioLink && onRentals && <button type="button" className="secondary-button career-route-link" onClick={onRentals}>
+      <Icon name="home" size={18}/>{data.portfolioLink[l]}<Icon name="next" size={14}/>
+    </button>}
     {Boolean(data.actions?.length) && <div className="asset-list">
         {data.actions?.map(option => <Transaction key={option.id} option={option} l={l}
         active={selected === option.id} onOpen={() => setSelected(selected === option.id ? null : option.id)}

@@ -1,8 +1,9 @@
 import { expect, test as base } from "@playwright/test";
 import { once } from "node:events";
 import { automaticAppearance } from "../src/lifeProfile.ts";
-import { doLifeActivity, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
+import { doLifeActivity, getLifeActivities, newProfileLife, playYear, skipDecision, startCareerLife } from "../src/engine.ts";
 import { contactDetails } from "../src/contactLives.ts";
+import { filterDatingOptions } from "../src/matchmaking.ts";
 import { continueAsHeir, heirsForSuccession, livingHeirs } from "../src/succession.ts";
 import { deserialize, serialize } from "../src/sessionCodec.ts";
 import { applyContentPlayPolicy, createPolicyProgress } from "../scripts/content-play-policies.mjs";
@@ -23,6 +24,18 @@ function born(seed, city) {
     profile: { name: "Яна Петрова", talent: "none", vip: false, wealthy: false, disposition: null } }));
 }
 
+function adultForActivities() {
+  let life = startCareerLife(newProfileLife({ seed: 108, city: "varna", presentation: "female",
+    avatar: automaticAppearance("female", 108),
+    profile: { name: "Яна Петрова", talent: "none", vip: true, wealthy: true, disposition: null } }));
+  while (life.age < 18 && !life.finished) {
+    const next = playYear(life);
+    if (next === life) throw new Error("Adult fixture stalled at " + life.age);
+    life = next;
+  }
+  return life;
+}
+
 async function open(page, life) {
   await page.route("https://raw.githubusercontent.com/georgi-cole/bglife/content-live/**", route => route.abort());
   await page.addInitScript(saved => {
@@ -37,6 +50,81 @@ async function open(page, life) {
 async function readLife(page) {
   return deserialize(await page.evaluate(() => localStorage.getItem("bglife.journal.v1"))).life;
 }
+
+test("dating filters narrow the catalogue and a chosen NPC appears with their biography", async ({ page }) => {
+  const life = adultForActivities();
+  const options = getLifeActivities(life).filter(option => option.branch?.id === "dating-app");
+  const candidates = filterDatingOptions(options, { gender: "female", local: "true" });
+  await open(page, life);
+  await page.getByRole("navigation").getByRole("button", { name: "Още", exact: true }).tap();
+  await page.locator('[data-category="family"]').tap();
+  await page.locator('[data-activity-id="dating-app"]').tap();
+  const sheet = page.getByRole("dialog");
+  await sheet.getByText("Филтри", { exact: true }).tap();
+  await sheet.getByLabel("Покажи ми").selectOption("female");
+  await sheet.getByLabel("Местоположение").selectOption("true");
+  await expect(sheet.locator("[data-activity-person]")).toHaveCount(candidates.length);
+  await sheet.locator(`[data-activity-person="${candidates[0].id}"]`).tap();
+  await sheet.getByRole("button", { name: "Потвърди", exact: true }).tap();
+  await expect.poll(async () => (await readLife(page)).lifeSystems.family.partner).toBe(candidates[0].id.split(".").at(-1));
+  await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
+  await page.getByRole("button", { name: "Назад към Още", exact: true }).tap();
+  await page.getByRole("button", { name: "Към дневника", exact: true }).tap();
+  await page.getByRole("navigation").getByRole("button", { name: "Хора", exact: true }).tap();
+  await page.locator(`[data-person="${candidates[0].id.split(".").at(-1)}"]`).tap();
+  await expect(page.getByRole("heading", { name: "Живот и семейство" })).toBeVisible();
+  await expect(page.getByText(/^Спестявания .*Имущество/)).toBeVisible();
+});
+
+test("the wedding menu applies a prenup before signing and offers a regional celebration", async ({ page }) => {
+  let life = adultForActivities();
+  const match = getLifeActivities(life).find(option => option.branch?.id === "dating-app");
+  life = doLifeActivity(life, match.id);
+  for (const id of ["family.time-together", "family.time-together", "family.time-together", "family.commit", "family.engage"]) {
+    const next = doLifeActivity(life, id);
+    expect(next, id).not.toBe(life);
+    life = next;
+  }
+  await open(page, life);
+  await page.getByRole("navigation").getByRole("button", { name: "Още", exact: true }).tap();
+  await page.locator('[data-category="family"]').tap();
+  const wedding = page.locator('[data-activity-id="wedding-plan"]');
+  await wedding.tap();
+  const sheet = page.getByRole("dialog");
+  await sheet.locator('[data-activity-person="family.marriage-contract"]').tap();
+  await sheet.getByRole("button", { name: "Потвърди", exact: true }).tap();
+  await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
+  await wedding.tap();
+  const ceremony = sheet.locator('[data-activity-person="family.marry.horo"]');
+  await expect(ceremony).toContainText("Брачен договор");
+  await ceremony.tap();
+  await sheet.getByRole("button", { name: "Потвърди", exact: true }).tap();
+  await expect(sheet).toContainText("край морето");
+  const married = await readLife(page);
+  expect(married.lifeSystems.familyDrama.marriage.regime).toBe("contract");
+});
+
+test("nightlife venues let the player meet someone and revisit their profile", async ({ page }) => {
+  await open(page, adultForActivities());
+  await page.getByRole("navigation").getByRole("button", { name: "Още", exact: true }).tap();
+  await page.locator('[data-category="night-out"]').tap();
+  for (const venue of ["bar", "club", "dinner", "live"]) {
+    await expect(page.locator(`[data-activity-id="night-out.${venue}"]`)).toBeVisible();
+  }
+  await page.locator('[data-activity-id="night-out.bar"]').tap();
+  const sheet = page.getByRole("dialog");
+  await sheet.locator('[data-activity-person="night-out.bar.meet"]').tap();
+  await sheet.getByRole("button", { name: "Потвърди", exact: true }).tap();
+  const [id, person] = Object.entries((await readLife(page)).lifeSystems.family.individuals)[0];
+  await expect(sheet).toContainText(person.name.bg);
+  await sheet.getByRole("button", { name: "Затвори", exact: true }).tap();
+  await page.getByRole("button", { name: "Назад към Още", exact: true }).tap();
+  await page.getByRole("button", { name: "Към дневника", exact: true }).tap();
+  await page.getByRole("navigation").getByRole("button", { name: "Хора", exact: true }).tap();
+  await page.locator(`[data-person="${id}"]`).tap();
+  await expect(page.getByRole("heading", { name: person.name.bg })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Живот и семейство" })).toBeVisible();
+});
 
 function lifeWithLivingChild() {
   let life = born(42, "varna");

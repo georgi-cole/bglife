@@ -322,6 +322,15 @@ function propertyFact(property: Property, life?: GameState): Text {
   return t(wording("bg"), wording("en"));
 }
 
+export function investmentHomes(state: RentalState | undefined) {
+  return (state?.properties ?? []).map(home => ({
+    id: home.id, title: t(labelProperty(home, "bg"), labelProperty(home, "en")),
+    city: home.market, condition: home.condition, value: home.value,
+    mortgage: home.mortgage, installment: Math.min(home.installment, home.mortgage + Math.ceil(home.mortgage * mortgageRate)),
+    debt: home.operatingDebt, annualRent: home.lease?.annualRent, listed: home.listedAt !== undefined,
+  }));
+}
+
 export function rentalsView(life: GameState, state = initial(), commerceBlocked?: Text, rules: PremiumRules = 2): PremiumView {
   const { lastYear } = state;
   const facts = [

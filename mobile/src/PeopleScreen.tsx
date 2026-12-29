@@ -119,6 +119,7 @@ export function PersonScreen({ navigation, route }: NativeStackScreenProps<Scree
         <View style={base.card}>
           {info?.education && <Text style={base.body}>{info.education[language]}</Text>}
           {info?.work && <Text style={base.body}>{info.work[language]}</Text>}
+          {info?.formerWork && <Text style={base.body}>{info.formerWork[language]}</Text>}
           {relationship && <Text style={base.body}>{life.deceased[relationship.partner]
             ? t("Партньорът е починал", "Partner has died")
             : (relationship.married ? t("В брак с ", "Married to ") : t("Във връзка с ", "In a relationship with "))
@@ -127,6 +128,10 @@ export function PersonScreen({ navigation, route }: NativeStackScreenProps<Scree
           {finances && <Text style={base.body}>{finances[language]}</Text>}
           {reconciliation && <Text style={base.body}>{reconciliation[language]}</Text>}
         </View>}
+      {!!info?.biography.length && <View style={styles.biography}>
+        <Text style={base.section} accessibilityRole="header">{t("Живот и семейство", "Life and family")}</Text>
+        {info.biography.map(line => <Text style={base.body} key={line.en}>{line[language]}</Text>)}
+      </View>}
       {activity.result && <Text style={styles.notice} accessibilityLiveRegion="polite" testID="person-result">{activity.result}</Text>}
       {nightActions.length > 0 && <View style={styles.group}>
         <Text style={styles.section} accessibilityRole="header">{t("След полунощ", "After Midnight")}</Text>
@@ -175,4 +180,5 @@ const styles = StyleSheet.create({
   profile: { padding: 14, gap: 14, backgroundColor: darkGame ? "#45303F" : color.deep, borderRadius: 18, flexDirection: "row", alignItems: "center" },
   profileName: { color: originalColor.surface, fontSize: 23 },
   profileDetail: { color: "#DFE7D7", fontSize: 14, lineHeight: 19 },
+  biography: { gap: 7, borderTopWidth: 1, borderColor: color.line, paddingTop: 10 },
 });

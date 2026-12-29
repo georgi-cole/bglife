@@ -197,7 +197,7 @@ export function VipScreen({ navigation, initialAction }: {
             const id = action.id;
             const option = isVipOrigin(id) ? id : undefined;
             return <Pressable key={id} accessibilityRole="button" disabled={saving} testID={"premium-action-" + id}
-              style={[styles.familyAction, option && {borderLeftColor:originColor[option]}]} onPress={() => openSheet({kind:"family", id})}>
+              style={styles.familyAction} onPress={() => openSheet({kind:"family", id})}>
               <LifeIcon name={option ? originIcons[option] : "pencil"} size={22} tint={option ? originColor[option] : brass}/>
               <View style={styles.flex}><Text style={styles.slotName}>{action.label[language]}</Text>
                 {option && <Text style={styles.hint}>{vipOrigins[option][language]}</Text>}</View>
@@ -319,16 +319,16 @@ const styles = StyleSheet.create({
     borderColor: "#577157", borderTopWidth: 1, borderBottomWidth: 1 },
   branchIcon: { alignItems: "center", justifyContent: "center", width: 38, height: 38, borderRadius: 19, borderColor: "#A38D60", borderWidth: 1 },
   branchTitle: { color: brass, fontFamily: editorialSerif, fontSize: 20, fontWeight: "700", marginBottom: 2 },
-  origin: { flexDirection: "row", alignItems: "center", gap: 11, padding: 11, borderLeftWidth: 2, borderColor: "#A48F65", backgroundColor: "#243D2E" },
-  event: { gap: 4, padding: 11, backgroundColor: "#1A3329", borderLeftWidth: 2, borderColor: "#8DB39A" },
+  origin: { flexDirection: "row", alignItems: "center", gap: 11, padding: 11, borderBottomWidth: 1, borderColor: "#79734E", backgroundColor: "#243D2E" },
+  event: { gap: 4, padding: 11, backgroundColor: "#1A3329", borderTopWidth: StyleSheet.hairlineWidth, borderColor: "#526E5A" },
   familyAction: { padding: 11, gap: 8, flexDirection: "row", alignItems: "center", minHeight: 47, backgroundColor: "#21382D",
-    borderWidth: 1, borderLeftWidth: 3, borderColor: "#526E5A", borderRadius: 6 },
+    borderWidth: 1, borderColor: "#526E5A", borderRadius: 6 },
   styleTile: { flex: 1, minWidth: 0, overflow: "hidden", borderWidth: 1, borderColor: "#4F6857", borderRadius: 8, backgroundColor: "#1C3328" },
   styleSelected: { borderColor: brass },
   stylePreview: { height: 91, alignItems: "center", justifyContent: "center", borderBottomWidth: 1, borderColor: "#7A735C" },
   themePreview: { backgroundColor: "#372A48" },
   framePreview: { backgroundColor: "#3A4632" },
-  book: { borderLeftWidth: 4, borderWidth: 1, borderColor: "#AC87B6", borderRadius: 5, padding: 7, gap: 4, width: 52,
+  book: { borderBottomWidth: 3, borderWidth: 1, borderColor: "#AC87B6", borderRadius: 5, padding: 7, gap: 4, width: 52,
     backgroundColor: "#2A2339", transform: [{rotate:"-9deg"}] },
   bookLine: { height: 1, backgroundColor: "#B994BF" },
   bookShort: { width: "65%" },
@@ -340,6 +340,6 @@ const styles = StyleSheet.create({
   switchTrackOn: { backgroundColor: brass, justifyContent: "flex-end", borderColor: brass },
   switchKnob: { width: 9, height: 9, borderRadius: 5, backgroundColor: "#BEC6B4" },
   switchKnobOn: { backgroundColor: "#213E2E" },
-  receipt: { flexDirection: "row", alignItems: "center", gap: 7, padding: 10, backgroundColor: "#2B4837", borderLeftWidth: 2, borderColor: brass },
+  receipt: { flexDirection: "row", alignItems: "center", gap: 7, padding: 10, backgroundColor: "#2B4837", borderBlockColor: "#907953", borderTopWidth: 1, borderBottomWidth: 1 },
   receiptText: { flex: 1, color: ink, fontSize: 14, lineHeight: 19 },
 });

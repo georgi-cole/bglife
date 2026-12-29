@@ -24,8 +24,8 @@ import { childhoodMoment, openChildhoodMoment } from "./childhoodEvents.ts";
 import { healthCareCase, mortalityCondition, treatHealth } from "./lifeHealth.ts";
 import { heirPickerActivities } from "./inheritanceActivities.ts";
 import { healthCareActivities, healthCareIds } from "./lifeCare.ts";
-import { recordContactDeath, settlePeople, type Bereavement } from "./lifeLoss.ts";
-import { capRepeatedStats, recurringSystems, recurringTrust, recurringUses, usesActivityRhythm } from "./activityRhythm.ts";
+import { farewellActivity, recordContactDeath, settlePeople, type Bereavement, type DeathNotice } from "./lifeLoss.ts";
+import { activityOccurrences, capRepeatedStats, recurringSystems, recurringTrust, recurringUses, usesActivityRhythm } from "./activityRhythm.ts";
 import { applyPremium, premiumAgenda, premiumView, savedPremiumRules, settlePremiumYear, type PremiumState } from "./premiumGameplay.ts";
 import { isPremiumProduct, type PremiumProduct, type PremiumRules } from "./premiumModel.ts";
 import { advancePoliticalCircle, type PoliticalCircle } from "./politicalConnections.ts";
@@ -54,7 +54,8 @@ import { hasCourtDecision, inCustody, justiceRestriction, type JusticeState } fr
 import { advanceCompanions, companionsAtHome } from "./companions.ts";
 import { progressionActivities, progressionPrompts, startLifeProgression } from "./lifeProgression.ts";
 import { closeHouseholdYear } from "./householdBudget.ts";
-import { afterPartnerMove } from "./matchmaking.ts";
+import { isHomeLeaseStart, settleHomeLease } from "./homeLease.ts";
+import { afterPartnerMove, replayDatingActivity } from "./matchmaking.ts";
 
 export { hasPendingStoryDecision } from "./story.ts";
 export { lifeHeirLabel, lifePartnerLabel, lifeStatKeys } from "./lifeActivities.ts";
@@ -138,6 +139,8 @@ export type Memory = {
   workImpact?: WorkImpact;
   medicalCare?: true;
   bereavement?: Bereavement;
+  deathNotice?: DeathNotice;
+  activityTake?: { occurrence: number; firstAge: number };
 };
 
 export type GameState = {
@@ -306,7 +309,8 @@ export function getScene(s: GameState): Scene | null {
 
 function cashEffect(s: GameState, effect?: Effect): number {
   const leavingShared = effect?.housing !== undefined && effect.housing !== "shared" && s.housing === "shared";
-  return (effect?.cash ?? 0) + (leavingShared ? s.deposit : 0);
+  const leavingLease = effect?.city !== undefined && effect.city !== s.city;
+  return (effect?.cash ?? 0) + (leavingShared ? s.deposit : 0) + (leavingLease ? s.lifeSystems.homeLease?.deposit ?? 0 : 0);
 }
 
 function available(s: GameState, option: Option): boolean {
@@ -408,7 +412,7 @@ export function getActions(s: GameState): Action[] {
 }
 
 export function movingCost(s: GameState): number {
-  return Math.max(0, MOVE_COST - s.deposit);
+  return Math.max(0, MOVE_COST - s.deposit - (s.lifeSystems.homeLease?.deposit ?? 0));
 }
 
 export function moveBlocker(s: GameState, city: City): Text | null {
@@ -441,7 +445,10 @@ function moveTo(s: GameState, city: City): GameState {
   const leavingJob = !s.path && s.localJob !== null && s.retirement === null;
   const choice: Action = {
     id: "move." + city, label: { bg: "Преместване", en: "Moving home" },
-    result: { bg: "Премести се " + inCityBg(city) + ".", en: "You moved to " + town.en + "." },
+    result: {
+      bg: "Премести се " + inCityBg(city) + "." + (s.lifeSystems.homeLease ? " Приключи стария наем и получи депозита си." : ""),
+      en: "You moved to " + town.en + "." + (s.lifeSystems.homeLease ? " You ended your old lease and got your deposit back." : ""),
+    },
     effect: { city, housing: "home", cash: -MOVE_COST, ...(leavingJob && { career: "student" }),
       ...(s.path && { removeFlags: ["fridays", "ownRoom"] }) },
   };
@@ -503,6 +510,8 @@ function applyEffect(s: GameState, effect?: Effect): GameState {
   for (const id of storyPeople) trust[id] = Math.max(0, Math.min(100, trust[id] + (effect.trust?.[id] ?? 0)));
   return {
     ...s, city: effect.city ?? s.city, housing: newHousing, career: effect.career ?? s.career,
+    ...(s.lifeSystems.homeLease && effect.city && effect.city !== s.city
+      && { lifeSystems: { ...s.lifeSystems, homeLease: undefined } }),
     path: s.path && effect.city && effect.city !== s.city ? relocatePath(s.path, effect.city) : s.path,
     cash: s.cash + cashEffect(s, effect), deposit, flags: [...flags], trust,
   };
@@ -519,6 +528,10 @@ function applyOption(s: GameState, kind: "choice" | "action", option: Option, ti
     person: option.effect?.person, witnesses, cashDelta: result.cash - s.cash, statsDelta: statsChange(s.stats, stats),
     ...(situation && { decision: { choice: option.label, situation } }),
     ...(rules.care && { medicalCare: true }),
+    ...(rules.rhythm && { activityTake: {
+      occurrence: activityOccurrences(s, option.id),
+      firstAge: s.history.find(entry => entry.kind === "action" && entry.id === option.id)?.age ?? s.age,
+    } }),
   };
   if (result.city !== s.city) memory.movedTo = result.city;
   if (result.career !== s.career && !option.id.startsWith("move.") && !option.id.startsWith("life.work.")) memory.startedCareer = result.career;
@@ -624,7 +637,7 @@ export function getLifeActivities(s: GameState): LifeActivityOption[] {
   return [...heirPickerActivities(s), ...visible].filter(definition => definition.id !== "adoption.apply" || !resourceApplication)
     .filter(definition => !definition.id.startsWith("pets.wait.")
       && (!s.lifeSystems.pets.companions || !["pets.play", "pets.vet"].includes(definition.id))
-      && (s.progressionFrom === undefined || !["family.tinder", "family.dating-service"].includes(definition.id)))
+      && ((!s.path && s.progressionFrom === undefined) || !["family.tinder", "family.dating-service"].includes(definition.id)))
     .map(definition => lifeActivityOption(s, definition));
 }
 
@@ -637,7 +650,10 @@ export function getPersonActivities(s: GameState, contact: PeopleId): LifeActivi
     ...(isKin(contact) ? kinActivities(s, contact) : []),
     ...getPeopleActivityDefinitions(contact),
   ];
-  return definitions.filter(definition => !definition.replayOnly && (!definition.visible || definition.visible(s))
+  const childMenu = (s.path || s.progressionFrom !== undefined) && contact.startsWith("child-");
+  return definitions.filter(definition => !definition.replayOnly
+    && (!childMenu || (definition.id !== "people." + contact + ".bedtime" && definition.id !== "people." + contact + ".board-game"))
+    && (!definition.visible || definition.visible(s))
     && (!definition.sameCity || !remote) && (!definition.city || definition.city === s.city))
     .map(definition => {
       const option = lifeActivityOption(s, definition);
@@ -662,7 +678,8 @@ function applyLifeActivity(s: GameState, id: string, expectedAge: number, replay
   const useCareRules = s.lifespanStart !== null && healthCareIds.has(id) && (!replaying || rules.care === 1);
   if (rules.care && !useCareRules) return s;
   const definition = useCareRules ? healthCareActivities(s).find(action => action.id === id)
-    : getLifeActivityDefinition(id) ?? progressionActivities(s).find(action => action.id === id) ?? kinActivityById(s, id);
+    : getLifeActivityDefinition(id) ?? farewellActivity(s, id) ?? (replaying ? replayDatingActivity(s, id) : undefined)
+      ?? progressionActivities(s).find(action => action.id === id) ?? kinActivityById(s, id);
   if (!definition || (definition.replayOnly && !replaying)) return s;
   if (s.lifeSystems.pets.companions && (id === "pets.play" || id === "pets.vet")) return s;
   // Old journals may contain meetings recorded before contact locations were enforced.
@@ -697,7 +714,8 @@ function applyLifeActivity(s: GameState, id: string, expectedAge: number, replay
   const changedSystems = recurringSystems(s, resolution?.lifeSystems ?? definition.update?.(s) ?? s.lifeSystems,
     definition, repeats);
   const lifeSystems = trackRelationship(s, changedSystems, id);
-  return { ...result, lifeSystems: definition.resolvesMedicalIssue ? treatHealth(lifeSystems, s.age) : lifeSystems };
+  return { ...result, lifeSystems: definition.resolvesMedicalIssue ? treatHealth(lifeSystems, s.age) : lifeSystems,
+    ...(isHomeLeaseStart(id) && { housing: "home", deposit: 0 }) };
 }
 
 export function doPathAction(s: GameState, id: string, expectedAge = s.age): GameState {
@@ -814,10 +832,11 @@ export function giveUp(s: GameState, expectedAge = s.age): GameState {
       ? { bg: "Приключи историята на Милен. Дневникът му остава в албума.", en: "You ended Milen’s story. His journal stays in the album." }
       : { bg: "Приключи тази история на Мила. Дневникът ѝ остава в албума.", en: "You ended this story for Mila. Her journal stays in the album." },
   };
+  const settled = settleHomeLease(s, 0, true);
   return settlePremiumYear({
-    ...s, finished: true, endReason: "gaveUp", sceneId: "", choiceId: null,
-    lifeSystems: updateReproduction(s, { pregnancy: null, adoption: null, notice: null }),
-    history: [...s.history, memory], commands: [...s.commands, { age: s.age, kind: "end" }],
+    ...settled, finished: true, endReason: "gaveUp", sceneId: "", choiceId: null,
+    lifeSystems: updateReproduction(settled, { pregnancy: null, adoption: null, notice: null }),
+    history: [...settled.history, memory], commands: [...s.commands, { age: s.age, kind: "end" }],
   }, true);
 }
 
@@ -951,6 +970,7 @@ function advanceYearCore(s: GameState, expectedAge: number, cityResult: CityEven
     history: [...s.history, ...pathMemories, memory], commands: [...s.commands, yearCommand],
     endReason: death ? "death" : finished ? "chapter" : null,
   };
+  if (pathFinances) closed = settleHomeLease(closed, pathFinances.housingDue - pathFinances.housing);
   closed = settlePremiumYear(closed, finished);
   if (death) {
     closed.lifeSystems = updateReproduction(closed, { pregnancy: null, adoption: null });

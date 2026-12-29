@@ -34,6 +34,7 @@ const categories = {
   family: { bg: "Любов и семейство", en: "Love and family", icon: "heart", tone: "coral" },
   adoption: { bg: "Осиновяване", en: "Adoption", icon: "people", tone: "coral" },
   fun: { bg: "Забавления", en: "Leisure", icon: "music", tone: "plum" },
+  "night-out": { bg: "Нощен живот", en: "Nightlife", icon: "night", tone: "plum" },
   social: { bg: "Социални мрежи", en: "Social media", icon: "people", tone: "blue" },
   legacy: { bg: "Наследство", en: "Legacy", icon: "journal", tone: "gold" },
 } as const satisfies Partial<Record<LifeActivityCategory, { bg: string; en: string; icon: LifeIconName; tone: LifeTone }>>;

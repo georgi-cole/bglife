@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, paddingHorizontal: 10, overflow: "hidden",
   },
   destinationLabel: { color: "#FFF2D6", fontFamily: serif, fontSize: 16, fontWeight: "700", flexShrink: 1 },
-  lives: { backgroundColor: "#412D33", borderColor: "#936C57", borderLeftWidth: 3 },
+  lives: { backgroundColor: "#412D33", borderColor: "#936C57" },
   history: { backgroundColor: "#294036", borderColor: "#8D9A74" },
   historyArt: { position: "absolute", right: 0, top: 0, width: "80%", height: "100%", opacity: 0.75 },
   historyTint: { backgroundColor: "#1E382EC2" },

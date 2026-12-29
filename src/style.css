@@ -168,15 +168,36 @@ summary::-webkit-details-marker { display: none; }
 .primary-button.rewind-button:hover { background: #d3e2fc; }
 .ending-actions, .dialog-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
 .ending-moments { list-style: none; margin: .8rem 0 1rem; padding: 0; display: grid; gap: .65rem; }
-.ending-moments li { display: grid; gap: .18rem; padding-left: .6rem; border-left: 2px solid var(--rule); }
+.ending-moments li { display: grid; gap: .18rem; padding: .5rem 0 0; border-top: 1px solid var(--rule); }
 .ending-moments small { color: var(--secondary); }
-.journal-bereavement { margin: .55rem 0; padding: .8rem 1rem; border: 1px solid #6f6074; border-left: .2rem solid #aa91b2; border-radius: .74rem; background: #302833; }
-.journal-bereavement > span { display: block; color: #dec8e5; font-size: .75rem; }
-.journal-bereavement strong { display: block; margin-top: .18rem; font-size: 1.08rem; }
-.journal-bereavement p { color: var(--secondary); margin: .25rem 0 0; }
-.journal-bereavement ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: .55rem 0 0; padding: 0; list-style: none; }
-.journal-bereavement li { padding: .18rem .4rem; border-radius: .3rem; background: #4a3348; color: #f0cadd; font-size: .74rem; }
-.journal-bereavement ul:empty { display: none; }
+.journal-bereavement { display: grid; gap: .55rem; margin: .55rem 0; padding: .65rem .85rem;
+  border-bottom: 1px solid #63544b; background: #302926; }
+.bereavement-rule { display: flex; align-items: center; gap: .55rem; }
+.bereavement-rule::before, .bereavement-rule::after { content: ""; height: 1px; background: #82705d; flex: 1; }
+.bereavement-rule span { width: .3rem; height: .3rem; background: #d3b792; transform: rotate(45deg); }
+.bereavement-profile { display: flex; width: 100%; gap: .7rem; color: inherit; background: none; border: 0;
+  text-align: start; align-items: center; padding: .15rem 0; }
+.bereavement-profile:hover .bereavement-copy strong { text-decoration: underline; text-underline-offset: .18em; }
+.bereavement-portrait { flex: none; width: 3.15rem; height: 3.15rem; border-radius: 50%; overflow: hidden; }
+.bereavement-copy { display: grid; gap: .08rem; flex: 1; min-width: 0; }
+.bereavement-copy strong { font-family: Georgia, serif; font-size: 1.35rem; line-height: 1.2; }
+.bereavement-copy small, .bereavement-copy > span, .bereavement-impact { color: #d6c4b8; font-size: .81rem; }
+.bereavement-impact { display: flex; gap: .6rem; }
+.bereavement-impact:empty { display: none; }
+.journal-death-note { display: grid; gap: .45rem; border-top: 1px solid var(--rule); padding: .55rem 0; }
+.journal-death-note p { display: grid; gap: .1rem; margin: 0; }
+.journal-death-note p span { color: var(--secondary); font-size: .86rem; }
+.farewell-plan { border-top: 1px solid #69584c; }
+.farewell-plan > summary { min-height: 2.6rem; padding: .4rem 0; display: flex; align-items: center;
+  justify-content: space-between; list-style: none; cursor: pointer; font-weight: 700; }
+.farewell-plan > summary::-webkit-details-marker { display: none; }
+.farewell-plan[open] > summary svg { transform: rotate(180deg); }
+.farewell-actions { display: flex; flex-wrap: wrap; gap: 0 .7rem; }
+.farewell-plan .farewell-actions { padding: .15rem 0 .45rem .65rem; }
+.farewell-choice { background: transparent; color: #ead2b1; border: 0; min-height: 2.65rem; padding: .28rem 0;
+  text-align: start; font-size: .83rem; text-decoration: underline; text-underline-offset: .22em; }
+.farewell-choice:disabled { opacity: .6; cursor: default; }
+.farewell-choice:hover:enabled { color: #fff1d8; }
 .journal-health-alert[data-guidance] { align-items: flex-start; flex-wrap: wrap; margin-bottom: .6rem; }
 .journal-links { display: flex; flex-wrap: wrap; gap: .45rem; }
 .journal-links .secondary-button { min-height: 2.75rem; font-size: .82rem; }
@@ -214,7 +235,7 @@ summary::-webkit-details-marker { display: none; }
 .colour-3 { background: #4f3f34; color: #ffca9b; }
 .relation-evidence { color: var(--mint); display: flex; align-items: center; gap: .4rem; font-size: .82rem; }
 .mem-details { margin-top: .55rem; border-top: 1px solid var(--rule); }
-.small-memory { border-inline-start: 2px solid var(--coral); padding-inline-start: .65rem; margin: .5rem 0; }
+.small-memory { border-top: 1px dashed var(--rule); padding-top: .4rem; margin: .5rem 0; }
 .small-memory p { margin: .15rem 0; }
 .places-controls { display: flex; align-items: flex-end; gap: .6rem; }
 .places-controls .city-field { flex: 1; }

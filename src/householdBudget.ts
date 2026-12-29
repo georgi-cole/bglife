@@ -48,7 +48,8 @@ function ownsLocalHome(life: GameState) {
 export function householdCosts(life: GameState, housing: number, essentials: number) {
   const lodging = activeLodging(life);
   return {
-    housing: lodging?.kind === "family" ? Math.round(housing * .35) : lodging?.kind === "community" ? 0 : housing,
+    housing: life.lifeSystems.homeLease ? life.lifeSystems.homeLease.monthly * 12
+      : lodging?.kind === "family" ? Math.round(housing * .35) : lodging?.kind === "community" ? 0 : housing,
     essentials: lodging ? Math.round(essentials * (lodging.kind === "family" ? .75 : .68)) : essentials,
     casualPay: canTakeShifts(life) && life.usedActions.includes(shiftsId) ? shiftPay(life) : 0,
   };
@@ -59,7 +60,7 @@ export function budgetRecovery(life: GameState): LifePrompt | null {
   const lodging = activeLodging(life);
   const choices = [
     ...(canTakeShifts(life) && !life.usedActions.includes(shiftsId) ? [shiftsId] : []),
-    ...(!lodging && !ownsLocalHome(life)
+    ...(!lodging && !ownsLocalHome(life) && !life.lifeSystems.homeLease
       ? [...(localFamily(life) ? [lodgingActions[0]] : []), lodgingActions[1]] : []),
   ];
   return choices.length ? {
@@ -104,7 +105,7 @@ export function closeHouseholdYear(life: GameState, prior: GameState, shortfall:
   const lodging = activeLodging(life);
   if (!years && !lodging && !prior.lifeSystems.householdBudget) return life;
   let next: GameState = { ...life, lifeSystems: { ...life.lifeSystems, householdBudget: { shortYears: years, ...(lodging && { lodging }) } } };
-  const atRisk = years >= 3 && !lodging && !ownsLocalHome(life)
+  const atRisk = years >= 3 && !lodging && !ownsLocalHome(life) && !life.lifeSystems.homeLease
     && !prior.usedActions.includes(shiftsId);
   const opening = years === 2 ? budgetRecovery(next) : null;
   function record(id: string, title: Memory["title"], text: Memory["text"]) {

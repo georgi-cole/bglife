@@ -453,12 +453,21 @@ test("the shopping directory is separate from possessions and a purchase survive
   await assets.tap();
   await expect(menu.getByText("Нетно състояние")).toHaveCount(0);
   await expect(menu.getByText("В портфейла")).toHaveCount(0);
+  await expect(menu.getByRole("button", { name: /^Автокъща/ })).toBeVisible();
   await menu.getByRole("button", { name: /^Имоти/ }).tap();
-  await expect(page.getByText("Още нямаш жилище или автомобил.")).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Агенция за имоти/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Агенция за имоти/ })).toBeVisible();
+  await page.getByRole("button", { name: /^Наеми жилище/ }).tap();
+  await page.getByRole("button", { name: /^Самостоятелна гарсониера/ }).tap();
+  await page.getByRole("button", { name: /^Подпиши договор за наем/ }).tap();
+  await page.locator('[data-asset-confirm="asset.lease.start.studio"]').tap();
+  await expect(page.getByRole("status")).toContainText("Подписах договор за наем");
   await page.getByRole("button", { name: "Назад", exact: true }).tap();
-  await menu.getByRole("button", { name: /^Други/ }).tap();
-  await expect(page.getByText("Още нямаш вещи.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Твоята квартира" })).toBeVisible();
+  await expect(page.getByText("Годишен наем", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Назад", exact: true }).tap();
+  await page.getByRole("button", { name: "Назад", exact: true }).tap();
+  await menu.getByRole("button", { name: /^Лични вещи/ }).tap();
+  await expect(page.getByRole("button", { name: "Магазини за лични вещи" })).toBeVisible();
   await page.getByRole("button", { name: "Назад", exact: true }).tap();
   await menu.getByRole("button", { name: "Харчи кинти", exact: true }).tap();
   for (const store of [/^Агенция за имоти/, /^Автокъща/, /^Бижутерски магазин/, /^Музикален магазин/, /^Луксозни стоки/]) {
@@ -484,7 +493,7 @@ test("the shopping directory is separate from possessions and a purchase survive
   await expect(reopened.getByTestId("chapter-age")).toHaveText(/^19(?!\d)/);
   await reopened.getByRole("navigation").getByRole("button", { name: "Състояние", exact: true }).tap();
   const reopenedMenu = reopened.getByRole("region", { name: "Състояние", exact: true });
-  await reopenedMenu.getByRole("button", { name: /^Други/ }).tap();
+  await reopenedMenu.getByRole("button", { name: /^Лични вещи/ }).tap();
   await reopened.getByRole("button", { name: "Техника", exact: true }).tap();
   await reopened.getByRole("button", { name: /^Лаптоп/ }).tap();
   await expect(reopened.getByRole("meter", { name: "Състояние на притежанието" })).toHaveAttribute("aria-valuenow", "93");
@@ -934,6 +943,12 @@ test("the journal puts a close loss and its stat changes in a dedicated card", a
   await expect(card).toContainText(loss.bereavement.relationship.bg);
   await expect(card).toContainText(`Радост ${loss.statsDelta.joy}`);
   await expect(card).toContainText(`Здраве ${loss.statsDelta.health}`);
+  const person = loss.bereavement.person;
+  await card.getByText("Уреди прощаването", { exact: true }).tap();
+  await card.getByTestId(`farewell.${person}.cremation`).tap();
+  await expect(card.getByTestId(`farewell.${person}.burial`)).toHaveCount(0);
+  await card.getByTestId(`farewell.${person}.attend`).tap();
+  await expect(card.getByTestId(`farewell.${person}.skip`)).toHaveCount(0);
 });
 
 test("a death opens the animated memorial and a named heir can continue after reading the journal", async ({ page }) => {

@@ -3,17 +3,60 @@ import test from "node:test";
 import { listingPrice } from "../src/assetCatalog.ts";
 import { assetPageData } from "../src/assetMenu.ts";
 import { defaultAvatar } from "../src/avatar.ts";
-import { choose, decodeSave, doLifeActivity, encodeSave, getChoices, getEstate, newChapterLife, newProfileLife, playYear } from "../src/engine.ts";
+import { choose, decodeSave, doAction, doLifeActivity, doPathAction, doPremiumAction, encodeSave, getChoices, getEstate,
+  movingCost, newChapterLife, newProfileLife, playYear, startCareerLife } from "../src/engine.ts";
 import { goods, ownedAssetDetails, resaleValue, transferRecipients } from "../src/lifeAssets.ts";
 import { HOME_VALUE, mortgageQuote } from "../src/lifeEconomy.ts";
+import { pathBudget } from "../src/lifePath.ts";
 
-function wealthyLife(age) {
-  let life = newProfileLife({ seed: 108, city: "plovdiv", presentation: "female", avatar: defaultAvatar,
+function wealthyLife(age, city = "plovdiv", career = false) {
+  let life = newProfileLife({ seed: 108, city, presentation: "female", avatar: defaultAvatar,
     profile: { name: "Лора Иванова", talent: "none", vip: true, wealthy: true, disposition: null } });
+  if (career) life = startCareerLife(life);
   for (let year = 0; year < age; year++) life = playYear(life);
   assert.equal(life.age, age);
   return life;
 }
+
+test("a financed investment home remains visible alongside a car after reopening the life", () => {
+  let life = wealthyLife(22, "sofia", true);
+  for (const id of ["work.prepare", "work.apply.sofia-support", "work.interview.sofia-support.learn", "work.accept.sofia-support"]) {
+    const next = doPathAction(life, id);
+    assert.notEqual(next, life, id);
+    life = next;
+  }
+  life = doLifeActivity(doLifeActivity(life, "bank.open"), "asset.buy.city-car");
+  life = doPremiumAction(life, "rentals", "rentals.buy.tryavna.mortgage", ["rentals"]);
+  const restored = decodeSave(encodeSave(life));
+  assert.deepEqual(restored, life);
+  const overview = assetPageData(restored, { kind: "overview" });
+  assert.match(overview.rows.find(row => row.page.kind === "property").hint.bg, /^2 /);
+  const property = assetPageData(restored, { kind: "property" });
+  const investment = property.rows.find(row => row.page.kind === "investment-property");
+  assert.match(investment.label.bg, /Трявна #1/);
+  const details = assetPageData(restored, investment.page);
+  assert.equal(details.groups[0].fields[0].value, life.premium.rentals.properties[0].mortgage);
+  assert.ok(details.groups[0].fields[1].value > 0);
+  assert.ok(property.rows.some(row => row.page.kind === "collection" && row.page.shop === "vehicles"));
+});
+
+test("a residential lease charges the deposit once, enters the budget and closes on moving", () => {
+  const adult = wealthyLife(18, "plovdiv", true);
+  const renter = doLifeActivity(adult, "asset.lease.start.studio");
+  const { deposit, monthly } = renter.lifeSystems.homeLease;
+  assert.equal(renter.cash, adult.cash - deposit);
+  assert.equal(getEstate(renter).rentalDeposit, deposit);
+  assert.equal(pathBudget(renter, renter.path).housingDue, monthly * 12);
+  assert.equal(doLifeActivity(renter, "asset.lease.start.flat"), renter);
+  assert.equal(assetPageData(renter, { kind: "rent-home" }).summary.value, monthly);
+  const settled = doLifeActivity(renter, "asset.lease.end");
+  assert.equal(settled.cash, adult.cash);
+  assert.equal(doLifeActivity(settled, "asset.lease.end"), settled);
+  const moved = doAction(renter, "move.sofia");
+  assert.equal(moved.cash, renter.cash + deposit - movingCost(adult));
+  assert.equal(moved.lifeSystems.homeLease, undefined);
+  for (const life of [renter, settled, moved]) assert.deepEqual(decodeSave(encodeSave(life)), life);
+});
 
 test("purchases move between shop, possessions and the journal with a single wallet charge", () => {
   const child = wealthyLife(13);

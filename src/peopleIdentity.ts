@@ -8,7 +8,14 @@ import type { DatingPace } from "./matchmaking.ts";
 export type ContactId = PartnerId | `child-${number}`;
 export type PeopleId = ContactId | KinId;
 export type MatchId = `match-${number}`;
-export type PersonalContact = { name: Text; gender: AvatarPresentation; city: City; ageOffset: number; avatar?: AvatarTraits; pace?: DatingPace };
+export type ContactBackground = {
+  origin: City; interest: Text; family: Text; home: "family" | "lease" | "owned" | "inherited";
+  car: boolean; childAges: number[]; former?: { name: Text; married: boolean };
+};
+export type PersonalContact = {
+  name: Text; gender: AvatarPresentation; city: City; ageOffset: number; avatar?: AvatarTraits; pace?: DatingPace;
+  source?: "dating" | "evening"; bond?: number; background?: ContactBackground; publicRole?: Text;
+};
 export const storyPeople: readonly PersonId[] = ["rumi", "niki", "mentor", "friend"];
 
 export function isMatchId(id: string): id is MatchId {
@@ -160,7 +167,8 @@ export function personRelationship(s: GameState,id: PeopleId): number | null {
   if (isKin(id)) return s.lifeSystems.kinBonds?.[id] ?? getRelative(s,id)?.bond ?? null;
   if(isChild(id))return s.lifeSystems.family.childProfiles[childIndex(id)]?.bond??null;
   if(s.lifeSystems.family.partner===id)return s.lifeSystems.family.bond;
-  return id==="appMatch"||id==="serviceMatch"||isMatchId(id)?null:s.trust[id];
+  if (isMatchId(id)) return s.lifeSystems.family.individuals?.[id]?.bond ?? null;
+  return id==="appMatch"||id==="serviceMatch"?null:s.trust[id];
 }
 
 export function personAge(s: GameState, id: PeopleId): number | null {

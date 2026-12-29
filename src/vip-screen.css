@@ -124,12 +124,12 @@
 .vip-branch:disabled .vip-branch-icon { color: #c7c7aa; border-color: #69775b; }
 .vip-receipt {
   display: flex; align-items: center; gap: .5rem; padding: .57rem .64rem;
-  font-size: .84rem; background: #2c4838; border-inline-start: 2px solid var(--vip-brass);
+  font-size: .84rem; background: #2c4838; border-block: 1px dashed #907953;
 }
 .vip-screen .vip-receipt { margin-bottom: .67rem; }
 .vip-origin-summary, .vip-family-scene {
   display: flex; gap: .76rem; align-items: center; padding: .78rem;
-  background: #21382b; border-inline-start: 2px solid #ad9561;
+  background: #21382b; border-block: 1px solid #5e664c;
 }
 .vip-origin-summary > svg { color: var(--vip-brass); }
 .vip-family-scene { display: block; border-inline-color: #7aa68d; background: #152b23; }
@@ -141,9 +141,9 @@
   text-align: start; background: #20372d;
 }
 .vip-family-options button:hover, .vip-style:hover:enabled { border-color: #deb97c; }
-.vip-family-options button[data-origin="studio"] { background: linear-gradient(110deg, #42352b, #282b22); border-inline-start: 3px solid #cc9b73; }
-.vip-family-options button[data-origin="relocation"] { background: linear-gradient(110deg, #233c38, #202f32); border-inline-start: 3px solid #91c4bf; }
-.vip-family-options button[data-origin="sports"] { background: linear-gradient(110deg, #393d28, #283320); border-inline-start: 3px solid #b1c181; }
+.vip-family-options button[data-origin="studio"] { background: linear-gradient(110deg, #42352b, #282b22); color: #f0ceb2; }
+.vip-family-options button[data-origin="relocation"] { background: linear-gradient(110deg, #233c38, #202f32); color: #b6e2dd; }
+.vip-family-options button[data-origin="sports"] { background: linear-gradient(110deg, #393d28, #283320); color: #d3ddab; }
 .vip-family-icon { display: grid; place-items: center; width: 2.05rem; aspect-ratio: 1; color: var(--vip-brass); }
 .vip-family-options [data-origin="relocation"] .vip-family-icon { color: #b7ddd5; }
 .vip-family-options [data-origin="sports"] .vip-family-icon { color: #cfdda5; }
@@ -165,7 +165,7 @@
 }
 .vip-book {
   display: grid; justify-items: start; gap: .29rem; width: 3.75rem; padding: .47rem; color: #ebc5e0;
-  border-radius: .2rem .35rem .35rem .2rem; border: 1px solid #966d9f; border-left: 4px solid #b388bd;
+  border-radius: .2rem .35rem .35rem .2rem; border: 1px solid #966d9f; border-bottom: 3px double #b388bd;
   background: #352b46; transform: rotate(-8deg); box-shadow: .2rem .3rem .6rem #0d1118a8;
 }
 .vip-book i { width: 100%; height: 1px; border-radius: 1px; background: #b88dbc95; }

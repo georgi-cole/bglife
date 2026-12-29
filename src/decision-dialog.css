@@ -80,8 +80,8 @@
 .decision-trigger:hover { filter: brightness(1.19); }
 .city-decision-trigger { color: #afeddd; background: #1b3032; border-color: #4c7a74; }
 .life-event[data-decision-result] {
-  padding-inline-start: .5rem;
-  border-inline-start: 2px solid var(--mint);
+  padding-top: .45rem;
+  border-top: 1px dashed var(--rule);
 }
 .life-event[data-decision-result]:focus {
   background: #9ee6d20c;

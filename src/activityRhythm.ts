@@ -1,7 +1,7 @@
 import type { GameState, PersonId } from "./engine.ts";
 import type { LifeActivityDefinition, LifeSystems, Platform } from "./lifeActivities.ts";
 import { isKin } from "./birthFamily.ts";
-import { childIndex, isChild, personRelationship } from "./peopleIdentity.ts";
+import { childIndex, isChild, isMatchId, personRelationship } from "./peopleIdentity.ts";
 import { lifeStatKeys, type LifeStats } from "./lifeStats.ts";
 
 const everyday = new Set([
@@ -15,18 +15,20 @@ const everyday = new Set([
 ]);
 
 const recurringContacts = new Set([
-  "bedtime", "park", "playground", "board-game", "skate", "voice-note", "coffee", "game",
+  "bedtime", "park", "playground", "board-game", "outdoor-play", "skate", "voice-note", "coffee", "game",
   "gaming", "basketball", "meme", "cinema", "feedback", "advice", "video-call", "takeaway",
   "concert", "check-in", "remote-message", "remote-parcel", "visit", "walk", "fitness",
   "gift", "give-money", "compliment", "conversation", "family-time", "family-story",
   "family-advice", "family-help", "family-recipe", "family-album", "hold-hands",
-  "kiss", "inside-joke", "sunday-ritual",
+  "kiss", "inside-joke", "sunday-ritual", "life-story", "catch-up", "meet-again",
 ]);
 
-const relationshipSteps = new Set(["family.commit", "family.engage", "family.marry"]);
+const relationshipSteps = new Set(["family.commit", "family.engage", "family.marry", "family.marry.dinner", "family.marry.horo"]);
 
 function recurringGroup(id: string): string | undefined {
   if (everyday.has(id)) return id;
+  if (id.startsWith("fun.local-culture.") || id.startsWith("gym.local-training.")) return id;
+  if (/^night-out\.(bar|club|dinner|live)\.visit$/.test(id)) return id;
   const [scope, target, verb] = id.split(".");
   if (scope === "social" && target && verb && verb !== "register") return scope + "." + target;
   if (scope === "people" && target && verb && recurringContacts.has(verb)) return [scope, target, verb].join(".");
@@ -44,6 +46,10 @@ export function recurringUses(life: GameState, id: string): number {
   const group = recurringGroup(id);
   if (!group || !life.usedActions.length) return 0;
   return life.usedActions.filter(used => recurringGroup(used) === group).length;
+}
+
+export function activityOccurrences(life: GameState, id: string): number {
+  return life.history.reduce((count, event) => count + Number(event.kind === "action" && event.id === id), 0);
 }
 
 // Repeated activities still take place and have their normal cost. Only first-time
@@ -95,6 +101,13 @@ export function recurringSystems(life: GameState, updated: LifeSystems, definiti
     const after = updated.kinBonds?.[contact];
     if (before !== null && after !== undefined) return { ...updated, kinBonds: {
       ...updated.kinBonds, [contact]: dampenGain(before, after, uses),
+    } };
+  }
+  if (contact && isMatchId(contact)) {
+    const person = updated.family.individuals?.[contact];
+    const before = family.individuals?.[contact]?.bond;
+    if (person?.bond !== undefined && before !== undefined) return { ...updated, family: { ...updated.family,
+      individuals: { ...updated.family.individuals, [contact]: { ...person, bond: dampenGain(before, person.bond, uses) } },
     } };
   }
   return updated;

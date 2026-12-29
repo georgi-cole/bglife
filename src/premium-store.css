@@ -88,7 +88,7 @@
 }
 .store-choice svg, .store-details li svg { flex: none; color: #31614e; }
 .store-secondary { justify-self: start; background: transparent; border: 1px solid #bfcaba; color: #245243; }
-.store-panel .store-outcome { padding: .7rem; border-left: 3px solid #477a60; background: #fffdf5; color: #223e33; border-radius: 3px 10px 10px 3px; }
+.store-panel .store-outcome { padding: .85rem .7rem; border-block: 1px dashed #77907d; background: #fffdf5; color: #223e33; }
 .store-details ul { margin: 0 0 .32rem; padding: 0; list-style: none; display: grid; gap: .65rem; }
 .store-details li { display: flex; gap: .45rem; align-items: start; line-height: 1.35; font-size: .91rem; }
 .store-details li svg { margin-top: .06rem; }

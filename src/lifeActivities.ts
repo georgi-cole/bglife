@@ -21,6 +21,8 @@ import { lifeReproduction } from "./lifeReproduction.ts";
 import { familyPlayEnabled, startingReproduction, type Reproduction } from "./reproduction.ts";
 import type { RelationshipProgress } from "./relationships.ts";
 import { lifeLeisure } from "./lifeLeisure.ts";
+import { homeLeaseActivities, type HomeLease } from "./homeLease.ts";
+import type { DatingProfile } from "./matchmaking.ts";
 import { travelPlanDefinition } from "./travelPlanning.ts";
 import { lifeSocial } from "./lifeSocial.ts";
 import { hasPendingStoryDecision, personProfiles } from "./story.ts";
@@ -32,7 +34,8 @@ export { applyStats, boundStat, lifeStatKeys, startingStats, statsChange } from 
 
 export type { LifeStat, LifeStats, StatDelta } from "./lifeStats.ts";
 
-export type LifeActivityCategory = "hospital" | "fertility" | "adoption" | "gym" | "pets" | "holidays" | "family" | "bank" | "aesthetics" | "fun" | "social" | "legacy" | "assets";
+export type LifeActivityCategory = "hospital" | "fertility" | "adoption" | "gym" | "pets" | "holidays" | "family" | "bank"
+  | "aesthetics" | "fun" | "night-out" | "social" | "legacy" | "assets";
 export type Platform = "instagram" | "facebook" | "tiktok" | "youtube" | "vbox7" | "onlyfans";
 export type Heir = "partner" | "children" | "rumi" | "friend";
 export type EstateHeir = Heir | PeopleId;
@@ -55,6 +58,7 @@ export type LifeSystems = {
   familyDrama?: FamilyDrama;
   pets: Pets;
   householdBudget?: HouseholdBudget;
+  homeLease?: HomeLease;
   family: {
     partner: PartnerId | null;
     individuals?: Partial<Record<MatchId, PersonalContact>>;
@@ -102,13 +106,14 @@ export type LifeActivityDefinition = {
   sameCity?: "always" | "new-actions";
   visible?: (s: GameState, replaying?: boolean) => boolean;
   branch?: ActivityBranch;
+  datingProfile?: DatingProfile;
   exclusive?: string;
   repeatable?: boolean;
   replayOnly?: true;
   resolve?: (s: GameState, encounter?: 1) => ActivityResolution;
 };
 
-export type LifeActivityOption = Pick<LifeActivityDefinition, "id" | "category" | "label" | "minAge" | "branch" | "confirm"> & {
+export type LifeActivityOption = Pick<LifeActivityDefinition, "id" | "category" | "label" | "minAge" | "branch" | "confirm" | "datingProfile"> & {
   description: Text;
   group?: Text;
   repeatable?: boolean;
@@ -135,7 +140,7 @@ const platformNames = {
   youtube: "YouTube", vbox7: "Vbox7", onlyfans: "OnlyFans",
 };
 export const activityDefinitions: LifeActivityDefinition[] = [
-  ...lifeLeisure, ...lifeFamily, splitInheritance, ...lifeBank, ...lifeSocial, ...lifeReproduction, ...assetActivities,
+  ...lifeLeisure, ...lifeFamily, splitInheritance, ...lifeBank, ...lifeSocial, ...lifeReproduction, ...assetActivities, ...homeLeaseActivities,
 ];
 
 const byId = new Map(activityDefinitions.map(definition => [definition.id, definition]));
@@ -222,6 +227,7 @@ export function lifeActivityOption(s: GameState, definition: LifeActivityDefinit
       : moduleText(moduleId, `${contentKey}.description`, definition.description),
     confirm: definition.confirm,
     minAge: definition.minAge, branch: definition.branch, repeatable: canRepeatActivity(s, definition, modern),
+    ...(definition.datingProfile && { datingProfile: definition.datingProfile }),
     group: platform ? { bg: platform, en: platform } : undefined,
     cashDelta,
     statDelta: isRepeatedOuting(s, definition.id) ? {}

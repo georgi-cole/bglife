@@ -1,6 +1,7 @@
 import { cityPlaces } from "./cityLife.ts";
 import type { Memory, Text } from "./engine.ts";
 import { getContentModule } from "./content/modules.ts";
+import { regionalLife } from "./regionalLife.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 
@@ -124,6 +125,50 @@ const moments: Readonly<Record<string, readonly Text[]>> = {
   "board-game": [
     t("Играх „Не се сърди, човече“{with}. Едно пулче се върна в началото точно преди финала.", "I played Ludo{with}. One piece went back to the start just before the finish."),
     t("Извадих таблата{with}. Вторият мач се оказа доста по-оспорван от първия.", "I got the backgammon board out{with}. The second game was much closer than the first."),
+  ],
+  park: [
+    t("Минах{with} край {place}. Спряхме да гледаме как гълъбите си делят трохите.",
+      "I passed {place}{with}. We stopped to watch the pigeons divide up the crumbs."),
+    t("Носехме балончета{with}. Едно прелетя чак до съседната пейка и събра публика.",
+      "We brought bubbles{with}. One flew all the way to the next bench and drew an audience."),
+  ],
+  skate: [
+    t("Карахме{with} край {place}. На връщане само единият помнеше откъде минава прекият път.",
+      "We rode near {place}{with}. On the way home, only one of us remembered the shortcut."),
+    t("Спряхме{with} да вдигнем седалката на колелото. Остана и време за една последна обиколка.",
+      "We stopped to raise the saddle{with}. There was still time for one last lap."),
+  ],
+  "family-recipe": [
+    t("Записах рецептата{with} за {food}. Най-трудно беше да разбера колко точно значи „щипка“.",
+      "I wrote down the recipe for {food}{with}. The hard part was finding out how much a pinch really is."),
+    t("Отбелязах{with} от коя сергия да взема продуктите. Съседите правят същата рецепта с една подправка повече.",
+      "We noted which stall to buy the ingredients from. The neighbours make the same recipe with one extra spice."),
+  ],
+  "family-album": [
+    t("В албума{with} намерихме снимка от {festival}. На гърба пишеше коя година е, но никой не помнеше фотографа.",
+      "We found a photograph from {festival}{with}. The year was on the back, but nobody remembered who took it."),
+    t("Гледахме една снимка{with} и спорихме по витрините къде е била направена.",
+      "We studied a photograph{with} and tried to place it by the shop windows."),
+  ],
+  "hospital.gp": [
+    t("Чух се с личния лекар и си отбелязах кога е най-удобно да мина на преглед.",
+      "I spoke with my GP and wrote down a good time to come in."),
+    t("Добавих въпросите си в бележка, за да ги имам подръка на следващия преглед.",
+      "I put my questions in a note so I would have them at the next appointment."),
+  ],
+  "hospital.therapy": [
+    t("На срещата говорихме как си почивам след тежък ден. Записах какво вече ми помага.",
+      "We talked about how I wind down after a hard day. I wrote down what already helps me."),
+    t("Разказах за предстоящ разговор, който все отлагам. Упражнихме как мога да го започна.",
+      "I brought up a conversation I keep putting off. We practised a way to start it."),
+  ],
+  "aesthetics.massage": [
+    t("Избрах по-тиха стая и си оставих време за чай след сеанса.", "I chose a quieter room and left time for tea afterwards."),
+    t("Излязох от студиото пеша и направих обиколка край {place}.", "I walked out of the studio and took a loop near {place}."),
+  ],
+  "aesthetics.barber": [
+    t("Показах стара снимка, а бръснарят предложи по-къс вариант за лятото.", "I showed an old photograph, and the barber suggested a shorter version for summer."),
+    t("Оставих малко повече дължина отгоре. Бръснарят ми показа как да я пригладя набързо.", "I left a little more length on top. The barber showed me how to tidy it quickly."),
   ],
   "gift.book": [
     t("Избрах книга от български автор{for}. Пъхнах картичка от книжарницата между страниците.", "I chose a book by a Bulgarian author{for} and tucked a card from the bookshop between the pages."),
@@ -289,26 +334,37 @@ function mixText(seed: number, value: string) {
 
 export function activityMoment(event: Memory, seed: number, includeContact = true, contact?: Text): Text | undefined {
   if (event.kind !== "action") return;
+  if (event.id === "family.time-together" && event.text.bg.includes(" · ")) return;
   const person = event.id.startsWith("people.");
   const action = person ? event.id.split(".").slice(2).join(".") : event.id;
   const key = aliases[action] ?? action;
-  const catalogue = getContentModule("journal", "journal")?.activityMoments ?? moments;
-  const variants = Object.hasOwn(catalogue, key) ? catalogue[key] : undefined;
-  if (!variants) return;
-
-  // One position per rotation keeps the original generic copy in circulation.
+  const catalogue = getContentModule("journal", "journal")?.activityMoments;
+  const published = catalogue && Object.hasOwn(catalogue, key) ? catalogue[key] : [];
+  const builtIn = Object.hasOwn(moments, key) ? moments[key] : [];
+  const firstPool = published.length ? published : builtIn;
+  if (!firstPool.length) return;
+  // Keep the first published line, then rotate through the other scenes on repeat visits.
   const offset = mixText(seed, event.city + "/" + event.id);
-  const selected = variants[(offset + event.age) % (variants.length + 1)];
+  const first = firstPool[(offset + (event.activityTake?.firstAge ?? event.age)) % (firstPool.length + 1)];
+  const repeats = event.activityTake?.occurrence ?? 0;
+  let selected = first;
+  if (repeats) {
+    const variants = [...new Map([...published, ...builtIn].map(line => [line.bg, line])).values()];
+    const previous = variants.findIndex(option => option.bg === first?.bg);
+    selected = variants[(previous + repeats) % variants.length];
+  }
   if (!selected) return;
   const places = cityPlaces(event.city);
-  const place = places[mixText(offset, String(event.age)) % places.length];
+  const place = places[mixText(offset, String(event.age + repeats)) % places.length];
+  const { food, festival } = regionalLife(event.city);
   const name = (lang: keyof Text) => person && includeContact
     ? contact?.[lang] ?? (event.text[lang].includes(" · ") ? event.text[lang].split(" · ", 1)[0] : "") : "";
   const bg = name("bg");
   const en = name("en");
-  const bgSlots = { place: place.bg, with: bg ? (/^[сз]/iu.test(bg) ? " със " : " с ") + bg : "", for: bg ? " за " + bg : "" };
-  const enSlots = { place: place.en, with: en ? " with " + en : "", for: en ? " for " + en : "" };
+  const bgSlots = { place: place.bg, food: food.bg, festival: festival.bg,
+    with: bg ? (/^[сз]/iu.test(bg) ? " със " : " с ") + bg : "", for: bg ? " за " + bg : "" };
+  const enSlots = { place: place.en, food: food.en, festival: festival.en, with: en ? " with " + en : "", for: en ? " for " + en : "" };
   const render = (text: string, slots: typeof bgSlots) =>
-    text.replace(/\{(place|with|for)\}/g, (_match, slot: keyof typeof slots) => slots[slot]);
+    text.replace(/\{(place|food|festival|with|for)\}/g, (_match, slot: keyof typeof slots) => slots[slot]);
   return { bg: render(selected.bg, bgSlots), en: render(selected.en, enSlots) };
 }

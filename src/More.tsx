@@ -6,6 +6,7 @@ import {
   type GameState, type LifeActivityCategory, type LifeActivityOption, type LifeStat, type Memory,
 } from "./engine.ts";
 import { marriageSummary } from "./maritalFinances.ts";
+import { datingFilterGroups, filterDatingOptions, type DatingFilters } from "./matchmaking.ts";
 import { justiceTitle } from "./justiceState.ts";
 import { activeContraceptive, contraceptionNames } from "./contraception.ts";
 import { canAccessAdoption, canAccessFertility } from "./lifeReproduction.ts";
@@ -35,6 +36,7 @@ const categories = [
   { id: "bank", title: { bg: "Банка", en: "Bank" }, clue: { bg: "Сметки, заеми и ипотека", en: "Accounts, loans and mortgages" }, path: "m3 8 9-5 9 5v2H3zm3 2v8m6-8v8m6-8v8M3 18h18v3H3z" },
   { id: "aesthetics", title: { bg: "Визия и грижа", en: "Aesthetics" }, clue: { bg: "Салони и процедури", en: "Salons and treatments" }, path: "M12 3c0 5-2 7-7 7 5 0 7 2 7 7 0-5 2-7 7-7-5 0-7-2-7-7ZM5 14v6m-3-3h6m12-4v6m-3-3h6" },
   { id: "fun", title: { bg: "Забавления", en: "Fun" }, clue: { bg: "Кино, концерти и излизания", en: "Films, concerts and nights out" }, path: "M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V8Zm10 0v2m0 2v2m0 2v2m-5-7 1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L6 13.3l2-.3z" },
+  { id: "night-out", title: { bg: "Нощен живот", en: "Nightlife" }, clue: { bg: "Барове, клубове и нови хора", en: "Bars, clubs and meeting people" }, path: "M20.9 13.3A8.5 8.5 0 0 1 10.7 3.1a8.6 8.6 0 1 0 10.2 10.2ZM17 3v5m-2.5-2.5h5" },
   { id: "social", title: { bg: "Социални мрежи", en: "Social media" }, clue: { bg: "Профили и аудитория", en: "Accounts and audiences" }, path: "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 3h4m-3 11h2m-3-7 5 2-5 3z" },
   { id: "legacy", title: { bg: "Наследство", en: "Legacy" }, clue: { bg: "Завещание и наследници", en: "Wills and heirs" }, path: "M5 3h9l5 5v13H5zm9 0v6h5m-11 4h8m-8 4h6" },
 ] as const satisfies ReadonlyArray<{id: LifeActivityCategory; title: Record<Language, string>; clue: Record<Language, string>; path: string}>;
@@ -290,6 +292,7 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
   const [expanded, setExpanded] = useState<string | null>(initialCategory === "adoption" ? "adoption" : null);
   const [panel, setPanel] = useState<{ option: LifeActivityOption; feedback?: Memory; message?: string }>();
   const [picker, setPicker] = useState<LifeActivityOption[]>([]);
+  const [datingFilters, setDatingFilters] = useState<DatingFilters>({});
   const [choosingHeir, setChoosingHeir] = useState(false);
   const heirs = selected === "legacy" ? livingHeirs(life) : [];
   const focusHeading = useRef(initialCategory !== null);
@@ -341,6 +344,10 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
   }
 
   function closePanel() {
+    if (picker.length && panel && !panel.feedback) {
+      setPanel(undefined);
+      return;
+    }
     const id = picker[0]?.branch?.id ?? panel?.option.id;
     setPicker([]);
     setPanel(undefined);
@@ -357,7 +364,8 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
         const branch = first.branch;
         const option = branch ? {
           ...first, id: branch.id, label: branch.label,
-          blocked: !branch.id.startsWith("fertility-clinic.") && [first, ...others].every(candidate => candidate.blocked) ? first.blocked : null,
+          blocked: branch.id !== "dating-app" && !branch.id.startsWith("fertility-clinic.")
+            && [first, ...others].every(candidate => candidate.blocked) ? first.blocked : null,
         } : first;
         return <ActivityRow category={item} option={option} tone={rowTones[index % rowTones.length]}
           ageLock={!life.finished && option.minAge !== undefined && life.age < option.minAge ? option.minAge : undefined}
@@ -368,6 +376,8 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
   }
 
   const branch = picker[0]?.branch;
+  const dating = branch?.id === "dating-app";
+  const candidates = dating ? filterDatingOptions(picker, datingFilters) : picker;
   const modal = (panel || branch) && <ChoiceSheet className="activity-sheet" title={
     panel?.feedback?.title[l] ?? panel?.option.label[l] ?? branch?.label[l] ?? ""
   }
@@ -377,14 +387,32 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
       : <ActivityDetails option={panel.option} onChoose={() => chooseActivity(panel.option)} l={l}/>)
       : branch && <>
         <p className="activity-description">{branch.description[l]}</p>
+        {dating && <details className="dating-filters" open={Object.values(datingFilters).some(Boolean) || undefined}>
+          <summary>{t("Филтри", "Filters")}</summary>
+          <div className="dating-filter-fields">
+            {datingFilterGroups.map(filter => <label key={filter.key}>{filter.label[l]}
+              <select value={datingFilters[filter.key] ?? ""} onChange={event => {
+                const value = event.currentTarget.value;
+                setDatingFilters(current => ({ ...current, [filter.key]: value }));
+              }}>
+                <option value="">{t("Без значение", "Any")}</option>
+                {filter.options.map(option => <option key={option.value} value={option.value}>{option.label[l]}</option>)}
+              </select>
+            </label>)}
+            {Object.values(datingFilters).some(Boolean) && <button type="button" className="secondary-button"
+              onClick={() => setDatingFilters({})}>{t("Изчисти филтрите", "Clear filters")}</button>}
+          </div>
+        </details>}
+        {!candidates.length && <p className="activity-description" role="status">{t("Няма профили с тези предпочитания.", "No profiles match those preferences.")}</p>}
         <ul className="activity-list heir-picker" role="list">
-          {picker.map(option => <li className="activity-entry" key={option.id}>
+          {candidates.map(option => <li className="activity-entry" key={option.id}>
             <button type="button" className="activity-card" data-activity-person={option.id}
-              disabled={Boolean(option.blocked)} onClick={() => chooseActivity(option)}>
-              <span className="activity-row-icon" data-tone="sage"><Icon name="people" size={16}/></span>
+              disabled={Boolean(option.blocked)} onClick={() => option.confirm ? openActivity(option) : chooseActivity(option)}>
+              <span className="activity-row-icon" data-tone="sage"><Icon
+                name={option.category === "night-out" ? "moon" : branch.id === "wedding-plan" ? "heart" : "people"} size={16}/></span>
               <span className="heir-picker-name"><strong>{option.label[l]}</strong>
                 <small>{option.description[l]}</small>
-                {branch.id.startsWith("fertility-clinic.") && <small>{[
+                {(option.cashDelta < 0 || option.blocked) && <small>{[
                   option.cashDelta < 0 ? money(-option.cashDelta, l) : "", option.blocked?.[l],
                 ].filter(Boolean).join(" · ")}</small>}
               </span>
@@ -405,7 +433,7 @@ export function More({ life, l, onActivity, onGiveUp, onSwitchHeir, initialCateg
         <span className="activity-category-copy"><strong>{t("След полунощ", "After Midnight")}</strong><small>{t("Дажби, убежище и Обет", "Rations, refuge and the oath")}</small></span>
         <Icon name="next" size={15}/>
       </button>}
-      {directory.map(item => {
+      {directory.filter(item => item.id !== "night-out" || availableByAge.some(option => option.category === item.id)).map(item => {
         const single = singleDirectoryAction(item.id, availableByAge);
         const open = expanded === item.id;
         const inline = Boolean(single || open);
