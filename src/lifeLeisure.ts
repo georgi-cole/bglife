@@ -2,6 +2,8 @@ import type { LifeActivityDefinition } from "./lifeActivities.ts";
 import type { City, GameState } from "./engine.ts";
 import { cities, inCityBg } from "./cities.ts";
 import { relativesOf } from "./birthFamily.ts";
+import { regionalLife } from "./regionalLife.ts";
+import { activityOccurrences } from "./activityRhythm.ts";
 
 const text = (bg: string, en: string) => ({ bg, en });
 
@@ -60,7 +62,80 @@ function electiveProcedure(s: GameState) {
     : null;
 }
 
+const localCulture = { id: "local-culture", label: text("Култура в града", "Culture around town"),
+  description: text("Избери какво да посетиш в града.", "Choose what to visit around town.") };
+const localTraining = { id: "local-training", label: text("Спорт навън и в група", "Outdoor and group exercise"),
+  description: text("Избери маршрут или занимание с други хора.", "Choose a route or an activity with other people.") };
+const closeToHome = { id: "local-weekend", label: text("Свободен ден наблизо", "A day off close to home"),
+  description: text("Планирай ден без нощувка извън дома.", "Plan a day without needing a night away.") };
+
+const localActivities: LifeActivityDefinition[] = [
+  {
+    id: "fun.local-culture.workshop", category: "fun", branch: localCulture, minAge: 8, cost: 800, stats: { brains: 3, joy: 4 },
+    label: text("Работилница в читалището", "Community centre workshop"),
+    description: text("Виж какво правят на отворената работилница.", "See what people make at an open workshop."),
+    result: text("Пробвах занимание в местното читалище.", "I tried a workshop at the community centre."),
+    resolve: s => {
+      const local = regionalLife(s.city);
+      return { result: activityOccurrences(s, "fun.local-culture.workshop") % 2 === 0
+        ? text(`В читалището правеха табелки за ${local.festival.bg}. Помогнах да изпишем имената.`,
+          `At the community centre they were making signs for ${local.festival.en}. I helped write the names.`)
+        : text(`Донесоха снимки от ${local.places[0].bg} за местната изложба. Избрахме кои да сложим до входа.`,
+          `They brought photographs of ${local.places[0].en} for a local exhibition. We chose which ones to put by the entrance.`) };
+    },
+  },
+  {
+    id: "fun.local-culture.library", category: "fun", branch: localCulture, minAge: 7, stats: { brains: 4, joy: 2 },
+    label: text("Намери история в библиотеката", "Find a story at the library"),
+    description: text("Поискай книга или снимка от местната сбирка.", "Ask for a book or a photograph from the local collection."),
+    result: text("Намерих стара снимка на града.", "I found an old photograph of the town."),
+    resolve: s => ({ result: text(`В библиотеката открих албум за ${regionalLife(s.city).places[1].bg}. Една снимка изглеждаше съвсем различно от това, което познавам.`,
+      `At the library I found an album about ${regionalLife(s.city).places[1].en}. One photograph looked completely different from the scene I know.`) }),
+  },
+  {
+    id: "gym.local-training.route", category: "gym", branch: localTraining, minAge: 8, stats: { health: 4, joy: 2 },
+    label: text("Обиколи местен маршрут", "Try a local route"),
+    description: s => regionalLife(s.city).places[1],
+    result: text("Направих обиколка с почивка по средата.", "I did a loop with a break halfway."),
+    requires: moderateFitness,
+    resolve: s => {
+      const place = regionalLife(s.city).places[1];
+      return { result: text(`Тренирах ${inCityBg(s.city)}. За ориентир си избрах ${place.bg}.`,
+        `I exercised in ${cities[s.city].name.en}. I used ${place.en} as my landmark.`) };
+    },
+  },
+  {
+    id: "gym.local-training.dance", category: "gym", branch: localTraining, minAge: 10, cost: 850, stats: { health: 3, joy: 5 },
+    label: text("Научи стъпки на хоро", "Learn to dance a horo"),
+    description: text("Включи се в група за начинаещи в читалището.", "Join a beginners’ group at the community centre."),
+    result: text("Най-после спрях да гледам в обувките на човека до мен.", "I finally stopped watching the shoes of the person next to me."),
+    requires: moderateFitness,
+    resolve: s => ({ result: activityOccurrences(s, "gym.local-training.dance") % 2 === 0
+      ? text("На първото хоро броях наум. Накрая стигнах до края, без да пусна ръката на съседа.",
+        "I counted in my head through the first horo. By the end I made it all the way without letting go of my neighbour’s hand.")
+      : text(`Групата се подготвяше за ${regionalLife(s.city).festival.bg}. Уговорихме се да се върна за следващата репетиция.`,
+        `The group was preparing for ${regionalLife(s.city).festival.en}. I said I’d come back for the next rehearsal.`) }),
+  },
+  {
+    id: "holidays.local-day.market", category: "holidays", branch: closeToHome, minAge: 10, cost: 1700, stats: { joy: 4, brains: 2 },
+    label: text("Пазар и обяд навън", "Market and lunch out"),
+    description: text("Отдели съботата за пазара и нещо местно за обяд.", "Give Saturday to the market and something local for lunch."),
+    result: text("Разходих се из пазара и обядвах навън.", "I browsed the market and ate lunch outside."),
+    resolve: s => ({ result: text(`Разгледах пазара ${inCityBg(s.city)}. На обяд си поръчах ${regionalLife(s.city).food.bg}.`,
+      `I browsed the market in ${cities[s.city].name.en}. At lunch I ordered ${regionalLife(s.city).food.en}.`) }),
+  },
+  {
+    id: "holidays.local-day.festival", category: "holidays", branch: closeToHome, minAge: 10, cost: 1200, stats: { joy: 5, influence: 2 },
+    label: text("Иди на местен празник", "Visit a local festival"),
+    description: s => regionalLife(s.city).festival,
+    result: text("Прекарах деня на местния празник.", "I spent the day at the local festival."),
+    resolve: s => ({ result: text(`Отидох на ${regionalLife(s.city).festival.bg}. Прибрах се със снимка от площада и останала програма в джоба.`,
+      `I went to ${regionalLife(s.city).festival.en}. I came home with a photograph from the square and the programme still in my pocket.`) }),
+  },
+];
+
 export const lifeLeisure: LifeActivityDefinition[] = [
+  ...localActivities.map(activity => ({ ...activity, visible: (s: GameState) => s.progressionFrom !== undefined })),
   {
     id: "fun.practice-music", category: "fun", minAge: 7,
     label: text("Свири или пей", "Practise music"),

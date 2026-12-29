@@ -1,11 +1,13 @@
 import type { GameState, Text } from "./engine.ts";
 import type { LifeActivityDefinition, Platform } from "./lifeActivities.ts";
+import { inCityBg, cities } from "./cities.ts";
+import { regionalLife } from "./regionalLife.ts";
 
 type Content = {
   id: string;
   label: Text;
   description: Text;
-  result: Text;
+  result: Text | ((life: GameState) => Text);
   reach: number;
   stats: NonNullable<LifeActivityDefinition["stats"]>;
   minimumPosts?: number;
@@ -192,10 +194,13 @@ function contentGate(s: GameState, channel: Channel, format: Content): Text | nu
 }
 
 function contentActivity(channel: Channel, format: Content): LifeActivityDefinition {
+  const scene = format.result;
   return {
     id: `social.${channel.id}.${format.id}`, category: "social", minAge: channel.minAge,
     label: text(`${format.label.bg} · ${channel.label}`, `${format.label.en} · ${channel.label}`),
-    description: format.description, result: format.result, stats: format.stats,
+    description: format.description, result: typeof scene === "function" ? format.description : scene, stats: format.stats,
+    ...(typeof scene === "function" && { visible: (s: GameState) => s.progressionFrom !== undefined,
+      resolve: (s: GameState) => ({ result: scene(s) }) }),
     requires: s => contentGate(s, channel, format),
     update: s => {
       const profile = s.lifeSystems.social[channel.id];
@@ -207,6 +212,51 @@ function contentActivity(channel: Channel, format: Content): LifeActivityDefinit
     },
   };
 }
+
+const localFormats: Record<Platform, Content> = {
+  instagram: {
+    id: "local-photo", label: text("Покажи града в три кадъра", "Show your town in three photographs"),
+    description: text("Качи три кадъра от една разходка.", "Post three photographs from one walk."),
+    result: s => text(`Качих снимки край ${regionalLife(s.city).places[0].bg}. В коментарите местните предложиха и четвърто място.`,
+      `I posted photos near ${regionalLife(s.city).places[0].en}. Locals suggested a fourth spot in the comments.`),
+    reach: 8, stats: { joy: 2, influence: 2 },
+  },
+  facebook: {
+    id: "local-group", label: text("Питай в групата на квартала", "Ask the neighbourhood group"),
+    description: text("Попитай за историята на някое познато място.", "Ask about the history of a familiar place."),
+    result: s => text(`Попитах за ${regionalLife(s.city).places[1].bg}. Някой качи снимка от семейния си албум.`,
+      `I asked about ${regionalLife(s.city).places[1].en}. Someone posted a photograph from their family album.`),
+    reach: 6, stats: { brains: 2, influence: 1 },
+  },
+  tiktok: {
+    id: "local-phrase", label: text("Запиши местен израз", "Record a local expression"),
+    description: text("Заснеми кратък разговор с човек от града.", "Film a short conversation with someone from town."),
+    result: s => text(`Качих кратък разговор ${inCityBg(s.city)}. Хора от други градове писаха как казват същото у тях.`,
+      `I posted a short conversation in ${cities[s.city].name.en}. People from other towns commented on how they say the same thing.`),
+    reach: 10, stats: { brains: 1, influence: 3 },
+  },
+  youtube: {
+    id: "local-kitchen", label: text("Сними рецепта от района", "Film a local recipe"),
+    description: text("Заснеми как някой у дома приготвя любимо ястие.", "Film how someone at home makes a favourite dish."),
+    result: s => text(`Снимах рецепта за ${regionalLife(s.city).food.bg}. Най-много въпроси имаше за мерките „на око“.`,
+      `I filmed a recipe for ${regionalLife(s.city).food.en}. Most of the questions were about the measurements given by eye.`),
+    reach: 9, stats: { brains: 3, influence: 2 },
+  },
+  vbox7: {
+    id: "local-archive", label: text("Направи клип за местен празник", "Make a video about a local festival"),
+    description: text("Разкажи как изглежда празникът през очите на хората от града.", "Tell the story of a festival through the eyes of people in town."),
+    result: s => text(`Публикувах клип за ${regionalLife(s.city).festival.bg}. В коментарите се появиха спомени от други години.`,
+      `I posted a video about ${regionalLife(s.city).festival.en}. The comments filled with memories from other years.`),
+    reach: 7, stats: { joy: 2, influence: 2 },
+  },
+  onlyfans: {
+    id: "local-process", label: text("Покажи как създаваш фотосерия", "Show how you make a photo series"),
+    description: text("Сподели кадри от подготовката с хората, които следят проекта ти.", "Share the preparation with the people who follow your work."),
+    result: s => text(`Показах как избрах светлината и местата за фотосерията ${inCityBg(s.city)}.`,
+      `I showed how I chose the light and locations for my photo series in ${cities[s.city].name.en}.`),
+    reach: 6, stats: { brains: 2, influence: 2 },
+  },
+};
 
 export const lifeSocial: LifeActivityDefinition[] = channels.flatMap(channel => [
   {
@@ -221,4 +271,5 @@ export const lifeSocial: LifeActivityDefinition[] = channels.flatMap(channel => 
     update: (s: GameState) => updateProfile(s, channel.id, 0, 0),
   } satisfies LifeActivityDefinition,
   ...channel.formats.map(format => contentActivity(channel, format)),
+  contentActivity(channel, localFormats[channel.id]),
 ]);

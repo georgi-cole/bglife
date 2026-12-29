@@ -138,10 +138,11 @@ export function JournalFinances({ s, l }: { s: GameState; l: Language }) {
   </details>;
 }
 
-export function LifeTimeline({ s, l, children, currentNotice, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision }: {
+export function LifeTimeline({ s, l, children, currentNotice, visibleNotices, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision }: {
   s: GameState; l: Language; children: ReactNode; onCityDecision: () => void; onWeddingDecision: () => void;
   onChildhoodDecision: () => void; onFamilyDecision: () => void;
   currentNotice?: ReactNode;
+  visibleNotices?: ReadonlySet<string>;
 }) {
   const opportunity = getCityOpportunity(s);
   const wedding = weddingDecision(s);
@@ -151,7 +152,7 @@ export function LifeTimeline({ s, l, children, currentNotice, onCityDecision, on
     <h1 id="timeline-heading" className="timeline-heading"><Icon name="journal" size={16}/>{copy(l, "Дневник", "Journal")}</h1>
     {groupLifeYears(s).map(({ age, events: memories }) => {
       const latest = age === s.age;
-      const { entries: events, featured, routine } = presentJournalYear(memories);
+      const { entries: events, featured, routine } = presentJournalYear(memories.filter(entry => !visibleNotices?.has(entry.id)));
       const bulletins = nationalBulletins(s.seed, age, latest && !s.finished);
       const lastById = new Map(events.map(event => [event.id, event]));
       return <section className={"life-year" + (latest ? " life-year-latest" : "")} key={age} data-life-year={age} aria-labelledby={"life-year-" + age}>

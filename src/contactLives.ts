@@ -1,13 +1,16 @@
 import { currentCaregiver, isKin, getRelative, relativeLabel, relativesOf, type KinId, type KinRole, type Relative } from "./birthFamily.ts";
 import { cities, cityIds, inCityBg, type City } from "./cities.ts";
 import { cityPaths, jobTypes, type JobId } from "./cityPaths.ts";
+import { backgroundHome, contactBackground } from "./contactBackground.ts";
 import type { GameState, Memory, Text } from "./engine.ts";
 import { breakupStory } from "./familyStories.ts";
 import { justiceRestriction } from "./justiceState.ts";
 import { bilingualName, distinctFamilyGivenName, familySurnames, genderedSurname, localNames, modernSurname } from "./lifeProfile.ts";
 import { lifeDraw } from "./mortality.ts";
+import { familyMoney, partnerFinances } from "./maritalFinances.ts";
 import {
-  isChild, isKnownPerson, personAge, personCity, personGender, personName, personRelationship, personSeed, storyPeople, type PeopleId,
+  isChild, isKnownPerson, isMatchId, personAge, personCity, personGender, personName, personRelationship, personSeed, storyPeople,
+  type MatchId, type PeopleId, type PersonalContact,
 } from "./peopleIdentity.ts";
 
 export type ContactLife = {
@@ -62,6 +65,9 @@ function eligibility(s: GameState): PeopleId[] {
     if (!s.storyRoute || s.age >= 26 || !storyPeople.some(id => id === former.id)) ids.add(former.id);
   }
   if (partner) ids.add(partner);
+  for (const id of Object.keys(s.lifeSystems.family.individuals ?? {})) {
+    if (isMatchId(id) && s.lifeSystems.family.individuals?.[id]?.source === "evening") ids.add(id);
+  }
   return [...ids].filter(id => !s.deceased[id]);
 }
 
@@ -122,6 +128,28 @@ function initialLife(s: GameState, id: PeopleId, age: number): ContactLife {
   const jobs = cityPaths[personCity(s, id)].jobs;
   const job = jobs[Math.floor(draw(s, id, 0x194ea638, 0) * jobs.length)];
   return { education, work: {job, since: s.age - 4} };
+}
+
+export function introduceContact(s: GameState, id: MatchId, contact: PersonalContact): GameState["lifeSystems"] {
+  const { family, contacts } = s.lifeSystems;
+  const systems = { ...s.lifeSystems, family: { ...family, individuals: { ...family.individuals, [id]: contact } } };
+  const view = { ...s, lifeSystems: systems };
+  const age = personAge(view, id)!;
+  let biography = initialLife(view, id, age);
+  const jobs = cityPaths[contact.city].jobs;
+  const job = jobs[Math.floor(draw(s, id, 0x194ea638, 0) * jobs.length)];
+  if (biography.work === "retired") biography = { ...biography, retiredFrom: { job, since: Math.max(0, s.age - 7) } };
+  else if (!biography.work && age >= 19 && biography.education !== "university" && !contact.publicRole && draw(s, id, 0x866feb12, 0) < .84) {
+    biography = { ...biography, work: { job, since: Math.max(0, s.age - Math.min(3, age - 19)) } };
+  }
+  const relatives = [...(contacts?.relatives ?? [])];
+  for (const [index, childAge] of (contact.background?.childAges ?? []).entries()) {
+    const childId = `kin-born-${id}-${s.age}-${index}` as const;
+    const child = namedRelative({ ...view, lifeSystems: { ...systems, contacts: { lives: contacts?.lives ?? {}, relatives } } },
+      id, childId, "contact-child", childAge, 2);
+    relatives.push({ ...child, parentIds: [id] });
+  }
+  return { ...systems, contacts: { ...contacts, lives: { ...contacts?.lives, [id]: biography }, relatives } };
 }
 
 export function advanceContactLives(s: GameState, rules: ContactRules = 1): GameState {
@@ -275,6 +303,7 @@ export function advanceContactLives(s: GameState, rules: ContactRules = 1): Game
       }
     }
 
+    if (isMatchId(id) && s.lifeSystems.family.individuals?.[id]?.publicRole) continue;
     const employed = life.work && life.work !== "retired" ? life.work : null;
     const looking = age >= 19 && age < 64 && life.work !== "retired" && life.education !== "university"
       && (!employed || s.age - employed.since >= 4);
@@ -313,13 +342,42 @@ export function contactDetails(s: GameState, id: PeopleId) {
   const ownerRelationship = owner && s.lifeSystems.contacts?.lives[owner]?.relationship;
   const relationship = life?.relationship ?? (owner && ownerRelationship && ownerRelationship.partner === id
     ? { ...ownerRelationship, partner: owner } : undefined);
-  const work = life?.work === "retired" ? t("В пенсия", "Retired") : life?.work && jobTypes[life.work.job].label;
+  const individual = isMatchId(id) ? s.lifeSystems.family.individuals?.[id] : undefined;
+  const previousJob = life?.retiredFrom && jobTypes[life.retiredFrom.job].label;
+  const formerWork = previousJob && t("Преди пенсия · " + previousJob.bg, "Before retirement · " + previousJob.en);
+  const work = individual?.publicRole ?? (life?.work === "retired"
+    ? t("В пенсия", "Retired")
+    : life?.work && jobTypes[life.work.job].label);
   const education = life?.education && {
     school: t("Учи в училище", "At school"), secondary: t("Средно образование", "Secondary education"),
     university: t("Следва в университет", "At university"), higher: t("Висше образование", "Higher education"),
   }[life.education];
-  const children = s.lifeSystems.contacts?.relatives.filter(person => person.parentIds?.includes(id)) ?? [];
-  return {work, education, relationship, children};
+  const children = [
+    ...(s.lifeSystems.contacts?.relatives.filter(person => person.parentIds?.includes(id)) ?? []),
+    ...s.lifeSystems.family.childProfiles.flatMap((child, index) => child.otherParent === id
+      ? [{ name: personName(s, `child-${index}`) }] : []),
+  ];
+  const { family } = s.lifeSystems;
+  const established = family.partner === id || family.formerPartners.some(person => person.id === id);
+  const background = individual?.background ?? (established && !isKin(id) && !isChild(id)
+    ? contactBackground(s, id, Math.max(18, (personAge(s, id) ?? s.age) - (family.partner === id
+      ? s.age - (family.relationship?.startedAt ?? s.age) : 0)), personGender(s, id), individual?.city ?? personCity(s, id),
+      t("семейни разходки и срещи с приятели", "family outings and time with friends")) : undefined);
+  if (!background || isKin(id) || isChild(id)) return { work, formerWork, education, relationship, children, biography: [] };
+  const { savings, property } = partnerFinances(s, id);
+  const biography = [
+    t(`От ${cities[background.origin].name.bg} · Харесва ${background.interest.bg}`,
+      `From ${cities[background.origin].name.en} · Enjoys ${background.interest.en}`),
+    background.family,
+    ...(background.former ? [t((background.former.married ? "Предишен брак с " : "Предишна връзка с ") + background.former.name.bg,
+      (background.former.married ? "Previously married to " : "Previously dated ") + background.former.name.en)] : []),
+    ...(individual?.background ? [t(backgroundHome[background.home].bg + (background.car ? " · Има автомобил" : ""),
+      backgroundHome[background.home].en + (background.car ? " · Owns a car" : ""))] : []),
+    t(`Спестявания ${familyMoney(savings, "bg")} · Имущество ${familyMoney(property, "bg")}`,
+      `Savings ${familyMoney(savings, "en")} · Assets ${familyMoney(property, "en")}`),
+  ];
+  return { work: work ?? (life?.education !== "university"
+    ? t("Между работни места", "Between jobs") : undefined), formerWork, education, relationship, children, biography };
 }
 
 

@@ -15,14 +15,15 @@ import { cleanFirstName } from "../../src/babyNames.ts";
 import { cityEventDate } from "../../src/cityLife.ts";
 import {
   choose, doAction, doLifeActivity, doMaternityReturn, doPathAction, doPregnancyAction, hasPendingStoryDecision,
-  nameNewborns, playYear, skipDecision, type GameState, type Memory,
+  nameNewborns, playYear, skipDecision, type GameState, type LifeActivityOption, type Memory,
 } from "../../src/engine.ts";
 import { maternityPay, maternityStatus, maternityYear } from "../../src/maternity.ts";
 import { canEndPregnancy, pregnancyNoticeCopy, pregnancyProgress, pregnancyTurnLabel } from "../../src/pregnancyTimeline.ts";
 import { newbornName, newbornSurname, pregnancyStatus, type BirthNaming } from "../../src/reproduction.ts";
 import { hasCourtDecision, inCustody } from "../../src/justiceState.ts";
 import { careerJournalDecision, childhoodDecision, cityDecision, familyDecision, journalPrompt, weddingDecision, type JournalDecision } from "../../src/journalDecisions.ts";
-import { recentBereavements } from "../../src/lifeLoss.ts";
+import { farewellOptions, recentContactLosses } from "../../src/lifeLoss.ts";
+import { getAvatarLook } from "../../src/avatar.ts";
 import { familyActivityLine, isJournalMilestone, journalLine } from "../../src/journalCopy.ts";
 import { journalSceneHeading, presentJournalYear } from "../../src/journalPresentation.ts";
 import { guestSceneLabel } from "../../src/guestEvents.ts";
@@ -34,6 +35,7 @@ import { DecisionModal } from "./DecisionModal";
 import { GameSheet, SheetOption, SheetText } from "./GameSheet";
 import { JournalDock, JournalProfile, JournalStats } from "./JournalFrame";
 import { LifeIcon } from "./LifeIcon";
+import { Avatar } from "./Avatar";
 import { darkJournal, journalColor } from "./journalTheme";
 import { type Screens, useGame } from "./game";
 import { editorialSerif, ageLabel, base, Button, Chip, color, labels, money, translation } from "./ui";
@@ -43,7 +45,7 @@ import { sexualHealthFollowUp } from "../../src/lifeCare.ts";
 import { vampireFamilyLetter } from "../../src/premiumVampire.ts";
 import { nightStatus } from "../../src/nightLife.ts";
 import { NightRow, useNightActivity } from "./NightLifeScreen";
-import type { PeopleId } from "../../src/peopleIdentity.ts";
+import { personAvatarTraits, type PeopleId } from "../../src/peopleIdentity.ts";
 import { continueAsHeir, heirsForSuccession } from "../../src/succession.ts";
 import { openGuidance } from "./guidanceNavigation";
 import { adoptionOfferFor } from "./adoptionOffer";
@@ -68,7 +70,7 @@ function journalYears(life: GameState): Year[] {
   }).reverse();
 }
 
-function YearCard({ life, year, language, current, opportunities, onDecision, onAdoption }: {
+function YearCard({ life, year, language, current, opportunities, onDecision, onAdoption, visibleNotices }: {
   life: GameState;
   year: Year;
   language: Language;
@@ -76,10 +78,11 @@ function YearCard({ life, year, language, current, opportunities, onDecision, on
   opportunities: ReadonlyMap<string, { key: string; label: string; testID: string }>;
   onDecision: (key: string) => void;
   onAdoption?: () => void;
+  visibleNotices: ReadonlySet<string>;
 }) {
   const [updatesOpen, setUpdatesOpen] = useState(false);
   const [budgetOpen, setBudgetOpen] = useState(false);
-  const { featured, entries, routine } = presentJournalYear(year.entries);
+  const { featured, entries, routine } = presentJournalYear(year.entries.filter(entry => !visibleNotices.has(entry.id)));
   const budget = year.entries.find(entry => entry.kind === "year");
   const bulletins = nationalBulletins(life.seed, year.age, current);
   const t = (bg: string, en: string) => translation(language, bg, en);
@@ -319,6 +322,7 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const heirs = useMemo(() => life && !archived ? heirsForSuccession(life) : [], [life, archived]);
   const list = useRef<FlatList<Year>>(null);
   const [explicitPrompt, setExplicitPrompt] = useState<string | null>(null);
+  const [farewellPlan, setFarewellPlan] = useState<string | null>(null);
   const [readingFinishedLife, setReadingFinishedLife] = useState<GameState | null>(null);
   const [successionTarget, setSuccessionTarget] = useState<GameState | null>(null);
   const [rewindTarget, setRewindTarget] = useState<GameState | null>(null);
@@ -344,7 +348,8 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
   const urgent = health?.urgent === true;
   const pregnancy = pregnancyStatus(life);
   const progress = pregnancyProgress(life);
-  const losses = archived ? [] : recentBereavements(life);
+  const losses = archived ? [] : recentContactLosses(life);
+  const visibleNotices = new Set(losses.map(loss => loss.id));
   const pregnancyPrompt = !archived && focused && notice && !decisionReceipt && !submittedDecision ? pregnancyNoticeCopy(notice) : null;
   const maternity = maternityStatus(life);
   const court = hasCourtDecision(life);
@@ -486,23 +491,69 @@ export function JournalScreen({ navigation, route }: NativeStackScreenProps<Scre
         contentContainerStyle={[base.scroll, styles.feed, darkJournal && styles.chronological]}
         keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets
         renderItem={({ item }) => <YearCard life={life} year={item} language={language} current={item.age === age && !life.finished && !archived}
-          opportunities={opportunities} onDecision={setExplicitPrompt} onAdoption={adoptionOffer ? openAdoption : undefined} />}
+          opportunities={opportunities} onDecision={setExplicitPrompt} onAdoption={adoptionOffer ? openAdoption : undefined}
+          visibleNotices={visibleNotices} />}
         ListHeaderComponent={(
           <View style={styles.journalHeader}>
             {!darkJournal && !archived && <View style={styles.yearTitle}>
               <Text style={styles.journalTitle} accessibilityRole="header">{text.journal}</Text>
             </View>}
-            {losses.map(loss => <View key={loss.id} style={[journal.card, styles.bereavement]} testID="journal-bereavement">
-              <Text style={styles.bereavementHeading}>{t("В памет на", "In memory of")}</Text>
-              <Text style={journal.section}>{loss.bereavement.name[language]}</Text>
-              <Text style={journal.body}>{loss.bereavement.relationship[language]} · {loss.text[language]}</Text>
-              {!!(loss.statsDelta?.joy || loss.statsDelta?.health) && <Text style={styles.bereavementImpact}>
-                {[loss.statsDelta?.joy ? t("Радост", "Happiness") + " " + loss.statsDelta.joy : "",
-                  loss.statsDelta?.health ? t("Здраве", "Health") + " " + loss.statsDelta.health : ""].filter(Boolean).join(" · ")}
-              </Text>}
-              <JournalButton secondary label={t("Виж профила", "View profile")}
-                onPress={() => navigation.navigate("Person", { id: loss.bereavement.person })} />
-            </View>)}
+            {losses.map(loss => {
+              const { memorial, person, name, relationship } = loss.deathNotice;
+              const { plans, attendance } = farewellOptions(life, loss);
+              const open = farewellPlan === loss.id;
+              const choices = (options: LifeActivityOption[]) => <View style={styles.farewellActions}>
+                {options.map(option => {
+                  const disabled = saving || Boolean(option.blocked);
+                  return <Pressable key={option.id} testID={option.id} accessibilityRole="button"
+                    disabled={disabled} accessibilityState={{ disabled }} accessibilityHint={option.blocked?.[language]}
+                    style={({ pressed }) => [styles.farewellChoice, (pressed || disabled) && styles.pressed]}
+                    onPress={() => { void changeLife(state => doLifeActivity(state, option.id, age)); }}>
+                    <Text style={styles.farewellChoiceText}>
+                      {option.label[language]}{option.cashDelta < 0 && " · " + money(-option.cashDelta, language)}
+                    </Text>
+                  </Pressable>;
+                })}
+              </View>;
+              return <View key={loss.id} style={memorial ? styles.bereavement : styles.deathNote}
+                testID={memorial ? "journal-bereavement" : "journal-death-note"}>
+                {memorial ? <>
+                  <View style={styles.bereavementRule} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+                    <View style={styles.bereavementLine}/><View style={styles.bereavementMark}/><View style={styles.bereavementLine}/>
+                  </View>
+                  <Pressable style={({pressed}) => [styles.bereavementProfile, pressed && styles.pressed]}
+                    accessibilityRole="button" accessibilityLabel={t("Виж профила", "View profile") + " · " + name[language]}
+                    onPress={() => navigation.navigate("Person", { id: person })}>
+                    <View style={styles.bereavementPortrait}>
+                      <Avatar size={49} look={getAvatarLook(personAvatarTraits(life, person), life.deceased[person]?.age ?? 0)} />
+                    </View>
+                    <View style={styles.bereavementCopy}>
+                      <Text style={styles.bereavementHeading}>{t("В памет на", "In memory of")}</Text>
+                      <Text style={styles.bereavementName}>{name[language]}</Text>
+                      <Text style={journal.body}>{relationship[language]} · {loss.text[language]}</Text>
+                    </View>
+                    <LifeIcon name="chevron" size={15} tint={journalColor.muted}/>
+                  </Pressable>
+                  {!!(loss.statsDelta?.joy || loss.statsDelta?.health) && <Text style={styles.bereavementImpact}>
+                    {[loss.statsDelta?.joy ? t("Радост", "Happiness") + " " + loss.statsDelta.joy : "",
+                      loss.statsDelta?.health ? t("Здраве", "Health") + " " + loss.statsDelta.health : ""].filter(Boolean).join(" · ")}
+                  </Text>}
+                </> : <View>
+                  <Text style={journal.section}>{loss.title[language]}</Text>
+                  <Text style={journal.body}>{relationship[language]} · {loss.text[language]}</Text>
+                </View>}
+                {plans.length > 0 && <View style={styles.farewellPlan}>
+                  <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }}
+                    onPress={() => setFarewellPlan(open ? null : loss.id)}
+                    style={({ pressed }) => [styles.farewellPlanHead, pressed && styles.pressed]}>
+                    <Text style={journal.section}>{t("Уреди прощаването", "Plan the farewell")}</Text>
+                    <DisclosureMark open={open}/>
+                  </Pressable>
+                  {open && choices(plans)}
+                </View>}
+                {attendance.length > 0 && choices(attendance)}
+              </View>;
+            })}
             {showDecision && !openDecision && !health?.urgent && <RewardedRestRow />}
             {!archived && yearGuidance(life).map(entry => <View key={entry.id} style={journal.card} testID={"guidance-" + entry.id}>
               <Text style={journal.section}>{entry.title[language]}</Text>
@@ -646,9 +697,23 @@ const styles = StyleSheet.create({
   feed: { paddingHorizontal: 13, paddingTop: 13, paddingBottom: darkJournal ? 10 : 28, gap: 12 },
   chronological: { flexGrow: 1, justifyContent: "flex-end" },
   journalHeader: { gap: 12 },
-  bereavement: { backgroundColor: "#302833", borderColor: "#6f6074", borderLeftColor: "#aa91b2", borderLeftWidth: 3 },
-  bereavementHeading: { color: "#dec8e5", fontSize: 13, fontWeight: "700" },
-  bereavementImpact: { color: "#f0cadd", fontSize: 13, fontWeight: "700" },
+  bereavement: { paddingHorizontal: 13, paddingBottom: 10, paddingTop: 7, gap: 8,
+    backgroundColor: darkJournal ? "#312B29" : "#F2E9DA", borderBottomWidth: 1, borderColor: journalColor.raised },
+  bereavementProfile: { flexDirection: "row", alignItems: "center", gap: 11 },
+  bereavementPortrait: { width: 49, height: 49, borderRadius: 25, overflow: "hidden" },
+  bereavementCopy: { flex: 1, gap: 1 },
+  bereavementRule: { flexDirection: "row", alignItems: "center", gap: 7 },
+  bereavementLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: journalColor.muted },
+  bereavementMark: { width: 5, height: 5, backgroundColor: journalColor.accent, transform: [{ rotate: "45deg" }] },
+  bereavementHeading: { color: journalColor.muted, fontSize: 12, fontWeight: "600" },
+  bereavementName: { color: journalColor.ink, fontFamily: editorialSerif, fontSize: 22, fontWeight: "700" },
+  bereavementImpact: { color: journalColor.muted, fontSize: 13 },
+  deathNote: { paddingVertical: 8, gap: 7, borderTopWidth: StyleSheet.hairlineWidth, borderColor: journalColor.raised },
+  farewellActions: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12 },
+  farewellPlan: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: journalColor.rule },
+  farewellPlanHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 6, minHeight: 44 },
+  farewellChoice: { minHeight: 44, justifyContent: "center", flexShrink: 1 },
+  farewellChoiceText: { color: darkJournal ? "#EAD2B1" : "#755434", fontSize: 13, textDecorationLine: "underline" },
   journalTitle: { ...base.heading, color: journalColor.ink, fontSize: 24 },
   timelineHeader: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", justifyContent: "space-between", gap: 8,
     width: "100%", maxWidth: 580, alignSelf: "center", paddingHorizontal: 13, paddingVertical: 5 },
@@ -692,11 +757,11 @@ const styles = StyleSheet.create({
   timelineDisclosure: { minHeight: 30, paddingVertical: 4 },
   downChevron: { transform: [{ rotate: "90deg" }], marginTop: 2 },
   upChevron: { transform: [{ rotate: "-90deg" }], marginTop: 2 },
-  entry: { borderLeftWidth: 2, borderLeftColor: journalColor.raised, paddingLeft: 9, gap: 3 },
+  entry: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: journalColor.rule, paddingTop: 6, gap: 3 },
   entryTitle: { fontSize: 15, fontWeight: "800", color: journalColor.ink },
   workJournalLine: { minHeight: 44, justifyContent: "center" },
   workJournalDetail: { padding: 9, backgroundColor: journalColor.raised, borderRadius: 8, gap: 4 },
-  outcome: { borderLeftColor: darkJournal ? journalColor.gain : "#5A947F" },
+  outcome: { borderColor: journalColor.muted },
   outcomeText: { fontWeight: "700" },
   delta: { color: journalColor.gain, fontSize: 13, fontWeight: "700" },
   negative: { color: journalColor.loss },

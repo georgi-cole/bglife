@@ -57,10 +57,10 @@ function ActionRow({options,l,onClick}: {options:LifeActivityOption[];l:Language
   </button>;
 }
 
-export function People({s,l,onFamily,onTree,onClose,closeLabel,onActivity,onSwitchHeir,onNight}: {
-  s:GameState;l:Language;onFamily:()=>void;onTree:()=>void;onClose:()=>void;closeLabel:string;onActivity:(contact:PeopleId,options:LifeActivityOption[])=>void;onSwitchHeir:(heir:PeopleId)=>void;onNight?:(action:string)=>void;
+export function People({s,l,initialPerson,onFamily,onTree,onClose,closeLabel,onActivity,onSwitchHeir,onNight}: {
+  s:GameState;l:Language;initialPerson?:PeopleId;onFamily:()=>void;onTree:()=>void;onClose:()=>void;closeLabel:string;onActivity:(contact:PeopleId,options:LifeActivityOption[])=>void;onSwitchHeir:(heir:PeopleId)=>void;onNight?:(action:string)=>void;
 }) {
-  const [selected,setSelected]=useState<PeopleId|null>(null);
+  const [selected,setSelected]=useState<PeopleId|null>(initialPerson ?? null);
   const [confirmHandoff,setConfirmHandoff]=useState(false);
   const heading=useRef<HTMLHeadingElement>(null);
   const shouldFocus=useRef(false);
@@ -115,6 +115,7 @@ export function People({s,l,onFamily,onTree,onClose,closeLabel,onActivity,onSwit
           {person.death && <small>{deathCauses[person.death.cause][l]}</small>}
           {details?.education && <small>{details.education[l]}</small>}
           {details?.work && <small>{details.work[l]}</small>}
+          {details?.formerWork && <small>{details.formerWork[l]}</small>}
           {partnerId && <small>{s.deceased[partnerId]
             ? t("Партньорът е починал", "Partner has died")
             : (relationship?.married ? t("В брак с ", "Married to ") : t("Във връзка с ", "In a relationship with ")) + personName(s,partnerId)[l]}</small>}
@@ -122,6 +123,10 @@ export function People({s,l,onFamily,onTree,onClose,closeLabel,onActivity,onSwit
           {person.score&&<RelationshipMeter score={person.score}/>}
         </div>
       </div>
+      {!!details?.biography.length && <section className="people-biography">
+        <h2 className="people-group-heading">{t("Живот и семейство", "Life and family")}</h2>
+        {details.biography.map(line => <p key={line.en}>{line[l]}</p>)}
+      </section>}
       {received.length > 0 && <section className="people-transfers" aria-labelledby="people-transfers-title">
         <h2 id="people-transfers-title" className="people-group-heading">{t("Получени притежания","Received assets")}</h2>
         <ul>{received.map(({item,age},index)=><li key={index}>

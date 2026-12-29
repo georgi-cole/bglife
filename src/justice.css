@@ -32,7 +32,7 @@
 .justice-status > strong { font-size: 1.12rem; }
 .justice-status > span, .justice-receipt p { color: #e0cfc7; }
 .justice-status progress { width: 100%; height: .65rem; accent-color: #c88372; }
-.justice-receipt { border-inline-start: .2rem solid #b28470; }
+.justice-receipt { border-block: 1px dashed #9b7362; border-inline: 0; border-radius: 0; }
 .justice-receipt p { margin: 0; line-height: 1.4; }
 .justice-ledger div { display: flex; justify-content: space-between; gap: .8rem; }
 .justice-ledger dd { margin: 0; font-weight: 700; text-align: end; }
@@ -80,5 +80,5 @@
 .justice-serve { margin-top: .3rem; }
 .justice-serve .play-symbol { width: 1rem; height: 1rem; }
 .justice-record { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
-.justice-record li { display: grid; gap: .15rem; padding: .6rem .8rem; border-inline-start: 2px solid #aa7768; background: var(--card); }
+.justice-record li { display: grid; gap: .15rem; padding: .6rem .16rem; border-top: 1px solid var(--rule); }
 .justice-record small { color: #d3bfb7; }

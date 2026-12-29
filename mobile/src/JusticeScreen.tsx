@@ -215,5 +215,5 @@ const styles = StyleSheet.create({
   amount: { color: color.green, fontWeight: "700", fontVariant: ["tabular-nums"] },
   section: { gap: 7 },
   sectionTitle: { ...base.section, fontFamily: editorialSerif, marginTop: 4 },
-  record: { borderLeftWidth: 2, borderLeftColor: color.line, paddingLeft: 10, gap: 3 },
+  record: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: color.line, paddingTop: 7, gap: 3 },
 });

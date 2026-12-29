@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
   compare: { gap: 8 },
   portrait: { alignItems: "center", gap: 3, borderRadius: 12, overflow: "hidden" },
   portraitLabel: { color: color.gold, fontSize: 13, fontWeight: "800", paddingBottom: 3 },
-  detail: { borderLeftWidth: 3, borderColor: color.gold, gap: 5, paddingLeft: 10 },
+  detail: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: color.line, gap: 5, paddingTop: 8 },
   upkeep: { borderWidth: 1, borderColor: color.line, borderRadius: 13, padding: 10, gap: 8, backgroundColor: color.surface },
   plan: { gap: 4 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },

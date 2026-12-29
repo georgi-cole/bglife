@@ -1,14 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  annualBudget, decodeSave, doAction, doLifeActivity, doPathAction, doPremiumAction, encodeSave, getLifeActivities,
+  annualBudget, decodeSave, doAction, doLifeActivity, doPathAction, doPremiumAction, encodeSave, getLifeActivities, getPersonActivities,
   newLife, newProfileLife, playYear, skipDecision, startCareerLife,
 } from "../src/engine.ts";
 import { automaticAppearance } from "../src/lifeProfile.ts";
 import { ANNUAL_PET_CARE, activeCompanionCount, advanceCompanions, companionState, companionsAtHome, parseHomeCompanions } from "../src/companions.ts";
 import { activitySubdirectories, optionsForActivityDirectory } from "../src/activityNavigation.ts";
 import { activeLodging } from "../src/householdBudget.ts";
-import { recentBereavements } from "../src/lifeLoss.ts";
+import { farewellOptions, recentBereavements, recentContactLosses, recordContactDeath } from "../src/lifeLoss.ts";
+import { activityMoment } from "../src/activityMoments.ts";
+import { contactDetails } from "../src/contactLives.ts";
+import { filterDatingOptions } from "../src/matchmaking.ts";
+import { getPeople } from "../src/peopleDirectory.ts";
 import { journalPrompt } from "../src/journalDecisions.ts";
 import { personCity, personName } from "../src/peopleIdentity.ts";
 import { pathBudget, pathOccupation } from "../src/lifePath.ts";
@@ -220,11 +224,16 @@ test("dating profiles vary by city, commitment follows closeness, and partners d
   const single = toAge(born(108, "plovdiv", true), 18);
   const varna = toAge(born(108, "varna"), 18);
   const matches = life => getLifeActivities(life).filter(row => row.branch?.id === "dating-app");
-  assert.equal(matches(single).length, 2);
+  assert.equal(matches(single).length, 12);
+  assert.ok(filterDatingOptions(matches(single), { gender: "female", local: "true" }).length >= 2);
+  assert.ok(filterDatingOptions(matches(single), { gender: "female", local: "true" })
+    .every(row => row.datingProfile.gender === "female" && row.datingProfile.local));
   assert.notDeepEqual(matches(single).map(row => row.label), matches(varna).map(row => row.label));
   let life = act(single, matches(single)[0].id);
   const partner = life.lifeSystems.family.partner;
   const identity = personName(life, partner);
+  assert.ok(contactDetails(life, partner).biography.length >= 4);
+  assert.deepEqual(contactDetails(life, partner).children.length, life.lifeSystems.family.individuals[partner].background.childAges.length);
   assert.equal(doLifeActivity(life, "family.commit"), life);
   for (let meeting = 0; meeting < 3; meeting++) {
     if (!getLifeActivities(life).find(row => row.id === "family.commit").blocked) break;
@@ -248,6 +257,43 @@ test("dating profiles vary by city, commitment follows closeness, and partners d
   assert.notEqual(tenth.text.en.split(". ").slice(1).join(". "), fifth.text.en.split(". ").slice(1).join(". "));
   replay(remote);
   replay(together);
+
+  const old = JSON.parse(encodeSave(single));
+  old.commands.push({ age: single.age, kind: "action", id: "family.meet.match-1" });
+  assert.equal(decodeSave(JSON.stringify(old)).lifeSystems.family.partner, "match-1");
+});
+
+test("a night out produces a durable contact and different results for consecutive visits", () => {
+  const adult = toAge(born(108, "varna", true), 18);
+  const first = act(adult, "night-out.dinner.visit");
+  const second = act(first, "night-out.dinner.visit");
+  assert.notDeepEqual(first.history.at(-1).text, second.history.at(-1).text);
+  const met = act(second, "night-out.bar.meet");
+  const people = getPeople(met, "en").find(group => group.title === "New contacts").people;
+  const [person] = people;
+  assert.ok(person);
+  assert.ok(contactDetails(met, person.id).biography.length > 0);
+  assert.ok(getPersonActivities(met, person.id).some(option => option.id.endsWith(".catch-up")));
+  const friends = act(act(met, "people." + person.id + ".meet-again"), "people." + person.id + ".catch-up");
+  const date = act(friends, "people." + person.id + ".ask-out");
+  assert.equal(date.lifeSystems.family.partner, person.id);
+  for (const life of [second, met, date]) replay(life);
+});
+
+test("playing with a child opens separate stories and games with rotating same-year results", () => {
+  const adult = toAge(born(108, "gabrovo", true), 23);
+  const family = { ...adult.lifeSystems.family, children: 1,
+    childProfiles: [{ joinedAt: 17, ageAtJoin: 0, bond: 45, gender: "female" }] };
+  const parent = { ...adult, lifeSystems: { ...adult.lifeSystems, family } };
+  const options = getPersonActivities(parent, "child-0");
+  assert.ok(options.filter(row => row.branch?.id === "bedtime").length >= 4);
+  assert.ok(options.filter(row => row.branch?.id === "board-game").length >= 2);
+  const first = act(parent, "people.child-0.bedtime.local");
+  const second = act(first, "people.child-0.bedtime.local");
+  assert.notDeepEqual(first.history.at(-1).text, second.history.at(-1).text);
+  const walk = act(parent, "gym.walk");
+  const again = act(walk, "gym.walk");
+  assert.notDeepEqual(activityMoment(walk.history.at(-1), parent.seed), activityMoment(again.history.at(-1), parent.seed));
 });
 
 test("close losses are visible and their exact impact survives a saved life", () => {
@@ -264,6 +310,20 @@ test("close losses are visible and their exact impact survives a saved life", ()
   assert.ok(life.deceased[loss.bereavement.person]);
   assert.equal(life.commands.at(-1).grief, 1);
   replay(life);
+  const pending = recentContactLosses(life).find(row => row.id === loss.id);
+  const person = pending.deathNotice.person;
+  const planned = act(life, `farewell.${person}.cremation`);
+  assert.equal(doLifeActivity(planned, `farewell.${person}.burial`), planned);
+  const attended = act(planned, `farewell.${person}.attend`);
+  assert.equal(doLifeActivity(attended, `farewell.${person}.skip`), attended);
+  replay(attended);
+
+  const withFriendLoss = recordContactDeath(toAge(born(108, "sofia", true), 20), "friend", "accident");
+  const [news] = recentContactLosses(withFriendLoss);
+  assert.equal(news.deathNotice.relationship.en, "Friend");
+  assert.equal(news.deathNotice.memorial, false);
+  assert.deepEqual(farewellOptions(withFriendLoss, news).plans, []);
+  assert.equal(farewellOptions(withFriendLoss, news).attendance.length, 2);
 
   const old = JSON.parse(encodeSave(life));
   delete old.commands.at(-1).grief;

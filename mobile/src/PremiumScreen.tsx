@@ -164,5 +164,5 @@ const styles = StyleSheet.create({
   hero: { borderTopWidth: 4, paddingTop: 14 },
   action: { borderTopWidth: 1, borderColor: color.line, paddingTop: 11, marginTop: 3, gap: 7 },
   choiceButton: { flexGrow: 1, flexShrink: 1 },
-  receipt: { backgroundColor: color.lightGreen, borderLeftWidth: 3, borderColor: color.green, borderRadius: 9, padding: 10 },
+  receipt: { backgroundColor: color.lightGreen, borderTopWidth: 1, borderBottomWidth: 1, borderColor: color.line, padding: 10 },
 });

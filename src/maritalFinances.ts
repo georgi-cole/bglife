@@ -1,9 +1,10 @@
 import { cityPaths, jobTypes } from "./cityPaths.ts";
+import { listingPrice } from "./assetCatalog.ts";
 import type { GameState, Text } from "./engine.ts";
 import { familyRoll } from "./fertilityModel.ts";
 import type { LifeActivityDefinition, LifeSystems, PartnerId } from "./lifeActivities.ts";
 import { pathCities } from "./pathCatalog.ts";
-import { personAge, personCity, personName } from "./peopleIdentity.ts";
+import { isMatchId, personAge, personCity, personName } from "./peopleIdentity.ts";
 
 const t = (bg: string, en: string): Text => ({ bg, en });
 
@@ -21,6 +22,16 @@ export const regimeNames: Record<Regime, Text> = {
   separation: t("Режим на разделност", "Separate property"),
   contract: t("Брачен договор · 60/40", "Marriage contract · 60/40"),
 };
+export const weddingPlanBranch = {
+  id: "wedding-plan", label: t("Сватба и предбрачен договор", "Wedding and prenuptial agreement"),
+  description: t("Уговорете имуществения режим и изберете как да отбележите сватбата. По подразбиране общите придобивки са в режим на общност.",
+    "Agree on how to hold marital property and choose how to celebrate. Community property is the default."),
+};
+
+export function weddingRegime(life: GameState) {
+  const plan = life.lifeSystems.familyDrama?.marriagePlan;
+  return regimeNames[plan && plan.partner === life.lifeSystems.family.partner ? plan.regime : "community"];
+}
 
 export function partnerPay(s: GameState, id: PartnerId): number {
   const life = s.lifeSystems.contacts?.lives[id];
@@ -41,6 +52,12 @@ export function partnerFinances(s: GameState, id: PartnerId): PartnerFinances {
   const years = Math.max(0, (personAge(s, id) ?? s.age) - 19);
   const previousIncome = income || (years >= 8 ? 850_000 : 0);
   const saved = Math.round(previousIncome * Math.min(years, 24) * (.04 + familyRoll(s.seed, 0, "partner-thrift." + id) * .10));
+  const background = isMatchId(id) ? s.lifeSystems.family.individuals?.[id]?.background : undefined;
+  if (background) {
+    const home = background.home === "owned" ? .62 : background.home === "inherited" ? .25 : 0;
+    return { savings: Math.round(saved * .7),
+      property: Math.round(listingPrice(background.origin, "studio") * home) + (background.car ? 250_000 : 0) };
+  }
   return { savings: Math.round(saved * .7), property: saved - Math.round(saved * .7) };
 }
 
@@ -136,8 +153,10 @@ function setMarriage(s: GameState, marriage: MarriageFinances): LifeSystems {
 
 export const marriageActivities: LifeActivityDefinition[] = [
   ...(["community", "separation", "contract"] as const).map((regime): LifeActivityDefinition => ({
-    id: "family.marriage-" + regime, category: "family", minAge: 18, confirm: true, exclusive: "marriage-regime",
+    id: "family.marriage-" + regime, category: "family", minAge: 18, confirm: true, repeatable: true, exclusive: "marriage-regime",
+    branch: weddingPlanBranch,
     label: regime === "contract" ? t("Сключи предбрачен договор", "Sign a prenuptial agreement") : regimeNames[regime],
+    historyTitle: regime === "contract" ? t("Сключи предбрачен договор", "Sign a prenuptial agreement") : regimeNames[regime],
     description: regime === "contract"
       ? t("Уговорете дял 60% за теб и 40% за партньора ти за общите придобивки. Запазвате предбрачното си имущество.",
         "Agree on a 60% share for you and 40% for your partner on joint acquisitions. You both keep premarital property.")

@@ -38,14 +38,14 @@
   min-height: 2.75rem; min-width: 0; padding: .42rem .61rem; color: var(--ink); background: #241e24;
   border: 1px solid #866d66; border-radius: .45rem;
 }
-.premium-career-outcome { display: grid; gap: .53rem; padding: .2rem .56rem; border-left: 2px solid #d5ab7d; }
+.premium-career-outcome { display: grid; gap: .53rem; padding: .55rem 0 .2rem; border-top: 1px dashed #8a735f; }
 .premium-career-outcome strong { display: flex; align-items: center; gap: .35rem; color: #ebce9d; }
 .journal-career-entries { display: grid; gap: .18rem; }
 .journal-career-entry {
   min-height: 2.75rem; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
   gap: .5rem; padding: .34rem .37rem; border: 0; border-top: 1px solid var(--rule); background: transparent; text-align: start;
 }
-.journal-career-entry[data-urgent] { border-left: 2px solid var(--track-accent); background: #ffffff08; }
+.journal-career-entry[data-urgent] { box-shadow: inset 0 -1px var(--track-accent); background: #ffffff08; }
 .journal-career-entry:hover { background: #ffffff0f; }
 .journal-career-entry > svg, .journal-career-entry small { color: var(--track-accent); }
 .journal-career-entry small, .journal-career-entry strong { display: block; overflow-wrap: anywhere; }

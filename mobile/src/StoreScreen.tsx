@@ -286,7 +286,7 @@ const styles = StyleSheet.create({
   body: { color: storePalette.ink, fontSize: 15, lineHeight: 22 },
   hint: { color: storePalette.muted, fontSize: 13 },
   scene: { backgroundColor: "#223B31", borderColor: "#5E7D6A" },
-  outcome: { backgroundColor: "#172A22", padding: 10, borderLeftWidth: 3, borderColor: "#B6D6AD", borderRadius: 8 },
+  outcome: { backgroundColor: "#172A22", padding: 10, borderTopWidth: 1, borderBottomWidth: 1, borderColor: "#517566" },
   feature: { flexDirection: "row", alignItems: "flex-start", gap: 7 },
   featureText: { flex: 1, color: storePalette.ink, fontSize: 15, lineHeight: 21 },
   tick: { color: storePalette.brass, fontWeight: "800" },

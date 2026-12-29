@@ -1,5 +1,6 @@
 import { recurringUses } from "./activityRhythm.ts";
-import { marriageActivities } from "./maritalFinances.ts";
+import { marriageActivities, weddingPlanBranch, weddingRegime } from "./maritalFinances.ts";
+import { contactDetails } from "./contactLives.ts";
 import { acquireCompanion, ANNUAL_PET_CARE, companionSpace, nextCompanionName } from "./companions.ts";
 import { pathAmount } from "./pathActions.ts";
 import { relationshipPace } from "./matchmaking.ts";
@@ -10,6 +11,7 @@ import type { GameState, Text } from "./engine.ts";
 import type { Heir, LifeActivityDefinition } from "./lifeActivities.ts";
 import { hasLivingChildren, newChildProfile, personCity, personName, type PeopleId } from "./peopleIdentity.ts";
 import { isExpecting } from "./reproduction.ts";
+import { regionalLife } from "./regionalLife.ts";
 import { endRelationship, relationshipChangeActivities } from "./relationships.ts";
 
 type Systems = GameState["lifeSystems"];
@@ -60,6 +62,85 @@ const familyRoom = (s: GameState): Text | null => {
 
 const hasPet = (s: GameState): Text | null => s.lifeSystems.pets.adopted || s.lifeSystems.pets.rescued
   ? null : t("Първо вземи домашен любимец.", "Bring a pet home first.");
+
+const weddingStyles = [
+  { id: "family.marry", label: t("Гражданска церемония в тесен кръг", "Small civil ceremony"), cost: 90_000, joy: 10, influence: 5,
+    result: t("На личната ви церемония си разменяте обещания пред най-близките си.", "You exchange vows in a personal ceremony with the people closest to you.") },
+  { id: "family.marry.dinner", label: t("Подписване и семейна вечеря", "Civil ceremony and family dinner"), cost: 175_000, joy: 12, influence: 5,
+    result: t("След подписването събрахте двете семейства на една маса.", "After signing, you brought both families together at one table.") },
+  { id: "family.marry.horo", label: t("Сватба с музика и хоро", "Wedding with live music and dancing"), cost: 360_000, joy: 14, influence: 8,
+    result: t("След гражданската церемония празненството продължи с музика и хоро.", "After the civil ceremony, the celebration continued with live music and dancing.") },
+];
+
+const ceremonies = weddingStyles.map((style): LifeActivityDefinition => ({
+  ...style, category: "family", minAge: 18, branch: weddingPlanBranch, confirm: true,
+  historyTitle: style.id === "family.marry" ? t("Вдигни сватба", "Get married") : style.label,
+  visible: s => s.lifeSystems.family.stage === "engaged" || (style.id === "family.marry" && s.lifeSystems.family.stage !== "married"),
+  requires: stageRequired("engaged", 68, t("Първо се сгодете.", "Get engaged first."), "marry"),
+  description: s => {
+    const regime = weddingRegime(s);
+    return t(`Имуществен режим при подписването · ${regime.bg}.`, `Property regime at signing · ${regime.en}.`);
+  },
+  stats: { joy: style.joy, influence: style.influence },
+  resolve: s => {
+    const local = regionalLife(s.city);
+    const result = style.id === "family.marry.horo" ? local.wedding
+      : style.id === "family.marry.dinner" ? t(`${style.result.bg} От кухнята предложиха ${local.food.bg}, а роднините останаха да си разказват истории.`,
+        `${style.result.en} The kitchen suggested ${local.food.en}, and the relatives stayed to share stories.`) : style.result;
+    return { result, lifeSystems: updateFamily(s, { stage: "married", bond: Math.min(100, s.lifeSystems.family.bond + 8) }) };
+  },
+}));
+
+const whatToDoTogether = {
+  id: "partner-plans", label: t("Планове за двама", "Plans for two"),
+  description: t("Изберете време за среща, разговор или запознанство със семейството.",
+    "Make time for a date, a conversation or an introduction to the family."),
+};
+const partnerPlans: LifeActivityDefinition[] = [
+  {
+    id: "family.partner-plans.local", category: "family", minAge: 18, cost: 1700,
+    label: t("Срещнете се извън вкъщи", "Go out together"),
+    description: s => regionalLife(s.city).places[0],
+    visible: s => Boolean(s.progressionFrom !== undefined && s.lifeSystems.family.partner),
+    requires: s => withPartner(s) ?? (personCity(s, s.lifeSystems.family.partner!) === s.city ? null
+      : t("Тази среща е възможна, когато сте в един град.", "You can do this together when you are in the same city.")),
+    stats: { joy: 5 }, result: t("Излязохме заедно.", "We went out together."),
+    resolve: s => {
+      const local = regionalLife(s.city);
+      return { result: t(`Избрахме ${local.places[0].bg} за срещата. После потърсихме къде да хапнем ${local.food.bg}.`,
+        `We chose ${local.places[0].en} for our date. Afterwards we looked for somewhere to try ${local.food.en}.`),
+        lifeSystems: updateFamily(s, { bond: Math.min(100, s.lifeSystems.family.bond + 13) }) };
+    },
+  },
+  {
+    id: "family.partner-plans.family", category: "family", minAge: 18, cost: 1200,
+    label: t("Запознай се със семейството", "Meet their family"),
+    description: t("Уговорете запознанство, което е удобно и за близките на партньора ти.", "Arrange an introduction that works for your partner’s family."),
+    visible: s => Boolean(s.progressionFrom !== undefined && s.lifeSystems.family.partner && s.lifeSystems.family.stage !== "dating"),
+    requires: s => withPartner(s) ?? (personCity(s, s.lifeSystems.family.partner!) === s.city ? null
+      : t("Първо уговорете кога ще сте в един град.", "First find a time when you can be in the same city.")),
+    stats: { joy: 5, influence: 2 }, result: t("Запознах се с близките на партньора си.", "I met my partner’s family."),
+    resolve: s => {
+      const partner = s.lifeSystems.family.partner!;
+      const children = contactDetails(s, partner).children;
+      const meals = regionalLife(s.city).food;
+      const result = children.length ? t("Събрахме се на обяд. Децата сами избраха какво да правим след това.",
+        "We got together for lunch. The children chose what we would do afterwards.")
+        : t(`Семейството сложи ${meals.bg} на масата. Всеки разказа по нещо смешно за първите си срещи.`,
+          `The family brought out ${meals.en}. Everyone shared a funny story about their first dates.`);
+      return { result, lifeSystems: updateFamily(s, { bond: Math.min(100, s.lifeSystems.family.bond + 10) }) };
+    },
+  },
+  {
+    id: "family.partner-plans.budget", category: "family", minAge: 18,
+    label: t("Обсъдете дом и разходи", "Talk about housing and expenses"),
+    description: t("Сравнете плановете си за жилището, сметките и времето за работа.", "Compare your plans for housing, bills and time at work."),
+    visible: s => Boolean(s.progressionFrom !== undefined && s.lifeSystems.family.partner && s.lifeSystems.family.stage !== "dating"),
+    requires: withPartner, stats: { brains: 3, joy: 2 },
+    result: t("Записахме кои разходи са общи и кога пак ще прегледаме бюджета.", "We wrote down which expenses we share and when we’ll review the budget again."),
+    update: s => updateFamily(s, { bond: Math.min(100, s.lifeSystems.family.bond + 7) }),
+  },
+];
 
 const familyActivities: LifeActivityDefinition[] = [
   {
@@ -143,16 +224,11 @@ const familyActivities: LifeActivityDefinition[] = [
     result: t("Получаваш отговор „да“. Първо се обаждате на най-близките си.", "The answer is yes. You call the people closest to you first."),
     cost: 17_000, stats: { joy: 9, influence: 2 },
     update: s => updateFamily(s, { stage: "engaged", bond: Math.min(100, s.lifeSystems.family.bond + 7) }),
-  }, {
-    id: "family.marry", category: "family", minAge: 18,
-    visible: s => s.lifeSystems.family.stage !== "married",
-    requires: stageRequired("engaged", 68, t("Първо се сгодете.", "Get engaged first."), "marry"),
-    label: t("Вдигни сватба", "Get married"),
-    description: t("Съберете близките си и отпразнувайте решението да сте семейство.", "Gather those close to you and celebrate becoming a family."),
-    result: t("На личната ви церемония си разменяте обещания пред най-близките си.", "You exchange vows in a personal ceremony with the people closest to you."),
-    cost: 90_000, stats: { joy: 10, influence: 5 },
-    update: s => updateFamily(s, { stage: "married", bond: Math.min(100, s.lifeSystems.family.bond + 8) }),
-  }, {
+  },
+  ...partnerPlans.map(plan => ({ ...plan, branch: whatToDoTogether })),
+  ...marriageActivities,
+  ...ceremonies,
+  {
     // Keep old action IDs so imported journals replay exactly.
     id: "family.baby", category: "family", minAge: 18, replayOnly: true,
     requires: s => {
@@ -283,7 +359,7 @@ const heirActivities: LifeActivityDefinition[] = heirs.flatMap(({ id, add, remov
 ]);
 
 export const lifeFamily: LifeActivityDefinition[] = [
-  ...petActivities, ...familyActivities, ...relationshipChangeActivities(), ...familyDramaActivities, ...parentingActivities(), ...reconciliationActivities(), ...marriageActivities, ...heirActivities,
+  ...petActivities, ...familyActivities, ...relationshipChangeActivities(), ...familyDramaActivities, ...parentingActivities(), ...reconciliationActivities(), ...heirActivities,
   {
     id: "legacy.prepare", category: "legacy", minAge: 18,
     label: t("Подреди делата си", "Put your affairs in order"),

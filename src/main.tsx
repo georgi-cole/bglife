@@ -87,6 +87,7 @@ function App(){
   useSyncExternalStore(subscribeContentModules, contentModuleSnapshot);
   const [analyticsConsent,setAnalyticsConsent]=useState(readAnalyticsConsent);
   const [l,setLanguage]=useState(initialLanguage),[tab,setTab]=useState<Tab>("journal"),[dialog,setDialog]=useState<Dialog>(null);
+  const [journalPerson,setJournalPerson]=useState<PeopleId>();
   const [screen,setScreen]=useState<Screen>("home");
   const [readingFinishedLife,setReadingFinishedLife]=useState<GameState|null>(null);
   const [audioPreferences,setAudioPreferences]=useState(readAudioPreferences);
@@ -363,6 +364,7 @@ function App(){
     setScreen(avatarOrigin.current);
   }
   function route(which:Tab, panel?:CareerPanel, track?:PremiumCareerId){
+    if(which!=="people")setJournalPerson(undefined);
     if(which==="career"){
       setCareerStart(panel);
       setCareerTrack(track);
@@ -677,14 +679,14 @@ function App(){
          onRewind={rewindAge!==undefined?requestRewind:undefined}/>:
        tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onChildhoodDecision={()=>setCityPrompt(childhoodDecision(s)?.key??null)} onFamilyDecision={()=>setCityPrompt(familyDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMemorial={()=>setReadingFinishedLife(null)} onFamilyLetter={id=>openPremium("vampire","game",id)} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onPregnancyPlan={choice=>pregnancyAction(choice===0?"pregnancy-plan-first":"pregnancy-plan-second")} onCareer={()=>route("career")} onJustice={()=>openJustice()} onGuidance={openGuidance}
          premiumOwned={premiumOwned} onOpenCareer={openCareerPack}
-         onNight={nightAvailable?openNight:undefined} onNightAction={setNightAction}/>:
+         onPerson={id=>{setJournalPerson(id);route("people");}} onNight={nightAvailable?openNight:undefined} onNightAction={setNightAction}/>:
        tab==="career"?<Career key={(careerStart??"")+":"+(careerTrack??"")} initialPanel={careerStart} initialTrack={careerTrack} s={s} l={l} onClose={closeMenu}
          onMaternityReturn={()=>act(v=>doMaternityReturn(v,s.age))} onWorkplace={pack=>route("workplace",undefined,pack)}
          onPlaces={()=>{setPlacesFromCareer(true);route("places");}} owned={premiumOwned} onPremiumAction={setCareerAction}
          onPremiumStore={pack=>{setCareerStart("special");setCareerTrack(pack);openStore("game",pack);}} onAction={requestCareerAction}/>:
        tab==="workplace"?<Workplace s={s} l={l} onClose={closeMenu} onCareer={()=>route("career")} initialTrack={workTrack} owned={premiumOwned}
          onPremiumAction={setCareerAction} onAction={requestCareerAction} onNight={nightAvailable?setNightAction:undefined}/>:
-       tab==="people"?<People {...menuProps} s={s} l={l} onFamily={()=>openMore("family","people")} onTree={()=>setDialog("family-tree")} onActivity={openPersonAction}
+       tab==="people"?<People {...menuProps} s={s} l={l} initialPerson={journalPerson} onFamily={()=>openMore("family","people")} onTree={()=>setDialog("family-tree")} onActivity={openPersonAction}
         onSwitchHeir={id=>startHeir(id,true)} onNight={nightAvailable?setNightAction:undefined}/>:
        tab==="assets"?<Assets life={s} l={l} initialPage={assetStart} onClose={closeMenu} onRentals={()=>{setAssetStart("property");openPremium("rentals");}}
         onAction={id=>act(v=>doLifeActivity(v,id,s.age))} onJournal={entry=>openJournal(live.current.life,true,entry)}/>:

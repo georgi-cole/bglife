@@ -3,6 +3,8 @@ import { getRelative, isKin } from "./birthFamily.ts";
 import { changeKinBond } from "./kinActivities.ts";
 import { weddingInvitation } from "./contactLives.ts";
 import { cityCulture } from "./cityCulture.ts";
+import { childTimeActivities } from "./childTime.ts";
+import { knownMatchActivities } from "./matchmaking.ts";
 import type {GameState,Text} from "./engine.ts";
 import {partnerIntimacy} from "./lifeReproduction.ts";
 import { pathAmount } from "./pathActions.ts";
@@ -11,10 +13,10 @@ import {relationshipActivities, relationshipChangeActivities} from "./relationsh
 import {parentingActivities} from "./separation.ts";
 import {reconciliationActivities} from "./reconciliation.ts";
 import type {ActivityBranch,ActivityResolution,LifeActivityDefinition,LifeSystems} from "./lifeActivities.ts";
-import {childIndex,isChild,isKnownPerson,personAge,personCity,personGender,personRelationship,personSeed,storyPeople,type ContactId,type PeopleId} from "./peopleIdentity.ts";
+import {childIndex,isChild,isKnownPerson,isMatchId,personAge,personCity,personGender,personRelationship,personSeed,storyPeople,type ContactId,type PeopleId} from "./peopleIdentity.ts";
 
 const t = (bg:string, en:string):Text => ({bg,en});
-type Context = "relative" | "cousin" | "mentor" | "friend" | "partner" | "former" | "child";
+type Context = "relative" | "cousin" | "mentor" | "friend" | "partner" | "former" | "child" | "acquaintance";
 
 function context(s:GameState,id:PeopleId):Context|null {
   if (!isKnownPerson(s,id) || s.deceased[id]) return null;
@@ -23,6 +25,7 @@ function context(s:GameState,id:PeopleId):Context|null {
   const family=s.lifeSystems.family;
   if(family.partner===id)return "partner";
   if(family.formerPartners.some(entry=>entry.id===id))return "former";
+  if(isMatchId(id)&&family.individuals?.[id]?.source==="evening")return "acquaintance";
   if(id==="rumi")return "relative";
   if(id==="niki")return "cousin";
   if(id==="mentor"||id==="friend")return id;
@@ -71,6 +74,12 @@ const actions: Record<Context, Interaction[]> = {
   former:[
     interaction("check-in",t("Попитай как е","Ask how they’re doing"),t("Изпрати кратко и спокойно съобщение.","Send a brief, low-pressure message."),t("Разменихте си няколко спокойни съобщения.","You exchanged a few friendly messages."),3,2),
   ],
+  acquaintance:[
+    interaction("catch-up",t("Пиши за следващо излизане","Message them about another outing"),
+      t("Питай какво интересно предстои.","Ask what’s coming up."),t("Разменихте си по едно предложение и сравнихте графиците.","You each suggested something and compared schedules."),6,2),
+    interaction("meet-again",t("Срещнете се на кафе","Meet again for coffee"),
+      t("Вижте се в по-тихо заведение, за да поговорите.","Meet somewhere quieter so you can talk."),t("Кафето свърши, но разговорът продължи.","The coffee was finished, but the conversation carried on."),9,4,{sameCity:true,cost:900}),
+  ],
   child:[
     interaction("park",t("Разходка в парка","Go for a park walk"),t("Излезте на въздух заедно.","Get outside for a little while together."),t("Направихте обиколка и се прибрахте спокойно.","You made a loop through the park and came home relaxed."),6,4,{sameCity:true,maxAge:4}),
     interaction("bedtime",t("Прочети приказка","Read a bedtime story"),t("Изберете книжка преди лягане.","Pick a book to read before bedtime."),t("Четохте любимата книжка и накрая измислихте свой финал.","You read a favourite book and made up your own ending."),8,5,{sameCity:true,maxAge:7}),
@@ -87,12 +96,21 @@ function changeBond(s:GameState,id:ContactId,amount:number):LifeSystems {
     const childProfiles=family.childProfiles.map((child,i)=>i===index?{...child,bond:Math.max(0,Math.min(100,child.bond+amount))}:child);
     return {...s.lifeSystems,family:{...family,childProfiles}};
   }
+  if (isMatchId(id) && family.partner !== id) {
+    const contact = family.individuals?.[id];
+    return contact ? { ...s.lifeSystems, family: { ...family, individuals: { ...family.individuals,
+      [id]: { ...contact, bond: Math.max(0, Math.min(100, (contact.bond ?? 0) + amount)) },
+    } } } : s.lifeSystems;
+  }
   return {...s.lifeSystems,family:{...family,bond:Math.max(0,Math.min(100,family.bond+amount))}};
 }
 
 export function contactReaction(s: GameState, contact: PeopleId, amount: number): Pick<ActivityResolution, "trust" | "lifeSystems"> {
   if (isKin(contact)) return { lifeSystems: changeKinBond(s, contact, amount) };
-  if (isChild(contact) || s.lifeSystems.family.partner === contact) return { lifeSystems: changeBond(s, contact, amount) };
+  if (isChild(contact) || s.lifeSystems.family.partner === contact
+    || (isMatchId(contact) && s.lifeSystems.family.individuals?.[contact]?.source === "evening")) {
+    return { lifeSystems: changeBond(s, contact, amount) };
+  }
   const person = storyPeople.find(id => id === contact);
   return person ? { trust: { [person]: amount } } : {};
 }
@@ -100,7 +118,7 @@ export function contactReaction(s: GameState, contact: PeopleId, amount: number)
 const contextualActivities = (contact: ContactId): LifeActivityDefinition[] =>
   (Object.entries(actions) as Array<[Context,Interaction[]]>).flatMap(([kind,options])=>options.map(row=>{
     const knownContact = storyPeople.find(id => id === contact);
-    const trackBond=kind==="partner"||kind==="child";
+    const trackBond=kind==="partner"||kind==="child"||kind==="acquaintance";
     return {
       id:"people."+contact+"."+row.id, category:"family", contact,
       label:row.title, description:row.description, result:row.result, cost:row.cost, stats:{joy:row.joy},
@@ -345,7 +363,7 @@ function remoteActivities(contact: PeopleId): LifeActivityDefinition[] {
   }));
 }
 
-function visitFare(from: City, to: City) {
+export function visitFare(from: City, to: City) {
   return from === to ? 0 : cities[from].district === cities[to].district ? 1500 : 3500;
 }
 
@@ -401,5 +419,7 @@ export const remoteBranchLabels: Readonly<Partial<Record<string, Text>>> = {
 export function getPeopleActivityDefinitions(contact: PeopleId): LifeActivityDefinition[] {
   const social = [...weddingActivities(contact), ...remoteActivities(contact), ...branchActivities(contact)];
   if (isKin(contact)) return social;
-  return [...relationshipActivities(contact), ...partnerIntimacy(contact), ...relationshipChangeActivities(contact), ...parentingActivities(contact), ...reconciliationActivities(contact), ...contextualActivities(contact), ...social];
+  return [...relationshipActivities(contact), ...partnerIntimacy(contact), ...relationshipChangeActivities(contact), ...parentingActivities(contact),
+    ...reconciliationActivities(contact), ...(isMatchId(contact) ? knownMatchActivities(contact) : []),
+    ...(isChild(contact) ? childTimeActivities(contact) : []), ...contextualActivities(contact), ...social];
 }

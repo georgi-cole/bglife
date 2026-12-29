@@ -126,3 +126,5 @@
   font-size: .86rem;
 }
 .people-transfers li small { flex: none; color: var(--secondary); }
+.people-biography { display: grid; gap: .35rem; padding: .65rem 0; border-top: 1px solid var(--rule); }
+.people-biography p { margin: 0; color: var(--secondary); }

@@ -130,5 +130,5 @@ const styles = StyleSheet.create({
   epilogue: { gap: 12 },
   ending: { ...base.body, color: color.ink, fontFamily: darkGame ? editorialSerif : undefined, paddingHorizontal: 3 },
   actions: { gap: 6 },
-  moment: { gap: 3, borderLeftWidth: 2, borderColor: darkGame ? "#8F6946" : color.line, paddingLeft: 9 },
+  moment: { gap: 3, borderTopWidth: StyleSheet.hairlineWidth, borderColor: color.line, paddingTop: 7 },
 });

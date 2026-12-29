@@ -68,8 +68,6 @@ export function AssetsScreen({ navigation, route }: NativeStackScreenProps<Scree
   return <SafeAreaView style={base.page} edges={["bottom"]} testID="assets-screen">
     <ScrollView contentContainerStyle={[base.scroll, styles.scroll]}>
       {page.kind === "overview" && <LifeBanner title={t("Налични пари", "Cash balance")} detail={wallet} icon="assets" tone="gold" />}
-      {page.kind === "property" && <Button secondary label={t("Имоти и наеми", "Property & Rentals")}
-        onPress={() => navigation.navigate("Premium", { id: "rentals" })} />}
       {receipt && <View style={[base.card, styles.receipt]} accessibilityLiveRegion="polite">
         <Text style={base.section}>{receipt.title[language]}</Text>
         <Text style={base.muted}>{receipt.text[language]}</Text>
@@ -101,6 +99,8 @@ export function AssetsScreen({ navigation, route }: NativeStackScreenProps<Scree
       </View>)}
       {page.kind !== "funds" && data.rows?.map(row => renderRow(row))}
       {data.banner && renderRow(data.banner, true)}
+      {data.portfolioLink && <Button secondary label={data.portfolioLink[language]}
+        onPress={() => navigation.navigate("Premium", { id: "rentals" })} />}
       {data.actions?.map(option => {
         const expanded = selected === option.id;
         const value = option.cashDelta;

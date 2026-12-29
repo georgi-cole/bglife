@@ -301,6 +301,7 @@ function personLine(event: Memory, l: Language, contactOverride?: string): strin
     case "playground":
       return (l === "bg" ? "Отидох на площадката " : "I went to the playground ") + withContact + ".";
     case "board-game":
+      if (choice) return original;
       return (l === "bg" ? "Играх настолна игра " : "I played a board game ") + withContact + ".";
     case "skate":
       return (l === "bg" ? "Карах колело " : "I went for a bike ride ") + withContact + ".";
@@ -308,6 +309,7 @@ function personLine(event: Memory, l: Language, contactOverride?: string): strin
       return l === "bg" ? "Пратих гласово съобщение на " + contact + "."
         : "I sent " + contact + " a voice note.";
     case "bedtime":
+      if (choice) return original;
       return l === "bg" ? "Прочетох приказка на " + contact + " преди лягане."
         : "I read " + contact + " a bedtime story.";
   }
@@ -319,6 +321,7 @@ export function journalLine(event: Memory, l: Language, family?: BirthFamily | n
   const town = cities[event.city].name.en;
   if (event.id === "birth" && event.age === 0) return original;
   if (event.id.startsWith("loss-")) {
+    if (event.deathNotice) return sentence(event.title[l]) + " " + event.deathNotice.relationship[l] + " · " + original;
     const relative = family?.relatives.find(person => "loss-" + person.id === event.id);
     if (!relative) return sentence(event.title[l]);
     const labels = relativeLabel(relative);

@@ -3,6 +3,7 @@ import type { GameState } from "./engine.ts";
 import type { LifeActivityDefinition } from "./lifeActivities.ts";
 import { budgetActivities } from "./householdBudget.ts";
 import { datingActivities, partnerRelocation, relocationActivities } from "./matchmaking.ts";
+import { eveningActivities } from "./eveningOut.ts";
 
 export function startLifeProgression(life: GameState): GameState {
   if (life.progressionFrom !== undefined || life.lifespanStart === null || life.finished) return life;
@@ -11,7 +12,7 @@ export function startLifeProgression(life: GameState): GameState {
 }
 
 export function progressionActivities(life: GameState): LifeActivityDefinition[] {
-  return [...companionActivities(life), ...budgetActivities(life), ...datingActivities(life), ...relocationActivities(life)];
+  return [...companionActivities(life), ...budgetActivities(life), ...datingActivities(life), ...relocationActivities(life), ...eveningActivities(life)];
 }
 
 export function progressionPrompts(life: GameState) {

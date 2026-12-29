@@ -58,7 +58,7 @@ export function adoptionOptions(options: readonly LifeActivityOption[]) {
 
 // These sections also show records, status or other tools.
 const sectionsWithContext = new Set<LifeActivityCategory>([
-  "hospital", "fertility", "family", "bank", "legacy", "social", "aesthetics", "pets", "assets", "holidays",
+  "hospital", "fertility", "family", "bank", "legacy", "social", "aesthetics", "pets", "assets", "holidays", "night-out",
 ]);
 
 export function singleDirectoryAction(category: LifeActivityCategory, options: readonly LifeActivityOption[]) {
@@ -84,8 +84,10 @@ export function groupActivityOptions(options: readonly LifeActivityOption[]) {
 
 export function showActivityInDirectory(life: GameState, option: LifeActivityOption) {
   if (option.category === "legacy") return option.id === "legacy.equal" || option.id.startsWith("legacy.designate");
-  if (option.category === "holidays") return option.id === "holidays.picnic";
+  if (option.category === "holidays") return option.id === "holidays.picnic" || option.id.startsWith("holidays.local-day.");
   if (option.category === "fertility") return option.id.startsWith("fertility.contraception-") || option.id.startsWith("fertility.clinic.");
+  if (option.category === "fun" && (life.path || life.progressionFrom !== undefined) && life.age >= 18
+    && ["fun.bar", "fun.club", "fun.dinner"].includes(option.id)) return false;
   if (option.category !== "social") return true;
   const [, platform, action] = option.id.split(".");
   const account = life.lifeSystems.social[platform as keyof GameState["lifeSystems"]["social"]];

@@ -43,6 +43,11 @@ export function getPeople(s: GameState, l: Language): Group[] {
   }
 
   const former = formerPartners.filter(row=>row.id!==partner).slice().reverse();
+  const acquaintances = Object.entries(s.lifeSystems.family.individuals ?? {}).flatMap(([id, person]): Person[] =>
+    isMatchId(id) && id !== partner && person?.source === "evening" && !former.some(row => row.id === id) ? [{
+      id, name: person.name[l], status: person.publicRole?.[l] ?? t("Познат", "Acquaintance"),
+      portraitAge: personAge(s, id) ?? 0, score: { label: t("Близост", "Bond"), value: person.bond ?? 0 },
+    }] : []);
   const friends = partner==="friend" || former.some(row=>row.id==="friend") ? [] : [contact("friend")];
   const relativeGroups: { title: string; roles: KinRole[] }[] = [
     { title: t("Родители","Parents"), roles: ["mother","father"] },
@@ -82,6 +87,7 @@ export function getPeople(s: GameState, l: Language): Group[] {
       ...knownPartner(partner, duration ? stages[stage] + " · " + duration[l] : stages[stage]),score:{label:t("Близост","Bond"),value:bond},
     }]:[]},
     {title:t("Приятели","Friends"),people:friends},
+    {title:t("Нови познати","New contacts"),people:acquaintances},
     {title:t("Наставници","Mentors"),people:[contact("mentor")]},
     {title:t("Бивши партньори","Former partners"),people:former.map(({id,endedAt})=>
       knownPartner(id,t("Разделихте се на "+endedAt+" г.","Relationship ended at age "+endedAt)))},
@@ -90,11 +96,13 @@ export function getPeople(s: GameState, l: Language): Group[] {
       ...person, status: person.status + " · " + t("Нощен сродник", "Night kin"),
     } : person) }));
   const remembered: Person[] = [];
+  const relations = new Map(s.history.flatMap(entry => entry.deathNotice
+    ? [[entry.deathNotice.person, entry.deathNotice.relationship[l]] as const] : []));
   for (const [id, death] of Object.entries(s.deceased) as [PeopleId,Death][]) {
     const relative = isKin(id) ? getRelative(s, id) : undefined;
-    const relation = relative ? relativeStatus(relative)
+    const relation = relations.get(id) ?? (relative ? relativeStatus(relative)
       : isChild(id) || id === partner ? inheritanceRelation(s, id)[l]
-      : id === "rumi" || id === "niki" ? personProfiles[id].role[l] : undefined;
+      : id === "rumi" || id === "niki" ? personProfiles[id].role[l] : undefined);
     remembered.push({ id, death, name: personName(s,id)[l], portraitAge: death.age,
       status: [relation, t("Почина на " + death.age + " г.", "Died at age " + death.age)].filter(Boolean).join(" · ") });
   }
