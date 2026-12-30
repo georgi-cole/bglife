@@ -13,7 +13,7 @@ export function relocationPreview(life: GameState, destination: City) {
     bg: `Сегашният договор приключва и освобождава ${pathAmount(lease.deposit, "bg")} депозит.`,
     en: `Your current lease ends and releases its ${pathAmount(lease.deposit, "en")} deposit.`,
   });
-  const room = homeLeaseQuote(destination, "room");
+  const room = homeLeaseQuote(life, "room", destination);
   notes.push({
     bg: `Стая ${inCityBg(destination)} е ${pathAmount(room.monthly, "bg")} на месец с депозит ${pathAmount(room.deposit, "bg")}.`,
     en: `A room in ${cities[destination].name.en} is ${pathAmount(room.monthly, "en")} per month with a ${pathAmount(room.deposit, "en")} deposit.`,

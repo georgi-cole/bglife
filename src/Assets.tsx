@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { acquiredHome, assetPageData, assetParent, housingFromReceipt, paidDeposit, type AssetPage, type AssetRow } from "./assetMenu.ts";
 import type { GameState, LifeActivityOption, Memory } from "./engine.ts";
-import { JournalFinances } from "./LifeTimeline.tsx";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import type { Language } from "./session.ts";
 import { ageLabel, copy, Icon, MenuTitle, money, town } from "./ui.tsx";
@@ -142,7 +141,6 @@ export function Assets({ life, l, initialPage, onClose, onAction, onJournal, onR
         </dd>
       </div>)}</dl>
     </section>)}
-    {page.kind === "funds" && <JournalFinances s={life} l={l}/>}
     {page.kind !== "funds" && Boolean(data.rows?.length) && <div className={page.kind === "overview" ? "asset-list asset-overview" : "asset-list"}>
       {data.rows?.map(row => <AssetsRow key={row.label.en} row={row} l={l} onOpen={open}/>)}
     </div>}

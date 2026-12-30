@@ -1,3 +1,4 @@
+import { cityRent, householdPriceIndex, rentAtMarket } from "./householdPrices.ts";
 import { relativesOf } from "./birthFamily.ts";
 import type { City, GameState, Memory } from "./engine.ts";
 import type { LifeActivityDefinition } from "./lifeActivities.ts";
@@ -53,6 +54,45 @@ export function householdCosts(life: GameState, housing: number, essentials: num
     essentials: lodging ? Math.round(essentials * (lodging.kind === "family" ? .75 : .68)) : essentials,
     casualPay: canTakeShifts(life) && life.usedActions.includes(shiftsId) ? shiftPay(life) : 0,
   };
+}
+
+export type HousingCost = {
+  kind: "family" | "lease" | "room" | "owned" | "shelter";
+  rent: number;
+  family: number;
+  utilities: number;
+  upkeep: number;
+};
+
+export function pricedHousing(life: GameState, dependent: boolean, confined: boolean): HousingCost {
+  const cost: HousingCost = { kind: "family", rent: 0, family: 0, utilities: 0, upkeep: 0 };
+  if (confined) return { ...cost, kind: "shelter" };
+  const lease = life.lifeSystems.homeLease;
+  if (dependent && !lease) return cost;
+  const lodging = activeLodging(life);
+  const localCaregiver = relativesOf(life).some(relative =>
+    (relative.household || relative.role === "mother" || relative.role === "father")
+    && !life.deceased[relative.id] && personCity(life, relative.id) === life.city);
+  const index = householdPriceIndex(life);
+  const reference = cityRent(life.city);
+  const bills = Math.round((7_500 + reference * .085) * 12 * index);
+  if (lease) return {
+    ...cost, kind: "lease", rent: lease.monthly * 12,
+    utilities: Math.round(bills * (lease.offer === "room" ? .48 : lease.offer === "studio" ? .8 : 1)),
+  };
+  if (ownsLocalHome(life)) return { ...cost, kind: "owned", utilities: bills, upkeep: Math.round((2_000 + reference * .12) * 12 * index) };
+  if (lodging?.kind === "community") return { ...cost, kind: "shelter" };
+  if (lodging?.kind === "family" || life.housing === "rumi" || (life.housing === "home" && localCaregiver)) {
+    return { ...cost, family: Math.round(reference * .17 * 12 * index), utilities: Math.round(bills * .42) };
+  }
+  return { ...cost, kind: "room", rent: rentAtMarket(life, life.city, .48) * 12, utilities: Math.round(bills * .48) };
+}
+
+export function paidHousing(cost: HousingCost, amount: number): HousingCost {
+  const rent = Math.min(amount, cost.rent);
+  const family = Math.min(amount - rent, cost.family);
+  const utilities = Math.min(amount - rent - family, cost.utilities);
+  return { ...cost, rent, family, utilities, upkeep: amount - rent - family - utilities };
 }
 
 export function budgetRecovery(life: GameState): LifePrompt | null {

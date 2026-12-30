@@ -117,27 +117,6 @@ function groupLifeYears(s: GameState) {
   });
 }
 
-export function JournalFinances({ s, l }: { s: GameState; l: Language }) {
-  const years = groupLifeYears(s).filter(year => year.budget).reverse();
-  if (!years.length) return null;
-
-  return <details className="journal-finances">
-    <summary><Icon name="journal" size={16}/>{copy(l, "Сметки по години", "Yearly finances")}<Icon name="down" size={14}/></summary>
-    {years.map(({ age, cashDelta, balance, budget }) => budget && <details className="life-year-budget" key={age}>
-      <summary>
-        <span>{ageTitle(age, l)}</span>
-        {cashDelta !== 0 && <span className={cashDelta > 0 ? "cash-in" : "cash-out"}>{signedMoney(cashDelta, l)}</span>}
-        <Icon name="down" size={12}/>
-      </summary>
-      <div className="life-event-detail">
-        <p className="life-year-balance">{copy(l, "Краен баланс", "Closing balance")} <strong>{money(balance, l)}</strong></p>
-        <p>{budget.text[l]}</p>
-        {hasStatChanges(budget.statsDelta) && <div className="life-event-changes"><StatChanges delta={budget.statsDelta} l={l}/></div>}
-      </div>
-    </details>)}
-  </details>;
-}
-
 export function LifeTimeline({ s, l, children, currentNotice, visibleNotices, onCityDecision, onWeddingDecision, onChildhoodDecision, onFamilyDecision }: {
   s: GameState; l: Language; children: ReactNode; onCityDecision: () => void; onWeddingDecision: () => void;
   onChildhoodDecision: () => void; onFamilyDecision: () => void;

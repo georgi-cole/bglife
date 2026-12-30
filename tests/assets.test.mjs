@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { listingPrice } from "../src/assetCatalog.ts";
 import { assetPageData } from "../src/assetMenu.ts";
+import { budgetHistory } from "../src/budgetHistory.ts";
+import { homeLeaseQuote } from "../src/homeLease.ts";
 import { defaultAvatar } from "../src/avatar.ts";
 import { choose, decodeSave, doAction, doLifeActivity, doPathAction, doPremiumAction, encodeSave, getChoices, getEstate,
   movingCost, newChapterLife, newProfileLife, playYear, startCareerLife } from "../src/engine.ts";
@@ -47,7 +49,10 @@ test("a residential lease charges the deposit once, enters the budget and closes
   const { deposit, monthly } = renter.lifeSystems.homeLease;
   assert.equal(renter.cash, adult.cash - deposit);
   assert.equal(getEstate(renter).rentalDeposit, deposit);
-  assert.equal(pathBudget(renter, renter.path).housingDue, monthly * 12);
+  const current = pathBudget(renter, renter.path);
+  assert.equal(current.housingBreakdown.rent, monthly * 12);
+  assert.ok(current.housingBreakdown.utilities > 0);
+  assert.equal(current.housingDue, monthly * 12 + current.housingBreakdown.utilities);
   assert.equal(doLifeActivity(renter, "asset.lease.start.flat"), renter);
   assert.equal(assetPageData(renter, { kind: "rent-home" }).summary.value, monthly);
   const settled = doLifeActivity(renter, "asset.lease.end");
@@ -57,6 +62,45 @@ test("a residential lease charges the deposit once, enters the budget and closes
   assert.equal(moved.cash, renter.cash + deposit - movingCost(adult));
   assert.equal(moved.lifeSystems.homeLease, undefined);
   for (const life of [renter, settled, moved]) assert.deepEqual(decodeSave(encodeSave(life)), life);
+});
+
+test("annual budgets distinguish city, family, home ownership and inflation", () => {
+  const life = wealthyLife(20, "plovdiv", true);
+  const city = doAction(life, "move.sofia");
+  assert.notEqual(city, life);
+  assert.ok(homeLeaseQuote(city, "flat").monthly > homeLeaseQuote(life, "flat").monthly);
+  const homeowner = { ...city, lifeSystems: { ...city.lifeSystems,
+    bank: { ...city.lifeSystems.bank, ownsHome: true, homeCity: city.city } } };
+  const costs = pathBudget(homeowner, homeowner.path).housingBreakdown;
+  assert.equal(costs.kind, "owned");
+  assert.equal(costs.rent, 0);
+  assert.ok(costs.utilities > 0 && costs.upkeep > 0);
+  const rental = doLifeActivity(city, "asset.lease.start.studio");
+  const next = playYear(rental);
+  const contract = rental.lifeSystems.homeLease;
+  assert.equal(next.lifeSystems.homeLease.monthly, contract.monthly);
+  assert.ok(pathBudget(next, next.path).housingBreakdown.utilities > pathBudget(rental, rental.path).housingBreakdown.utilities);
+  assert.ok(homeLeaseQuote(next, "flat").monthly > homeLeaseQuote(rental, "flat").monthly);
+  const year = budgetHistory(next).find(entry => entry.age === rental.age);
+  assert.equal(year.closing - year.opening, year.budget.cashDelta + year.received - year.spent);
+  assert.equal(year.budget.finances.housingBreakdown.rent, contract.monthly * 12);
+  assert.deepEqual(decodeSave(encodeSave(next)), next);
+});
+
+test("old leases and annual costs replay at the recorded rules", () => {
+  const adult = wealthyLife(18, "plovdiv", true);
+  const rental = doLifeActivity(adult, "asset.lease.start.studio");
+  const data = JSON.parse(encodeSave(rental));
+  delete data.commands.at(-1).leasePricing;
+  const legacy = decodeSave(JSON.stringify(data));
+  assert.equal(legacy.lifeSystems.homeLease.monthly, 27500);
+  assert.equal(legacy.cash, adult.cash - 27500);
+  const next = playYear(legacy);
+  const saved = JSON.parse(encodeSave(next));
+  delete saved.commands.at(-1).householdPrices;
+  const oldYear = decodeSave(JSON.stringify(saved));
+  assert.equal(budgetHistory(oldYear)[0].budget.finances.housing, 27500 * 12);
+  assert.equal(budgetHistory(oldYear)[0].budget.finances.housingBreakdown, undefined);
 });
 
 test("purchases move between shop, possessions and the journal with a single wallet charge", () => {
