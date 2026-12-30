@@ -84,6 +84,9 @@ test("annual budgets distinguish city, family, home ownership and inflation", ()
   const year = budgetHistory(next).find(entry => entry.age === rental.age);
   assert.equal(year.closing - year.opening, year.budget.cashDelta + year.received - year.spent);
   assert.equal(year.budget.finances.housingBreakdown.rent, contract.monthly * 12);
+  const statement = assetPageData(next, { kind: "budget-year", age: rental.age });
+  const [opening, received, paid, closing] = statement.groups[0].fields;
+  assert.equal(opening.value + received.value + paid.value, closing.value);
   assert.deepEqual(decodeSave(encodeSave(next)), next);
 });
 

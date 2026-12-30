@@ -108,10 +108,9 @@ function housingFields(cost: HousingCost | undefined, total: number): Field[] {
 
 const yearAge = (age: number) => t(age + " г.", "Age " + age);
 
-function walletGroups(s: GameState): AssetPageData["groups"] {
+function walletGroups(s: GameState, path: ReturnType<typeof pathBudget> | null): AssetPageData["groups"] {
   const { bank } = s.lifeSystems;
   const budget = annualBudget(s);
-  const path = s.path && pathBudget(s, s.path);
   const balances: Field[] = [];
   if (bank.accountOpen) balances.push({ label: savings, value: bank.balance });
   const rentalDeposit = s.deposit + (s.lifeSystems.homeLease?.deposit ?? 0);
@@ -140,7 +139,7 @@ function walletGroups(s: GameState): AssetPageData["groups"] {
   ];
   return [
     ...(balances.length ? [{ fields: balances }] : []),
-    { title: path?.housingBreakdown ? housingLabels[path.housingBreakdown.kind] : t("Текущ бюджет", "Current budget"), fields: [
+    { title: t("Прогноза за годината", "Current year forecast"), fields: [
       { label: t("Прогнозен доход за годината", "Projected yearly income"), value: budget.pay },
       ...incomeParts, ...expenses.filter(field => field.value !== 0),
         ...(s.progressionFrom !== undefined && path?.shortfall
@@ -253,11 +252,12 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
       ] };
     case "funds": {
       const lodging = activeLodging(s);
-      return { title: sections.funds, groups: walletGroups(s), rows: [menuRow("bank", "bank"), menuRow("budget-history", "journal")],
+      const path = s.path && pathBudget(s, s.path);
+      return { title: sections.funds, groups: walletGroups(s, path), rows: [menuRow("bank", "bank"), menuRow("budget-history", "journal")],
         actions: budgetActivities(s).map(definition => lifeActivityOption(s, definition)),
-        status: lodging && (lodging.kind === "family"
+        status: lodging ? (lodging.kind === "family"
           ? t(`Живееш при близък до ${lodging.until} г.`, `Staying with family until age ${lodging.until}.`)
-          : t(`Временна стая до ${lodging.until} г.`, `Temporary lodging until age ${lodging.until}.`)) };
+          : t(`Временна стая до ${lodging.until} г.`, `Temporary lodging until age ${lodging.until}.`)) : (path?.housingBreakdown ? housingLabels[path.housingBreakdown.kind] : undefined) };
     }
     case "budget-history": {
       const years = budgetHistory(s);

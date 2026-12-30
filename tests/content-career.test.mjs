@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import { decodeSave, doAction, doPathAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doAction, doLifeActivity, doPathAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { budgetRecovery } from "../src/householdBudget.ts";
+import { healthCareStatus } from "../src/lifeHealth.ts";
 import { findJob } from "../src/employment.ts";
 import { getWorkDecision } from "../src/workplace.ts";
 import { workTrackIds } from "../src/workplaceContent.ts";
@@ -143,6 +145,9 @@ test("profession-scoped pending choices retain saved conditions and replay offli
   for (let turn = 0; turn < 12 && !getRemoteOpportunity(life) && !life.finished; turn++) {
     const decision = getWorkDecision(life);
     if (decision) life = doPathAction(life, decision.dismiss);
+    if (healthCareStatus(life)?.urgent) life = doLifeActivity(life, "hospital.emergency");
+    const relief = budgetRecovery(life)?.choices.find(id => id === "budget.family" || id === "budget.community");
+    if (relief) life = doLifeActivity(life, relief);
     life = doPathAction(life, "work.practice");
     life = playYear(life);
   }

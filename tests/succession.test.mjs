@@ -175,7 +175,9 @@ test("a grandchild can represent a deceased parent and appear in the succession 
     id: "kin-test-grandchild", role: "grandchild", gender: "female", name: { bg: "Ива Иванова", en: "Iva Ivanova" },
     ageAtBirth: 20 - life.age, household: false, bond: 60, parentIds: [deceasedChild],
   };
-  const withGrandchild = { ...life, birthFamily: { ...life.birthFamily, relatives: [...life.birthFamily.relatives, grandchild] } };
+  const cash = life.cash + Math.max(0, 100000 - getEstate(life).net);
+  const withGrandchild = { ...life, cash,
+    birthFamily: { ...life.birthFamily, relatives: [...life.birthFamily.relatives, grandchild] } };
   const choices = heirsForSuccession(withGrandchild);
   const heir = choices.find(person => person.id === grandchild.id);
   assert.equal(heir?.relation.bg, "Внучка");
