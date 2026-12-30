@@ -22,6 +22,7 @@ import type { SpecialCard, SpecialCareerId } from "../../src/specialCareerTypes.
 import { isPremiumCareer, premiumCareers, premiumWork, type PremiumCareerAction, type PremiumCareerId } from "../../src/premiumCareers.ts";
 import type { PremiumProduct } from "../../src/premiumModel.ts";
 import { type Screens, useGame } from "./game";
+import type { PeopleId } from "../../src/peopleIdentity.ts";
 import { CityPicker } from "./NewLifeScreen";
 import { OutcomeDetails } from "./ActionOutcomeSheet";
 import { GameSheet, SceneArt, SheetOption, SheetText } from "./GameSheet";
@@ -178,7 +179,9 @@ function SpecialCareers({ life, language, onAct, onEducation, initial, owned, on
   </>;
 }
 
-function CurrentWork({ life, language, onAct, onCareer, premium }: Track & { onCareer: () => void; premium: boolean }) {
+function CurrentWork({ life, language, onAct, onCareer, onPerson, premium }: Track & {
+  onCareer: () => void; onPerson: (id: PeopleId) => void; premium: boolean;
+}) {
   const work = workplaceView(life);
   const t = (bg: string, en: string) => translation(language, bg, en);
   const [contact, setContact] = useState<string | null>(null);
@@ -224,6 +227,7 @@ function CurrentWork({ life, language, onAct, onCareer, premium }: Track & { onC
       {work.team.map(person => {
         const key = work.key + person.id;
         const open = contact === key;
+        const { friendId } = person;
         return <View style={styles.group} key={key} testID={"work-contact-" + person.id}>
           <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} style={styles.contact}
             onPress={() => setContact(open ? null : key)}>
@@ -236,6 +240,8 @@ function CurrentWork({ life, language, onAct, onCareer, premium }: Track & { onC
           </Pressable>
           {open && <>
             <Meter title={t("Отношения", "Relationship")} value={person.bond}/>
+            {friendId && <LifeMenuRow title={t("Виж профила в „Хора“", "Open profile in People")}
+              icon="people" tone="blue" onPress={() => onPerson(friendId)}/>}
             <ActionList actions={person.actions} onAct={onAct}/>
           </>}
         </View>;
@@ -472,7 +478,7 @@ export function OccupationScreen({ route, navigation }: NativeStackScreenProps<S
     </>}
     {life.path && !life.finished && (currentWork ? <>
       {firstPack && careerPanel(firstPack)}
-      <CurrentWork {...props} premium={premium.length > 0}
+      <CurrentWork {...props} premium={premium.length > 0} onPerson={id => navigation.push("Person", { id })}
         onCareer={() => { setPanel("vacancies"); navigation.setParams({ section: "career" }); }}/>
       {premium.filter(pack => pack !== firstPack).map(careerPanel)}
     </> : <>

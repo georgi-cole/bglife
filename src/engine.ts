@@ -756,6 +756,7 @@ function applyPathAction(s: GameState, id: string, expectedAge: number, criminal
     ...memory, id: event.id, title: event.title, text: event.note,
   })) : [];
   const next = { ...base, path, cash: base.cash + cashDelta, stats, history: [...base.history, memory, ...firstDay], commands,
+    ...(result.lifeSystems && { lifeSystems: result.lifeSystems }),
     ...(result.politicalCircle && { politicalCircle: result.politicalCircle }) };
   if (id.startsWith("special.actor.sign.")) {
     const scenario = replay ? replay.specialEvent : "draw";

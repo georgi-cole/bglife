@@ -66,7 +66,9 @@ function eligibility(s: GameState): PeopleId[] {
   }
   if (partner) ids.add(partner);
   for (const id of Object.keys(s.lifeSystems.family.individuals ?? {})) {
-    if (isMatchId(id) && s.lifeSystems.family.individuals?.[id]?.source === "evening") ids.add(id);
+    if (!isMatchId(id)) continue;
+    const source = s.lifeSystems.family.individuals?.[id]?.source;
+    if (source === "evening" || source === "coworker") ids.add(id);
   }
   return [...ids].filter(id => !s.deceased[id]);
 }
@@ -130,7 +132,7 @@ function initialLife(s: GameState, id: PeopleId, age: number): ContactLife {
   return { education, work: {job, since: s.age - 4} };
 }
 
-export function introduceContact(s: GameState, id: MatchId, contact: PersonalContact): GameState["lifeSystems"] {
+export function introduceContact(s: GameState, id: MatchId, contact: PersonalContact, work?: ContactLife["work"]): GameState["lifeSystems"] {
   const { family, contacts } = s.lifeSystems;
   const systems = { ...s.lifeSystems, family: { ...family, individuals: { ...family.individuals, [id]: contact } } };
   const view = { ...s, lifeSystems: systems };
@@ -142,6 +144,7 @@ export function introduceContact(s: GameState, id: MatchId, contact: PersonalCon
   else if (!biography.work && age >= 19 && biography.education !== "university" && !contact.publicRole && draw(s, id, 0x866feb12, 0) < .84) {
     biography = { ...biography, work: { job, since: Math.max(0, s.age - Math.min(3, age - 19)) } };
   }
+  if (work) biography = { ...biography, work };
   const relatives = [...(contacts?.relatives ?? [])];
   for (const [index, childAge] of (contact.background?.childAges ?? []).entries()) {
     const childId = `kin-born-${id}-${s.age}-${index}` as const;

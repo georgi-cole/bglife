@@ -2,6 +2,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { decodeSave, doPathAction, encodeSave, newLife, startCareerLife } from "../src/engine.ts";
+import { doLifeActivity, getPersonActivities } from "../src/engine.ts";
+import { getPeople } from "../src/peopleDirectory.ts";
+import { personRelationship } from "../src/peopleIdentity.ts";
 import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
 import { cityIds } from "../src/cities.ts";
 import { findJob, jobMatch, workView } from "../src/employment.ts";
@@ -73,6 +76,42 @@ test("a workplace keeps its boss, colleagues and earned relationships with the c
   assert.equal(workplaceView(left), null);
   assert.equal(getWorkDecision(left), null);
   assert.equal(doPathAction(left, help.id), left);
+});
+
+test("a coworker becomes a persistent friend with the normal social menu", () => {
+  let life = employed("sofia-shop");
+  const colleague = () => workplaceView(life).team[1];
+  const action = (suffix) => colleague().actions.find(option => option.id.endsWith("." + suffix));
+  const socialize = action("socialize").id;
+  const befriend = action("befriend").id;
+  assert.equal(doPathAction(life, befriend), life);
+  life = act(life, socialize);
+  assert.equal(doPathAction(life, socialize), life);
+  assert.equal(doPathAction(life, befriend), life);
+  life = act(life, action("coffee").id);
+  life = act(life, befriend);
+  const friend = colleague().friendId;
+  assert.ok(friend);
+  assert.equal(doPathAction(life, befriend), life);
+  const friends = getPeople(life, "en").find(group => group.title === "Friends").people;
+  assert.equal(friends.find(person => person.id === friend)?.name, colleague().name.en);
+
+  const localActivities = getPersonActivities(life, friend);
+  const ids = new Set(localActivities.map(option => option.id.slice(("people." + friend + ".").length)));
+  for (const id of ["meme", "cinema", "conversation.week"]) assert.ok(ids.has(id), id);
+  const meme = localActivities.find(option => option.id.endsWith(".meme"));
+  const before = personRelationship(life, friend);
+  life = doLifeActivity(life, meme.id);
+  assert.equal(personRelationship(life, friend), before + 4);
+
+  life = act(life, "work.leave");
+  assert.equal(workplaceView(life), null);
+  const restored = decodeSave(encodeSave(life));
+  assert.deepEqual(restored, life);
+  assert.ok(getPeople(restored, "en").find(group => group.title === "Friends").people.some(person => person.id === friend));
+  const awayActivities = getPersonActivities({ ...restored, city: "plovdiv" }, friend);
+  assert.ok(awayActivities.some(option => option.id.endsWith(".remote-message")));
+  assert.ok(!awayActivities.some(option => option.id.endsWith(".cinema")));
 });
 
 test("workplace tasks and prompts follow the type of job, including shift-based roles", () => {

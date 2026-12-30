@@ -1,4 +1,8 @@
 
+import type { AvatarPresentation } from "./avatar.ts";
+import { contactBackground, nextPersonalContact } from "./contactBackground.ts";
+import { introduceContact } from "./contactLives.ts";
+import type { MatchId } from "./peopleIdentity.ts";
 import { currentJobActions, findJob, type EmploymentState } from "./employment.ts";
 import type { GameState, Text } from "./engine.ts";
 import { onMaternityLeave } from "./maternity.ts";
@@ -13,6 +17,7 @@ import { positionScenarios } from "./workplace/positionScenarios.ts";
 
 export type WorkplaceProgress = {
   bonds: Partial<Record<WorkContactId, number>>;
+  social?: Partial<Record<WorkContactId, { metOutsideWork: true; friendId?: MatchId }>>;
   event?: { id: string; age: number; handled?: true };
   growth?: WorkGrowth;
   longRole?: WorkEffect["longRole"];
@@ -23,12 +28,23 @@ export type WorkImpact = {
   career?: { label: Text; delta: number }[];
 };
 
+const teamMember = (bg: string, en: string, gender: AvatarPresentation) => ({ name: t(bg, en), gender });
 const names = [
-  t("Анна Василева", "Anna Vasileva"), t("Борис Маринов", "Boris Marinov"), t("Гергана Димова", "Gergana Dimova"),
-  t("Даниел Костов", "Daniel Kostov"), t("Елица Тодорова", "Elitsa Todorova"), t("Зорница Николова", "Zornitsa Nikolova"),
-  t("Ивайло Бояджиев", "Ivaylo Boyadzhiev"), t("Калина Георгиева", "Kalina Georgieva"), t("Мартин Илиев", "Martin Iliev"),
-  t("Надя Петрова", "Nadya Petrova"), t("Николай Ангелов", "Nikolay Angelov"), t("Ралица Янкова", "Ralitsa Yankova"),
-  t("Росен Христов", "Rosen Hristov"), t("Симона Михайлова", "Simona Mihaylova"), t("Теодор Стоянов", "Teodor Stoyanov"),
+  teamMember("Анна Василева", "Anna Vasileva", "female"),
+  teamMember("Борис Маринов", "Boris Marinov", "male"),
+  teamMember("Гергана Димова", "Gergana Dimova", "female"),
+  teamMember("Даниел Костов", "Daniel Kostov", "male"),
+  teamMember("Елица Тодорова", "Elitsa Todorova", "female"),
+  teamMember("Зорница Николова", "Zornitsa Nikolova", "female"),
+  teamMember("Ивайло Бояджиев", "Ivaylo Boyadzhiev", "male"),
+  teamMember("Калина Георгиева", "Kalina Georgieva", "female"),
+  teamMember("Мартин Илиев", "Martin Iliev", "male"),
+  teamMember("Надя Петрова", "Nadya Petrova", "female"),
+  teamMember("Николай Ангелов", "Nikolay Angelov", "male"),
+  teamMember("Ралица Янкова", "Ralitsa Yankova", "female"),
+  teamMember("Росен Христов", "Rosen Hristov", "male"),
+  teamMember("Симона Михайлова", "Simona Mihaylova", "female"),
+  teamMember("Теодор Стоянов", "Teodor Stoyanov", "male"),
 ];
 
 const contacts = ["boss", "colleague-1", "colleague-2"] as const;
@@ -45,15 +61,17 @@ function workplaceContext(s: GameState) {
   const available = [...names];
   const staff = contacts.map(id => {
     const draw = pathRoll({ seed: s.seed, age: contract.startedAt }, key + "." + id);
-    const name = available.splice(Math.floor(draw * available.length), 1)[0];
+    const profile = available.splice(Math.floor(draw * available.length), 1)[0];
     const bond = contract.workplace?.bonds[id] ?? startingWorkBond(id);
-    return { id, name, bond, role: id === "boss" ? track.boss : track.colleague };
+    const friendId = contract.workplace?.social?.[id]?.friendId;
+    return { id, ...profile, bond, friendId, role: id === "boss" ? track.boss : track.colleague };
   });
   return { key, work, contract, job, track, staff };
 }
 type Workplace = NonNullable<ReturnType<typeof workplaceContext>>;
 
-function applyWorkEffect(place: Workplace, effect: WorkEffect, note: Text): PathResult<EmploymentState> {
+function applyWorkEffect(place: Workplace, effect: WorkEffect, note: Text,
+  social?: WorkplaceProgress["social"]): PathResult<EmploymentState> {
   const { work, contract, staff } = place;
   const progress = contract.workplace ?? { bonds: {} };
   const contact = staff.find(person => person.id === effect.contact);
@@ -69,7 +87,8 @@ function applyWorkEffect(place: Workplace, effect: WorkEffect, note: Text): Path
   const gross = effect.longRole && !progress.longRole ? Math.round(contract.gross * (effect.longRole === "lead" ? 1.09 : 1.05)) : contract.gross;
   return {
     state: { ...work, worked: work.worked || Boolean(effect.performance && effect.performance > 0),
-      job: { ...contract, performance, gross, workplace: { ...progress, bonds, ...(longRole && { longRole }) } } },
+      job: { ...contract, performance, gross, workplace: { ...progress, bonds,
+        ...(longRole && { longRole }), ...(social && { social }) } } },
     note, cash: effect.cash, stats: effect.stats,
     workImpact: { performance: performance - contract.performance, ...(relationship && { relationship }) },
   };
@@ -90,7 +109,7 @@ const handovers = {
   service: t("Предайте сложен клиентски случай", "Hand over a tricky customer case"),
 } satisfies Record<Workplace["track"]["id"], Text>;
 
-function teamActions(place: Workplace, person: Workplace["staff"][number], used: readonly string[]): PathAction<EmploymentState>[] {
+function teamActions(s: GameState, place: Workplace, person: Workplace["staff"][number], used: readonly string[]): PathAction<EmploymentState>[] {
   const { key } = place;
   const id = key + ".person." + person.id;
   const first = { bg: person.name.bg.split(" ")[0], en: person.name.en.split(" ")[0] };
@@ -113,9 +132,41 @@ function teamActions(place: Workplace, person: Workplace["staff"][number], used:
         t(first.bg + " ми посочи кое е най-спешно. Подредих задачите за смяната.",
           first.en + " pointed out what was most urgent. I planned my shift around it.")),
   ];
+  const social = place.contract.workplace?.social;
+  const metOutsideWork = social?.[person.id]?.metOutsideWork;
+  const socialWith = (friendId?: MatchId): WorkplaceProgress["social"] => ({
+    ...social, [person.id]: { metOutsideWork: true, ...(friendId && { friendId }) },
+  });
+  const friendship: PathAction<EmploymentState>[] = person.friendId ? [] : [{
+    id: id + ".befriend", label: t("Сприятели се", "Become friends"),
+    blocked: !metOutsideWork
+      ? t("Първо се вижте извън работа.", "Spend some time together outside work first.")
+      : person.bond < 65 ? t("Сближете се още малко.", "Get to know each other a little better.") : undefined,
+    run: () => {
+      const match = `match-${nextPersonalContact(s)}` as const;
+      const ageOffset = Math.round(pathRoll({ seed: s.seed, age: place.contract.startedAt }, id + ".age") * 20) - 7;
+      const age = limit(s.age + ageOffset, 18, 67);
+      const city = place.contract.city;
+      const interest = t("разходки и срещи с приятели", "walks and catching up with friends");
+      const background = contactBackground(s, match, age, person.gender, city, interest);
+      const lifeSystems = introduceContact(s, match, {
+        name: person.name, gender: person.gender, city, ageOffset: age - s.age,
+        source: "coworker", bond: person.bond, background,
+      }, { job: place.contract.job, since: place.contract.startedAt });
+      const result = applyWorkEffect(place, { stats: { joy: 4 } },
+        t(`С ${first.bg} си разменихме номерата и се разбрахме да се виждаме и извън работа. Вече сме приятели.`,
+          `${first.en} and I swapped numbers and made plans to keep meeting up outside work. We’re friends now.`), socialWith(match));
+      return { ...result, lifeSystems };
+    },
+  }];
   const coffeeCount = used.filter(chosen => chosen === id + ".coffee").length;
   const handover = handovers[place.track.id];
   return [{
+    id: id + ".socialize", label: t("Покани на разходка след работа", "Invite them for a walk after work"),
+    run: () => applyWorkEffect(place, { contact: person.id, relationship: 10, stats: { joy: 3 } },
+      t(`С ${first.bg} се разходихме след работа. Заговорихме се за любими места в града и забравихме за смяната.`,
+        `${first.en} and I went for a walk after work. We talked about our favourite places in town and forgot about the shift.`), socialWith(person.friendId)),
+  }, ...friendship, {
     id: id + ".coffee", label: t("Пийте кафе в почивката", "Catch up over coffee"), repeatable: true,
     run: () => applyWorkEffect(place, {
       contact: person.id, relationship: [5, 2][coffeeCount] ?? 0, stats: coffeeCount < 2 ? { joy: 2 - coffeeCount } : undefined,
@@ -209,8 +260,8 @@ export function workplaceView(s: GameState) {
       id: place.key + ".task." + i, label: task.label, repeatable: true,
       run: () => applyWorkEffect(place, s.path?.used.includes(place.key + ".task." + i) ? {} : task, task.outcome),
     })),
-    team: place.staff.map(person => ({
-      ...person, actions: [...teamActions(place, person, s.path!.used), ...contractActions.filter(action => person.id === "boss" && action.id === "work.raise")],
+    team: place.staff.filter(person => !person.friendId || !s.deceased[person.friendId]).map(person => ({
+      ...person, actions: [...teamActions(s, place, person, s.path!.used), ...contractActions.filter(action => person.id === "boss" && action.id === "work.raise")],
     })),
     contractActions: contractActions.filter(action => action.id === "work.leave"),
   };
