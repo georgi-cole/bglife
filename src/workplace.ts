@@ -64,7 +64,10 @@ function workplaceContext(s: GameState) {
     const profile = available.splice(Math.floor(draw * available.length), 1)[0];
     const bond = contract.workplace?.bonds[id] ?? startingWorkBond(id);
     const friendId = contract.workplace?.social?.[id]?.friendId;
-    return { id, ...profile, bond, friendId, role: id === "boss" ? track.boss : track.colleague };
+    const friendWork = friendId ? s.lifeSystems.contacts?.lives[friendId]?.work : undefined;
+    const departed = friendId && (s.deceased[friendId] || (friendWork &&
+      (friendWork === "retired" || !("contract" in friendWork) || friendWork.contract.id !== contract.job)));
+    return { id, ...profile, bond, friendId, departed, role: id === "boss" ? track.boss : track.colleague };
   });
   return { key, work, contract, job, track, staff };
 }
@@ -152,7 +155,7 @@ function teamActions(s: GameState, place: Workplace, person: Workplace["staff"][
       const lifeSystems = introduceContact(s, match, {
         name: person.name, gender: person.gender, city, ageOffset: age - s.age,
         source: "coworker", bond: person.bond, background,
-      }, { job: place.contract.job, since: place.contract.startedAt });
+      }, { contract: { id: place.contract.job, title: person.role, monthlyGross: place.contract.gross }, since: place.contract.startedAt });
       const result = applyWorkEffect(place, { stats: { joy: 4 } },
         t(`С ${first.bg} си разменихме номерата и се разбрахме да се виждаме и извън работа. Вече сме приятели.`,
           `${first.en} and I swapped numbers and made plans to keep meeting up outside work. We’re friends now.`), socialWith(match));
@@ -260,7 +263,7 @@ export function workplaceView(s: GameState) {
       id: place.key + ".task." + i, label: task.label, repeatable: true,
       run: () => applyWorkEffect(place, s.path?.used.includes(place.key + ".task." + i) ? {} : task, task.outcome),
     })),
-    team: place.staff.filter(person => !person.friendId || !s.deceased[person.friendId]).map(person => ({
+    team: place.staff.filter(person => !person.departed).map(person => ({
       ...person, actions: [...teamActions(s, place, person, s.path!.used), ...contractActions.filter(action => person.id === "boss" && action.id === "work.raise")],
     })),
     contractActions: contractActions.filter(action => action.id === "work.leave"),

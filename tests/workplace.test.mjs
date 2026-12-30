@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { decodeSave, doPathAction, encodeSave, newLife, startCareerLife } from "../src/engine.ts";
 import { doLifeActivity, getPersonActivities } from "../src/engine.ts";
+import { contactDetails } from "../src/contactLives.ts";
 import { getPeople } from "../src/peopleDirectory.ts";
 import { personRelationship } from "../src/peopleIdentity.ts";
 import { playYearWithEmergencyCare as playYear } from "./play-year.mjs";
@@ -95,6 +96,7 @@ test("a coworker becomes a persistent friend with the normal social menu", () =>
   assert.equal(doPathAction(life, befriend), life);
   const friends = getPeople(life, "en").find(group => group.title === "Friends").people;
   assert.equal(friends.find(person => person.id === friend)?.name, colleague().name.en);
+  assert.deepEqual(contactDetails(life, friend).work, colleague().role);
 
   const localActivities = getPersonActivities(life, friend);
   const ids = new Set(localActivities.map(option => option.id.slice(("people." + friend + ".").length)));

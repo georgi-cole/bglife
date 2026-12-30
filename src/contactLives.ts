@@ -13,11 +13,19 @@ import {
   type MatchId, type PeopleId, type PersonalContact,
 } from "./peopleIdentity.ts";
 
+type ContactWork = { since: number } & (
+  { job: JobId } | { contract: { id: string; title: Text; monthlyGross: number } }
+);
+
+function contactWorkTitle(work: ContactWork): Text {
+  return "contract" in work ? work.contract.title : jobTypes[work.job].label;
+}
+
 export type ContactLife = {
   city?: City;
   education?: "school" | "secondary" | "university" | "higher";
-  work?: { job: JobId; since: number } | "retired";
-  retiredFrom?: { job: JobId; since: number };
+  work?: ContactWork | "retired";
+  retiredFrom?: ContactWork;
   serviceYears?: number;
   relationship?: { partner: KinId; since: number; married?: true };
 };
@@ -132,7 +140,7 @@ function initialLife(s: GameState, id: PeopleId, age: number): ContactLife {
   return { education, work: {job, since: s.age - 4} };
 }
 
-export function introduceContact(s: GameState, id: MatchId, contact: PersonalContact, work?: ContactLife["work"]): GameState["lifeSystems"] {
+export function introduceContact(s: GameState, id: MatchId, contact: PersonalContact, work?: ContactWork): GameState["lifeSystems"] {
   const { family, contacts } = s.lifeSystems;
   const systems = { ...s.lifeSystems, family: { ...family, individuals: { ...family.individuals, [id]: contact } } };
   const view = { ...s, lifeSystems: systems };
@@ -140,11 +148,11 @@ export function introduceContact(s: GameState, id: MatchId, contact: PersonalCon
   let biography = initialLife(view, id, age);
   const jobs = cityPaths[contact.city].jobs;
   const job = jobs[Math.floor(draw(s, id, 0x194ea638, 0) * jobs.length)];
-  if (biography.work === "retired") biography = { ...biography, retiredFrom: { job, since: Math.max(0, s.age - 7) } };
+  if (work) biography = { ...biography, work };
+  else if (biography.work === "retired") biography = { ...biography, retiredFrom: { job, since: Math.max(0, s.age - 7) } };
   else if (!biography.work && age >= 19 && biography.education !== "university" && !contact.publicRole && draw(s, id, 0x866feb12, 0) < .84) {
     biography = { ...biography, work: { job, since: Math.max(0, s.age - Math.min(3, age - 19)) } };
   }
-  if (work) biography = { ...biography, work };
   const relatives = [...(contacts?.relatives ?? [])];
   for (const [index, childAge] of (contact.background?.childAges ?? []).entries()) {
     const childId = `kin-born-${id}-${s.age}-${index}` as const;
@@ -313,7 +321,7 @@ export function advanceContactLives(s: GameState, rules: ContactRules = 1): Game
     if (!looking || draw(s, id, 0xe723ef03) >= (employed ? .09 : .42)) continue;
     const destination = !sameHousehold && (!life.relationship || s.deceased[life.relationship.partner]) && age <= 48 && draw(s, id, 0xeb3a20d2) < (employed ? .20 : .30)
       ? newCity(cityIds, 0x545be789) : city;
-    const options = cityPaths[destination].jobs.filter(job => job !== employed?.job);
+    const options = cityPaths[destination].jobs.filter(job => !employed || !("job" in employed) || job !== employed.job);
     const job = options[Math.floor(draw(s, id, 0xf31e94a2) * options.length)];
     if (!job) continue;
     world.lives[id] = { ...life, work: {job, since: s.age}, ...(destination !== city && {city: destination}) };
@@ -346,11 +354,11 @@ export function contactDetails(s: GameState, id: PeopleId) {
   const relationship = life?.relationship ?? (owner && ownerRelationship && ownerRelationship.partner === id
     ? { ...ownerRelationship, partner: owner } : undefined);
   const individual = isMatchId(id) ? s.lifeSystems.family.individuals?.[id] : undefined;
-  const previousJob = life?.retiredFrom && jobTypes[life.retiredFrom.job].label;
+  const previousJob = life?.retiredFrom && contactWorkTitle(life.retiredFrom);
   const formerWork = previousJob && t("Преди пенсия · " + previousJob.bg, "Before retirement · " + previousJob.en);
   const work = individual?.publicRole ?? (life?.work === "retired"
     ? t("В пенсия", "Retired")
-    : life?.work && jobTypes[life.work.job].label);
+    : life?.work && contactWorkTitle(life.work));
   const education = life?.education && {
     school: t("Учи в училище", "At school"), secondary: t("Средно образование", "Secondary education"),
     university: t("Следва в университет", "At university"), higher: t("Висше образование", "Higher education"),
