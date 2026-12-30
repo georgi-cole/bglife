@@ -3,7 +3,7 @@ import { openChildhoodMoment } from "./childhoodEvents.ts";
 import type { GameState, Text } from "./engine.ts";
 import { hasCourtDecision, inCustody } from "./justiceState.ts";
 import { conditionLabel, healthCareStatus, scheduledHealthReviews } from "./lifeHealth.ts";
-import { pathBudget, pathOccupation } from "./lifePath.ts";
+import { pathBudget } from "./lifePath.ts";
 import { onMaternityLeave } from "./maternity.ts";
 import { pathAmount } from "./pathActions.ts";
 import { pathText as t } from "./pathCatalog.ts";
@@ -123,14 +123,7 @@ export function journalGuidance(life: GameState, owned: readonly PremiumProduct[
       `Compare deposits, rent and buying in ${cities[life.city].name.en}.`),
   });
   const work = life.path?.work;
-  if (!onMaternityLeave(life) && (work?.job || premiumWork(life, owned).length)) {
-    const deadline = entries.findIndex(entry => entry.destination === "workplace");
-    const currentWork: Guidance = deadline === -1 ? {
-      id: "current-work", destination: "workplace", title: t("Текуща работа", "Current work"),
-      detail: pathOccupation(life) ?? t("Виж активните си ангажименти.", "See your active work."),
-    } : entries.splice(deadline, 1)[0];
-    entries.unshift(currentWork);
-  } else if (work && !work.job && !work.pension && !onMaternityLeave(life)
+  if (work && !work.job && !work.pension && !onMaternityLeave(life) && !premiumWork(life, owned).length
     && (!life.path?.university.student || life.path.university.student.paused)) {
     const diploma = life.history.some(entry => entry.id.startsWith("school-diploma-") && entry.age >= life.age - 1);
     if ((moved || diploma) && !entries.some(entry => entry.destination === "vacancies")) entries.push({

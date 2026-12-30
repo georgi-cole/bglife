@@ -543,8 +543,7 @@ test("Career and Work have separate screens and workplace decisions go to the jo
   await page.goto("./");
   const resume = page.getByRole("button", { name: /^Continue/ });
   await resume.tap();
-  await page.getByTestId("journal-open-work").getByRole("button").tap();
-  await expect(page.getByTestId("workplace")).toBeVisible();
+  await expect(page.getByText("Current work", { exact: true })).toHaveCount(0);
   await page.locator('[data-tab="career"]').tap();
   await expect(page.getByRole("heading", { name: "Career", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Vacancies · Sofia" })).toBeVisible();
@@ -580,6 +579,7 @@ test("Career and Work have separate screens and workplace decisions go to the jo
   await page.reload();
   await resume.tap();
   await expect(prompt).toHaveCount(0);
+  await expect(page.getByText("Current work", { exact: true })).toHaveCount(0);
   await expect(entry).toHaveCount(1);
 });
 
