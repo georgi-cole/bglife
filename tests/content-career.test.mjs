@@ -127,8 +127,13 @@ function* normallyEmployed() {
   for (let seed = 1; seed <= 30; seed++) {
     clearContentPacks();
     let life = birth(seed);
-    while (life.age < 19 && !life.finished) life = playYear(life);
-    if (life.finished) continue;
+    while (life.age < 19 && !life.finished) {
+      if (healthCareStatus(life)?.urgent) life = doLifeActivity(life, "hospital.emergency");
+      const next = playYear(life);
+      if (next === life) break;
+      life = next;
+    }
+    if (life.finished || life.age < 19) continue;
     for (const id of ["work.prepare", "work.apply.sofia-shop", "work.interview.sofia-shop.learn", "work.accept.sofia-shop"]) {
       life = doPathAction(life, id);
     }
