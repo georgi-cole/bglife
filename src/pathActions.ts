@@ -13,6 +13,7 @@ export type PathResult<T> = {
   decision?: { title: Text; situation: Text };
   workImpact?: WorkImpact;
   politicalCircle?: PoliticalCircle;
+  lifeSystems?: GameState["lifeSystems"];
 };
 export type PathAction<T> = {
   id: string;

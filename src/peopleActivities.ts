@@ -25,7 +25,11 @@ function context(s:GameState,id:PeopleId):Context|null {
   const family=s.lifeSystems.family;
   if(family.partner===id)return "partner";
   if(family.formerPartners.some(entry=>entry.id===id))return "former";
-  if(isMatchId(id)&&family.individuals?.[id]?.source==="evening")return "acquaintance";
+  if(isMatchId(id)) {
+    const source=family.individuals?.[id]?.source;
+    if(source==="evening")return "acquaintance";
+    if(source==="coworker")return "friend";
+  }
   if(id==="rumi")return "relative";
   if(id==="niki")return "cousin";
   if(id==="mentor"||id==="friend")return id;
@@ -107,8 +111,8 @@ function changeBond(s:GameState,id:ContactId,amount:number):LifeSystems {
 
 export function contactReaction(s: GameState, contact: PeopleId, amount: number): Pick<ActivityResolution, "trust" | "lifeSystems"> {
   if (isKin(contact)) return { lifeSystems: changeKinBond(s, contact, amount) };
-  if (isChild(contact) || s.lifeSystems.family.partner === contact
-    || (isMatchId(contact) && s.lifeSystems.family.individuals?.[contact]?.source === "evening")) {
+  const source = isMatchId(contact) ? s.lifeSystems.family.individuals?.[contact]?.source : undefined;
+  if (isChild(contact) || s.lifeSystems.family.partner === contact || source === "evening" || source === "coworker") {
     return { lifeSystems: changeBond(s, contact, amount) };
   }
   const person = storyPeople.find(id => id === contact);
@@ -118,7 +122,7 @@ export function contactReaction(s: GameState, contact: PeopleId, amount: number)
 const contextualActivities = (contact: ContactId): LifeActivityDefinition[] =>
   (Object.entries(actions) as Array<[Context,Interaction[]]>).flatMap(([kind,options])=>options.map(row=>{
     const knownContact = storyPeople.find(id => id === contact);
-    const trackBond=kind==="partner"||kind==="child"||kind==="acquaintance";
+    const trackBond=kind==="partner"||kind==="child"||kind==="acquaintance"||(kind==="friend"&&isMatchId(contact));
     return {
       id:"people."+contact+"."+row.id, category:"family", contact,
       label:row.title, description:row.description, result:row.result, cost:row.cost, stats:{joy:row.joy},

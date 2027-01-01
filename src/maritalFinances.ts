@@ -37,7 +37,7 @@ export function partnerPay(s: GameState, id: PartnerId): number {
   const life = s.lifeSystems.contacts?.lives[id];
   const age = personAge(s, id) ?? s.age;
   if (life?.work === "retired" || age >= 67) return 600_000;
-  if (life?.work) return jobTypes[life.work.job].pay;
+  if (life?.work) return "contract" in life.work ? life.work.contract.monthlyGross * 12 : jobTypes[life.work.job].pay;
   if (age < 19 || life?.education === "university") return 0;
   if (life && familyRoll(s.seed, 0, "partner-jobless." + id) < .24) return 0;
   const jobs = cityPaths[personCity(s, id)].jobs;

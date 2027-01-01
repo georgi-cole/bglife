@@ -14,7 +14,7 @@ export type ContactBackground = {
 };
 export type PersonalContact = {
   name: Text; gender: AvatarPresentation; city: City; ageOffset: number; avatar?: AvatarTraits; pace?: DatingPace;
-  source?: "dating" | "evening"; bond?: number; background?: ContactBackground; publicRole?: Text;
+  source?: "dating" | "evening" | "coworker"; bond?: number; background?: ContactBackground; publicRole?: Text;
 };
 export const storyPeople: readonly PersonId[] = ["rumi", "niki", "mentor", "friend"];
 

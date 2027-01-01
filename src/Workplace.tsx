@@ -4,6 +4,7 @@ import { Actions, Row } from "./Career.tsx";
 import { ChoiceSheet } from "./ChoiceSheet.tsx";
 import type { GameState } from "./engine.ts";
 import { maternityStatus } from "./maternity.ts";
+import type { PeopleId } from "./peopleIdentity.ts";
 import { netMonthly } from "./pathPolicy.ts";
 import type { Language } from "./session.ts";
 import { Icon, MenuTitle, copy, money } from "./ui.tsx";
@@ -18,12 +19,13 @@ import type { PremiumProduct } from "./premiumModel.ts";
 import { NightWorkNotice } from "./NightLifeScreen.tsx";
 import "./workplace.css";
 
-export function Workplace({ s, l, onAction, onClose, onCareer, initialTrack, owned, onPremiumAction, onNight }: {
+export function Workplace({ s, l, onAction, onClose, onCareer, initialTrack, owned, onPremiumAction, onNight, onPerson }: {
   s: GameState;
   l: Language;
   onAction: (id: string) => void;
   onClose: () => void;
   onCareer: () => void;
+  onPerson: (id: PeopleId) => void;
   owned: readonly PremiumProduct[];
   initialTrack?: PremiumCareerId;
   onPremiumAction: (action: PremiumCareerAction) => void;
@@ -83,6 +85,7 @@ export function Workplace({ s, l, onAction, onClose, onCareer, initialTrack, own
           {work.team.map(person => {
             const open = openPerson === work.key + person.id;
             const boss = person.id === "boss";
+            const { friendId } = person;
             const initials = person.name[l].split(" ").map(word => word[0]).join("");
             return <li key={work.key + person.id} data-work-contact={person.id}>
               <button className="workplace-person" type="button" aria-haspopup="dialog"
@@ -102,6 +105,10 @@ export function Workplace({ s, l, onAction, onClose, onCareer, initialTrack, own
                       aria-label={t("Отношения с ", "Relationship with ") + person.name[l]}/>
                   </div>
                 </div>
+                {friendId && <button className="secondary-button" type="button" onClick={() => {
+                  setOpenPerson(null);
+                  onPerson(friendId);
+                }}>{t("Виж профила в „Хора“", "Open profile in People")}<Icon name="next" size={15}/></button>}
                 <Actions {...track} items={person.actions} onAction={id => { setOpenPerson(null); onAction(id); }}/>
               </ChoiceSheet>}
             </li>;

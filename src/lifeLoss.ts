@@ -142,7 +142,9 @@ export function settlePeople(s: GameState, griefRules?: 1): GameState {
   for (const { id } of family.formerPartners) if (!storyPeople.some(person => person === id)) people.add(id);
   if (family.partner && !storyPeople.some(person => person === family.partner)) people.add(family.partner);
   for (const id of Object.keys(family.individuals ?? {})) {
-    if (isMatchId(id) && family.individuals?.[id]?.source === "evening") people.add(id);
+    if (!isMatchId(id)) continue;
+    const source = family.individuals?.[id]?.source;
+    if (source === "evening" || source === "coworker") people.add(id);
   }
   for (const [index] of family.childProfiles.entries()) people.add(`child-${index}`);
 

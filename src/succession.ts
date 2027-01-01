@@ -206,7 +206,7 @@ function transferLife(session: Session, id: PeopleId, living: boolean): Session 
     const employment = contact.work === "retired" ? contact.retiredFrom : contact.work;
     const tenure = employment ? Math.max(0, Math.min(heir.age - 18, old.age - employment.since)) : 0;
     origin.career = { ...(contact.education && { education: contact.education }),
-      ...(employment && { job: employment.job }), tenure, retired,
+      ...(employment && "job" in employment && { job: employment.job }), tenure, retired,
       ...(contact.serviceYears !== undefined && { serviceYears: Math.max(tenure, contact.serviceYears) }) };
   }
   if (!living) {

@@ -389,6 +389,10 @@ function App(){
     focusScreen.current=true;
     setTab(which);
   }
+  function openPerson(id:PeopleId){
+    setJournalPerson(id);
+    route("people");
+  }
   function openMore(category:LifeActivityCategory|null=null,parent:MoreParent="journal",dating=false){
     setMoreMenu(menu=>({category,parent,dating,version:menu.version+1}));
     route("more");
@@ -685,13 +689,13 @@ function App(){
          onRewind={rewindAge!==undefined?requestRewind:undefined}/>:
        tab==="journal"?<Journal s={s} l={l} onCityDecision={()=>setCityPrompt(cityDecision(s)?.key??null)} onWeddingDecision={()=>setCityPrompt(weddingDecision(s)?.key??null)} onChildhoodDecision={()=>setCityPrompt(childhoodDecision(s)?.key??null)} onFamilyDecision={()=>setCityPrompt(familyDecision(s)?.key??null)} onAction={id=>act(v=>doAction(v,id,s.age))} onAlbum={()=>openAlbum()} onReplay={()=>setDialog("replay")} onMemorial={()=>setReadingFinishedLife(null)} onFamilyLetter={id=>openPremium("vampire","game",id)} onMore={openMore} onEndPregnancy={requestPregnancyEnd} onPregnancyPlan={choice=>pregnancyAction(choice===0?"pregnancy-plan-first":"pregnancy-plan-second")} onCareer={()=>route("career")} onJustice={()=>openJustice()} onGuidance={openGuidance}
          premiumOwned={premiumOwned} onOpenCareer={openCareerPack}
-         onPerson={id=>{setJournalPerson(id);route("people");}} onNight={nightAvailable?openNight:undefined} onNightAction={setNightAction}/>:
+         onPerson={openPerson} onNight={nightAvailable?openNight:undefined} onNightAction={setNightAction}/>:
        tab==="career"?<Career key={(careerStart??"")+":"+(careerTrack??"")} initialPanel={careerStart} initialTrack={careerTrack} s={s} l={l} onClose={closeMenu}
          onMaternityReturn={()=>act(v=>doMaternityReturn(v,s.age))} onWorkplace={pack=>route("workplace",undefined,pack)}
          onPlaces={()=>{setPlacesFromCareer(true);route("places");}} owned={premiumOwned} onPremiumAction={setCareerAction}
          onPremiumStore={pack=>{setCareerStart("special");setCareerTrack(pack);openStore("game",pack);}} onAction={requestCareerAction}/>:
        tab==="workplace"?<Workplace s={s} l={l} onClose={closeMenu} onCareer={()=>route("career")} initialTrack={workTrack} owned={premiumOwned}
-         onPremiumAction={setCareerAction} onAction={requestCareerAction} onNight={nightAvailable?setNightAction:undefined}/>:
+         onPremiumAction={setCareerAction} onAction={requestCareerAction} onPerson={openPerson} onNight={nightAvailable?setNightAction:undefined}/>:
        tab==="people"?<People {...menuProps} s={s} l={l} initialPerson={journalPerson} onFamily={()=>openMore("family","people")}
         onDating={()=>openMore("family","people",true)} onLegacy={()=>openMore("legacy","people")} onTree={()=>setDialog("family-tree")} onActivity={openPersonAction}
         onSwitchHeir={id=>startHeir(id,true)} onNight={nightAvailable?setNightAction:undefined}/>:
@@ -703,7 +707,7 @@ function App(){
        tab==="more"?<More {...menuProps} key={moreMenu.version} life={s} l={l} initialCategory={moreMenu.category} initialDating={moreMenu.dating} animateEntry={slideMenu&&moreMenu.category===null}
         onActivity={id=>act(v=>doLifeActivity(v,id,s.age))} onGiveUp={requestGiveUp} onSwitchHeir={id=>startHeir(id,true)} onJournal={()=>openJournal(live.current.life,true)} onHospital={()=>openMore("hospital")} onPlaces={()=>{setPlacesFromCareer(false);route("places");}} onJustice={()=>openJustice("more")}
         onNight={nightAvailable?()=>openNight():undefined}
-        onContact={id=>{setJournalPerson(id);route("people");}}
+        onContact={openPerson}
         onAesthetics={()=>{setMoreMenu({...moreMenu,category:"aesthetics"});openPremium("aesthetics");}} onCategoryBack={moreMenu.category?backFromCategory:undefined} categoryBackLabel={categoryBackLabel}/>:
        <Album {...menuProps} back s={s} archive={session.album} l={l}/>}
     </main></div>

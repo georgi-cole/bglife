@@ -188,7 +188,7 @@ function referralContact(s: GameState, job: Job) {
   return known && Object.entries(known).flatMap(([key, contact]) => {
     const id = key as PeopleId;
     if (!contact?.work || contact.work === "retired" || s.deceased[id] || personCity(s, id) !== s.city) return [];
-    const relatedJob = findJob(s.city, legacyLocalJobId(s.city, contact.work.job));
+    const relatedJob = findJob(s.city, "contract" in contact.work ? contact.work.contract.id : legacyLocalJobId(s.city, contact.work.job));
     const bond = personRelationship(s, id) ?? 0;
     return bond >= 60 && (job.requirement === "none" || (relatedJob && workTrack(relatedJob).id === track)) ? [{ id, bond }] : [];
   }).sort((a, b) => b.bond - a.bond)[0];

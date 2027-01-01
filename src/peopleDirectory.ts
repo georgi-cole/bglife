@@ -43,12 +43,16 @@ export function getPeople(s: GameState, l: Language): Group[] {
   }
 
   const former = formerPartners.filter(row=>row.id!==partner).slice().reverse();
-  const acquaintances = Object.entries(s.lifeSystems.family.individuals ?? {}).flatMap(([id, person]): Person[] =>
-    isMatchId(id) && id !== partner && person?.source === "evening" && !former.some(row => row.id === id) ? [{
-      id, name: person.name[l], status: person.publicRole?.[l] ?? t("Познат", "Acquaintance"),
-      portraitAge: personAge(s, id) ?? 0, score: { label: t("Близост", "Bond"), value: person.bond ?? 0 },
-    }] : []);
+  function introducedPeople(source: "evening" | "coworker", status: string): Person[] {
+    return Object.entries(s.lifeSystems.family.individuals ?? {}).flatMap(([id, person]) =>
+      isMatchId(id) && id !== partner && person?.source === source && !former.some(row => row.id === id) ? [{
+        id, name: person.name[l], status: person.publicRole?.[l] ?? status,
+        portraitAge: personAge(s, id) ?? 0, score: { label: t("Близост", "Bond"), value: person.bond ?? 0 },
+      }] : []);
+  }
+  const acquaintances = introducedPeople("evening", t("Познат", "Acquaintance"));
   const friends = partner==="friend" || former.some(row=>row.id==="friend") ? [] : [contact("friend")];
+  friends.push(...introducedPeople("coworker", t("Приятелство от работа", "Friend from work")));
   const relativeGroups: { title: string; roles: KinRole[] }[] = [
     { title: t("Родители","Parents"), roles: ["mother","father"] },
     { title: t("Братя и сестри","Siblings"), roles: ["sibling"] },
