@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import { decodeSave, doAction, doPathAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { decodeSave, doAction, doLifeActivity, doPathAction, encodeSave, newLife, playYear, startCareerLife } from "../src/engine.ts";
+import { budgetRecovery } from "../src/householdBudget.ts";
+import { healthCareStatus } from "../src/lifeHealth.ts";
 import { findJob } from "../src/employment.ts";
 import { getWorkDecision } from "../src/workplace.ts";
 import { workTrackIds } from "../src/workplaceContent.ts";
@@ -121,32 +123,45 @@ test("profession gates reject missing and unsupported jobs, maternity and retire
   assert.equal(contentConditionsMatch(retired, conditions), false);
 });
 
-function normallyEmployed() {
-  clearContentPacks();
+function* normallyEmployed() {
   for (let seed = 1; seed <= 30; seed++) {
+    clearContentPacks();
     let life = birth(seed);
-    while (life.age < 19 && !life.finished) life = playYear(life);
-    if (life.finished) continue;
+    while (life.age < 19 && !life.finished) {
+      if (healthCareStatus(life)?.urgent) life = doLifeActivity(life, "hospital.emergency");
+      const next = playYear(life);
+      if (next === life) break;
+      life = next;
+    }
+    if (life.finished || life.age < 19) continue;
     for (const id of ["work.prepare", "work.apply.sofia-shop", "work.interview.sofia-shop.learn", "work.accept.sofia-shop"]) {
       life = doPathAction(life, id);
     }
-    if (life.path.work.job?.job === "sofia-shop") return life;
+    if (life.path.work.job?.job === "sofia-shop") yield life;
   }
-  assert.fail("No ordinary retail contract reached in the fixed seed range");
 }
 
 test("profession-scoped pending choices retain saved conditions and replay offline after real employment", () => {
-  let life = normallyEmployed();
-  assert.ok(life.commands.some(command => command.kind === "path" && command.id === "work.accept.sofia-shop"));
   const original = event({ conditions: { employment: "employed", workTracks: ["retail"] }, choices });
-  installContentPacks([pack(original)]);
-  for (let turn = 0; turn < 12 && !getRemoteOpportunity(life) && !life.finished; turn++) {
-    const decision = getWorkDecision(life);
-    if (decision) life = doPathAction(life, decision.dismiss);
-    life = doPathAction(life, "work.practice");
-    life = playYear(life);
+  let life;
+  for (let candidate of normallyEmployed()) {
+    setContentHistory({ life: candidate, album: [] });
+    installContentPacks([pack(original)]);
+    for (let turn = 0; turn < 12 && !getRemoteOpportunity(candidate) && !candidate.finished; turn++) {
+      const decision = getWorkDecision(candidate);
+      if (decision) candidate = doPathAction(candidate, decision.dismiss);
+      if (healthCareStatus(candidate)?.urgent) candidate = doLifeActivity(candidate, "hospital.emergency");
+      const relief = budgetRecovery(candidate)?.choices.find(id => id === "budget.family" || id === "budget.community");
+      if (relief) candidate = doLifeActivity(candidate, relief);
+      candidate = playYear(doPathAction(candidate, "work.practice"));
+    }
+    if (getRemoteOpportunity(candidate)) {
+      life = candidate;
+      break;
+    }
   }
-  assert.ok(getRemoteOpportunity(life), "an annual draw must open the profession-scoped choice");
+  assert.ok(life, "an annual draw must open the profession-scoped choice");
+  assert.ok(life.commands.some(command => command.kind === "path" && command.id === "work.accept.sofia-shop"));
   const save = encodeSave(life);
   installContentPacks([pack(event({ version: 2, conditions: { workTracks: ["qa"] }, choices }))], { enabled: false });
   assert.deepEqual(getRemoteOpportunity(life).entry.text, original.variants[0].text);

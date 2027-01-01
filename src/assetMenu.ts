@@ -1,6 +1,8 @@
 import { assetShops, goods, goodIds, houseIds, houseListings, listingPrice, shopIds,
   type AssetShop, type Good, type HouseListing } from "./assetCatalog.ts";
 import { cities } from "./cities.ts";
+import { budgetHistory } from "./budgetHistory.ts";
+import type { HousingCost } from "./householdBudget.ts";
 import { annualBudget, type GameState, type Memory, type Text } from "./engine.ts";
 import { getLifeActivityDefinition, lifeActivityOption, type LifeActivityOption } from "./lifeActivities.ts";
 import { assetPurchase, assetValues, canUpgradeAsset, fundIds, funds, isHomePurchase, ownedAssetDetails, ownedAssets,
@@ -18,11 +20,11 @@ import { investmentHomes } from "./premiumRentals.ts";
 const t = (bg: string, en: string): Text => ({ bg, en });
 
 type Menu = "overview" | "finances" | "funds" | "bank" | "investments" | "acquisitions"
-  | "property" | "real-estate" | "realtor" | "other" | "spend" | "fund-market" | "rent-home" | "personal-shops";
+  | "budget-history" | "property" | "real-estate" | "realtor" | "other" | "spend" | "fund-market" | "rent-home" | "personal-shops";
 export type AssetPage = { kind: Menu } | { kind: "collection" | "shop"; shop: AssetShop }
   | { kind: "good"; good: Good; offer: boolean } | { kind: "fund"; fund: Fund; offer?: true }
   | { kind: "house-offer"; listing: HouseListing } | { kind: "recipients"; item: OwnedAsset }
-  | { kind: "lease-offer"; offer: HomeLeaseOffer } | { kind: "investment-property"; id: number };
+  | { kind: "budget-year"; age: number } | { kind: "lease-offer"; offer: HomeLeaseOffer } | { kind: "investment-property"; id: number };
 
 export type AssetIcon = "assets" | "wallet" | "bank" | "trend" | "journal" | "home" | "car" | "laptop"
   | "photo" | "bag" | "ring" | "music" | "sparkle" | "people";
@@ -46,6 +48,7 @@ const sections = {
   overview: t("Пари и имоти", "Money & property"),
   finances: t("Вложения и придобивки", "Investments & purchases"),
   funds: t("Бюджет и банка", "Budget & bank"),
+  "budget-history": t("Финанси по години", "Yearly finances"),
   bank: t("Банка", "Bank"),
   investments: t("Инвестиции", "Investments"),
   acquisitions: t("Придобивки", "Acquisitions"),
@@ -86,10 +89,28 @@ function actions(s: GameState, ids: readonly string[]): LifeActivityOption[] {
   return ids.map(id => lifeActivityOption(s, getLifeActivityDefinition(id)!));
 }
 
-function walletGroups(s: GameState): AssetPageData["groups"] {
+const housingLabels = {
+  family: t("При семейството", "Living with family"),
+  lease: t("Под наем", "Renting"),
+  room: t("Стая под наем · оценка", "Rented room · estimate"),
+  owned: t("Собствено жилище", "Owned home"),
+  shelter: t("Осигурен подслон", "Provided accommodation"),
+};
+
+function housingFields(cost: HousingCost | undefined, total: number): Field[] {
+  return (cost ? [
+    { label: t("Наем", "Rent"), value: -cost.rent },
+    { label: t("Принос към домакинството", "Household contribution"), value: -cost.family },
+    { label: t("Ток, вода, отопление и общи части", "Electricity, water, heating and building bills"), value: -cost.utilities },
+    { label: t("Поддръжка, данък и такси", "Upkeep, property tax and fees"), value: -cost.upkeep },
+  ] : [{ label: t("Жилище", "Housing"), value: -total }]).filter(field => field.value !== 0);
+}
+
+const yearAge = (age: number) => t(age + " г.", "Age " + age);
+
+function walletGroups(s: GameState, path: ReturnType<typeof pathBudget> | null): AssetPageData["groups"] {
   const { bank } = s.lifeSystems;
   const budget = annualBudget(s);
-  const path = s.path && pathBudget(s, s.path);
   const balances: Field[] = [];
   if (bank.accountOpen) balances.push({ label: savings, value: bank.balance });
   const rentalDeposit = s.deposit + (s.lifeSystems.homeLease?.deposit ?? 0);
@@ -113,13 +134,13 @@ function walletGroups(s: GameState): AssetPageData["groups"] {
   if (maternity) incomeParts.push({ label: t("Обезщетение за майчинство", "Maternity benefit"), value: maternity });
   const expenses: Field[] = [
     { label: t("Всекидневни разходи", "Living costs"), value: -budget.essentials },
-    { label: t("Жилище", "Housing"), value: -budget.housing },
+    ...housingFields(path?.housingBreakdown, budget.housing),
     { label: t("Годишни вноски и грижи", "Yearly payments and care"), value: -budget.obligations },
   ];
   return [
     ...(balances.length ? [{ fields: balances }] : []),
-    { title: t("Годишен бюджет", "Annual budget"), fields: [
-      { label: t("Доход", "Income"), value: budget.pay },
+    { title: t("Прогноза за годината", "Current year forecast"), fields: [
+      { label: t("Прогнозен доход за годината", "Projected yearly income"), value: budget.pay },
       ...incomeParts, ...expenses.filter(field => field.value !== 0),
         ...(s.progressionFrom !== undefined && path?.shortfall
           ? [{ label: t("Непокрити основни разходи", "Uncovered basic expenses"), value: -path.shortfall, change: true }] : []),
@@ -137,7 +158,8 @@ export function assetParent(page: AssetPage): AssetPage | undefined {
     case "overview": return undefined;
     case "funds": return { kind: "overview" };
     case "investments": case "acquisitions": return { kind: "finances" };
-    case "bank": return { kind: "funds" };
+    case "bank": case "budget-history": return { kind: "funds" };
+    case "budget-year": return { kind: "budget-history" };
     case "fund": return { kind: page.offer ? "fund-market" : "investments" };
     case "real-estate": return { kind: "property" };
     case "investment-property": case "rent-home": return { kind: "property" };
@@ -230,11 +252,50 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
       ] };
     case "funds": {
       const lodging = activeLodging(s);
-      return { title: sections.funds, groups: walletGroups(s), rows: [menuRow("bank", "bank")],
+      const path = s.path && pathBudget(s, s.path);
+      return { title: sections.funds, groups: walletGroups(s, path), rows: [menuRow("bank", "bank"), menuRow("budget-history", "journal")],
         actions: budgetActivities(s).map(definition => lifeActivityOption(s, definition)),
-        status: lodging && (lodging.kind === "family"
+        status: lodging ? (lodging.kind === "family"
           ? t(`Живееш при близък до ${lodging.until} г.`, `Staying with family until age ${lodging.until}.`)
-          : t(`Временна стая до ${lodging.until} г.`, `Temporary lodging until age ${lodging.until}.`)) };
+          : t(`Временна стая до ${lodging.until} г.`, `Temporary lodging until age ${lodging.until}.`)) : (path?.housingBreakdown ? housingLabels[path.housingBreakdown.kind] : undefined) };
+    }
+    case "budget-history": {
+      const years = budgetHistory(s);
+      return { title: sections["budget-history"], rows: years.map(year => ({
+        label: yearAge(year.age), hint: cities[year.city].name, icon: "journal",
+        page: { kind: "budget-year", age: year.age }, value: year.closing,
+      })), note: years.length ? t("Сумата до всяка година е наличността в края ѝ.", "Each year shows its closing cash balance.")
+        : t("Тук ще видиш бюджета след първата завършена година.", "The budget appears after the first completed year.") };
+    }
+    case "budget-year": {
+      const year = budgetHistory(s).find(item => item.age === page.age);
+      const record = year?.budget?.finances;
+      const title = yearAge(page.age);
+      if (!year || !record) return { title, note: year?.budget?.text };
+      const regularExpenses = record.pay - (year.budget?.cashDelta ?? 0);
+      return { title, note: record.housingBreakdown ? housingLabels[record.housingBreakdown.kind] : cities[year.city].name,
+        groups: [
+          { fields: [
+            { label: t("Начална наличност", "Opening cash balance"), value: year.opening },
+            { label: t("Общо постъпления", "Total cash in"), value: record.pay + year.received + Math.max(0, -record.obligations) },
+            { label: t("Общо плащания", "Total cash out"), value: -(regularExpenses + year.spent + Math.max(0, -record.obligations)) },
+            { label: t("Крайна наличност", "Closing cash balance"), value: year.closing },
+          ] },
+          { title: t("Постъпления", "Cash in"), fields: [
+            { label: t("Нетна заплата", "Take-home pay"), value: record.wages },
+            { label: t("Други доходи", "Other income"), value: record.pay - record.wages },
+            { label: t("Възстановени разходи и вноски", "Reimbursements and contributions"), value: Math.max(0, -record.obligations) },
+            { label: t("Други парични операции", "Other cash transactions"), value: year.received },
+          ].filter(field => field.value !== 0) },
+          { title: t("Разходи и плащания", "Costs and payments"), fields: [
+            ...housingFields(record.housingBreakdown, record.housing),
+            { label: t("Всекидневни разходи", "Living costs"), value: -record.essentials },
+            { label: t("Учебни такси", "Tuition"), value: -record.tuition },
+            { label: t("Здравни вноски", "Health contributions"), value: -record.health },
+            { label: t("Вноски по дългове и грижи", "Debt payments and care"), value: -Math.max(0, record.obligations) },
+            { label: t("Покупки и други парични операции", "Purchases and other cash transactions"), value: -year.spent },
+          ].filter(field => field.value !== 0) },
+        ].filter(group => group.fields.length) };
     }
     case "bank":
       return { title: sections.bank, summary: bank.accountOpen ? { label: savings, value: bank.balance } : undefined,
@@ -321,11 +382,11 @@ export function assetPageData(s: GameState, page: AssetPage): AssetPageData {
         title: sections["rent-home"], note: cities[s.city].name,
         rows: homeLeaseIds.map(offer => ({
           label: homeLeaseOffers[offer].title, icon: "home", page: { kind: "lease-offer", offer }, hint: monthlyRent,
-          value: homeLeaseQuote(s.city, offer).monthly,
+          value: homeLeaseQuote(s, offer).monthly,
         })),
       };
     case "lease-offer": {
-      const quote = homeLeaseQuote(s.city, page.offer);
+      const quote = homeLeaseQuote(s, page.offer);
       const offer = homeLeaseOffers[page.offer];
       return { title: offer.title, note: offer.description, summary: { label: monthlyRent, value: quote.monthly },
         groups: [{ fields: [{ label: depositLabel, value: quote.deposit }, { label: annualRent, value: quote.monthly * 12 }] }],
